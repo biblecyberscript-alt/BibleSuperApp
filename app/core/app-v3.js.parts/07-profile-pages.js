@@ -5,7 +5,7 @@
       ['dossier', 'Персонажи', Object.keys(ENT.entities).filter(function (k) { return ENT.entities[k].type === 'person'; }).length, '<img loading="lazy" decoding="async" src="assets/chars/jesus-christ.webp" alt="" style="background:#1F555B">']];
     var path = ''; for (var i = 1; i <= LAST; i++) path += '<span style="height:8px;border-radius:4px;background:' + (H.isRead(i) ? 'var(--ink)' : i === ui.ch ? 'var(--lime)' : 'var(--track)') + '"></span>';
     var h = '<div class="screen"><div class="scroll"><h1 class="ptitle">Профиль</h1>' +
-      (J() ? '<button class="jcard" data-act="page" data-id="journey" aria-label="Путь по книге — открыть весь путь">' : '<section class="jcard" aria-label="Путь по книге">') + '<div style="display:flex;justify-content:space-between;align-items:flex-end"><span style="display:flex;flex-direction:column;gap:4px"><span class="mono">Евангелие от Иоанна</span><b style="font:900 34px/1 var(--f)">' + H.readCount() + ' <span class="meta" style="font-size:16px">из ' + LAST + ' ' + plural(LAST, 'главы', 'глав', 'глав') + '</span></b></span><span class="ach plus" style="position:static;animation:none;box-shadow:none;border:0;background:rgba(184,224,38,.14);height:36px;padding:0 12px;border-radius:18px;color:var(--lime);font:900 15px var(--f);display:flex;align-items:center;gap:5px">' + starIc(15, 'var(--lime)') + H.sparks() + '</span></div><div style="display:grid;grid-template-columns:repeat(21,minmax(0,1fr));gap:3px">' + path + '</div>' + (J() ? '<span class="jlk">Весь путь' + I('right', 16, 'currentColor', 2) + '</span></button>' : '</section>') +
+      '<section class="jcard" aria-label="Путь по книге">' + '<div style="display:flex;justify-content:space-between;align-items:flex-end"><span style="display:flex;flex-direction:column;gap:4px"><span class="mono">Евангелие от Иоанна</span><b style="font:900 34px/1 var(--f)">' + H.readCount() + ' <span class="meta" style="font-size:16px">из ' + LAST + ' ' + plural(LAST, 'главы', 'глав', 'глав') + '</span></b></span><span class="ach plus" style="position:static;animation:none;box-shadow:none;border:0;background:rgba(184,224,38,.14);height:36px;padding:0 12px;border-radius:18px;color:var(--lime);font:900 15px var(--f);display:flex;align-items:center;gap:5px">' + starIc(15, 'var(--lime)') + H.sparks() + '</span></div><div style="display:grid;grid-template-columns:repeat(21,minmax(0,1fr));gap:3px">' + path + '</div>' + '</section>' +
       profMine() +
       '<div class="sec-h">Находки</div><ul class="list" style="margin-top:0">' + libs.map(function (l) { return '<li><button class="frow" style="padding:12px 14px" data-act="page" data-id="' + l[0] + '"><span class="thumb" style="width:40px;height:40px;border-radius:12px">' + l[3] + '</span><b style="flex:1;font:700 15px var(--f)">' + l[1] + '</b><span class="meta">' + (l[0] === 'map' || l[0] === 'dossier' ? 'в каталоге ' : '') + l[2] + '</span>' + I('right', 18, 'var(--accent)', 2) + '</button></li>'; }).join('') + '</ul>' +
       '<div class="sec-h">Настройки</div>' +
@@ -47,7 +47,6 @@
       case 'biblib': return pageBibLib();
       case 'pack': return pagePack(prm.id);
       case 'author': return pageAuthor();
-      case 'journey': return pageJourney(prm);
     }
     return titled('Страница', '');
   }

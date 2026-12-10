@@ -135,15 +135,9 @@
       case 'lmarks': ui.marks = !ui.marks; saveUi(); render(); openLayers(); break;
       case 'lswitch2': setFormat(id, true); render(); toast(id === 'bsa.keyverses' ? 'Включено: откройте главу и найдите ключевые стихи' : 'Формат добавлен'); break;
       case 'packadd': PACKS.filter(function (p) { return p.id === id; })[0].items.forEach(function (k) { if (k.indexOf('bsa.') === 0 && !H.status(k).wanted) setFormat(k, true); }); render(); toast('Сборка добавлена. В полной версии: подключение идей-форматов.'); break;
-      case 'jmode': if (id === 'top') { var fr = app.querySelector('iframe.jlv.bg'); if (fr) { fr.dataset.view = fr.dataset.view === 'all' ? 'full' : 'all'; t.classList.toggle('on', fr.dataset.view === 'all'); jPost(fr); } } else { ui.jMode = id; render(); } break;
       case 'lgopen': var lh = (ui.stack[ui.stack.length - 1].params || {}).id; ui.lgOpen = { hero: lh, cat: ui.lgOpen && ui.lgOpen.hero === lh && ui.lgOpen.cat === id ? null : id }; render(); break;
       case 'fcopen': var fh = (ui.stack[ui.stack.length - 1].params || {}).id; ui.fcOpen = { hero: fh, cat: ui.fcOpen && ui.fcOpen.hero === fh && ui.fcOpen.cat === id ? null : id }; render(); break;
       case 'famrow': var hero = (ui.stack[ui.stack.length - 1].params || {}).id; if (!ui.famOpen || ui.famOpen.hero !== hero) ui.famOpen = { hero: hero }; ui.famOpen[id] = !ui.famOpen[id]; render(); break;
-      case 'jrow': ui.jOpen = ui.jOpen === id ? null : id; render(); break;
-      case 'jnode': openJNode(id); break;
-      case 'jgap': openJGap(+id); break;
-      case 'jghost': openJGhost(id); break;
-      case 'jall': ui.stack[ui.stack.length - 1].params = { all: 1 }; render(); break;
       case 'gswipe': BSA.command('bsa.game', 'choose', { chapterId: GAME_CH, cardId: ((H.zone('pages', { chapterId: GAME_CH }).filter(function (x) { return x.formatId === 'bsa.game'; })[0] || {}).sections || [{}])[0].items[(((H.zone('pages', { chapterId: GAME_CH }).filter(function (x) { return x.formatId === 'bsa.game'; })[0] || {}).sections || [{}])[0].index) || 0].id, choice: id }); render(); break;
       case 'greset': BSA.storage.set('bsa.game', GAME_CH, []); render(); break;
       case 'spmenu': case 'spled': case 'spstamp': case 'spgo': case 'spag': case 'spslot': case 'spsend': case 'spdefer': case 'sptag': case 'spsheet': case 'sppurse': case 'spref': case 'spdos': case 'spobj': case 'spschelp': spDo(a, t); break;
@@ -178,35 +172,6 @@
     var id = ENT.entities[d.key] && placeBlock(d.key) ? d.key : 'map:' + d.key; if (isM(id)) MOBJ[d.key] = d.card || { name: d.name || d.key };
     openPlace(id, null, true);
   });
-  // Панорама «Пути»: отдать journey по готовности (end — с главой), принять нажатия
-  window.addEventListener('message', function (e) {
-    var d = e.data || {}, fr = Array.prototype.filter.call(document.querySelectorAll('iframe.jpano'), function (f) { return f.contentWindow === e.source; })[0];
-    if (!fr) return;
-    if (d.type === 'bsa-panorama-ready') {
-      var ch = +(/[?&]ch=(\d+)/.exec(fr.src) || [])[1] || 0, j = J(ch || null);
-      if (j) e.source.postMessage({ type: 'bsa-journey', journey: JSON.parse(JSON.stringify(j)) }, '*');
-      fr.classList.add('on'); return;
-    }
-    if (d.type !== 'bsa-journey-tap') return;
-    var inPage = !fr.closest('#jend') && !fr.closest('.sheet');
-    switch (d.kind) {
-      case 'back': if (inPage) { ui.stack.pop(); render(); } break;
-      case 'list': case 'other': closeSheet(true); ui.stack.push({ id: 'journey', params: { all: 1 } }); render(); break;
-      case 'open': closeSheet(true); ui.stack.push({ id: 'journey', params: {} }); render(); break;
-      case 'all': closeSheet(true); ui.stack.push({ id: 'journey', params: { wall: 1 } }); render(); break;
-      case 'next': if (d.chapterId) goRead(chOf(d.chapterId)); break;
-      case 'node': ui.jCh = J() ? J().last : ui.jCh; jColors = d.colors || null; if (d.other) openJGhost(d.node); else openJNode(d.node); break;
-    }
-  });
-  // Карта пути: готовность кадра и нажатия на вехи, пятна тумана, силуэты
-  window.addEventListener('message', function (e) {
-    var d = e.data || {}, fr = Array.prototype.filter.call(app.querySelectorAll('iframe.jlv'), function (f) { return f.contentWindow === e.source; })[0];
-    if (!fr) return;
-    if (d.type === 'bsa-map-ready') fr.classList.add('on');
-    if (d.type !== 'bsa-journey-tap') return;
-    if (d.kind === 'node') openJNode(d.node); else if (d.kind === 'ghost') openJGhost(d.node);
-    else if (d.kind === 'gap') openJGap(d.gap ? d.gap.from : d.chapter); else if (d.kind === 'checkpoint') { ui.jMode = 'list'; render(); }
-  });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (viewer) closeViewer(); else if (ask) closeAsk(true); else closeSheet(); } });
 
   // Первый запуск: все официальные форматы, кроме игры, включены
@@ -219,5 +184,5 @@
   if (ui.tab === 'bible') { ui.ch = ui.bm.ch; ui.eng = ui.ch; if (ui.bm.v > 1) coldVid = 'JHN.' + ui.ch + '.' + ui.bm.v; }
   render();
   if (coldVid) { setTimeout(function () { scrollToVerse(coldVid); }, 30); hintAdd(function () { toast('Продолжаем с ' + ref(coldVid)); return true; }); }
-  window.BSA_UI = { render: function () { render(); }, ui: ui, runStep: runStep, openAsk: openAsk, openPerson: openPerson, openRoute: openRoute, openPlace: openPlace, openViewer: openViewer, goRead: goRead, openTarget: openTarget, gReset: function () { gReset(); }, openJNode: openJNode, openJGap: openJGap, openJGhost: openJGhost };
+  window.BSA_UI = { render: function () { render(); }, ui: ui, runStep: runStep, openAsk: openAsk, openPerson: openPerson, openRoute: openRoute, openPlace: openPlace, openViewer: openViewer, goRead: goRead, openTarget: openTarget, gReset: function () { gReset(); } };
 })();

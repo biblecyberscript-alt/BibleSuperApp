@@ -317,4 +317,4 @@
 .sp-wz .sp-win.ord{bottom:auto;min-height:100%;z-index:6}.sp-wz .sp-win.ord .wb{position:relative;inset:auto;overflow:visible;padding-bottom:16px}
 .sp-wz .sp-win.ord.ping{animation:spping .6s}@keyframes spping{30%{box-shadow:0 0 0 4px var(--cn),0 12px 28px rgba(0,0,0,.35)}}
 @media (prefers-reduced-motion:reduce){.sp-wz .sp-win.ord.ping{animation:none}}
-/* ---------- конец блока игры (apply_game.py) ---------- */
+/* ---------- конец блока игры ---------- */

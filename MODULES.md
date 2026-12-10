@@ -26,7 +26,7 @@
 | Путеводитель (экраны) | `11-guide.js` | `05-guide.css` | `formats/research/guide/ui-rules.md`; холст https://claude.ai/artifact/9AX8hahYYFSbBBXVZMfjot |
 | Экран игры | `09-game-screen.js` | `08-game-screen.css` | `formats/game/ui/design-brief.md`, `formats/game/ENGINE.md`; холст https://claude.ai/artifact/RcoRm5bm57eBCQTNFcVovm |
 | Светлая тема | — | `02-light-theme.css` (+ правки в `07`, `09`) | `briefs/design-brief.md` |
-| «Путь» — **выключен** (`JOURNEY=false`), мёртвый код | `06-journey-OFF.js` | `03-journey-OFF.css` | `formats/research/JOURNEY_CONCEPT.md` |
+| «Путь» — **удалён** 2026-12-10 (был выключен с 2026-11-24). Вернуть можно из истории GitHub: коммит `6c84f02` — последний, где он есть | — | — | `formats/research/JOURNEY_CONCEPT.md` |
 
 ## Форматы (каждый — отдельный файл, правится независимо)
 
@@ -56,5 +56,5 @@
 ## Известные ловушки
 
 - `chOf` (номер главы по ссылке `JHN.N…`) объявлена один раз — в `08-person-card.js`, а используется во всех частях. Дубль в `00` убран 2026-12-10.
-- `work/apply_game.py` на компьютере вставляет блок игры в `app-v3.js/.css` по маркерам (в CSS блок заканчивается строкой «конец блока игры (apply_game.py)»). После его запуска — `bsa_parts.py split`.
+- Экран игры правится прямо в частях `app-v3.js.parts/09-game-screen.js` и `app-v3.css.parts/08-game-screen.css`, потом `bsa_parts.py join`. Старый скрипт `apply_game.py` (вставлял блок игры по меткам и однажды стёр хвост стилей) удалён 2026-12-10.
 - Файлы с компьютера — с переводами строк Windows (CRLF). `bsa_parts.py` сохраняет их байт в байт.

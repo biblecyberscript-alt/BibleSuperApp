@@ -1,4 +1,45 @@
 /* ---------- Карточка персонажа v2 ---------- */
+/* стили, которые раньше лежали в блоке «Путь»: карточка прогресса, древо родства, аватары, метки */
+.av.s28{width:28px;height:28px;border-radius:14px;font-size:10px}
+.bk{height:20px;padding:0 6px;border-radius:6px;border:1px dashed rgba(242,246,248,.6);font:700 10px/18px var(--mono);color:#F2F6F8}
+.bk.in{border:0;background:#F2F6F8;color:#19252A;line-height:20px}
+.btn .mn{font-weight:500;opacity:.75}
+.ms{position:relative;z-index:1;flex:none;width:30px;height:30px;margin-left:6px;border-radius:8px;font:900 15px/30px var(--f);text-align:center}
+.ms.rd{background:var(--lime);color:#19252A}
+.ms.c{width:12px;height:12px;margin:0 9px 0 15px;border-radius:4px}
+.ms.nx{background:#19252A;box-shadow:inset 0 0 0 2px #F2F6F8;color:#F2F6F8}
+.ms.gap{width:auto;min-width:30px;padding:0 5px;font-size:11px;background:#19252A;box-shadow:inset 0 0 0 1px rgba(242,246,248,.4);color:#C9D5DA}
+.sheet .refs{font:400 12px var(--mono);color:#C9D5DA;margin-top:-8px}
+.sheet .refs span{color:#A9B8BE}
+/* входы */
+.jcard{margin:16px 16px 0;padding:18px;border-radius:24px;background:var(--surface);display:flex;flex-direction:column;gap:14px;text-align:left;width:calc(100% - 32px)}
+/* аватар: обводка цветом персонажа (ring из Досье) */
+.av{outline:2px solid var(--ring,transparent);outline-offset:-2px}
+.stack>*{box-shadow:0 0 0 2px #26343A}
+/* древо родства */
+.ftree{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;margin:0 0 4px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
+.ftree::-webkit-scrollbar{display:none}
+.ftree .fin{position:relative;margin:0 auto}
+.ftree svg{position:absolute;left:0;top:0;color:var(--muted)}
+.fnode{position:absolute;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;color:var(--text);cursor:pointer}
+.fnode span{font:500 11px/1.25 var(--f);text-align:center;width:72px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--muted)}
+.fnode em{font:500 12px/1.2 var(--f);font-style:normal;text-align:center;width:78px;margin-top:-4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--text);opacity:.8}
+@media (min-width:700px){.ftree .fin{zoom:1.35}}
+.fhint{margin:0 20px 4px;text-align:right;font-size:12px;color:var(--accent)}
+.fnode.hero{cursor:default}
+.fnode.hero span{color:var(--text);font-weight:700;font-size:12px}
+.av.s48{width:48px;height:48px;border-radius:24px;font-size:15px}
+.av.fh{width:60px;height:60px;border-radius:30px;font-size:18px;box-shadow:0 0 0 3px var(--ground),0 0 0 4.5px rgba(242,246,248,.75)}
+.fmore{position:absolute;width:52px;height:52px;border-radius:26px;border:1.5px dashed rgba(220,228,231,.4);background:var(--surface-2);color:var(--text);font:700 14px var(--f);cursor:pointer}
+.fleg{margin:0 20px 6px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-size:12px}
+.fleg i{display:inline-block;width:18px;border-top:1.5px solid var(--muted)}
+.fleg span{display:flex;align-items:center;gap:6px}
+.fleg i.d{border-top-style:dashed}
+.ptags{display:flex;flex-wrap:wrap;gap:6px;padding:14px 20px 0}
+.ptag{height:24px;padding:0 10px;border-radius:12px;font:500 12px/22px var(--f);border:1px solid var(--line-2,rgba(220,228,231,.22));color:var(--text)}
+.ptag.ty{background:var(--surface-2);border-color:transparent;font-weight:700;line-height:24px}
+.ptag.pe{color:var(--muted);border-style:dashed}
+.phead .cert{font:500 11px/1.3 var(--f);color:var(--muted);opacity:.9}
 .phead.v2{overflow:visible;z-index:0}
 .phead.v2 .pbg{position:absolute;left:0;right:0;top:0;pointer-events:none;z-index:-1}
 .phead.v2 .pbg .pgl{position:absolute;inset:0;-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent 95%);mask-image:linear-gradient(180deg,#000 45%,transparent 95%)}
