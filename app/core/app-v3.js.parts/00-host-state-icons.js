@@ -32,7 +32,7 @@
     var k = String(id).split(':'), c = (window.BSA_CHARS || {})[k[1]];
     return c ? { type: 'person', name: c.n, short: c.r } : { type: k[0], name: k[1] || id, short: '' };
   }
-  function chOf(id) { return +String(id).split('.')[1]; }
+  // chOf() объявлена в 08-person-card.js (здесь был дубль, который всё равно перекрывался)
   function srcNote(id) {
     var r = window.BSA_DESC_SRC && window.BSA_DESC_SRC[id]; if (!r) return '';
     var parts = [].concat(r.refs || [], r.hist || []).filter(Boolean);
