@@ -1,0 +1,26 @@
+# Автопроверка при каждой отправке в GitHub: части интерфейса склеены, код без синтаксических ошибок, тесты ядра и путеводителя проходят.
+name: Проверка прототипа
+on:
+  push:
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Части app-v3 совпадают со склеенными файлами
+        run: python tools/bsa_parts.py check --app app
+      - name: Синтаксис JS
+        run: for f in app/core/*.js app/data/*.js app/formats/*/index.js; do node --check "$f"; done
+      - name: Тест ядра (test_sdk)
+        working-directory: app
+        run: node work/test_sdk.mjs
+      - name: Тест путеводителя (test_guide)
+        working-directory: app
+        run: node work/test_guide.mjs
