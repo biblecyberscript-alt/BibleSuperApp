@@ -1,4 +1,4 @@
-# Автопроверка при каждой отправке в GitHub: части интерфейса склеены, код без синтаксических ошибок, тесты ядра и путеводителя проходят.
+# Автопроверка при каждой отправке в GitHub: части интерфейса склеены, код без синтаксических ошибок, тесты ядра, путеводителя и игры проходят, список публикации в порядке.
 name: Проверка прототипа
 on:
   push:
@@ -24,3 +24,9 @@ jobs:
       - name: Тест путеводителя (test_guide)
         working-directory: app
         run: node work/test_guide.mjs
+      - name: Список публикации (publish.txt) и лимит 512 файлов
+        run: python tools/check_publish.py --app app
+      - name: Игра собирается из исходника в тот же index.js
+        run: node app/formats/game/build20.mjs /tmp/game.js && cmp /tmp/game.js app/formats/game/index.js
+      - name: Тест движка игры (10 000 партий)
+        run: node app/formats/game/test_engine20.mjs
