@@ -26,7 +26,7 @@
 | Путеводитель (экраны) | `11-guide.js` | `05-guide.css` | `formats/research/guide/ui-rules.md`; холст https://claude.ai/artifact/9AX8hahYYFSbBBXVZMfjot |
 | Экран игры | `09-game-screen.js` | `08-game-screen.css` | `formats/game/ui/design-brief.md`, `formats/game/ENGINE.md`; холст https://claude.ai/artifact/RcoRm5bm57eBCQTNFcVovm |
 | Светлая тема | — | `02-light-theme.css` (+ правки в `07`, `09`) | `briefs/design-brief.md` |
-| «Путь» — **выключен** (`JOURNEY=false`), мёртвый код | `06-journey-OFF.js` | `03-journey-OFF.css` | `formats/research/JOURNEY_CONCEPT.md` |
+| «Путь» — **удалён** 2026-12-10 (был выключен с 2026-11-24). Вернуть можно из истории GitHub: коммит `6c84f02` — последний, где он есть | — | — | `formats/research/JOURNEY_CONCEPT.md` |
 
 ## Форматы (каждый — отдельный файл, правится независимо)
 

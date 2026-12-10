@@ -113,7 +113,7 @@
     if (top && top.id === 'research' && !(top.params || {}).page && G()) { setTimeout(gAfterPlan, 350); var gc = document.getElementById('gcar'); if (gc) { var rdy = 0, w = wireCar(gc, document.getElementById('gdots'), function (k) { if (rdy) ui.planCh = k + 1; }); w.go(+gc.dataset.start); rdy = 1; } }
     if (top && top.id === 'plfacts') plSwipe();
     if (top && top.id === 'game') spWire();
-    revealImgs(app); jWire(app);
+    revealImgs(app);
     app.querySelectorAll('img[data-focus]').forEach(function (im) { if (im.complete) frame(im); else im.onload = function () { frame(im); }; });
     if (!ui.onboarded) showOnboarding();
     if (coach) coachDraw();
