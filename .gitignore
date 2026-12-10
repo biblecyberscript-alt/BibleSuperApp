@@ -30,3 +30,5 @@ graphify-out/
 app/index-old.html
 app/core/app.js
 app/core/app.css
+!app/work/ctor_webp/
+!app/work/ctor_webp/*.webp
