@@ -1,5 +1,5 @@
 import fs from 'fs';
-const root='C:/Users/Samuil843/Desktop/Проттотип BCS/Приложение BSA/';
+const root=decodeURIComponent(new URL('../../', import.meta.url).pathname).replace(/^\/([A-Za-z]:)/,'$1');  // корень app/
 global.window={};
 for(const f of ['data/entities-v3.js','data/john-v1.js']) new Function('window',fs.readFileSync(root+f,'utf8'))(window);
 const E=window.BSA_ENTITIES.entities, EV=window.BSA_ENTITIES.events;

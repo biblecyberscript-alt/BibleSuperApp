@@ -1,5 +1,5 @@
 import re,hashlib,os,json,shutil
-R='C:/Users/Samuil843/Desktop/Проттотип BCS/Приложение BSA/'
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'  # корень app/
 os.chdir(R)
 rep=open('work/audit_files.md',encoding='utf8').read()
 ids=re.search(r'Список 70[^\n]*\n\s*(.+)',rep).group(1).split()

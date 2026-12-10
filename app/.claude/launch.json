@@ -4,7 +4,7 @@
     {
       "name": "bsa-app",
       "runtimeExecutable": "py",
-      "runtimeArgs": ["-3.11", "-m", "http.server", "8769", "--directory", "C:\\Users\\Samuil843\\Desktop\\Проттотип BCS\\Приложение BSA"],
+      "runtimeArgs": ["-3.11", "-m", "http.server", "8769", "--directory", "C:\\Users\\Samuil843\\Desktop\\Проттотип BCS\\BibleSuperApp\\app"],
       "port": 8769
     }
   ]

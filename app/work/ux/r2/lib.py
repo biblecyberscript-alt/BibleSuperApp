@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'C:/Users/Samuil843/Desktop/Проттотип BCS/Приложение BSA/work/ux/daily')
+import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'daily'))
 from h import *
 def setup_n(p,n,bm=None):
     b,c,pg=start(p)

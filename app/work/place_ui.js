@@ -1,4 +1,4 @@
-  /* ---------- Карточка места (холст PAVMYJrmToQZEcrn9cTTJy, place-card-brief.md «ИТОГ») ---------- */
+  /* ---------- Карточка места (холст PAVMYJrmToQZEcrn9cTTJy, docs/briefs/place-card-brief.md «ИТОГ») ---------- */
   var PCAT = { power: ['Власть и политика', '#A596E0'], faith: ['Вера и обычаи', '#D9AE5E'], life: ['Занятия и быт', '#D08A6E'], nature: ['Природа и климат', '#7DBB93'] };
   function placeByName(name) { var r = null; Object.keys(ENT.entities).forEach(function (k) { if (!r && k.indexOf('place:') === 0 && ENT.entities[k].name === name) r = k; }); return r; }
   // Путь вверх: государство/единица › область (если это не само место)

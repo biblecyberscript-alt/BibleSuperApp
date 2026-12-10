@@ -1,15 +1,16 @@
 # Выжимка прототипа для загрузки в «Проекты» Claude (claude.ai): только тексты и ключевой код, без картинок и больших данных.
 # Запуск: py -3.11 work/build_projects_pack.py  →  Documents\Obsidian\BSAproject\BSA-Projects-pack\
 import os, shutil, io
-ROOT = __file__.rsplit('work', 1)[0]
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # корень app/
 OUT = r'C:\Users\Samuil843\Documents\Obsidian\BSAproject\BSA-Projects-pack'
 FILES = [
-    'PROTOTYPE_STATE.md', 'ux-upgrade.md', 'requirements.md', 'ux-brief.md', 'design-brief.md',
-    'home-brief.md', 'person-card-brief.md', 'place-card-brief.md', 'ui-progress.md',
-    'docs/FORMAT_CONTRACT.md', 'docs/data-brief/data-brief.md', 'formats/research/guide/ui-rules.md',
+    # документы лежат в docs/ репозитория, рядом с app/
+    '../docs/STATE.md', '../docs/briefs/ux-upgrade.md', '../docs/briefs/requirements.md', '../docs/briefs/ux-brief.md', '../docs/briefs/design-brief.md',
+    '../docs/briefs/home-brief.md', '../docs/briefs/person-card-brief.md', '../docs/briefs/place-card-brief.md', '../docs/briefs/ui-progress.md',
+    '../docs/FORMAT_CONTRACT.md', '../docs/data-brief.md', 'formats/research/guide/ui-rules.md',
     'formats/game/ui/design-brief.md',
-    'work/AUDIT.md', 'work/audit_sources.md',
-    'work/feedback/2026-12-04_samuil.md', 'work/feedback/2026-12-05_samuil.md',
+    '../docs/audit/AUDIT.md', '../docs/audit/audit_sources.md',
+    '../docs/feedback/2026-12-04_samuil.md', '../docs/feedback/2026-12-05_samuil.md',
     'index.html', 'core/sdk.js', 'core/app-v3.js', 'core/app-v3.css',
     'formats/keyverses/index.js', 'formats/illustrations/index.js', 'formats/dossier/index.js', 'formats/map/index.js',
     'formats/game/ENGINE.md', 'formats/game/src/game20.js', 'formats/game/narrative/pilate20/CAMPAIGN.md', 'formats/game/narrative/pilate20/NOTES.md',
@@ -20,7 +21,7 @@ os.makedirs(OUT)
 rows = []
 for f in FILES:
     src = os.path.join(ROOT, f)
-    name = f.replace('/', '__')
+    name = f.replace('../', '').replace('/', '__')
     shutil.copyfile(src, os.path.join(OUT, name))
     rows.append('| `%s` | `%s` | %d КБ |' % (name, f, (os.path.getsize(src) + 1023) // 1024))
 readme = io.open(os.path.join(ROOT, 'work/projects_pack_readme.md'), encoding='utf-8').read()

@@ -62,6 +62,8 @@ def cuts(data, layout, name):
     return [data[pos[k]:pos[k + 1]] for k in range(len(layout))]
 
 def main():
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8')  # консоль Windows (cp1251) падает на «→»
     ap = argparse.ArgumentParser()
     ap.add_argument('cmd', choices=['split', 'join', 'check'])
     ap.add_argument('--app', default='.', help='папка app/ (где лежат core/, data/, formats/)')

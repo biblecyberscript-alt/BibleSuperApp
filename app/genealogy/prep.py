@@ -1,5 +1,5 @@
 # Подготовка родословия: Theographic people.json + verses.json + Синодальный (zefania) -> work/people_min.json и задания для Codex.
-# Запуск: py -3.11 -I -X utf8 genealogy/prep.py  (из папки «Приложение BSA»)
+# Запуск: py -3.11 -I -X utf8 genealogy/prep.py  (из папки app/)
 import json, os, re, xml.etree.ElementTree as ET
 D = os.path.dirname(os.path.abspath(__file__))
 src = lambda f: os.path.join(D, 'src', f)
