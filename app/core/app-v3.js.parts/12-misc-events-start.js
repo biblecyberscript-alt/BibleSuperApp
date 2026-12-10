@@ -55,7 +55,7 @@
     switch (a) {
       case 'g': guideAct(t.dataset.g, t); break;
       case 'tab': closeSheet(true); closeAsk(true); ui.stack = []; tabBack = jumpBack = null; ui.tab = id; saveUi(); render(); break;
-      case 'back': ui.stack.pop(); render(); break;
+      case 'back': var bk = ui.stack.pop(); render(); if (bk && bk.reSheet) bk.reSheet(); break;
       case 'libf': lib.f[lib.fid] = id; libRefresh(); break;
       case 'read': if (+t.dataset.ch >= 1 && +t.dataset.ch <= LAST) { var rn = +t.dataset.ch, rb = ui.bm; goRead(rn, null, rb && rb.ch !== rn && rb.v > 1 && !H.isRead(rb.ch) ? 2 : undefined); } break;
       case 'door': openDoor(+t.dataset.ch); break;
@@ -89,7 +89,7 @@
       case 'srcgo': askDone(); goRead(chOf(id), id, 1); break;
       case 'sclose': closeSheet(); break;
       case 'goverse': remQ(); closeSheet(true); goRead(chOf(id), id, 1); break;
-      case 'page': closeSheet(true); closeAsk(true); ui.stack.push({ id: id, params: { id: t.dataset.p } }); render(); break;
+      case 'page': var rs = sheetOn ? sheetRe : null; closeSheet(true); closeAsk(true); ui.stack.push({ id: id, params: { id: t.dataset.p }, reSheet: rs }); render(); break;
       case 'open': var prm = null; try { prm = JSON.parse(t.dataset.params || '{}'); } catch (x) {} openTarget(t.dataset.open, prm); break;
       case 'mapev': ui.stack[ui.stack.length - 1].params = { id: id }; render(); break;
       case 'sqex': sq = id; render(); setTimeout(function () { var i = document.getElementById('sq'); if (i) { i.focus(); i.setSelectionRange(sq.length, sq.length); } }, 50); break;
