@@ -2,13 +2,13 @@ import shutil, json, zipfile, datetime
 from pathlib import Path
 from PIL import Image
 
-SRC = Path(r"C:\Users\Samuil843\Documents\Obsidian\BSAproject\.bsa-ui\app")
+# Офлайн-сборка dist/BSA-prototype(.zip): те же файлы, что публикуются в артефакт (список app/publish.txt).
 PRJ = Path(__file__).resolve().parent.parent
 OUT = PRJ / "dist" / "BSA-prototype"
 shutil.rmtree(OUT, ignore_errors=True)
-shutil.copytree(SRC, OUT)
-for f in ("app-v3.js", "app-v3.css"):
-    shutil.copy2(PRJ / "core" / f, OUT / "core" / f)
+for rel in (PRJ / "publish.txt").read_text(encoding="utf-8").split():
+    (OUT / rel).parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(PRJ / rel, OUT / rel)
 
 # icons
 logo = Image.open(OUT / "assets/brand/logo-mark.webp").convert("RGBA")

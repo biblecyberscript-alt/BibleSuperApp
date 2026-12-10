@@ -20,7 +20,6 @@ app/.claude/settings.local.json
 app/work/**/*.png
 app/work/**/*.jpg
 app/work/**/*.webp
-!app/work/thumb.png
 app/formats/research/journey/panorama/
 app/formats/research/journey/panorama4/
 app/genealogy/src/
