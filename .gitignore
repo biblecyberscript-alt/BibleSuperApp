@@ -1,0 +1,10 @@
+# Временное и служебное
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini
+# Сборка для скачивания и бэкапы — пересоздаются скриптами
+dist/
+work/**/*_before_*
+*.bak

@@ -1,0 +1,34 @@
+/* ---------- UX-волна 5 (ux13): нажатие на обложку, зоны 44 px, планшет ---------- */
+.cover.rc .shade{pointer-events:none}
+.cover.rc img.ill{cursor:zoom-in}
+.vexp{position:absolute;top:100px;right:14px;z-index:1;width:30px;height:30px;border-radius:15px;background:rgba(15,23,26,.5);color:#F2F6F8;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:.85}
+.sticky .capsule,.sticky .capsule button,.sticky .glass{height:44px}
+.sticky .glass{width:44px}
+.nav{height:60px}
+.nav button{height:44px;border-radius:22px}
+.seg{height:52px}
+.qwin .divider,[data-act=srctoggle]{min-height:44px}
+.bl-g .ct .ci{width:44px;height:44px}
+/* У16: крупный текст (>=20 px: data-big=1, 26 px: data-big=2) */
+.app[data-theme=light] .scancel{color:#20282B!important}
+.app:not([data-big="0"]) .pad-nav{height:200px}
+.app[data-big="1"] .sheet:not([aria-label="Настройки чтения"]):not([aria-label="Главы"]) .body{zoom:1.2}
+.app[data-big="2"] .sheet:not([aria-label="Настройки чтения"]):not([aria-label="Главы"]) .body{zoom:1.35}
+.app:not([data-big="0"]) .bl-g{grid-template-columns:repeat(2,minmax(0,1fr))}
+.app:not([data-big="0"]) .bl-g .ct>button:first-child{height:auto;min-height:64px;padding-top:8px;padding-bottom:8px}
+.app:not([data-big="0"]) .bl-g .ct span{font-size:calc(var(--fs)*.62);display:block;-webkit-line-clamp:unset;overflow:visible}
+.app:not([data-big="0"]) .search input{font-size:calc(var(--fs)*.85)}
+.app:not([data-big="0"]) .search label{height:auto;min-height:56px}
+.app:not([data-big="0"]) .scancel{font-size:17px!important;flex:none}
+.app:not([data-big="0"]) .search label,.app:not([data-big="0"]) .search input{min-width:0}
+.app:not([data-big="0"]) .vres{font-size:calc(var(--fs)*.8)}
+.app:not([data-big="0"]) .erow b{font-size:calc(var(--fs)*.8)}.app:not([data-big="0"]) .erow span{font-size:calc(var(--fs)*.62)}
+.app:not([data-big="0"]) .sec-h{font-size:calc(var(--fs)*.8)}
+@media (min-width:700px){
+  .scr{max-width:68ch;margin-left:auto;margin-right:auto}
+  .sheet{max-width:640px;margin-left:auto;margin-right:auto}
+}
+
+.mtq{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font:400 15px/1.45 var(--f);color:var(--ink)}
+.mtv .t{gap:4px}.mtv .s{display:block;font-size:14px;line-height:1.4}
+.mtbar{display:flex;gap:10px;position:sticky;bottom:0;padding:10px 0 4px;background:var(--sheet)}.mtbar .btn{flex:1}
