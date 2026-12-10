@@ -1,0 +1,1841 @@
+{
+ "trace": [
+  {
+   "n": 0,
+   "kind": "doc",
+   "id": "intro",
+   "tone": "name",
+   "who": null,
+   "portrait": null,
+   "text": [
+    {
+     "by": null,
+     "text": "В Кесарии вы вступаете в должность заместителя префекта. Сегодня к вам придут первые просители."
+    }
+   ],
+   "wallet": 40,
+   "ov": [
+    "clipX spc paper name",
+    "out-of-card ct",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 1 1/26"
+  },
+  {
+   "n": 1,
+   "kind": "card",
+   "id": "P01_A",
+   "tone": null,
+   "who": "Деметрий, купец",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": "Я могу снабжать гарнизон Кесарии зерном дешевле остальных купцов. Но мне нужен договор на все поставки. Сделаете меня единственным поставщиком?",
+   "wallet": 40,
+   "ov": [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 1 1/26"
+  },
+  {
+   "n": 2,
+   "kind": "card",
+   "id": "P10_A",
+   "tone": null,
+   "who": "Елиазар, старейшина селения у Дора",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": "Наш урожай погиб, а срок уплаты налога подходит. Если продадим оставшееся зерно, нам нечем будет засеять поля. Освободите наше селение от сборов до следующего урожая?",
+   "wallet": 40,
+   "ov": [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 1 2/26"
+  },
+  {
+   "n": 3,
+   "kind": "card",
+   "id": "P05_A",
+   "tone": null,
+   "who": "Старейшина, старейшина иудейской общины",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": "Для ремонта дороги к гавани наших работников вызывают даже в субботу. Они боятся потерять заработок, но не хотят нарушать день покоя. Освободите их от обязательной работы в субботу?",
+   "wallet": 40,
+   "ov": [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 1 3/26"
+  },
+  {
+   "n": 4,
+   "kind": "card",
+   "id": "P11_A",
+   "tone": null,
+   "who": "Руф, архитектор",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": "Жители южного квартала Кесарии ходят за водой через весь город. Я могу провести к ним воду от существующего источника. Выделите средства?",
+   "wallet": 40,
+   "ov": [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 1 4/26"
+  },
+  {
+   "n": 5,
+   "kind": "card",
+   "id": "P15_A",
+   "tone": null,
+   "who": "Начальник сборщиков, начальник сборщиков",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": "Некоторые торговцы месяцами не выплачивают пошлины. Разрешите удерживать их вьючных животных до уплаты долга?",
+   "wallet": 40,
+   "ov": [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 1 5/26"
+  },
+  {
+   "n": 6,
+   "kind": "card",
+   "id": "P12_A",
+   "tone": null,
+   "who": "Посланник Антипы, посланник Ирода Антипы",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": "Писец Нафан бежал из Галилеи в Кесарию. Наш правитель считает, что он похитил казённые деньги. Согласитесь передать нам Нафана?",
+   "wallet": 40,
+   "ov": [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card pl",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 1 6/26"
+  },
+  {
+   "n": 7,
+   "kind": "card",
+   "id": "P07_A",
+   "tone": null,
+   "who": "Казначей, казначей",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": "В последних платежах казне много серебряных монет, которые весят меньше обычного. Их принимали у менялы Криспа. Разрешите проверить его крупные операции?",
+   "wallet": 40,
+   "ov": [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 1 7/26"
+  },
+  {
+   "n": 8,
+   "kind": "letter",
+   "id": "F01",
+   "tone": null,
+   "who": null,
+   "portrait": null,
+   "text": [
+    "Милый, Ливия сегодня снова долго сидела у окна. Спросила, видно ли оттуда дорогу, по которой ты вернёшься домой. Ей всё ещё нездоровится, но она улыбается, когда я рассказываю о тебе. Береги себя. Мы обе тебя ждём"
+   ],
+   "wallet": 40,
+   "ov": [
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 1 8/26"
+  },
+  {
+   "n": 9,
+   "kind": "card",
+   "id": "P13_A",
+   "tone": null,
+   "who": "Малх, ювелир",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": "Я изготовил для вас золотой перстень с орлом. Это знак уважения, не более. Примите его?",
+   "wallet": 40,
+   "ov": [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 1 9/26"
+  },
+  {
+   "n": 10,
+   "kind": "card",
+   "id": "P06_A",
+   "tone": null,
+   "who": "Землемер, землемер",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": "Новая дорога к Кесарии сократит путь повозок почти на половину дня. Но придётся вырубить часть старой оливковой рощи Матфия. Одобрите этот маршрут?",
+   "wallet": 100,
+   "ov": [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 1 10/26"
+  },
+  {
+   "n": 11,
+   "kind": "card",
+   "id": "P02_A",
+   "tone": null,
+   "who": "Смотритель гавани, смотритель гавани",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": "Ночной шторм повредил западный причал. Крупные суда больше не могут у него разгружаться. Выделите деньги на срочный ремонт?",
+   "wallet": 100,
+   "ov": [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 1 11/26"
+  },
+  {
+   "n": 12,
+   "kind": "card",
+   "id": "P14_A",
+   "tone": null,
+   "who": "Писарь, писарь",
+   "portrait": "formats/game/assets/pisec.webp",
+   "text": "Ремесленники у дороги к гавани должны временно перенести мастерские для ремонта. Распоряжение составлено по-гречески, но не все понимают язык. Поручите мне подготовить также объяснение по-арамейски?",
+   "wallet": 100,
+   "ov": [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 1 12/26"
+  },
+  {
+   "n": 13,
+   "kind": "card",
+   "id": "P11_B",
+   "tone": null,
+   "who": "Руф, архитектор",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": "При работах над водоразбором южного квартала мы нашли старую пригодную цистерну. Если восстановить её, расходы будут значительно меньше. Изменим проект?",
+   "wallet": 100,
+   "ov": [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 1 13/26"
+  },
+  {
+   "n": 14,
+   "kind": "card",
+   "id": "P01_B",
+   "tone": null,
+   "who": "Иаков, торговец зерном",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": "С тех пор как вы отдали все поставки зерна гарнизону Деметрию, мой склад пустует. Позволите другим купцам снова участвовать в поставках?",
+   "wallet": 100,
+   "ov": [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 1 14/26"
+  },
+  {
+   "n": 15,
+   "kind": "card",
+   "id": "P10_B",
+   "tone": null,
+   "who": "Казначей, казначей",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": "Вы освободили селение у Дора от сборов после неурожая. Теперь два соседних селения просят такого же послабления. Проверим их положение, прежде чем решать вопрос?",
+   "wallet": 100,
+   "ov": [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 1 15/26"
+  },
+  {
+   "n": 16,
+   "kind": "card",
+   "id": "P05_B",
+   "tone": null,
+   "who": "Прораб, прораб",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": "После вашего разрешения иудеям не работать в субботу ремонт дороги к гавани замедлился. Другие работники готовы выходить в этот день за дополнительную плату. Одобрите расходы?",
+   "wallet": 100,
+   "ov": [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 1 16/26"
+  },
+  {
+   "n": 17,
+   "kind": "card",
+   "id": "P09_A",
+   "tone": null,
+   "who": "Корнелий, аристократ",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": "Кесарии нужна новая статуя императора Тиберия. Моя семья оплатит половину стоимости. Казна покроет остальное?",
+   "wallet": 100,
+   "ov": [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 1 17/26"
+  },
+  {
+   "n": 18,
+   "kind": "card",
+   "id": "P08_A",
+   "tone": null,
+   "who": "Авл, римский аристократ",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": "Мой сын Луций прибыл из Рима. Я хочу, чтобы он начал достойную службу. Назначите его начальником городских ворот?",
+   "wallet": 100,
+   "ov": [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 1 18/26"
+  },
+  {
+   "n": 19,
+   "kind": "card",
+   "id": "P03_A",
+   "tone": null,
+   "who": "Антигон, владелец красильни",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": "Мои ткани хорошо продаются за морем. Я хочу расширить пурпурную мастерскую у берега и нанять ещё работников. Предоставите мне соседний участок?",
+   "wallet": 100,
+   "ov": [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 1 19/26"
+  },
+  {
+   "n": 20,
+   "kind": "letter",
+   "id": "F02",
+   "tone": null,
+   "who": null,
+   "portrait": null,
+   "text": [
+    "Любимый, к Ливии приходил лекарь из Кесарии. Он пробовал помочь, но пока ей не лучше. Сегодня она сама попросила меня причесать ей волосы, как в день твоего отъезда. Я попробую найти другого лекаря. Ты только не теряй надежды, хорошо?"
+   ],
+   "wallet": 100,
+   "ov": [
+    "scroll-in-window 30",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 1 20/26"
+  },
+  {
+   "n": 21,
+   "kind": "card",
+   "id": "P04_A",
+   "tone": null,
+   "who": "Филон, руководитель театральной труппы",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": "Мы привезли комедию о ленивом чиновнике, который берёт плату даже за воздух. Зрители в других городах смеялись до слёз. Разрешите поставить её в театре Кесарии?",
+   "wallet": 100,
+   "ov": [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 1 21/26"
+  },
+  {
+   "n": 22,
+   "kind": "card",
+   "id": "P15_B",
+   "tone": null,
+   "who": "Начальник сборщиков, начальник сборщиков",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": "По вашему распоряжению мы удержали у должников семнадцать ослов. Хозяева платить пока не собираются, а животных надо кормить. Выделите средства на корм?",
+   "wallet": 100,
+   "ov": [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 1 22/26"
+  },
+  {
+   "n": 23,
+   "kind": "card",
+   "id": "P12_B",
+   "tone": null,
+   "who": "Нафан, писец",
+   "portrait": "formats/game/assets/pisec.webp",
+   "text": "Вы согласились выдать меня людям Антипы за пропажу денег. Но я ушёл после того, как отказался подписать ложный отчёт. Позволите сначала представить вам записи?",
+   "wallet": 100,
+   "ov": [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 1 23/26"
+  },
+  {
+   "n": 24,
+   "kind": "card",
+   "id": "P07_B",
+   "tone": null,
+   "who": "Крисп, меняла",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": "После начала вашей проверки серебра я сам нашёл поставщика лёгких монет. Если открою его имя, он откажется вернуть мои деньги. Разрешите мне обменять подозрительные монеты на полноценные до окончания проверки?",
+   "wallet": 100,
+   "ov": [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 1 24/26"
+  },
+  {
+   "n": 25,
+   "kind": "card",
+   "id": "P13_B",
+   "tone": null,
+   "who": "Малх, ювелир",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": "Надеюсь, вам понравился золотой перстень с орлом. Моего брата обвиняют в сокрытии доходов. Распорядитесь прекратить разбирательство?",
+   "wallet": 100,
+   "ov": [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 1 25/26"
+  },
+  {
+   "n": 26,
+   "kind": "card",
+   "id": "P06_B",
+   "tone": null,
+   "who": "Матфий, владелец рощи",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": "Вы одобрили дорогу через мою оливковую рощу. Эти деревья посадил ещё мой отец. Выплатите мне возмещение до начала работ?",
+   "wallet": 100,
+   "ov": [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 1 26/26"
+  },
+  {
+   "n": 27,
+   "kind": "ledger",
+   "id": "ledger1",
+   "tone": null,
+   "who": null,
+   "portrait": null,
+   "text": null,
+   "wallet": 200,
+   "ov": [
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 1 26/26"
+  },
+  {
+   "n": 28,
+   "kind": "card",
+   "id": "P02_B",
+   "tone": null,
+   "who": "Плотник, корабельный плотник",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": "На западном причале, который вы велели восстановить, обнаружилось повреждение под настилом. Быстрый ремонт не выдержит следующего шторма. Согласны оплатить укрепление основания?",
+   "wallet": 152,
+   "ov": [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 2 1/28"
+  },
+  {
+   "n": 29,
+   "kind": "card",
+   "id": "P14_B",
+   "tone": null,
+   "who": "Представитель ремесленников, представитель ремесленников",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": "Вы велели объяснить переселение мастерских ещё и по-арамейски. Теперь мы поняли, что речь лишь о времени ремонта. Позволите нам вместе выбрать временное место?",
+   "wallet": 152,
+   "ov": [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 2 2/28"
+  },
+  {
+   "n": 30,
+   "kind": "doc",
+   "id": "demotion",
+   "tone": "name",
+   "who": null,
+   "portrait": null,
+   "text": [
+    {
+     "by": null,
+     "text": "В связи с чрезмерным ужесточением городских распоряжений полномочия заместителя отзываются. Назначение — начальником городских ворот."
+    },
+    {
+     "by": null,
+     "text": "Луций остаётся начальником другого участка ворот."
+    }
+   ],
+   "wallet": 152,
+   "ov": [
+    "clipX spc paper name",
+    "out-of-card ct",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 2 3/28"
+  },
+  {
+   "n": 31,
+   "kind": "ledger",
+   "id": "ledger2",
+   "tone": null,
+   "who": null,
+   "portrait": null,
+   "text": null,
+   "wallet": 252,
+   "ov": [
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 2 3/28"
+  },
+  {
+   "n": 32,
+   "kind": "doc",
+   "id": "P05_E1",
+   "tone": null,
+   "who": "Прораб, прораб",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": [
+    {
+     "by": null,
+     "text": "Работы на дороге к гавани продолжаются. У каждого есть возможность соблюдать свой день отдыха, а субботнюю смену мы закрываем добровольцами"
+    }
+   ],
+   "wallet": 212,
+   "ov": [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 3 0/0"
+  },
+  {
+   "n": 33,
+   "kind": "card",
+   "id": "G02_A",
+   "tone": null,
+   "who": "Секст, гонец",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": "Я везу распоряжение на получение казённой повозки. Печать треснула в дороге, а стражник не хочет пропускать меня к складам. Позволите пройти под сопровождением?",
+   "wallet": 212,
+   "ov": [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 3 0/0"
+  },
+  {
+   "n": 34,
+   "kind": "card",
+   "id": "G01_A",
+   "tone": null,
+   "who": "Рахиль, повитуха",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": "Мне нужно к женщине, которая рожает в доме рядом с гончарной мастерской. Ворота уже закрыты, но сосед пришёл за мной. Пропустите меня?",
+   "wallet": 212,
+   "ov": [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 3 0/0"
+  },
+  {
+   "n": 35,
+   "kind": "letter",
+   "id": "F03",
+   "tone": null,
+   "who": null,
+   "portrait": null,
+   "text": [
+    "Милый, мы узнали о лекаре в Риме, который, говорят, помогал детям с таким же недугом, как у Ливии. Никто ничего не обещает, но это пока наша лучшая надежда. За дорогу морем, жильё и лечение придётся заплатить больше, чем у нас есть. Я отложила всё, что смогла. Пожалуйста, не забывай и о себе"
+   ],
+   "wallet": 212,
+   "ov": [
+    "scroll-in-window 74",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 3 0/0"
+  },
+  {
+   "n": 36,
+   "kind": "card",
+   "id": "G01_B",
+   "tone": null,
+   "who": "Стражник, городской стражник",
+   "portrait": "formats/game/assets/ag_guard.webp",
+   "text": "Рахиль, которую вы пропустили к роженице у гончарной мастерской, просит впустить ещё и помощницу. Сосед подтверждает, что она нужна. Разрешите пройти после обычного досмотра?",
+   "wallet": 212,
+   "ov": [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 3 0/0"
+  },
+  {
+   "n": 37,
+   "kind": "card",
+   "id": "G02_B",
+   "tone": null,
+   "who": "Стражник, городской стражник",
+   "portrait": "formats/game/assets/ag_guard.webp",
+   "text": "Секст, которого вы пропустили к складам под сопровождением, показал письмо смотрителю. Тот говорит, что такое же распоряжение уже приносили дважды. Оставим гонца под надзором до проверки?",
+   "wallet": 212,
+   "ov": [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 3 0/0"
+  },
+  {
+   "n": 38,
+   "kind": "doc",
+   "id": "G01_E2",
+   "tone": null,
+   "who": "Рахиль, повитуха",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": [
+    {
+     "by": null,
+     "text": "Спасибо, что помогли мне добраться до роженицы у гончарной мастерской. Мать и младенец сейчас в порядке"
+    }
+   ],
+   "wallet": 212,
+   "ov": [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 3 0/0"
+  },
+  {
+   "n": 39,
+   "kind": "card",
+   "id": "R01",
+   "tone": null,
+   "who": "Феликс, личный гонец",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": "Господин, я должен признаться. Когда вёз письмо вашей жены о Ливии и лекаре в Риме, я развязал шнур и прочёл его. Не имел права этого делать. Простите меня",
+   "wallet": 212,
+   "ov": [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 3 0/0"
+  },
+  {
+   "n": 40,
+   "kind": "card",
+   "id": "G04_A",
+   "tone": null,
+   "who": "Иуда, родственник умершего",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": "Мы несём моего отца к месту погребения за городом. У южных ворот скопилась огромная очередь паломников. Позволите нашей процессии пройти первой?",
+   "wallet": 212,
+   "ov": [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 3 0/0"
+  },
+  {
+   "n": 41,
+   "kind": "letter",
+   "id": "F04",
+   "tone": null,
+   "who": null,
+   "portrait": null,
+   "text": [
+    "Любимый, до меня дошла весть, что тебя отстранили от прежней должности. Я переживаю за тебя и думаю, как теперь нам собрать деньги на дорогу Ливии. Но мы найдём выход. Не стыдись возвращаться домой — нам нужен ты, а не твоя должность. С Божьей помощью справимся вместе"
+   ],
+   "wallet": 212,
+   "ov": [
+    "scroll-in-window 52",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 3 0/0"
+  },
+  {
+   "n": 42,
+   "kind": "doc",
+   "id": "P06_E1",
+   "tone": null,
+   "who": "Матфий, владелец рощи",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": [
+    {
+     "by": null,
+     "text": "За землю под дорогу я получил обещанное возмещение. Посажу новые деревья на другом участке. Надеюсь, дети увидят их взрослыми"
+    }
+   ],
+   "wallet": 212,
+   "ov": [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 3 0/0"
+  },
+  {
+   "n": 43,
+   "kind": "doc",
+   "id": "P02_E2",
+   "tone": null,
+   "who": "Смотритель гавани, смотритель гавани",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": [
+    {
+     "by": null,
+     "text": "После полного укрепления западного причала суда вернулись. Наконец-то грузчики снова получают работу"
+    }
+   ],
+   "wallet": 212,
+   "ov": [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 3 0/0"
+  },
+  {
+   "n": 44,
+   "kind": "doc",
+   "id": "R02_FORGIVE",
+   "tone": null,
+   "who": "Феликс, личный гонец",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": [
+    {
+     "by": null,
+     "text": "Спасибо, что простили меня за письмо о Ливии. В дороге я слышал от человека из Галилеи о некоем Иисусе. Говорят, в Капернауме Он исцелил слугу сотника одним словом, даже не заходя в его дом. Я не знаю, что об этом думать, но, когда услышал, сразу вспомнил вашу дочь"
+    }
+   ],
+   "wallet": 212,
+   "ov": [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 3 0/0"
+  },
+  {
+   "n": 45,
+   "kind": "card",
+   "id": "G04_B",
+   "tone": null,
+   "who": "Паломник, паломник",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": "Вы пропустили погребальную процессию семьи Иуды через южные ворота без очереди. Мы понимаем причину, но некоторые люди требуют теперь пропустить и их. Поручите стражнику объяснить, почему было сделано исключение?",
+   "wallet": 212,
+   "ov": [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 3 0/0"
+  },
+  {
+   "n": 46,
+   "kind": "doc",
+   "id": "P14_E2",
+   "tone": null,
+   "who": "Ремесленник, ремесленник",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": [
+    {
+     "by": null,
+     "text": "Мы сами выбрали временное место для мастерских. Теперь дорога ремонтируется, а мы не потеряли клиентов"
+    }
+   ],
+   "wallet": 212,
+   "ov": [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 3 0/0"
+  },
+  {
+   "n": 47,
+   "kind": "card",
+   "id": "G02_D",
+   "tone": null,
+   "who": "Писарь, писарь",
+   "portrait": "formats/game/assets/pisec.webp",
+   "text": "Письмо Секста о повозке оказалось подлинным, а два прежних распоряжения — поддельными. По словам смотрителя, Секст мог стать жертвой чужого обмана. Позволите ему завершить поручение под надзором?",
+   "wallet": 212,
+   "ov": [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 3 0/0"
+  },
+  {
+   "n": 48,
+   "kind": "doc",
+   "id": "G04_E2",
+   "tone": null,
+   "who": "Иуда, родственник умершего",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": [
+    {
+     "by": null,
+     "text": "Спасибо, что помогли вынести отца через южные ворота. Для нашей семьи это значило очень много"
+    }
+   ],
+   "wallet": 212,
+   "ov": [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 3 0/0"
+  },
+  {
+   "n": 49,
+   "kind": "card",
+   "id": "G03_A",
+   "tone": null,
+   "who": "Клеон, молодой путник",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": "Я работаю в доме купца Лисия. Его управляющий обжёг мне руку и грозится сделать это снова. Пропустите меня за ворота, чтобы я мог добраться до дяди?",
+   "wallet": 212,
+   "ov": [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 3 0/0"
+  },
+  {
+   "n": 50,
+   "kind": "card",
+   "id": "G05_A",
+   "tone": null,
+   "who": "Марта, торговка птицей",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": "Мой белый гусь выскочил из клетки и забрался под повозку прямо у северных ворот. Если её сдвинут, он пострадает. Остановите проход ненадолго?",
+   "wallet": 212,
+   "ov": [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 3 0/0"
+  },
+  {
+   "n": 51,
+   "kind": "doc",
+   "id": "G02_E4",
+   "tone": null,
+   "who": "Секст, гонец",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": [
+    {
+     "by": null,
+     "text": "Благодарю, что дали мне закончить поручение о повозке после проверки. Пусть теперь разберутся с людьми, которые подделали письма"
+    }
+   ],
+   "wallet": 212,
+   "ov": [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 3 0/0"
+  },
+  {
+   "n": 52,
+   "kind": "letter",
+   "id": "F05",
+   "tone": null,
+   "who": null,
+   "portrait": null,
+   "text": [
+    "Милый, соседка рассказала мне о человеке по имени Иисус. Говорят, в Капернауме Он исцелил слугу одного сотника. Я всё думаю о нашей Ливии. Не знаю, правда ли всё, что говорят, но если есть хоть какая-то надежда, может быть, нам стоит узнать, где Его найти? Я больше всего хочу снова увидеть нашу девочку здоровой"
+   ],
+   "wallet": 212,
+   "ov": [
+    "scroll-in-window 74",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 3 0/0"
+  },
+  {
+   "n": 53,
+   "kind": "card",
+   "id": "G05_B",
+   "tone": null,
+   "who": "Стражник, городской стражник",
+   "portrait": "formats/game/assets/ag_guard.webp",
+   "text": "Пока мы держали северные ворота закрытыми для прохода из-за гуся Марты, он забрался в корзину торговца рыбой. Тот не хочет выпускать его без возмещения за испорченную рыбу. Разрешите отвести обоих в сторону и возобновить проход?",
+   "wallet": 212,
+   "ov": [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 3 0/0"
+  },
+  {
+   "n": 54,
+   "kind": "doc",
+   "id": "service55",
+   "tone": null,
+   "who": null,
+   "portrait": null,
+   "text": [
+    {
+     "by": null,
+     "text": "Дежурство окончено. Следующие вести принесут вестовые."
+    }
+   ],
+   "wallet": 212,
+   "ov": [
+    "clipX spc paper ",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 3 0/0"
+  },
+  {
+   "n": 55,
+   "kind": "doc",
+   "id": "G05_E2",
+   "tone": null,
+   "who": "Марта, торговка птицей",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": [
+    {
+     "by": null,
+     "text": "Мы отошли от северных ворот и договорились с торговцем рыбой. Гусь вернулся в клетку. Кажется, он не любит путешествия"
+    }
+   ],
+   "wallet": 212,
+   "ov": [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 3 0/0"
+  },
+  {
+   "n": 56,
+   "kind": "card",
+   "id": "G03_B",
+   "tone": null,
+   "who": "Управляющий Лисия, управляющий",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": "Через ваши ворота ушёл Клеон, раб моего господина, с ожогом на руке. Я требую отправить за ним стражников. Выполните моё требование?",
+   "wallet": 212,
+   "ov": [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 3 0/0"
+  },
+  {
+   "n": 57,
+   "kind": "doc",
+   "id": "service58",
+   "tone": null,
+   "who": null,
+   "portrait": null,
+   "text": [
+    {
+     "by": null,
+     "text": "Дежурство окончено. Следующие вести принесут вестовые."
+    }
+   ],
+   "wallet": 212,
+   "ov": [
+    "clipX spc paper ",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 3 0/0"
+  },
+  {
+   "n": 58,
+   "kind": "card",
+   "id": "G03_D",
+   "tone": null,
+   "who": "Лисий, купец",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": "Я узнал о жалобе Клеона, которого вы оставили под охраной из-за ожога. Управляющий скрывал от меня, как обращается со слугами. Позволите Клеону дождаться здесь решения старшего чиновника?",
+   "wallet": 212,
+   "ov": [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 3 0/0"
+  },
+  {
+   "n": 59,
+   "kind": "doc",
+   "id": "service60",
+   "tone": null,
+   "who": null,
+   "portrait": null,
+   "text": [
+    {
+     "by": null,
+     "text": "Дежурство окончено. Следующие вести принесут вестовые."
+    }
+   ],
+   "wallet": 212,
+   "ov": [
+    "clipX spc paper ",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 3 0/0"
+  },
+  {
+   "n": 60,
+   "kind": "doc",
+   "id": "service61",
+   "tone": null,
+   "who": null,
+   "portrait": null,
+   "text": [
+    {
+     "by": null,
+     "text": "Дежурство окончено. Следующие вести принесут вестовые."
+    }
+   ],
+   "wallet": 212,
+   "ov": [
+    "clipX spc paper ",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 3 0/0"
+  },
+  {
+   "n": 61,
+   "kind": "doc",
+   "id": "service62",
+   "tone": null,
+   "who": null,
+   "portrait": null,
+   "text": [
+    {
+     "by": null,
+     "text": "Дежурство окончено. Следующие вести принесут вестовые."
+    }
+   ],
+   "wallet": 212,
+   "ov": [
+    "clipX spc paper ",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 3 0/0"
+  },
+  {
+   "n": 62,
+   "kind": "doc",
+   "id": "service63",
+   "tone": null,
+   "who": null,
+   "portrait": null,
+   "text": [
+    {
+     "by": null,
+     "text": "Дежурство окончено. Следующие вести принесут вестовые."
+    }
+   ],
+   "wallet": 212,
+   "ov": [
+    "clipX spc paper ",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 3 0/0"
+  },
+  {
+   "n": 63,
+   "kind": "doc",
+   "id": "G03_E3",
+   "tone": null,
+   "who": "Лисий, купец",
+   "portrait": "formats/game/assets/narod.webp",
+   "text": [
+    {
+     "by": null,
+     "text": "Пока старший разбирает дело Клеона, я отстранил управляющего от работы со слугами. Спасибо, что не оставили жалобу без внимания"
+    }
+   ],
+   "wallet": 212,
+   "ov": [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 3 0/0"
+  },
+  {
+   "n": 64,
+   "kind": "ledger",
+   "id": "ledger3",
+   "tone": null,
+   "who": null,
+   "portrait": null,
+   "text": null,
+   "wallet": 252,
+   "ov": [
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 3 0/0"
+  },
+  {
+   "n": 65,
+   "kind": "finale",
+   "id": "final",
+   "tone": null,
+   "who": null,
+   "portrait": null,
+   "text": [
+    "Смена у ворот окончена. В кошельке 208 из 245 денариев. На дорогу Ливии в Рим ещё предстоит накопить."
+   ],
+   "wallet": 208,
+   "ov": [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ],
+   "hud": "Кесария · месяц 3 0/0"
+  }
+ ],
+ "ledgers": [
+  {
+   "month": 1,
+   "budget": 184,
+   "purse": 200,
+   "rome": null,
+   "items": [
+    [
+     "bread",
+     10
+    ],
+    [
+     "fuel",
+     14
+    ],
+    [
+     "physician",
+     8
+    ]
+   ],
+   "salary": 100
+  },
+  {
+   "month": 2,
+   "budget": 236,
+   "purse": 252,
+   "rome": null,
+   "items": [
+    [
+     "bread",
+     10
+    ],
+    [
+     "fuel",
+     6
+    ],
+    [
+     "physician",
+     8
+    ]
+   ],
+   "salary": 100
+  },
+  {
+   "month": 3,
+   "budget": 236,
+   "purse": 252,
+   "rome": {
+    "label": "Дорога Ливии в Рим",
+    "target": 245
+   },
+   "items": [
+    [
+     "bread",
+     10
+    ],
+    [
+     "fuel",
+     10
+    ],
+    [
+     "physician",
+     8
+    ]
+   ],
+   "salary": 40
+  }
+ ],
+ "errs": [],
+ "overlaps": [
+  [
+   0,
+   "doc",
+   "intro",
+   [
+    "clipX spc paper name",
+    "out-of-card ct",
+    "out-of-card band"
+   ]
+  ],
+  [
+   1,
+   "card",
+   "P01_A",
+   [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ]
+  ],
+  [
+   2,
+   "card",
+   "P10_A",
+   [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ]
+  ],
+  [
+   3,
+   "card",
+   "P05_A",
+   [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ]
+  ],
+  [
+   4,
+   "card",
+   "P11_A",
+   [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ]
+  ],
+  [
+   5,
+   "card",
+   "P15_A",
+   [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ]
+  ],
+  [
+   6,
+   "card",
+   "P12_A",
+   [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card pl",
+    "out-of-card band"
+   ]
+  ],
+  [
+   7,
+   "card",
+   "P07_A",
+   [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ]
+  ],
+  [
+   8,
+   "letter",
+   "F01",
+   [
+    "out-of-card band"
+   ]
+  ],
+  [
+   9,
+   "card",
+   "P13_A",
+   [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ]
+  ],
+  [
+   10,
+   "card",
+   "P06_A",
+   [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ]
+  ],
+  [
+   11,
+   "card",
+   "P02_A",
+   [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ]
+  ],
+  [
+   12,
+   "card",
+   "P14_A",
+   [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ]
+  ],
+  [
+   13,
+   "card",
+   "P11_B",
+   [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ]
+  ],
+  [
+   14,
+   "card",
+   "P01_B",
+   [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ]
+  ],
+  [
+   15,
+   "card",
+   "P10_B",
+   [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ]
+  ],
+  [
+   16,
+   "card",
+   "P05_B",
+   [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ]
+  ],
+  [
+   17,
+   "card",
+   "P09_A",
+   [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ]
+  ],
+  [
+   18,
+   "card",
+   "P08_A",
+   [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ]
+  ],
+  [
+   19,
+   "card",
+   "P03_A",
+   [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ]
+  ],
+  [
+   20,
+   "letter",
+   "F02",
+   [
+    "scroll-in-window 30",
+    "out-of-card band"
+   ]
+  ],
+  [
+   21,
+   "card",
+   "P04_A",
+   [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ]
+  ],
+  [
+   22,
+   "card",
+   "P15_B",
+   [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ]
+  ],
+  [
+   23,
+   "card",
+   "P12_B",
+   [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ]
+  ],
+  [
+   24,
+   "card",
+   "P07_B",
+   [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ]
+  ],
+  [
+   25,
+   "card",
+   "P13_B",
+   [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ]
+  ],
+  [
+   26,
+   "card",
+   "P06_B",
+   [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ]
+  ],
+  [
+   27,
+   "ledger",
+   "ledger1",
+   [
+    "out-of-card band"
+   ]
+  ],
+  [
+   28,
+   "card",
+   "P02_B",
+   [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ]
+  ],
+  [
+   29,
+   "card",
+   "P14_B",
+   [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ]
+  ],
+  [
+   30,
+   "doc",
+   "demotion",
+   [
+    "clipX spc paper name",
+    "out-of-card ct",
+    "out-of-card band"
+   ]
+  ],
+  [
+   31,
+   "ledger",
+   "ledger2",
+   [
+    "out-of-card band"
+   ]
+  ],
+  [
+   32,
+   "doc",
+   "P05_E1",
+   [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ]
+  ],
+  [
+   33,
+   "card",
+   "G02_A",
+   [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ]
+  ],
+  [
+   34,
+   "card",
+   "G01_A",
+   [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ]
+  ],
+  [
+   35,
+   "letter",
+   "F03",
+   [
+    "scroll-in-window 74",
+    "out-of-card band"
+   ]
+  ],
+  [
+   36,
+   "card",
+   "G01_B",
+   [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ]
+  ],
+  [
+   37,
+   "card",
+   "G02_B",
+   [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ]
+  ],
+  [
+   38,
+   "doc",
+   "G01_E2",
+   [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ]
+  ],
+  [
+   39,
+   "card",
+   "R01",
+   [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ]
+  ],
+  [
+   40,
+   "card",
+   "G04_A",
+   [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ]
+  ],
+  [
+   41,
+   "letter",
+   "F04",
+   [
+    "scroll-in-window 52",
+    "out-of-card band"
+   ]
+  ],
+  [
+   42,
+   "doc",
+   "P06_E1",
+   [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ]
+  ],
+  [
+   43,
+   "doc",
+   "P02_E2",
+   [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ]
+  ],
+  [
+   44,
+   "doc",
+   "R02_FORGIVE",
+   [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ]
+  ],
+  [
+   45,
+   "card",
+   "G04_B",
+   [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ]
+  ],
+  [
+   46,
+   "doc",
+   "P14_E2",
+   [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ]
+  ],
+  [
+   47,
+   "card",
+   "G02_D",
+   [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ]
+  ],
+  [
+   48,
+   "doc",
+   "G04_E2",
+   [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ]
+  ],
+  [
+   49,
+   "card",
+   "G03_A",
+   [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ]
+  ],
+  [
+   50,
+   "card",
+   "G05_A",
+   [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ]
+  ],
+  [
+   51,
+   "doc",
+   "G02_E4",
+   [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ]
+  ],
+  [
+   52,
+   "letter",
+   "F05",
+   [
+    "scroll-in-window 74",
+    "out-of-card band"
+   ]
+  ],
+  [
+   53,
+   "card",
+   "G05_B",
+   [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ]
+  ],
+  [
+   54,
+   "doc",
+   "service55",
+   [
+    "clipX spc paper ",
+    "out-of-card band"
+   ]
+  ],
+  [
+   55,
+   "doc",
+   "G05_E2",
+   [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ]
+  ],
+  [
+   56,
+   "card",
+   "G03_B",
+   [
+    "hint-over-desk 18px",
+    "clipX spc",
+    "out-of-card band"
+   ]
+  ],
+  [
+   57,
+   "doc",
+   "service58",
+   [
+    "clipX spc paper ",
+    "out-of-card band"
+   ]
+  ],
+  [
+   58,
+   "card",
+   "G03_D",
+   [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ]
+  ],
+  [
+   59,
+   "doc",
+   "service60",
+   [
+    "clipX spc paper ",
+    "out-of-card band"
+   ]
+  ],
+  [
+   60,
+   "doc",
+   "service61",
+   [
+    "clipX spc paper ",
+    "out-of-card band"
+   ]
+  ],
+  [
+   61,
+   "doc",
+   "service62",
+   [
+    "clipX spc paper ",
+    "out-of-card band"
+   ]
+  ],
+  [
+   62,
+   "doc",
+   "service63",
+   [
+    "clipX spc paper ",
+    "out-of-card band"
+   ]
+  ],
+  [
+   63,
+   "doc",
+   "G03_E3",
+   [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ]
+  ],
+  [
+   64,
+   "ledger",
+   "ledger3",
+   [
+    "out-of-card band"
+   ]
+  ],
+  [
+   65,
+   "finale",
+   "final",
+   [
+    "hint-over-desk 18px",
+    "out-of-card band"
+   ]
+  ]
+ ],
+ "final": {
+  "kind": "finale",
+  "input": "finale",
+  "id": "final",
+  "title": "Конец первой части",
+  "lines": [
+   "Смена у ворот окончена. В кошельке 208 из 245 денариев. На дорогу Ливии в Рим ещё предстоит накопить."
+  ],
+  "deck": {
+   "tag": "II",
+   "plate": "Следующая колода · Часть II"
+  },
+  "ending": "gate",
+  "gestures": {
+   "left": {
+    "label": "Заново",
+    "action": "restart"
+   },
+   "right": {
+    "label": "Читать Ин 5",
+    "action": "read",
+    "ref": "JHN.5"
+   },
+   "tap": {
+    "label": "Досье",
+    "action": "open_case"
+   }
+  }
+ },
+ "steps": 65
+}

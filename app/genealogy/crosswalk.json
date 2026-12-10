@@ -1,0 +1,2123 @@
+{
+ "jesus-christ": {
+  "tree": "jesus_905",
+  "ru_app": "Иисус Христос",
+  "ru_tree": "Иисус Христос",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "john-baptist": {
+  "tree": "john_1676",
+  "ru_app": "Иоанн Креститель",
+  "ru_tree": "Иоанн",
+  "conf": "high",
+  "shared_kin": 2
+ },
+ "andrew": {
+  "tree": "andrew_264",
+  "ru_app": "Андрей",
+  "ru_tree": "Андрей",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "peter": {
+  "tree": "peter_2745",
+  "ru_app": "Симон Пётр",
+  "ru_tree": "Петр",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "philip-apostle": {
+  "tree": "philip_2347",
+  "ru_app": "Филипп",
+  "ru_tree": "Филипп",
+  "conf": "low",
+  "shared_kin": 0
+ },
+ "nathanael": {
+  "tree": "nathanael_2158",
+  "ru_app": "Нафанаил",
+  "ru_tree": "Нафанаил",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "nicodemus": {
+  "tree": "nicodemus_2204",
+  "ru_app": "Никодим",
+  "ru_tree": "Никодим",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "judas-iscariot": {
+  "tree": "judas_1760",
+  "ru_app": "Иуда Искариот",
+  "ru_tree": "Иуда",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "thomas": {
+  "tree": "thomas_2851",
+  "ru_app": "Фома",
+  "ru_tree": "Фома",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "martha": {
+  "tree": "martha_1937",
+  "ru_app": "Марфа",
+  "ru_tree": "Марфа",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "mary-bethany": {
+  "tree": "mary_1939",
+  "ru_app": "Мария из Вифании",
+  "ru_tree": "Мария",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "lazarus-bethany": {
+  "tree": "lazarus_1812",
+  "ru_app": "Лазарь из Вифании",
+  "ru_tree": "Лазарь",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "caiaphas": {
+  "tree": "caiaphas_532",
+  "ru_app": "Каиафа",
+  "ru_tree": "Каиафа",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "thaddaeus": {
+  "tree": "judas_1760",
+  "ru_app": "Иуда, не Искариот",
+  "ru_tree": "Иуда",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "annas": {
+  "tree": "annas_269",
+  "ru_app": "Анна",
+  "ru_tree": "Анна",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "malchus": {
+  "tree": "malchus_1916",
+  "ru_app": "Малх",
+  "ru_tree": "Малх",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "pontius-pilate": {
+  "tree": "pilate_2365",
+  "ru_app": "Понтий Пилат",
+  "ru_tree": "Пилат",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "barabbas": {
+  "tree": "barabbas_399",
+  "ru_app": "Варавва",
+  "ru_tree": "Варавва",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "mary-clopas": {
+  "tree": "mary_1940",
+  "ru_app": "Мария Клеопова",
+  "ru_tree": "Мария",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "mary-magdalene": {
+  "tree": "mary_1943",
+  "ru_app": "Мария Магдалина",
+  "ru_tree": "Мария Магдалина",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "joseph-arimathea": {
+  "tree": "joseph_1716",
+  "ru_app": "Иосиф из Аримафеи",
+  "ru_tree": "Иосиф",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "mary-mother-jesus": {
+  "tree": "mary_1938",
+  "ru_app": "Мария, мать Иисуса",
+  "ru_tree": "Мария",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "john-zebedee": {
+  "tree": "john_1677",
+  "ru_app": "Иоанн Зеведеев",
+  "ru_tree": "Иоанн",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "james-zebedee": {
+  "tree": "james_717",
+  "ru_app": "Иаков Зеведеев",
+  "ru_tree": "Иаков",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "moses": {
+  "tree": "moses_2108",
+  "ru_app": "Моисей",
+  "ru_tree": "Моисей",
+  "conf": "high",
+  "shared_kin": 5
+ },
+ "elijah": {
+  "tree": "elijah_1131",
+  "ru_app": "Илия",
+  "ru_tree": "Илия",
+  "conf": "low",
+  "shared_kin": 0
+ },
+ "isaiah": {
+  "tree": "isaiah_617",
+  "ru_app": "Исаия",
+  "ru_tree": "Исаия",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "joseph-husband-mary": {
+  "tree": "joseph_1715",
+  "ru_app": "Иосиф из Назарета",
+  "ru_tree": "Иосиф",
+  "conf": "high",
+  "shared_kin": 3
+ },
+ "jacob-patriarch": {
+  "tree": "israel_682",
+  "ru_app": "Иаков, патриарх",
+  "ru_tree": "Израиль",
+  "conf": "high",
+  "shared_kin": 19
+ },
+ "abraham": {
+  "tree": "abraham_58",
+  "ru_app": "Авраам",
+  "ru_tree": "Авраам",
+  "conf": "high",
+  "shared_kin": 11
+ },
+ "david": {
+  "tree": "david_994",
+  "ru_app": "Давид",
+  "ru_tree": "Давид",
+  "conf": "high",
+  "shared_kin": 27
+ },
+ "solomon": {
+  "tree": "solomon_2762",
+  "ru_app": "Соломон",
+  "ru_tree": "Соломон",
+  "conf": "high",
+  "shared_kin": 5
+ },
+ "simon-father-judas": {
+  "tree": "simon_2750",
+  "ru_app": "Симон, отец Иуды",
+  "ru_tree": "Симон",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "jonah-father-peter": {
+  "tree": "jonas_1687",
+  "ru_app": "Иона, отец Петра",
+  "ru_tree": "Иона",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "zebedee": {
+  "tree": "zebedee_2998",
+  "ru_app": "Зеведей",
+  "ru_tree": "Зеведей",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "clopas": {
+  "tree": "cleophas_950",
+  "ru_app": "Клеопа",
+  "ru_tree": "Клеопа",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "mother-sister": {
+  "tree": "mother_of_aholah_and_aholibah_2109",
+  "ru_app": "Сестра матери Иисуса",
+  "ru_tree": "Мать Оголы и Оголивы",
+  "conf": "low",
+  "shared_kin": 0
+ },
+ "man-born-blind": {
+  "tree": "man_of_great_stature_1924",
+  "ru_app": "Слепорождённый",
+  "ru_tree": "рослый человек",
+  "conf": "low",
+  "shared_kin": 0
+ },
+ "malchus-relative": {
+  "tree": "malchus_1916",
+  "ru_app": "Родственник Малха",
+  "ru_tree": "Малх",
+  "conf": "low",
+  "shared_kin": 0
+ },
+ "jesus-brothers": {
+  "tree": "jesus_905",
+  "ru_app": "Братья Иисуса",
+  "ru_tree": "Иисус Христос",
+  "conf": "low",
+  "shared_kin": 0
+ },
+ "james-brother-jesus": {
+  "tree": "james_719",
+  "ru_app": "Иаков, брат Иисуса",
+  "ru_tree": "Иаков",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "joses-brother-jesus": {
+  "tree": "joses_1721",
+  "ru_app": "Иосий, брат Иисуса",
+  "ru_tree": "Иосий",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "simon-brother-jesus": {
+  "tree": "simon_2747",
+  "ru_app": "Симон, брат Иисуса",
+  "ru_tree": "Симон",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "jude-brother-jesus": {
+  "tree": "jude_1756",
+  "ru_app": "Иуда, брат Иисуса",
+  "ru_tree": "Иуда",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "herod-antipas": {
+  "tree": "herod_1505",
+  "ru_app": "Ирод Антипа",
+  "ru_tree": "Ирод",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "simeon-temple": {
+  "tree": "simeon_2742",
+  "ru_app": "Симеон",
+  "ru_tree": "Симеон",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "anna-prophetess": {
+  "tree": "anna_268",
+  "ru_app": "Анна-пророчица",
+  "ru_tree": "Анна",
+  "conf": "low",
+  "shared_kin": 0
+ },
+ "zechariah-baptist": {
+  "tree": "zacharias_2971",
+  "ru_app": "Захария",
+  "ru_tree": "Захария",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "elizabeth": {
+  "tree": "elisabeth_1152",
+  "ru_app": "Елисавета",
+  "ru_tree": "Елисавета",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "herodias": {
+  "tree": "herodias_1507",
+  "ru_app": "Иродиада",
+  "ru_tree": "Иродиада",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "cornelius": {
+  "tree": "cornelius_956",
+  "ru_app": "Корнилий",
+  "ru_tree": "Корнилий",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "paul-apostle": {
+  "tree": "paul_2479",
+  "ru_app": "Павел",
+  "ru_tree": "Павел",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "herod-agrippa-i": {
+  "tree": "herod_1506",
+  "ru_app": "Ирод Агриппа I",
+  "ru_tree": "Ирод",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "mary-mother-james": {
+  "tree": "mary_1940",
+  "ru_app": "Мария Иаковлева",
+  "ru_tree": "Мария",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "salome-follower": {
+  "tree": "salome_2464",
+  "ru_app": "Саломия",
+  "ru_tree": "Саломия",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "gabriel": {
+  "tree": "gabriel_1261",
+  "ru_app": "Гавриил",
+  "ru_tree": "Гавриил",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "zebedee-wife": {
+  "tree": "zebedee_2998",
+  "ru_app": "Мать сыновей Зеведея",
+  "ru_tree": "Зеведей",
+  "conf": "low",
+  "shared_kin": 0
+ },
+ "jacob-father-joseph": {
+  "tree": "jacob_683",
+  "ru_app": "Иаков, отец Иосифа",
+  "ru_tree": "Иаков",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "amram": {
+  "tree": "amram_242",
+  "ru_app": "Амрам",
+  "ru_tree": "Амрам",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "jochebed": {
+  "tree": "jochebed_1645",
+  "ru_app": "Иохаведа",
+  "ru_tree": "Иохаведа",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "aaron": {
+  "tree": "aaron_1",
+  "ru_app": "Аарон",
+  "ru_tree": "Аарон",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "miriam": {
+  "tree": "miriam_2087",
+  "ru_app": "Мариам",
+  "ru_tree": "Мариам",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "zipporah": {
+  "tree": "zipporah_3095",
+  "ru_app": "Сепфора",
+  "ru_tree": "Сепфора",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "jethro": {
+  "tree": "jethro_2431",
+  "ru_app": "Иофор",
+  "ru_tree": "Иофор",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "gershom-moses": {
+  "tree": "gershom_1302",
+  "ru_app": "Гирсам",
+  "ru_tree": "Гирсон",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "eliezer-moses": {
+  "tree": "eliezer_1114",
+  "ru_app": "Елиезер",
+  "ru_tree": "Елиезер",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "kohath": {
+  "tree": "kohath_1790",
+  "ru_app": "Кааф",
+  "ru_tree": "Кааф",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "korah": {
+  "tree": "korah_1795",
+  "ru_app": "Корей",
+  "ru_tree": "Корей",
+  "conf": "low",
+  "shared_kin": 0
+ },
+ "nadab": {
+  "tree": "nadab_2128",
+  "ru_app": "Надав",
+  "ru_tree": "Надав",
+  "conf": "low",
+  "shared_kin": 0
+ },
+ "abihu": {
+  "tree": "abihu_33",
+  "ru_app": "Авиуд",
+  "ru_tree": "Авиуд",
+  "conf": "low",
+  "shared_kin": 0
+ },
+ "eleazar-aaron": {
+  "tree": "eleazar_1062",
+  "ru_app": "Елеазар",
+  "ru_tree": "Елеазар",
+  "conf": "low",
+  "shared_kin": 0
+ },
+ "ithamar": {
+  "tree": "ithamar_649",
+  "ru_app": "Ифамар",
+  "ru_tree": "Ифамар",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "joshua": {
+  "tree": "joshua_1727",
+  "ru_app": "Иисус Навин",
+  "ru_tree": "Иисус",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "caleb": {
+  "tree": "caleb_537",
+  "ru_app": "Халев",
+  "ru_tree": "Халев",
+  "conf": "low",
+  "shared_kin": 0
+ },
+ "hur": {
+  "tree": "hur_1571",
+  "ru_app": "Ор",
+  "ru_tree": "Ор",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "pharaoh-exodus": {
+  "tree": "pharaoh_2331",
+  "ru_app": "Фараон Исхода",
+  "ru_tree": "фараон",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "pharaoh-daughter-moses": {
+  "tree": "daughter_of_pharaoh_988",
+  "ru_app": "Дочь фараона",
+  "ru_tree": "Дочь фараона",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "elisha": {
+  "tree": "elisha_1153",
+  "ru_app": "Елисей",
+  "ru_tree": "Елисей",
+  "conf": "low",
+  "shared_kin": 0
+ },
+ "obadiah-ahab": {
+  "tree": "obadiah_2215",
+  "ru_app": "Авдий",
+  "ru_tree": "Авдий",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "ahab": {
+  "tree": "ahab_113",
+  "ru_app": "Ахав",
+  "ru_tree": "Ахав",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "jezebel": {
+  "tree": "jezebel_1605",
+  "ru_app": "Иезавель",
+  "ru_tree": "Иезавель",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "ahaziah-israel": {
+  "tree": "ahaziah_120",
+  "ru_app": "Охозия",
+  "ru_tree": "Охозия",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "amoz": {
+  "tree": "amoz_240",
+  "ru_app": "Амос, отец Исаии",
+  "ru_tree": "Амос",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "ahaz": {
+  "tree": "ahaz_118",
+  "ru_app": "Ахаз",
+  "ru_tree": "Ахаз",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "hezekiah": {
+  "tree": "hezekiah_1512",
+  "ru_app": "Езекия",
+  "ru_tree": "Езекия",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "eliakim-hilkiah": {
+  "tree": "eliakim_1084",
+  "ru_app": "Елиаким, сын Хелкии",
+  "ru_tree": "Елиаким",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "shebna": {
+  "tree": "shebna_2577",
+  "ru_app": "Севна",
+  "ru_tree": "Севна",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "terah": {
+  "tree": "terah_2841",
+  "ru_app": "Фарра",
+  "ru_tree": "Фарра",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "nahor-terah": {
+  "tree": "nahor_2143",
+  "ru_app": "Нахор",
+  "ru_tree": "Нахор",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "haran-terah": {
+  "tree": "haran_1407",
+  "ru_app": "Аран",
+  "ru_tree": "Аран",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "sarah": {
+  "tree": "sarah_2473",
+  "ru_app": "Сарра",
+  "ru_tree": "Сарра",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "keturah": {
+  "tree": "keturah_1782",
+  "ru_app": "Хеттура",
+  "ru_tree": "Хеттура",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "hagar": {
+  "tree": "hagar_1348",
+  "ru_app": "Агарь",
+  "ru_tree": "Агарь",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "isaac": {
+  "tree": "isaac_616",
+  "ru_app": "Исаак",
+  "ru_tree": "Исаак",
+  "conf": "high",
+  "shared_kin": 2
+ },
+ "ishmael": {
+  "tree": "ishmael_630",
+  "ru_app": "Измаил",
+  "ru_tree": "Измаил",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "zimran": {
+  "tree": "zimran_3086",
+  "ru_app": "Зимран",
+  "ru_tree": "Зимран",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "jokshan": {
+  "tree": "jokshan_1685",
+  "ru_app": "Иокшан",
+  "ru_tree": "Иокшан",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "medan": {
+  "tree": "medan_1978",
+  "ru_app": "Медан",
+  "ru_tree": "Медан",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "midian": {
+  "tree": "midian_2075",
+  "ru_app": "Мадиам",
+  "ru_tree": "Мадиан",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "ishbak": {
+  "tree": "ishbak_620",
+  "ru_app": "Ишбак",
+  "ru_tree": "Ишбак",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "shuah": {
+  "tree": "shuah_2727",
+  "ru_app": "Шуах",
+  "ru_tree": "Шуах",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "lot": {
+  "tree": "lot_1830",
+  "ru_app": "Лот",
+  "ru_tree": "Лот",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "milcah": {
+  "tree": "milcah_2082",
+  "ru_app": "Милка",
+  "ru_tree": "Милка",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "iscah": {
+  "tree": "iscah_618",
+  "ru_app": "Иска",
+  "ru_tree": "Иска",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "esau": {
+  "tree": "esau_1216",
+  "ru_app": "Исав",
+  "ru_tree": "Исав",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "mamre": {
+  "tree": "mamre_1923",
+  "ru_app": "Мамре",
+  "ru_tree": "Мамре",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "eshcol": {
+  "tree": "eshcol_1218",
+  "ru_app": "Эшкол",
+  "ru_tree": "Эшкол",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "aner": {
+  "tree": "aner_266",
+  "ru_app": "Анер",
+  "ru_tree": "Анер",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "chedorlaomer": {
+  "tree": "chedorlaomer_926",
+  "ru_app": "Кедорлаомер",
+  "ru_tree": "Кедорлаомер",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "melchizedek": {
+  "tree": "melchisedec_1991",
+  "ru_app": "Мелхиседек",
+  "ru_tree": "Мелхиседек",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "abimelech-abraham": {
+  "tree": "abimelech_40",
+  "ru_app": "Авимелех",
+  "ru_tree": "Авимелех",
+  "conf": "low",
+  "shared_kin": 0
+ },
+ "ephron": {
+  "tree": "ephron_1208",
+  "ru_app": "Ефрон",
+  "ru_tree": "Ефрон",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "rebecca": {
+  "tree": "rebekah_2401",
+  "ru_app": "Ревекка",
+  "ru_tree": "Ревекка",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "laban": {
+  "tree": "laban_1803",
+  "ru_app": "Лаван",
+  "ru_tree": "Лаван",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "leah": {
+  "tree": "leah_1813",
+  "ru_app": "Лия",
+  "ru_tree": "Лия",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "rachel": {
+  "tree": "rachel_2386",
+  "ru_app": "Рахиль",
+  "ru_tree": "Рахиль",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "bilhah": {
+  "tree": "bilhah_502",
+  "ru_app": "Валла",
+  "ru_tree": "Валла",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "zilpah": {
+  "tree": "zilpah_3081",
+  "ru_app": "Зелфа",
+  "ru_tree": "Зелфа",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "reuben": {
+  "tree": "reuben_2429",
+  "ru_app": "Рувим",
+  "ru_tree": "Рувим",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "simeon-jacob": {
+  "tree": "simeon_2741",
+  "ru_app": "Симеон, сын Иакова",
+  "ru_tree": "Симеон",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "levi-jacob": {
+  "tree": "levi_1820",
+  "ru_app": "Левий",
+  "ru_tree": "Левий",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "judah-jacob": {
+  "tree": "judah_1751",
+  "ru_app": "Иуда, сын Иакова",
+  "ru_tree": "Иуда",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "issachar": {
+  "tree": "issachar_645",
+  "ru_app": "Иссахар",
+  "ru_tree": "Иссахар",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "zebulun": {
+  "tree": "zebulun_3002",
+  "ru_app": "Завулон",
+  "ru_tree": "Завулон",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "joseph-son-jacob": {
+  "tree": "joseph_1710",
+  "ru_app": "Иосиф, сын Иакова",
+  "ru_tree": "Иосиф",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "benjamin": {
+  "tree": "benjamin_463",
+  "ru_app": "Вениамин",
+  "ru_tree": "Вениамин",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "dan": {
+  "tree": "dan_973",
+  "ru_app": "Дан",
+  "ru_tree": "Дан",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "naphtali": {
+  "tree": "naphtali_2149",
+  "ru_app": "Неффалим",
+  "ru_tree": "Неффалим",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "gad-jacob": {
+  "tree": "gad_1262",
+  "ru_app": "Гад, сын Иакова",
+  "ru_tree": "Гад",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "asher": {
+  "tree": "asher_337",
+  "ru_app": "Асир",
+  "ru_tree": "Асир",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "dinah": {
+  "tree": "dinah_1012",
+  "ru_app": "Дина",
+  "ru_tree": "Дина",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "ephraim": {
+  "tree": "ephraim_1206",
+  "ru_app": "Ефрем",
+  "ru_tree": "Ефрем",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "manasseh": {
+  "tree": "manasseh_1928",
+  "ru_app": "Манассия",
+  "ru_tree": "Манассия",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "pharaoh-joseph": {
+  "tree": "pharaoh_2329",
+  "ru_app": "Фараон при Иосифе",
+  "ru_tree": "фараон",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "jesse": {
+  "tree": "jesse_903",
+  "ru_app": "Иессей",
+  "ru_tree": "Иессей",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "eliab-david": {
+  "tree": "eliab_1075",
+  "ru_app": "Елиав",
+  "ru_tree": "Елиав",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "abinadab-david": {
+  "tree": "abinadab_641",
+  "ru_app": "Аминадав",
+  "ru_tree": "Авинадав",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "shammah-david": {
+  "tree": "shammah_2700",
+  "ru_app": "Самма",
+  "ru_tree": "Самай",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "nethanel-david": {
+  "tree": "nethaneel_2189",
+  "ru_app": "Нафанаил, брат Давида",
+  "ru_tree": "Нафанаил",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "raddai": {
+  "tree": "raddai_2387",
+  "ru_app": "Раддай",
+  "ru_tree": "Раддай",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "ozem": {
+  "tree": "ozem_2260",
+  "ru_app": "Оцем",
+  "ru_tree": "Оцем",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "zeruiah": {
+  "tree": "zeruiah_3055",
+  "ru_app": "Саруия",
+  "ru_tree": "Саруя",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "abigail-david-sister": {
+  "tree": "abigail_26",
+  "ru_app": "Авигея, сестра Давида",
+  "ru_tree": "Авигея",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "abishai": {
+  "tree": "abishai_50",
+  "ru_app": "Авесса",
+  "ru_tree": "Авесса",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "joab": {
+  "tree": "joab_1617",
+  "ru_app": "Иоав",
+  "ru_tree": "Иоав",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "asahel": {
+  "tree": "asahel_320",
+  "ru_app": "Асаил",
+  "ru_tree": "Асаил",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "amasa": {
+  "tree": "amasa_207",
+  "ru_app": "Амесса",
+  "ru_tree": "Амессай",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "bathsheba": {
+  "tree": "bathsheba_416",
+  "ru_app": "Вирсавия",
+  "ru_tree": "Вирсавия",
+  "conf": "high",
+  "shared_kin": 2
+ },
+ "michal": {
+  "tree": "michal_2073",
+  "ru_app": "Мелхола",
+  "ru_tree": "Мелхола",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "abigail-carmel": {
+  "tree": "abigail_26",
+  "ru_app": "Авигея из Кармила",
+  "ru_tree": "Авигея",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "ahinoam-jezreel": {
+  "tree": "ahinoam_153",
+  "ru_app": "Ахиноама",
+  "ru_tree": "Ахиноама",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "maacah-david": {
+  "tree": "maacah_1839",
+  "ru_app": "Мааха",
+  "ru_tree": "Мааха",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "haggith": {
+  "tree": "haggith_1353",
+  "ru_app": "Аггифа",
+  "ru_tree": "Аггифа",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "abital": {
+  "tree": "abital_54",
+  "ru_app": "Авитала",
+  "ru_tree": "Авитала",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "eglah": {
+  "tree": "eglah_1036",
+  "ru_app": "Аглая",
+  "ru_tree": "Эгла",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "amnon": {
+  "tree": "amnon_232",
+  "ru_app": "Амнон",
+  "ru_tree": "Амнон",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "daniel-david": {
+  "tree": "daniel_939",
+  "ru_app": "Далуия",
+  "ru_tree": "Далуиа",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "absalom": {
+  "tree": "absalom_59",
+  "ru_app": "Авессалом",
+  "ru_tree": "Авессалом",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "adonijah": {
+  "tree": "adonijah_97",
+  "ru_app": "Адония",
+  "ru_tree": "Адония",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "shephatiah": {
+  "tree": "shephatiah_2657",
+  "ru_app": "Сафатия",
+  "ru_tree": "Сафатия",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "ithre-am": {
+  "tree": "ithream_655",
+  "ru_app": "Ифреам",
+  "ru_tree": "Иефераам",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "shimea": {
+  "tree": "shammua_2547",
+  "ru_app": "Шима",
+  "ru_tree": "Самус",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "shobab": {
+  "tree": "shobab_2715",
+  "ru_app": "Шовав",
+  "ru_tree": "Совав",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "nathan-son-david": {
+  "tree": "nathan_2152",
+  "ru_app": "Нафан, сын Давида",
+  "ru_tree": "Нафан",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "ibhar": {
+  "tree": "ibhar_1584",
+  "ru_app": "Ивхар",
+  "ru_tree": "Евеар",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "elishama-david": {
+  "tree": "elishua_1163",
+  "ru_app": "Елишама (1 Пар 3:6)",
+  "ru_tree": "Елисуа",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "eliphelet-david": {
+  "tree": "eliphalet_1143",
+  "ru_app": "Елифелет (1 Пар 3:6)",
+  "ru_tree": "Елифалеф",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "nogah": {
+  "tree": "nogah_2213",
+  "ru_app": "Ногаг",
+  "ru_tree": "Ногаг",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "nepheg": {
+  "tree": "nepheg_2179",
+  "ru_app": "Нефег",
+  "ru_tree": "Нафек",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "japhia": {
+  "tree": "japhia_728",
+  "ru_app": "Иафиа",
+  "ru_tree": "Иафиа",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "elishama-david-2": {
+  "tree": "elishua_1163",
+  "ru_app": "Елишама (1 Пар 3:8)",
+  "ru_tree": "Елисуа",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "eliada": {
+  "tree": "eliada_1078",
+  "ru_app": "Елиада",
+  "ru_tree": "Елиада",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "eliphelet-david-2": {
+  "tree": "eliphalet_1143",
+  "ru_app": "Елифелет (1 Пар 3:8)",
+  "ru_tree": "Елифалеф",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "tamar-david": {
+  "tree": "tamar_2822",
+  "ru_app": "Фамарь, дочь Давида",
+  "ru_tree": "Фамарь",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "samuel": {
+  "tree": "samuel_2469",
+  "ru_app": "Самуил",
+  "ru_tree": "Самуил",
+  "conf": "low",
+  "shared_kin": 0
+ },
+ "jonathan": {
+  "tree": "jonathan_1692",
+  "ru_app": "Ионафан",
+  "ru_tree": "Ионафан",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "nathan-prophet": {
+  "tree": "nathan_2153",
+  "ru_app": "Нафан, пророк",
+  "ru_tree": "Нафан",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "gad-prophet": {
+  "tree": "gad_1263",
+  "ru_app": "Гад, пророк",
+  "ru_tree": "Гад",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "hushai": {
+  "tree": "hushai_1577",
+  "ru_app": "Хусий",
+  "ru_tree": "Хусий",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "abiathar": {
+  "tree": "abiathar_20",
+  "ru_app": "Авиафар",
+  "ru_tree": "Авиафар",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "zadok": {
+  "tree": "zadok_2973",
+  "ru_app": "Садок",
+  "ru_tree": "Садок",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "benaiah": {
+  "tree": "benaiah_440",
+  "ru_app": "Ванея",
+  "ru_tree": "Ванея",
+  "conf": "low",
+  "shared_kin": 0
+ },
+ "goliath": {
+  "tree": "goliath_1327",
+  "ru_app": "Голиаф",
+  "ru_tree": "Голиаф",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "saul-king": {
+  "tree": "saul_2478",
+  "ru_app": "Саул",
+  "ru_tree": "Саул",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "shimei": {
+  "tree": "shimei_2684",
+  "ru_app": "Семей",
+  "ru_tree": "Семей",
+  "conf": "low",
+  "shared_kin": 0
+ },
+ "achish": {
+  "tree": "achish_66",
+  "ru_app": "Анхус",
+  "ru_tree": "Анхус",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "uriah": {
+  "tree": "uriah_2898",
+  "ru_app": "Урия Хеттеянин",
+  "ru_tree": "Урия",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "pharaoh-daughter-solomon": {
+  "tree": "daughter_of_pharaoh_989",
+  "ru_app": "Дочь фараона, жена Соломона",
+  "ru_tree": "Дочь фараона",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "rehoboam": {
+  "tree": "rehoboam_2412",
+  "ru_app": "Ровоам",
+  "ru_tree": "Ровоам",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "taphath": {
+  "tree": "taphath_2825",
+  "ru_app": "Тафафь",
+  "ru_tree": "Тафафь",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "basemath-solomon": {
+  "tree": "basmath_415",
+  "ru_app": "Васемафа",
+  "ru_tree": "Васемафа",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "hiram-tyre": {
+  "tree": "huram_1575",
+  "ru_app": "Хирам",
+  "ru_tree": "Хирам–Авия",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "queen-sheba": {
+  "tree": "queen_of_sheba_2379",
+  "ru_app": "Царица Савская",
+  "ru_tree": "царица Савская",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "hadad-edom": {
+  "tree": "hadad_1339",
+  "ru_app": "Адер Идумеянин",
+  "ru_tree": "Адер",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "rezon": {
+  "tree": "rezon_2437",
+  "ru_app": "Разон",
+  "ru_tree": "Разон",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "jeroboam": {
+  "tree": "jeroboam_872",
+  "ru_app": "Иеровоам",
+  "ru_tree": "Иеровоам",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "augustus": {
+  "tree": "augustus_366",
+  "ru_app": "Август",
+  "ru_tree": "Август",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "herod-great": {
+  "tree": "herod_1504",
+  "ru_app": "Ирод Великий",
+  "ru_tree": "Ирод",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "quirinius": {
+  "tree": "cyrenius_967",
+  "ru_app": "Квириний",
+  "ru_tree": "Квириний",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "archelaus": {
+  "tree": "archelaus_291",
+  "ru_app": "Архелай",
+  "ru_tree": "Архелай",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "tiberius": {
+  "tree": "tiberius_2852",
+  "ru_app": "Тиверий",
+  "ru_tree": "Тиверий",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "philip-tetrarch": {
+  "tree": "philip_2346",
+  "ru_app": "Филипп-четвертовластник",
+  "ru_tree": "Филипп",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "lysanias": {
+  "tree": "lysanias_1838",
+  "ru_app": "Лисаний",
+  "ru_tree": "Лисаний",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "matthew-apostle": {
+  "tree": "matthew_1971",
+  "ru_app": "Матфей",
+  "ru_tree": "Левий",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "bartholomew": {
+  "tree": "bartholomew_405",
+  "ru_app": "Варфоломей",
+  "ru_tree": "Варфоломей",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "james-alphaeus": {
+  "tree": "james_718",
+  "ru_app": "Иаков Алфеев",
+  "ru_tree": "Иаков",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "simon-zealot": {
+  "tree": "peter_2745",
+  "ru_app": "Симон Зилот",
+  "ru_tree": "Петр",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "matthias": {
+  "tree": "matthias_1972",
+  "ru_app": "Матфий",
+  "ru_tree": "Матфий",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "joseph-barsabbas": {
+  "tree": "joseph_1716",
+  "ru_app": "Иосиф Варсава",
+  "ru_tree": "Иосиф",
+  "conf": "low",
+  "shared_kin": 0
+ },
+ "joanna": {
+  "tree": "joanna_1629",
+  "ru_app": "Иоанна",
+  "ru_tree": "Иоанна",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "susanna": {
+  "tree": "susanna_2804",
+  "ru_app": "Сусанна",
+  "ru_tree": "Сусанна",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "chuza": {
+  "tree": "chuza_945",
+  "ru_app": "Хуза",
+  "ru_tree": "Хуза",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "jairus": {
+  "tree": "jairus_711",
+  "ru_app": "Иаир",
+  "ru_tree": "Иаир",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "bartimaeus": {
+  "tree": "bartimaeus_406",
+  "ru_app": "Вартимей",
+  "ru_tree": "Вартимей",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "zacchaeus": {
+  "tree": "zacchaeus_2961",
+  "ru_app": "Закхей",
+  "ru_tree": "Закхей",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "simon-cyrene": {
+  "tree": "simon_2749",
+  "ru_app": "Симон Киринеянин",
+  "ru_tree": "Симон",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "stephen": {
+  "tree": "stephen_2802",
+  "ru_app": "Стефан",
+  "ru_tree": "Стефан",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "philip-evangelist": {
+  "tree": "philip_2347",
+  "ru_app": "Филипп-благовестник",
+  "ru_tree": "Филипп",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "barnabas": {
+  "tree": "barnabas_1722",
+  "ru_app": "Варнава",
+  "ru_tree": "Варнава",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "john-mark": {
+  "tree": "mark_1679",
+  "ru_app": "Иоанн Марк",
+  "ru_tree": "Марк",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "silvanus": {
+  "tree": "silas_2740",
+  "ru_app": "Силуан",
+  "ru_tree": "Сила",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "gamaliel": {
+  "tree": "gamaliel_1277",
+  "ru_app": "Гамалиил",
+  "ru_tree": "Гамалиил",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "sapphira": {
+  "tree": "sapphira_2472",
+  "ru_app": "Сапфира",
+  "ru_tree": "Сапфира",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "ananias-acts-5": {
+  "tree": "ananias_258",
+  "ru_app": "Анания, муж Сапфиры",
+  "ru_tree": "Анания",
+  "conf": "low",
+  "shared_kin": 0
+ },
+ "tabitha": {
+  "tree": "dorcas_2810",
+  "ru_app": "Тавифа",
+  "ru_tree": "Тавифа",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "simon-tanner": {
+  "tree": "simon_2753",
+  "ru_app": "Симон-кожевник",
+  "ru_tree": "Симон",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "mary-mother-mark": {
+  "tree": "mary_1941",
+  "ru_app": "Мария, мать Марка",
+  "ru_tree": "Мария",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "rhoda": {
+  "tree": "rhoda_2439",
+  "ru_app": "Рода",
+  "ru_tree": "Рода",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "simon-magus": {
+  "tree": "peter_2745",
+  "ru_app": "Симон из Самарии",
+  "ru_tree": "Петр",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "abner": {
+  "tree": "abner_57",
+  "ru_app": "Авенир",
+  "ru_tree": "Авенир",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "ish-bosheth": {
+  "tree": "ish-bosheth_622",
+  "ru_app": "Иевосфей",
+  "ru_tree": "Иевосфей",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "mephibosheth": {
+  "tree": "mephibosheth_1999",
+  "ru_app": "Мемфивосфей",
+  "ru_tree": "Мемфивосфей",
+  "conf": "low",
+  "shared_kin": 0
+ },
+ "ziba": {
+  "tree": "ziba_3060",
+  "ru_app": "Сива",
+  "ru_tree": "Сива",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "ahithophel": {
+  "tree": "ahithophel_162",
+  "ru_app": "Ахитофел",
+  "ru_tree": "Ахитофел",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "barzillai": {
+  "tree": "barzillai_411",
+  "ru_app": "Верзеллий",
+  "ru_tree": "Верзеллий",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "jether-ishmaelite": {
+  "tree": "jether_907",
+  "ru_app": "Иефер Измаильтянин",
+  "ru_tree": "Иефер",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "talmai-geshur": {
+  "tree": "talmai_2819",
+  "ru_app": "Фалмай",
+  "ru_tree": "Фалмай",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "hanun-ammon": {
+  "tree": "hanun_1404",
+  "ru_app": "Аннон",
+  "ru_tree": "Аннон",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "nabal": {
+  "tree": "nabal_2126",
+  "ru_app": "Навал",
+  "ru_tree": "Навал",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "hiram-artisan": {
+  "tree": "huram_1575",
+  "ru_app": "Хирам, мастер из Тира",
+  "ru_tree": "Хирам–Авия",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "ahijah-shiloh": {
+  "tree": "ahijah_135",
+  "ru_app": "Ахия Силомлянин",
+  "ru_tree": "Ахия",
+  "conf": "low",
+  "shared_kin": 0
+ },
+ "pharaoh-solomon": {
+  "tree": "pharaoh_2332",
+  "ru_app": "Фараон, тесть Соломона",
+  "ru_tree": "фараон",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "elihoreph": {
+  "tree": "elihoreph_1125",
+  "ru_app": "Елихореф",
+  "ru_tree": "Елихореф",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "ahijah-scribe": {
+  "tree": "ahiah_127",
+  "ru_app": "Ахия, писец Соломона",
+  "ru_tree": "Ахия",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "azariah-son-nathan": {
+  "tree": "azariah_374",
+  "ru_app": "Азария, сын Нафана",
+  "ru_tree": "Азария",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "zabud": {
+  "tree": "zabud_2959",
+  "ru_app": "Завуф",
+  "ru_tree": "Завуф",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "ahishar": {
+  "tree": "ahishar_161",
+  "ru_app": "Ахисар",
+  "ru_tree": "Ахисар",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "adoniram": {
+  "tree": "adoniram_102",
+  "ru_app": "Адонирам",
+  "ru_tree": "Адонирам",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "dathan": {
+  "tree": "dathan_982",
+  "ru_app": "Дафан",
+  "ru_tree": "Дафан",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "abiram": {
+  "tree": "abiram_47",
+  "ru_app": "Авирон",
+  "ru_tree": "Авирон",
+  "conf": "low",
+  "shared_kin": 0
+ },
+ "on-son-peleth": {
+  "tree": "on_2247",
+  "ru_app": "Авнан",
+  "ru_tree": "Авнан",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "balak": {
+  "tree": "balak_387",
+  "ru_app": "Валак",
+  "ru_tree": "Валак",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "balaam": {
+  "tree": "balaam_593",
+  "ru_app": "Валаам",
+  "ru_tree": "Валаам",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "sihon": {
+  "tree": "sihon_2739",
+  "ru_app": "Сигон",
+  "ru_tree": "Сигон",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "og": {
+  "tree": "og_2238",
+  "ru_app": "Ог",
+  "ru_tree": "Ог",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "phinehas": {
+  "tree": "phinehas_2349",
+  "ru_app": "Финеес",
+  "ru_tree": "Финеес",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "eldad": {
+  "tree": "eldad_1058",
+  "ru_app": "Елдад",
+  "ru_tree": "Елдад",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "medad": {
+  "tree": "medad_1977",
+  "ru_app": "Модад",
+  "ru_tree": "Модад",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "zelophehad": {
+  "tree": "zelophehad_3035",
+  "ru_app": "Салпаад",
+  "ru_tree": "Салпаад",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "mahlah": {
+  "tree": "mahlah_1895",
+  "ru_app": "Махла",
+  "ru_tree": "Махла",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "noah-zelophehad": {
+  "tree": "noah_2211",
+  "ru_app": "Ноа",
+  "ru_tree": "Ноа",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "hoglah": {
+  "tree": "hoglah_1548",
+  "ru_app": "Хогла",
+  "ru_tree": "Хогла",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "milcah-zelophehad": {
+  "tree": "milcah_2083",
+  "ru_app": "Милка, дочь Салпаада",
+  "ru_tree": "Милка",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "tirzah": {
+  "tree": "tirzah_2868",
+  "ru_app": "Фирца",
+  "ru_tree": "Фирца",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "jehoshaphat-judah": {
+  "tree": "jehoshaphat_808",
+  "ru_app": "Иосафат",
+  "ru_tree": "Иосафат",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "micaiah-imlah": {
+  "tree": "micaiah_2054",
+  "ru_app": "Михей, сын Иемвлая",
+  "ru_tree": "Михей",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "naboth": {
+  "tree": "naboth_2127",
+  "ru_app": "Навуфей",
+  "ru_tree": "Навуфей",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "jehu": {
+  "tree": "jehu_817",
+  "ru_app": "Ииуй",
+  "ru_tree": "Ииуй",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "jehoram-judah": {
+  "tree": "jehoram_803",
+  "ru_app": "Иорам Иудейский",
+  "ru_tree": "Иорам",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "ben-hadad-ahab": {
+  "tree": "ben-hadad_452",
+  "ru_app": "Венадад, царь Сирии",
+  "ru_tree": "Венадад",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "uzziah": {
+  "tree": "uzziah_375",
+  "ru_app": "Озия",
+  "ru_tree": "Азария",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "jotham-judah": {
+  "tree": "jotham_1735",
+  "ru_app": "Иоафам",
+  "ru_tree": "Иоафам",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "micah-moresheth": {
+  "tree": "micah_2053",
+  "ru_app": "Михей из Морасфи",
+  "ru_tree": "Михей",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "hosea": {
+  "tree": "hoshaiah_1557",
+  "ru_app": "Осия",
+  "ru_tree": "Гошаия",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "amos-prophet": {
+  "tree": "amos_238",
+  "ru_app": "Амос, пророк",
+  "ru_tree": "Амос",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "sennacherib": {
+  "tree": "sennacherib_2489",
+  "ru_app": "Сеннахирим",
+  "ru_tree": "Сеннахирим",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "rabshakeh": {
+  "tree": "rabshakeh_2384",
+  "ru_app": "Рабсак",
+  "ru_tree": "Рабсак",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "tiglath-pileser": {
+  "tree": "tilgath-pilneser_2376",
+  "ru_app": "Феглаффелласар",
+  "ru_tree": "Фул",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "shalmaneser": {
+  "tree": "shalmaneser_2529",
+  "ru_app": "Салманассар",
+  "ru_tree": "Салманассар",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "merodach-baladan": {
+  "tree": "merodach-baladan_483",
+  "ru_app": "Меродах Валадан",
+  "ru_tree": "Меродах Валадан",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "pekah": {
+  "tree": "pekah_2299",
+  "ru_app": "Факей",
+  "ru_tree": "Факей",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "rezin": {
+  "tree": "rezin_2435",
+  "ru_app": "Рецин",
+  "ru_tree": "Рецин",
+  "conf": "low",
+  "shared_kin": 0
+ },
+ "potiphar": {
+  "tree": "potiphar_2368",
+  "ru_app": "Потифар",
+  "ru_tree": "Потифар",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "asenath": {
+  "tree": "asenath_335",
+  "ru_app": "Ассенафа",
+  "ru_tree": "Асенефа",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "poti-phera": {
+  "tree": "poti-pherah_2369",
+  "ru_app": "Потифер",
+  "ru_tree": "Потифер",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "hamor": {
+  "tree": "hamor_1365",
+  "ru_app": "Еммор",
+  "ru_tree": "Еммор",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "shechem": {
+  "tree": "shechem_2588",
+  "ru_app": "Сихем",
+  "ru_tree": "Сихем",
+  "conf": "low",
+  "shared_kin": 0
+ },
+ "bethuel": {
+  "tree": "bethuel_487",
+  "ru_app": "Вафуил",
+  "ru_tree": "Вафуил",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "uriah-priest-isaiah": {
+  "tree": "urijah_2903",
+  "ru_app": "Урия, священник",
+  "ru_tree": "Урия",
+  "conf": "low",
+  "shared_kin": 0
+ },
+ "zechariah-jeberechiah": {
+  "tree": "zechariah_3028",
+  "ru_app": "Захария, сын Варахии",
+  "ru_tree": "Захария",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "naamah-ammonite": {
+  "tree": "naamah_2119",
+  "ru_app": "Ноема Аммонитянка",
+  "ru_tree": "Наама",
+  "conf": "high",
+  "shared_kin": 1
+ },
+ "izhar": {
+  "tree": "izhar_658",
+  "ru_app": "Ицгар",
+  "ru_tree": "Ицгар",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "hebron-kohath": {
+  "tree": "hebron_1475",
+  "ru_app": "Хеврон",
+  "ru_tree": "Хеврон",
+  "conf": "low",
+  "shared_kin": 0
+ },
+ "uzziel": {
+  "tree": "uzziel_2929",
+  "ru_app": "Узиил",
+  "ru_tree": "Узиил",
+  "conf": "low",
+  "shared_kin": 0
+ },
+ "nepheg-izhar": {
+  "tree": "nepheg_2178",
+  "ru_app": "Нефег, сын Ицгара",
+  "ru_tree": "Нефег",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "zichri-izhar": {
+  "tree": "zichri_3065",
+  "ru_app": "Зихри",
+  "ru_tree": "Зихри",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "mishael-uzziel": {
+  "tree": "mishael_2090",
+  "ru_app": "Мисаил, сын Узиила",
+  "ru_tree": "Мисаил",
+  "conf": "low",
+  "shared_kin": 0
+ },
+ "elzaphan": {
+  "tree": "elizaphan_1189",
+  "ru_app": "Елцафан",
+  "ru_tree": "Елцафан",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "sithri": {
+  "tree": "zithri_3096",
+  "ru_app": "Сифри",
+  "ru_tree": "Сифри",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "elisheba": {
+  "tree": "elisheba_1162",
+  "ru_app": "Елисавета, жена Аарона",
+  "ru_tree": "Елисавета",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "hobab": {
+  "tree": "hobab_1537",
+  "ru_app": "Ховав",
+  "ru_tree": "Ховав",
+  "conf": "high",
+  "shared_kin": 0
+ },
+ "shebuel-moses": {
+  "tree": "shubael_2579",
+  "ru_app": "Шевуил",
+  "ru_tree": "Шевуил",
+  "conf": "low",
+  "shared_kin": 0
+ },
+ "rehabiah": {
+  "tree": "rehabiah_2409",
+  "ru_app": "Рехавия",
+  "ru_tree": "Рехавия",
+  "conf": "high",
+  "shared_kin": 0
+ }
+}

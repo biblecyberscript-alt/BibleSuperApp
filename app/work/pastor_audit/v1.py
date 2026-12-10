@@ -1,0 +1,31 @@
+from common import *
+with sync_playwright() as p:
+    b,pg=start(p)
+    print('home', pg.evaluate(r"[...document.querySelectorAll('.go3 b,.go3 .s')].map(e=>e.innerText)"))
+    pg.screenshot(path=S+'v_home.png')
+    pg.evaluate("BSA_UI.goRead(4)"); pg.wait_for_timeout(1200)
+    print('q4', pg.evaluate("[...document.querySelectorAll('.gm')].map(e=>e.dataset.id)"))
+    # person sheet
+    pg.evaluate("BSA_UI.openPerson('person:samaritan-woman','JHN.4.9')"); pg.wait_for_timeout(900)
+    pg.screenshot(path=S+'v_person.png')
+    print('sx', pg.evaluate("(()=>{const e=document.querySelector('.sheet .sx');if(!e)return null;const r=e.getBoundingClientRect();return [r.width,r.height]})()"))
+    pg.evaluate("document.querySelector('.sheet .sx').click()"); pg.wait_for_timeout(600)
+    print('closed', pg.evaluate("!document.querySelector('.sheet')"))
+    pg.evaluate("BSA_UI.openPlace('place:sychar','JHN.4.5')"); pg.wait_for_timeout(900)
+    pg.screenshot(path=S+'v_place.png')
+    pg.evaluate("document.querySelector('.sheet .sx')?.click()"); pg.wait_for_timeout(500)
+    # light theme
+    pg.evaluate("document.querySelector('.app').dataset.theme='light'"); pg.wait_for_timeout(300)
+    r=pg.evaluate(r"""(()=>{const e=document.querySelector('.gm.g');if(!e)return null;const c=getComputedStyle(e).color;return c})()""")
+    print('light gm color', r)
+    pg.mouse.move(200,500)
+    for i in range(12): pg.mouse.wheel(0,200); pg.wait_for_timeout(60)
+    pg.screenshot(path=S+'v_light_q.png')
+    # search
+    pg.evaluate("BSA_UI.ui.stack=[];BSA_UI.render()"); pg.wait_for_timeout(300)
+    pg.evaluate("document.querySelector('[data-act=search]').click()"); pg.wait_for_timeout(500)
+    pg.screenshot(path=S+'v_search.png')
+    pg.evaluate("document.querySelector('[data-act=sqex]').click()"); pg.wait_for_timeout(500)
+    print('search res', pg.evaluate("document.querySelectorAll('.erow,.vres').length"))
+    print(pg.logs)
+    b.close()

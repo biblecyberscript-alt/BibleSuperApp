@@ -1,0 +1,791 @@
+{
+"johnEvents": [
+{
+"id": "event:jhn-1-testimony",
+"ref": "JHN.1.19-28",
+"title": "Ответ Иоанна посланникам из Иерусалима"
+},
+{
+"id": "event:jhn-1-lamb",
+"ref": "JHN.1.29-34",
+"title": "Иоанн свидетельствует об Иисусе"
+},
+{
+"id": "event:jhn-1-first-disciples",
+"ref": "JHN.1.35-42",
+"title": "Первые ученики и встреча с Симоном"
+},
+{
+"id": "event:jhn-1-philip-nathanael",
+"ref": "JHN.1.43-51",
+"title": "Призвание Филиппа и встреча с Нафанаилом"
+},
+{
+"id": "event:jhn-2-cana",
+"ref": "JHN.2.1-11",
+"title": "Вода становится вином на браке в Кане"
+},
+{
+"id": "event:jhn-2-temple",
+"ref": "JHN.2.13-22",
+"title": "Иисус изгоняет торговцев из храма"
+},
+{
+"id": "event:jhn-3-nicodemus",
+"ref": "JHN.3.1-21",
+"title": "Ночная беседа с Никодимом"
+},
+{
+"id": "event:jhn-3-aenon",
+"ref": "JHN.3.23-36",
+"title": "Крещение в Еноне и свидетельство Иоанна"
+},
+{
+"id": "event:jhn-4-well",
+"ref": "JHN.4.1-42",
+"title": "Беседа с самарянкой у колодца"
+},
+{
+"id": "event:jhn-4-official",
+"ref": "JHN.4.43-54",
+"title": "Исцеление сына царедворца"
+},
+{
+"id": "event:jhn-5-bethesda",
+"ref": "JHN.5.1-9",
+"title": "Исцеление больного у Вифезды"
+},
+{
+"id": "event:jhn-6-feeding",
+"ref": "JHN.6.1-15",
+"title": "Насыщение пяти тысяч"
+},
+{
+"id": "event:jhn-6-water",
+"ref": "JHN.6.16-21",
+"title": "Иисус идёт по морю к ученикам"
+},
+{
+"id": "event:jhn-6-bread",
+"ref": "JHN.6.22-59",
+"title": "Беседа о хлебе жизни"
+},
+{
+"id": "event:jhn-6-twelve",
+"ref": "JHN.6.60-71",
+"title": "Уход многих учеников и ответ Петра"
+},
+{
+"id": "event:jhn-7-tabernacles",
+"ref": "JHN.7.1-13",
+"title": "Иисус приходит на праздник Кущей"
+},
+{
+"id": "event:jhn-7-teaching",
+"ref": "JHN.7.14-36",
+"title": "Учение в храме и попытка схватить Иисуса"
+},
+{
+"id": "event:jhn-7-guards",
+"ref": "JHN.7.45-53",
+"title": "Служители возвращаются, Никодим возражает"
+},
+{
+"id": "event:jhn-8-accused-woman",
+"ref": "JHN.8.1-11",
+"title": "Иисус и женщина, которую привели обвинители"
+},
+{
+"id": "event:jhn-8-light",
+"ref": "JHN.8.12-30",
+"title": "Иисус говорит о свете мира"
+},
+{
+"id": "event:jhn-8-abraham",
+"ref": "JHN.8.31-59",
+"title": "Спор о свободе и Аврааме"
+},
+{
+"id": "event:jhn-9-siloam",
+"ref": "JHN.9.1-12",
+"title": "Слепорождённый прозревает после омовения"
+},
+{
+"id": "event:jhn-9-questioning",
+"ref": "JHN.9.13-34",
+"title": "Фарисеи расспрашивают прозревшего и его родителей"
+},
+{
+"id": "event:jhn-10-shepherd",
+"ref": "JHN.10.1-21",
+"title": "Притча о добром пастыре"
+},
+{
+"id": "event:jhn-10-dedication",
+"ref": "JHN.10.22-39",
+"title": "Спор на празднике Обновления"
+},
+{
+"id": "event:jhn-10-jordan",
+"ref": "JHN.10.40-42",
+"title": "Возвращение к месту крещения за Иорданом"
+},
+{
+"id": "event:jhn-11-lazarus",
+"ref": "JHN.11.1-46",
+"title": "Воскрешение Лазаря"
+},
+{
+"id": "event:jhn-11-council",
+"ref": "JHN.11.47-53",
+"title": "Совет первосвященников и фарисеев"
+},
+{
+"id": "event:jhn-12-anointing",
+"ref": "JHN.12.1-11",
+"title": "Мария помазывает ноги Иисуса"
+},
+{
+"id": "event:jhn-12-entry",
+"ref": "JHN.12.12-19",
+"title": "Вход Иисуса в Иерусалим"
+},
+{
+"id": "event:jhn-12-greeks",
+"ref": "JHN.12.20-36",
+"title": "Еллины хотят увидеть Иисуса"
+},
+{
+"id": "event:jhn-13-footwashing",
+"ref": "JHN.13.1-20",
+"title": "Иисус умывает ноги ученикам"
+},
+{
+"id": "event:jhn-13-betrayal",
+"ref": "JHN.13.21-38",
+"title": "Уход Иуды и предупреждение Петру"
+},
+{
+"id": "event:jhn-14-farewell",
+"ref": "JHN.14.1-31",
+"title": "Прощальная беседа и обещание Утешителя"
+},
+{
+"id": "event:jhn-15-vine",
+"ref": "JHN.15.1-27",
+"title": "Виноградная лоза и заповедь любви"
+},
+{
+"id": "event:jhn-16-sorrow",
+"ref": "JHN.16.1-33",
+"title": "Обещание утешения ученикам"
+},
+{
+"id": "event:jhn-17-prayer",
+"ref": "JHN.17.1-26",
+"title": "Молитва Иисуса перед арестом"
+},
+{
+"id": "event:jhn-18-arrest",
+"ref": "JHN.18.1-12",
+"title": "Арест Иисуса в саду за Кедроном"
+},
+{
+"id": "event:jhn-18-annas",
+"ref": "JHN.18.13-24",
+"title": "Допрос у Анны"
+},
+{
+"id": "event:jhn-18-denial",
+"ref": "JHN.18.15-27",
+"title": "Пётр трижды отрекается от Иисуса"
+},
+{
+"id": "event:jhn-18-pilate",
+"ref": "JHN.18.28-40",
+"title": "Допрос у Пилата и выбор Вараввы"
+},
+{
+"id": "event:jhn-19-sentencing",
+"ref": "JHN.19.1-16",
+"title": "Пилат отдаёт Иисуса на распятие"
+},
+{
+"id": "event:jhn-19-cross",
+"ref": "JHN.19.17-37",
+"title": "Распятие и смерть Иисуса"
+},
+{
+"id": "event:jhn-19-burial",
+"ref": "JHN.19.38-42",
+"title": "Иосиф и Никодим погребают Иисуса"
+},
+{
+"id": "event:jhn-20-empty-tomb",
+"ref": "JHN.20.1-10",
+"title": "Мария, Пётр и другой ученик у пустого гроба"
+},
+{
+"id": "event:jhn-20-mary",
+"ref": "JHN.20.11-18",
+"title": "Иисус является Марии Магдалине"
+},
+{
+"id": "event:jhn-20-disciples",
+"ref": "JHN.20.19-23",
+"title": "Иисус является собравшимся ученикам"
+},
+{
+"id": "event:jhn-20-thomas",
+"ref": "JHN.20.24-29",
+"title": "Иисус является Фоме"
+},
+{
+"id": "event:jhn-21-fishing",
+"ref": "JHN.21.1-14",
+"title": "Улов и трапеза на берегу"
+},
+{
+"id": "event:jhn-21-peter",
+"ref": "JHN.21.15-23",
+"title": "Поручение Петру и вопрос о другом ученике"
+}
+],
+"entities": [
+{
+"id": "person:jesus-christ",
+"type": "person",
+"name": "Иисус Христос"
+},
+{
+"id": "person:john-baptist",
+"type": "person",
+"name": "Иоанн Креститель"
+},
+{
+"id": "person:moses",
+"type": "person",
+"name": "Моисей"
+},
+{
+"id": "person:elijah",
+"type": "person",
+"name": "Илия"
+},
+{
+"id": "person:isaiah",
+"type": "person",
+"name": "Исаия"
+},
+{
+"id": "person:peter",
+"type": "person",
+"name": "Симон Пётр"
+},
+{
+"id": "person:andrew",
+"type": "person",
+"name": "Андрей"
+},
+{
+"id": "person:philip-apostle",
+"type": "person",
+"name": "Филипп"
+},
+{
+"id": "person:nathanael",
+"type": "person",
+"name": "Нафанаил"
+},
+{
+"id": "person:joseph-husband-mary",
+"type": "person",
+"name": "Иосиф, муж Марии"
+},
+{
+"id": "person:mary-mother-jesus",
+"type": "person",
+"name": "Мария, мать Иисуса"
+},
+{
+"id": "person:wedding-master",
+"type": "person",
+"name": "Начальник пира в Кане"
+},
+{
+"id": "person:cana-bridegroom",
+"type": "person",
+"name": "Жених на браке в Кане"
+},
+{
+"id": "person:nicodemus",
+"type": "person",
+"name": "Никодим"
+},
+{
+"id": "person:jacob-patriarch",
+"type": "person",
+"name": "Иаков"
+},
+{
+"id": "person:joseph-son-jacob",
+"type": "person",
+"name": "Иосиф, сын Иакова"
+},
+{
+"id": "person:samaritan-woman",
+"type": "person",
+"name": "Самарянка"
+},
+{
+"id": "person:royal-official-capernaum",
+"type": "person",
+"name": "Царедворец из Капернаума"
+},
+{
+"id": "person:official-son",
+"type": "person",
+"name": "Сын царедворца"
+},
+{
+"id": "person:bethesda-paralytic",
+"type": "person",
+"name": "Расслабленный у Вифезды"
+},
+{
+"id": "person:boy-five-loaves",
+"type": "person",
+"name": "Мальчик с пятью хлебами"
+},
+{
+"id": "person:judas-iscariot",
+"type": "person",
+"name": "Иуда Искариот"
+},
+{
+"id": "person:david",
+"type": "person",
+"name": "Давид"
+},
+{
+"id": "person:woman-adultery",
+"type": "person",
+"name": "Женщина, взятая в прелюбодеянии"
+},
+{
+"id": "person:abraham",
+"type": "person",
+"name": "Авраам"
+},
+{
+"id": "person:man-born-blind",
+"type": "person",
+"name": "Слепорождённый"
+},
+{
+"id": "person:thomas",
+"type": "person",
+"name": "Фома"
+},
+{
+"id": "person:lazarus-bethany",
+"type": "person",
+"name": "Лазарь из Вифании"
+},
+{
+"id": "person:mary-bethany",
+"type": "person",
+"name": "Мария из Вифании"
+},
+{
+"id": "person:martha",
+"type": "person",
+"name": "Марфа"
+},
+{
+"id": "person:caiaphas",
+"type": "person",
+"name": "Каиафа"
+},
+{
+"id": "person:beloved-disciple",
+"type": "person",
+"name": "Любимый ученик Иисуса"
+},
+{
+"id": "person:thaddaeus",
+"type": "person",
+"name": "Фаддей"
+},
+{
+"id": "person:malchus",
+"type": "person",
+"name": "Малх"
+},
+{
+"id": "person:annas",
+"type": "person",
+"name": "Анна, первосвященник"
+},
+{
+"id": "person:high-priest-acquaintance",
+"type": "person",
+"name": "Ученик, знакомый первосвященнику"
+},
+{
+"id": "person:high-priest-maid",
+"type": "person",
+"name": "Служанка первосвященника"
+},
+{
+"id": "person:temple-officer-jesus",
+"type": "person",
+"name": "Служитель, ударивший Иисуса"
+},
+{
+"id": "person:malchus-relative",
+"type": "person",
+"name": "Родственник Малха"
+},
+{
+"id": "person:pontius-pilate",
+"type": "person",
+"name": "Понтий Пилат"
+},
+{
+"id": "person:barabbas",
+"type": "person",
+"name": "Варавва"
+},
+{
+"id": "person:caesar",
+"type": "person",
+"name": "Кесарь"
+},
+{
+"id": "person:mary-clopas",
+"type": "person",
+"name": "Мария Клеопова"
+},
+{
+"id": "person:mary-magdalene",
+"type": "person",
+"name": "Мария Магдалина"
+},
+{
+"id": "person:soldier-pierced-side",
+"type": "person",
+"name": "Воин, пронзивший ребра Иисуса"
+},
+{
+"id": "person:joseph-arimathea",
+"type": "person",
+"name": "Иосиф из Аримафеи"
+},
+{
+"id": "group:jews",
+"type": "group",
+"name": "Иудеи"
+},
+{
+"id": "group:priests",
+"type": "group",
+"name": "Священники"
+},
+{
+"id": "group:levites",
+"type": "group",
+"name": "Левиты"
+},
+{
+"id": "group:pharisees",
+"type": "group",
+"name": "Фарисеи"
+},
+{
+"id": "group:israelites",
+"type": "group",
+"name": "Израильтяне"
+},
+{
+"id": "group:john-disciples",
+"type": "group",
+"name": "Ученики Иоанна"
+},
+{
+"id": "group:disciples",
+"type": "group",
+"name": "Ученики Иисуса"
+},
+{
+"id": "group:jesus-brothers",
+"type": "group",
+"name": "Братья Иисуса"
+},
+{
+"id": "group:jewish-leaders",
+"type": "group",
+"name": "Иудейские начальники"
+},
+{
+"id": "group:samaritans",
+"type": "group",
+"name": "Самаряне"
+},
+{
+"id": "group:galileans",
+"type": "group",
+"name": "Галилеяне"
+},
+{
+"id": "group:twelve",
+"type": "group",
+"name": "Двенадцать апостолов"
+},
+{
+"id": "group:jerusalemites",
+"type": "group",
+"name": "Иерусалимляне"
+},
+{
+"id": "group:chief-priests",
+"type": "group",
+"name": "Первосвященники"
+},
+{
+"id": "group:temple-guards",
+"type": "group",
+"name": "Служители храма"
+},
+{
+"id": "group:greeks",
+"type": "group",
+"name": "Еллины"
+},
+{
+"id": "group:scribes",
+"type": "group",
+"name": "Книжники"
+},
+{
+"id": "group:moses-disciples",
+"type": "group",
+"name": "Моисеевы ученики"
+},
+{
+"id": "group:romans",
+"type": "group",
+"name": "Римляне"
+},
+{
+"id": "group:roman-soldiers",
+"type": "group",
+"name": "Римские воины"
+},
+{
+"id": "group:sons-of-zebedee",
+"type": "group",
+"name": "Сыновья Зеведеевы"
+},
+{
+"id": "place:jerusalem",
+"type": "place",
+"name": "Иерусалим"
+},
+{
+"id": "place:bethabara",
+"type": "place",
+"name": "Вифавара"
+},
+{
+"id": "place:jordan",
+"type": "place",
+"name": "Иордан"
+},
+{
+"id": "place:galilee",
+"type": "place",
+"name": "Галилея"
+},
+{
+"id": "place:bethsaida",
+"type": "place",
+"name": "Вифсаида"
+},
+{
+"id": "place:nazareth",
+"type": "place",
+"name": "Назарет"
+},
+{
+"id": "place:cana",
+"type": "place",
+"name": "Кана Галилейская"
+},
+{
+"id": "place:capernaum",
+"type": "place",
+"name": "Капернаум"
+},
+{
+"id": "place:jerusalem-temple",
+"type": "place",
+"name": "Иерусалимский храм"
+},
+{
+"id": "place:judea",
+"type": "place",
+"name": "Иудея"
+},
+{
+"id": "place:aenon",
+"type": "place",
+"name": "Енон"
+},
+{
+"id": "place:salim",
+"type": "place",
+"name": "Салим"
+},
+{
+"id": "place:samaria",
+"type": "place",
+"name": "Самария"
+},
+{
+"id": "place:sychar",
+"type": "place",
+"name": "Сихарь"
+},
+{
+"id": "place:jacobs-well",
+"type": "place",
+"name": "Колодец Иакова"
+},
+{
+"id": "place:bethesda",
+"type": "place",
+"name": "Вифезда"
+},
+{
+"id": "place:sheep-gate",
+"type": "place",
+"name": "Овечьи ворота"
+},
+{
+"id": "place:galilee-sea",
+"type": "place",
+"name": "Море Галилейское"
+},
+{
+"id": "place:tiberias",
+"type": "place",
+"name": "Тивериада"
+},
+{
+"id": "place:tiberias-outskirts",
+"type": "place",
+"name": "Окрестности Тивериады"
+},
+{
+"id": "place:capernaum-synagogue",
+"type": "place",
+"name": "Капернаумская синагога"
+},
+{
+"id": "place:bethlehem",
+"type": "place",
+"name": "Вифлеем"
+},
+{
+"id": "place:mt-olives",
+"type": "place",
+"name": "Гора Елеонская"
+},
+{
+"id": "place:temple-treasury",
+"type": "place",
+"name": "Храмовая сокровищница"
+},
+{
+"id": "place:siloam",
+"type": "place",
+"name": "Силоамская купальня"
+},
+{
+"id": "place:solomons-portico",
+"type": "place",
+"name": "Соломонов притвор"
+},
+{
+"id": "place:bethany",
+"type": "place",
+"name": "Вифания"
+},
+{
+"id": "place:ephraim",
+"type": "place",
+"name": "Ефраим"
+},
+{
+"id": "place:zion",
+"type": "place",
+"name": "Сион"
+},
+{
+"id": "place:kidron",
+"type": "place",
+"name": "Кедрон"
+},
+{
+"id": "place:kidron-garden",
+"type": "place",
+"name": "Сад за Кедроном"
+},
+{
+"id": "place:high-priest-courtyard",
+"type": "place",
+"name": "Двор первосвященника"
+},
+{
+"id": "place:praetorium",
+"type": "place",
+"name": "Претория"
+},
+{
+"id": "place:gabbatha",
+"type": "place",
+"name": "Гаввафа"
+},
+{
+"id": "place:golgotha",
+"type": "place",
+"name": "Голгофа"
+},
+{
+"id": "place:arimathea",
+"type": "place",
+"name": "Аримафея"
+},
+{
+"id": "place:jesus-tomb",
+"type": "place",
+"name": "Гробница Иисуса"
+},
+{
+"id": "group:blind-mans-parents",
+"type": "group",
+"name": "Родители слепорождённого"
+},
+{
+"id": "place:mt-gerizim",
+"type": "place",
+"name": "Гаризим"
+},
+{
+"id": "place:lazarus-tomb",
+"type": "place",
+"name": "Гробница Лазаря"
+}
+]
+}

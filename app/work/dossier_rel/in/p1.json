@@ -1,0 +1,1966 @@
+{
+ "people": {
+  "simon-tanner": {
+   "id": "simon-tanner",
+   "ru": "Симон-кожевник",
+   "role": "Хозяин дома в Иоппии",
+   "tags": [
+    "Ранняя Церковь",
+    "Кожевник"
+   ],
+   "about": "Кожевник из Иоппии, в чьём доме остановился Пётр."
+  },
+  "judas-iscariot": {
+   "id": "judas-iscariot",
+   "ru": "Иуда Искариот",
+   "role": "Ученик из числа Двенадцати",
+   "tags": [
+    "Время Евангелий",
+    "Из числа Двенадцати",
+    "Предал Иисуса"
+   ],
+   "about": "Один из Двенадцати, предавший Иисуса."
+  },
+  "matthew-apostle": {
+   "id": "matthew-apostle",
+   "ru": "Матфей",
+   "role": "Мытарь и апостол",
+   "tags": [
+    "Время Евангелий",
+    "Мытарь",
+    "Апостол"
+   ],
+   "about": "Мытарь, которого Иисус призвал в число Двенадцати."
+  },
+  "herod-agrippa-i": {
+   "id": "herod-agrippa-i",
+   "ru": "Ирод Агриппа I",
+   "role": "Царь Иудеи",
+   "tags": [
+    "Ранняя Церковь",
+    "Царь"
+   ],
+   "about": "Царь Ирод, при котором был казнён Иаков Зеведеев и заключён Пётр."
+  },
+  "joseph-barsabbas": {
+   "id": "joseph-barsabbas",
+   "ru": "Иосиф Варсава",
+   "role": "Также назван Иустом",
+   "tags": [
+    "Ранняя Церковь",
+    "Ученик Иисуса"
+   ],
+   "about": "Ученик по прозвищу Иуст, один из двух кандидатов на место Иуды Искариота."
+  },
+  "matthias": {
+   "id": "matthias",
+   "ru": "Матфий",
+   "role": "Избран вместо Иуды Искариота",
+   "tags": [
+    "Ранняя Церковь",
+    "Апостол"
+   ],
+   "about": "Ученик, избранный в число апостолов после Иуды Искариота."
+  },
+  "john-mark": {
+   "id": "john-mark",
+   "ru": "Иоанн Марк",
+   "role": "Сотрудник Петра и Варнавы",
+   "tags": [
+    "Ранняя Церковь"
+   ],
+   "about": "Соработник первых проповедников, известный как Иоанн Марк."
+  },
+  "philip-evangelist": {
+   "id": "philip-evangelist",
+   "ru": "Филипп-благовестник",
+   "role": "Один из семи служителей",
+   "tags": [
+    "Ранняя Церковь",
+    "Благовестник",
+    "Один из семи"
+   ],
+   "about": "Благовестник и один из семи, избранных для служения общине."
+  },
+  "andrew": {
+   "id": "andrew",
+   "ru": "Андрей",
+   "role": "Ученик и рыбак",
+   "tags": [
+    "Время Евангелий",
+    "Апостол",
+    "Ученик Иоанна Крестителя",
+    "Рыбак"
+   ],
+   "about": "Один из Двенадцати. Брат Симона Петра, которого он привёл к Иисусу."
+  },
+  "silvanus": {
+   "id": "silvanus",
+   "ru": "Силуан",
+   "role": "Упомянут в конце Первого послания Петра",
+   "tags": [
+    "Ранняя Церковь"
+   ],
+   "about": "Назван верным братом в Первом послании Петра и связан с передачей письма."
+  },
+  "moses": {
+   "id": "moses",
+   "ru": "Моисей",
+   "role": "Законодатель",
+   "tags": [
+    "Исход и странствия",
+    "Пророк",
+    "Законодатель",
+    "Вождь Израиля",
+    "Пастух",
+    "Древний Египет"
+   ],
+   "about": "Пророк, через которого Бог вывел Израиль из Египта и дал ему Закон."
+  },
+  "simon-zealot": {
+   "id": "simon-zealot",
+   "ru": "Симон Зилот",
+   "role": "Апостол",
+   "tags": [
+    "Время Евангелий",
+    "Апостол"
+   ],
+   "about": "Один из Двенадцати апостолов, названный Зилотом."
+  },
+  "ananias-acts-5": {
+   "id": "ananias-acts-5",
+   "ru": "Анания, муж Сапфиры",
+   "role": "Участник эпизода в Иерусалиме",
+   "tags": [
+    "Ранняя Церковь"
+   ],
+   "about": "Муж Сапфиры, утаивший часть выручки от продажи имущества."
+  },
+  "malchus": {
+   "id": "malchus",
+   "ru": "Малх",
+   "role": "Раб первосвященника",
+   "tags": [
+    "Время Евангелий",
+    "Раб"
+   ],
+   "about": "Раб первосвященника, которого Пётр ранил при аресте Иисуса."
+  },
+  "tabitha": {
+   "id": "tabitha",
+   "ru": "Тавифа",
+   "role": "Ученица из Иоппии",
+   "tags": [
+    "Ранняя Церковь",
+    "Ученик Иисуса"
+   ],
+   "about": "Ученица из Иоппии, известная добрыми делами и милостыней."
+  },
+  "jonah-father-peter": {
+   "id": "jonah-father-peter",
+   "ru": "Иона, отец Петра",
+   "role": "Отец Симона Петра",
+   "tags": [
+    "Время Евангелий"
+   ],
+   "about": "Отец Симона Петра, по имени которого Иисус обращается к ученику."
+  },
+  "sapphira": {
+   "id": "sapphira",
+   "ru": "Сапфира",
+   "role": "Жена Анании",
+   "tags": [
+    "Ранняя Церковь"
+   ],
+   "about": "Жена Анании, участвовавшая в обмане общины о выручке от продажи имущества."
+  },
+  "elijah": {
+   "id": "elijah",
+   "ru": "Илия",
+   "role": "Пророк",
+   "tags": [
+    "Эпоха царей",
+    "Пророк",
+    "Северное царство Израиля"
+   ],
+   "about": "Пророк, призывавший Израиль обратиться к Господу во дни Ахава."
+  },
+  "paul-apostle": {
+   "id": "paul-apostle",
+   "ru": "Павел",
+   "role": "Апостол",
+   "tags": [
+    "Ранняя Церковь",
+    "Апостол",
+    "Благовестник",
+    "Фарисей"
+   ],
+   "about": "Апостол, возвещавший Иисуса Христа народам и служивший первым общинам."
+  },
+  "barnabas": {
+   "id": "barnabas",
+   "ru": "Варнава",
+   "role": "Сотрудник первых общин",
+   "tags": [
+    "Ранняя Церковь",
+    "Апостол"
+   ],
+   "about": "Соработник Павла в проповеди благой вести и служении первым общинам."
+  },
+  "mary-bethany": {
+   "id": "mary-bethany",
+   "ru": "Мария из Вифании",
+   "role": "Сестра Лазаря и Марфы",
+   "tags": [
+    "Время Евангелий"
+   ],
+   "about": "Сестра Марфы и Лазаря, помазавшая ноги Иисуса миром."
+  },
+  "bartholomew": {
+   "id": "bartholomew",
+   "ru": "Варфоломей",
+   "role": "Апостол",
+   "tags": [
+    "Время Евангелий",
+    "Апостол"
+   ],
+   "about": "Один из Двенадцати апостолов, названный в евангельских списках."
+  },
+  "annas": {
+   "id": "annas",
+   "ru": "Анна",
+   "role": "Первосвященник, тесть Каиафы",
+   "tags": [
+    "Время Евангелий",
+    "Первосвященник"
+   ],
+   "about": "Тесть Каиафы, названный среди первосвященников. К нему привели Иисуса после ареста."
+  },
+  "pilate-wife": {
+   "id": "pilate-wife",
+   "ru": "Жена Пилата",
+   "role": "Передала ему весть о сне",
+   "tags": [
+    "Время Евангелий"
+   ],
+   "about": "Жена Пилата, просившая его не вмешиваться в дело Иисуса."
+  },
+  "mary-mother-jesus": {
+   "id": "mary-mother-jesus",
+   "ru": "Мария, мать Иисуса",
+   "role": "Мать Иисуса",
+   "tags": [
+    "Время Евангелий",
+    "Мать Иисуса Христа",
+    "Свидетель у креста"
+   ],
+   "about": "Матерь Иисуса Христа, принявшая благую весть о Его рождении."
+  },
+  "martha": {
+   "id": "martha",
+   "ru": "Марфа",
+   "role": "Сестра Лазаря",
+   "tags": [
+    "Время Евангелий"
+   ],
+   "about": "Сестра Марии и Лазаря, исповедовавшая Иисуса Христом и Сыном Божьим."
+  },
+  "nathanael": {
+   "id": "nathanael",
+   "ru": "Нафанаил",
+   "role": "Ученик из Каны",
+   "tags": [
+    "Время Евангелий",
+    "Ученик Иисуса"
+   ],
+   "about": "Ученик Иисуса из Каны Галилейской."
+  },
+  "gatekeeper": {
+   "id": "gatekeeper",
+   "ru": "Служанка-привратница",
+   "role": "У двора первосвященника",
+   "tags": [
+    "Время Евангелий",
+    "Привратница"
+   ],
+   "about": "Привратница во дворе первосвященника, спросившая Петра, ученик ли он Иисуса."
+  },
+  "pontius-pilate": {
+   "id": "pontius-pilate",
+   "ru": "Понтий Пилат",
+   "role": "Римский наместник",
+   "tags": [
+    "Время Евангелий",
+    "Наместник"
+   ],
+   "about": "Римский наместник Иудеи, при котором Иисус был осуждён на распятие."
+  },
+  "joseph-arimathea": {
+   "id": "joseph-arimathea",
+   "ru": "Иосиф из Аримафеи",
+   "role": "Ученик Иисуса",
+   "tags": [
+    "Время Евангелий",
+    "Ученик Иисуса",
+    "Член совета",
+    "Праведник"
+   ],
+   "about": "Ученик Иисуса и член совета, участвовавший в погребении Господа."
+  },
+  "cornelius": {
+   "id": "cornelius",
+   "ru": "Корнилий",
+   "role": "Римский сотник",
+   "tags": [
+    "Ранняя Церковь",
+    "Сотник"
+   ],
+   "about": "Сотник, в чьём доме Пётр возвестил благую весть собравшимся из язычников."
+  },
+  "james-zebedee": {
+   "id": "james-zebedee",
+   "ru": "Иаков Зеведеев",
+   "role": "Апостол, сын Зеведея",
+   "tags": [
+    "Время Евангелий",
+    "Апостол",
+    "Рыбак"
+   ],
+   "about": "Один из Двенадцати. Сын Зеведея и брат Иоанна."
+  },
+  "mary-mother-mark": {
+   "id": "mary-mother-mark",
+   "ru": "Мария, мать Марка",
+   "role": "В её доме собирались верующие",
+   "tags": [
+    "Ранняя Церковь"
+   ],
+   "about": "Мать Иоанна Марка, в доме которой верующие собирались для молитвы."
+  },
+  "peter-mother-in-law": {
+   "id": "peter-mother-in-law",
+   "ru": "Тёща Петра",
+   "role": "Исцелена Иисусом в Капернауме",
+   "tags": [
+    "Время Евангелий",
+    "Исцелён Иисусом"
+   ],
+   "about": "Тёща Симона Петра, исцелённая Иисусом в доме Симона и Андрея."
+  },
+  "rhoda": {
+   "id": "rhoda",
+   "ru": "Рода",
+   "role": "Служанка из дома Марии",
+   "tags": [
+    "Ранняя Церковь",
+    "Служанка"
+   ],
+   "about": "Служанка, узнавшая голос Петра у ворот дома Марии."
+  },
+  "james-alphaeus": {
+   "id": "james-alphaeus",
+   "ru": "Иаков Алфеев",
+   "role": "Апостол",
+   "tags": [
+    "Время Евангелий",
+    "Апостол"
+   ],
+   "about": "Один из Двенадцати апостолов, названный сыном Алфея."
+  },
+  "mary-magdalene": {
+   "id": "mary-magdalene",
+   "ru": "Мария Магдалина",
+   "role": "Ученица и свидетельница",
+   "tags": [
+    "Время Евангелий",
+    "Свидетель Воскресшего",
+    "Поддерживала служение Иисуса",
+    "Свидетель у креста"
+   ],
+   "about": "Последовательница Иисуса. Увидела Воскресшего и сообщила об этом ученикам."
+  },
+  "peter": {
+   "id": "peter",
+   "ru": "Симон Пётр",
+   "role": "Ученик и рыбак",
+   "tags": [
+    "Время Евангелий",
+    "Апостол",
+    "Рыбак",
+    "Свидетель Воскресшего",
+    "Руководитель общины"
+   ],
+   "about": "Один из Двенадцати и свидетель Воскресшего. В Деяниях выступает от имени учеников."
+  },
+  "john-zebedee": {
+   "id": "john-zebedee",
+   "ru": "Иоанн Зеведеев",
+   "role": "Апостол, сын Зеведея",
+   "tags": [
+    "Время Евангелий",
+    "Апостол",
+    "Рыбак"
+   ],
+   "about": "Один из Двенадцати. Сын Зеведея, брат Иакова и соработник Петра."
+  },
+  "lazarus-bethany": {
+   "id": "lazarus-bethany",
+   "ru": "Лазарь из Вифании",
+   "role": "Брат Марфы и Марии",
+   "tags": [
+    "Время Евангелий"
+   ],
+   "about": "Брат Марфы и Марии из Вифании, которого Иисус воскресил из мёртвых."
+  },
+  "caiaphas": {
+   "id": "caiaphas",
+   "ru": "Каиафа",
+   "role": "Первосвященник",
+   "tags": [
+    "Время Евангелий",
+    "Первосвященник"
+   ],
+   "about": "Первосвященник, участвовавший в разбирательстве против Иисуса."
+  },
+  "simon-magus": {
+   "id": "simon-magus",
+   "ru": "Симон из Самарии",
+   "role": "Волхв, споривший с апостолами",
+   "tags": [
+    "Ранняя Церковь",
+    "Волхв"
+   ],
+   "about": "Самарийский волхв, который попытался приобрести за деньги дар Божий."
+  },
+  "beloved-disciple": {
+   "id": "beloved-disciple",
+   "ru": "Ученик, которого любил Иисус",
+   "role": "Ученик, присутствовал у креста",
+   "tags": [
+    "Время Евангелий",
+    "Ученик Иисуса",
+    "Свидетель у креста"
+   ],
+   "about": "Ученик Иисуса, которому Он поручил заботу о Своей матери."
+  },
+  "nicodemus": {
+   "id": "nicodemus",
+   "ru": "Никодим",
+   "role": "Фарисей и учитель",
+   "tags": [
+    "Время Евангелий",
+    "Фарисей",
+    "Законоучитель"
+   ],
+   "about": "Фарисей и учитель Израиля, который беседовал с Иисусом и участвовал в Его погребении."
+  },
+  "simon-father-judas": {
+   "id": "simon-father-judas",
+   "ru": "Симон, отец Иуды",
+   "role": "Отец Иуды Искариота",
+   "tags": [
+    "Время Евангелий"
+   ],
+   "about": "Отец Иуды Искариота, названный в Евангелии от Иоанна."
+  },
+  "philip-apostle": {
+   "id": "philip-apostle",
+   "ru": "Филипп",
+   "role": "Ученик из Вифсаиды",
+   "tags": [
+    "Время Евангелий",
+    "Апостол"
+   ],
+   "about": "Один из Двенадцати. Позвал Нафанаила познакомиться с Иисусом."
+  },
+  "thomas": {
+   "id": "thomas",
+   "ru": "Фома",
+   "role": "Ученик по прозвищу Близнец",
+   "tags": [
+    "Время Евангелий",
+    "Апостол",
+    "Свидетель Воскресшего"
+   ],
+   "about": "Один из Двенадцати. Назвал воскресшего Иисуса своим Господом и Богом."
+  },
+  "malchus-relative": {
+   "id": "malchus-relative",
+   "ru": "Родственник Малха",
+   "role": "Видел Петра в саду",
+   "tags": [
+    "Время Евангелий",
+    "Раб"
+   ],
+   "about": "Раб первосвященника и родственник Малха, узнавший Петра во дворе."
+  }
+ },
+ "items": [
+  {
+   "i": 132,
+   "hero": "andrew",
+   "other": "mary-mother-jesus",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 132
+  },
+  {
+   "i": 133,
+   "hero": "mary-mother-jesus",
+   "other": "andrew",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 133
+  },
+  {
+   "i": 134,
+   "hero": "jonah-father-peter",
+   "other": "peter",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "Ин 1:42",
+    "Ин 21:15–17"
+   ],
+   "i_global": 134
+  },
+  {
+   "i": 135,
+   "hero": "peter",
+   "other": "jonah-father-peter",
+   "exportCat": "family",
+   "exportLabel": "Отец",
+   "refs": [
+    "Ин 1:42",
+    "Ин 21:15–17"
+   ],
+   "i_global": 135
+  },
+  {
+   "i": 136,
+   "hero": "peter",
+   "other": "peter-mother-in-law",
+   "exportCat": "family",
+   "exportLabel": "Тёща",
+   "refs": [
+    "Мк 1:29–31"
+   ],
+   "i_global": 136
+  },
+  {
+   "i": 137,
+   "hero": "peter-mother-in-law",
+   "other": "peter",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Мк 1:29–31"
+   ],
+   "i_global": 137
+  },
+  {
+   "i": 138,
+   "hero": "john-zebedee",
+   "other": "peter",
+   "exportCat": "allies",
+   "exportLabel": "Действовали вместе при исцелении хромого",
+   "refs": [
+    "Деян 3:1–11"
+   ],
+   "i_global": 138
+  },
+  {
+   "i": 139,
+   "hero": "peter",
+   "other": "john-zebedee",
+   "exportCat": "allies",
+   "exportLabel": "Действовали вместе при исцелении хромого",
+   "refs": [
+    "Деян 3:1–11"
+   ],
+   "i_global": 139
+  },
+  {
+   "i": 140,
+   "hero": "james-zebedee",
+   "other": "peter",
+   "exportCat": "allies",
+   "exportLabel": "Вместе были на Преображении",
+   "refs": [
+    "Мф 17:1–8"
+   ],
+   "i_global": 140
+  },
+  {
+   "i": 141,
+   "hero": "peter",
+   "other": "james-zebedee",
+   "exportCat": "allies",
+   "exportLabel": "Вместе были на Преображении",
+   "refs": [
+    "Мф 17:1–8"
+   ],
+   "i_global": 141
+  },
+  {
+   "i": 142,
+   "hero": "peter",
+   "other": "thomas",
+   "exportCat": "meetings",
+   "exportLabel": "Вместе при Тивериадском море",
+   "refs": [
+    "Ин 21:1–3"
+   ],
+   "i_global": 142
+  },
+  {
+   "i": 143,
+   "hero": "thomas",
+   "other": "peter",
+   "exportCat": "meetings",
+   "exportLabel": "Вместе при Тивериадском море",
+   "refs": [
+    "Ин 21:1–3"
+   ],
+   "i_global": 143
+  },
+  {
+   "i": 144,
+   "hero": "nathanael",
+   "other": "peter",
+   "exportCat": "meetings",
+   "exportLabel": "Вместе при Тивериадском море",
+   "refs": [
+    "Ин 21:1–3"
+   ],
+   "i_global": 144
+  },
+  {
+   "i": 145,
+   "hero": "peter",
+   "other": "nathanael",
+   "exportCat": "meetings",
+   "exportLabel": "Вместе при Тивериадском море",
+   "refs": [
+    "Ин 21:1–3"
+   ],
+   "i_global": 145
+  },
+  {
+   "i": 146,
+   "hero": "malchus",
+   "other": "peter",
+   "exportCat": "meetings",
+   "exportLabel": "Столкновение с Петром",
+   "refs": [
+    "Ин 18:10–11"
+   ],
+   "i_global": 146
+  },
+  {
+   "i": 147,
+   "hero": "peter",
+   "other": "malchus",
+   "exportCat": "meetings",
+   "exportLabel": "Отсёк ухо Малху",
+   "refs": [
+    "Ин 18:10–11"
+   ],
+   "i_global": 147
+  },
+  {
+   "i": 148,
+   "hero": "gatekeeper",
+   "other": "peter",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "Ин 18:15–17"
+   ],
+   "i_global": 148
+  },
+  {
+   "i": 149,
+   "hero": "peter",
+   "other": "gatekeeper",
+   "exportCat": "meetings",
+   "exportLabel": "Встреча во дворе первосвященника",
+   "refs": [
+    "Ин 18:15–17"
+   ],
+   "i_global": 149
+  },
+  {
+   "i": 150,
+   "hero": "malchus-relative",
+   "other": "peter",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "Ин 18:26–27"
+   ],
+   "i_global": 150
+  },
+  {
+   "i": 151,
+   "hero": "peter",
+   "other": "malchus-relative",
+   "exportCat": "meetings",
+   "exportLabel": "Встреча во дворе первосвященника",
+   "refs": [
+    "Ин 18:26–27"
+   ],
+   "i_global": 151
+  },
+  {
+   "i": 152,
+   "hero": "cornelius",
+   "other": "peter",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "Деян 10:24–48"
+   ],
+   "i_global": 152
+  },
+  {
+   "i": 153,
+   "hero": "peter",
+   "other": "cornelius",
+   "exportCat": "meetings",
+   "exportLabel": "Разговор в доме Корнилия",
+   "refs": [
+    "Деян 10:24–48"
+   ],
+   "i_global": 153
+  },
+  {
+   "i": 154,
+   "hero": "paul-apostle",
+   "other": "peter",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "Гал 1:18",
+    "Гал 2:11–14"
+   ],
+   "i_global": 154
+  },
+  {
+   "i": 155,
+   "hero": "peter",
+   "other": "paul-apostle",
+   "exportCat": "meetings",
+   "exportLabel": "Встреча и спор о трапезе",
+   "refs": [
+    "Гал 1:18",
+    "Гал 2:11–14"
+   ],
+   "i_global": 155
+  },
+  {
+   "i": 156,
+   "hero": "herod-agrippa-i",
+   "other": "peter",
+   "exportCat": "enemies",
+   "exportLabel": "",
+   "refs": [
+    "Деян 12:1–5"
+   ],
+   "i_global": 156
+  },
+  {
+   "i": 157,
+   "hero": "peter",
+   "other": "herod-agrippa-i",
+   "exportCat": "enemies",
+   "exportLabel": "Заключил Петра в темницу",
+   "refs": [
+    "Деян 12:1–5"
+   ],
+   "i_global": 157
+  },
+  {
+   "i": 158,
+   "hero": "annas",
+   "other": "peter",
+   "exportCat": "meetings",
+   "exportLabel": "Перед советом в Иерусалиме",
+   "refs": [
+    "Деян 4:5–20"
+   ],
+   "i_global": 158
+  },
+  {
+   "i": 159,
+   "hero": "peter",
+   "other": "annas",
+   "exportCat": "meetings",
+   "exportLabel": "Присутствовал на совете",
+   "refs": [
+    "Деян 4:5–20"
+   ],
+   "i_global": 159
+  },
+  {
+   "i": 160,
+   "hero": "mary-magdalene",
+   "other": "peter",
+   "exportCat": "meetings",
+   "exportLabel": "Сообщила об открытой гробнице",
+   "refs": [
+    "Ин 20:1–10"
+   ],
+   "i_global": 160
+  },
+  {
+   "i": 161,
+   "hero": "peter",
+   "other": "mary-magdalene",
+   "exportCat": "meetings",
+   "exportLabel": "Сообщила об открытой гробнице",
+   "refs": [
+    "Ин 20:1–10"
+   ],
+   "i_global": 161
+  },
+  {
+   "i": 162,
+   "hero": "moses",
+   "other": "peter",
+   "exportCat": "meetings",
+   "exportLabel": "Свидетель Преображения",
+   "refs": [
+    "Мф 17:1–8"
+   ],
+   "i_global": 162
+  },
+  {
+   "i": 163,
+   "hero": "peter",
+   "other": "moses",
+   "exportCat": "meetings",
+   "exportLabel": "Явился при Преображении",
+   "refs": [
+    "Мф 17:1–8"
+   ],
+   "i_global": 163
+  },
+  {
+   "i": 164,
+   "hero": "elijah",
+   "other": "peter",
+   "exportCat": "meetings",
+   "exportLabel": "Свидетель Преображения",
+   "refs": [
+    "Мф 17:1–8"
+   ],
+   "i_global": 164
+  },
+  {
+   "i": 165,
+   "hero": "peter",
+   "other": "elijah",
+   "exportCat": "meetings",
+   "exportLabel": "Явился при Преображении",
+   "refs": [
+    "Мф 17:1–8"
+   ],
+   "i_global": 165
+  },
+  {
+   "i": 166,
+   "hero": "matthew-apostle",
+   "other": "peter",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 166
+  },
+  {
+   "i": 167,
+   "hero": "peter",
+   "other": "matthew-apostle",
+   "exportCat": "allies",
+   "exportLabel": "Совместная молитва в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 167
+  },
+  {
+   "i": 168,
+   "hero": "bartholomew",
+   "other": "peter",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 168
+  },
+  {
+   "i": 169,
+   "hero": "peter",
+   "other": "bartholomew",
+   "exportCat": "allies",
+   "exportLabel": "Совместная молитва в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 169
+  },
+  {
+   "i": 170,
+   "hero": "james-alphaeus",
+   "other": "peter",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 170
+  },
+  {
+   "i": 171,
+   "hero": "peter",
+   "other": "james-alphaeus",
+   "exportCat": "allies",
+   "exportLabel": "Совместная молитва в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 171
+  },
+  {
+   "i": 172,
+   "hero": "peter",
+   "other": "simon-zealot",
+   "exportCat": "allies",
+   "exportLabel": "Совместная молитва в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 172
+  },
+  {
+   "i": 173,
+   "hero": "simon-zealot",
+   "other": "peter",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 173
+  },
+  {
+   "i": 174,
+   "hero": "matthias",
+   "other": "peter",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "Деян 1:15–26"
+   ],
+   "i_global": 174
+  },
+  {
+   "i": 175,
+   "hero": "peter",
+   "other": "matthias",
+   "exportCat": "meetings",
+   "exportLabel": "Участники избрания апостола",
+   "refs": [
+    "Деян 1:15–26"
+   ],
+   "i_global": 175
+  },
+  {
+   "i": 176,
+   "hero": "joseph-barsabbas",
+   "other": "peter",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "Деян 1:15–26"
+   ],
+   "i_global": 176
+  },
+  {
+   "i": 177,
+   "hero": "peter",
+   "other": "joseph-barsabbas",
+   "exportCat": "meetings",
+   "exportLabel": "Участники избрания апостола",
+   "refs": [
+    "Деян 1:15–26"
+   ],
+   "i_global": 177
+  },
+  {
+   "i": 178,
+   "hero": "peter",
+   "other": "tabitha",
+   "exportCat": "meetings",
+   "exportLabel": "Вернул Тавифу к жизни",
+   "refs": [
+    "Деян 9:36–42"
+   ],
+   "i_global": 178
+  },
+  {
+   "i": 179,
+   "hero": "tabitha",
+   "other": "peter",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "Деян 9:36–42"
+   ],
+   "i_global": 179
+  },
+  {
+   "i": 180,
+   "hero": "peter",
+   "other": "simon-tanner",
+   "exportCat": "meetings",
+   "exportLabel": "Остановился в доме Симона",
+   "refs": [
+    "Деян 10:5–6",
+    "Деян 9:43"
+   ],
+   "i_global": 180
+  },
+  {
+   "i": 181,
+   "hero": "simon-tanner",
+   "other": "peter",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "Деян 10:5–6",
+    "Деян 9:43"
+   ],
+   "i_global": 181
+  },
+  {
+   "i": 182,
+   "hero": "mary-mother-mark",
+   "other": "peter",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "Деян 12:12–17"
+   ],
+   "i_global": 182
+  },
+  {
+   "i": 183,
+   "hero": "peter",
+   "other": "mary-mother-mark",
+   "exportCat": "meetings",
+   "exportLabel": "Пришёл к дому Марии после освобождения",
+   "refs": [
+    "Деян 12:12–17"
+   ],
+   "i_global": 183
+  },
+  {
+   "i": 184,
+   "hero": "peter",
+   "other": "rhoda",
+   "exportCat": "meetings",
+   "exportLabel": "Рода узнала голос Петра у ворот",
+   "refs": [
+    "Деян 12:12–16"
+   ],
+   "i_global": 184
+  },
+  {
+   "i": 185,
+   "hero": "rhoda",
+   "other": "peter",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "Деян 12:12–16"
+   ],
+   "i_global": 185
+  },
+  {
+   "i": 186,
+   "hero": "john-mark",
+   "other": "peter",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "1 Пет 5:13"
+   ],
+   "i_global": 186
+  },
+  {
+   "i": 187,
+   "hero": "peter",
+   "other": "john-mark",
+   "exportCat": "allies",
+   "exportLabel": "Назван «сыном» в конце послания",
+   "refs": [
+    "1 Пет 5:13"
+   ],
+   "i_global": 187
+  },
+  {
+   "i": 188,
+   "hero": "peter",
+   "other": "silvanus",
+   "exportCat": "allies",
+   "exportLabel": "Послание передано при участии Силуана",
+   "refs": [
+    "1 Пет 5:12"
+   ],
+   "i_global": 188
+  },
+  {
+   "i": 189,
+   "hero": "silvanus",
+   "other": "peter",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "1 Пет 5:12"
+   ],
+   "i_global": 189
+  },
+  {
+   "i": 190,
+   "hero": "barnabas",
+   "other": "peter",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "Гал 2:9–14"
+   ],
+   "i_global": 190
+  },
+  {
+   "i": 191,
+   "hero": "peter",
+   "other": "barnabas",
+   "exportCat": "meetings",
+   "exportLabel": "Совместные эпизоды в послании к Галатам",
+   "refs": [
+    "Гал 2:9–14"
+   ],
+   "i_global": 191
+  },
+  {
+   "i": 192,
+   "hero": "ananias-acts-5",
+   "other": "peter",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "Деян 5:1–11"
+   ],
+   "i_global": 192
+  },
+  {
+   "i": 193,
+   "hero": "peter",
+   "other": "ananias-acts-5",
+   "exportCat": "meetings",
+   "exportLabel": "Разговор с Петром о цене земли",
+   "refs": [
+    "Деян 5:1–11"
+   ],
+   "i_global": 193
+  },
+  {
+   "i": 194,
+   "hero": "peter",
+   "other": "sapphira",
+   "exportCat": "meetings",
+   "exportLabel": "Разговор с Петром о цене земли",
+   "refs": [
+    "Деян 5:1–11"
+   ],
+   "i_global": 194
+  },
+  {
+   "i": 195,
+   "hero": "sapphira",
+   "other": "peter",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "Деян 5:1–11"
+   ],
+   "i_global": 195
+  },
+  {
+   "i": 196,
+   "hero": "peter",
+   "other": "simon-magus",
+   "exportCat": "meetings",
+   "exportLabel": "Симон предлагал деньги апостолам",
+   "refs": [
+    "Деян 8:14–24"
+   ],
+   "i_global": 196
+  },
+  {
+   "i": 197,
+   "hero": "simon-magus",
+   "other": "peter",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "Деян 8:14–24"
+   ],
+   "i_global": 197
+  },
+  {
+   "i": 198,
+   "hero": "peter",
+   "other": "philip-evangelist",
+   "exportCat": "allies",
+   "exportLabel": "Продолжили служение среди принявших слово в Самарии",
+   "refs": [
+    "Деян 8:5–17"
+   ],
+   "i_global": 198
+  },
+  {
+   "i": 199,
+   "hero": "philip-evangelist",
+   "other": "peter",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Деян 8:5–17"
+   ],
+   "i_global": 199
+  },
+  {
+   "i": 200,
+   "hero": "beloved-disciple",
+   "other": "peter",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Ин 20:2–10",
+    "Ин 21:20–21"
+   ],
+   "i_global": 200
+  },
+  {
+   "i": 201,
+   "hero": "peter",
+   "other": "beloved-disciple",
+   "exportCat": "allies",
+   "exportLabel": "Вместе пришли к гробнице",
+   "refs": [
+    "Ин 20:2–10",
+    "Ин 21:20–21"
+   ],
+   "i_global": 201
+  },
+  {
+   "i": 202,
+   "hero": "peter",
+   "other": "philip-apostle",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 202
+  },
+  {
+   "i": 203,
+   "hero": "philip-apostle",
+   "other": "peter",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 203
+  },
+  {
+   "i": 204,
+   "hero": "mary-mother-jesus",
+   "other": "peter",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 204
+  },
+  {
+   "i": 205,
+   "hero": "peter",
+   "other": "mary-mother-jesus",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 205
+  },
+  {
+   "i": 206,
+   "hero": "nathanael",
+   "other": "philip-apostle",
+   "exportCat": "allies",
+   "exportLabel": "Привёл к Иисусу",
+   "refs": [
+    "Ин 1:43–51"
+   ],
+   "i_global": 206
+  },
+  {
+   "i": 207,
+   "hero": "philip-apostle",
+   "other": "nathanael",
+   "exportCat": "allies",
+   "exportLabel": "Пригласил Нафанаила к Иисусу",
+   "refs": [
+    "Ин 1:43–51"
+   ],
+   "i_global": 207
+  },
+  {
+   "i": 208,
+   "hero": "james-zebedee",
+   "other": "philip-apostle",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 208
+  },
+  {
+   "i": 209,
+   "hero": "philip-apostle",
+   "other": "james-zebedee",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 209
+  },
+  {
+   "i": 210,
+   "hero": "john-zebedee",
+   "other": "philip-apostle",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 210
+  },
+  {
+   "i": 211,
+   "hero": "philip-apostle",
+   "other": "john-zebedee",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 211
+  },
+  {
+   "i": 212,
+   "hero": "philip-apostle",
+   "other": "thomas",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 212
+  },
+  {
+   "i": 213,
+   "hero": "thomas",
+   "other": "philip-apostle",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 213
+  },
+  {
+   "i": 214,
+   "hero": "bartholomew",
+   "other": "philip-apostle",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 214
+  },
+  {
+   "i": 215,
+   "hero": "philip-apostle",
+   "other": "bartholomew",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 215
+  },
+  {
+   "i": 216,
+   "hero": "matthew-apostle",
+   "other": "philip-apostle",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 216
+  },
+  {
+   "i": 217,
+   "hero": "philip-apostle",
+   "other": "matthew-apostle",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 217
+  },
+  {
+   "i": 218,
+   "hero": "james-alphaeus",
+   "other": "philip-apostle",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 218
+  },
+  {
+   "i": 219,
+   "hero": "philip-apostle",
+   "other": "james-alphaeus",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 219
+  },
+  {
+   "i": 220,
+   "hero": "philip-apostle",
+   "other": "simon-zealot",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 220
+  },
+  {
+   "i": 221,
+   "hero": "simon-zealot",
+   "other": "philip-apostle",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 221
+  },
+  {
+   "i": 222,
+   "hero": "mary-mother-jesus",
+   "other": "philip-apostle",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 222
+  },
+  {
+   "i": 223,
+   "hero": "philip-apostle",
+   "other": "mary-mother-jesus",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 223
+  },
+  {
+   "i": 224,
+   "hero": "nathanael",
+   "other": "thomas",
+   "exportCat": "meetings",
+   "exportLabel": "Вместе при Тивериадском море",
+   "refs": [
+    "Ин 21:1–3"
+   ],
+   "i_global": 224
+  },
+  {
+   "i": 225,
+   "hero": "thomas",
+   "other": "nathanael",
+   "exportCat": "meetings",
+   "exportLabel": "Вместе при Тивериадском море",
+   "refs": [
+    "Ин 21:1–3"
+   ],
+   "i_global": 225
+  },
+  {
+   "i": 226,
+   "hero": "john-zebedee",
+   "other": "nathanael",
+   "exportCat": "meetings",
+   "exportLabel": "Были вместе при Тивериадском море",
+   "refs": [
+    "Ин 21:1–8"
+   ],
+   "i_global": 226
+  },
+  {
+   "i": 227,
+   "hero": "nathanael",
+   "other": "john-zebedee",
+   "exportCat": "meetings",
+   "exportLabel": "Были вместе при Тивериадском море",
+   "refs": [
+    "Ин 21:1–8"
+   ],
+   "i_global": 227
+  },
+  {
+   "i": 228,
+   "hero": "james-zebedee",
+   "other": "nathanael",
+   "exportCat": "meetings",
+   "exportLabel": "Были вместе при Тивериадском море",
+   "refs": [
+    "Ин 21:1–8"
+   ],
+   "i_global": 228
+  },
+  {
+   "i": 229,
+   "hero": "nathanael",
+   "other": "james-zebedee",
+   "exportCat": "meetings",
+   "exportLabel": "Были вместе при Тивериадском море",
+   "refs": [
+    "Ин 21:1–8"
+   ],
+   "i_global": 229
+  },
+  {
+   "i": 230,
+   "hero": "joseph-arimathea",
+   "other": "nicodemus",
+   "exportCat": "allies",
+   "exportLabel": "Вместе погребли Иисуса",
+   "refs": [
+    "Ин 19:38–42"
+   ],
+   "i_global": 230
+  },
+  {
+   "i": 231,
+   "hero": "nicodemus",
+   "other": "joseph-arimathea",
+   "exportCat": "allies",
+   "exportLabel": "Вместе погребли Иисуса",
+   "refs": [
+    "Ин 19:38–42"
+   ],
+   "i_global": 231
+  },
+  {
+   "i": 232,
+   "hero": "judas-iscariot",
+   "other": "simon-father-judas",
+   "exportCat": "family",
+   "exportLabel": "Отец",
+   "refs": [
+    "Ин 13:2",
+    "Ин 6:71"
+   ],
+   "i_global": 232
+  },
+  {
+   "i": 233,
+   "hero": "simon-father-judas",
+   "other": "judas-iscariot",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "Ин 13:2",
+    "Ин 6:71"
+   ],
+   "i_global": 233
+  },
+  {
+   "i": 234,
+   "hero": "judas-iscariot",
+   "other": "mary-bethany",
+   "exportCat": "meetings",
+   "exportLabel": "Возразил по поводу помазания",
+   "refs": [
+    "Ин 12:1–8"
+   ],
+   "i_global": 234
+  },
+  {
+   "i": 235,
+   "hero": "mary-bethany",
+   "other": "judas-iscariot",
+   "exportCat": "meetings",
+   "exportLabel": "Возразил по поводу помазания",
+   "refs": [
+    "Ин 12:1–8"
+   ],
+   "i_global": 235
+  },
+  {
+   "i": 236,
+   "hero": "james-zebedee",
+   "other": "thomas",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 236
+  },
+  {
+   "i": 237,
+   "hero": "thomas",
+   "other": "james-zebedee",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 237
+  },
+  {
+   "i": 238,
+   "hero": "john-zebedee",
+   "other": "thomas",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 238
+  },
+  {
+   "i": 239,
+   "hero": "thomas",
+   "other": "john-zebedee",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 239
+  },
+  {
+   "i": 240,
+   "hero": "bartholomew",
+   "other": "thomas",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 240
+  },
+  {
+   "i": 241,
+   "hero": "thomas",
+   "other": "bartholomew",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 241
+  },
+  {
+   "i": 242,
+   "hero": "matthew-apostle",
+   "other": "thomas",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 242
+  },
+  {
+   "i": 243,
+   "hero": "thomas",
+   "other": "matthew-apostle",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 243
+  },
+  {
+   "i": 244,
+   "hero": "james-alphaeus",
+   "other": "thomas",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 244
+  },
+  {
+   "i": 245,
+   "hero": "thomas",
+   "other": "james-alphaeus",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 245
+  },
+  {
+   "i": 246,
+   "hero": "simon-zealot",
+   "other": "thomas",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 246
+  },
+  {
+   "i": 247,
+   "hero": "thomas",
+   "other": "simon-zealot",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 247
+  },
+  {
+   "i": 248,
+   "hero": "mary-mother-jesus",
+   "other": "thomas",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 248
+  },
+  {
+   "i": 249,
+   "hero": "thomas",
+   "other": "mary-mother-jesus",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 249
+  },
+  {
+   "i": 250,
+   "hero": "martha",
+   "other": "mary-bethany",
+   "exportCat": "family",
+   "exportLabel": "Сестра",
+   "refs": [
+    "Ин 11:1–5",
+    "Ин 11:28–32"
+   ],
+   "i_global": 250
+  },
+  {
+   "i": 251,
+   "hero": "mary-bethany",
+   "other": "martha",
+   "exportCat": "family",
+   "exportLabel": "Сестра",
+   "refs": [
+    "Ин 11:1–5",
+    "Ин 11:28–32"
+   ],
+   "i_global": 251
+  },
+  {
+   "i": 252,
+   "hero": "lazarus-bethany",
+   "other": "martha",
+   "exportCat": "family",
+   "exportLabel": "Сестра",
+   "refs": [
+    "Ин 11:1–5"
+   ],
+   "i_global": 252
+  },
+  {
+   "i": 253,
+   "hero": "martha",
+   "other": "lazarus-bethany",
+   "exportCat": "family",
+   "exportLabel": "Брат",
+   "refs": [
+    "Ин 11:1–5"
+   ],
+   "i_global": 253
+  },
+  {
+   "i": 254,
+   "hero": "lazarus-bethany",
+   "other": "mary-bethany",
+   "exportCat": "family",
+   "exportLabel": "Сестра",
+   "refs": [
+    "Ин 11:1–5"
+   ],
+   "i_global": 254
+  },
+  {
+   "i": 255,
+   "hero": "mary-bethany",
+   "other": "lazarus-bethany",
+   "exportCat": "family",
+   "exportLabel": "Брат",
+   "refs": [
+    "Ин 11:1–5"
+   ],
+   "i_global": 255
+  },
+  {
+   "i": 256,
+   "hero": "annas",
+   "other": "caiaphas",
+   "exportCat": "family",
+   "exportLabel": "Зять",
+   "refs": [
+    "Ин 18:13",
+    "Ин 18:24"
+   ],
+   "i_global": 256
+  },
+  {
+   "i": 257,
+   "hero": "caiaphas",
+   "other": "annas",
+   "exportCat": "family",
+   "exportLabel": "Тесть",
+   "refs": [
+    "Ин 18:13",
+    "Ин 18:24"
+   ],
+   "i_global": 257
+  },
+  {
+   "i": 258,
+   "hero": "annas",
+   "other": "john-zebedee",
+   "exportCat": "meetings",
+   "exportLabel": "Перед советом в Иерусалиме",
+   "refs": [
+    "Деян 4:5–20"
+   ],
+   "i_global": 258
+  },
+  {
+   "i": 259,
+   "hero": "john-zebedee",
+   "other": "annas",
+   "exportCat": "meetings",
+   "exportLabel": "Присутствовал на совете",
+   "refs": [
+    "Деян 4:5–20"
+   ],
+   "i_global": 259
+  },
+  {
+   "i": 260,
+   "hero": "malchus",
+   "other": "malchus-relative",
+   "exportCat": "family",
+   "exportLabel": "Родственник; степень родства не уточнена",
+   "refs": [
+    "Ин 18:26"
+   ],
+   "i_global": 260
+  },
+  {
+   "i": 261,
+   "hero": "malchus-relative",
+   "other": "malchus",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Ин 18:26"
+   ],
+   "i_global": 261
+  },
+  {
+   "i": 262,
+   "hero": "pilate-wife",
+   "other": "pontius-pilate",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Мф 27:19"
+   ],
+   "i_global": 262
+  },
+  {
+   "i": 263,
+   "hero": "pontius-pilate",
+   "other": "pilate-wife",
+   "exportCat": "family",
+   "exportLabel": "Жена",
+   "refs": [
+    "Мф 27:19"
+   ],
+   "i_global": 263
+  }
+ ]
+}

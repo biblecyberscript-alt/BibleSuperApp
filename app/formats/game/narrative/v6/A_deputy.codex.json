@@ -1,0 +1,1190 @@
+{
+  "cards": [
+    {
+      "id": "dep1_premium",
+      "kind": "card",
+      "post": "deputy",
+      "shift": 1,
+      "order": 1,
+      "speaker": {
+        "role": "Центурион",
+        "name": "Бравус"
+      },
+      "vtype": "peer",
+      "pressure": ["boss", "circ", "need"],
+      "text": "Аве, господин заместитель! Солдаты уже вписали премию в семейный бюджет. Смету ещё не принесли. От старшин вам кошель.",
+      "variants": [],
+      "quote": null,
+      "ask": "Выписать гарнизону премию без сметы?",
+      "left": {
+        "label": "Ждать смету",
+        "effects": [-5, 0, 0, 5],
+        "purse": -3,
+        "outcome": "Бравус забрал кошель. За срочную доставку ведомости заплатили вы.",
+        "setFlags": [],
+        "notes": []
+      },
+      "right": {
+        "label": "Выписать без сметы",
+        "effects": [10, 0, 0, -10],
+        "purse": 6,
+        "outcome": "Бравус унёс ордер. Кошель оставил под ведомостью.",
+        "setFlags": ["debt_bravus"],
+        "notes": []
+      },
+      "requires": null,
+      "source": ["В"],
+      "ref": null,
+      "authorNote": "Адаптация CARDS_v4 №1. Премия, кошель старшин и просьба Бравуса вымышлены.",
+      "shiftRule": "К каждому расходу приложить смету."
+    },
+    {
+      "id": "dep1_grain_contract",
+      "kind": "card",
+      "post": "deputy",
+      "shift": 1,
+      "order": 2,
+      "speaker": {
+        "role": "Казначей",
+        "name": "Нумерий"
+      },
+      "vtype": "peer",
+      "pressure": ["boss", "circ", "need"],
+      "text": "За ночь на складе отсырел нижний ряд мешков. Мой шурин привезёт сухое зерно втридорога. За срочную печать вам двенадцать.",
+      "variants": [],
+      "quote": null,
+      "ask": "Подписать закупку у шурина Нумерия?",
+      "left": {
+        "label": "Собрать предложения",
+        "effects": [-5, 0, 5, 10],
+        "purse": -5,
+        "outcome": "Пять денариев ушли на гонцов. Зерно заказали по обычной цене.",
+        "setFlags": [],
+        "notes": ["Д15"]
+      },
+      "right": {
+        "label": "Подписать договор",
+        "effects": [5, 0, -5, -10],
+        "purse": 12,
+        "outcome": "Зерно уже на складе. Нумерий оставил плату за печать.",
+        "setFlags": ["debt_numerius"],
+        "notes": ["Д15"]
+      },
+      "requires": null,
+      "source": ["В"],
+      "ref": null,
+      "authorNote": "Вымышлены закупка, родство и вознаграждение. Д15 фиксирует условия исходного предложения при любом решении."
+    },
+    {
+      "id": "dep1_aqueduct",
+      "kind": "card",
+      "post": "deputy",
+      "shift": 1,
+      "order": 3,
+      "speaker": {
+        "role": "Казначей",
+        "name": "Нумерий"
+      },
+      "vtype": "peer",
+      "pressure": ["boss", "circ", "need"],
+      "text": "Подрядчик акведука ушёл с авансом. На стройке остались клинья и люди без платы. Управители Храма требуют отчёт о расходах.",
+      "variants": [],
+      "quote": null,
+      "ask": "Отправить агентов за подрядчиком?",
+      "left": {
+        "label": "Отложить розыск",
+        "effects": [0, -5, -5, 5],
+        "purse": 0,
+        "outcome": "Расходы на погоню сняли со сметы. Рабочим велели ждать расчёта.",
+        "setFlags": ["aqueduct_pay_frozen"],
+        "notes": []
+      },
+      "right": {
+        "label": "Начать розыск",
+        "effects": [5, 5, 5, -5],
+        "purse": -5,
+        "outcome": "Готов лист приказа. Вы заплатили за ночлег рабочих у стройки.",
+        "setFlags": [],
+        "notes": [],
+        "mission": "A"
+      },
+      "requires": null,
+      "source": ["И", "В"],
+      "ref": null,
+      "authorNote": "Строительство связано с историей акведука у Иосифа Флавия (Древности 18.60–62). Подрядчик, розыск и роль заместителя вымышлены."
+    },
+    {
+      "id": "dep1_double_ledger",
+      "kind": "card",
+      "post": "deputy",
+      "shift": 1,
+      "order": 4,
+      "speaker": {
+        "role": "Агент",
+        "name": "Фабий"
+      },
+      "vtype": "own",
+      "pressure": ["boss", "circ", "need"],
+      "text": "Писец принёс две ведомости Нумерия. Во второй соскоблен итог. Сводку ждут к вечеру. За срочную печать казначей оставил шесть.",
+      "variants": [],
+      "quote": null,
+      "ask": "Сверить обе ведомости перед отправкой?",
+      "left": {
+        "label": "Отправить сводку",
+        "effects": [5, 0, -5, -5],
+        "purse": 6,
+        "outcome": "Сводку приняли в срок. Оба платёжных листа ушли в казну.",
+        "setFlags": ["numerius_ledger_sent"],
+        "notes": []
+      },
+      "right": {
+        "label": "Сверить ведомости",
+        "effects": [-5, 0, 5, 5],
+        "purse": -3,
+        "outcome": "Одна выплата проведена дважды. Вы оплатили доставку выписки.",
+        "setFlags": ["dirt_numerius"],
+        "notes": ["Д16"]
+      },
+      "requires": null,
+      "source": ["В"],
+      "ref": null,
+      "authorNote": "Двойная ведомость и сверка вымышлены. Пока двойной платёж в сводке, на подвоз воды остаётся меньше средств. Нумерий рискует раскрытием при наличии сверенной выписки."
+    },
+    {
+      "id": "dep1_water_carts",
+      "kind": "card",
+      "post": "deputy",
+      "shift": 1,
+      "order": 5,
+      "speaker": {
+        "role": "Водонос",
+        "name": ""
+      },
+      "vtype": "down",
+      "pressure": ["boss", "circ", "need"],
+      "text": "У нижних домов сухие кувшины. Авдий просит довезти воду и до храмового двора. Возчики уже подкатили бочки к военным повозкам.",
+      "variants": [
+        {
+          "when": "flag:aqueduct_pay_frozen",
+          "text": "Рабочие ждут расчёта у стройки, а в нижних домах нет воды. Авдий просит довезти хоть одну бочку до двора."
+        },
+        {
+          "when": "flag:numerius_ledger_sent",
+          "text": "Сводку уже приняли. Плату за подвоз урезали, кувшины сухие. Авдий просит повозки для нижних домов и храмового двора."
+        }
+      ],
+      "quote": null,
+      "ask": "Пустить резервные повозки на подвоз воды?",
+      "left": {
+        "label": "Оставить гарнизону",
+        "effects": [5, -5, -10, 10],
+        "purse": 5,
+        "outcome": "Повозки остались у гарнизона. Возчик оставил пять денариев за право продавать воду.",
+        "setFlags": ["water_monopoly"],
+        "notes": []
+      },
+      "right": {
+        "label": "Подвезти воду",
+        "effects": [-5, 10, 15, -10],
+        "purse": -7,
+        "outcome": "Воду развезли по дворам. Вы доплатили возчикам за вечерний рейс.",
+        "setFlags": [],
+        "notes": []
+      },
+      "requires": null,
+      "source": ["В"],
+      "ref": null,
+      "authorNote": "Подвоз воды в Иерусалиме и участие Авдия вымышлены. Водонос пришёл с прошением в Кесарию."
+    },
+    {
+      "id": "dep1_pilate_letter",
+      "kind": "card",
+      "post": "deputy",
+      "shift": 1,
+      "order": 6,
+      "speaker": {
+        "role": "Письмо префекта",
+        "name": "Пилат"
+      },
+      "vtype": "up",
+      "pressure": ["boss", "circ"],
+      "text": "Управители складов при Храме просят отсрочить сбор за масло. На их письме три печати. Мешок со сборами уходит сегодня.",
+      "variants": [
+        {
+          "when": "flag:water_monopoly",
+          "text": "На цену воды уже жалуются. Теперь управители храмовых складов просят отсрочь сбор за масло. Мешок со сборами уходит сегодня."
+        }
+      ],
+      "quote": null,
+      "ask": "Взыскать сбор сейчас или дать отсрочку?",
+      "left": {
+        "label": "Взыскать сейчас",
+        "effects": [10, -10, -5, 5],
+        "purse": 0,
+        "outcome": "Сбор ушёл с обозом. У склада остановили выдачу масла.",
+        "setFlags": ["temple_dues_collected"],
+        "notes": []
+      },
+      "right": {
+        "label": "Дать отсрочку",
+        "effects": [-5, 15, 5, -5],
+        "purse": -4,
+        "outcome": "Масло выдали. В Рим ушла ваша расписка и недовес в мешке.",
+        "setFlags": [],
+        "notes": []
+      },
+      "requires": null,
+      "source": ["В"],
+      "ref": null,
+      "authorNote": "Письмо Пилата и отсрочка по сбору вымышлены. Складской сбор и выдача масла относятся к портовой Кесарии."
+    },
+    {
+      "id": "dep2_avdiy",
+      "kind": "card",
+      "post": "deputy",
+      "shift": 2,
+      "order": 1,
+      "speaker": {
+        "role": "Посланник Храма",
+        "name": "Авдий"
+      },
+      "vtype": "peer",
+      "pressure": ["boss", "circ", "need"],
+      "text": "Задержанного взяли по нашей жалобе. Моя стража ждёт у дверей. Вот шесть денариев на дорогу, а под ними расписка.",
+      "variants": [
+        {
+          "when": "family:daughter_sick",
+          "text": "Ваш посыльный сказал, что лекарь ждёт шесть денариев. Вот шесть на дорогу. Стража заберёт задержанного по вашей расписке."
+        }
+      ],
+      "quote": null,
+      "ask": "Передать задержанного храмовой страже без римского разбирательства?",
+      "left": {
+        "label": "Назначить слушание",
+        "effects": [-5, -15, 5, 0],
+        "purse": -6,
+        "outcome": "Слушание назначили. Вы оплатили задержанному еду до разбора.",
+        "setFlags": [],
+        "notes": []
+      },
+      "right": {
+        "label": "Передать страже",
+        "effects": [5, 20, -5, 5],
+        "purse": 6,
+        "outcome": "Стража увела задержанного. Дорожные деньги остались у вас.",
+        "setFlags": ["debt_avdiy"],
+        "notes": []
+      },
+      "requires": null,
+      "source": ["В"],
+      "ref": null,
+      "authorNote": "Жалоба, задержанный, передача и деньги вымышлены. Семейная ветка опирается на болезнь дочери в доме 1 и цену лекаря.",
+      "shiftRule": "По каждой жалобе оставить запись."
+    },
+    {
+      "id": "dep2_nephew",
+      "kind": "card",
+      "post": "deputy",
+      "shift": 2,
+      "order": 2,
+      "speaker": {
+        "role": "Писец",
+        "name": ""
+      },
+      "vtype": "own",
+      "pressure": ["boss", "circ", "need"],
+      "text": "Прошениями из Храма подпёрли дверцу шкафа. Возьмите моего племянника без испытания. Первый месяц он обойдётся без жалованья.",
+      "variants": [
+        {
+          "when": "flag:temple_dues_collected",
+          "text": "Из Храма пишут о задержанном масле. Письмом уже подпёрли дверцу шкафа. Возьмите племянника на месяц без жалованья и без испытания."
+        }
+      ],
+      "quote": null,
+      "ask": "Взять племянника Писца без испытания?",
+      "left": {
+        "label": "Провести испытание",
+        "effects": [5, 5, 5, -5],
+        "purse": -4,
+        "outcome": "Вы оплатили листы для испытания. Разбор прошений поручили опытному писцу.",
+        "setFlags": [],
+        "notes": []
+      },
+      "right": {
+        "label": "Взять племянника",
+        "effects": [0, 0, -5, 10],
+        "purse": 8,
+        "outcome": "Племянник сел за стол. Писец принёс восемь денариев «за образцы письма».",
+        "setFlags": ["debt_scribe"],
+        "notes": []
+      },
+      "requires": null,
+      "source": ["В"],
+      "ref": null,
+      "authorNote": "Племянник и наём вымышлены. Начальный месяц без жалованья экономит казне деньги, а личное подношение идёт семье героя."
+    },
+    {
+      "id": "dep2_caravan",
+      "kind": "card",
+      "post": "deputy",
+      "shift": 2,
+      "order": 3,
+      "speaker": {
+        "role": "Старшина купцов",
+        "name": ""
+      },
+      "vtype": "down",
+      "pressure": ["boss", "circ"],
+      "text": "Везём муку в Кесарию и масло для Храма. Без охраны возчики переждут на заставе. Хлебники уже выставили пустые лари.",
+      "variants": [],
+      "quote": null,
+      "ask": "Дать купеческому каравану охрану?",
+      "left": {
+        "label": "Оставить караул",
+        "effects": [5, 0, -10, 10],
+        "purse": 0,
+        "outcome": "Караул остался на месте. Купцы сняли обоз с сегодняшней отправки.",
+        "setFlags": ["caravan_unescorted"],
+        "notes": []
+      },
+      "right": {
+        "label": "Выделить охрану",
+        "effects": [-5, 5, 10, -5],
+        "purse": -5,
+        "outcome": "Готов лист приказа. Вы заплатили гонцу, чтобы обоз ещё подождал.",
+        "setFlags": [],
+        "notes": [],
+        "mission": "B"
+      },
+      "requires": null,
+      "source": ["В"],
+      "ref": null,
+      "authorNote": "Адаптация караванов из CARDS_v4 П2. Дорога и грузы вымышленного обоза в пределах владений Пилата."
+    },
+    {
+      "id": "dep2_paid_letters",
+      "kind": "card",
+      "post": "deputy",
+      "shift": 2,
+      "order": 4,
+      "speaker": {
+        "role": "Агент",
+        "name": "Феликс"
+      },
+      "vtype": "own",
+      "pressure": ["boss", "circ", "need"],
+      "text": "Я записал, с кого Писец брал плату за копии частных писем. Сводку ждут к полудню. Вам он принёс девять денариев «за хранение».",
+      "variants": [],
+      "quote": null,
+      "ask": "Сверить копии с журналом выдачи писем?",
+      "left": {
+        "label": "Убрать копии",
+        "effects": [5, 0, -10, 0],
+        "purse": 9,
+        "outcome": "Сводку отправили в срок. Отдельную тетрадь убрали в стол.",
+        "setFlags": ["scribe_letters_shelved"],
+        "notes": []
+      },
+      "right": {
+        "label": "Сверить копии",
+        "effects": [-5, 0, 10, -5],
+        "purse": -5,
+        "outcome": "Плату за хранение вернули. Вы оплатили заверение сверки у свидетеля.",
+        "setFlags": ["dirt_scribe"],
+        "notes": ["Д17"]
+      },
+      "requires": null,
+      "source": ["В"],
+      "ref": null,
+      "authorNote": "Переписка и платные копии вымышлены. Феликс записывает наблюдения, компромат появляется после сверки."
+    },
+    {
+      "id": "dep2_races",
+      "kind": "card",
+      "post": "deputy",
+      "shift": 2,
+      "order": 5,
+      "speaker": {
+        "role": "Агент",
+        "name": "Прискус"
+      },
+      "vtype": "own",
+      "pressure": ["boss", "circ", "need"],
+      "text": "Люди Бравуса ушли с поста на бега. Караулка заперта, ключ у меня. Старшина предлагает семь денариев за чистую ведомость.",
+      "variants": [
+        {
+          "when": "flag:scribe_letters_shelved",
+          "text": "У бегов продавали копии писем. Солдаты Бравуса тоже там, а ключ от поста у меня. Старшина предлагает семь за ведомость."
+        },
+        {
+          "when": "flag:caravan_unescorted",
+          "text": "Из-за задержки купцов хлебники требуют караул. Люди Бравуса на бегах. Ключ от поста у меня. Старшина предлагает семь за ведомость."
+        }
+      ],
+      "quote": null,
+      "ask": "Внести пропуск караула в рапорт?",
+      "left": {
+        "label": "Принять ведомость",
+        "effects": [-5, 0, -5, 10],
+        "purse": 7,
+        "outcome": "Плату резерву сберегли. В ведомости пост закрыт, а ключ всё ещё на столе.",
+        "setFlags": ["races_covered"],
+        "notes": []
+      },
+      "right": {
+        "label": "Записать пропуск",
+        "effects": [10, 0, 5, -5],
+        "purse": -5,
+        "outcome": "Резерв занял пост. Вы оплатили доставку рапорта и приложили табель.",
+        "setFlags": ["dirt_bravus"],
+        "notes": ["Д18"]
+      },
+      "requires": null,
+      "source": ["В"],
+      "ref": null,
+      "authorNote": "Адаптация CARDS_v4 П4. Бега, отсутствие караула в этот день и рапорт в этой игровой сцене вымышлены."
+    },
+    {
+      "id": "dep_hold_numerius_debt",
+      "kind": "loophole",
+      "post": "deputy",
+      "shift": null,
+      "order": 1,
+      "speaker": {
+        "role": "Казначей",
+        "name": "Нумерий"
+      },
+      "vtype": "peer",
+      "pressure": ["boss", "circ"],
+      "text": "Доклад о казне готов. Договор на зерно у моего шурина лежит сверху. Вы его тогда подписали. Могу придержать нынешний лист.",
+      "variants": [],
+      "quote": null,
+      "ask": "Напомнить Нумерию о долге за зерно?",
+      "left": {
+        "label": "Оставить доклад",
+        "effects": [0, 0, 0, 0],
+        "purse": 0,
+        "outcome": "Доклад ушёл с прежней строкой.",
+        "setFlags": [],
+        "notes": []
+      },
+      "right": {
+        "label": "Напомнить о долге",
+        "effects": [0, 0, 0, 0],
+        "purse": 0,
+        "outcome": "Нумерий положил доклад под договор и запер ящик.",
+        "setFlags": ["held", "called_debt_numerius"],
+        "notes": []
+      },
+      "requires": "edge:treasury && !crisis && !flag:held && flag:debt_numerius",
+      "source": ["В"],
+      "ref": null,
+      "authorNote": "Вымысел. После услуги Нумерий снова просит провести закупку по семейному договору."
+    },
+    {
+      "id": "dep_hold_numerius_dirt",
+      "kind": "loophole",
+      "post": "deputy",
+      "shift": null,
+      "order": 2,
+      "speaker": {
+        "role": "Казначей",
+        "name": "Нумерий"
+      },
+      "vtype": "peer",
+      "pressure": ["boss", "circ"],
+      "text": "Нумерий уже свернул доклад. Увидел выписку с двумя строками об одной выплате и придержал край свитка ладонью.",
+      "variants": [],
+      "quote": null,
+      "ask": "Пригрозить приложить выписку к его докладу?",
+      "left": {
+        "label": "Оставить доклад",
+        "effects": [0, 0, 0, 0],
+        "purse": 0,
+        "outcome": "Доклад ушёл с прежней строкой.",
+        "setFlags": [],
+        "notes": []
+      },
+      "right": {
+        "label": "Пригрозить выпиской",
+        "effects": [0, 0, 0, 0],
+        "purse": 0,
+        "outcome": "Нумерий забрал доклад. Выписку он долго держал за угол.",
+        "setFlags": ["held", "blackmail_numerius"],
+        "notes": []
+      },
+      "requires": "edge:treasury && !crisis && !flag:held && flag:dirt_numerius",
+      "source": ["В"],
+      "ref": null,
+      "authorNote": "Вымысел. Угроза строится на заверенной сверке Д16. Нумерий становится врагом."
+    },
+    {
+      "id": "dep_hold_numerius_bribe",
+      "kind": "loophole",
+      "post": "deputy",
+      "shift": null,
+      "order": 3,
+      "speaker": {
+        "role": "Казначей",
+        "name": "Нумерий"
+      },
+      "vtype": "peer",
+      "pressure": ["boss", "circ", "need"],
+      "text": "Тридцать денариев, и доклад останется у меня. Можете не искать мешочка. В прежних расходах один освободился.",
+      "variants": [
+        {
+          "when": "flag:numerius_ledger_sent",
+          "text": "Сводку мы провели одной печатью. Для этого доклада хватит тридцати денариев. Пустой мешочек у меня есть."
+        }
+      ],
+      "quote": null,
+      "ask": "Заплатить Нумерию тридцать денариев за доклад?",
+      "left": {
+        "label": "Оставить доклад",
+        "effects": [0, 0, 0, 0],
+        "purse": 0,
+        "outcome": "Доклад ушёл с прежней строкой.",
+        "setFlags": [],
+        "notes": []
+      },
+      "right": {
+        "label": "Заплатить Нумерию",
+        "effects": [0, 0, 0, 0],
+        "purse": -30,
+        "outcome": "Нумерий убрал деньги в ящик, а доклад положил под счётную доску.",
+        "setFlags": ["held", "bribe_numerius"],
+        "notes": []
+      },
+      "requires": "edge:treasury && !crisis && !flag:held && purse>=30",
+      "source": ["В"],
+      "ref": null,
+      "authorNote": "Вымысел. Деньги из семейного кошелька. Услуга даёт Нумерию повод просить ещё."
+    },
+    {
+      "id": "dep_hold_numerius_scapegoat",
+      "kind": "loophole",
+      "post": "deputy",
+      "shift": null,
+      "order": 4,
+      "speaker": {
+        "role": "Казначей",
+        "name": "Нумерий"
+      },
+      "vtype": "peer",
+      "pressure": ["boss", "circ"],
+      "text": "В докладе о казне осталось место для имени. Парвус сдал ключ от склада утром. В журнале ещё видно, когда он его вернул.",
+      "variants": [],
+      "quote": null,
+      "ask": "Приписать Парвусу недостачу из-за его ставок?",
+      "left": {
+        "label": "Оставить доклад",
+        "effects": [0, 0, 0, 0],
+        "purse": 0,
+        "outcome": "Доклад ушёл с прежней строкой.",
+        "setFlags": [],
+        "notes": []
+      },
+      "right": {
+        "label": "Вписать Парвуса",
+        "effects": [0, 0, 0, 0],
+        "purse": 0,
+        "outcome": "В докладе появилась строка о ставках. Ключ Парвуса лежит на журнале.",
+        "setFlags": ["held", "scapegoat_Парвус"],
+        "notes": []
+      },
+      "requires": "edge:treasury && !crisis && !flag:held && agent_free:Парвус",
+      "source": ["В"],
+      "ref": null,
+      "authorNote": "Вымысел. Парвус теряет место. Позднее его семья приходит к столу заместителя."
+    },
+    {
+      "id": "dep_hold_bravus_debt",
+      "kind": "loophole",
+      "post": "deputy",
+      "shift": null,
+      "order": 1,
+      "speaker": {
+        "role": "Центурион",
+        "name": "Бравус"
+      },
+      "vtype": "peer",
+      "pressure": ["boss", "circ"],
+      "text": "Премию гарнизону вы тогда провели. Ордер у меня до сих пор в сумке. Сегодня в этой сумке лежит доклад Пилату.",
+      "variants": [],
+      "quote": null,
+      "ask": "Напомнить Бравусу о премии без сметы?",
+      "left": {
+        "label": "Оставить доклад",
+        "effects": [0, 0, 0, 0],
+        "purse": 0,
+        "outcome": "Доклад ушёл с прежней строкой.",
+        "setFlags": [],
+        "notes": []
+      },
+      "right": {
+        "label": "Напомнить о премии",
+        "effects": [0, 0, 0, 0],
+        "purse": 0,
+        "outcome": "Бравус убрал ордер вместе с докладом и застегнул сумку.",
+        "setFlags": ["held", "called_debt_bravus"],
+        "notes": []
+      },
+      "requires": "edge:boss && !crisis && !flag:held && flag:debt_bravus",
+      "source": ["В"],
+      "ref": null,
+      "authorNote": "Вымысел. Бравус оставляет доклад у себя и позже приходит за новой услугой."
+    },
+    {
+      "id": "dep_hold_bravus_dirt",
+      "kind": "loophole",
+      "post": "deputy",
+      "shift": null,
+      "order": 2,
+      "speaker": {
+        "role": "Центурион",
+        "name": "Бравус"
+      },
+      "vtype": "peer",
+      "pressure": ["boss", "circ"],
+      "text": "До гонца есть время. Бравус узнал на вашем столе табель с пустым постом. Внизу стоит его подпись.",
+      "variants": [],
+      "quote": null,
+      "ask": "Пригрозить приложить к докладу табель караула?",
+      "left": {
+        "label": "Оставить доклад",
+        "effects": [0, 0, 0, 0],
+        "purse": 0,
+        "outcome": "Доклад ушёл с прежней строкой.",
+        "setFlags": [],
+        "notes": []
+      },
+      "right": {
+        "label": "Пригрозить табелем",
+        "effects": [0, 0, 0, 0],
+        "purse": 0,
+        "outcome": "Бравус отозвал доклад. Табель оставил у вас.",
+        "setFlags": ["held", "blackmail_bravus"],
+        "notes": []
+      },
+      "requires": "edge:boss && !crisis && !flag:held && flag:dirt_bravus",
+      "source": ["В"],
+      "ref": null,
+      "authorNote": "Вымысел. Угроза использует рапорт Д18. Бравус становится врагом."
+    },
+    {
+      "id": "dep_hold_bravus_bribe",
+      "kind": "loophole",
+      "post": "deputy",
+      "shift": null,
+      "order": 3,
+      "speaker": {
+        "role": "Центурион",
+        "name": "Бравус"
+      },
+      "vtype": "peer",
+      "pressure": ["boss", "circ", "need"],
+      "text": "Гонец ещё у коновязи. За тридцать денариев он уедет без моего доклада. Коням и так пора дать воды.",
+      "variants": [
+        {
+          "when": "flag:races_covered",
+          "text": "Ведомость с бегов приняли. За тридцать денариев доклад останется здесь. Бравус придержал ремень дорожной сумки."
+        }
+      ],
+      "quote": null,
+      "ask": "Заплатить Бравусу тридцать денариев?",
+      "left": {
+        "label": "Оставить доклад",
+        "effects": [0, 0, 0, 0],
+        "purse": 0,
+        "outcome": "Доклад ушёл с прежней строкой.",
+        "setFlags": [],
+        "notes": []
+      },
+      "right": {
+        "label": "Заплатить Бравусу",
+        "effects": [0, 0, 0, 0],
+        "purse": -30,
+        "outcome": "Бравус пересчитал монеты. Гонцу вынесли только дорожный лист.",
+        "setFlags": ["held", "bribe_bravus"],
+        "notes": []
+      },
+      "requires": "edge:boss && !crisis && !flag:held && purse>=30",
+      "source": ["В"],
+      "ref": null,
+      "authorNote": "Вымысел. Плату берёт Бравус. Позже он просит ещё."
+    },
+    {
+      "id": "dep_hold_bravus_scapegoat",
+      "kind": "loophole",
+      "post": "deputy",
+      "shift": null,
+      "order": 4,
+      "speaker": {
+        "role": "Центурион",
+        "name": "Бравус"
+      },
+      "vtype": "peer",
+      "pressure": ["boss", "circ"],
+      "text": "Прискус часто ходит один. В ведомости на пустые посты можно поставить его имя. Его отметки о смене у нас на столе.",
+      "variants": [],
+      "quote": null,
+      "ask": "Возложить на Прискуса вину за пустые посты?",
+      "left": {
+        "label": "Оставить доклад",
+        "effects": [0, 0, 0, 0],
+        "purse": 0,
+        "outcome": "Доклад ушёл с прежней строкой.",
+        "setFlags": [],
+        "notes": []
+      },
+      "right": {
+        "label": "Вписать Прискуса",
+        "effects": [0, 0, 0, 0],
+        "purse": 0,
+        "outcome": "На строке о пустых постах Бравус поставил свою печать.",
+        "setFlags": ["held", "scapegoat_Прискус"],
+        "notes": []
+      },
+      "requires": "edge:boss && !crisis && !flag:held && agent_free:Прискус",
+      "source": ["В"],
+      "ref": null,
+      "authorNote": "Вымысел. Прискус теряет место после ложного рапорта. Позднее его семья приходит к столу заместителя."
+    },
+    {
+      "id": "dep_hold_avdiy_debt",
+      "kind": "loophole",
+      "post": "deputy",
+      "shift": null,
+      "order": 1,
+      "speaker": {
+        "role": "Посланник Храма",
+        "name": "Авдий"
+      },
+      "vtype": "peer",
+      "pressure": ["boss", "circ"],
+      "text": "Моя стража получила задержанного по вашей расписке. Я принёс её с собой. Доклад пока лежит под ней.",
+      "variants": [],
+      "quote": null,
+      "ask": "Напомнить Авдию о передаче задержанного?",
+      "left": {
+        "label": "Оставить доклад",
+        "effects": [0, 0, 0, 0],
+        "purse": 0,
+        "outcome": "Доклад ушёл с прежней строкой.",
+        "setFlags": [],
+        "notes": []
+      },
+      "right": {
+        "label": "Напомнить о передаче",
+        "effects": [0, 0, 0, 0],
+        "purse": 0,
+        "outcome": "Авдий забрал обе бумаги. Расписку сложил отдельно.",
+        "setFlags": ["held", "called_debt_avdiy"],
+        "notes": []
+      },
+      "requires": "edge:temple && !crisis && !flag:held && flag:debt_avdiy",
+      "source": ["В"],
+      "ref": null,
+      "authorNote": "Вымысел. Авдий откладывает доклад и позднее приходит с новой просьбой."
+    },
+    {
+      "id": "dep_hold_avdiy_bribe",
+      "kind": "loophole",
+      "post": "deputy",
+      "shift": null,
+      "order": 3,
+      "speaker": {
+        "role": "Посланник Храма",
+        "name": "Авдий"
+      },
+      "vtype": "peer",
+      "pressure": ["boss", "circ", "need"],
+      "text": "Если внесёте тридцать денариев личным даром Храму, я удержу доклад. На столе две бумаги. У квитанции место для вашего имени.",
+      "variants": [],
+      "quote": null,
+      "ask": "Внести тридцать денариев личным даром Храму?",
+      "left": {
+        "label": "Оставить доклад",
+        "effects": [0, 0, 0, 0],
+        "purse": 0,
+        "outcome": "Доклад ушёл с прежней строкой.",
+        "setFlags": [],
+        "notes": []
+      },
+      "right": {
+        "label": "Внести дар",
+        "effects": [0, 0, 0, 0],
+        "purse": -30,
+        "outcome": "Авдий выдал квитанцию. Доклад остался у него.",
+        "setFlags": ["held", "bribe_avdiy"],
+        "notes": []
+      },
+      "requires": "edge:temple && !crisis && !flag:held && purse>=30",
+      "source": ["В"],
+      "ref": null,
+      "authorNote": "Вымысел. Деньги оформляются как личный дар Храму. Приостановка доклада — условие, которое поставил Авдий."
+    },
+    {
+      "id": "dep_hold_avdiy_scapegoat",
+      "kind": "loophole",
+      "post": "deputy",
+      "shift": null,
+      "order": 4,
+      "speaker": {
+        "role": "Посланник Храма",
+        "name": "Авдий"
+      },
+      "vtype": "peer",
+      "pressure": ["boss", "circ"],
+      "text": "От Фабия принесли опись. Её обложку можно приложить к жалобе об оскорблении святыни. На обложке только имя составителя.",
+      "variants": [],
+      "quote": null,
+      "ask": "Возложить на Фабия вину за жалобу?",
+      "left": {
+        "label": "Оставить доклад",
+        "effects": [0, 0, 0, 0],
+        "purse": 0,
+        "outcome": "Доклад ушёл с прежней строкой.",
+        "setFlags": [],
+        "notes": []
+      },
+      "right": {
+        "label": "Вписать Фабия",
+        "effects": [0, 0, 0, 0],
+        "purse": 0,
+        "outcome": "Авдий унёс обложку. Сама опись осталась на столе.",
+        "setFlags": ["held", "scapegoat_Фабий"],
+        "notes": []
+      },
+      "requires": "edge:temple && !crisis && !flag:held && agent_free:Фабий",
+      "source": ["В"],
+      "ref": null,
+      "authorNote": "Вымысел. Вина в жалобе ложная. Фабий теряет место, потом приходит его семья."
+    },
+    {
+      "id": "dep_hold_scribe_debt",
+      "kind": "loophole",
+      "post": "deputy",
+      "shift": null,
+      "order": 1,
+      "speaker": {
+        "role": "Писец",
+        "name": ""
+      },
+      "vtype": "own",
+      "pressure": ["boss", "circ"],
+      "text": "Мой племянник до сих пор сидит у окна, как вы разрешили. Доклад лежит в его стопке. Я могу забрать лист до отправки.",
+      "variants": [],
+      "quote": null,
+      "ask": "Напомнить Писцу о месте для племянника?",
+      "left": {
+        "label": "Оставить доклад",
+        "effects": [0, 0, 0, 0],
+        "purse": 0,
+        "outcome": "Доклад ушёл с прежней строкой.",
+        "setFlags": [],
+        "notes": []
+      },
+      "right": {
+        "label": "Напомнить о месте",
+        "effects": [0, 0, 0, 0],
+        "purse": 0,
+        "outcome": "Писец забрал лист. Племяннику велел продолжать опись.",
+        "setFlags": ["held", "called_debt_scribe"],
+        "notes": []
+      },
+      "requires": "edge:people && !crisis && !flag:held && flag:debt_scribe",
+      "source": ["В"],
+      "ref": null,
+      "authorNote": "Вымысел. Писец задерживает доклад и приходит за следующей услугой."
+    },
+    {
+      "id": "dep_hold_scribe_dirt",
+      "kind": "loophole",
+      "post": "deputy",
+      "shift": null,
+      "order": 2,
+      "speaker": {
+        "role": "Писец",
+        "name": ""
+      },
+      "vtype": "own",
+      "pressure": ["boss", "circ"],
+      "text": "На чистовике осталось поставить печать. Писец увидел тетрадь со своими платными копиями и положил печать набок.",
+      "variants": [],
+      "quote": null,
+      "ask": "Пригрозить приложить к докладу тетрадь с копиями?",
+      "left": {
+        "label": "Оставить доклад",
+        "effects": [0, 0, 0, 0],
+        "purse": 0,
+        "outcome": "Доклад ушёл с прежней строкой.",
+        "setFlags": [],
+        "notes": []
+      },
+      "right": {
+        "label": "Пригрозить тетрадью",
+        "effects": [0, 0, 0, 0],
+        "purse": 0,
+        "outcome": "Писец отложил доклад и попросил вернуть ему тетрадь.",
+        "setFlags": ["held", "blackmail_scribe"],
+        "notes": []
+      },
+      "requires": "edge:people && !crisis && !flag:held && flag:dirt_scribe",
+      "source": ["В"],
+      "ref": null,
+      "authorNote": "Вымысел. Угроза опирается на материалы Д17. Писец становится врагом."
+    },
+    {
+      "id": "dep_hold_scribe_bribe",
+      "kind": "loophole",
+      "post": "deputy",
+      "shift": null,
+      "order": 3,
+      "speaker": {
+        "role": "Писец",
+        "name": ""
+      },
+      "vtype": "own",
+      "pressure": ["boss", "circ", "need"],
+      "text": "Дайте тридцать денариев, и чистовик останется под прессом. Сколько он там пролежит, в описи графы нет.",
+      "variants": [],
+      "quote": null,
+      "ask": "Заплатить Писцу тридцать денариев за доклад?",
+      "left": {
+        "label": "Оставить доклад",
+        "effects": [0, 0, 0, 0],
+        "purse": 0,
+        "outcome": "Доклад ушёл с прежней строкой.",
+        "setFlags": [],
+        "notes": []
+      },
+      "right": {
+        "label": "Заплатить Писцу",
+        "effects": [0, 0, 0, 0],
+        "purse": -30,
+        "outcome": "Писец убрал денарии. Доклад остался под прессом.",
+        "setFlags": ["held", "bribe_scribe"],
+        "notes": []
+      },
+      "requires": "edge:people && !crisis && !flag:held && purse>=30",
+      "source": ["В"],
+      "ref": null,
+      "authorNote": "Вымысел. Писец позже назначает новую плату за молчание."
+    },
+    {
+      "id": "dep_hold_scribe_scapegoat",
+      "kind": "loophole",
+      "post": "deputy",
+      "shift": null,
+      "order": 4,
+      "speaker": {
+        "role": "Писец",
+        "name": ""
+      },
+      "vtype": "own",
+      "pressure": ["boss", "circ"],
+      "text": "Феликс записывал, что кричали у стола. В докладе можно поставить его имя рядом со словом «подстрекал». Его тетрадь у вас.",
+      "variants": [],
+      "quote": null,
+      "ask": "Обвинить Феликса в подстрекательстве?",
+      "left": {
+        "label": "Оставить доклад",
+        "effects": [0, 0, 0, 0],
+        "purse": 0,
+        "outcome": "Доклад ушёл с прежней строкой.",
+        "setFlags": [],
+        "notes": []
+      },
+      "right": {
+        "label": "Вписать Феликса",
+        "effects": [0, 0, 0, 0],
+        "purse": 0,
+        "outcome": "Писец переписал строку. Тетрадь Феликса осталась у вас.",
+        "setFlags": ["held", "scapegoat_Феликс"],
+        "notes": []
+      },
+      "requires": "edge:people && !crisis && !flag:held && agent_free:Феликс",
+      "source": ["В"],
+      "ref": null,
+      "authorNote": "Вымысел. Феликс теряет место по ложному обвинению. Его семья приходит позднее."
+    },
+    {
+      "id": "dep_hold_aqueduct_crisis",
+      "kind": "loophole",
+      "post": "deputy",
+      "shift": 2,
+      "order": null,
+      "speaker": {
+        "role": "Гонец Пилата",
+        "name": ""
+      },
+      "vtype": "up",
+      "pressure": ["boss", "circ"],
+      "text": "После протеста Пилат ждёт одно имя. Ваш человек {agent} стоит у двери и ждёт поручения. На листе о стройке оставили пустую строку.",
+      "variants": [],
+      "quote": null,
+      "ask": "Возложить вину за акведук на своего агента?",
+      "left": {
+        "label": "Оставить строку пустой",
+        "effects": [0, 0, 0, 0],
+        "purse": 0,
+        "outcome": "Гонец унёс лист с пустой строкой.",
+        "setFlags": [],
+        "notes": []
+      },
+      "right": {
+        "label": "Вписать имя",
+        "effects": [0, 0, 0, 0],
+        "purse": 0,
+        "outcome": "Имя {agent} вписано в строку «ответственный».",
+        "setFlags": ["held", "scapegoat_{agent}"],
+        "notes": []
+      },
+      "requires": "crisis && agent_free:*",
+      "source": ["В"],
+      "ref": null,
+      "authorNote": "Ложное обвинение героя вымышлено. Движок подставляет одного выбранного свободного агента в текст, исход и флаг. Агент на задании недоступен."
+    }
+  ],
+  "missions": {
+    "A": {
+      "title": "Найти сбежавшего подрядчика",
+      "stars": 2,
+      "slots": 2,
+      "deadlineSec": 45,
+      "deadlineCards": 2,
+      "full": {
+        "id": "dep_mission_A_full",
+        "kind": "notice",
+        "post": "deputy",
+        "lines": ["Подрядчика нашли на складе у пристани. Аванс вернули по описи.", "К описи приложен черновик. У черновика тоже есть номер."],
+        "effects": [0, 0, 0, 5],
+        "setFlags": [],
+        "notes": ["Д19"],
+        "source": ["В"],
+        "ref": null,
+        "authorNote": "Вымышленный полный исход. Средства вернулись в казну."
+      },
+      "partial": {
+        "id": "dep_mission_A_partial",
+        "kind": "notice",
+        "post": "deputy",
+        "lines": ["Подрядчика видели на пристани. Остались расписки для расчёта с рабочими.", "На полях рапорта даже чайка проходит как свидетель отплытия."],
+        "effects": [0, 0, 5, 0],
+        "setFlags": [],
+        "notes": [],
+        "source": ["В"],
+        "ref": null,
+        "authorNote": "Вымышленный частичный исход. Найдены расписки, деньги ещё разыскивают."
+      },
+      "fail": {
+        "id": "dep_mission_A_fail",
+        "kind": "notice",
+        "post": "deputy",
+        "lines": ["Лодка подрядчика ушла. На берегу нашли только свёрток со старой сметой.", "В бланке есть графа «работает один». Для пустых рук графы нет."],
+        "effects": [-5, 0, 0, -5],
+        "setFlags": [],
+        "notes": [],
+        "source": ["В"],
+        "ref": null,
+        "authorNote": "Вымышленный провал. Подрядчика не нашли, казна оплатила розыск."
+      },
+      "expired": {
+        "id": "dep_mission_A_expired",
+        "kind": "notice",
+        "post": "deputy",
+        "lines": ["Подрядчик скрылся с авансом. На листе розыска осталась только печать «срочно»."],
+        "effects": [0, 0, 0, -10],
+        "setFlags": ["expired_A"],
+        "notes": [],
+        "source": ["В"],
+        "ref": null,
+        "authorNote": "Вымышленное уведомление о просрочке. Сумма аванса в шкалах учтена по NARRATIVE §3.6."
+      }
+    },
+    "B": {
+      "title": "Сопроводить караван купцов",
+      "stars": 2,
+      "slots": 2,
+      "deadlineSec": 40,
+      "deadlineCards": 2,
+      "full": {
+        "id": "dep_mission_B_full",
+        "kind": "notice",
+        "post": "deputy",
+        "lines": ["Весь обоз дошёл. Муку и масло приняли, сбор внесли.", "В отчёте пронумерованы даже черновики. Пустой мешок числится приложением."],
+        "effects": [0, 0, 5, 5],
+        "setFlags": [],
+        "notes": [],
+        "source": ["В"],
+        "ref": null,
+        "authorNote": "Вымышленный полный исход. Обоз прибыл, сбор уплачен."
+      },
+      "partial": {
+        "id": "dep_mission_B_partial",
+        "kind": "notice",
+        "post": "deputy",
+        "lines": ["До Кесарии дошли первые повозки. Остальные купцы заночевали у заставы.", "В рапорте есть точное время, когда в обозе начали спорить о ночлеге."],
+        "effects": [0, 0, 0, 0],
+        "setFlags": [],
+        "notes": [],
+        "source": ["В"],
+        "ref": null,
+        "authorNote": "Вымышленный частичный исход. Часть обоза добралась до причала под охраной."
+      },
+      "fail": {
+        "id": "dep_mission_B_fail",
+        "kind": "notice",
+        "post": "deputy",
+        "lines": ["Обоз нанял чужую охрану. Наш резерв выставил счёт за ожидание.", "Резерв ставил на короткий рейс. За ожидание казна заплатила по полной."],
+        "effects": [-5, 0, -5, -5],
+        "setFlags": [],
+        "notes": [],
+        "source": ["В"],
+        "ref": null,
+        "authorNote": "Вымышленный провал. Купцы наняли других, резерв оплатили из казны."
+      },
+      "expired": {
+        "id": "dep_mission_B_expired",
+        "kind": "notice",
+        "post": "deputy",
+        "lines": ["Купцы ушли с чужим караваном. Сбор ушёл вместе с ним, и хлебники остались без муки."],
+        "effects": [0, 0, -5, -10],
+        "setFlags": ["expired_B"],
+        "notes": [],
+        "source": ["В"],
+        "ref": null,
+        "authorNote": "Вымышленное уведомление о просрочке. Эффекты заданы в NARRATIVE §3.6."
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "Д15",
+      "text": "Нумерий предложил купить зерно у своего шурина втрое дороже обычного.",
+      "ref": null
+    },
+    {
+      "id": "Д16",
+      "text": "Сверка ведомостей Нумерия показала две записи об одной выплате.",
+      "ref": null
+    },
+    {
+      "id": "Д17",
+      "text": "Феликс записал имена покупателей. Сверка с журналом подтвердила происхождение копий в тетради Писца.",
+      "ref": null
+    },
+    {
+      "id": "Д18",
+      "text": "По табелю солдаты Бравуса должны были стоять на посту. Прискус застал его пустым во время бегов.",
+      "ref": null
+    },
+    {
+      "id": "Д19",
+      "text": "Подрядчика нашли у пристани. Полученный им аванс принят обратно в казну по описи.",
+      "ref": null
+    }
+  ],
+  "selfcheck": ["Сверены 6 карточек смены 1 и 5 карточек смены 2, фиксированный порядок, четыре типа посетителей в первой смене, долги и компромат из таблицы §3.5. У Авдия есть вариант family:daughter_sick.", "Проверены длины основных и условных реплик, вопросов, исходов и подписей, стороны свайпов, порядок шкал, ссылки на Д15–Д19 и отсутствие стихов и цитат в обеих сменах.", "Оба приказа открываются правым свайпом. У каждого четыре уведомления без выбора, два слота, две звезды и срок в две карточки. Просрочки сверены с §3.6: 45 секунд и Казна −10 для А, 40 секунд и Народ −5, Казна −10 для Б.", "Проверены 15 лазеек докладчиков и отдельная лазейка кризиса. order задаёт приоритет долг → шантаж → подкуп → подставить. У Авдия нет шантажа, его подкуп оформляется личным даром Храму.", "Для движка: edge:boss, edge:temple, edge:people и edge:treasury относятся к текущему падению по соответствующей шкале. У принятой лазейки есть held и флаг способа, в том числе called_debt_* или blackmail_*. Общий лимит лазеек, переход к приговору при отказе, сброс шкалы и исключение агента после согласия обрабатываются движком по §3.4.", "Перебраны все 2048 последовательностей основных свайпов. При 75% выбора в пользу своего стиля и без эффектов приказов край к концу второй смены наступает в 46–47% партий для каждого из четырёх стилей. На случайных свайпах край в первой смене в 0% базовых партий, с исходами приказов — не более 3,1%. В расчёт не входят замечания, доплата Парвусу и лазейки."]
+}

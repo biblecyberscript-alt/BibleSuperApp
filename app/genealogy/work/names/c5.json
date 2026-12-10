@@ -1,0 +1,3522 @@
+[
+  {
+    "id": "rechMipKdoVdIX7Jw",
+    "en": "Maon",
+    "ru": "Маон",
+    "alt": [],
+    "hint": "сын Шаммая, отец Беф–Цура",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec3LAlubKgbPw9H9",
+    "en": "John Mark",
+    "ru": "Иоанн",
+    "alt": [
+      "Марк"
+    ],
+    "hint": "сын Марии из Иерусалима, спутник Варнавы",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recuQKoqPZAZtVkhK",
+    "en": "Marsena",
+    "ru": "Марсена",
+    "alt": [],
+    "hint": "один из семи князей Персии и Мидии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recPXwhg9FEPcFmK7",
+    "en": "Martha",
+    "ru": "Марфа",
+    "alt": [],
+    "hint": "сестра Марии и Лазаря",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recnheSkryxih4g9J",
+    "en": "Mary (Mother of Jesus)",
+    "ru": "Мария",
+    "alt": [],
+    "hint": "мать Иисуса",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recEKfDWYNYOUAUVH",
+    "en": "Mary (sister of Lazarus)",
+    "ru": "Мария",
+    "alt": [],
+    "hint": "сестра Лазаря и Марфы",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recEJoYfPnaVGjNmG",
+    "en": "Mary (wife of Cleophas)",
+    "ru": "Мария",
+    "alt": [],
+    "hint": "мать Иакова и Иосии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec8Z7vWWsitSvAKJ",
+    "en": "Mary (Mother of John Mark)",
+    "ru": "Мария",
+    "alt": [],
+    "hint": "мать Иоанна Марка",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recPxFRCEdEyeZ1gM",
+    "en": "Mary (of Rome)",
+    "ru": "Мариам",
+    "alt": [],
+    "hint": "христианка, которую приветствует Павел",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recNuh2eX30cHuOgi",
+    "en": "Mary Magdalene",
+    "ru": "Мария Магдалина",
+    "alt": [],
+    "hint": "ученица Иисуса, свидетельница у гроба",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recw0MQvn8ztexlJX",
+    "en": "Mash",
+    "ru": "Маш",
+    "alt": [
+      "Мешех"
+    ],
+    "hint": "сын Арама",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recTEgvUjPVObU3LE",
+    "en": "Massa",
+    "ru": "Масса",
+    "alt": [],
+    "hint": "сын Измаила",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recMd2rffhZH7Vn9z",
+    "en": "Matred",
+    "ru": "Матреда",
+    "alt": [
+      "Матред"
+    ],
+    "hint": "мать жены царя Гадара",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recLbHKDoKemf5pSl",
+    "en": "Matri",
+    "ru": "Матрий",
+    "alt": [],
+    "hint": "родоначальник в колене Вениамина",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recgB4S7OmAiXKoDa",
+    "en": "Mattan",
+    "ru": "Матфан",
+    "alt": [],
+    "hint": "жрец Ваала",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recb9d3Z3Zax5PRqK",
+    "en": "Mattan",
+    "ru": "Матфан",
+    "alt": [],
+    "hint": "отец Сафатии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recJO8gQkHrqrVRMM",
+    "en": "Mattaniah",
+    "ru": "Матфания",
+    "alt": [],
+    "hint": "сын Михи, начинал благодарение в молитве",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec0wkOFJQyCcWM1z",
+    "en": "Mattaniah",
+    "ru": "Матфания",
+    "alt": [],
+    "hint": "сын Емана, храмовый певец",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec0pC7ebpEkQ9cjJ",
+    "en": "Mattaniah",
+    "ru": "Матфания",
+    "alt": [],
+    "hint": "предок левита Иозиила при Иосафате",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recLwgDOtIFYIM3QI",
+    "en": "Mattaniah",
+    "ru": "Матфания",
+    "alt": [],
+    "hint": "левит из рода Асафа при Езекии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rectxUzw0P2ZVGfXF",
+    "en": "Mattaniah",
+    "ru": "Матфания",
+    "alt": [],
+    "hint": "из потомков Елама при Ездре",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "reclTUNGfq7ntskRK",
+    "en": "Mattaniah",
+    "ru": "Матфания",
+    "alt": [],
+    "hint": "из потомков Заффу при Ездре",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recjup3M3ahp8vVAj",
+    "en": "Mattaniah",
+    "ru": "Матфания",
+    "alt": [],
+    "hint": "из потомков Пахаф–Моава при Ездре",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recI8QoKlfHNc6XPs",
+    "en": "Mattaniah",
+    "ru": "Матфания",
+    "alt": [],
+    "hint": "из потомков Вания при Ездре",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rectvsCnvGuWcfG9s",
+    "en": "Mattaniah",
+    "ru": "Матфания",
+    "alt": [],
+    "hint": "сын Михи, отец Хашавии и предок Уззия",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recr4lCCaF6IWz3uz",
+    "en": "Mattaniah",
+    "ru": "Матфания",
+    "alt": [],
+    "hint": "отец Закхура, дед Ханана",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rectcHsB9mjcqILqc",
+    "en": "Mattatha",
+    "ru": "Маттафай",
+    "alt": [],
+    "hint": "сын Нафана, внук Давида",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recrW9LS5yGt6r0Mg",
+    "en": "Mattathah",
+    "ru": "Мафафа",
+    "alt": [],
+    "hint": "из потомков Хашума при Ездре",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recEyr5Zh1AmRei8o",
+    "en": "Mattathias",
+    "ru": "Маттафия",
+    "alt": [],
+    "hint": "сын Амоса",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recGze7DX2rj7P6oN",
+    "en": "Mattathias",
+    "ru": "Маттафия",
+    "alt": [],
+    "hint": "сын Семея, отец Маафа",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "receWo4D963sV5uLq",
+    "en": "Mattenai",
+    "ru": "Мафнай",
+    "alt": [],
+    "hint": "из потомков Хашума при Ездре",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "reco4eQTforiorRGz",
+    "en": "Mattenai",
+    "ru": "Мафнай",
+    "alt": [],
+    "hint": "из потомков Вания при Ездре",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recyjD74GML3kam40",
+    "en": "Mattenai",
+    "ru": "Мафнай",
+    "alt": [],
+    "hint": "глава священнического рода Иоиарива",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recBa0KTBf77IdY8c",
+    "en": "Matthan",
+    "ru": "Матфан",
+    "alt": [],
+    "hint": "сын Елеазара, отец Иакова",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recIiCIhUqOjJTxUc",
+    "en": "Matthat",
+    "ru": "Матфат",
+    "alt": [],
+    "hint": "сын Левия, внук Мелхия",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recYmEy77l4REuqtF",
+    "en": "Matthat",
+    "ru": "Матфат",
+    "alt": [],
+    "hint": "сын Левия, отец Иорима",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recVRtBEdN8mgLhHN",
+    "en": "Matthew",
+    "ru": "Матфей",
+    "alt": [
+      "Левий"
+    ],
+    "hint": "апостол, бывший мытарь",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recAKZBlllSFGbCSM",
+    "en": "Matthias",
+    "ru": "Матфий",
+    "alt": [],
+    "hint": "апостол, избранный по жребию",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recpXtlXAfFZJ7mhm",
+    "en": "Mattithiah",
+    "ru": "Маттафия",
+    "alt": [],
+    "hint": "левит, первенец Селлума",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recK3ibDanBG8P9fS",
+    "en": "Mattithiah",
+    "ru": "Маттафия",
+    "alt": [],
+    "hint": "левит-музыкант, сын Идифуна",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recD8C3a4zvUMWcWT",
+    "en": "Mattithiah",
+    "ru": "Матфифия",
+    "alt": [],
+    "hint": "из потомков Нево при Ездре",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recwAvb3euJc3e9WT",
+    "en": "Mattithiah",
+    "ru": "Маттифия",
+    "alt": [],
+    "hint": "стоял по правую руку от Ездры",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recVvVP4R0asLZuqN",
+    "en": "Medad",
+    "ru": "Модад",
+    "alt": [],
+    "hint": "пророчествовал вместе с Елдадом",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recYnS78qsArMZfh5",
+    "en": "Medan",
+    "ru": "Медан",
+    "alt": [],
+    "hint": "сын Авраама и Хеттуры",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recAAOzX8L7AzGzGC",
+    "en": "Mehetabeel",
+    "ru": "Мегетавел",
+    "alt": [],
+    "hint": "отец Делаии, дед Шемаии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rech7WeP3sb5eCl2q",
+    "en": "Mehetabel",
+    "ru": "Мегетавеель",
+    "alt": [],
+    "hint": "дочь Матреды, жена Гадара",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recHMLJVW4yrdzn8o",
+    "en": "Mehida",
+    "ru": "Мехида",
+    "alt": [],
+    "hint": "родоначальник нефинеев",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "reca5UbSVkT8FYrmf",
+    "en": "Mehir",
+    "ru": "Махир",
+    "alt": [],
+    "hint": "сын Хелува, отец Ештона",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recKXlRClK5LyUAS0",
+    "en": "Mehujael",
+    "ru": "Мехиаель",
+    "alt": [],
+    "hint": "сын Ирада, отец Мафусала",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recUVoXB75sn2lge3",
+    "en": "Mehuman",
+    "ru": "Мегуман",
+    "alt": [],
+    "hint": "евнух Артаксеркса",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recxtmhe7rj0O6e5D",
+    "en": "Mehunim",
+    "ru": "Меуним",
+    "alt": [],
+    "hint": "родоначальник нефинеев",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recPW7qUErCRCl0bP",
+    "en": "Melatiah",
+    "ru": "Мелатия",
+    "alt": [],
+    "hint": "гаваонитянин, восстанавливал стену Иерусалима",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recFm6cdNCYMKcJGO",
+    "en": "Melchi",
+    "ru": "Мелхий",
+    "alt": [],
+    "hint": "сын Ианная, отец Левия",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recwtMY51eRtrcxh4",
+    "en": "Melchi",
+    "ru": "Мелхий",
+    "alt": [],
+    "hint": "сын Аддия, в родословии Иисуса",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recK0SM7ikBdEmifa",
+    "en": "Melchiah",
+    "ru": "Молхия",
+    "alt": [
+      "Малхия"
+    ],
+    "hint": "отец Пасхора при Седекии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recV4oVk0yumm0aol",
+    "en": "Melchisedec",
+    "ru": "Мелхиседек",
+    "alt": [],
+    "hint": "царь Салима и священник Бога Всевышнего",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recSvNy4JLZ5IGlYI",
+    "en": "Melea",
+    "ru": "Мелеай",
+    "alt": [],
+    "hint": "сын Маинана, в родословии Иисуса",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recqhVkrUumGtgepK",
+    "en": "Melech",
+    "ru": "Мелег",
+    "alt": [
+      "Мелех"
+    ],
+    "hint": "сын Михи, внук Мериббаала",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recOt8wgrMSX1YjFQ",
+    "en": "Melzar",
+    "ru": "Амелсар",
+    "alt": [],
+    "hint": "надзиратель над Даниилом и его товарищами",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recwpDIEOXcaqIT4E",
+    "en": "Memucan",
+    "ru": "Мемухан",
+    "alt": [],
+    "hint": "князь, предложивший отстранить Астинь",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recxj2mVzk0u300vz",
+    "en": "Menahem",
+    "ru": "Менаим",
+    "alt": [],
+    "hint": "сын Гадия, царь Израиля",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec58dR1ptm9m9LI1",
+    "en": "Menan",
+    "ru": "Маинан",
+    "alt": [],
+    "hint": "сын Маттафая, отец Мелеая",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recbrv89j6HBJv7Ud",
+    "en": "Meonothai",
+    "ru": "Меонофай",
+    "alt": [],
+    "hint": "отец Офры",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec6D4qakD8wceZv8",
+    "en": "Mephibosheth",
+    "ru": "Мемфивосфей",
+    "alt": [
+      "Мериббаал"
+    ],
+    "hint": "сын Ионафана, внук Саула",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recMCFbheGAmGbvVJ",
+    "en": "Mephibosheth",
+    "ru": "Мемфивосфей",
+    "alt": [],
+    "hint": "сын Саула и Рицпы",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recHM6hYE0iNCs2jz",
+    "en": "Merab",
+    "ru": "Мерова",
+    "alt": [],
+    "hint": "старшая дочь Саула",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recb37y0irZnggh4R",
+    "en": "Meraiah",
+    "ru": "Мераия",
+    "alt": [],
+    "hint": "глава священнического рода Сераии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recOzCsvuzfpsW4k7",
+    "en": "Meraioth",
+    "ru": "Мераиоф",
+    "alt": [
+      "Марайоф"
+    ],
+    "hint": "сын Зерахии, предок Ездры",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recT72h6teUyP1SLL",
+    "en": "Merari",
+    "ru": "Мерари",
+    "alt": [],
+    "hint": "сын Левия, родоначальник левитов",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recmn3JwFsYdd2RxQ",
+    "en": "Mered",
+    "ru": "Меред",
+    "alt": [],
+    "hint": "сын Езры, муж Бифьи",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recGymD4RKSBpX2Zo",
+    "en": "Meremoth",
+    "ru": "Меремоф",
+    "alt": [
+      "Мераиоф"
+    ],
+    "hint": "сын Урии, священник при Ездре и Неемии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recMgHuoz4TJRPXFb",
+    "en": "Meremoth",
+    "ru": "Меремоф",
+    "alt": [],
+    "hint": "из потомков Вания при Ездре",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec4F67H77BhXdZSh",
+    "en": "Meres",
+    "ru": "Мерес",
+    "alt": [],
+    "hint": "один из семи князей Персии и Мидии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recEC4E4f5MxGQ2R2",
+    "en": "Merodach-baladan",
+    "ru": "Меродах Валадан",
+    "alt": [
+      "Беродах Баладан"
+    ],
+    "hint": "сын Валадана, царь Вавилона",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recW8ms6gzhQqixYT",
+    "en": "Mesha",
+    "ru": "Меса",
+    "alt": [],
+    "hint": "царь Моава",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "reczIvcwIQn7eXS7Y",
+    "en": "Mesha",
+    "ru": "Меша",
+    "alt": [],
+    "hint": "первенец Халева, отец Зифа",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recbyr2MPABm8v3Fa",
+    "en": "Mesha",
+    "ru": "Меша",
+    "alt": [],
+    "hint": "сын Шегараима и Ходеши",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recuAr93KELnhw1t2",
+    "en": "Meshach",
+    "ru": "Мисаил",
+    "alt": [
+      "Мисах"
+    ],
+    "hint": "товарищ Даниила, получивший в Вавилоне другое имя",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recca9oZ4wL4Gg4SK",
+    "en": "Meshech",
+    "ru": "Мешех",
+    "alt": [],
+    "hint": "сын Иафета",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recDhG2YO0S87wRkJ",
+    "en": "Meshelemiah",
+    "ru": "Мешелемия",
+    "alt": [
+      "Шелемия"
+    ],
+    "hint": "привратник, сын Корея",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recJA8blBkPK50IHK",
+    "en": "Meshezabeel",
+    "ru": "Мешизабел",
+    "alt": [],
+    "hint": "отец Берехии, дед строителя стены Мешуллама",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recqZTifR9cZFoLo4",
+    "en": "Meshezabeel",
+    "ru": "Мешезавел",
+    "alt": [],
+    "hint": "один из подписавших обязательство при Неемии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recdCYSGjUQ98EOp1",
+    "en": "Meshezabeel",
+    "ru": "Мешезавел",
+    "alt": [],
+    "hint": "отец Петахии из рода Зары",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recN40RZtQNltkK5l",
+    "en": "Meshillemith",
+    "ru": "Мешиллемиф",
+    "alt": [
+      "Мешиллемоф"
+    ],
+    "hint": "сын Иммера, отец Мешуллама",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recXUD9j9ndkz1n4P",
+    "en": "Meshillemoth",
+    "ru": "Мешиллемоф",
+    "alt": [],
+    "hint": "отец Берехии из колена Ефрема",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "reczAkASWTs4j5oRL",
+    "en": "Meshobab",
+    "ru": "Мешовав",
+    "alt": [],
+    "hint": "один из князей колена Симеона",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recYP5ahtwR2t4Pi3",
+    "en": "Meshullam",
+    "ru": "Мешуллам",
+    "alt": [],
+    "hint": "отец Ацалии, дед писца Шафана",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recKDjQwWVJFXSvd6",
+    "en": "Meshullam",
+    "ru": "Мешуллам",
+    "alt": [],
+    "hint": "сын Зоровавеля",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recAdIFA6bpU0QMY8",
+    "en": "Meshullam",
+    "ru": "Мешуллам",
+    "alt": [],
+    "hint": "сын Авихаила из колена Гада",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec2TMkbcAH8vjsyC",
+    "en": "Meshullam",
+    "ru": "Мешуллам",
+    "alt": [],
+    "hint": "из потомков Елпаала в колене Вениамина",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recR8mVE0XiZzAMoh",
+    "en": "Meshullam",
+    "ru": "Мешуллам",
+    "alt": [],
+    "hint": "сын Годавии, отец Саллу",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec3eswkdAgeE6Qq7",
+    "en": "Meshullam",
+    "ru": "Мешуллам",
+    "alt": [],
+    "hint": "сын Шефатии из колена Вениамина",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec5mR4pG3eJN9air",
+    "en": "Meshullam",
+    "ru": "Мешуллам",
+    "alt": [],
+    "hint": "сын Мешиллемифа, отец Иахзера",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recBGcVNyGtmIxeuu",
+    "en": "Meshullam",
+    "ru": "Мешуллам",
+    "alt": [],
+    "hint": "левит из рода Каафа при Иосии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recbB0FKkGwsBSLhc",
+    "en": "Meshullam",
+    "ru": "Мешуллам",
+    "alt": [],
+    "hint": "один из начальников, которых Ездра послал в Касифью",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recF8ulp82IxTdcO8",
+    "en": "Meshullam",
+    "ru": "Мешуллам",
+    "alt": [],
+    "hint": "поддержал Ионафана и Яхзеию при разборе смешанных браков",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recJFX28Hn8LwuKuD",
+    "en": "Meshullam",
+    "ru": "Мешуллам",
+    "alt": [],
+    "hint": "из потомков Вания при Ездре",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec39Q71KaVv2Z8Gf",
+    "en": "Meshullam",
+    "ru": "Мешуллам",
+    "alt": [],
+    "hint": "сын Берехии, восстанавливал стену Иерусалима",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recIPKLTkBULx97SD",
+    "en": "Meshullam",
+    "ru": "Мешуллам",
+    "alt": [],
+    "hint": "сын Бесодии, восстанавливал Старые ворота",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recwyF7Kcx1dSzqa8",
+    "en": "Meshullam",
+    "ru": "Мешуллам",
+    "alt": [],
+    "hint": "стоял по левую руку от Ездры",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recmwVrp0J3ie94hz",
+    "en": "Meshullam",
+    "ru": "Мешуллам",
+    "alt": [],
+    "hint": "священник, подписавший обязательство при Неемии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recU2B3XFxvsncizP",
+    "en": "Meshullam",
+    "ru": "Мешуллам",
+    "alt": [],
+    "hint": "один из начальников, подписавших обязательство при Неемии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recI1lyr5hIVu00qv",
+    "en": "Meshullam",
+    "ru": "Мешуллам",
+    "alt": [],
+    "hint": "сын Иоеда, отец Саллу",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recNLDuj2ukBXh10b",
+    "en": "Meshullam",
+    "ru": "Мешуллам",
+    "alt": [],
+    "hint": "глава священнического рода Ездры",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rechS3wuDwCCYjieR",
+    "en": "Meshullam",
+    "ru": "Мешуллам",
+    "alt": [],
+    "hint": "глава священнического рода Гиннефона",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec1UeazoB6ajpTgN",
+    "en": "Meshullam",
+    "ru": "Мешуллам",
+    "alt": [],
+    "hint": "привратник при Иоакиме",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recfiTEIha0iiq7to",
+    "en": "Meshullemeth",
+    "ru": "Мешуллемеф",
+    "alt": [],
+    "hint": "дочь Харуца, мать царя Аммона",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recpC0LDC57FA04Wd",
+    "en": "Methusael",
+    "ru": "Мафусал",
+    "alt": [],
+    "hint": "сын Мехиаеля, отец Ламеха из рода Каина",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recLggPghs0fnCfHB",
+    "en": "Methuselah",
+    "ru": "Мафусал",
+    "alt": [],
+    "hint": "сын Еноха, отец Ламеха из рода Сифа",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recseUUFtC0w1sguT",
+    "en": "Mezahab",
+    "ru": "Мезагав",
+    "alt": [],
+    "hint": "предок жены царя Гадара",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec04dHgTyz4pzPqb",
+    "en": "Miamin",
+    "ru": "Миямин",
+    "alt": [],
+    "hint": "из потомков Пароша при Ездре",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec5Wbf8r7P6Vmk6S",
+    "en": "Mibhar",
+    "ru": "Мивхар",
+    "alt": [],
+    "hint": "сын Гагрия, один из воинов Давида",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recYfLSV4b1jyqTKY",
+    "en": "Mibsam",
+    "ru": "Мивсам",
+    "alt": [],
+    "hint": "сын Измаила",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recykQp1Ly0SJ3C13",
+    "en": "Mibsam",
+    "ru": "Мивсам",
+    "alt": [],
+    "hint": "сын Шаллума из колена Симеона",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recpFCt5WNLzzZ7C1",
+    "en": "Mibzar",
+    "ru": "Мивцар",
+    "alt": [],
+    "hint": "едомский старейшина",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recY1VRV4iLUcCvU1",
+    "en": "Micah",
+    "ru": "Миха",
+    "alt": [],
+    "hint": "ефремлянин, у которого был домашний истукан",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recUTF454o5kAUWb1",
+    "en": "Micah",
+    "ru": "Миха",
+    "alt": [],
+    "hint": "сын Шимея из колена Рувима",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec1End7yLK1mCvu6",
+    "en": "Micah",
+    "ru": "Михей",
+    "alt": [],
+    "hint": "пророк из Морасфы",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec4y48gZDv5QeEH2",
+    "en": "Micah",
+    "ru": "Миха",
+    "alt": [],
+    "hint": "сын Мемфивосфея, внук Ионафана",
+    "ok": false,
+    "note": "В пробах упомянут тёзка из Книги Судей. Имя сына Мемфивосфея подтверждено в 2 Цар. 9:12."
+  },
+  {
+    "id": "recsgTN9HO1wPR5qb",
+    "en": "Micaiah",
+    "ru": "Михей",
+    "alt": [],
+    "hint": "пророк, сын Иемвлая",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recIz1t7x7LMO3kyz",
+    "en": "Micha",
+    "ru": "Миха",
+    "alt": [],
+    "hint": "сын Зихрия, отец Матфании",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "reclsd3sYm0AoDvWA",
+    "en": "Micha",
+    "ru": "Миха",
+    "alt": [],
+    "hint": "левит, подписавший обязательство при Неемии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recJRA60YIuqM8U9e",
+    "en": "Michael",
+    "ru": "Михаил",
+    "alt": [],
+    "hint": "отец разведчика Сефура из колена Асира",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recQ5dlbnLmf2G0zi",
+    "en": "Michael",
+    "ru": "Михаил",
+    "alt": [],
+    "hint": "сын Авихаила из колена Гада",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recpzZmYYOru64I2u",
+    "en": "Michael",
+    "ru": "Михаил",
+    "alt": [],
+    "hint": "сын Иешишая из колена Гада",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recoa86CjVJzbqDCi",
+    "en": "Michael",
+    "ru": "Михаил",
+    "alt": [],
+    "hint": "сын Ваасеи, предок певца Асафа",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recMvdM6R6pRTqYZS",
+    "en": "Michael",
+    "ru": "Михаил",
+    "alt": [],
+    "hint": "сын Израхии из колена Иссахара",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recAkClmrykjtPMPF",
+    "en": "Michael",
+    "ru": "Михаил",
+    "alt": [],
+    "hint": "из потомков Берии в колене Вениамина",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recuGSpkvC4lKpw3I",
+    "en": "Michael",
+    "ru": "Михаил",
+    "alt": [],
+    "hint": "военачальник из колена Манассии, перешёл к Давиду",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec5yUS6JsZqB5e9i",
+    "en": "Michael",
+    "ru": "Михаил",
+    "alt": [],
+    "hint": "отец Омри, начальника колена Иссахара",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recD8WDUZtmlX6anv",
+    "en": "Michael",
+    "ru": "Михаил",
+    "alt": [],
+    "hint": "сын царя Иосафата, брат Иорама",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec7QmPsFbT0d8BuE",
+    "en": "Michael",
+    "ru": "Михаил",
+    "alt": [],
+    "hint": "отец Зевадии из потомков Сафатии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recxTXcpW5OxDDvQa",
+    "en": "Michael",
+    "ru": "Михаил",
+    "alt": [],
+    "hint": "архангел, названный небесным князем у Даниила",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recieJwi5IWpozCFK",
+    "en": "Michah",
+    "ru": "Миха",
+    "alt": [],
+    "hint": "сын Озиила, отец Шамира",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recHfQdVAkbSCcfDH",
+    "en": "Michaiah",
+    "ru": "Миха",
+    "alt": [
+      "Михей"
+    ],
+    "hint": "отец Матфании, из рода Асафа",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recO0rdVuQVnO7AW5",
+    "en": "Michaiah",
+    "ru": "Михей",
+    "alt": [],
+    "hint": "отец Ахбора, названного Авдоном в 2 Паралипоменон",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recxHdPaFBW3fFHIN",
+    "en": "Michaiah",
+    "ru": "Михей",
+    "alt": [],
+    "hint": "один из князей Иосафата, посланных учить народ",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recQtopnV3pPRvcoX",
+    "en": "Michaiah",
+    "ru": "Михей",
+    "alt": [],
+    "hint": "священник с трубой при освящении стены Иерусалима",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recGmCiqYPZCUExsy",
+    "en": "Michaiah",
+    "ru": "Михей",
+    "alt": [],
+    "hint": "сын Гемарии, передал князьям слова Варуха",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recjqxIrJX2UB8DdR",
+    "en": "Michal",
+    "ru": "Мелхола",
+    "alt": [],
+    "hint": "дочь Саула, жена Давида",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec3wWKBrCc9sY2ox",
+    "en": "Michri",
+    "ru": "Михрий",
+    "alt": [],
+    "hint": "отец Уззия, дед Элы",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recuAalSpGhVahIhx",
+    "en": "Midian",
+    "ru": "Мадиан",
+    "alt": [],
+    "hint": "сын Авраама и Хеттуры, отец Ефы",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec91MlSndda43Fou",
+    "en": "Mijamin",
+    "ru": "Миямин",
+    "alt": [],
+    "hint": "глава шестой священнической череды при Давиде",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recWU3X45yMr7uH8D",
+    "en": "Mikloth",
+    "ru": "Миклоф",
+    "alt": [],
+    "hint": "отец Шимея из колена Вениамина",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recoIEWzPVIlg0Lj0",
+    "en": "Mikloth",
+    "ru": "Миклоф",
+    "alt": [],
+    "hint": "начальник воинской смены при Давиде",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recb4NZPzmx5LH3t1",
+    "en": "Mikneiah",
+    "ru": "Микней",
+    "alt": [],
+    "hint": "левит, игравший на цитре",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recvsSBks1FzL6J15",
+    "en": "Milalai",
+    "ru": "Милалай",
+    "alt": [],
+    "hint": "участник освящения стены Иерусалима",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recu1NkHTdTZhdbo7",
+    "en": "Milcah (wife of Nahor)",
+    "ru": "Милка",
+    "alt": [],
+    "hint": "дочь Арана, жена Нахора",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recu8valzA3XDHnAB",
+    "en": "Milcah (daughter of Zelophehad)",
+    "ru": "Милка",
+    "alt": [],
+    "hint": "одна из дочерей Салпаада",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recSkOeJmdjXiZrco",
+    "en": "Milcom",
+    "ru": "Милхом",
+    "alt": [],
+    "hint": "аммонитское божество, которому служил Соломон",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recryLMcYdqTPKV4w",
+    "en": "Miniamin",
+    "ru": "Миямин",
+    "alt": [
+      "Миниамин"
+    ],
+    "hint": "священник, вернувшийся с Зоровавелем",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recLPCZNqNKyTf393",
+    "en": "Miniamin",
+    "ru": "Миниамин",
+    "alt": [],
+    "hint": "раздавал священникам положенные доли при Езекии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recdT90buhf7Mf9od",
+    "en": "Miniamin",
+    "ru": "Миниамин",
+    "alt": [],
+    "hint": "священник с трубой при освящении стены Иерусалима",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recvZksoA0NmFrYZ7",
+    "en": "Miriam",
+    "ru": "Мариам",
+    "alt": [],
+    "hint": "пророчица, сестра Аарона и Моисея",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recXOTePJ3rw0lnyw",
+    "en": "Miriam",
+    "ru": "Мером",
+    "alt": [],
+    "hint": "назван в родословии колена Иуды",
+    "ok": false,
+    "note": "В 1 Пар. 4:17 Мером назван сыном Иефера, тогда как в базе указаны Меред и Бифья."
+  },
+  {
+    "id": "recJ1G2ckOt9DgLvV",
+    "en": "Mirma",
+    "ru": "Мирма",
+    "alt": [],
+    "hint": "сын Шегараима и Ходеши",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recxiKe62yUASiO5Z",
+    "en": "Mishael",
+    "ru": "Мисаил",
+    "alt": [],
+    "hint": "сын Узиила, родственник Аарона",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recZMmEi3LoHRxeUS",
+    "en": "Mishael",
+    "ru": "Мисаил",
+    "alt": [],
+    "hint": "стоял по левую руку от Ездры",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recSjefJ3NsUYQJHH",
+    "en": "Misham",
+    "ru": "Мишам",
+    "alt": [],
+    "hint": "сын Елпаала из колена Вениамина",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recErdHXLUXtgKBIj",
+    "en": "Mishma",
+    "ru": "Мишма",
+    "alt": [],
+    "hint": "сын Измаила",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recAMkYn7pPXMbUry",
+    "en": "Mishma",
+    "ru": "Мишма",
+    "alt": [],
+    "hint": "сын Мивсама, отец Хаммуила",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recdXqaArpxZy4gDj",
+    "en": "Mishmannah",
+    "ru": "Мишманна",
+    "alt": [],
+    "hint": "воин из колена Гада, перешедший к Давиду",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recEpJ5lnOu8GMLvr",
+    "en": "Mispereth",
+    "ru": "Мисфар",
+    "alt": [
+      "Мисфереф"
+    ],
+    "hint": "один из вернувшихся с Зоровавелем",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recgCs9mIC0VJa7cd",
+    "en": "Mithredath",
+    "ru": "Мифредат",
+    "alt": [],
+    "hint": "казнохранитель Кира",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recWoR7WGBOu8gAFu",
+    "en": "Mithredath",
+    "ru": "Мифредат",
+    "alt": [],
+    "hint": "участник письма Артаксерксу",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec2cmOCjW7sHxc3x",
+    "en": "Mizraim",
+    "ru": "Мицраим",
+    "alt": [],
+    "hint": "сын Хама",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recnc5Kni1UvfLx6u",
+    "en": "Mizzah",
+    "ru": "Миза",
+    "alt": [],
+    "hint": "сын Рагуила, старейшина Едома",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recxDDC0jtl9bpc63",
+    "en": "Mnason",
+    "ru": "Мнасон",
+    "alt": [],
+    "hint": "ученик с Кипра, у которого остановился Павел",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec3qiPi8JN2h86Mj",
+    "en": "Moab",
+    "ru": "Моав",
+    "alt": [],
+    "hint": "сын Лота и его старшей дочери",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recBFi4C1W4a0pCHR",
+    "en": "Moadiah",
+    "ru": "Маазия",
+    "alt": [
+      "Маадия",
+      "Моадия"
+    ],
+    "hint": "священник, подписавший обязательство при Неемии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recM30yMa9NH5DOVq",
+    "en": "Molech",
+    "ru": "Молох",
+    "alt": [],
+    "hint": "божество, служение которому запрещено в Законе Моисея",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recIygOsFAYNSpJUj",
+    "en": "Molid",
+    "ru": "Молид",
+    "alt": [],
+    "hint": "сын Авишура и Авихаили",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recfllsQUd2NKmHuq",
+    "en": "Mordecai",
+    "ru": "Мардохей",
+    "alt": [],
+    "hint": "один из вернувшихся с Зоровавелем",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recCNBE1sRdiZd1js",
+    "en": "Mordecai",
+    "ru": "Мардохей",
+    "alt": [],
+    "hint": "сын Иаира, воспитатель Есфири",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recjNRR60PAuFtjha",
+    "en": "Moses",
+    "ru": "Моисей",
+    "alt": [],
+    "hint": "сын Амрама и Иохаведы",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recAS5jVEptIa8t06",
+    "en": "Mother of Aholah and Aholibah",
+    "ru": "Мать Оголы и Оголивы",
+    "alt": [],
+    "hint": "мать двух женщин в притче Иезекииля",
+    "ok": false,
+    "note": "В Иез. 23:2 она упомянута только как мать двух женщин."
+  },
+  {
+    "id": "recHDMqmPBwzMBJl7",
+    "en": "Mother of Lemuel",
+    "ru": "Мать Лемуила",
+    "alt": [],
+    "hint": "наставляла сына-царя",
+    "ok": false,
+    "note": "В Притч. 31:1 она названа только матерью Лемуила."
+  },
+  {
+    "id": "recfDCye2qNHFp6By",
+    "en": "Mother of the Wife of Simon",
+    "ru": "Теща Симонова",
+    "alt": [],
+    "hint": "теща Петра, исцелённая Иисусом от горячки",
+    "ok": false,
+    "note": "В стихах она упомянута только как тёща Петра."
+  },
+  {
+    "id": "rec3zlwh7X1ceI9kB",
+    "en": "Mother of Zebedees children",
+    "ru": "Мать сыновей Зеведеевых",
+    "alt": [],
+    "hint": "мать Иакова и Иоанна",
+    "ok": false,
+    "note": "В Евангелии от Матфея она упомянута только как мать сыновей Зеведеевых."
+  },
+  {
+    "id": "receijLoiUmHMKqzl",
+    "en": "Moza",
+    "ru": "Моца",
+    "alt": [],
+    "hint": "сын Халева и Ефы",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recXPDKOFwnkQIQeK",
+    "en": "Moza",
+    "ru": "Моца",
+    "alt": [],
+    "hint": "сын Замврия, отец Бинеи",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recErAx0r7cMOcbvP",
+    "en": "Mushi",
+    "ru": "Муши",
+    "alt": [],
+    "hint": "сын Мерари, брат Махли",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recK0B6w0qXA5QK2q",
+    "en": "Naam",
+    "ru": "Наам",
+    "alt": [],
+    "hint": "сын Халева, сына Иефоннии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recHxZ1b7KH2n3MBw",
+    "en": "Naamah (line of Cain)",
+    "ru": "Ноема",
+    "alt": [],
+    "hint": "дочь Ламеха и Циллы, сестра Тувалкаина",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recIAAd2MVLAfQtAW",
+    "en": "Naamah",
+    "ru": "Наама",
+    "alt": [],
+    "hint": "аммонитянка, мать царя Ровоама",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "receuA85IaraTtp41",
+    "en": "Naaman",
+    "ru": "Нааман",
+    "alt": [],
+    "hint": "сын Белы из колена Вениамина",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recNRf3uss32ZuTw7",
+    "en": "Naaman",
+    "ru": "Нееман",
+    "alt": [],
+    "hint": "сирийский военачальник, исцелённый Елисеем",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec9h412zUK5KDqNx",
+    "en": "Naaman",
+    "ru": "Нааман",
+    "alt": [],
+    "hint": "из рода Егуда, переселённый из Гевы",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rectQ4gKkeypZk4kj",
+    "en": "Naarah",
+    "ru": "Наара",
+    "alt": [],
+    "hint": "жена Ахшура, мать Ахузама",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recLVpIGmUmZ2ICLa",
+    "en": "Naarai",
+    "ru": "Наарай",
+    "alt": [],
+    "hint": "сын Езбая, один из воинов Давида",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec3u4oeV1Lyt2Xf1",
+    "en": "Nabal",
+    "ru": "Навал",
+    "alt": [],
+    "hint": "муж Авигеи, жил в Маоне",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recZzpkHckkrMHT0h",
+    "en": "Naboth",
+    "ru": "Навуфей",
+    "alt": [],
+    "hint": "изреелитянин, владелец виноградника",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recCSN4kRre7qWV1P",
+    "en": "Nadab",
+    "ru": "Надав",
+    "alt": [],
+    "hint": "сын Аарона и Елисаветы",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "reckwIXkgDob8lLJB",
+    "en": "Nadab",
+    "ru": "Нават",
+    "alt": [],
+    "hint": "сын Иеровоама, царь Израиля",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recs42HDZSHXKHQcX",
+    "en": "Nadab",
+    "ru": "Надав",
+    "alt": [],
+    "hint": "сын Шаммая, отец Селеда и Афаима",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recUU46uXBs4j7Wp1",
+    "en": "Nadab",
+    "ru": "Надав",
+    "alt": [],
+    "hint": "сын Маахи из колена Вениамина",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recxSRUm1Y6pXoZmu",
+    "en": "Nagge",
+    "ru": "Наггей",
+    "alt": [],
+    "hint": "сын Маафа, отец Еслима",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recTtDb9JqwL2vuWv",
+    "en": "Naham",
+    "ru": "Нахам",
+    "alt": [],
+    "hint": "брат жены Годии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recWYX1muoIyGHXv0",
+    "en": "Nahamani",
+    "ru": "Нахманий",
+    "alt": [],
+    "hint": "один из вернувшихся с Зоровавелем",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recb1Y2bFHHzJVmcT",
+    "en": "Naharai",
+    "ru": "Нахарай",
+    "alt": [],
+    "hint": "беротянин, оруженосец Иоава",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec9qYH7v18mn09Mt",
+    "en": "Nahash",
+    "ru": "Наас",
+    "alt": [],
+    "hint": "царь аммонитян, осаждавший Иавис Галаадский",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recXOxXW7E7hJF0pu",
+    "en": "Nahash",
+    "ru": "Наас",
+    "alt": [],
+    "hint": "царь аммонитян, отец Аннона",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rectXrQPWnpiGrb9M",
+    "en": "Nahash",
+    "ru": "Наас",
+    "alt": [],
+    "hint": "отец Авигеи, матери Амессая",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recIGUY1TXqNiIgz8",
+    "en": "Nahash",
+    "ru": "Наас",
+    "alt": [],
+    "hint": "отец Сови из Раввы Аммонитской",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recVHAk9tan4Qka8B",
+    "en": "Nahath",
+    "ru": "Нахаф",
+    "alt": [],
+    "hint": "левит, наблюдал за приношениями при Езекии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recqJ7AbYRj6GkX6P",
+    "en": "Nahath",
+    "ru": "Нахаф",
+    "alt": [],
+    "hint": "сын Рагуила, старейшина Едома",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recDyFpcTpnZlRnCb",
+    "en": "Nahath",
+    "ru": "Тоху",
+    "alt": [
+      "Нахаф",
+      "Тоах"
+    ],
+    "hint": "сын Цуфа, предок Самуила",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec5e50NOXdbDICMo",
+    "en": "Nahbi",
+    "ru": "Нахбий",
+    "alt": [],
+    "hint": "сын Вофсия, разведчик из колена Неффалима",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recyVuQvM4Ue7gOd4",
+    "en": "Nahor (father of Terah)",
+    "ru": "Нахор",
+    "alt": [],
+    "hint": "сын Серуха, отец Фарры",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "reco9eltuMG5wxarS",
+    "en": "Nahor (brother of Abraham)",
+    "ru": "Нахор",
+    "alt": [],
+    "hint": "сын Фарры, брат Авраама",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recUDLYiodtPKHuXc",
+    "en": "Nahshon",
+    "ru": "Наассон",
+    "alt": [],
+    "hint": "сын Аминадава, начальник колена Иуды",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec4NVE1n9hdNlpWS",
+    "en": "Nahum",
+    "ru": "Наум",
+    "alt": [],
+    "hint": "пророк из Елкоса",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec9C2DCAjPXuMVoL",
+    "en": "Naomi",
+    "ru": "Ноеминь",
+    "alt": [],
+    "hint": "жена Елимелеха, свекровь Руфи",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recy6haWtOCY2voEu",
+    "en": "Naphish",
+    "ru": "Нафиш",
+    "alt": [],
+    "hint": "сын Измаила",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recmAUAIwW85ajksn",
+    "en": "Naphtali",
+    "ru": "Неффалим",
+    "alt": [],
+    "hint": "сын Иакова и Валлы",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec26Bpj5F4U24VOT",
+    "en": "Naphtuhim",
+    "ru": "Нафтухим",
+    "alt": [],
+    "hint": "потомство Мицраима",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recfUYr7TC9xAFXCd",
+    "en": "Narcissus",
+    "ru": "Наркисс",
+    "alt": [],
+    "hint": "из его домашних Павел приветствует верующих в Риме",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recn2SX3r73jFJWhF",
+    "en": "Nathan",
+    "ru": "Нафан",
+    "alt": [],
+    "hint": "сын Давида и Вирсавии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec2OlshepuMiuLDJ",
+    "en": "Nathan",
+    "ru": "Нафан",
+    "alt": [],
+    "hint": "пророк при Давиде и Соломоне",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recydePOGrRUHWCHh",
+    "en": "Nathan",
+    "ru": "Нафан",
+    "alt": [],
+    "hint": "отец Игала из Цобы",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recs485VRY8zagFCP",
+    "en": "Nathan",
+    "ru": "Нафан",
+    "alt": [],
+    "hint": "сын Аттая, отец Завада",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec8MdJYPk1GUGg34",
+    "en": "Nathan",
+    "ru": "Нафан",
+    "alt": [],
+    "hint": "один из начальников, которых Ездра послал в Касифью",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recLEQdKxWubvunr2",
+    "en": "Nathan",
+    "ru": "Нафан",
+    "alt": [],
+    "hint": "из потомков Вания при Ездре",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recQLRvArTftcBmfx",
+    "en": "Nathan-melech",
+    "ru": "Нефан–Мелех",
+    "alt": [],
+    "hint": "евнух при храме во время Иосии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recd33WGbx9DkJuTk",
+    "en": "Nathanael",
+    "ru": "Нафанаил",
+    "alt": [],
+    "hint": "ученик Иисуса из Каны Галилейской",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recWLO40DcFORhMni",
+    "en": "Naum",
+    "ru": "Наум",
+    "alt": [],
+    "hint": "сын Еслима, отец Амоса",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recE7DalnTgU8HqaZ",
+    "en": "Neariah",
+    "ru": "Неария",
+    "alt": [],
+    "hint": "сын Шемаии из рода Давида",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recIXBNuAhfximY1o",
+    "en": "Neariah",
+    "ru": "Неария",
+    "alt": [],
+    "hint": "сын Ишия из колена Симеона",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recpmcabsE8sia9kD",
+    "en": "Nebai",
+    "ru": "Невай",
+    "alt": [],
+    "hint": "один из начальников, подписавших обязательство при Неемии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec0H7E1EvEF1hJyF",
+    "en": "Nebajoth",
+    "ru": "Наваиоф",
+    "alt": [],
+    "hint": "первенец Измаила",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recPF80I9rSEP1EHd",
+    "en": "Nebat",
+    "ru": "Нават",
+    "alt": [],
+    "hint": "отец Иеровоама",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recyILdXJGaxk7sca",
+    "en": "Nebo",
+    "ru": "Нево",
+    "alt": [],
+    "hint": "родоначальник семьи, упомянутой при Ездре",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recTMYikvzJ27cDlA",
+    "en": "Nebuchadnezzar",
+    "ru": "Навуходоносор",
+    "alt": [],
+    "hint": "царь Вавилона, взявший Иерусалим",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recnfMlF88NmhlZjB",
+    "en": "Nebushasban",
+    "ru": "Навузазван",
+    "alt": [],
+    "hint": "начальник евнухов царя Вавилона",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recaLosNnjuT2am7x",
+    "en": "Nebuzar-adan",
+    "ru": "Навузардан",
+    "alt": [],
+    "hint": "начальник телохранителей царя Вавилона",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recdhu8LJbRo4Hxty",
+    "en": "Nedabiah",
+    "ru": "Савадия",
+    "alt": [],
+    "hint": "сын Иехонии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recsqbCSpu0gY6REK",
+    "en": "Nehemiah",
+    "ru": "Неемия",
+    "alt": [],
+    "hint": "один из вернувшихся с Зоровавелем",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recHC0HgcWgcXChGp",
+    "en": "Nehemiah",
+    "ru": "Неемия",
+    "alt": [],
+    "hint": "сын Ахалии, правитель Иудеи",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recQ2YJlytvgyItsI",
+    "en": "Nehemiah",
+    "ru": "Неемия",
+    "alt": [],
+    "hint": "сын Азбука, восстанавливал стену Иерусалима",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec3rRfDMJzuNPKNk",
+    "en": "Nehushta",
+    "ru": "Нехушта",
+    "alt": [],
+    "hint": "дочь Елнафана, мать Иехонии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recKQDlwcosuecuSJ",
+    "en": "Nekoda",
+    "ru": "Некода",
+    "alt": [],
+    "hint": "родоначальник нефинеев",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recJPIbA9Wz8iLORg",
+    "en": "Nekoda",
+    "ru": "Некода",
+    "alt": [],
+    "hint": "родоначальник возвращенцев, чьё происхождение не подтвердилось",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recdyjZ1d8oc4SVe3",
+    "en": "Nemuel",
+    "ru": "Немуил",
+    "alt": [],
+    "hint": "сын Елиава, брат Дафана и Авирона",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recKAqJhwUVWvDDnB",
+    "en": "Nepheg",
+    "ru": "Нефег",
+    "alt": [],
+    "hint": "сын Ицгара, брат Корея",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rechVdaexhTWffGwx",
+    "en": "Nepheg",
+    "ru": "Нафек",
+    "alt": [
+      "Нефег"
+    ],
+    "hint": "сын Давида, родился в Иерусалиме",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recvs0IC1aQkXchY0",
+    "en": "Nephusim",
+    "ru": "Нефисим",
+    "alt": [
+      "Нефишсим"
+    ],
+    "hint": "родоначальник нефинеев",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recrbHt1aIhDhOtMN",
+    "en": "Ner",
+    "ru": "Нир",
+    "alt": [
+      "Нер"
+    ],
+    "hint": "отец Авенира",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recJjf7JpZ8GnNxGu",
+    "en": "Nereus",
+    "ru": "Нирей",
+    "alt": [],
+    "hint": "христианин, которого Павел приветствует вместе с его сестрой",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "reclld8P6jnf4S0JP",
+    "en": "Nergal-sharezer",
+    "ru": "Нергал–Шарецер",
+    "alt": [],
+    "hint": "начальник магов царя Вавилона",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recvcyxQJZhgpZHOW",
+    "en": "Neri",
+    "ru": "Нирий",
+    "alt": [],
+    "hint": "отец Салафиила в родословии Иисуса",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec7Cfhlvp1bRWunV",
+    "en": "Neriah",
+    "ru": "Нирия",
+    "alt": [],
+    "hint": "сын Маасеи, отец Варуха",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recHeO9bMLw3koukq",
+    "en": "Nethaneel",
+    "ru": "Нафанаил",
+    "alt": [],
+    "hint": "сын Цуара, начальник колена Иссахара",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recMCxddYTUo53Z9K",
+    "en": "Nethaneel",
+    "ru": "Нафанаил",
+    "alt": [],
+    "hint": "четвёртый сын Иессея, брат Давида",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recPXTSnxe0FSJiYA",
+    "en": "Nethaneel",
+    "ru": "Нафанаил",
+    "alt": [],
+    "hint": "священник, трубивший перед ковчегом",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recH2o2tScm1858Au",
+    "en": "Nethaneel",
+    "ru": "Нафанаил",
+    "alt": [],
+    "hint": "отец писца Шемаии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recBBfIERLfXIRiH2",
+    "en": "Nethaneel",
+    "ru": "Нафанаил",
+    "alt": [],
+    "hint": "пятый сын Овед–Едома",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recNsCm3xtd5DJJGC",
+    "en": "Nethaneel",
+    "ru": "Нафанаил",
+    "alt": [],
+    "hint": "один из князей Иосафата, посланных учить народ",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recPrZI7GFcQBdiOV",
+    "en": "Nethaneel",
+    "ru": "Нафанаил",
+    "alt": [],
+    "hint": "начальник левитов, давших животных на Пасху при Иосии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recHfYPTnKjoZUWjs",
+    "en": "Nethaneel",
+    "ru": "Нафанаил",
+    "alt": [],
+    "hint": "священник из потомков Пашхура при Ездре",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec1xIuPkB2HiRjZA",
+    "en": "Nethaneel",
+    "ru": "Нафанаил",
+    "alt": [],
+    "hint": "глава священнического рода Иедаии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recp2d9l0fnOWmKNp",
+    "en": "Nethaneel",
+    "ru": "Нафанаил",
+    "alt": [],
+    "hint": "участник освящения стены Иерусалима",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recUaYP1sfourCAWn",
+    "en": "Nethaniah",
+    "ru": "Нефания",
+    "alt": [
+      "Нафания"
+    ],
+    "hint": "сын Елишамы, отец Исмаила, убившего Годолию",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recnQ0kqz2w7Yx2pu",
+    "en": "Nethaniah",
+    "ru": "Нефания",
+    "alt": [],
+    "hint": "сын Асафа, храмовый певец",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec7FbI1DEOYFe3SM",
+    "en": "Nethaniah",
+    "ru": "Нефания",
+    "alt": [],
+    "hint": "левит, которого Иосафат послал учить народ",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recxdXRAmefW61H3G",
+    "en": "Nethaniah",
+    "ru": "Нафания",
+    "alt": [],
+    "hint": "сын Селемии, отец Иегудия",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recYlJTZquY081xRp",
+    "en": "Neziah",
+    "ru": "Нециах",
+    "alt": [],
+    "hint": "родоначальник нефинеев",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec7UEVhahn1AN5MV",
+    "en": "Nicanor",
+    "ru": "Никанор",
+    "alt": [],
+    "hint": "один из семи избранных в Иерусалиме",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recqejs2MEv6iwkuw",
+    "en": "Nicodemus",
+    "ru": "Никодим",
+    "alt": [],
+    "hint": "фарисей, приходивший к Иисусу ночью",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recENDxs6LhpYVesQ",
+    "en": "Nicolas",
+    "ru": "Николай",
+    "alt": [],
+    "hint": "прозелит из Антиохии, один из семи избранных",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recRWDs7WSuytkhlK",
+    "en": "Nimrod",
+    "ru": "Нимрод",
+    "alt": [],
+    "hint": "сын Хуша, названный сильным звероловом",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec8zm7uv7YK8gY8D",
+    "en": "Nimshi",
+    "ru": "Намессия",
+    "alt": [
+      "Намессий"
+    ],
+    "hint": "отец Иосафата, дед царя Ииуя",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recMv6nOJiEoNZ7zy",
+    "en": "Noadiah",
+    "ru": "Ноадия",
+    "alt": [],
+    "hint": "левит, сын Виннуя",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recThllvpmhvgkTrs",
+    "en": "Noadiah",
+    "ru": "Ноадия",
+    "alt": [],
+    "hint": "пророчица, пытавшаяся устрашить Неемию",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recVMHzYdllgvTo09",
+    "en": "Noah",
+    "ru": "Ной",
+    "alt": [],
+    "hint": "сын Ламеха из рода Сифа, пережил потоп",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recauQ3IPfRTuQbBj",
+    "en": "Noah (daughter of Zelophehad)",
+    "ru": "Ноа",
+    "alt": [],
+    "hint": "одна из дочерей Салпаада",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "reckd4ctfsbr1URj6",
+    "en": "Nobah",
+    "ru": "Новах",
+    "alt": [],
+    "hint": "захватил Кенаф и назвал его своим именем",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recPb6u81qAX46CYI",
+    "en": "Nogah",
+    "ru": "Ногаг",
+    "alt": [
+      "Ногах"
+    ],
+    "hint": "сын Давида, родился в Иерусалиме",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recGa8D853cdYR4ym",
+    "en": "Nohah",
+    "ru": "Ноха",
+    "alt": [],
+    "hint": "четвёртый сын Вениамина по 1 Паралипоменон",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rectAKOMFVWfGYUGW",
+    "en": "Nun",
+    "ru": "Навин",
+    "alt": [
+      "Нон"
+    ],
+    "hint": "отец Иисуса Навина",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recClNI3uC4BoEg1H",
+    "en": "Obadiah",
+    "ru": "Авдий",
+    "alt": [],
+    "hint": "начальник дворца Ахава",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recRxxOZE6sXySKQM",
+    "en": "Obadiah",
+    "ru": "Овадия",
+    "alt": [],
+    "hint": "из рода Давида, назван среди сыновей Ханании",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recGTYWi6VlmSqMhr",
+    "en": "Obadiah",
+    "ru": "Овадиа",
+    "alt": [],
+    "hint": "сын Израхии из колена Иссахара",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recsItyk0fXbkah71",
+    "en": "Obadiah",
+    "ru": "Овадия",
+    "alt": [],
+    "hint": "сын Ацела из потомков Саула",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recuVvlOxDOFtHF3S",
+    "en": "Obadiah",
+    "ru": "Овадия",
+    "alt": [
+      "Авда"
+    ],
+    "hint": "сын Шемаии, потомок Идифуна",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec2qCgLwtxIgbz8Y",
+    "en": "Obadiah",
+    "ru": "Овадия",
+    "alt": [],
+    "hint": "воин из колена Гада, перешедший к Давиду",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec6JcQDaYlMawABw",
+    "en": "Obadiah",
+    "ru": "Овадия",
+    "alt": [],
+    "hint": "отец Ишмаии, начальника колена Завулона",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recEr4ZatBMqIPnTM",
+    "en": "Obadiah",
+    "ru": "Овадия",
+    "alt": [],
+    "hint": "один из князей Иосафата, посланных учить народ",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recU93omkwkJLwTvn",
+    "en": "Obadiah",
+    "ru": "Овадия",
+    "alt": [],
+    "hint": "левит из рода Мерари, руководил работами при Иосии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recih77BOZz0qAGpo",
+    "en": "Obadiah",
+    "ru": "Овадия",
+    "alt": [],
+    "hint": "сын Иехиила из потомков Иоава",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recvGgF5AzMkHTy5Q",
+    "en": "Obadiah",
+    "ru": "Овадия",
+    "alt": [],
+    "hint": "священник, подписавший обязательство при Неемии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recpSgiSA2RRDGp3D",
+    "en": "Obadiah",
+    "ru": "Авдий",
+    "alt": [],
+    "hint": "пророк, возвестивший суд над Едомом",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rectDn5oa2vLcaeVF",
+    "en": "Obed",
+    "ru": "Овид",
+    "alt": [],
+    "hint": "сын Вооза и Руфи, дед Давида",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recxGOm2RDeUYvESz",
+    "en": "Obed",
+    "ru": "Овид",
+    "alt": [],
+    "hint": "сын Ефлала, отец Иеуя",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "reca25ucftImXcJr0",
+    "en": "Obed",
+    "ru": "Овед",
+    "alt": [],
+    "hint": "один из воинов Давида",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec1HFpJMz51POjlk",
+    "en": "Obed",
+    "ru": "Овед",
+    "alt": [],
+    "hint": "сын Шемаии, внук Овед–Едома",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec9HMpHkhQq7YDXw",
+    "en": "Obed",
+    "ru": "Овед",
+    "alt": [],
+    "hint": "отец Исмаила, помогавшего Иодаю",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec1KqaGNkFZdTQPe",
+    "en": "Obil",
+    "ru": "Овил",
+    "alt": [],
+    "hint": "измаильтянин, смотритель верблюдов Давида",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec6AbDGwymWrWDr9",
+    "en": "Ocran",
+    "ru": "Охран",
+    "alt": [],
+    "hint": "отец Пагиила из колена Асира",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recWVPWUt0OdKSQeu",
+    "en": "Oded",
+    "ru": "Одед",
+    "alt": [],
+    "hint": "отец пророка Азарии при царе Асе",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recNueWx0D7uVSvxL",
+    "en": "Oded",
+    "ru": "Одед",
+    "alt": [],
+    "hint": "пророк, встретивший израильское войско у Самарии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec1jHj7xGKocQO5m",
+    "en": "Og",
+    "ru": "Ог",
+    "alt": [],
+    "hint": "царь Васана",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recqRZfZwTzEyT9m2",
+    "en": "Ohad",
+    "ru": "Огад",
+    "alt": [],
+    "hint": "сын Симеона",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec6Oi06Gou83vV2w",
+    "en": "Ohel",
+    "ru": "Огел",
+    "alt": [],
+    "hint": "сын Зоровавеля",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "reckoCzXQtJb1WA2T",
+    "en": "Olympas",
+    "ru": "Олимпан",
+    "alt": [],
+    "hint": "один из христиан, которых приветствует Павел",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec0Ctdb2a8sMOozt",
+    "en": "Omar",
+    "ru": "Омар",
+    "alt": [],
+    "hint": "сын Елифаза, внук Исава",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "reck40BPIsL4eOuMr",
+    "en": "Omri",
+    "ru": "Амврий",
+    "alt": [],
+    "hint": "царь Израиля, отец Ахава",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recmUIXx2a2PORKrA",
+    "en": "Omri",
+    "ru": "Омри",
+    "alt": [],
+    "hint": "сын Бехера из колена Вениамина",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recf7E0gdr7IOsMgZ",
+    "en": "Omri",
+    "ru": "Омри",
+    "alt": [],
+    "hint": "сын Имрия из потомков Фареса",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec051PgzHdDqHZYQ",
+    "en": "Omri",
+    "ru": "Омри",
+    "alt": [],
+    "hint": "сын Михаила, начальник колена Иссахара",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recY7PbMjXM1YL0w7",
+    "en": "On",
+    "ru": "Авнан",
+    "alt": [],
+    "hint": "сын Фалефа из колена Рувима",
+    "ok": false,
+    "note": "В обеих пробах английское On является предлогом. Имя Авнан подтверждено в Чис. 16:1."
+  },
+  {
+    "id": "rec2tIpkGX4O957vf",
+    "en": "Onam",
+    "ru": "Онам",
+    "alt": [],
+    "hint": "сын Шовала, потомок Сеира",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recUmefAnajs99cir",
+    "en": "Onam",
+    "ru": "Онам",
+    "alt": [],
+    "hint": "сын Иерахмеила и Афары",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec96VSmqAtjucdBS",
+    "en": "Onan",
+    "ru": "Онан",
+    "alt": [],
+    "hint": "сын Иуды, брат Ира",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recCzplVyZiEXoB0c",
+    "en": "Onesimus",
+    "ru": "Онисим",
+    "alt": [],
+    "hint": "ученик Павла, упомянутый в Послании к Филимону",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recKjzP5M9i4x9zmb",
+    "en": "Onesiphorus",
+    "ru": "Онисифор",
+    "alt": [],
+    "hint": "помогал Павлу и разыскал его в Риме",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "reclDIF1F7dgXY6zR",
+    "en": "Ophir",
+    "ru": "Офир",
+    "alt": [],
+    "hint": "сын Иоктана",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recEFufXfJlPYMFuL",
+    "en": "Ophrah",
+    "ru": "Офра",
+    "alt": [],
+    "hint": "сын Меонофая",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec7dVcBSYkiLTKfA",
+    "en": "Oreb",
+    "ru": "Орив",
+    "alt": [],
+    "hint": "мадиамский князь, взятый вместе с Зивом",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recKGRC8vUP5GDFiq",
+    "en": "Oren",
+    "ru": "Орен",
+    "alt": [],
+    "hint": "сын Иерахмеила и его первой жены",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recbSbqQdmphYflev",
+    "en": "Ornan",
+    "ru": "Орна",
+    "alt": [],
+    "hint": "иевусеянин, продавший Давиду гумно",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "reclOBcaYi8pBH0zo",
+    "en": "Orpah",
+    "ru": "Орфа",
+    "alt": [],
+    "hint": "моавитянка, невестка Ноемини",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "reco1PLjarzcSWIQ6",
+    "en": "Othni",
+    "ru": "Офни",
+    "alt": [],
+    "hint": "сын Шемаии, внук Овед–Едома",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recgfx8iuSsor6yXf",
+    "en": "Othniel",
+    "ru": "Гофониил",
+    "alt": [],
+    "hint": "сын Кеназа, судья Израиля",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec7Ya7LHpMLEROdy",
+    "en": "Ozem",
+    "ru": "Оцем",
+    "alt": [],
+    "hint": "сын Иессея, брат Давида",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recgOz252vJvDLT82",
+    "en": "Ozem",
+    "ru": "Оцем",
+    "alt": [],
+    "hint": "сын Иерахмеила и его первой жены",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recPywmw0Czl7uOUq",
+    "en": "Ozni",
+    "ru": "Эцбон",
+    "alt": [
+      "Озний"
+    ],
+    "hint": "сын Гада, родоначальник Озниева поколения",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec0FQakBHZkLXyLM",
+    "en": "Paarai",
+    "ru": "Паарай",
+    "alt": [],
+    "hint": "арбитянин, один из воинов Давида",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "reco8KkC29f0DGJ8G",
+    "en": "Padon",
+    "ru": "Фадон",
+    "alt": [],
+    "hint": "родоначальник нефинеев",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recot3bGcKDS0NXBv",
+    "en": "Pagiel",
+    "ru": "Пагиил",
+    "alt": [],
+    "hint": "сын Охрана, начальник колена Асира",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recGiRvrbgwPgWuxD",
+    "en": "Pahath-moab",
+    "ru": "Пахаф–Моав",
+    "alt": [],
+    "hint": "родоначальник семьи, вернувшейся с Зоровавелем",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recL42jkCYibuRuw3",
+    "en": "Pahath-moab",
+    "ru": "Пахаф–Моав",
+    "alt": [],
+    "hint": "отец Хашшува, восстанавливавшего стену",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recZlKC4uNSIiiVaf",
+    "en": "Pahath-moab",
+    "ru": "Пахаф–Моав",
+    "alt": [],
+    "hint": "один из глав народа, подписавших обязательство при Неемии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recdJOTBGeODmad6j",
+    "en": "Palal",
+    "ru": "Фалал",
+    "alt": [],
+    "hint": "сын Узая, восстанавливал стену Иерусалима",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec3hEUuRodQfjZYS",
+    "en": "Pallu",
+    "ru": "Фаллу",
+    "alt": [
+      "Фаллуй"
+    ],
+    "hint": "сын Рувима, отец Елиава",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "receI69A1KvmuHAKR",
+    "en": "Palti",
+    "ru": "Фалтий",
+    "alt": [],
+    "hint": "сын Рафуя, разведчик из колена Вениамина",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recSOcYukcf2JeyOC",
+    "en": "Paltiel",
+    "ru": "Фалтиил",
+    "alt": [],
+    "hint": "сын Аззана, участвовал в разделе Ханаана",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recfapM6hZBCdABO5",
+    "en": "Parmashta",
+    "ru": "Пармашфа",
+    "alt": [],
+    "hint": "сын Амана",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec54tnooMhFm0eRs",
+    "en": "Parmenas",
+    "ru": "Пармен",
+    "alt": [],
+    "hint": "один из семи избранных в Иерусалиме",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recnQR2EciP96oydz",
+    "en": "Parnach",
+    "ru": "Фарнак",
+    "alt": [],
+    "hint": "отец Елицафана из колена Завулона",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec1Fv3l9fWrPCxYT",
+    "en": "Parosh",
+    "ru": "Парош",
+    "alt": [],
+    "hint": "родоначальник семьи, вернувшейся с Зоровавелем",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recaEZUpnBTfp1lO4",
+    "en": "Parosh",
+    "ru": "Парош",
+    "alt": [],
+    "hint": "отец Федаии, восстанавливавшего стену",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec2gjd4HsfFkJ2ce",
+    "en": "Parosh",
+    "ru": "Парош",
+    "alt": [],
+    "hint": "один из глав народа, подписавших обязательство при Неемии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recWdPpiumki1XzDR",
+    "en": "Parshandatha",
+    "ru": "Паршандафа",
+    "alt": [],
+    "hint": "сын Амана",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec3iLHHG1ci0Nyas",
+    "en": "Paruah",
+    "ru": "Паруах",
+    "alt": [],
+    "hint": "отец Иосафата, поставленного Соломоном над Иссахаром",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recG0ma5agy07pk1l",
+    "en": "Pasach",
+    "ru": "Пасах",
+    "alt": [],
+    "hint": "сын Иафлета из колена Асира",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recU9PCLJljcqpZFa",
+    "en": "Paseah",
+    "ru": "Пасеах",
+    "alt": [],
+    "hint": "сын Ештона, потомок Иуды",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recQY9dziYiKXHHzc",
+    "en": "Paseah",
+    "ru": "Пасеах",
+    "alt": [],
+    "hint": "отец Иоиады, восстанавливавшего Старые ворота",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recJMzF7YDbFpDbZ2",
+    "en": "Pashur",
+    "ru": "Пашхур",
+    "alt": [],
+    "hint": "сын Малхии, предок священника Адаии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec8e6kCe8QM2V5ro",
+    "en": "Pashur",
+    "ru": "Пашхур",
+    "alt": [],
+    "hint": "священник, подписавший обязательство при Неемии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recdZkHDtmoVtSEZh",
+    "en": "Pashur",
+    "ru": "Пасхор",
+    "alt": [
+      "Магор Миссавив"
+    ],
+    "hint": "сын Еммера, священник, заключивший Иеремию в колоду",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "reckrRZ563an8rHfb",
+    "en": "Pashur",
+    "ru": "Пасхор",
+    "alt": [],
+    "hint": "сын Молхии, посланный Седекией к Иеремии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec6Mc5NREP09AbF4",
+    "en": "Pashur",
+    "ru": "Пасхор",
+    "alt": [],
+    "hint": "отец Годолии при Седекии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recF8uGG3jSVwLuCZ",
+    "en": "Pathrusim",
+    "ru": "Патрусим",
+    "alt": [],
+    "hint": "потомство Мицраима",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recZ67JKRzfpCqBAa",
+    "en": "Patrobas",
+    "ru": "Патров",
+    "alt": [],
+    "hint": "один из христиан, которых приветствует Павел",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recgkzNX07a7kGFYL",
+    "en": "Paul",
+    "ru": "Савл",
+    "alt": [
+      "Павел"
+    ],
+    "hint": "апостол из Тарса",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recxX9sIwBgo0CRDq",
+    "en": "Pedahel",
+    "ru": "Педаил",
+    "alt": [],
+    "hint": "сын Аммиуда, участвовал в разделе Ханаана",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recetOupRHkC0Lei7",
+    "en": "Pedahzur",
+    "ru": "Педацур",
+    "alt": [],
+    "hint": "отец Гамалиила из колена Манассии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recVXO78PqCxhqQSg",
+    "en": "Pedaiah",
+    "ru": "Федаия",
+    "alt": [],
+    "hint": "отец Зебудды, дед царя Иоакима",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recaI10eYw8BBEqFc",
+    "en": "Pedaiah",
+    "ru": "Федаия",
+    "alt": [],
+    "hint": "сын Иехонии, отец Зоровавеля",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recA3VsVxNLR62nIx",
+    "en": "Pedaiah",
+    "ru": "Федаия",
+    "alt": [],
+    "hint": "отец Иоиля, начальника части колена Манассии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recFRT3kFh2fb3crX",
+    "en": "Pedaiah",
+    "ru": "Федаия",
+    "alt": [],
+    "hint": "сын Пароша, восстанавливал стену Иерусалима",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recnIQvOyeVKR8Ec5",
+    "en": "Pedaiah",
+    "ru": "Федаия",
+    "alt": [],
+    "hint": "стоял по левую руку от Ездры",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recNkszixrz4xD46c",
+    "en": "Pedaiah",
+    "ru": "Федаия",
+    "alt": [],
+    "hint": "сын Колаии, отец Иоеда",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec8PUpohrEQtbQYY",
+    "en": "Pedaiah",
+    "ru": "Федаия",
+    "alt": [],
+    "hint": "левит, назначенный хранителем кладовых при Неемии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recZtcxs57c7NXXlg",
+    "en": "Pekah",
+    "ru": "Факей",
+    "alt": [],
+    "hint": "сын Ремалии, царь Израиля",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recwpznUsSBoYfPnh",
+    "en": "Pekahiah",
+    "ru": "Факия",
+    "alt": [],
+    "hint": "сын Менаима, царь Израиля",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec4nFJKZCF1VRPV9",
+    "en": "Pelaiah",
+    "ru": "Фелаия",
+    "alt": [],
+    "hint": "сын Елиоеная из рода Давида",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recpFrLgbYfysPQB2",
+    "en": "Pelaiah",
+    "ru": "Фелаия",
+    "alt": [],
+    "hint": "левит, разъяснявший Закон при Ездре",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recpD7vg62mKYHWon",
+    "en": "Pelaliah",
+    "ru": "Фелалия",
+    "alt": [],
+    "hint": "сын Амция, предок священника Адаии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recFUat76XVKF2CL7",
+    "en": "Pelatiah",
+    "ru": "Фелатия",
+    "alt": [],
+    "hint": "сын Ханании из рода Давида",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rectxUoURVrH2lv26",
+    "en": "Pelatiah",
+    "ru": "Фелатия",
+    "alt": [],
+    "hint": "сын Ишия из колена Симеона",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec2TgWCvzu3wEqYp",
+    "en": "Pelatiah",
+    "ru": "Фелатия",
+    "alt": [],
+    "hint": "один из начальников, подписавших обязательство при Неемии",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recVLKecm01QiNe3a",
+    "en": "Pelatiah",
+    "ru": "Фалтия",
+    "alt": [],
+    "hint": "сын Ванеи, князь народа в видении Иезекииля",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recIkDyjqErbTqdt0",
+    "en": "Peleg",
+    "ru": "Фалек",
+    "alt": [],
+    "hint": "сын Евера, брат Иоктана",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recDC7zG0WbsHOdvm",
+    "en": "Pelet",
+    "ru": "Пелет",
+    "alt": [],
+    "hint": "сын Иегдая",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recrqXVdfMulhvQfM",
+    "en": "Pelet",
+    "ru": "Фелет",
+    "alt": [],
+    "hint": "сын Азмавефа, один из воинов Давида",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recwCveDVbkDii8ov",
+    "en": "Peleth",
+    "ru": "Фалеф",
+    "alt": [],
+    "hint": "отец Авнана из колена Рувима",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recBnkBZbuBKKphjg",
+    "en": "Peleth",
+    "ru": "Пелеф",
+    "alt": [],
+    "hint": "сын Ионафана, брат Зазы",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "reccMF4Gq4bVYM1q4",
+    "en": "Peninnah",
+    "ru": "Феннана",
+    "alt": [],
+    "hint": "жена Елканы, соперница Анны",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rectbhvz2LqkGzLwd",
+    "en": "Penuel",
+    "ru": "Пенуел",
+    "alt": [],
+    "hint": "отец Гедора из рода Хура",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recDyWLugtIdjYc7t",
+    "en": "Penuel",
+    "ru": "Фенуил",
+    "alt": [],
+    "hint": "из потомков Шашака в колене Вениамина",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "reciJYZX3sDsX2DSA",
+    "en": "Peresh",
+    "ru": "Кереш",
+    "alt": [],
+    "hint": "сын Махира и Маахи, брат Шереша",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "recg6LcEe1Y62dm9b",
+    "en": "Perida",
+    "ru": "Феруда",
+    "alt": [
+      "Ферида"
+    ],
+    "hint": "родоначальник семьи из потомков рабов Соломона",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "id": "rec9V7EvbPfPpRI5N",
+    "en": "Persis",
+    "ru": "Персида",
+    "alt": [],
+    "hint": "христианка, много потрудившаяся о Господе",
+    "ok": true,
+    "note": ""
+  }
+]

@@ -1,0 +1,5 @@
+References 1 and 2 show the exact art style of our character portraits: low-poly faceted bust, flat planar facets with soft light from the upper right, faceless head (the face is two flat skin-tone planes with no eyes, nose or mouth), chest-up framing, figure centered, shoulders touching the bottom edge.
+
+Create a GENERIC PLACEHOLDER of an adult man of ancient Israel in exactly this style and exactly this framing: simple plain tunic and a plain mantle over one shoulder, short neutral hair and a short beard, no jewelry, no headband, no props, no distinguishing details. Render the whole figure (hair, beard, skin, clothes) in ONE desaturated cool grey-blue palette (like a stone statue / monochrome silhouette, values from #3A4A51 to #C9D5DA), still faceted, still with light from the upper right, so it reads as a neutral template, not a specific person. Faceless like the references.
+
+Background: perfectly flat pure green #00FF00 everywhere around the figure, no shadow on the background, no gradient. Same scale as the references: head top at about 10% from the top edge.

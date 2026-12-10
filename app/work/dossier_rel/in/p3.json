@@ -1,0 +1,2181 @@
+{
+ "people": {
+  "anna-prophetess": {
+   "id": "anna-prophetess",
+   "ru": "Анна-пророчица",
+   "role": "Служила при храме",
+   "tags": [
+    "Время Евангелий",
+    "Пророк",
+    "Вдова"
+   ],
+   "about": "Пророчица и вдова, говорившая о Младенце Иисусе ожидавшим избавления."
+  },
+  "dinah": {
+   "id": "dinah",
+   "ru": "Дина",
+   "role": "Дочь Иакова и Лии",
+   "tags": [
+    "Эпоха патриархов"
+   ],
+   "about": "Дочь Иакова и Лии, о которой говорится в рассказе о Сихеме."
+  },
+  "joseph-husband-mary": {
+   "id": "joseph-husband-mary",
+   "ru": "Иосиф из Назарета",
+   "role": "Назван отцом Иисуса",
+   "tags": [
+    "Время Евангелий",
+    "Плотник"
+   ],
+   "about": "Муж Марии, принявший её и Младенца Иисуса под свою заботу."
+  },
+  "abraham": {
+   "id": "abraham",
+   "ru": "Авраам",
+   "role": "Патриарх",
+   "tags": [
+    "Эпоха патриархов",
+    "Патриарх"
+   ],
+   "about": "Патриарх, с которым Бог заключил завет и которому обещал благословение народов."
+  },
+  "on-son-peleth": {
+   "id": "on-son-peleth",
+   "ru": "Авнан",
+   "role": "Рувимлянин, назван в начале мятежа",
+   "tags": [
+    "Исход и странствия"
+   ],
+   "about": "Рувимлянин, названный среди участников выступления против Моисея."
+  },
+  "shebna": {
+   "id": "shebna",
+   "ru": "Севна",
+   "role": "Писец Езекии",
+   "tags": [
+    "Эпоха царей",
+    "Писец",
+    "Иудейское царство"
+   ],
+   "about": "Писец царя Езекии, участвовавший в переговорах с ассирийским посланником."
+  },
+  "asher": {
+   "id": "asher",
+   "ru": "Асир",
+   "role": "Сын Иакова",
+   "tags": [
+    "Эпоха патриархов",
+    "Родоначальник колена"
+   ],
+   "about": "Сын Иакова и Зелфы, родоначальник одного из колен Израиля."
+  },
+  "moses": {
+   "id": "moses",
+   "ru": "Моисей",
+   "role": "Законодатель",
+   "tags": [
+    "Исход и странствия",
+    "Пророк",
+    "Законодатель",
+    "Вождь Израиля",
+    "Пастух",
+    "Древний Египет"
+   ],
+   "about": "Пророк, через которого Бог вывел Израиль из Египта и дал ему Закон."
+  },
+  "elzaphan": {
+   "id": "elzaphan",
+   "ru": "Елцафан",
+   "role": "Сын Узиила, глава семейства Каафова",
+   "tags": [
+    "Исход и странствия",
+    "Левит",
+    "Глава родового дома"
+   ],
+   "about": "Сын Узиила и начальник семейства потомков Каафа."
+  },
+  "phinehas": {
+   "id": "phinehas",
+   "ru": "Финеес",
+   "role": "Сын Елеазара, внук Аарона",
+   "tags": [
+    "Исход и странствия",
+    "Священник"
+   ],
+   "about": "Сын священника Елеазара, внук Аарона, которому был обещан завет священства."
+  },
+  "hoglah": {
+   "id": "hoglah",
+   "ru": "Хогла",
+   "role": "Дочь Салпаада",
+   "tags": [
+    "Исход и странствия"
+   ],
+   "about": "Одна из дочерей Салпаада, обратившихся к Моисею с просьбой о наследстве отца."
+  },
+  "simeon-temple": {
+   "id": "simeon-temple",
+   "ru": "Симеон",
+   "role": "Праведник из Иерусалима",
+   "tags": [
+    "Время Евангелий",
+    "Праведник"
+   ],
+   "about": "Праведник, принявший Младенца Иисуса в храме и благословивший Бога."
+  },
+  "laban": {
+   "id": "laban",
+   "ru": "Лаван",
+   "role": "Дядя и тесть Иакова",
+   "tags": [
+    "Эпоха патриархов"
+   ],
+   "about": "Брат Ревекки и отец Лии и Рахили, у которого служил Иаков."
+  },
+  "elisheba": {
+   "id": "elisheba",
+   "ru": "Елисавета, жена Аарона",
+   "role": "Жена Аарона, дочь Аминадава",
+   "tags": [
+    "Исход и странствия"
+   ],
+   "about": "Дочь Аминадава и жена Аарона, мать его четырёх сыновей."
+  },
+  "jacob-father-joseph": {
+   "id": "jacob-father-joseph",
+   "ru": "Иаков, отец Иосифа",
+   "role": "В родословии у Матфея",
+   "tags": [
+    "Время Евангелий"
+   ],
+   "about": "Отец Иосифа, мужа Марии, в родословии Иисуса у Матфея."
+  },
+  "zilpah": {
+   "id": "zilpah",
+   "ru": "Зелфа",
+   "role": "Мать Гада и Асира",
+   "tags": [
+    "Эпоха патриархов",
+    "Служанка"
+   ],
+   "about": "Служанка Лии и мать Гада и Асира."
+  },
+  "dan": {
+   "id": "dan",
+   "ru": "Дан",
+   "role": "Сын Иакова",
+   "tags": [
+    "Эпоха патриархов",
+    "Родоначальник колена"
+   ],
+   "about": "Сын Иакова и Валлы, родоначальник одного из колен Израиля."
+  },
+  "isaiah": {
+   "id": "isaiah",
+   "ru": "Исаия",
+   "role": "Пророк",
+   "tags": [
+    "Эпоха царей",
+    "Пророк",
+    "Иудейское царство"
+   ],
+   "about": "Пророк Иудеи, возвещавший слово Господа Иудее и Иерусалиму."
+  },
+  "tirzah": {
+   "id": "tirzah",
+   "ru": "Фирца",
+   "role": "Дочь Салпаада",
+   "tags": [
+    "Исход и странствия"
+   ],
+   "about": "Одна из дочерей Салпаада, обратившихся к Моисею с просьбой о наследстве отца."
+  },
+  "elijah": {
+   "id": "elijah",
+   "ru": "Илия",
+   "role": "Пророк",
+   "tags": [
+    "Эпоха царей",
+    "Пророк",
+    "Северное царство Израиля"
+   ],
+   "about": "Пророк, призывавший Израиль обратиться к Господу во дни Ахава."
+  },
+  "leah": {
+   "id": "leah",
+   "ru": "Лия",
+   "role": "Жена Иакова",
+   "tags": [
+    "Эпоха патриархов"
+   ],
+   "about": "Жена Иакова и мать шести его сыновей и Дины."
+  },
+  "uriah-priest-isaiah": {
+   "id": "uriah-priest-isaiah",
+   "ru": "Урия, священник",
+   "role": "Свидетель Исаии",
+   "tags": [
+    "Эпоха царей",
+    "Священник"
+   ],
+   "about": "Священник, названный одним из свидетелей Исаии."
+  },
+  "ahaziah-israel": {
+   "id": "ahaziah-israel",
+   "ru": "Охозия",
+   "role": "Израильский царь, сын Ахава",
+   "tags": [
+    "Эпоха царей",
+    "Царь",
+    "Северное царство Израиля"
+   ],
+   "about": "Сын и преемник Ахава, царь Северного Израильского царства."
+  },
+  "simeon-jacob": {
+   "id": "simeon-jacob",
+   "ru": "Симеон, сын Иакова",
+   "role": "Один из сыновей Иакова",
+   "tags": [
+    "Эпоха патриархов",
+    "Родоначальник колена"
+   ],
+   "about": "Сын Иакова и Лии, родоначальник одного из колен Израиля."
+  },
+  "zarephath-widow": {
+   "id": "zarephath-widow",
+   "ru": "Вдова из Сарепты",
+   "role": "Дала приют Илии",
+   "tags": [
+    "Эпоха царей",
+    "Вдова"
+   ],
+   "about": "Вдова, принявшая пророка Илию во время голода."
+  },
+  "rehabiah": {
+   "id": "rehabiah",
+   "ru": "Рехавия",
+   "role": "Сын Елиезера",
+   "tags": [
+    "Исход и странствия"
+   ],
+   "about": "Сын Елиезера и внук Моисея, названный в перечне семей левитов."
+  },
+  "zechariah-jeberechiah": {
+   "id": "zechariah-jeberechiah",
+   "ru": "Захария, сын Варахии",
+   "role": "Свидетель Исаии",
+   "tags": [
+    "Эпоха царей"
+   ],
+   "about": "Сын Варахии, названный одним из свидетелей Исаии."
+  },
+  "izhar": {
+   "id": "izhar",
+   "ru": "Ицгар",
+   "role": "Сын Каафа, отец Корея",
+   "tags": [
+    "Исход и странствия"
+   ],
+   "about": "Сын Каафа и отец Корея, названный в перечне семей Левия."
+  },
+  "jezebel": {
+   "id": "jezebel",
+   "ru": "Иезавель",
+   "role": "Жена Ахава",
+   "tags": [
+    "Эпоха царей",
+    "Супруга царя",
+    "Северное царство Израиля"
+   ],
+   "about": "Супруга царя Ахава, преследовавшая пророков Господа."
+  },
+  "amoz": {
+   "id": "amoz",
+   "ru": "Амос, отец Исаии",
+   "role": "Назван в книге Исаии",
+   "tags": [
+    "Эпоха царей"
+   ],
+   "about": "Отец пророка Исаии, названный во вступлении к его книге."
+  },
+  "hezekiah": {
+   "id": "hezekiah",
+   "ru": "Езекия",
+   "role": "Царь Иудеи",
+   "tags": [
+    "Эпоха царей",
+    "Царь",
+    "Иудейское царство"
+   ],
+   "about": "Царь Иудеи, обращавшийся к Господу за помощью в дни угрозы и болезни."
+  },
+  "sithri": {
+   "id": "sithri",
+   "ru": "Сифри",
+   "role": "Сын Узиила",
+   "tags": [
+    "Исход и странствия"
+   ],
+   "about": "Сын Узиила, названный в перечне семей Левия."
+  },
+  "levi-jacob": {
+   "id": "levi-jacob",
+   "ru": "Левий",
+   "role": "Сын Иакова",
+   "tags": [
+    "Эпоха патриархов",
+    "Родоначальник колена"
+   ],
+   "about": "Сын Иакова и Лии, родоначальник колена Левия."
+  },
+  "issachar": {
+   "id": "issachar",
+   "ru": "Иссахар",
+   "role": "Сын Иакова",
+   "tags": [
+    "Эпоха патриархов",
+    "Родоначальник колена"
+   ],
+   "about": "Сын Иакова и Лии, родоначальник одного из колен Израиля."
+  },
+  "obadiah-ahab": {
+   "id": "obadiah-ahab",
+   "ru": "Авдий",
+   "role": "Начальник дворца Ахава",
+   "tags": [
+    "Эпоха царей",
+    "Управитель",
+    "Северное царство Израиля"
+   ],
+   "about": "Начальник дворца Ахава, укрывший пророков Господа."
+  },
+  "elisha": {
+   "id": "elisha",
+   "ru": "Елисей",
+   "role": "Пророк, преемник Илии",
+   "tags": [
+    "Эпоха царей",
+    "Пророк",
+    "Северное царство Израиля"
+   ],
+   "about": "Пророк и преемник Илии в Израиле."
+  },
+  "joseph-patriarch": {
+   "id": "joseph-patriarch",
+   "ru": "Иосиф, сын Иакова",
+   "role": "Правитель в Египте",
+   "tags": [
+    "Эпоха патриархов",
+    "Правитель",
+    "Толкователь снов",
+    "Древний Египет",
+    "Раб",
+    "Заключённый"
+   ],
+   "about": "Сын Иакова, проданный в рабство и впоследствии поставленный фараоном управлять Египтом."
+  },
+  "esau": {
+   "id": "esau",
+   "ru": "Исав",
+   "role": "Брат-близнец Иакова",
+   "tags": [
+    "Эпоха патриархов",
+    "Едом"
+   ],
+   "about": "Старший сын Исаака и Ревекки, брат-близнец Иакова; назван также Едомом."
+  },
+  "ahaz": {
+   "id": "ahaz",
+   "ru": "Ахаз",
+   "role": "Царь Иудеи",
+   "tags": [
+    "Эпоха царей",
+    "Царь",
+    "Иудейское царство"
+   ],
+   "about": "Царь Иудеи, к которому в дни войны был послан Исаия."
+  },
+  "bilhah": {
+   "id": "bilhah",
+   "ru": "Валла",
+   "role": "Мать Дана и Неффалима",
+   "tags": [
+    "Эпоха патриархов",
+    "Служанка"
+   ],
+   "about": "Служанка Рахили и мать Дана и Неффалима."
+  },
+  "rebecca": {
+   "id": "rebecca",
+   "ru": "Ревекка",
+   "role": "Жена Исаака, мать Иакова и Исава",
+   "tags": [
+    "Эпоха патриархов"
+   ],
+   "about": "Жена Исаака и мать близнецов Исава и Иакова."
+  },
+  "reuben": {
+   "id": "reuben",
+   "ru": "Рувим",
+   "role": "Первенец Иакова",
+   "tags": [
+    "Эпоха патриархов",
+    "Родоначальник колена"
+   ],
+   "about": "Первенец Иакова и Лии, родоначальник одного из колен Израиля."
+  },
+  "rachel": {
+   "id": "rachel",
+   "ru": "Рахиль",
+   "role": "Жена Иакова",
+   "tags": [
+    "Эпоха патриархов"
+   ],
+   "about": "Жена Иакова и мать Иосифа и Вениамина."
+  },
+  "shear-jashub": {
+   "id": "shear-jashub",
+   "ru": "Шеар-ясув",
+   "role": "Сын Исаии",
+   "tags": [
+    "Эпоха царей"
+   ],
+   "about": "Сын Исаии, которого пророк взял с собой на встречу с царём Ахазом."
+  },
+  "sarah": {
+   "id": "sarah",
+   "ru": "Сарра",
+   "role": "Жена Авраама, мать Исаака",
+   "tags": [
+    "Эпоха патриархов"
+   ],
+   "about": "Жена Авраама и мать обетованного сына Исаака."
+  },
+  "zebulun": {
+   "id": "zebulun",
+   "ru": "Завулон",
+   "role": "Сын Иакова",
+   "tags": [
+    "Эпоха патриархов",
+    "Родоначальник колена"
+   ],
+   "about": "Сын Иакова и Лии, родоначальник одного из колен Израиля."
+  },
+  "hobab": {
+   "id": "hobab",
+   "ru": "Ховав",
+   "role": "Мадианитянин, сын Рагуила",
+   "tags": [
+    "Исход и странствия"
+   ],
+   "about": "Родственник Моисея, которого тот просил сопровождать Израиль в пути."
+  },
+  "maher-shalal-hash-baz": {
+   "id": "maher-shalal-hash-baz",
+   "ru": "Магер-шелал-хаш-баз",
+   "role": "Сын Исаии",
+   "tags": [
+    "Эпоха царей"
+   ],
+   "about": "Сын Исаии, которому было дано имя в связи с пророчеством."
+  },
+  "ephraim": {
+   "id": "ephraim",
+   "ru": "Ефрем",
+   "role": "Сын Иосифа, внук Иакова",
+   "tags": [
+    "Эпоха патриархов",
+    "Родоначальник колена"
+   ],
+   "about": "Сын Иосифа и Ассенафы, благословлённый своим дедом Иаковом."
+  },
+  "sihon": {
+   "id": "sihon",
+   "ru": "Сигон",
+   "role": "Царь Аморрейский",
+   "tags": [
+    "Исход и странствия",
+    "Царь",
+    "Царство Сигона"
+   ],
+   "about": "Царь аморреев, не пропустивший Израиль через свою землю."
+  },
+  "og": {
+   "id": "og",
+   "ru": "Ог",
+   "role": "Царь Васанский",
+   "tags": [
+    "Исход и странствия",
+    "Царь",
+    "Васанское царство"
+   ],
+   "about": "Царь Васана, выступивший против Израиля во время странствий."
+  },
+  "milcah-zelophehad": {
+   "id": "milcah-zelophehad",
+   "ru": "Милка, дочь Салпаада",
+   "role": "Дочь Салпаада",
+   "tags": [
+    "Исход и странствия"
+   ],
+   "about": "Одна из дочерей Салпаада, обратившихся к Моисею с просьбой о наследстве отца."
+  },
+  "eliakim-hilkiah": {
+   "id": "eliakim-hilkiah",
+   "ru": "Елиаким, сын Хелкии",
+   "role": "Начальник дворца Езекии",
+   "tags": [
+    "Эпоха царей",
+    "Управитель",
+    "Иудейское царство"
+   ],
+   "about": "Начальник дворца Езекии, посланный к пророку Исаии."
+  },
+  "ishmael": {
+   "id": "ishmael",
+   "ru": "Измаил",
+   "role": "Сын Авраама и Агари",
+   "tags": [
+    "Эпоха патриархов"
+   ],
+   "about": "Сын Авраама и Агари, от которого, по книге Бытия, произошло двенадцать княжеских родов."
+  },
+  "judah-jacob": {
+   "id": "judah-jacob",
+   "ru": "Иуда, сын Иакова",
+   "role": "Сын Иакова",
+   "tags": [
+    "Эпоха патриархов",
+    "Родоначальник колена"
+   ],
+   "about": "Сын Иакова и Лии, родоначальник колена Иуды. Назван в родословии Иисуса."
+  },
+  "nepheg-izhar": {
+   "id": "nepheg-izhar",
+   "ru": "Нефег, сын Ицгара",
+   "role": "Сын Ицгара, брат Корея",
+   "tags": [
+    "Исход и странствия"
+   ],
+   "about": "Сын Ицгара и брат Корея, названный в перечне семей Левия."
+  },
+  "noah-zelophehad": {
+   "id": "noah-zelophehad",
+   "ru": "Ноа",
+   "role": "Дочь Салпаада",
+   "tags": [
+    "Исход и странствия"
+   ],
+   "about": "Одна из дочерей Салпаада, обратившихся к Моисею с просьбой о наследстве отца."
+  },
+  "mahlah": {
+   "id": "mahlah",
+   "ru": "Махла",
+   "role": "Дочь Салпаада",
+   "tags": [
+    "Исход и странствия"
+   ],
+   "about": "Одна из дочерей Салпаада, обратившихся к Моисею с просьбой о наследстве отца."
+  },
+  "zichri-izhar": {
+   "id": "zichri-izhar",
+   "ru": "Зихри",
+   "role": "Сын Ицгара, брат Корея",
+   "tags": [
+    "Исход и странствия"
+   ],
+   "about": "Сын Ицгара и брат Корея, названный в перечне семей Левия."
+  },
+  "isaac": {
+   "id": "isaac",
+   "ru": "Исаак",
+   "role": "Сын Авраама, отец Иакова и Исава",
+   "tags": [
+    "Эпоха патриархов",
+    "Патриарх"
+   ],
+   "about": "Патриарх, сын Авраама и Сарры, отец Исава и Иакова."
+  },
+  "hebron-kohath": {
+   "id": "hebron-kohath",
+   "ru": "Хеврон",
+   "role": "Сын Каафа",
+   "tags": [
+    "Исход и странствия"
+   ],
+   "about": "Сын Каафа, названный в перечне семей Левия."
+  },
+  "zarephath-widow-son": {
+   "id": "zarephath-widow-son",
+   "ru": "Сын вдовы из Сарепты",
+   "role": "Отрок, оживший после молитвы Илии",
+   "tags": [
+    "Эпоха царей"
+   ],
+   "about": "Сын вдовы из Сарепты, который ожил после молитвы Илии."
+  },
+  "uzziel": {
+   "id": "uzziel",
+   "ru": "Узиил",
+   "role": "Сын Каафа",
+   "tags": [
+    "Исход и странствия"
+   ],
+   "about": "Сын Каафа и отец Мисаила, Елцафана и Сифри."
+  },
+  "benjamin": {
+   "id": "benjamin",
+   "ru": "Вениамин",
+   "role": "Младший сын Иакова",
+   "tags": [
+    "Эпоха патриархов",
+    "Родоначальник колена"
+   ],
+   "about": "Младший сын Иакова и Рахили, родоначальник одного из колен Израиля."
+  },
+  "naphtali": {
+   "id": "naphtali",
+   "ru": "Неффалим",
+   "role": "Сын Иакова",
+   "tags": [
+    "Эпоха патриархов",
+    "Родоначальник колена"
+   ],
+   "about": "Сын Иакова и Валлы, родоначальник одного из колен Израиля."
+  },
+  "ahab": {
+   "id": "ahab",
+   "ru": "Ахав",
+   "role": "Царь Израиля",
+   "tags": [
+    "Эпоха царей",
+    "Царь",
+    "Северное царство Израиля"
+   ],
+   "about": "Царь Северного Израильского царства во время служения пророка Илии."
+  },
+  "gad-jacob": {
+   "id": "gad-jacob",
+   "ru": "Гад, сын Иакова",
+   "role": "Сын Иакова",
+   "tags": [
+    "Эпоха патриархов",
+    "Родоначальник колена"
+   ],
+   "about": "Сын Иакова и Зелфы, родоначальник одного из колен Израиля."
+  },
+  "mishael-uzziel": {
+   "id": "mishael-uzziel",
+   "ru": "Мисаил, сын Узиила",
+   "role": "Выполнил поручение Моисея у святилища",
+   "tags": [
+    "Исход и странствия",
+    "Левит"
+   ],
+   "about": "Сын Узиила, выполнивший поручение Моисея у святилища."
+  },
+  "shebuel-moses": {
+   "id": "shebuel-moses",
+   "ru": "Шевуил",
+   "role": "Сын Гирсона",
+   "tags": [
+    "Исход и странствия"
+   ],
+   "about": "Сын Гирсона и внук Моисея, названный в перечне семей левитов."
+  },
+  "jacob": {
+   "id": "jacob",
+   "ru": "Иаков, патриарх",
+   "role": "Патриарх",
+   "tags": [
+    "Эпоха патриархов",
+    "Патриарх",
+    "Пастух"
+   ],
+   "about": "Патриарх, которому Бог дал имя Израиль. Отец двенадцати сыновей."
+  }
+ },
+ "items": [
+  {
+   "i": 396,
+   "hero": "moses",
+   "other": "sihon",
+   "exportCat": "enemies",
+   "exportLabel": "Сопротивлялся Израилю во время странствий",
+   "refs": [
+    "Чис 21:21–35"
+   ],
+   "i_global": 396
+  },
+  {
+   "i": 397,
+   "hero": "sihon",
+   "other": "moses",
+   "exportCat": "enemies",
+   "exportLabel": "",
+   "refs": [
+    "Чис 21:21–35"
+   ],
+   "i_global": 397
+  },
+  {
+   "i": 398,
+   "hero": "moses",
+   "other": "og",
+   "exportCat": "enemies",
+   "exportLabel": "Сопротивлялся Израилю во время странствий",
+   "refs": [
+    "Чис 21:21–35"
+   ],
+   "i_global": 398
+  },
+  {
+   "i": 399,
+   "hero": "og",
+   "other": "moses",
+   "exportCat": "enemies",
+   "exportLabel": "",
+   "refs": [
+    "Чис 21:21–35"
+   ],
+   "i_global": 399
+  },
+  {
+   "i": 400,
+   "hero": "moses",
+   "other": "phinehas",
+   "exportCat": "allies",
+   "exportLabel": "Моисей послал Финееса с войском",
+   "refs": [
+    "Чис 31:6"
+   ],
+   "i_global": 400
+  },
+  {
+   "i": 401,
+   "hero": "phinehas",
+   "other": "moses",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Чис 31:6"
+   ],
+   "i_global": 401
+  },
+  {
+   "i": 402,
+   "hero": "mahlah",
+   "other": "moses",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "Чис 27:1–7"
+   ],
+   "i_global": 402
+  },
+  {
+   "i": 403,
+   "hero": "moses",
+   "other": "mahlah",
+   "exportCat": "meetings",
+   "exportLabel": "Просила Моисея об уделе среди родни",
+   "refs": [
+    "Чис 27:1–7"
+   ],
+   "i_global": 403
+  },
+  {
+   "i": 404,
+   "hero": "moses",
+   "other": "noah-zelophehad",
+   "exportCat": "meetings",
+   "exportLabel": "Просила Моисея об уделе среди родни",
+   "refs": [
+    "Чис 27:1–7"
+   ],
+   "i_global": 404
+  },
+  {
+   "i": 405,
+   "hero": "noah-zelophehad",
+   "other": "moses",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "Чис 27:1–7"
+   ],
+   "i_global": 405
+  },
+  {
+   "i": 406,
+   "hero": "hoglah",
+   "other": "moses",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "Чис 27:1–7"
+   ],
+   "i_global": 406
+  },
+  {
+   "i": 407,
+   "hero": "moses",
+   "other": "hoglah",
+   "exportCat": "meetings",
+   "exportLabel": "Просила Моисея об уделе среди родни",
+   "refs": [
+    "Чис 27:1–7"
+   ],
+   "i_global": 407
+  },
+  {
+   "i": 408,
+   "hero": "milcah-zelophehad",
+   "other": "moses",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "Чис 27:1–7"
+   ],
+   "i_global": 408
+  },
+  {
+   "i": 409,
+   "hero": "moses",
+   "other": "milcah-zelophehad",
+   "exportCat": "meetings",
+   "exportLabel": "Просила Моисея об уделе среди родни",
+   "refs": [
+    "Чис 27:1–7"
+   ],
+   "i_global": 409
+  },
+  {
+   "i": 410,
+   "hero": "moses",
+   "other": "tirzah",
+   "exportCat": "meetings",
+   "exportLabel": "Просила Моисея об уделе среди родни",
+   "refs": [
+    "Чис 27:1–7"
+   ],
+   "i_global": 410
+  },
+  {
+   "i": 411,
+   "hero": "tirzah",
+   "other": "moses",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "Чис 27:1–7"
+   ],
+   "i_global": 411
+  },
+  {
+   "i": 412,
+   "hero": "moses",
+   "other": "on-son-peleth",
+   "exportCat": "enemies",
+   "exportLabel": "Назван среди участников выступления",
+   "refs": [
+    "Чис 16:1–3"
+   ],
+   "i_global": 412
+  },
+  {
+   "i": 413,
+   "hero": "on-son-peleth",
+   "other": "moses",
+   "exportCat": "enemies",
+   "exportLabel": "",
+   "refs": [
+    "Чис 16:1–3"
+   ],
+   "i_global": 413
+  },
+  {
+   "i": 414,
+   "hero": "levi-jacob",
+   "other": "moses",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Чис 26:57–59"
+   ],
+   "i_global": 414
+  },
+  {
+   "i": 415,
+   "hero": "moses",
+   "other": "levi-jacob",
+   "exportCat": "family",
+   "exportLabel": "Дед по матери, отец Иохаведы",
+   "refs": [
+    "Чис 26:57–59"
+   ],
+   "i_global": 415
+  },
+  {
+   "i": 416,
+   "hero": "izhar",
+   "other": "moses",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Исх 6:18–21"
+   ],
+   "i_global": 416
+  },
+  {
+   "i": 417,
+   "hero": "moses",
+   "other": "izhar",
+   "exportCat": "family",
+   "exportLabel": "Дядя по отцу, брат Амрама",
+   "refs": [
+    "Исх 6:18–21"
+   ],
+   "i_global": 417
+  },
+  {
+   "i": 418,
+   "hero": "hebron-kohath",
+   "other": "moses",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Исх 6:18–20"
+   ],
+   "i_global": 418
+  },
+  {
+   "i": 419,
+   "hero": "moses",
+   "other": "hebron-kohath",
+   "exportCat": "family",
+   "exportLabel": "Дядя по отцу, брат Амрама",
+   "refs": [
+    "Исх 6:18–20"
+   ],
+   "i_global": 419
+  },
+  {
+   "i": 420,
+   "hero": "moses",
+   "other": "uzziel",
+   "exportCat": "family",
+   "exportLabel": "Дядя по отцу, брат Амрама",
+   "refs": [
+    "Исх 6:18–22",
+    "Лев 10:4"
+   ],
+   "i_global": 420
+  },
+  {
+   "i": 421,
+   "hero": "uzziel",
+   "other": "moses",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Исх 6:18–22",
+    "Лев 10:4"
+   ],
+   "i_global": 421
+  },
+  {
+   "i": 422,
+   "hero": "moses",
+   "other": "nepheg-izhar",
+   "exportCat": "family",
+   "exportLabel": "Двоюродный брат",
+   "refs": [
+    "Исх 6:18–21"
+   ],
+   "i_global": 422
+  },
+  {
+   "i": 423,
+   "hero": "nepheg-izhar",
+   "other": "moses",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Исх 6:18–21"
+   ],
+   "i_global": 423
+  },
+  {
+   "i": 424,
+   "hero": "moses",
+   "other": "zichri-izhar",
+   "exportCat": "family",
+   "exportLabel": "Двоюродный брат",
+   "refs": [
+    "Исх 6:18–21"
+   ],
+   "i_global": 424
+  },
+  {
+   "i": 425,
+   "hero": "zichri-izhar",
+   "other": "moses",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Исх 6:18–21"
+   ],
+   "i_global": 425
+  },
+  {
+   "i": 426,
+   "hero": "mishael-uzziel",
+   "other": "moses",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Исх 6:18–22",
+    "Лев 10:4–5"
+   ],
+   "i_global": 426
+  },
+  {
+   "i": 427,
+   "hero": "moses",
+   "other": "mishael-uzziel",
+   "exportCat": "family",
+   "exportLabel": "Двоюродный брат",
+   "refs": [
+    "Исх 6:18–22",
+    "Лев 10:4–5"
+   ],
+   "i_global": 427
+  },
+  {
+   "i": 428,
+   "hero": "elzaphan",
+   "other": "moses",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Исх 6:18–22",
+    "Лев 10:4–5",
+    "Чис 3:30"
+   ],
+   "i_global": 428
+  },
+  {
+   "i": 429,
+   "hero": "moses",
+   "other": "elzaphan",
+   "exportCat": "family",
+   "exportLabel": "Двоюродный брат",
+   "refs": [
+    "Исх 6:18–22",
+    "Лев 10:4–5",
+    "Чис 3:30"
+   ],
+   "i_global": 429
+  },
+  {
+   "i": 430,
+   "hero": "moses",
+   "other": "sithri",
+   "exportCat": "family",
+   "exportLabel": "Двоюродный брат",
+   "refs": [
+    "Исх 6:18–22"
+   ],
+   "i_global": 430
+  },
+  {
+   "i": 431,
+   "hero": "sithri",
+   "other": "moses",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Исх 6:18–22"
+   ],
+   "i_global": 431
+  },
+  {
+   "i": 432,
+   "hero": "elisheba",
+   "other": "moses",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Исх 6:23"
+   ],
+   "i_global": 432
+  },
+  {
+   "i": 433,
+   "hero": "moses",
+   "other": "elisheba",
+   "exportCat": "family",
+   "exportLabel": "Жена его брата Аарона",
+   "refs": [
+    "Исх 6:23"
+   ],
+   "i_global": 433
+  },
+  {
+   "i": 434,
+   "hero": "hobab",
+   "other": "moses",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Чис 10:29–32"
+   ],
+   "i_global": 434
+  },
+  {
+   "i": 435,
+   "hero": "moses",
+   "other": "hobab",
+   "exportCat": "family",
+   "exportLabel": "Родственник, которого Моисей звал в путь",
+   "refs": [
+    "Чис 10:29–32"
+   ],
+   "i_global": 435
+  },
+  {
+   "i": 436,
+   "hero": "moses",
+   "other": "shebuel-moses",
+   "exportCat": "family",
+   "exportLabel": "Внук, сын Гирсона",
+   "refs": [
+    "1 Пар 23:15–16"
+   ],
+   "i_global": 436
+  },
+  {
+   "i": 437,
+   "hero": "shebuel-moses",
+   "other": "moses",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 23:15–16"
+   ],
+   "i_global": 437
+  },
+  {
+   "i": 438,
+   "hero": "moses",
+   "other": "rehabiah",
+   "exportCat": "family",
+   "exportLabel": "Внук, сын Елиезера",
+   "refs": [
+    "1 Пар 23:15–17"
+   ],
+   "i_global": 438
+  },
+  {
+   "i": 439,
+   "hero": "rehabiah",
+   "other": "moses",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 23:15–17"
+   ],
+   "i_global": 439
+  },
+  {
+   "i": 440,
+   "hero": "elijah",
+   "other": "elisha",
+   "exportCat": "allies",
+   "exportLabel": "Ученик и преемник",
+   "refs": [
+    "3 Цар 19:19–21",
+    "4 Цар 2:1–15"
+   ],
+   "i_global": 440
+  },
+  {
+   "i": 441,
+   "hero": "elisha",
+   "other": "elijah",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "3 Цар 19:19–21",
+    "4 Цар 2:1–15"
+   ],
+   "i_global": 441
+  },
+  {
+   "i": 442,
+   "hero": "elijah",
+   "other": "obadiah-ahab",
+   "exportCat": "meetings",
+   "exportLabel": "Встретил Авдия на дороге",
+   "refs": [
+    "3 Цар 18:3–16"
+   ],
+   "i_global": 442
+  },
+  {
+   "i": 443,
+   "hero": "obadiah-ahab",
+   "other": "elijah",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "3 Цар 18:3–16"
+   ],
+   "i_global": 443
+  },
+  {
+   "i": 444,
+   "hero": "elijah",
+   "other": "zarephath-widow",
+   "exportCat": "allies",
+   "exportLabel": "Приняла Илию в своём доме",
+   "refs": [
+    "3 Цар 17:8–24",
+    "Лк 4:25–26"
+   ],
+   "i_global": 444
+  },
+  {
+   "i": 445,
+   "hero": "zarephath-widow",
+   "other": "elijah",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "3 Цар 17:8–24",
+    "Лк 4:25–26"
+   ],
+   "i_global": 445
+  },
+  {
+   "i": 446,
+   "hero": "ahab",
+   "other": "elijah",
+   "exportCat": "enemies",
+   "exportLabel": "",
+   "refs": [
+    "3 Цар 17:1",
+    "3 Цар 18:16–18",
+    "3 Цар 21:17–24"
+   ],
+   "i_global": 446
+  },
+  {
+   "i": 447,
+   "hero": "elijah",
+   "other": "ahab",
+   "exportCat": "enemies",
+   "exportLabel": "Противостояние при Ахаве",
+   "refs": [
+    "3 Цар 17:1",
+    "3 Цар 18:16–18",
+    "3 Цар 21:17–24"
+   ],
+   "i_global": 447
+  },
+  {
+   "i": 448,
+   "hero": "elijah",
+   "other": "jezebel",
+   "exportCat": "enemies",
+   "exportLabel": "Угрожала ему через посланника",
+   "refs": [
+    "3 Цар 19:1–3"
+   ],
+   "i_global": 448
+  },
+  {
+   "i": 449,
+   "hero": "jezebel",
+   "other": "elijah",
+   "exportCat": "enemies",
+   "exportLabel": "",
+   "refs": [
+    "3 Цар 19:1–3"
+   ],
+   "i_global": 449
+  },
+  {
+   "i": 450,
+   "hero": "ahaziah-israel",
+   "other": "elijah",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "4 Цар 1:9–17"
+   ],
+   "i_global": 450
+  },
+  {
+   "i": 451,
+   "hero": "elijah",
+   "other": "ahaziah-israel",
+   "exportCat": "meetings",
+   "exportLabel": "Передал царю пророчество лично",
+   "refs": [
+    "4 Цар 1:9–17"
+   ],
+   "i_global": 451
+  },
+  {
+   "i": 452,
+   "hero": "elijah",
+   "other": "zarephath-widow-son",
+   "exportCat": "meetings",
+   "exportLabel": "После молитвы Илии отрок ожил",
+   "refs": [
+    "3 Цар 17:17–24"
+   ],
+   "i_global": 452
+  },
+  {
+   "i": 453,
+   "hero": "zarephath-widow-son",
+   "other": "elijah",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "3 Цар 17:17–24"
+   ],
+   "i_global": 453
+  },
+  {
+   "i": 454,
+   "hero": "amoz",
+   "other": "isaiah",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Ис 1:1"
+   ],
+   "i_global": 454
+  },
+  {
+   "i": 455,
+   "hero": "isaiah",
+   "other": "amoz",
+   "exportCat": "family",
+   "exportLabel": "Отец",
+   "refs": [
+    "Ис 1:1"
+   ],
+   "i_global": 455
+  },
+  {
+   "i": 456,
+   "hero": "isaiah",
+   "other": "shear-jashub",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "Ис 7:3"
+   ],
+   "i_global": 456
+  },
+  {
+   "i": 457,
+   "hero": "shear-jashub",
+   "other": "isaiah",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Ис 7:3"
+   ],
+   "i_global": 457
+  },
+  {
+   "i": 458,
+   "hero": "isaiah",
+   "other": "maher-shalal-hash-baz",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "Ис 8:1–4"
+   ],
+   "i_global": 458
+  },
+  {
+   "i": 459,
+   "hero": "maher-shalal-hash-baz",
+   "other": "isaiah",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Ис 8:1–4"
+   ],
+   "i_global": 459
+  },
+  {
+   "i": 460,
+   "hero": "ahaz",
+   "other": "isaiah",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "Ис 7:3–17"
+   ],
+   "i_global": 460
+  },
+  {
+   "i": 461,
+   "hero": "isaiah",
+   "other": "ahaz",
+   "exportCat": "meetings",
+   "exportLabel": "Пророческая беседа с царём",
+   "refs": [
+    "Ис 7:3–17"
+   ],
+   "i_global": 461
+  },
+  {
+   "i": 462,
+   "hero": "hezekiah",
+   "other": "isaiah",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "Ис 38:1–8"
+   ],
+   "i_global": 462
+  },
+  {
+   "i": 463,
+   "hero": "isaiah",
+   "other": "hezekiah",
+   "exportCat": "meetings",
+   "exportLabel": "Пророческая беседа с царём",
+   "refs": [
+    "Ис 38:1–8"
+   ],
+   "i_global": 463
+  },
+  {
+   "i": 464,
+   "hero": "eliakim-hilkiah",
+   "other": "isaiah",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "Ис 37:1–7"
+   ],
+   "i_global": 464
+  },
+  {
+   "i": 465,
+   "hero": "isaiah",
+   "other": "eliakim-hilkiah",
+   "exportCat": "meetings",
+   "exportLabel": "Посланцы Езекии",
+   "refs": [
+    "Ис 37:1–7"
+   ],
+   "i_global": 465
+  },
+  {
+   "i": 466,
+   "hero": "isaiah",
+   "other": "shebna",
+   "exportCat": "meetings",
+   "exportLabel": "Посланцы Езекии",
+   "refs": [
+    "Ис 37:1–7"
+   ],
+   "i_global": 466
+  },
+  {
+   "i": 467,
+   "hero": "shebna",
+   "other": "isaiah",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "Ис 37:1–7"
+   ],
+   "i_global": 467
+  },
+  {
+   "i": 468,
+   "hero": "isaiah",
+   "other": "uriah-priest-isaiah",
+   "exportCat": "allies",
+   "exportLabel": "Назван верным свидетелем Исаии",
+   "refs": [
+    "Ис 8:1–2"
+   ],
+   "i_global": 468
+  },
+  {
+   "i": 469,
+   "hero": "uriah-priest-isaiah",
+   "other": "isaiah",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Ис 8:1–2"
+   ],
+   "i_global": 469
+  },
+  {
+   "i": 470,
+   "hero": "isaiah",
+   "other": "zechariah-jeberechiah",
+   "exportCat": "allies",
+   "exportLabel": "Назван верным свидетелем Исаии",
+   "refs": [
+    "Ис 8:1–2"
+   ],
+   "i_global": 470
+  },
+  {
+   "i": 471,
+   "hero": "zechariah-jeberechiah",
+   "other": "isaiah",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Ис 8:1–2"
+   ],
+   "i_global": 471
+  },
+  {
+   "i": 472,
+   "hero": "jacob-father-joseph",
+   "other": "joseph-husband-mary",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Мф 1:15–16"
+   ],
+   "i_global": 472
+  },
+  {
+   "i": 473,
+   "hero": "joseph-husband-mary",
+   "other": "jacob-father-joseph",
+   "exportCat": "family",
+   "exportLabel": "Отец по родословию Матфея",
+   "refs": [
+    "Мф 1:15–16"
+   ],
+   "i_global": 473
+  },
+  {
+   "i": 474,
+   "hero": "joseph-husband-mary",
+   "other": "simeon-temple",
+   "exportCat": "meetings",
+   "exportLabel": "Встреча в храме",
+   "refs": [
+    "Лк 2:25–35"
+   ],
+   "i_global": 474
+  },
+  {
+   "i": 475,
+   "hero": "simeon-temple",
+   "other": "joseph-husband-mary",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "Лк 2:25–35"
+   ],
+   "i_global": 475
+  },
+  {
+   "i": 476,
+   "hero": "anna-prophetess",
+   "other": "joseph-husband-mary",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "Лк 2:36–38"
+   ],
+   "i_global": 476
+  },
+  {
+   "i": 477,
+   "hero": "joseph-husband-mary",
+   "other": "anna-prophetess",
+   "exportCat": "meetings",
+   "exportLabel": "Встреча в храме",
+   "refs": [
+    "Лк 2:36–38"
+   ],
+   "i_global": 477
+  },
+  {
+   "i": 478,
+   "hero": "abraham",
+   "other": "jacob",
+   "exportCat": "family",
+   "exportLabel": "Внук",
+   "refs": [
+    "Быт 25:19–26"
+   ],
+   "i_global": 478
+  },
+  {
+   "i": 479,
+   "hero": "jacob",
+   "other": "abraham",
+   "exportCat": "family",
+   "exportLabel": "Дед",
+   "refs": [
+    "Быт 25:19–26"
+   ],
+   "i_global": 479
+  },
+  {
+   "i": 480,
+   "hero": "isaac",
+   "other": "jacob",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 21:1–5",
+    "Быт 25:9"
+   ],
+   "i_global": 480
+  },
+  {
+   "i": 481,
+   "hero": "jacob",
+   "other": "isaac",
+   "exportCat": "family",
+   "exportLabel": "Отец",
+   "refs": [
+    "Быт 21:1–5",
+    "Быт 25:9"
+   ],
+   "i_global": 481
+  },
+  {
+   "i": 482,
+   "hero": "jacob",
+   "other": "rebecca",
+   "exportCat": "family",
+   "exportLabel": "Мать",
+   "refs": [
+    "Быт 25:19–26"
+   ],
+   "i_global": 482
+  },
+  {
+   "i": 483,
+   "hero": "rebecca",
+   "other": "jacob",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 25:19–26"
+   ],
+   "i_global": 483
+  },
+  {
+   "i": 484,
+   "hero": "esau",
+   "other": "jacob",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 25:24–26",
+    "Быт 33:1–11"
+   ],
+   "i_global": 484
+  },
+  {
+   "i": 485,
+   "hero": "jacob",
+   "other": "esau",
+   "exportCat": "family",
+   "exportLabel": "Брат-близнец",
+   "refs": [
+    "Быт 25:24–26",
+    "Быт 33:1–11"
+   ],
+   "i_global": 485
+  },
+  {
+   "i": 486,
+   "hero": "jacob",
+   "other": "laban",
+   "exportCat": "family",
+   "exportLabel": "Дядя по матери и тесть",
+   "refs": [
+    "Быт 29:10–14",
+    "Быт 29:21–30"
+   ],
+   "i_global": 486
+  },
+  {
+   "i": 487,
+   "hero": "laban",
+   "other": "jacob",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 29:10–14",
+    "Быт 29:21–30"
+   ],
+   "i_global": 487
+  },
+  {
+   "i": 488,
+   "hero": "jacob",
+   "other": "leah",
+   "exportCat": "family",
+   "exportLabel": "Жена и двоюродная сестра",
+   "refs": [
+    "Быт 29:10–30"
+   ],
+   "i_global": 488
+  },
+  {
+   "i": 489,
+   "hero": "leah",
+   "other": "jacob",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 29:10–30"
+   ],
+   "i_global": 489
+  },
+  {
+   "i": 490,
+   "hero": "jacob",
+   "other": "rachel",
+   "exportCat": "family",
+   "exportLabel": "Жена и двоюродная сестра",
+   "refs": [
+    "Быт 29:10–30"
+   ],
+   "i_global": 490
+  },
+  {
+   "i": 491,
+   "hero": "rachel",
+   "other": "jacob",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 29:10–30"
+   ],
+   "i_global": 491
+  },
+  {
+   "i": 492,
+   "hero": "bilhah",
+   "other": "jacob",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 30:3–13"
+   ],
+   "i_global": 492
+  },
+  {
+   "i": 493,
+   "hero": "jacob",
+   "other": "bilhah",
+   "exportCat": "family",
+   "exportLabel": "Мать сыновей Иакова",
+   "refs": [
+    "Быт 30:3–13"
+   ],
+   "i_global": 493
+  },
+  {
+   "i": 494,
+   "hero": "jacob",
+   "other": "zilpah",
+   "exportCat": "family",
+   "exportLabel": "Мать сыновей Иакова",
+   "refs": [
+    "Быт 30:3–13"
+   ],
+   "i_global": 494
+  },
+  {
+   "i": 495,
+   "hero": "zilpah",
+   "other": "jacob",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 30:3–13"
+   ],
+   "i_global": 495
+  },
+  {
+   "i": 496,
+   "hero": "jacob",
+   "other": "sarah",
+   "exportCat": "family",
+   "exportLabel": "Бабушка",
+   "refs": [
+    "Быт 17:15–21",
+    "Быт 25:19–26"
+   ],
+   "i_global": 496
+  },
+  {
+   "i": 497,
+   "hero": "sarah",
+   "other": "jacob",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 17:15–21",
+    "Быт 25:19–26"
+   ],
+   "i_global": 497
+  },
+  {
+   "i": 498,
+   "hero": "ishmael",
+   "other": "jacob",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 25:19–26",
+    "Быт 25:9"
+   ],
+   "i_global": 498
+  },
+  {
+   "i": 499,
+   "hero": "jacob",
+   "other": "ishmael",
+   "exportCat": "family",
+   "exportLabel": "Дядя по отцу",
+   "refs": [
+    "Быт 25:19–26",
+    "Быт 25:9"
+   ],
+   "i_global": 499
+  },
+  {
+   "i": 500,
+   "hero": "jacob",
+   "other": "reuben",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "Быт 35:22–26"
+   ],
+   "i_global": 500
+  },
+  {
+   "i": 501,
+   "hero": "reuben",
+   "other": "jacob",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 35:22–26"
+   ],
+   "i_global": 501
+  },
+  {
+   "i": 502,
+   "hero": "jacob",
+   "other": "simeon-jacob",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "Быт 35:22–26"
+   ],
+   "i_global": 502
+  },
+  {
+   "i": 503,
+   "hero": "simeon-jacob",
+   "other": "jacob",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 35:22–26"
+   ],
+   "i_global": 503
+  },
+  {
+   "i": 504,
+   "hero": "jacob",
+   "other": "levi-jacob",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "Быт 35:22–26"
+   ],
+   "i_global": 504
+  },
+  {
+   "i": 505,
+   "hero": "levi-jacob",
+   "other": "jacob",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 35:22–26"
+   ],
+   "i_global": 505
+  },
+  {
+   "i": 506,
+   "hero": "jacob",
+   "other": "judah-jacob",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "Быт 35:22–26"
+   ],
+   "i_global": 506
+  },
+  {
+   "i": 507,
+   "hero": "judah-jacob",
+   "other": "jacob",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 35:22–26"
+   ],
+   "i_global": 507
+  },
+  {
+   "i": 508,
+   "hero": "issachar",
+   "other": "jacob",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 35:22–26"
+   ],
+   "i_global": 508
+  },
+  {
+   "i": 509,
+   "hero": "jacob",
+   "other": "issachar",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "Быт 35:22–26"
+   ],
+   "i_global": 509
+  },
+  {
+   "i": 510,
+   "hero": "jacob",
+   "other": "zebulun",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "Быт 35:22–26"
+   ],
+   "i_global": 510
+  },
+  {
+   "i": 511,
+   "hero": "zebulun",
+   "other": "jacob",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 35:22–26"
+   ],
+   "i_global": 511
+  },
+  {
+   "i": 512,
+   "hero": "jacob",
+   "other": "joseph-patriarch",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "Быт 35:22–26"
+   ],
+   "i_global": 512
+  },
+  {
+   "i": 513,
+   "hero": "joseph-patriarch",
+   "other": "jacob",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 35:22–26"
+   ],
+   "i_global": 513
+  },
+  {
+   "i": 514,
+   "hero": "benjamin",
+   "other": "jacob",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 35:22–26"
+   ],
+   "i_global": 514
+  },
+  {
+   "i": 515,
+   "hero": "jacob",
+   "other": "benjamin",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "Быт 35:22–26"
+   ],
+   "i_global": 515
+  },
+  {
+   "i": 516,
+   "hero": "dan",
+   "other": "jacob",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 35:22–26"
+   ],
+   "i_global": 516
+  },
+  {
+   "i": 517,
+   "hero": "jacob",
+   "other": "dan",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "Быт 35:22–26"
+   ],
+   "i_global": 517
+  },
+  {
+   "i": 518,
+   "hero": "jacob",
+   "other": "naphtali",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "Быт 35:22–26"
+   ],
+   "i_global": 518
+  },
+  {
+   "i": 519,
+   "hero": "naphtali",
+   "other": "jacob",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 35:22–26"
+   ],
+   "i_global": 519
+  },
+  {
+   "i": 520,
+   "hero": "gad-jacob",
+   "other": "jacob",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 35:22–26"
+   ],
+   "i_global": 520
+  },
+  {
+   "i": 521,
+   "hero": "jacob",
+   "other": "gad-jacob",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "Быт 35:22–26"
+   ],
+   "i_global": 521
+  },
+  {
+   "i": 522,
+   "hero": "asher",
+   "other": "jacob",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 35:22–26"
+   ],
+   "i_global": 522
+  },
+  {
+   "i": 523,
+   "hero": "jacob",
+   "other": "asher",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "Быт 35:22–26"
+   ],
+   "i_global": 523
+  },
+  {
+   "i": 524,
+   "hero": "dinah",
+   "other": "jacob",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 30:21",
+    "Быт 34:1"
+   ],
+   "i_global": 524
+  },
+  {
+   "i": 525,
+   "hero": "jacob",
+   "other": "dinah",
+   "exportCat": "family",
+   "exportLabel": "Дочь",
+   "refs": [
+    "Быт 30:21",
+    "Быт 34:1"
+   ],
+   "i_global": 525
+  },
+  {
+   "i": 526,
+   "hero": "ephraim",
+   "other": "jacob",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 48:8–20"
+   ],
+   "i_global": 526
+  },
+  {
+   "i": 527,
+   "hero": "jacob",
+   "other": "ephraim",
+   "exportCat": "family",
+   "exportLabel": "Внук",
+   "refs": [
+    "Быт 48:8–20"
+   ],
+   "i_global": 527
+  }
+ ]
+}

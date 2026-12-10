@@ -1,0 +1,2100 @@
+{
+ "people": {
+  "elishama-david": {
+   "id": "elishama-david",
+   "ru": "Елишама (1 Пар 3:6)",
+   "role": "Сын Давида",
+   "tags": [
+    "Эпоха царей"
+   ],
+   "about": "Один из сыновей Давида, названных в перечне его семьи."
+  },
+  "eliphelet-david": {
+   "id": "eliphelet-david",
+   "ru": "Елифелет (1 Пар 3:6)",
+   "role": "Сын Давида",
+   "tags": [
+    "Эпоха царей"
+   ],
+   "about": "Один из сыновей Давида, названных в перечне его семьи."
+  },
+  "barzillai": {
+   "id": "barzillai",
+   "ru": "Верзеллий",
+   "role": "Помог Давиду в Маханаиме",
+   "tags": [
+    "Эпоха царей"
+   ],
+   "about": "Помог Давиду во время его бегства из Иерусалима."
+  },
+  "nogah": {
+   "id": "nogah",
+   "ru": "Ногаг",
+   "role": "Сын Давида",
+   "tags": [
+    "Эпоха царей"
+   ],
+   "about": "Один из сыновей Давида, названных в перечне его семьи."
+  },
+  "ahithophel": {
+   "id": "ahithophel",
+   "ru": "Ахитофел",
+   "role": "Советник, примкнувший к Авессалому",
+   "tags": [
+    "Эпоха царей",
+    "Советник"
+   ],
+   "about": "Советник Давида, примкнувший к Авессалому во время мятежа."
+  },
+  "david": {
+   "id": "david",
+   "ru": "Давид",
+   "role": "Царь Израиля",
+   "tags": [
+    "Эпоха царей",
+    "Царь",
+    "Израильское царство",
+    "Пастух",
+    "Воин"
+   ],
+   "about": "Царь Израиля. В Евангелии Иисус Христос назван Сыном Давида."
+  },
+  "uriah": {
+   "id": "uriah",
+   "ru": "Урия Хеттеянин",
+   "role": "Воин Давида, муж Вирсавии",
+   "tags": [
+    "Эпоха царей",
+    "Воин",
+    "Израильское царство"
+   ],
+   "about": "Воин Давида и муж Вирсавии, погибший в деле, устроенном по приказу Давида."
+  },
+  "mephibosheth": {
+   "id": "mephibosheth",
+   "ru": "Мемфивосфей",
+   "role": "Сын Ионафана",
+   "tags": [
+    "Эпоха царей"
+   ],
+   "about": "Сын Ионафана, которого Давид принял при своём дворе."
+  },
+  "ithre-am": {
+   "id": "ithre-am",
+   "ru": "Ифреам",
+   "role": "Сын Давида и Аглаи",
+   "tags": [
+    "Эпоха царей",
+    "Сын царя"
+   ],
+   "about": "Сын Давида и Аглаи."
+  },
+  "nepheg": {
+   "id": "nepheg",
+   "ru": "Нефег",
+   "role": "Сын Давида",
+   "tags": [
+    "Эпоха царей"
+   ],
+   "about": "Один из сыновей Давида, названных в перечне его семьи."
+  },
+  "eliada": {
+   "id": "eliada",
+   "ru": "Елиада",
+   "role": "Сын Давида",
+   "tags": [
+    "Эпоха царей"
+   ],
+   "about": "Один из сыновей Давида, названных в перечне его семьи."
+  },
+  "benaiah": {
+   "id": "benaiah",
+   "ru": "Ванея",
+   "role": "Военачальник Давида и Соломона",
+   "tags": [
+    "Эпоха царей",
+    "Военачальник",
+    "Израильское царство"
+   ],
+   "about": "Военачальник, служивший Давиду и возглавивший войско Соломона."
+  },
+  "zebedee-wife": {
+   "id": "zebedee-wife",
+   "ru": "Мать сыновей Зеведея",
+   "role": "Упомянута у Матфея",
+   "tags": [
+    "Время Евангелий",
+    "Свидетель у креста"
+   ],
+   "about": "Мать сыновей Зеведея, обращавшаяся к Иисусу с просьбой о сыновьях."
+  },
+  "zebedee": {
+   "id": "zebedee",
+   "ru": "Зеведей",
+   "role": "Отец Иакова и Иоанна",
+   "tags": [
+    "Время Евангелий",
+    "Рыбак"
+   ],
+   "about": "Рыбак, отец призванных Иисусом братьев Иакова и Иоанна."
+  },
+  "taphath": {
+   "id": "taphath",
+   "ru": "Тафафь",
+   "role": "Дочь Соломона",
+   "tags": [
+    "Эпоха царей",
+    "Царевна"
+   ],
+   "about": "Дочь Соломона, названная женой одного из его приставников."
+  },
+  "samuel": {
+   "id": "samuel",
+   "ru": "Самуил",
+   "role": "Пророк, помазал Давида",
+   "tags": [
+    "Эпоха царей",
+    "Пророк",
+    "Судья"
+   ],
+   "about": "Пророк и судья Израиля, помазавший Саула и Давида."
+  },
+  "jonathan": {
+   "id": "jonathan",
+   "ru": "Ионафан",
+   "role": "Сын Саула, друг Давида",
+   "tags": [
+    "Эпоха царей",
+    "Сын царя"
+   ],
+   "about": "Сын царя Саула и близкий друг Давида."
+  },
+  "nathan-prophet": {
+   "id": "nathan-prophet",
+   "ru": "Нафан, пророк",
+   "role": "Пророк при Давиде и Соломоне",
+   "tags": [
+    "Эпоха царей",
+    "Пророк",
+    "Израильское царство"
+   ],
+   "about": "Пророк, обращавшийся к Давиду со словом Господа и поддержавший воцарение Соломона."
+  },
+  "japhia": {
+   "id": "japhia",
+   "ru": "Иафиа",
+   "role": "Сын Давида",
+   "tags": [
+    "Эпоха царей"
+   ],
+   "about": "Один из сыновей Давида, названных в перечне его семьи."
+  },
+  "jesse": {
+   "id": "jesse",
+   "ru": "Иессей",
+   "role": "Отец Давида",
+   "tags": [
+    "Эпоха царей"
+   ],
+   "about": "Отец Давида, из семьи которого Самуил помазал будущего царя."
+  },
+  "adonijah": {
+   "id": "adonijah",
+   "ru": "Адония",
+   "role": "Сын Давида, претендовал на престол",
+   "tags": [
+    "Эпоха царей",
+    "Сын царя"
+   ],
+   "about": "Сын Давида, заявивший притязание на престол до воцарения Соломона."
+  },
+  "nathan-son-david": {
+   "id": "nathan-son-david",
+   "ru": "Нафан, сын Давида",
+   "role": "Сын Давида и Вирсавии",
+   "tags": [
+    "Эпоха царей"
+   ],
+   "about": "Один из сыновей Давида и Вирсавии, названных в семейном перечне."
+  },
+  "goliath": {
+   "id": "goliath",
+   "ru": "Голиаф",
+   "role": "Филистимский воин из Гефа",
+   "tags": [
+    "Эпоха царей",
+    "Воин",
+    "Гефское царство"
+   ],
+   "about": "Филистимский воин из Гефа, побеждённый Давидом."
+  },
+  "shephatiah": {
+   "id": "shephatiah",
+   "ru": "Сафатия",
+   "role": "Сын Давида и Авиталы",
+   "tags": [
+    "Эпоха царей",
+    "Сын царя"
+   ],
+   "about": "Сын Давида и Авиталы."
+  },
+  "zadok": {
+   "id": "zadok",
+   "ru": "Садок",
+   "role": "Священник при Давиде и Соломоне",
+   "tags": [
+    "Эпоха царей",
+    "Священник",
+    "Израильское царство"
+   ],
+   "about": "Священник при Давиде и Соломоне, участвовавший в помазании Соломона."
+  },
+  "abiathar": {
+   "id": "abiathar",
+   "ru": "Авиафар",
+   "role": "Священник при Давиде",
+   "tags": [
+    "Эпоха царей",
+    "Священник",
+    "Израильское царство"
+   ],
+   "about": "Священник, который служил при Давиде и позднее был отстранён Соломоном."
+  },
+  "elishama-david-2": {
+   "id": "elishama-david-2",
+   "ru": "Елишама (1 Пар 3:8)",
+   "role": "Сын Давида",
+   "tags": [
+    "Эпоха царей"
+   ],
+   "about": "Один из сыновей Давида, названных в перечне его семьи."
+  },
+  "eliphelet-david-2": {
+   "id": "eliphelet-david-2",
+   "ru": "Елифелет (1 Пар 3:8)",
+   "role": "Сын Давида",
+   "tags": [
+    "Эпоха царей"
+   ],
+   "about": "Один из сыновей Давида, названных в перечне его семьи."
+  },
+  "shimei": {
+   "id": "shimei",
+   "ru": "Семей",
+   "role": "Проклинал Давида при его бегстве",
+   "tags": [
+    "Эпоха царей"
+   ],
+   "about": "Человек из рода Саула, проклинавший Давида во время его бегства."
+  },
+  "shimea": {
+   "id": "shimea",
+   "ru": "Шима",
+   "role": "Сын Давида и Вирсавии",
+   "tags": [
+    "Эпоха царей"
+   ],
+   "about": "Один из сыновей Давида и Вирсавии, названных в семейном перечне."
+  },
+  "pharaoh-solomon": {
+   "id": "pharaoh-solomon",
+   "ru": "Фараон, тесть Соломона",
+   "role": "Захватил Газер и дал дочери",
+   "tags": [
+    "Эпоха царей",
+    "Фараон",
+    "Древний Египет"
+   ],
+   "about": "Египетский фараон, дочь которого стала женой Соломона."
+  },
+  "basemath-solomon": {
+   "id": "basemath-solomon",
+   "ru": "Васемафа",
+   "role": "Дочь Соломона",
+   "tags": [
+    "Эпоха царей",
+    "Царевна"
+   ],
+   "about": "Дочь Соломона и жена Ахимааса, названного среди приставников царя."
+  },
+  "achish": {
+   "id": "achish",
+   "ru": "Анхус",
+   "role": "Царь Гефа",
+   "tags": [
+    "Эпоха царей",
+    "Царь",
+    "Гефское царство"
+   ],
+   "about": "Царь Гефа, при котором Давид нашёл убежище от Саула."
+  },
+  "queen-sheba": {
+   "id": "queen-sheba",
+   "ru": "Царица Савская",
+   "role": "Посетила Соломона",
+   "tags": [
+    "Эпоха царей",
+    "Царица",
+    "Савское царство"
+   ],
+   "about": "Савская царица, пришедшая испытать мудрость Соломона."
+  },
+  "ibhar": {
+   "id": "ibhar",
+   "ru": "Ивхар",
+   "role": "Сын Давида",
+   "tags": [
+    "Эпоха царей"
+   ],
+   "about": "Один из сыновей Давида, названных в перечне его семьи."
+  },
+  "ish-bosheth": {
+   "id": "ish-bosheth",
+   "ru": "Иевосфей",
+   "role": "Сын Саула, соперник Давида",
+   "tags": [
+    "Эпоха царей",
+    "Царь"
+   ],
+   "about": "Сын Саула, поставленный царём над Израилем в годы соперничества с Давидом."
+  },
+  "hadad-edom": {
+   "id": "hadad-edom",
+   "ru": "Адер Идумеянин",
+   "role": "Противник Соломона",
+   "tags": [
+    "Эпоха царей",
+    "Едом",
+    "Древний Египет"
+   ],
+   "about": "Потомок царского рода Едома, названный противником Соломона."
+  },
+  "bathsheba": {
+   "id": "bathsheba",
+   "ru": "Вирсавия",
+   "role": "Жена Давида, мать Соломона",
+   "tags": [
+    "Эпоха царей",
+    "Супруга царя"
+   ],
+   "about": "Жена Давида и мать царя Соломона."
+  },
+  "gad-prophet": {
+   "id": "gad-prophet",
+   "ru": "Гад, пророк",
+   "role": "Пророк при Давиде",
+   "tags": [
+    "Эпоха царей",
+    "Пророк",
+    "Израильское царство"
+   ],
+   "about": "Пророк, через которого Господь передавал слово Давиду."
+  },
+  "pharaoh-daughter-solomon": {
+   "id": "pharaoh-daughter-solomon",
+   "ru": "Дочь фараона, жена Соломона",
+   "role": "Египетская царевна",
+   "tags": [
+    "Эпоха царей",
+    "Царевна",
+    "Супруга царя",
+    "Древний Египет",
+    "Израильское царство"
+   ],
+   "about": "Дочь египетского фараона, ставшая женой Соломона."
+  },
+  "shobab": {
+   "id": "shobab",
+   "ru": "Шовав",
+   "role": "Сын Давида и Вирсавии",
+   "tags": [
+    "Эпоха царей"
+   ],
+   "about": "Один из сыновей Давида и Вирсавии, названных в семейном перечне."
+  },
+  "jeroboam": {
+   "id": "jeroboam",
+   "ru": "Иеровоам",
+   "role": "Противник Соломона, позднее царь Израиля",
+   "tags": [
+    "Эпоха царей",
+    "Царь",
+    "Северное царство Израиля"
+   ],
+   "about": "Служил при Соломоне, а после разделения царства стал царём северных колен Израиля."
+  },
+  "tamar-david": {
+   "id": "tamar-david",
+   "ru": "Фамарь, дочь Давида",
+   "role": "Сестра Авессалома",
+   "tags": [
+    "Эпоха царей",
+    "Царевна"
+   ],
+   "about": "Дочь Давида и сестра Авессалома."
+  },
+  "hiram-tyre": {
+   "id": "hiram-tyre",
+   "ru": "Хирам",
+   "role": "Царь Тира, союзник Соломона",
+   "tags": [
+    "Эпоха царей",
+    "Царь",
+    "Тирское царство"
+   ],
+   "about": "Царь Тира, поддерживавший отношения с Давидом и поставлявший Соломону материалы для храма."
+  },
+  "naamah-ammonite": {
+   "id": "naamah-ammonite",
+   "ru": "Ноема Аммонитянка",
+   "role": "Мать Ровоама, сына Соломона",
+   "tags": [
+    "Эпоха царей"
+   ],
+   "about": "Аммонитянка, мать царя Ровоама."
+  },
+  "saul-king": {
+   "id": "saul-king",
+   "ru": "Саул",
+   "role": "Первый царь Израиля",
+   "tags": [
+    "Эпоха царей",
+    "Царь",
+    "Израильское царство"
+   ],
+   "about": "Первый царь Израиля, помазанный Самуилом."
+  },
+  "daniel-david": {
+   "id": "daniel-david",
+   "ru": "Далуия",
+   "role": "Сын Давида и Авигеи",
+   "tags": [
+    "Эпоха царей",
+    "Сын царя"
+   ],
+   "about": "Сын Давида и Авигеи из Кармила."
+  },
+  "abner": {
+   "id": "abner",
+   "ru": "Авенир",
+   "role": "Военачальник Саула",
+   "tags": [
+    "Эпоха царей",
+    "Военачальник"
+   ],
+   "about": "Военачальник Саула, после его смерти поставивший Иевосфея царём."
+  },
+  "absalom": {
+   "id": "absalom",
+   "ru": "Авессалом",
+   "role": "Сын Давида, поднял мятеж",
+   "tags": [
+    "Эпоха царей",
+    "Сын царя"
+   ],
+   "about": "Сын Давида, поднявший мятеж против отца."
+  },
+  "solomon": {
+   "id": "solomon",
+   "ru": "Соломон",
+   "role": "Царь Израиля",
+   "tags": [
+    "Эпоха царей",
+    "Царь",
+    "Израильское царство"
+   ],
+   "about": "Сын и преемник Давида, царь Израиля, построивший храм Господу в Иерусалиме."
+  },
+  "amnon": {
+   "id": "amnon",
+   "ru": "Амнон",
+   "role": "Первенец Давида",
+   "tags": [
+    "Эпоха царей",
+    "Сын царя"
+   ],
+   "about": "Первенец Давида, сын Ахиноамы."
+  },
+  "hushai": {
+   "id": "hushai",
+   "ru": "Хусий",
+   "role": "Советник и союзник Давида",
+   "tags": [
+    "Эпоха царей",
+    "Советник"
+   ],
+   "about": "Друг и советник Давида, помогавший ему во время мятежа Авессалома."
+  },
+  "rehoboam": {
+   "id": "rehoboam",
+   "ru": "Ровоам",
+   "role": "Сын и преемник Соломона",
+   "tags": [
+    "Эпоха царей",
+    "Царь",
+    "Иудейское царство"
+   ],
+   "about": "Сын и преемник Соломона, во время правления которого царство разделилось."
+  },
+  "rezon": {
+   "id": "rezon",
+   "ru": "Разон",
+   "role": "Противник Соломона",
+   "tags": [
+    "Эпоха царей",
+    "Правитель",
+    "Арам-Дамаск"
+   ],
+   "about": "Противник Соломона, ставший правителем в Дамаске."
+  },
+  "zabud": {
+   "id": "zabud",
+   "ru": "Завуф",
+   "role": "Друг и приближённый Соломона",
+   "tags": [
+    "Эпоха царей"
+   ],
+   "about": "Сын Нафана и приближённый царя Соломона."
+  },
+  "hiram-artisan": {
+   "id": "hiram-artisan",
+   "ru": "Хирам, мастер из Тира",
+   "role": "Изготовил изделия для храма",
+   "tags": [
+    "Эпоха царей",
+    "Мастер по бронзе",
+    "Тирское царство",
+    "Израильское царство"
+   ],
+   "about": "Мастер по бронзе из Тира, изготовивший изделия для храма Соломона."
+  },
+  "ziba": {
+   "id": "ziba",
+   "ru": "Сива",
+   "role": "Слуга из дома Саула",
+   "tags": [
+    "Эпоха царей",
+    "Слуга"
+   ],
+   "about": "Слуга из дома Саула, которому Давид поручил заботу об имении Мемфивосфея."
+  }
+ },
+ "items": [
+  {
+   "i": 660,
+   "hero": "david",
+   "other": "nogah",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 660
+  },
+  {
+   "i": 661,
+   "hero": "nogah",
+   "other": "david",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 661
+  },
+  {
+   "i": 662,
+   "hero": "david",
+   "other": "nepheg",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 662
+  },
+  {
+   "i": 663,
+   "hero": "nepheg",
+   "other": "david",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 663
+  },
+  {
+   "i": 664,
+   "hero": "david",
+   "other": "japhia",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 664
+  },
+  {
+   "i": 665,
+   "hero": "japhia",
+   "other": "david",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 665
+  },
+  {
+   "i": 666,
+   "hero": "david",
+   "other": "elishama-david-2",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 666
+  },
+  {
+   "i": 667,
+   "hero": "elishama-david-2",
+   "other": "david",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 667
+  },
+  {
+   "i": 668,
+   "hero": "david",
+   "other": "eliada",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 668
+  },
+  {
+   "i": 669,
+   "hero": "eliada",
+   "other": "david",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 669
+  },
+  {
+   "i": 670,
+   "hero": "david",
+   "other": "eliphelet-david-2",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 670
+  },
+  {
+   "i": 671,
+   "hero": "eliphelet-david-2",
+   "other": "david",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 671
+  },
+  {
+   "i": 672,
+   "hero": "david",
+   "other": "tamar-david",
+   "exportCat": "family",
+   "exportLabel": "Дочь",
+   "refs": [
+    "1 Пар 3:9",
+    "2 Цар 13:1"
+   ],
+   "i_global": 672
+  },
+  {
+   "i": 673,
+   "hero": "tamar-david",
+   "other": "david",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:9",
+    "2 Цар 13:1"
+   ],
+   "i_global": 673
+  },
+  {
+   "i": 674,
+   "hero": "david",
+   "other": "samuel",
+   "exportCat": "allies",
+   "exportLabel": "Соратник или помощник Давида",
+   "refs": [
+    "1 Цар 16:13",
+    "1 Цар 20:41–42",
+    "1 Цар 22:20–23",
+    "1 Цар 22:5",
+    "2 Цар 15:24–37",
+    "3 Цар 1:28–39"
+   ],
+   "i_global": 674
+  },
+  {
+   "i": 675,
+   "hero": "samuel",
+   "other": "david",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "1 Цар 16:13",
+    "1 Цар 20:41–42",
+    "1 Цар 22:20–23",
+    "1 Цар 22:5",
+    "2 Цар 15:24–37",
+    "3 Цар 1:28–39"
+   ],
+   "i_global": 675
+  },
+  {
+   "i": 676,
+   "hero": "david",
+   "other": "jonathan",
+   "exportCat": "allies",
+   "exportLabel": "Соратник или помощник Давида",
+   "refs": [
+    "1 Цар 16:13",
+    "1 Цар 20:41–42",
+    "1 Цар 22:20–23",
+    "1 Цар 22:5",
+    "2 Цар 15:24–37",
+    "3 Цар 1:28–39"
+   ],
+   "i_global": 676
+  },
+  {
+   "i": 677,
+   "hero": "jonathan",
+   "other": "david",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "1 Цар 16:13",
+    "1 Цар 20:41–42",
+    "1 Цар 22:20–23",
+    "1 Цар 22:5",
+    "2 Цар 15:24–37",
+    "3 Цар 1:28–39"
+   ],
+   "i_global": 677
+  },
+  {
+   "i": 678,
+   "hero": "david",
+   "other": "nathan-prophet",
+   "exportCat": "allies",
+   "exportLabel": "Соратник или помощник Давида",
+   "refs": [
+    "1 Цар 16:13",
+    "1 Цар 20:41–42",
+    "1 Цар 22:20–23",
+    "1 Цар 22:5",
+    "2 Цар 15:24–37",
+    "3 Цар 1:28–39"
+   ],
+   "i_global": 678
+  },
+  {
+   "i": 679,
+   "hero": "nathan-prophet",
+   "other": "david",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "1 Цар 16:13",
+    "1 Цар 20:41–42",
+    "1 Цар 22:20–23",
+    "1 Цар 22:5",
+    "2 Цар 15:24–37",
+    "3 Цар 1:28–39"
+   ],
+   "i_global": 679
+  },
+  {
+   "i": 680,
+   "hero": "david",
+   "other": "gad-prophet",
+   "exportCat": "allies",
+   "exportLabel": "Соратник или помощник Давида",
+   "refs": [
+    "1 Цар 16:13",
+    "1 Цар 20:41–42",
+    "1 Цар 22:20–23",
+    "1 Цар 22:5",
+    "2 Цар 15:24–37",
+    "3 Цар 1:28–39"
+   ],
+   "i_global": 680
+  },
+  {
+   "i": 681,
+   "hero": "gad-prophet",
+   "other": "david",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "1 Цар 16:13",
+    "1 Цар 20:41–42",
+    "1 Цар 22:20–23",
+    "1 Цар 22:5",
+    "2 Цар 15:24–37",
+    "3 Цар 1:28–39"
+   ],
+   "i_global": 681
+  },
+  {
+   "i": 682,
+   "hero": "david",
+   "other": "hushai",
+   "exportCat": "allies",
+   "exportLabel": "Соратник или помощник Давида",
+   "refs": [
+    "1 Цар 16:13",
+    "1 Цар 20:41–42",
+    "1 Цар 22:20–23",
+    "1 Цар 22:5",
+    "2 Цар 15:24–37",
+    "3 Цар 1:28–39"
+   ],
+   "i_global": 682
+  },
+  {
+   "i": 683,
+   "hero": "hushai",
+   "other": "david",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "1 Цар 16:13",
+    "1 Цар 20:41–42",
+    "1 Цар 22:20–23",
+    "1 Цар 22:5",
+    "2 Цар 15:24–37",
+    "3 Цар 1:28–39"
+   ],
+   "i_global": 683
+  },
+  {
+   "i": 684,
+   "hero": "abiathar",
+   "other": "david",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "1 Цар 16:13",
+    "1 Цар 20:41–42",
+    "1 Цар 22:20–23",
+    "1 Цар 22:5",
+    "2 Цар 15:24–37",
+    "3 Цар 1:28–39"
+   ],
+   "i_global": 684
+  },
+  {
+   "i": 685,
+   "hero": "david",
+   "other": "abiathar",
+   "exportCat": "allies",
+   "exportLabel": "Соратник или помощник Давида",
+   "refs": [
+    "1 Цар 16:13",
+    "1 Цар 20:41–42",
+    "1 Цар 22:20–23",
+    "1 Цар 22:5",
+    "2 Цар 15:24–37",
+    "3 Цар 1:28–39"
+   ],
+   "i_global": 685
+  },
+  {
+   "i": 686,
+   "hero": "david",
+   "other": "zadok",
+   "exportCat": "allies",
+   "exportLabel": "Соратник или помощник Давида",
+   "refs": [
+    "1 Цар 16:13",
+    "1 Цар 20:41–42",
+    "1 Цар 22:20–23",
+    "1 Цар 22:5",
+    "2 Цар 15:24–37",
+    "3 Цар 1:28–39"
+   ],
+   "i_global": 686
+  },
+  {
+   "i": 687,
+   "hero": "zadok",
+   "other": "david",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "1 Цар 16:13",
+    "1 Цар 20:41–42",
+    "1 Цар 22:20–23",
+    "1 Цар 22:5",
+    "2 Цар 15:24–37",
+    "3 Цар 1:28–39"
+   ],
+   "i_global": 687
+  },
+  {
+   "i": 688,
+   "hero": "benaiah",
+   "other": "david",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "1 Цар 16:13",
+    "1 Цар 20:41–42",
+    "1 Цар 22:20–23",
+    "1 Цар 22:5",
+    "2 Цар 15:24–37",
+    "3 Цар 1:28–39"
+   ],
+   "i_global": 688
+  },
+  {
+   "i": 689,
+   "hero": "david",
+   "other": "benaiah",
+   "exportCat": "allies",
+   "exportLabel": "Соратник или помощник Давида",
+   "refs": [
+    "1 Цар 16:13",
+    "1 Цар 20:41–42",
+    "1 Цар 22:20–23",
+    "1 Цар 22:5",
+    "2 Цар 15:24–37",
+    "3 Цар 1:28–39"
+   ],
+   "i_global": 689
+  },
+  {
+   "i": 690,
+   "hero": "david",
+   "other": "goliath",
+   "exportCat": "enemies",
+   "exportLabel": "Выступал против Давида",
+   "refs": [
+    "1 Цар 17:40–51"
+   ],
+   "i_global": 690
+  },
+  {
+   "i": 691,
+   "hero": "goliath",
+   "other": "david",
+   "exportCat": "enemies",
+   "exportLabel": "",
+   "refs": [
+    "1 Цар 17:40–51"
+   ],
+   "i_global": 691
+  },
+  {
+   "i": 692,
+   "hero": "david",
+   "other": "saul-king",
+   "exportCat": "enemies",
+   "exportLabel": "Выступал против Давида",
+   "refs": [
+    "1 Цар 19:8–11"
+   ],
+   "i_global": 692
+  },
+  {
+   "i": 693,
+   "hero": "saul-king",
+   "other": "david",
+   "exportCat": "enemies",
+   "exportLabel": "",
+   "refs": [
+    "1 Цар 19:8–11"
+   ],
+   "i_global": 693
+  },
+  {
+   "i": 694,
+   "hero": "david",
+   "other": "shimei",
+   "exportCat": "enemies",
+   "exportLabel": "Выступал против Давида",
+   "refs": [
+    "2 Цар 16:5–13"
+   ],
+   "i_global": 694
+  },
+  {
+   "i": 695,
+   "hero": "shimei",
+   "other": "david",
+   "exportCat": "enemies",
+   "exportLabel": "",
+   "refs": [
+    "2 Цар 16:5–13"
+   ],
+   "i_global": 695
+  },
+  {
+   "i": 696,
+   "hero": "achish",
+   "other": "david",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "1 Цар 27:1–7"
+   ],
+   "i_global": 696
+  },
+  {
+   "i": 697,
+   "hero": "david",
+   "other": "achish",
+   "exportCat": "meetings",
+   "exportLabel": "Личная встреча с Давидом",
+   "refs": [
+    "1 Цар 27:1–7"
+   ],
+   "i_global": 697
+  },
+  {
+   "i": 698,
+   "hero": "david",
+   "other": "uriah",
+   "exportCat": "meetings",
+   "exportLabel": "Личная встреча с Давидом",
+   "refs": [
+    "2 Цар 11:6–13"
+   ],
+   "i_global": 698
+  },
+  {
+   "i": 699,
+   "hero": "uriah",
+   "other": "david",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "2 Цар 11:6–13"
+   ],
+   "i_global": 699
+  },
+  {
+   "i": 700,
+   "hero": "abner",
+   "other": "david",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "2 Цар 3:17–21"
+   ],
+   "i_global": 700
+  },
+  {
+   "i": 701,
+   "hero": "david",
+   "other": "abner",
+   "exportCat": "meetings",
+   "exportLabel": "Вёл переговоры о присоединении Израиля",
+   "refs": [
+    "2 Цар 3:17–21"
+   ],
+   "i_global": 701
+  },
+  {
+   "i": 702,
+   "hero": "ahithophel",
+   "other": "david",
+   "exportCat": "enemies",
+   "exportLabel": "",
+   "refs": [
+    "2 Цар 15:12",
+    "2 Цар 15:31–34",
+    "2 Цар 17:1–23"
+   ],
+   "i_global": 702
+  },
+  {
+   "i": 703,
+   "hero": "david",
+   "other": "ahithophel",
+   "exportCat": "enemies",
+   "exportLabel": "Перешёл на сторону Авессалома",
+   "refs": [
+    "2 Цар 15:12",
+    "2 Цар 15:31–34",
+    "2 Цар 17:1–23"
+   ],
+   "i_global": 703
+  },
+  {
+   "i": 704,
+   "hero": "barzillai",
+   "other": "david",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "2 Цар 17:27–29",
+    "2 Цар 19:31–39"
+   ],
+   "i_global": 704
+  },
+  {
+   "i": 705,
+   "hero": "david",
+   "other": "barzillai",
+   "exportCat": "allies",
+   "exportLabel": "Поддержал Давида во время бегства",
+   "refs": [
+    "2 Цар 17:27–29",
+    "2 Цар 19:31–39"
+   ],
+   "i_global": 705
+  },
+  {
+   "i": 706,
+   "hero": "david",
+   "other": "mephibosheth",
+   "exportCat": "meetings",
+   "exportLabel": "Давид вернул ему землю и приглашал к столу",
+   "refs": [
+    "2 Цар 9:1–13"
+   ],
+   "i_global": 706
+  },
+  {
+   "i": 707,
+   "hero": "mephibosheth",
+   "other": "david",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "2 Цар 9:1–13"
+   ],
+   "i_global": 707
+  },
+  {
+   "i": 708,
+   "hero": "david",
+   "other": "ziba",
+   "exportCat": "meetings",
+   "exportLabel": "Говорил с Давидом о доме Саула",
+   "refs": [
+    "2 Цар 16:1–4",
+    "2 Цар 9:2–10"
+   ],
+   "i_global": 708
+  },
+  {
+   "i": 709,
+   "hero": "ziba",
+   "other": "david",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "2 Цар 16:1–4",
+    "2 Цар 9:2–10"
+   ],
+   "i_global": 709
+  },
+  {
+   "i": 710,
+   "hero": "david",
+   "other": "ish-bosheth",
+   "exportCat": "enemies",
+   "exportLabel": "Противостояние двух царств",
+   "refs": [
+    "2 Цар 2:8–11",
+    "2 Цар 3:1"
+   ],
+   "i_global": 710
+  },
+  {
+   "i": 711,
+   "hero": "ish-bosheth",
+   "other": "david",
+   "exportCat": "enemies",
+   "exportLabel": "",
+   "refs": [
+    "2 Цар 2:8–11",
+    "2 Цар 3:1"
+   ],
+   "i_global": 711
+  },
+  {
+   "i": 712,
+   "hero": "bathsheba",
+   "other": "solomon",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "2 Цар 12:24",
+    "3 Цар 2:19–20"
+   ],
+   "i_global": 712
+  },
+  {
+   "i": 713,
+   "hero": "solomon",
+   "other": "bathsheba",
+   "exportCat": "family",
+   "exportLabel": "Мать",
+   "refs": [
+    "2 Цар 12:24",
+    "3 Цар 2:19–20"
+   ],
+   "i_global": 713
+  },
+  {
+   "i": 714,
+   "hero": "shimea",
+   "other": "solomon",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:5"
+   ],
+   "i_global": 714
+  },
+  {
+   "i": 715,
+   "hero": "solomon",
+   "other": "shimea",
+   "exportCat": "family",
+   "exportLabel": "Брат по отцу и матери",
+   "refs": [
+    "1 Пар 3:5"
+   ],
+   "i_global": 715
+  },
+  {
+   "i": 716,
+   "hero": "shobab",
+   "other": "solomon",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:5"
+   ],
+   "i_global": 716
+  },
+  {
+   "i": 717,
+   "hero": "solomon",
+   "other": "shobab",
+   "exportCat": "family",
+   "exportLabel": "Брат по отцу и матери",
+   "refs": [
+    "1 Пар 3:5"
+   ],
+   "i_global": 717
+  },
+  {
+   "i": 718,
+   "hero": "nathan-son-david",
+   "other": "solomon",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:5"
+   ],
+   "i_global": 718
+  },
+  {
+   "i": 719,
+   "hero": "solomon",
+   "other": "nathan-son-david",
+   "exportCat": "family",
+   "exportLabel": "Брат по отцу и матери",
+   "refs": [
+    "1 Пар 3:5"
+   ],
+   "i_global": 719
+  },
+  {
+   "i": 720,
+   "hero": "amnon",
+   "other": "solomon",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 720
+  },
+  {
+   "i": 721,
+   "hero": "solomon",
+   "other": "amnon",
+   "exportCat": "family",
+   "exportLabel": "Брат по отцу",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 721
+  },
+  {
+   "i": 722,
+   "hero": "daniel-david",
+   "other": "solomon",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 722
+  },
+  {
+   "i": 723,
+   "hero": "solomon",
+   "other": "daniel-david",
+   "exportCat": "family",
+   "exportLabel": "Брат по отцу",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 723
+  },
+  {
+   "i": 724,
+   "hero": "absalom",
+   "other": "solomon",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 724
+  },
+  {
+   "i": 725,
+   "hero": "solomon",
+   "other": "absalom",
+   "exportCat": "family",
+   "exportLabel": "Брат по отцу",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 725
+  },
+  {
+   "i": 726,
+   "hero": "adonijah",
+   "other": "solomon",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 726
+  },
+  {
+   "i": 727,
+   "hero": "solomon",
+   "other": "adonijah",
+   "exportCat": "family",
+   "exportLabel": "Брат по отцу",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 727
+  },
+  {
+   "i": 728,
+   "hero": "shephatiah",
+   "other": "solomon",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 728
+  },
+  {
+   "i": 729,
+   "hero": "solomon",
+   "other": "shephatiah",
+   "exportCat": "family",
+   "exportLabel": "Брат по отцу",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 729
+  },
+  {
+   "i": 730,
+   "hero": "ithre-am",
+   "other": "solomon",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 730
+  },
+  {
+   "i": 731,
+   "hero": "solomon",
+   "other": "ithre-am",
+   "exportCat": "family",
+   "exportLabel": "Брат по отцу",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 731
+  },
+  {
+   "i": 732,
+   "hero": "ibhar",
+   "other": "solomon",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 732
+  },
+  {
+   "i": 733,
+   "hero": "solomon",
+   "other": "ibhar",
+   "exportCat": "family",
+   "exportLabel": "Брат по отцу",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 733
+  },
+  {
+   "i": 734,
+   "hero": "elishama-david",
+   "other": "solomon",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 734
+  },
+  {
+   "i": 735,
+   "hero": "solomon",
+   "other": "elishama-david",
+   "exportCat": "family",
+   "exportLabel": "Брат по отцу",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 735
+  },
+  {
+   "i": 736,
+   "hero": "eliphelet-david",
+   "other": "solomon",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 736
+  },
+  {
+   "i": 737,
+   "hero": "solomon",
+   "other": "eliphelet-david",
+   "exportCat": "family",
+   "exportLabel": "Брат по отцу",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 737
+  },
+  {
+   "i": 738,
+   "hero": "nogah",
+   "other": "solomon",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 738
+  },
+  {
+   "i": 739,
+   "hero": "solomon",
+   "other": "nogah",
+   "exportCat": "family",
+   "exportLabel": "Брат по отцу",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 739
+  },
+  {
+   "i": 740,
+   "hero": "nepheg",
+   "other": "solomon",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 740
+  },
+  {
+   "i": 741,
+   "hero": "solomon",
+   "other": "nepheg",
+   "exportCat": "family",
+   "exportLabel": "Брат по отцу",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 741
+  },
+  {
+   "i": 742,
+   "hero": "japhia",
+   "other": "solomon",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 742
+  },
+  {
+   "i": 743,
+   "hero": "solomon",
+   "other": "japhia",
+   "exportCat": "family",
+   "exportLabel": "Брат по отцу",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 743
+  },
+  {
+   "i": 744,
+   "hero": "elishama-david-2",
+   "other": "solomon",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 744
+  },
+  {
+   "i": 745,
+   "hero": "solomon",
+   "other": "elishama-david-2",
+   "exportCat": "family",
+   "exportLabel": "Брат по отцу",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 745
+  },
+  {
+   "i": 746,
+   "hero": "eliada",
+   "other": "solomon",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 746
+  },
+  {
+   "i": 747,
+   "hero": "solomon",
+   "other": "eliada",
+   "exportCat": "family",
+   "exportLabel": "Брат по отцу",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 747
+  },
+  {
+   "i": 748,
+   "hero": "eliphelet-david-2",
+   "other": "solomon",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 748
+  },
+  {
+   "i": 749,
+   "hero": "solomon",
+   "other": "eliphelet-david-2",
+   "exportCat": "family",
+   "exportLabel": "Брат по отцу",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 749
+  },
+  {
+   "i": 750,
+   "hero": "solomon",
+   "other": "tamar-david",
+   "exportCat": "family",
+   "exportLabel": "Сестра по отцу",
+   "refs": [
+    "1 Пар 3:9"
+   ],
+   "i_global": 750
+  },
+  {
+   "i": 751,
+   "hero": "tamar-david",
+   "other": "solomon",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:9"
+   ],
+   "i_global": 751
+  },
+  {
+   "i": 752,
+   "hero": "pharaoh-daughter-solomon",
+   "other": "solomon",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "3 Цар 3:1",
+    "3 Цар 9:24"
+   ],
+   "i_global": 752
+  },
+  {
+   "i": 753,
+   "hero": "solomon",
+   "other": "pharaoh-daughter-solomon",
+   "exportCat": "family",
+   "exportLabel": "Жена",
+   "refs": [
+    "3 Цар 3:1",
+    "3 Цар 9:24"
+   ],
+   "i_global": 753
+  },
+  {
+   "i": 754,
+   "hero": "rehoboam",
+   "other": "solomon",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "3 Цар 11:43"
+   ],
+   "i_global": 754
+  },
+  {
+   "i": 755,
+   "hero": "solomon",
+   "other": "rehoboam",
+   "exportCat": "family",
+   "exportLabel": "Сын и преемник",
+   "refs": [
+    "3 Цар 11:43"
+   ],
+   "i_global": 755
+  },
+  {
+   "i": 756,
+   "hero": "solomon",
+   "other": "taphath",
+   "exportCat": "family",
+   "exportLabel": "Дочь",
+   "refs": [
+    "3 Цар 4:11"
+   ],
+   "i_global": 756
+  },
+  {
+   "i": 757,
+   "hero": "taphath",
+   "other": "solomon",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "3 Цар 4:11"
+   ],
+   "i_global": 757
+  },
+  {
+   "i": 758,
+   "hero": "basemath-solomon",
+   "other": "solomon",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "3 Цар 4:15"
+   ],
+   "i_global": 758
+  },
+  {
+   "i": 759,
+   "hero": "solomon",
+   "other": "basemath-solomon",
+   "exportCat": "family",
+   "exportLabel": "Дочь",
+   "refs": [
+    "3 Цар 4:15"
+   ],
+   "i_global": 759
+  },
+  {
+   "i": 760,
+   "hero": "hiram-tyre",
+   "other": "solomon",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "3 Цар 5:1–12"
+   ],
+   "i_global": 760
+  },
+  {
+   "i": 761,
+   "hero": "solomon",
+   "other": "hiram-tyre",
+   "exportCat": "allies",
+   "exportLabel": "Союзник в строительстве храма",
+   "refs": [
+    "3 Цар 5:1–12"
+   ],
+   "i_global": 761
+  },
+  {
+   "i": 762,
+   "hero": "nathan-prophet",
+   "other": "solomon",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "3 Цар 1:28–39"
+   ],
+   "i_global": 762
+  },
+  {
+   "i": 763,
+   "hero": "solomon",
+   "other": "nathan-prophet",
+   "exportCat": "allies",
+   "exportLabel": "Поддержал восшествие Соломона",
+   "refs": [
+    "3 Цар 1:28–39"
+   ],
+   "i_global": 763
+  },
+  {
+   "i": 764,
+   "hero": "solomon",
+   "other": "zadok",
+   "exportCat": "allies",
+   "exportLabel": "Поддержал восшествие Соломона",
+   "refs": [
+    "3 Цар 1:28–39"
+   ],
+   "i_global": 764
+  },
+  {
+   "i": 765,
+   "hero": "zadok",
+   "other": "solomon",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "3 Цар 1:28–39"
+   ],
+   "i_global": 765
+  },
+  {
+   "i": 766,
+   "hero": "benaiah",
+   "other": "solomon",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "3 Цар 1:28–39"
+   ],
+   "i_global": 766
+  },
+  {
+   "i": 767,
+   "hero": "solomon",
+   "other": "benaiah",
+   "exportCat": "allies",
+   "exportLabel": "Поддержал восшествие Соломона",
+   "refs": [
+    "3 Цар 1:28–39"
+   ],
+   "i_global": 767
+  },
+  {
+   "i": 768,
+   "hero": "queen-sheba",
+   "other": "solomon",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "3 Цар 10:1–13"
+   ],
+   "i_global": 768
+  },
+  {
+   "i": 769,
+   "hero": "solomon",
+   "other": "queen-sheba",
+   "exportCat": "meetings",
+   "exportLabel": "Посетила Соломона",
+   "refs": [
+    "3 Цар 10:1–13"
+   ],
+   "i_global": 769
+  },
+  {
+   "i": 770,
+   "hero": "hadad-edom",
+   "other": "solomon",
+   "exportCat": "enemies",
+   "exportLabel": "",
+   "refs": [
+    "3 Цар 11:14–40"
+   ],
+   "i_global": 770
+  },
+  {
+   "i": 771,
+   "hero": "solomon",
+   "other": "hadad-edom",
+   "exportCat": "enemies",
+   "exportLabel": "Противник Соломона",
+   "refs": [
+    "3 Цар 11:14–40"
+   ],
+   "i_global": 771
+  },
+  {
+   "i": 772,
+   "hero": "rezon",
+   "other": "solomon",
+   "exportCat": "enemies",
+   "exportLabel": "",
+   "refs": [
+    "3 Цар 11:14–40"
+   ],
+   "i_global": 772
+  },
+  {
+   "i": 773,
+   "hero": "solomon",
+   "other": "rezon",
+   "exportCat": "enemies",
+   "exportLabel": "Противник Соломона",
+   "refs": [
+    "3 Цар 11:14–40"
+   ],
+   "i_global": 773
+  },
+  {
+   "i": 774,
+   "hero": "jeroboam",
+   "other": "solomon",
+   "exportCat": "enemies",
+   "exportLabel": "",
+   "refs": [
+    "3 Цар 11:14–40"
+   ],
+   "i_global": 774
+  },
+  {
+   "i": 775,
+   "hero": "solomon",
+   "other": "jeroboam",
+   "exportCat": "enemies",
+   "exportLabel": "Противник Соломона",
+   "refs": [
+    "3 Цар 11:14–40"
+   ],
+   "i_global": 775
+  },
+  {
+   "i": 776,
+   "hero": "jesse",
+   "other": "solomon",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 2:13–15",
+    "1 Пар 3:5"
+   ],
+   "i_global": 776
+  },
+  {
+   "i": 777,
+   "hero": "solomon",
+   "other": "jesse",
+   "exportCat": "family",
+   "exportLabel": "Дед по отцу",
+   "refs": [
+    "1 Пар 2:13–15",
+    "1 Пар 3:5"
+   ],
+   "i_global": 777
+  },
+  {
+   "i": 778,
+   "hero": "hiram-artisan",
+   "other": "solomon",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "3 Цар 7:13–45"
+   ],
+   "i_global": 778
+  },
+  {
+   "i": 779,
+   "hero": "solomon",
+   "other": "hiram-artisan",
+   "exportCat": "allies",
+   "exportLabel": "Мастер, вызванный для работ в храме",
+   "refs": [
+    "3 Цар 7:13–45"
+   ],
+   "i_global": 779
+  },
+  {
+   "i": 780,
+   "hero": "solomon",
+   "other": "zabud",
+   "exportCat": "allies",
+   "exportLabel": "Назван другом царя",
+   "refs": [
+    "3 Цар 4:5"
+   ],
+   "i_global": 780
+  },
+  {
+   "i": 781,
+   "hero": "zabud",
+   "other": "solomon",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "3 Цар 4:5"
+   ],
+   "i_global": 781
+  },
+  {
+   "i": 782,
+   "hero": "pharaoh-solomon",
+   "other": "solomon",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "3 Цар 3:1",
+    "3 Цар 9:16"
+   ],
+   "i_global": 782
+  },
+  {
+   "i": 783,
+   "hero": "solomon",
+   "other": "pharaoh-solomon",
+   "exportCat": "family",
+   "exportLabel": "Отец жены Соломона",
+   "refs": [
+    "3 Цар 3:1",
+    "3 Цар 9:16"
+   ],
+   "i_global": 783
+  },
+  {
+   "i": 784,
+   "hero": "naamah-ammonite",
+   "other": "solomon",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "2 Пар 12:13",
+    "3 Цар 11:43",
+    "3 Цар 14:21"
+   ],
+   "i_global": 784
+  },
+  {
+   "i": 785,
+   "hero": "solomon",
+   "other": "naamah-ammonite",
+   "exportCat": "family",
+   "exportLabel": "Мать его сына Ровоама",
+   "refs": [
+    "2 Пар 12:13",
+    "3 Цар 11:43",
+    "3 Цар 14:21"
+   ],
+   "i_global": 785
+  },
+  {
+   "i": 786,
+   "hero": "zebedee",
+   "other": "zebedee-wife",
+   "exportCat": "family",
+   "exportLabel": "Мать его сыновей",
+   "refs": [
+    "Мф 20:20",
+    "Мф 27:56",
+    "Мф 4:21"
+   ],
+   "i_global": 786
+  },
+  {
+   "i": 787,
+   "hero": "zebedee-wife",
+   "other": "zebedee",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Мф 20:20",
+    "Мф 27:56",
+    "Мф 4:21"
+   ],
+   "i_global": 787
+  }
+ ]
+}

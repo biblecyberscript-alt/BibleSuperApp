@@ -1,0 +1,2205 @@
+{
+ "people": {
+  "raddai": {
+   "id": "raddai",
+   "ru": "Раддай",
+   "role": "Брат Давида",
+   "tags": [
+    "Эпоха царей"
+   ],
+   "about": "Сын Иессея и брат Давида, названный в перечне семьи."
+  },
+  "elishama-david": {
+   "id": "elishama-david",
+   "ru": "Елишама (1 Пар 3:6)",
+   "role": "Сын Давида",
+   "tags": [
+    "Эпоха царей"
+   ],
+   "about": "Один из сыновей Давида, названных в перечне его семьи."
+  },
+  "eliphelet-david": {
+   "id": "eliphelet-david",
+   "ru": "Елифелет (1 Пар 3:6)",
+   "role": "Сын Давида",
+   "tags": [
+    "Эпоха царей"
+   ],
+   "about": "Один из сыновей Давида, названных в перечне его семьи."
+  },
+  "haggith": {
+   "id": "haggith",
+   "ru": "Аггифа",
+   "role": "Жена Давида, мать Адонии",
+   "tags": [
+    "Эпоха царей",
+    "Супруга царя"
+   ],
+   "about": "Жена Давида и мать Адонии."
+  },
+  "ozem": {
+   "id": "ozem",
+   "ru": "Оцем",
+   "role": "Брат Давида",
+   "tags": [
+    "Эпоха царей"
+   ],
+   "about": "Сын Иессея и брат Давида, названный в перечне семьи."
+  },
+  "david": {
+   "id": "david",
+   "ru": "Давид",
+   "role": "Царь Израиля",
+   "tags": [
+    "Эпоха царей",
+    "Царь",
+    "Израильское царство",
+    "Пастух",
+    "Воин"
+   ],
+   "about": "Царь Израиля. В Евангелии Иисус Христос назван Сыном Давида."
+  },
+  "abraham": {
+   "id": "abraham",
+   "ru": "Авраам",
+   "role": "Патриарх",
+   "tags": [
+    "Эпоха патриархов",
+    "Патриарх"
+   ],
+   "about": "Патриарх, с которым Бог заключил завет и которому обещал благословение народов."
+  },
+  "abigail-david-sister": {
+   "id": "abigail-david-sister",
+   "ru": "Авигея, сестра Давида",
+   "role": "Мать Амессы",
+   "tags": [
+    "Эпоха царей"
+   ],
+   "about": "Сестра Давида и мать Амессы."
+  },
+  "ahinoam-jezreel": {
+   "id": "ahinoam-jezreel",
+   "ru": "Ахиноама",
+   "role": "Жена Давида, мать Амнона",
+   "tags": [
+    "Эпоха царей",
+    "Супруга царя"
+   ],
+   "about": "Жена Давида из Изрееля и мать Амнона."
+  },
+  "ithre-am": {
+   "id": "ithre-am",
+   "ru": "Ифреам",
+   "role": "Сын Давида и Аглаи",
+   "tags": [
+    "Эпоха царей",
+    "Сын царя"
+   ],
+   "about": "Сын Давида и Аглаи."
+  },
+  "nethanel-david": {
+   "id": "nethanel-david",
+   "ru": "Нафанаил, брат Давида",
+   "role": "Сын Иессея",
+   "tags": [
+    "Эпоха царей"
+   ],
+   "about": "Сын Иессея и брат Давида, названный в перечне семьи."
+  },
+  "shechem": {
+   "id": "shechem",
+   "ru": "Сихем",
+   "role": "Сын Еммора, участник истории Дины",
+   "tags": [
+    "Эпоха патриархов"
+   ],
+   "about": "Сын Еммора, названный в библейском рассказе о Дине."
+  },
+  "mamre": {
+   "id": "mamre",
+   "ru": "Мамре",
+   "role": "Союзник Авраама",
+   "tags": [
+    "Эпоха патриархов"
+   ],
+   "about": "Один из союзников Авраама, названных в рассказе о походе для освобождения Лота."
+  },
+  "aner": {
+   "id": "aner",
+   "ru": "Анер",
+   "role": "Союзник Авраама",
+   "tags": [
+    "Эпоха патриархов"
+   ],
+   "about": "Один из союзников Авраама, названных в рассказе о походе для освобождения Лота."
+  },
+  "abigail-carmel": {
+   "id": "abigail-carmel",
+   "ru": "Авигея из Кармила",
+   "role": "Жена Давида",
+   "tags": [
+    "Эпоха царей"
+   ],
+   "about": "Жена Навала, удержавшая Давида от мести. Позднее стала женой Давида."
+  },
+  "maacah-david": {
+   "id": "maacah-david",
+   "ru": "Мааха",
+   "role": "Жена Давида, мать Авессалома",
+   "tags": [
+    "Эпоха царей",
+    "Царевна",
+    "Супруга царя"
+   ],
+   "about": "Дочь царя Фалмая, жена Давида и мать Авессалома."
+  },
+  "pharaoh-joseph": {
+   "id": "pharaoh-joseph",
+   "ru": "Фараон при Иосифе",
+   "role": "Царь Египта при Иосифе",
+   "tags": [
+    "Эпоха патриархов",
+    "Фараон",
+    "Древний Египет"
+   ],
+   "about": "Царь Египта, доверивший Иосифу управление страной."
+  },
+  "ishbak": {
+   "id": "ishbak",
+   "ru": "Ишбак",
+   "role": "Сын Авраама и Хеттуры",
+   "tags": [
+    "Эпоха патриархов"
+   ],
+   "about": "Один из шести сыновей Авраама и Хеттуры."
+  },
+  "terah": {
+   "id": "terah",
+   "ru": "Фарра",
+   "role": "Отец Авраама",
+   "tags": [
+    "Эпоха патриархов"
+   ],
+   "about": "Отец Авраама, Нахора и Арана, названный в родословии Сима."
+  },
+  "abimelech-abraham": {
+   "id": "abimelech-abraham",
+   "ru": "Авимелех",
+   "role": "Царь Герара при Аврааме",
+   "tags": [
+    "Эпоха патриархов",
+    "Царь",
+    "Герарское царство"
+   ],
+   "about": "Царь Герара, с которым Авраам заключил союз."
+  },
+  "zeruiah": {
+   "id": "zeruiah",
+   "ru": "Саруия",
+   "role": "Сестра Давида, мать Иоава",
+   "tags": [
+    "Эпоха царей"
+   ],
+   "about": "Сестра Давида и мать Авессы, Иоава и Асаила."
+  },
+  "chedorlaomer": {
+   "id": "chedorlaomer",
+   "ru": "Кедорлаомер",
+   "role": "Царь Елама",
+   "tags": [
+    "Эпоха патриархов",
+    "Царь",
+    "Элам"
+   ],
+   "about": "Царь Элама, возглавивший поход, во время которого пленили Лота."
+  },
+  "amasa": {
+   "id": "amasa",
+   "ru": "Амесса",
+   "role": "Племянник Давида и военачальник",
+   "tags": [
+    "Эпоха царей",
+    "Военачальник",
+    "Израильское царство"
+   ],
+   "about": "Племянник Давида, назначенный военачальником сначала Авессаломом, а затем Давидом."
+  },
+  "milcah": {
+   "id": "milcah",
+   "ru": "Милка",
+   "role": "Племянница Авраама",
+   "tags": [
+    "Эпоха патриархов"
+   ],
+   "about": "Дочь Арана и жена Нахора, брата Авраама."
+  },
+  "abishai": {
+   "id": "abishai",
+   "ru": "Авесса",
+   "role": "Племянник Давида и воин",
+   "tags": [
+    "Эпоха царей",
+    "Воин",
+    "Израильское царство"
+   ],
+   "about": "Племянник Давида и воин, участвовавший в его походах."
+  },
+  "jesse": {
+   "id": "jesse",
+   "ru": "Иессей",
+   "role": "Отец Давида",
+   "tags": [
+    "Эпоха царей"
+   ],
+   "about": "Отец Давида, из семьи которого Самуил помазал будущего царя."
+  },
+  "adonijah": {
+   "id": "adonijah",
+   "ru": "Адония",
+   "role": "Сын Давида, претендовал на престол",
+   "tags": [
+    "Эпоха царей",
+    "Сын царя"
+   ],
+   "about": "Сын Давида, заявивший притязание на престол до воцарения Соломона."
+  },
+  "nathan-son-david": {
+   "id": "nathan-son-david",
+   "ru": "Нафан, сын Давида",
+   "role": "Сын Давида и Вирсавии",
+   "tags": [
+    "Эпоха царей"
+   ],
+   "about": "Один из сыновей Давида и Вирсавии, названных в семейном перечне."
+  },
+  "shephatiah": {
+   "id": "shephatiah",
+   "ru": "Сафатия",
+   "role": "Сын Давида и Авиталы",
+   "tags": [
+    "Эпоха царей",
+    "Сын царя"
+   ],
+   "about": "Сын Давида и Авиталы."
+  },
+  "hagar": {
+   "id": "hagar",
+   "ru": "Агарь",
+   "role": "Мать Измаила",
+   "tags": [
+    "Эпоха патриархов",
+    "Раб"
+   ],
+   "about": "Египетская служанка Сарры и мать Измаила."
+  },
+  "hamor": {
+   "id": "hamor",
+   "ru": "Еммор",
+   "role": "Отец Сихема, договаривался с семьёй Иакова",
+   "tags": [
+    "Эпоха патриархов"
+   ],
+   "about": "Отец Сихема, который вёл переговоры с семьёй Иакова."
+  },
+  "shuah": {
+   "id": "shuah",
+   "ru": "Шуах",
+   "role": "Сын Авраама и Хеттуры",
+   "tags": [
+    "Эпоха патриархов"
+   ],
+   "about": "Один из шести сыновей Авраама и Хеттуры."
+  },
+  "ephron": {
+   "id": "ephron",
+   "ru": "Ефрон",
+   "role": "Продал Аврааму поле с пещерой",
+   "tags": [
+    "Эпоха патриархов",
+    "Землевладелец"
+   ],
+   "about": "Хеттеянин, у которого Авраам купил поле и пещеру для погребения."
+  },
+  "michal": {
+   "id": "michal",
+   "ru": "Мелхола",
+   "role": "Дочь Саула, жена Давида",
+   "tags": [
+    "Эпоха царей",
+    "Царевна"
+   ],
+   "about": "Дочь Саула и жена Давида, помогавшая ему спастись от преследования."
+  },
+  "haran-terah": {
+   "id": "haran-terah",
+   "ru": "Аран",
+   "role": "Брат Авраама, отец Лота",
+   "tags": [
+    "Эпоха патриархов"
+   ],
+   "about": "Брат Авраама и отец Лота, Милки и Иски."
+  },
+  "shimea": {
+   "id": "shimea",
+   "ru": "Шима",
+   "role": "Сын Давида и Вирсавии",
+   "tags": [
+    "Эпоха царей"
+   ],
+   "about": "Один из сыновей Давида и Вирсавии, названных в семейном перечне."
+  },
+  "manasseh": {
+   "id": "manasseh",
+   "ru": "Манассия",
+   "role": "Сын Иосифа, внук Иакова",
+   "tags": [
+    "Эпоха патриархов",
+    "Родоначальник колена"
+   ],
+   "about": "Первенец Иосифа и Ассенафы, благословлённый своим дедом Иаковом."
+  },
+  "esau": {
+   "id": "esau",
+   "ru": "Исав",
+   "role": "Брат-близнец Иакова",
+   "tags": [
+    "Эпоха патриархов",
+    "Едом"
+   ],
+   "about": "Старший сын Исаака и Ревекки, брат-близнец Иакова; назван также Едомом."
+  },
+  "iscah": {
+   "id": "iscah",
+   "ru": "Иска",
+   "role": "Племянница Авраама",
+   "tags": [
+    "Эпоха патриархов"
+   ],
+   "about": "Дочь Арана и сестра Милки, названная в родословии семьи Авраама."
+  },
+  "melchizedek": {
+   "id": "melchizedek",
+   "ru": "Мелхиседек",
+   "role": "Царь Салима и священник",
+   "tags": [
+    "Эпоха патриархов",
+    "Царь",
+    "Священник"
+   ],
+   "about": "Царь Салима и священник Бога Всевышнего, благословивший Авраама."
+  },
+  "rebecca": {
+   "id": "rebecca",
+   "ru": "Ревекка",
+   "role": "Жена Исаака, мать Иакова и Исава",
+   "tags": [
+    "Эпоха патриархов"
+   ],
+   "about": "Жена Исаака и мать близнецов Исава и Иакова."
+  },
+  "lot": {
+   "id": "lot",
+   "ru": "Лот",
+   "role": "Племянник Авраама",
+   "tags": [
+    "Эпоха патриархов",
+    "Праведник"
+   ],
+   "about": "Племянник Авраама, которого тот освободил из плена."
+  },
+  "shammah-david": {
+   "id": "shammah-david",
+   "ru": "Самма",
+   "role": "Брат Давида",
+   "tags": [
+    "Эпоха царей",
+    "Воин"
+   ],
+   "about": "Брат Давида, служивший в войске Саула."
+  },
+  "abital": {
+   "id": "abital",
+   "ru": "Авитала",
+   "role": "Жена Давида, мать Сафатии",
+   "tags": [
+    "Эпоха царей",
+    "Супруга царя"
+   ],
+   "about": "Жена Давида и мать Сафатии."
+  },
+  "sarah": {
+   "id": "sarah",
+   "ru": "Сарра",
+   "role": "Жена Авраама, мать Исаака",
+   "tags": [
+    "Эпоха патриархов"
+   ],
+   "about": "Жена Авраама и мать обетованного сына Исаака."
+  },
+  "keturah": {
+   "id": "keturah",
+   "ru": "Хеттура",
+   "role": "Жена Авраама",
+   "tags": [
+    "Эпоха патриархов"
+   ],
+   "about": "Жена Авраама, родившая ему шестерых сыновей."
+  },
+  "eshcol": {
+   "id": "eshcol",
+   "ru": "Эшкол",
+   "role": "Союзник Авраама",
+   "tags": [
+    "Эпоха патриархов"
+   ],
+   "about": "Один из союзников Авраама, названных в рассказе о походе для освобождения Лота."
+  },
+  "abinadab-david": {
+   "id": "abinadab-david",
+   "ru": "Аминадав",
+   "role": "Брат Давида",
+   "tags": [
+    "Эпоха царей",
+    "Воин"
+   ],
+   "about": "Брат Давида, служивший в войске Саула."
+  },
+  "nahor-terah": {
+   "id": "nahor-terah",
+   "ru": "Нахор",
+   "role": "Брат Авраама",
+   "tags": [
+    "Эпоха патриархов"
+   ],
+   "about": "Брат Авраама и муж Милки, упомянутый в родословии семьи."
+  },
+  "bathsheba": {
+   "id": "bathsheba",
+   "ru": "Вирсавия",
+   "role": "Жена Давида, мать Соломона",
+   "tags": [
+    "Эпоха царей",
+    "Супруга царя"
+   ],
+   "about": "Жена Давида и мать царя Соломона."
+  },
+  "ibhar": {
+   "id": "ibhar",
+   "ru": "Ивхар",
+   "role": "Сын Давида",
+   "tags": [
+    "Эпоха царей"
+   ],
+   "about": "Один из сыновей Давида, названных в перечне его семьи."
+  },
+  "shobab": {
+   "id": "shobab",
+   "ru": "Шовав",
+   "role": "Сын Давида и Вирсавии",
+   "tags": [
+    "Эпоха царей"
+   ],
+   "about": "Один из сыновей Давида и Вирсавии, названных в семейном перечне."
+  },
+  "joab": {
+   "id": "joab",
+   "ru": "Иоав",
+   "role": "Племянник Давида и военачальник",
+   "tags": [
+    "Эпоха царей",
+    "Военачальник",
+    "Израильское царство"
+   ],
+   "about": "Племянник Давида, возглавлявший его войско."
+  },
+  "bethuel": {
+   "id": "bethuel",
+   "ru": "Вафуил",
+   "role": "Отец Ревекки, дед Иакова",
+   "tags": [
+    "Эпоха патриархов"
+   ],
+   "about": "Отец Ревекки и Лавана, названный в истории семьи Исаака."
+  },
+  "ishmael": {
+   "id": "ishmael",
+   "ru": "Измаил",
+   "role": "Сын Авраама и Агари",
+   "tags": [
+    "Эпоха патриархов"
+   ],
+   "about": "Сын Авраама и Агари, от которого, по книге Бытия, произошло двенадцать княжеских родов."
+  },
+  "zimran": {
+   "id": "zimran",
+   "ru": "Зимран",
+   "role": "Сын Авраама и Хеттуры",
+   "tags": [
+    "Эпоха патриархов"
+   ],
+   "about": "Один из шести сыновей Авраама и Хеттуры."
+  },
+  "jokshan": {
+   "id": "jokshan",
+   "ru": "Иокшан",
+   "role": "Сын Авраама и Хеттуры",
+   "tags": [
+    "Эпоха патриархов"
+   ],
+   "about": "Один из шести сыновей Авраама и Хеттуры."
+  },
+  "daniel-david": {
+   "id": "daniel-david",
+   "ru": "Далуия",
+   "role": "Сын Давида и Авигеи",
+   "tags": [
+    "Эпоха царей",
+    "Сын царя"
+   ],
+   "about": "Сын Давида и Авигеи из Кармила."
+  },
+  "asahel": {
+   "id": "asahel",
+   "ru": "Асаил",
+   "role": "Племянник Давида и воин",
+   "tags": [
+    "Эпоха царей",
+    "Воин"
+   ],
+   "about": "Брат Иоава и воин Давида, погибший в бою с Авениром."
+  },
+  "absalom": {
+   "id": "absalom",
+   "ru": "Авессалом",
+   "role": "Сын Давида, поднял мятеж",
+   "tags": [
+    "Эпоха царей",
+    "Сын царя"
+   ],
+   "about": "Сын Давида, поднявший мятеж против отца."
+  },
+  "isaac": {
+   "id": "isaac",
+   "ru": "Исаак",
+   "role": "Сын Авраама, отец Иакова и Исава",
+   "tags": [
+    "Эпоха патриархов",
+    "Патриарх"
+   ],
+   "about": "Патриарх, сын Авраама и Сарры, отец Исава и Иакова."
+  },
+  "solomon": {
+   "id": "solomon",
+   "ru": "Соломон",
+   "role": "Царь Израиля",
+   "tags": [
+    "Эпоха царей",
+    "Царь",
+    "Израильское царство"
+   ],
+   "about": "Сын и преемник Давида, царь Израиля, построивший храм Господу в Иерусалиме."
+  },
+  "amnon": {
+   "id": "amnon",
+   "ru": "Амнон",
+   "role": "Первенец Давида",
+   "tags": [
+    "Эпоха царей",
+    "Сын царя"
+   ],
+   "about": "Первенец Давида, сын Ахиноамы."
+  },
+  "medan": {
+   "id": "medan",
+   "ru": "Медан",
+   "role": "Сын Авраама и Хеттуры",
+   "tags": [
+    "Эпоха патриархов"
+   ],
+   "about": "Один из шести сыновей Авраама и Хеттуры."
+  },
+  "eliab-david": {
+   "id": "eliab-david",
+   "ru": "Елиав",
+   "role": "Старший брат Давида",
+   "tags": [
+    "Эпоха царей",
+    "Воин"
+   ],
+   "about": "Старший сын Иессея и брат Давида. Служил в войске Саула."
+  },
+  "eglah": {
+   "id": "eglah",
+   "ru": "Аглая",
+   "role": "Жена Давида, мать Ифреама",
+   "tags": [
+    "Эпоха царей",
+    "Супруга царя"
+   ],
+   "about": "Жена Давида и мать Ифреама."
+  },
+  "midian": {
+   "id": "midian",
+   "ru": "Мадиам",
+   "role": "Сын Авраама и Хеттуры",
+   "tags": [
+    "Эпоха патриархов"
+   ],
+   "about": "Один из шести сыновей Авраама и Хеттуры."
+  },
+  "jacob": {
+   "id": "jacob",
+   "ru": "Иаков, патриарх",
+   "role": "Патриарх",
+   "tags": [
+    "Эпоха патриархов",
+    "Патриарх",
+    "Пастух"
+   ],
+   "about": "Патриарх, которому Бог дал имя Израиль. Отец двенадцати сыновей."
+  }
+ },
+ "items": [
+  {
+   "i": 528,
+   "hero": "jacob",
+   "other": "manasseh",
+   "exportCat": "family",
+   "exportLabel": "Внук",
+   "refs": [
+    "Быт 48:8–20"
+   ],
+   "i_global": 528
+  },
+  {
+   "i": 529,
+   "hero": "manasseh",
+   "other": "jacob",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 48:8–20"
+   ],
+   "i_global": 529
+  },
+  {
+   "i": 530,
+   "hero": "jacob",
+   "other": "pharaoh-joseph",
+   "exportCat": "meetings",
+   "exportLabel": "Благословил фараона",
+   "refs": [
+    "Быт 47:7–10"
+   ],
+   "i_global": 530
+  },
+  {
+   "i": 531,
+   "hero": "pharaoh-joseph",
+   "other": "jacob",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "Быт 47:7–10"
+   ],
+   "i_global": 531
+  },
+  {
+   "i": 532,
+   "hero": "bethuel",
+   "other": "jacob",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 24:15",
+    "Быт 28:2"
+   ],
+   "i_global": 532
+  },
+  {
+   "i": 533,
+   "hero": "jacob",
+   "other": "bethuel",
+   "exportCat": "family",
+   "exportLabel": "Дед со стороны матери",
+   "refs": [
+    "Быт 24:15",
+    "Быт 28:2"
+   ],
+   "i_global": 533
+  },
+  {
+   "i": 534,
+   "hero": "hamor",
+   "other": "jacob",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "Быт 34:6–18"
+   ],
+   "i_global": 534
+  },
+  {
+   "i": 535,
+   "hero": "jacob",
+   "other": "hamor",
+   "exportCat": "meetings",
+   "exportLabel": "Вышел говорить с Иаковом",
+   "refs": [
+    "Быт 34:6–18"
+   ],
+   "i_global": 535
+  },
+  {
+   "i": 536,
+   "hero": "jacob",
+   "other": "shechem",
+   "exportCat": "meetings",
+   "exportLabel": "Просил Дину в жёны в присутствии её отца и братьев",
+   "refs": [
+    "Быт 34:8–12"
+   ],
+   "i_global": 536
+  },
+  {
+   "i": 537,
+   "hero": "shechem",
+   "other": "jacob",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "Быт 34:8–12"
+   ],
+   "i_global": 537
+  },
+  {
+   "i": 538,
+   "hero": "abraham",
+   "other": "terah",
+   "exportCat": "family",
+   "exportLabel": "Отец",
+   "refs": [
+    "Быт 11:26–32"
+   ],
+   "i_global": 538
+  },
+  {
+   "i": 539,
+   "hero": "terah",
+   "other": "abraham",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 11:26–32"
+   ],
+   "i_global": 539
+  },
+  {
+   "i": 540,
+   "hero": "abraham",
+   "other": "nahor-terah",
+   "exportCat": "family",
+   "exportLabel": "Брат",
+   "refs": [
+    "Быт 11:26–29"
+   ],
+   "i_global": 540
+  },
+  {
+   "i": 541,
+   "hero": "nahor-terah",
+   "other": "abraham",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 11:26–29"
+   ],
+   "i_global": 541
+  },
+  {
+   "i": 542,
+   "hero": "abraham",
+   "other": "haran-terah",
+   "exportCat": "family",
+   "exportLabel": "Брат",
+   "refs": [
+    "Быт 11:26–29"
+   ],
+   "i_global": 542
+  },
+  {
+   "i": 543,
+   "hero": "haran-terah",
+   "other": "abraham",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 11:26–29"
+   ],
+   "i_global": 543
+  },
+  {
+   "i": 544,
+   "hero": "abraham",
+   "other": "sarah",
+   "exportCat": "family",
+   "exportLabel": "Жена; Авраам называет её также сестрой по отцу",
+   "refs": [
+    "Быт 11:29",
+    "Быт 20:11–13"
+   ],
+   "i_global": 544
+  },
+  {
+   "i": 545,
+   "hero": "sarah",
+   "other": "abraham",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 11:29",
+    "Быт 20:11–13"
+   ],
+   "i_global": 545
+  },
+  {
+   "i": 546,
+   "hero": "abraham",
+   "other": "keturah",
+   "exportCat": "family",
+   "exportLabel": "Жена",
+   "refs": [
+    "Быт 25:1"
+   ],
+   "i_global": 546
+  },
+  {
+   "i": 547,
+   "hero": "keturah",
+   "other": "abraham",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 25:1"
+   ],
+   "i_global": 547
+  },
+  {
+   "i": 548,
+   "hero": "abraham",
+   "other": "hagar",
+   "exportCat": "family",
+   "exportLabel": "Жена Авраама и мать Измаила",
+   "refs": [
+    "Быт 16:15–16",
+    "Быт 16:1–4"
+   ],
+   "i_global": 548
+  },
+  {
+   "i": 549,
+   "hero": "hagar",
+   "other": "abraham",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 16:15–16",
+    "Быт 16:1–4"
+   ],
+   "i_global": 549
+  },
+  {
+   "i": 550,
+   "hero": "abraham",
+   "other": "isaac",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "Быт 21:1–5",
+    "Быт 25:9"
+   ],
+   "i_global": 550
+  },
+  {
+   "i": 551,
+   "hero": "isaac",
+   "other": "abraham",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 21:1–5",
+    "Быт 25:9"
+   ],
+   "i_global": 551
+  },
+  {
+   "i": 552,
+   "hero": "abraham",
+   "other": "ishmael",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "Быт 16:15–16",
+    "Быт 25:9"
+   ],
+   "i_global": 552
+  },
+  {
+   "i": 553,
+   "hero": "ishmael",
+   "other": "abraham",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 16:15–16",
+    "Быт 25:9"
+   ],
+   "i_global": 553
+  },
+  {
+   "i": 554,
+   "hero": "abraham",
+   "other": "zimran",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "Быт 25:1–2"
+   ],
+   "i_global": 554
+  },
+  {
+   "i": 555,
+   "hero": "zimran",
+   "other": "abraham",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 25:1–2"
+   ],
+   "i_global": 555
+  },
+  {
+   "i": 556,
+   "hero": "abraham",
+   "other": "jokshan",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "Быт 25:1–2"
+   ],
+   "i_global": 556
+  },
+  {
+   "i": 557,
+   "hero": "jokshan",
+   "other": "abraham",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 25:1–2"
+   ],
+   "i_global": 557
+  },
+  {
+   "i": 558,
+   "hero": "abraham",
+   "other": "medan",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "Быт 25:1–2"
+   ],
+   "i_global": 558
+  },
+  {
+   "i": 559,
+   "hero": "medan",
+   "other": "abraham",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 25:1–2"
+   ],
+   "i_global": 559
+  },
+  {
+   "i": 560,
+   "hero": "abraham",
+   "other": "midian",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "Быт 25:1–2"
+   ],
+   "i_global": 560
+  },
+  {
+   "i": 561,
+   "hero": "midian",
+   "other": "abraham",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 25:1–2"
+   ],
+   "i_global": 561
+  },
+  {
+   "i": 562,
+   "hero": "abraham",
+   "other": "ishbak",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "Быт 25:1–2"
+   ],
+   "i_global": 562
+  },
+  {
+   "i": 563,
+   "hero": "ishbak",
+   "other": "abraham",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 25:1–2"
+   ],
+   "i_global": 563
+  },
+  {
+   "i": 564,
+   "hero": "abraham",
+   "other": "shuah",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "Быт 25:1–2"
+   ],
+   "i_global": 564
+  },
+  {
+   "i": 565,
+   "hero": "shuah",
+   "other": "abraham",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 25:1–2"
+   ],
+   "i_global": 565
+  },
+  {
+   "i": 566,
+   "hero": "abraham",
+   "other": "lot",
+   "exportCat": "family",
+   "exportLabel": "Племянник",
+   "refs": [
+    "Быт 11:27–31",
+    "Быт 14:12–16"
+   ],
+   "i_global": 566
+  },
+  {
+   "i": 567,
+   "hero": "lot",
+   "other": "abraham",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 11:27–31",
+    "Быт 14:12–16"
+   ],
+   "i_global": 567
+  },
+  {
+   "i": 568,
+   "hero": "abraham",
+   "other": "milcah",
+   "exportCat": "family",
+   "exportLabel": "Племянница",
+   "refs": [
+    "Быт 11:27–29"
+   ],
+   "i_global": 568
+  },
+  {
+   "i": 569,
+   "hero": "milcah",
+   "other": "abraham",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 11:27–29"
+   ],
+   "i_global": 569
+  },
+  {
+   "i": 570,
+   "hero": "abraham",
+   "other": "iscah",
+   "exportCat": "family",
+   "exportLabel": "Племянница",
+   "refs": [
+    "Быт 11:27–29"
+   ],
+   "i_global": 570
+  },
+  {
+   "i": 571,
+   "hero": "iscah",
+   "other": "abraham",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 11:27–29"
+   ],
+   "i_global": 571
+  },
+  {
+   "i": 572,
+   "hero": "abraham",
+   "other": "esau",
+   "exportCat": "family",
+   "exportLabel": "Внук",
+   "refs": [
+    "Быт 25:19–26"
+   ],
+   "i_global": 572
+  },
+  {
+   "i": 573,
+   "hero": "esau",
+   "other": "abraham",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 25:19–26"
+   ],
+   "i_global": 573
+  },
+  {
+   "i": 574,
+   "hero": "abraham",
+   "other": "mamre",
+   "exportCat": "allies",
+   "exportLabel": "Союзник Авраама",
+   "refs": [
+    "Быт 14:13",
+    "Быт 14:24"
+   ],
+   "i_global": 574
+  },
+  {
+   "i": 575,
+   "hero": "mamre",
+   "other": "abraham",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Быт 14:13",
+    "Быт 14:24"
+   ],
+   "i_global": 575
+  },
+  {
+   "i": 576,
+   "hero": "abraham",
+   "other": "eshcol",
+   "exportCat": "allies",
+   "exportLabel": "Союзник Авраама",
+   "refs": [
+    "Быт 14:13",
+    "Быт 14:24"
+   ],
+   "i_global": 576
+  },
+  {
+   "i": 577,
+   "hero": "eshcol",
+   "other": "abraham",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Быт 14:13",
+    "Быт 14:24"
+   ],
+   "i_global": 577
+  },
+  {
+   "i": 578,
+   "hero": "abraham",
+   "other": "aner",
+   "exportCat": "allies",
+   "exportLabel": "Союзник Авраама",
+   "refs": [
+    "Быт 14:13",
+    "Быт 14:24"
+   ],
+   "i_global": 578
+  },
+  {
+   "i": 579,
+   "hero": "aner",
+   "other": "abraham",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Быт 14:13",
+    "Быт 14:24"
+   ],
+   "i_global": 579
+  },
+  {
+   "i": 580,
+   "hero": "abraham",
+   "other": "chedorlaomer",
+   "exportCat": "enemies",
+   "exportLabel": "Противник в походе за Лотом",
+   "refs": [
+    "Быт 14:1–17"
+   ],
+   "i_global": 580
+  },
+  {
+   "i": 581,
+   "hero": "chedorlaomer",
+   "other": "abraham",
+   "exportCat": "enemies",
+   "exportLabel": "",
+   "refs": [
+    "Быт 14:1–17"
+   ],
+   "i_global": 581
+  },
+  {
+   "i": 582,
+   "hero": "abraham",
+   "other": "melchizedek",
+   "exportCat": "meetings",
+   "exportLabel": "Встретил и благословил Авраама",
+   "refs": [
+    "Быт 14:17–20"
+   ],
+   "i_global": 582
+  },
+  {
+   "i": 583,
+   "hero": "melchizedek",
+   "other": "abraham",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "Быт 14:17–20"
+   ],
+   "i_global": 583
+  },
+  {
+   "i": 584,
+   "hero": "abimelech-abraham",
+   "other": "abraham",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "Быт 20:1–18",
+    "Быт 21:22–32"
+   ],
+   "i_global": 584
+  },
+  {
+   "i": 585,
+   "hero": "abraham",
+   "other": "abimelech-abraham",
+   "exportCat": "meetings",
+   "exportLabel": "Царь Герара, заключил союз",
+   "refs": [
+    "Быт 20:1–18",
+    "Быт 21:22–32"
+   ],
+   "i_global": 585
+  },
+  {
+   "i": 586,
+   "hero": "abraham",
+   "other": "ephron",
+   "exportCat": "meetings",
+   "exportLabel": "Продал поле для погребения",
+   "refs": [
+    "Быт 23:8–20"
+   ],
+   "i_global": 586
+  },
+  {
+   "i": 587,
+   "hero": "ephron",
+   "other": "abraham",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "Быт 23:8–20"
+   ],
+   "i_global": 587
+  },
+  {
+   "i": 588,
+   "hero": "abraham",
+   "other": "bethuel",
+   "exportCat": "family",
+   "exportLabel": "Племянник, сын Нахора",
+   "refs": [
+    "Быт 11:27",
+    "Быт 22:20–23"
+   ],
+   "i_global": 588
+  },
+  {
+   "i": 589,
+   "hero": "bethuel",
+   "other": "abraham",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 11:27",
+    "Быт 22:20–23"
+   ],
+   "i_global": 589
+  },
+  {
+   "i": 590,
+   "hero": "abraham",
+   "other": "rebecca",
+   "exportCat": "family",
+   "exportLabel": "Жена его сына Исаака",
+   "refs": [
+    "Быт 24:59–67",
+    "Быт 25:19–20"
+   ],
+   "i_global": 590
+  },
+  {
+   "i": 591,
+   "hero": "rebecca",
+   "other": "abraham",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Быт 24:59–67",
+    "Быт 25:19–20"
+   ],
+   "i_global": 591
+  },
+  {
+   "i": 592,
+   "hero": "david",
+   "other": "jesse",
+   "exportCat": "family",
+   "exportLabel": "Отец",
+   "refs": [
+    "1 Пар 2:13–16",
+    "1 Цар 16:1–13"
+   ],
+   "i_global": 592
+  },
+  {
+   "i": 593,
+   "hero": "jesse",
+   "other": "david",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 2:13–16",
+    "1 Цар 16:1–13"
+   ],
+   "i_global": 593
+  },
+  {
+   "i": 594,
+   "hero": "david",
+   "other": "eliab-david",
+   "exportCat": "family",
+   "exportLabel": "Брат",
+   "refs": [
+    "1 Пар 2:13–15",
+    "1 Цар 16:6–13"
+   ],
+   "i_global": 594
+  },
+  {
+   "i": 595,
+   "hero": "eliab-david",
+   "other": "david",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 2:13–15",
+    "1 Цар 16:6–13"
+   ],
+   "i_global": 595
+  },
+  {
+   "i": 596,
+   "hero": "abinadab-david",
+   "other": "david",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 2:13–15",
+    "1 Цар 16:6–13"
+   ],
+   "i_global": 596
+  },
+  {
+   "i": 597,
+   "hero": "david",
+   "other": "abinadab-david",
+   "exportCat": "family",
+   "exportLabel": "Брат",
+   "refs": [
+    "1 Пар 2:13–15",
+    "1 Цар 16:6–13"
+   ],
+   "i_global": 597
+  },
+  {
+   "i": 598,
+   "hero": "david",
+   "other": "shammah-david",
+   "exportCat": "family",
+   "exportLabel": "Брат",
+   "refs": [
+    "1 Пар 2:13–15",
+    "1 Цар 16:6–13"
+   ],
+   "i_global": 598
+  },
+  {
+   "i": 599,
+   "hero": "shammah-david",
+   "other": "david",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 2:13–15",
+    "1 Цар 16:6–13"
+   ],
+   "i_global": 599
+  },
+  {
+   "i": 600,
+   "hero": "david",
+   "other": "nethanel-david",
+   "exportCat": "family",
+   "exportLabel": "Брат",
+   "refs": [
+    "1 Пар 2:13–15",
+    "1 Цар 16:6–13"
+   ],
+   "i_global": 600
+  },
+  {
+   "i": 601,
+   "hero": "nethanel-david",
+   "other": "david",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 2:13–15",
+    "1 Цар 16:6–13"
+   ],
+   "i_global": 601
+  },
+  {
+   "i": 602,
+   "hero": "david",
+   "other": "raddai",
+   "exportCat": "family",
+   "exportLabel": "Брат",
+   "refs": [
+    "1 Пар 2:13–15",
+    "1 Цар 16:6–13"
+   ],
+   "i_global": 602
+  },
+  {
+   "i": 603,
+   "hero": "raddai",
+   "other": "david",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 2:13–15",
+    "1 Цар 16:6–13"
+   ],
+   "i_global": 603
+  },
+  {
+   "i": 604,
+   "hero": "david",
+   "other": "ozem",
+   "exportCat": "family",
+   "exportLabel": "Брат",
+   "refs": [
+    "1 Пар 2:13–15",
+    "1 Цар 16:6–13"
+   ],
+   "i_global": 604
+  },
+  {
+   "i": 605,
+   "hero": "ozem",
+   "other": "david",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 2:13–15",
+    "1 Цар 16:6–13"
+   ],
+   "i_global": 605
+  },
+  {
+   "i": 606,
+   "hero": "david",
+   "other": "zeruiah",
+   "exportCat": "family",
+   "exportLabel": "Сестра",
+   "refs": [
+    "1 Пар 2:16–17"
+   ],
+   "i_global": 606
+  },
+  {
+   "i": 607,
+   "hero": "zeruiah",
+   "other": "david",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 2:16–17"
+   ],
+   "i_global": 607
+  },
+  {
+   "i": 608,
+   "hero": "abigail-david-sister",
+   "other": "david",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 2:16–17"
+   ],
+   "i_global": 608
+  },
+  {
+   "i": 609,
+   "hero": "david",
+   "other": "abigail-david-sister",
+   "exportCat": "family",
+   "exportLabel": "Сестра",
+   "refs": [
+    "1 Пар 2:16–17"
+   ],
+   "i_global": 609
+  },
+  {
+   "i": 610,
+   "hero": "abishai",
+   "other": "david",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 2:16–17"
+   ],
+   "i_global": 610
+  },
+  {
+   "i": 611,
+   "hero": "david",
+   "other": "abishai",
+   "exportCat": "family",
+   "exportLabel": "Племянник",
+   "refs": [
+    "1 Пар 2:16–17"
+   ],
+   "i_global": 611
+  },
+  {
+   "i": 612,
+   "hero": "david",
+   "other": "joab",
+   "exportCat": "family",
+   "exportLabel": "Племянник",
+   "refs": [
+    "1 Пар 2:16–17"
+   ],
+   "i_global": 612
+  },
+  {
+   "i": 613,
+   "hero": "joab",
+   "other": "david",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 2:16–17"
+   ],
+   "i_global": 613
+  },
+  {
+   "i": 614,
+   "hero": "asahel",
+   "other": "david",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 2:16–17"
+   ],
+   "i_global": 614
+  },
+  {
+   "i": 615,
+   "hero": "david",
+   "other": "asahel",
+   "exportCat": "family",
+   "exportLabel": "Племянник",
+   "refs": [
+    "1 Пар 2:16–17"
+   ],
+   "i_global": 615
+  },
+  {
+   "i": 616,
+   "hero": "amasa",
+   "other": "david",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 2:16–17"
+   ],
+   "i_global": 616
+  },
+  {
+   "i": 617,
+   "hero": "david",
+   "other": "amasa",
+   "exportCat": "family",
+   "exportLabel": "Племянник",
+   "refs": [
+    "1 Пар 2:16–17"
+   ],
+   "i_global": 617
+  },
+  {
+   "i": 618,
+   "hero": "bathsheba",
+   "other": "david",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:1–9",
+    "1 Цар 18:27",
+    "1 Цар 25:39–43",
+    "2 Цар 12:24"
+   ],
+   "i_global": 618
+  },
+  {
+   "i": 619,
+   "hero": "david",
+   "other": "bathsheba",
+   "exportCat": "family",
+   "exportLabel": "Жена",
+   "refs": [
+    "1 Пар 3:1–9",
+    "1 Цар 18:27",
+    "1 Цар 25:39–43",
+    "2 Цар 12:24"
+   ],
+   "i_global": 619
+  },
+  {
+   "i": 620,
+   "hero": "david",
+   "other": "michal",
+   "exportCat": "family",
+   "exportLabel": "Жена",
+   "refs": [
+    "1 Пар 3:1–9",
+    "1 Цар 18:27",
+    "1 Цар 25:39–43",
+    "2 Цар 12:24"
+   ],
+   "i_global": 620
+  },
+  {
+   "i": 621,
+   "hero": "michal",
+   "other": "david",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:1–9",
+    "1 Цар 18:27",
+    "1 Цар 25:39–43",
+    "2 Цар 12:24"
+   ],
+   "i_global": 621
+  },
+  {
+   "i": 622,
+   "hero": "abigail-carmel",
+   "other": "david",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:1–9",
+    "1 Цар 18:27",
+    "1 Цар 25:39–43",
+    "2 Цар 12:24"
+   ],
+   "i_global": 622
+  },
+  {
+   "i": 623,
+   "hero": "david",
+   "other": "abigail-carmel",
+   "exportCat": "family",
+   "exportLabel": "Жена",
+   "refs": [
+    "1 Пар 3:1–9",
+    "1 Цар 18:27",
+    "1 Цар 25:39–43",
+    "2 Цар 12:24"
+   ],
+   "i_global": 623
+  },
+  {
+   "i": 624,
+   "hero": "ahinoam-jezreel",
+   "other": "david",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:1–9",
+    "1 Цар 18:27",
+    "1 Цар 25:39–43",
+    "2 Цар 12:24"
+   ],
+   "i_global": 624
+  },
+  {
+   "i": 625,
+   "hero": "david",
+   "other": "ahinoam-jezreel",
+   "exportCat": "family",
+   "exportLabel": "Жена",
+   "refs": [
+    "1 Пар 3:1–9",
+    "1 Цар 18:27",
+    "1 Цар 25:39–43",
+    "2 Цар 12:24"
+   ],
+   "i_global": 625
+  },
+  {
+   "i": 626,
+   "hero": "david",
+   "other": "maacah-david",
+   "exportCat": "family",
+   "exportLabel": "Жена",
+   "refs": [
+    "1 Пар 3:1–9",
+    "1 Цар 18:27",
+    "1 Цар 25:39–43",
+    "2 Цар 12:24"
+   ],
+   "i_global": 626
+  },
+  {
+   "i": 627,
+   "hero": "maacah-david",
+   "other": "david",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:1–9",
+    "1 Цар 18:27",
+    "1 Цар 25:39–43",
+    "2 Цар 12:24"
+   ],
+   "i_global": 627
+  },
+  {
+   "i": 628,
+   "hero": "david",
+   "other": "haggith",
+   "exportCat": "family",
+   "exportLabel": "Жена",
+   "refs": [
+    "1 Пар 3:1–9",
+    "1 Цар 18:27",
+    "1 Цар 25:39–43",
+    "2 Цар 12:24"
+   ],
+   "i_global": 628
+  },
+  {
+   "i": 629,
+   "hero": "haggith",
+   "other": "david",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:1–9",
+    "1 Цар 18:27",
+    "1 Цар 25:39–43",
+    "2 Цар 12:24"
+   ],
+   "i_global": 629
+  },
+  {
+   "i": 630,
+   "hero": "abital",
+   "other": "david",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:1–9",
+    "1 Цар 18:27",
+    "1 Цар 25:39–43",
+    "2 Цар 12:24"
+   ],
+   "i_global": 630
+  },
+  {
+   "i": 631,
+   "hero": "david",
+   "other": "abital",
+   "exportCat": "family",
+   "exportLabel": "Жена",
+   "refs": [
+    "1 Пар 3:1–9",
+    "1 Цар 18:27",
+    "1 Цар 25:39–43",
+    "2 Цар 12:24"
+   ],
+   "i_global": 631
+  },
+  {
+   "i": 632,
+   "hero": "david",
+   "other": "eglah",
+   "exportCat": "family",
+   "exportLabel": "Жена",
+   "refs": [
+    "1 Пар 3:1–9",
+    "1 Цар 18:27",
+    "1 Цар 25:39–43",
+    "2 Цар 12:24"
+   ],
+   "i_global": 632
+  },
+  {
+   "i": 633,
+   "hero": "eglah",
+   "other": "david",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:1–9",
+    "1 Цар 18:27",
+    "1 Цар 25:39–43",
+    "2 Цар 12:24"
+   ],
+   "i_global": 633
+  },
+  {
+   "i": 634,
+   "hero": "david",
+   "other": "solomon",
+   "exportCat": "family",
+   "exportLabel": "Сын и преемник",
+   "refs": [
+    "2 Цар 12:24",
+    "3 Цар 1:28–35"
+   ],
+   "i_global": 634
+  },
+  {
+   "i": 635,
+   "hero": "solomon",
+   "other": "david",
+   "exportCat": "family",
+   "exportLabel": "Отец",
+   "refs": [
+    "2 Цар 12:24",
+    "3 Цар 1:28–35"
+   ],
+   "i_global": 635
+  },
+  {
+   "i": 636,
+   "hero": "amnon",
+   "other": "david",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 636
+  },
+  {
+   "i": 637,
+   "hero": "david",
+   "other": "amnon",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 637
+  },
+  {
+   "i": 638,
+   "hero": "daniel-david",
+   "other": "david",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 638
+  },
+  {
+   "i": 639,
+   "hero": "david",
+   "other": "daniel-david",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 639
+  },
+  {
+   "i": 640,
+   "hero": "absalom",
+   "other": "david",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 640
+  },
+  {
+   "i": 641,
+   "hero": "david",
+   "other": "absalom",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 641
+  },
+  {
+   "i": 642,
+   "hero": "adonijah",
+   "other": "david",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 642
+  },
+  {
+   "i": 643,
+   "hero": "david",
+   "other": "adonijah",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 643
+  },
+  {
+   "i": 644,
+   "hero": "david",
+   "other": "shephatiah",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 644
+  },
+  {
+   "i": 645,
+   "hero": "shephatiah",
+   "other": "david",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 645
+  },
+  {
+   "i": 646,
+   "hero": "david",
+   "other": "ithre-am",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 646
+  },
+  {
+   "i": 647,
+   "hero": "ithre-am",
+   "other": "david",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 647
+  },
+  {
+   "i": 648,
+   "hero": "david",
+   "other": "shimea",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 648
+  },
+  {
+   "i": 649,
+   "hero": "shimea",
+   "other": "david",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 649
+  },
+  {
+   "i": 650,
+   "hero": "david",
+   "other": "shobab",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 650
+  },
+  {
+   "i": 651,
+   "hero": "shobab",
+   "other": "david",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 651
+  },
+  {
+   "i": 652,
+   "hero": "david",
+   "other": "nathan-son-david",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 652
+  },
+  {
+   "i": 653,
+   "hero": "nathan-son-david",
+   "other": "david",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 653
+  },
+  {
+   "i": 654,
+   "hero": "david",
+   "other": "ibhar",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 654
+  },
+  {
+   "i": 655,
+   "hero": "ibhar",
+   "other": "david",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 655
+  },
+  {
+   "i": 656,
+   "hero": "david",
+   "other": "elishama-david",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 656
+  },
+  {
+   "i": 657,
+   "hero": "elishama-david",
+   "other": "david",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 657
+  },
+  {
+   "i": 658,
+   "hero": "david",
+   "other": "eliphelet-david",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 658
+  },
+  {
+   "i": 659,
+   "hero": "eliphelet-david",
+   "other": "david",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "1 Пар 3:1–8"
+   ],
+   "i_global": 659
+  }
+ ]
+}

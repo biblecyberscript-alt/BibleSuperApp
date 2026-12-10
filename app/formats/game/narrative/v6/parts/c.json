@@ -1,0 +1,1600 @@
+{
+ "cards": [
+  {
+   "id": "notice_boss_low",
+   "kind": "notice",
+   "post": null,
+   "shift": null,
+   "order": null,
+   "speaker": {
+    "role": "Свой человек",
+    "name": null
+   },
+   "vtype": "own",
+   "pressure": [
+    "boss",
+    "circ"
+   ],
+   "quote": null,
+   "requires": "scale:boss<=15",
+   "source": [
+    "В"
+   ],
+   "ref": null,
+   "lines": [
+    "Входящее. Объяснения к прежним распоряжениям затребованы повторно. В строке приветствия прочерк."
+   ],
+   "scale": "boss",
+   "threshold": 15,
+   "comparison": "<=",
+   "oncePerShift": "boss",
+   "authorNote": "Вымысел. Общий звонок для любой должности, один на шкалу за смену."
+  },
+  {
+   "id": "notice_boss_high",
+   "kind": "notice",
+   "post": null,
+   "shift": null,
+   "order": null,
+   "speaker": {
+    "role": "Свой человек",
+    "name": null
+   },
+   "vtype": "own",
+   "pressure": [
+    "boss",
+    "circ"
+   ],
+   "quote": null,
+   "requires": "scale:boss>=85",
+   "source": [
+    "В"
+   ],
+   "ref": null,
+   "lines": [
+    "Распоряжение. Входящая корреспонденция вскрывается на столе начальника. Печать с вашей стороны не нужна."
+   ],
+   "scale": "boss",
+   "threshold": 85,
+   "comparison": ">=",
+   "oncePerShift": "boss",
+   "authorNote": "Вымысел. Общий звонок для любой должности, один на шкалу за смену."
+  },
+  {
+   "id": "notice_temple_low",
+   "kind": "notice",
+   "post": null,
+   "shift": null,
+   "order": null,
+   "speaker": {
+    "role": "Свой человек",
+    "name": null
+   },
+   "vtype": "own",
+   "pressure": [
+    "boss",
+    "circ"
+   ],
+   "quote": null,
+   "requires": "scale:temple<=15",
+   "source": [
+    "В"
+   ],
+   "ref": null,
+   "lines": [
+    "Заявка Авдия. Для запечатывания жалобы кесарю затребован отдельный брусок воска, красный."
+   ],
+   "scale": "temple",
+   "threshold": 15,
+   "comparison": "<=",
+   "oncePerShift": "temple",
+   "authorNote": "Вымысел. Общий звонок для любой должности, один на шкалу за смену."
+  },
+  {
+   "id": "notice_temple_high",
+   "kind": "notice",
+   "post": null,
+   "shift": null,
+   "order": null,
+   "speaker": {
+    "role": "Свой человек",
+    "name": null
+   },
+   "vtype": "own",
+   "pressure": [
+    "boss",
+    "circ"
+   ],
+   "quote": null,
+   "requires": "scale:temple>=85",
+   "source": [
+    "В"
+   ],
+   "ref": null,
+   "lines": [
+    "Выписка из ходатайства Авдия. Заместитель назван доверенным человеком Храма. Слово «доверенным» подчёркнуто."
+   ],
+   "scale": "temple",
+   "threshold": 85,
+   "comparison": ">=",
+   "oncePerShift": "temple",
+   "authorNote": "Вымысел. Общий звонок для любой должности, один на шкалу за смену."
+  },
+  {
+   "id": "notice_people_low",
+   "kind": "notice",
+   "post": null,
+   "shift": null,
+   "order": null,
+   "speaker": {
+    "role": "Свой человек",
+    "name": null
+   },
+   "vtype": "own",
+   "pressure": [
+    "boss",
+    "circ"
+   ],
+   "quote": null,
+   "requires": "scale:people<=15",
+   "source": [
+    "В"
+   ],
+   "ref": null,
+   "lines": [
+    "Донесение с рынка. Мясной ряд закрыт посреди дня. Таблички с ценами оставлены на ставнях."
+   ],
+   "scale": "people",
+   "threshold": 15,
+   "comparison": "<=",
+   "oncePerShift": "people",
+   "authorNote": "Вымысел. Общий звонок для любой должности, один на шкалу за смену."
+  },
+  {
+   "id": "notice_people_high",
+   "kind": "notice",
+   "post": null,
+   "shift": null,
+   "order": null,
+   "speaker": {
+    "role": "Свой человек",
+    "name": null
+   },
+   "vtype": "own",
+   "pressure": [
+    "boss",
+    "circ"
+   ],
+   "quote": null,
+   "requires": "scale:people>=85",
+   "source": [
+    "В"
+   ],
+   "ref": null,
+   "lines": [
+    "Записка в преторий. Подписной лист на венок для чиновника предъявлен на рынке. Подписей много, почерков мало."
+   ],
+   "scale": "people",
+   "threshold": 85,
+   "comparison": ">=",
+   "oncePerShift": "people",
+   "authorNote": "Вымысел. Общий звонок для любой должности, один на шкалу за смену."
+  },
+  {
+   "id": "notice_treasury_low",
+   "kind": "notice",
+   "post": null,
+   "shift": null,
+   "order": null,
+   "speaker": {
+    "role": "Свой человек",
+    "name": null
+   },
+   "vtype": "own",
+   "pressure": [
+    "boss",
+    "circ"
+   ],
+   "quote": null,
+   "requires": "scale:treasury<=15",
+   "source": [
+    "В"
+   ],
+   "ref": null,
+   "lines": [
+    "Ведомость сборов. Мешок для выручки принят пустым. Завязка осталась в счётной."
+   ],
+   "scale": "treasury",
+   "threshold": 15,
+   "comparison": "<=",
+   "oncePerShift": "treasury",
+   "authorNote": "Вымысел. Общий звонок для любой должности, один на шкалу за смену."
+  },
+  {
+   "id": "notice_treasury_high",
+   "kind": "notice",
+   "post": null,
+   "shift": null,
+   "order": null,
+   "speaker": {
+    "role": "Свой человек",
+    "name": null
+   },
+   "vtype": "own",
+   "pressure": [
+    "boss",
+    "circ"
+   ],
+   "quote": null,
+   "requires": "scale:treasury>=85",
+   "source": [
+    "В"
+   ],
+   "ref": null,
+   "lines": [
+    "Заявка ревизора. Для сверки последней строки прихода затребован стол под вторую книгу."
+   ],
+   "scale": "treasury",
+   "threshold": 85,
+   "comparison": ">=",
+   "oncePerShift": "treasury",
+   "authorNote": "Вымысел. Общий звонок для любой должности, один на шкалу за смену."
+  },
+  {
+   "id": "cause_boss_0",
+   "kind": "event",
+   "post": "deputy",
+   "shift": null,
+   "order": null,
+   "speaker": {
+    "role": "Центурион",
+    "name": "Бравус"
+   },
+   "vtype": "peer",
+   "pressure": [
+    "boss",
+    "circ"
+   ],
+   "quote": null,
+   "requires": "edge:boss:0",
+   "source": [
+    "В"
+   ],
+   "ref": null,
+   "lines": [
+    "Акт проверки. Префект прибыл до срока. На пустом посту найдена ведомость караула.",
+    "Доклад Бравуса. В графе «кому» вместо имени заместителя стоит «по принадлежности». Список дежурных приложить."
+   ],
+   "setFlags": [
+    "fell_boss_0"
+   ],
+   "scale": "boss",
+   "edge": 0,
+   "authorNote": "Донесение и участники вымышлены. Событие идёт сразу после хода на краю. Пилат ненадолго вернулся с дороги. Если перевод отменён, он продолжает поездку и пишет из отъезда."
+  },
+  {
+   "id": "cause_boss_100",
+   "kind": "event",
+   "post": "deputy",
+   "shift": null,
+   "order": null,
+   "speaker": {
+    "role": "Центурион",
+    "name": "Бравус"
+   },
+   "vtype": "peer",
+   "pressure": [
+    "boss",
+    "circ"
+   ],
+   "quote": null,
+   "requires": "edge:boss:100",
+   "source": [
+    "В"
+   ],
+   "ref": null,
+   "lines": [
+    "Опись входящего. Поручение из Рима на имя заместителя лежит под целой печатью.",
+    "Бравус вписал его в конец описи, мелко. Представить Пилату список лиц, уже бывших у заместителя за распоряжениями."
+   ],
+   "setFlags": [
+    "fell_boss_100"
+   ],
+   "scale": "boss",
+   "edge": 100,
+   "authorNote": "Донесение и участники вымышлены. Событие идёт сразу после хода на краю."
+  },
+  {
+   "id": "cause_temple_0",
+   "kind": "event",
+   "post": "deputy",
+   "shift": null,
+   "order": null,
+   "speaker": {
+    "role": "Посланник Храма",
+    "name": "Авдий"
+   },
+   "vtype": "peer",
+   "pressure": [
+    "boss",
+    "circ"
+   ],
+   "quote": null,
+   "requires": "edge:temple:0",
+   "source": [
+    "В"
+   ],
+   "ref": null,
+   "lines": [
+    "К отправке кесарю. Жалоба Храма опечатана. Копия в архиве осталась без последнего листа.",
+    "Авдий подал свёрток через порог, не входя. Полный текст жалобы представить Пилату до отправки."
+   ],
+   "setFlags": [
+    "fell_temple_0"
+   ],
+   "scale": "temple",
+   "edge": 0,
+   "authorNote": "Донесение и участники вымышлены. Событие идёт сразу после хода на краю."
+  },
+  {
+   "id": "cause_temple_100",
+   "kind": "event",
+   "post": "deputy",
+   "shift": null,
+   "order": null,
+   "speaker": {
+    "role": "Посланник Храма",
+    "name": "Авдий"
+   },
+   "vtype": "peer",
+   "pressure": [
+    "boss",
+    "circ"
+   ],
+   "quote": null,
+   "requires": "edge:temple:100",
+   "source": [
+    "В"
+   ],
+   "ref": null,
+   "lines": [
+    "Письмо Храма. Прошения к префекту направлены через стол заместителя. Авдий трижды назвал его «досточтимым».",
+    "Авдию передать Пилату письмо и опись прошений. Последняя строка описи: «по доверию»."
+   ],
+   "setFlags": [
+    "fell_temple_100"
+   ],
+   "scale": "temple",
+   "edge": 100,
+   "authorNote": "Донесение и участники вымышлены. Событие идёт сразу после хода на краю."
+  },
+  {
+   "id": "cause_people_0",
+   "kind": "event",
+   "post": "deputy",
+   "shift": null,
+   "order": null,
+   "speaker": {
+    "role": "Писец",
+    "name": null
+   },
+   "vtype": "own",
+   "pressure": [
+    "boss",
+    "circ"
+   ],
+   "quote": null,
+   "requires": "edge:people:0",
+   "source": [
+    "В"
+   ],
+   "ref": null,
+   "lines": [
+    "Сводка к полудню. Лавки закрыты. У претория собрались торговцы и покупатели.",
+    "Писец приписал на полях: «Вас, господин, спрашивают по имени». Список жалоб приложить на обороте рыночной ведомости."
+   ],
+   "setFlags": [
+    "fell_people_0"
+   ],
+   "scale": "people",
+   "edge": 0,
+   "authorNote": "Донесение и участники вымышлены. Событие идёт сразу после хода на краю."
+  },
+  {
+   "id": "cause_people_100",
+   "kind": "event",
+   "post": "deputy",
+   "shift": null,
+   "order": null,
+   "speaker": {
+    "role": "Писец",
+    "name": null
+   },
+   "vtype": "own",
+   "pressure": [
+    "boss",
+    "circ"
+   ],
+   "quote": null,
+   "requires": "edge:people:100",
+   "source": [
+    "В"
+   ],
+   "ref": null,
+   "lines": [
+    "Донесение. У входа на рынок вывешен венок с именем заместителя и надписью «благодетель».",
+    "Писец приписал: «Венок тяжёлый». Представить Пилату копию надписи и список взносов."
+   ],
+   "setFlags": [
+    "fell_people_100"
+   ],
+   "scale": "people",
+   "edge": 100,
+   "authorNote": "Донесение и участники вымышлены. Событие идёт сразу после хода на краю."
+  },
+  {
+   "id": "cause_treasury_0",
+   "kind": "event",
+   "post": "deputy",
+   "shift": null,
+   "order": null,
+   "speaker": {
+    "role": "Казначей",
+    "name": "Нумерий"
+   },
+   "vtype": "peer",
+   "pressure": [
+    "boss",
+    "circ"
+   ],
+   "quote": null,
+   "requires": "edge:treasury:0",
+   "source": [
+    "В"
+   ],
+   "ref": null,
+   "lines": [
+    "Платёжная ведомость. Гарнизон пришёл за жалованьем. В счётной остались завязки от мешков.",
+    "Нумерий вписал над строкой сочувствие: «Как же так». Ведомость недостачи представить Пилату."
+   ],
+   "setFlags": [
+    "fell_treasury_0"
+   ],
+   "scale": "treasury",
+   "edge": 0,
+   "authorNote": "Донесение и участники вымышлены. Событие идёт сразу после хода на краю."
+  },
+  {
+   "id": "cause_treasury_100",
+   "kind": "event",
+   "post": "deputy",
+   "shift": null,
+   "order": null,
+   "speaker": {
+    "role": "Казначей",
+    "name": "Нумерий"
+   },
+   "vtype": "peer",
+   "pressure": [
+    "boss",
+    "circ"
+   ],
+   "quote": null,
+   "requires": "edge:treasury:100",
+   "source": [
+    "В"
+   ],
+   "ref": null,
+   "lines": [
+    "Акт ревизии. Найден излишек. Под последней строкой прихода оставлены пустые места для подписей.",
+    "Нумерий приложил записку: «Не радуйтесь заранее». Перечень неподписанных поступлений представить Пилату."
+   ],
+   "setFlags": [
+    "fell_treasury_100"
+   ],
+   "scale": "treasury",
+   "edge": 100,
+   "authorNote": "Донесение и участники вымышлены. Событие идёт сразу после хода на краю."
+  },
+  {
+   "id": "cause_lower_toll",
+   "kind": "event",
+   "post": "toll",
+   "shift": 3,
+   "order": null,
+   "speaker": {
+    "role": "Помощник-счётчик",
+    "name": null
+   },
+   "vtype": "own",
+   "pressure": [
+    "boss",
+    "circ"
+   ],
+   "quote": null,
+   "requires": "edge:any",
+   "source": [
+    "В"
+   ],
+   "ref": null,
+   "lines": [
+    "Требование откупщика. Книгу сборов и именную дощечку мытаря представить к сверке под одним ремнём.",
+    "Симеон перевязал их сам, узел вышел тугим. Лишнего он не сказал."
+   ],
+   "authorNote": "Вымысел. В прототипе край на нижней должности даёт эту сцену и строку в концовке."
+  },
+  {
+   "id": "cause_lower_gate",
+   "kind": "event",
+   "post": "gate",
+   "shift": 3,
+   "order": null,
+   "speaker": {
+    "role": "Стражник",
+    "name": null
+   },
+   "vtype": "own",
+   "pressure": [
+    "boss",
+    "circ"
+   ],
+   "quote": null,
+   "requires": "edge:any",
+   "source": [
+    "В"
+   ],
+   "ref": null,
+   "lines": [
+    "Требование штаба. Ключи сдать по описи.",
+    "Стражник Децим доложил: имя на кольце соскоблено. Чьё было имя, он не уточнил."
+   ],
+   "authorNote": "Вымысел. В прототипе край на нижней должности даёт эту сцену и строку в концовке."
+  },
+  {
+   "id": "cause_lower_temple",
+   "kind": "event",
+   "post": "temple",
+   "shift": 3,
+   "order": null,
+   "speaker": {
+    "role": "Переписчик",
+    "name": null
+   },
+   "vtype": "own",
+   "pressure": [
+    "boss",
+    "circ"
+   ],
+   "quote": null,
+   "requires": "edge:any",
+   "source": [
+    "В"
+   ],
+   "ref": null,
+   "lines": [
+    "Опись имущества. Канцелярией затребован список предметов у стола жалоб.",
+    "Скамья переписчика внесена отдельной строкой. Рядом мелом отчёркнуто, где сидел посредник."
+   ],
+   "authorNote": "Вымысел. В прототипе край на нижней должности даёт эту сцену и строку в концовке."
+  },
+  {
+   "id": "cause_lower_market",
+   "kind": "event",
+   "post": "market",
+   "shift": 3,
+   "order": null,
+   "speaker": {
+    "role": "Весовщик",
+    "name": null
+   },
+   "vtype": "own",
+   "pressure": [
+    "boss",
+    "circ"
+   ],
+   "quote": null,
+   "requires": "edge:any",
+   "source": [
+    "В"
+   ],
+   "ref": null,
+   "lines": [
+    "Распоряжение. Гири сверить, ящик опечатать. Личные вещи надзирателя изъять по отдельной описи.",
+    "Весовщик Руф выставил гири рядами сам. Корзину с рыбой в опись не внёс."
+   ],
+   "authorNote": "Вымысел. В прототипе край на нижней должности даёт эту сцену и строку в концовке."
+  },
+  {
+   "id": "crisis_aqueduct",
+   "kind": "event",
+   "post": "deputy",
+   "shift": 2,
+   "order": null,
+   "speaker": {
+    "role": "Писец",
+    "name": null
+   },
+   "vtype": "own",
+   "pressure": [
+    "boss",
+    "circ"
+   ],
+   "quote": null,
+   "requires": "shift_end:2 && !edge:crossed",
+   "source": [
+    "И",
+    "В"
+   ],
+   "ref": null,
+   "setFlags": [
+    "crisis"
+   ],
+   "notes": [
+    "Д48"
+   ],
+   "lines": [
+    "Донесение из Иерусалима. Собравшиеся требовали остановить стройку акведука. Собрание разогнано.",
+    "Распоряжение префекта. К свитку с требованиями приобщить имя ответственного. Писец уже заточил перо."
+   ],
+   "dispatch": {
+    "scale": "nearest_edge",
+    "distance": "min(value, 100 - value)",
+    "tieOrder": [
+     "boss",
+     "temple",
+     "people",
+     "treasury"
+    ],
+    "edge": "nearest",
+    "midpointEdge": 0,
+    "markFallFlag": false,
+    "patRequires": "crisis_pat:<scale>:<edge>",
+    "loophole": "scapegoat",
+    "requiresFreeAgent": true,
+    "usesGameLoopholeLimit": true,
+    "onLoopholeSuccess": "held",
+    "loopholeCard": "dep_hold_aqueduct_crisis",
+    "patId": "pat_<scale>_<edge>"
+   },
+   "authorNote": "Иосиф Флавий, «Иудейские древности» 18.60–62, сообщает о протесте из-за акведука и его разгоне. Игра оставляет разгон за кадром. Свиток, поиск виноватого и роль героя вымышлены. https://penelope.uchicago.edu/Josephus/ant-18.html"
+  },
+  {
+   "id": "pat_treasury_0",
+   "kind": "pat",
+   "post": "deputy",
+   "shift": null,
+   "order": null,
+   "speaker": {
+    "role": "Казначей",
+    "name": "Нумерий"
+   },
+   "vtype": "peer",
+   "pressure": [
+    "boss",
+    "circ",
+    "need"
+   ],
+   "quote": null,
+   "requires": "flag:fell_treasury_0 | crisis_pat:treasury:0",
+   "source": [
+    "В"
+   ],
+   "ref": null,
+   "text": "Друг мой… в книге пустая строка, гарнизон ждёт жалованья. У поставщика хлеба расписка с готовой подписью. Выручите.",
+   "variants": [
+    {
+     "when": "flag:crisis",
+     "text": "Друг мой, счёт акведука не сходится. Поставщик хлеба уже расписался. Впишете его в пустую строку, ведомость пойдёт."
+    }
+   ],
+   "ask": "Спишете на подрядчика — или подпишете сами?",
+   "left": {
+    "label": "Списать на подрядчика",
+    "effects": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "purse": 0,
+    "outcome": "Мою расписку — за недостачу? Хлеб съели, господин. Запомню, кто мне это записал.",
+    "setFlags": [
+     "pat_treasury_0_supplier"
+    ],
+    "notes": [
+     "Д40"
+    ],
+    "carry": {
+     "Казна": 10
+    },
+    "outcomeBy": "Поставщик хлеба",
+    "familyLine": {
+     "by": "Жена",
+     "text": "Расписку поставщика убрала в коробку с деньгами на жильё. Пусть лежит, раз он должен."
+    }
+   },
+   "right": {
+    "label": "Подписать самому",
+    "effects": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "purse": -16,
+    "outcome": "Подпись ваша, удержание в расчётном листе. Вы благородно, друг мой. Или глупо.",
+    "setFlags": [
+     "pat_treasury_0_signed"
+    ],
+    "notes": [
+     "Д40"
+    ],
+    "carry": {
+     "Казна": -10
+    },
+    "outcomeBy": "Казначей Нумерий",
+    "familyLine": {
+     "by": "Жена",
+     "text": "Удержанное вычли из денег хозяину. На ведомости твоя подпись, а Нумерий ещё и улыбался."
+    }
+   },
+   "scale": "treasury",
+   "edge": 0,
+   "transferTo": "toll",
+   "authorNote": "Вымысел по таблице §3.5. Оба ответа ведут к одному переводу. Поправка применяется после сброса шкал к 50.",
+   "beat": "order",
+   "prop": "платёжная книга",
+   "motive": {
+    "status": "равный",
+    "leverage": "недостача и подпись поставщика",
+    "register": "бухгалтерский счёт"
+   }
+  },
+  {
+   "id": "pat_treasury_100",
+   "kind": "pat",
+   "post": "deputy",
+   "shift": null,
+   "order": null,
+   "speaker": {
+    "role": "Казначей",
+    "name": "Нумерий"
+   },
+   "vtype": "peer",
+   "pressure": [
+    "boss",
+    "circ",
+    "need"
+   ],
+   "quote": null,
+   "requires": "flag:fell_treasury_100 | crisis_pat:treasury:100",
+   "source": [
+    "В"
+   ],
+   "ref": null,
+   "text": "Друг мой, излишек. Ревизор уже разлиновал лист для имён. Не приложим список — залог возьмут с вас, а не с меня.",
+   "variants": [
+    {
+     "when": "flag:crisis",
+     "text": "Друг мой, акведук. В книге имена дарителей. Ревизору нужен список либо один поручитель. Меня он, увы, не устроил."
+    }
+   ],
+   "ask": "Назовёте дарителей — или возьмёте залог на себя?",
+   "left": {
+    "label": "Назвать дарителей",
+    "effects": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "purse": 0,
+    "outcome": "Список подан. Теперь у каждого подношения есть хозяин. Вы практичны, друг мой.",
+    "setFlags": [
+     "pat_treasury_100_donors"
+    ],
+    "notes": [
+     "Д41"
+    ],
+    "carry": {
+     "Казна": 10
+    },
+    "outcomeBy": "Казначей Нумерий",
+    "familyLine": {
+     "by": "Сын",
+     "text": "Пап, в том списке сосед, который чинил мне сандалию. Его теперь вызовут?"
+    }
+   },
+   "right": {
+    "label": "Взять на себя",
+    "effects": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "purse": -14,
+    "outcome": "Журнал. Залог за поступления удержан из расчётных.",
+    "setFlags": [
+     "pat_treasury_100_assumed"
+    ],
+    "notes": [
+     "Д41"
+    ],
+    "carry": {
+     "Казна": -10
+    },
+    "familyLine": {
+     "by": "Жена",
+     "text": "Дорожные после удержания размениваю сама. Старую чашу повезём, новую не на что."
+    }
+   },
+   "scale": "treasury",
+   "edge": 100,
+   "transferTo": "toll",
+   "authorNote": "Вымысел по таблице §3.5. Оба ответа ведут к одному переводу. Поправка применяется после сброса шкал к 50.",
+   "beat": "order",
+   "prop": "лист взысканий",
+   "motive": {
+    "status": "равный",
+    "leverage": "назвать дарителей или дать личный залог",
+    "register": "бухгалтерский счёт"
+   }
+  },
+  {
+   "id": "pat_boss_0",
+   "kind": "pat",
+   "post": "deputy",
+   "shift": null,
+   "order": null,
+   "speaker": {
+    "role": "Префект",
+    "name": "Пилат"
+   },
+   "vtype": "up",
+   "pressure": [
+    "boss",
+    "circ",
+    "need"
+   ],
+   "quote": null,
+   "requires": "flag:fell_boss_0 | crisis_pat:boss:0",
+   "source": [
+    "В"
+   ],
+   "ref": null,
+   "text": "Я приехал раньше срока, а пост пуст. Вот твои приказы, вот табель Бравуса. Гонец уже в седле. Объясняйся.",
+   "variants": [
+    {
+     "when": "flag:crisis",
+     "text": "Протест из-за акведука разогнан, а у твоих людей пусто. Табель Бравуса и твои приказы лежат здесь. Гонец ждёт объяснений."
+    }
+   ],
+   "ask": "Подашь приказы — или укажешь на Бравуса?",
+   "left": {
+    "label": "Подать приказы",
+    "effects": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "purse": -15,
+    "outcome": "Приказы пойдут гонцом. Доставку вычтем с того, чья печать. Печать твоя, заместитель.",
+    "setFlags": [
+     "pat_boss_0_orders"
+    ],
+    "notes": [
+     "Д42"
+    ],
+    "carry": {
+     "Начальство": -10
+    },
+    "outcomeBy": "Префект Пилат",
+    "familyLine": {
+     "by": "Сын",
+     "text": "Пап, а зачем нам самим платить гонцу? Это же не наше письмо."
+    }
+   },
+   "right": {
+    "label": "Выдать Бравуса",
+    "effects": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "purse": 0,
+    "outcome": "Пустые посты теперь за мной? Запомню, заместитель. Бравус долги помнит.",
+    "setFlags": [
+     "pat_boss_0_bravus"
+    ],
+    "notes": [
+     "Д42"
+    ],
+    "carry": {
+     "Начальство": 10
+    },
+    "outcomeBy": "Центурион Бравус",
+    "familyLine": {
+     "by": "Жена",
+     "text": "Ведомость сложена вдвое, имя Бравуса снаружи. На новом месте он нас найдёт, ты же знаешь."
+    }
+   },
+   "scale": "boss",
+   "edge": 0,
+   "transferTo": "gate",
+   "authorNote": "Вымысел по таблице §3.5. Оба ответа ведут к одному переводу. Поправка применяется после сброса шкал к 50.",
+   "beat": "order",
+   "prop": "ведомость караула",
+   "motive": {
+    "status": "сверху",
+    "leverage": "объяснить пустые посты или обвинить Бравуса",
+    "register": "короткие команды, сухая ирония"
+   }
+  },
+  {
+   "id": "pat_boss_100",
+   "kind": "pat",
+   "post": "deputy",
+   "shift": null,
+   "order": null,
+   "speaker": {
+    "role": "Центурион",
+    "name": "Бравус"
+   },
+   "vtype": "peer",
+   "pressure": [
+    "boss",
+    "circ",
+    "need"
+   ],
+   "quote": null,
+   "requires": "flag:fell_boss_100 | crisis_pat:boss:100",
+   "source": [
+    "В"
+   ],
+   "ref": null,
+   "text": "Докладываю: Рим требует сверки караулов. Аванс на листе, заместитель. В черновике об ошибке уже стоит имя писаря.",
+   "variants": [
+    {
+     "when": "flag:crisis",
+     "text": "Докладываю: в день протеста Рим требует сверки караулов. Аванс лежит на черновике, а под ним имя писаря."
+    }
+   ],
+   "ask": "Вернёте поручение — или возьмёте аванс?",
+   "left": {
+    "label": "Вернуть Риму",
+    "effects": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "purse": 0,
+    "outcome": "Журнал. Римское поручение возвращено. Отказ внесён в послужной список.",
+    "setFlags": [
+     "pat_boss_100_declined"
+    ],
+    "notes": [
+     "Д43"
+    ],
+    "carry": {
+     "Начальство": -10
+    },
+    "familyLine": {
+     "by": "Мать жены",
+     "text": "Дощечку с римским адресом вынули из растопки. Рим всё равно нас найдёт, вот увидишь."
+    }
+   },
+   "right": {
+    "label": "Взять аванс",
+    "effects": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "purse": 20,
+    "outcome": "Аванс получили. А моё имя из черновика уже переписали набело. Благодарю, господин.",
+    "setFlags": [
+     "pat_boss_100_accepted"
+    ],
+    "notes": [
+     "Д43"
+    ],
+    "carry": {
+     "Начальство": 10
+    },
+    "outcomeBy": "Канцелярский писарь",
+    "familyLine": {
+     "by": "Жена",
+     "text": "Аванс отложила на лекаря. Под монетами лежит черновик с именем писаря. Вслух не читай."
+    }
+   },
+   "scale": "boss",
+   "edge": 100,
+   "transferTo": "gate",
+   "authorNote": "Вымысел по таблице §3.5. Оба ответа ведут к одному переводу. Поправка применяется после сброса шкал к 50.",
+   "beat": "order",
+   "prop": "римский аванс",
+   "motive": {
+    "status": "равный",
+    "leverage": "поручение из Рима с виной на писаре",
+    "register": "рапорт и короткие команды"
+   }
+  },
+  {
+   "id": "pat_temple_0",
+   "kind": "pat",
+   "post": "deputy",
+   "shift": null,
+   "order": null,
+   "speaker": {
+    "role": "Посланник Храма",
+    "name": "Авдий"
+   },
+   "vtype": "peer",
+   "pressure": [
+    "boss",
+    "circ",
+    "need"
+   ],
+   "quote": null,
+   "requires": "flag:fell_temple_0 | crisis_pat:temple:0",
+   "source": [
+    "В"
+   ],
+   "ref": null,
+   "text": "Позвольте представить жалобу кесарю. У меня копия вашего приказа об обыске. На полях оставлено место для объяснения.",
+   "variants": [
+    {
+     "when": "flag:crisis",
+     "text": "Позвольте представить жалобу на сверку храмовых счетов после протеста. При мне копия вашего приказа. Поля для объяснений оставлены."
+    }
+   ],
+   "ask": "Принесёте извинение — или оспорите жалобу?",
+   "left": {
+    "label": "Принести извинение",
+    "effects": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "purse": -12,
+    "outcome": "Позвольте приложить ваше извинение к жалобе. Посыльный возьмёт оба листа. Весьма разумно.",
+    "setFlags": [
+     "pat_temple_0_apology"
+    ],
+    "notes": [
+     "Д44"
+    ],
+    "carry": {
+     "Храм": 10
+    },
+    "outcomeBy": "Посланник Храма Авдий",
+    "familyLine": {
+     "by": "Жена",
+     "text": "Размен вытряхнули на стол. Посыльный обошёлся дороже самого письма."
+    }
+   },
+   "right": {
+    "label": "Оспорить жалобу",
+    "effects": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "purse": 0,
+    "outcome": "Сбор за ответ снят. Только в копии приказа вместо вашего имени теперь моё. Простите.",
+    "setFlags": [
+     "pat_temple_0_dismissed"
+    ],
+    "notes": [
+     "Д44"
+    ],
+    "carry": {
+     "Храм": -10
+    },
+    "outcomeBy": "Переписчик",
+    "familyLine": {
+     "by": "Сын",
+     "text": "Пап, а почему на отправленном листе вместо твоей подписи имя переписчика?"
+    }
+   },
+   "scale": "temple",
+   "edge": 0,
+   "transferTo": "temple",
+   "authorNote": "Вымысел по таблице §3.5. Оба ответа ведут к одному переводу. Поправка применяется после сброса шкал к 50.",
+   "beat": "order",
+   "prop": "копия приказа",
+   "motive": {
+    "status": "равный",
+    "leverage": "жалоба кесарю и плата за личное объяснение",
+    "register": "вежливые оговорки о полномочиях"
+   }
+  },
+  {
+   "id": "pat_temple_100",
+   "kind": "pat",
+   "post": "deputy",
+   "shift": null,
+   "order": null,
+   "speaker": {
+    "role": "Посланник Храма",
+    "name": "Авдий"
+   },
+   "vtype": "peer",
+   "pressure": [
+    "boss",
+    "circ",
+    "need"
+   ],
+   "quote": null,
+   "requires": "flag:fell_temple_100 | crisis_pat:temple:100",
+   "source": [
+    "В"
+   ],
+   "ref": null,
+   "text": "Позвольте показать список Пилата. В нём первым стоит переписчик. У него же ключи и листы с вашими поручениями.",
+   "variants": [
+    {
+     "when": "flag:crisis",
+     "text": "Позвольте показать список согласований по акведуку. Отмечен один переписчик. Подлинники поручений с вашей печатью остались у меня."
+    }
+   ],
+   "ask": "Отречётесь от связей — или подтвердите поручения?",
+   "left": {
+    "label": "Отречься от связей",
+    "effects": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "purse": 0,
+    "outcome": "Ключи сдал, как велели. Листы с вашими поручениями теперь будто мои. Простите.",
+    "setFlags": [
+     "pat_temple_100_disowned"
+    ],
+    "notes": [
+     "Д45"
+    ],
+    "carry": {
+     "Храм": -10
+    },
+    "outcomeBy": "Переписчик",
+    "familyLine": {
+     "by": "Сын",
+     "text": "Пап, а где связка ключей? Раньше за ней приходил переписчик."
+    }
+   },
+   "right": {
+    "label": "Подтвердить поручения",
+    "effects": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "purse": -16,
+    "outcome": "Позвольте взять подписанные листы. Дорожные выдадут, когда сверят. Вы достойно держитесь.",
+    "setFlags": [
+     "pat_temple_100_defended"
+    ],
+    "notes": [
+     "Д45"
+    ],
+    "carry": {
+     "Храм": 10
+    },
+    "outcomeBy": "Посланник Храма Авдий",
+    "familyLine": {
+     "by": "Жена",
+     "text": "Копию придавила чашей, чтоб не гнулась. До отъезда расправим края."
+    }
+   },
+   "scale": "temple",
+   "edge": 100,
+   "transferTo": "temple",
+   "authorNote": "Вымысел по таблице §3.5. Оба ответа ведут к одному переводу. Поправка применяется после сброса шкал к 50.",
+   "beat": "order",
+   "prop": "лист согласований",
+   "motive": {
+    "status": "равный",
+    "leverage": "снять с себя ответственность или сохранить поручения",
+    "register": "вежливые оговорки о полномочиях"
+   }
+  },
+  {
+   "id": "pat_people_0",
+   "kind": "pat",
+   "post": "deputy",
+   "shift": null,
+   "order": null,
+   "speaker": {
+    "role": "Писец",
+    "name": null
+   },
+   "vtype": "own",
+   "pressure": [
+    "boss",
+    "circ",
+    "need"
+   ],
+   "quote": null,
+   "requires": "flag:fell_people_0 | crisis_pat:people:0",
+   "source": [
+    "В"
+   ],
+   "ref": null,
+   "text": "Слыхали? Лавки задвинули ставни, у ступеней ждут ответа. Караул просит зачинщиков, а у меня только имена хозяев лавок.",
+   "variants": [
+    {
+     "when": "flag:crisis",
+     "text": "Слыхали? У ступеней ждут ответа по акведуку, караул запросил зачинщиков. Я переписал из рыночной книги хозяев закрытых лавок."
+    }
+   ],
+   "ask": "Выйдете к людям — или выставите караул?",
+   "left": {
+    "label": "Выйти к людям",
+    "effects": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "purse": -16,
+    "outcome": "Жалобы приняли, копии за ваш счёт. Голоса с площади я в смету, господин, не вносил.",
+    "setFlags": [
+     "pat_people_0_heard"
+    ],
+    "notes": [
+     "Д46"
+    ],
+    "carry": {
+     "Народ": 10
+    },
+    "outcomeBy": "Писец",
+    "familyLine": {
+     "by": "Жена",
+     "text": "Жалобы разглаживаю за ужином. На листе белые следы от пальцев хлебника."
+    }
+   },
+   "right": {
+    "label": "Поставить солдат",
+    "effects": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "purse": 0,
+    "outcome": "Солдаты у ступеней, а мою лавку записали в зачинщики. Вместе с замком, господин.",
+    "setFlags": [
+     "pat_people_0_soldiers"
+    ],
+    "notes": [
+     "Д46"
+    ],
+    "carry": {
+     "Народ": -10
+    },
+    "outcomeBy": "Хозяин лавки",
+    "familyLine": {
+     "by": "Сын",
+     "text": "Пап, я ходил за хлебом. Лавка под замком, корзину принёс пустую."
+    }
+   },
+   "scale": "people",
+   "edge": 0,
+   "transferTo": "market",
+   "authorNote": "Вымысел по таблице §3.5. Оба ответа ведут к одному переводу. Поправка применяется после сброса шкал к 50.",
+   "beat": "plea",
+   "prop": "список лавок",
+   "motive": {
+    "status": "свой",
+    "leverage": "выйти к собравшимся или отдать данные караулу",
+    "register": "сухая канцелярская шутка"
+   }
+  },
+  {
+   "id": "pat_people_100",
+   "kind": "pat",
+   "post": "deputy",
+   "shift": null,
+   "order": null,
+   "speaker": {
+    "role": "Писец",
+    "name": null
+   },
+   "vtype": "own",
+   "pressure": [
+    "boss",
+    "circ",
+    "need"
+   ],
+   "quote": null,
+   "requires": "flag:fell_people_100 | crisis_pat:people:100",
+   "source": [
+    "В"
+   ],
+   "ref": null,
+   "text": "Слыхали? Венок и кошель от рынка я записал. Старшина просил второй список, на случай отказа. Второй вышел длиннее.",
+   "variants": [
+    {
+     "when": "flag:crisis",
+     "text": "Слыхали? После жалобы на акведук старшина собрал венок и кошель. Мне сдал список тех, с кого взнос пришлось требовать."
+    }
+   ],
+   "ask": "Примете почести — или откажетесь на площади?",
+   "left": {
+    "label": "Принять почести",
+    "effects": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "purse": 16,
+    "outcome": "Венок принят. Старшина теперь просит список тех, кто не скинулся. Я, конечно, составлю.",
+    "setFlags": [
+     "pat_people_100_honors"
+    ],
+    "notes": [
+     "Д47"
+    ],
+    "carry": {
+     "Народ": 10
+    },
+    "outcomeBy": "Писец",
+    "familyLine": {
+     "by": "Жена",
+     "text": "Венок снимала с крючка. Под ним записка с именами лавочников, которые не скинулись."
+    }
+   },
+   "right": {
+    "label": "Отказаться публично",
+    "effects": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "purse": -10,
+    "outcome": "Взносы вернули. Гонцу на обратной дороге платить вам. Неловко вышло, господин.",
+    "setFlags": [
+     "pat_people_100_refused"
+    ],
+    "notes": [
+     "Д47"
+    ],
+    "carry": {
+     "Народ": -10
+    },
+    "outcomeBy": "Рыночный старшина",
+    "familyLine": {
+     "by": "Жена",
+     "text": "Последнюю крупную монету разменяла на масло. Медь за доставку венка уже отдана."
+    }
+   },
+   "scale": "people",
+   "edge": 100,
+   "transferTo": "market",
+   "authorNote": "Вымысел по таблице §3.5. Оба ответа ведут к одному переводу. Поправка применяется после сброса шкал к 50.",
+   "beat": "deal",
+   "prop": "венок и кошель",
+   "motive": {
+    "status": "свой",
+    "leverage": "дар с принудительными взносами",
+    "register": "сухая канцелярская шутка"
+   }
+  },
+  {
+   "id": "transfer_toll",
+   "kind": "transfer",
+   "post": "toll",
+   "shift": null,
+   "order": null,
+   "speaker": {
+    "role": "Канцелярия префекта",
+    "name": null
+   },
+   "vtype": "up",
+   "pressure": [
+    "boss",
+    "need"
+   ],
+   "quote": null,
+   "requires": "transfer:toll",
+   "source": [
+    "В"
+   ],
+   "ref": null,
+   "lines": [
+    "Приказ. Назначить мытарём на заставу у иорданской переправы под Иерихоном.",
+    "Печать заместителя передать Нумерию. Книгу сборов принять по описи, расход на переезд за счёт назначаемого."
+   ],
+   "fromPost": "deputy",
+   "scale": "treasury",
+   "cutscene": "cutscene_transfer",
+   "bindings": {
+    "newBoss": "Откупщик Квинт",
+    "place": "Застава у иорданской переправы под Иерихоном",
+    "seal": "Печать заместителя префекта",
+    "successor": "Нумерий",
+    "bossReply": "Книга твоя, мытарь. Мешок без бирки — твой убыток. Остальное считаю я.",
+    "successorReply": "Расписывайтесь, друг мой. Двадцать лет ждал — нет-нет, я не злорадствую."
+   },
+   "authorNote": "Вымысел. Цена переезда списывается один раз в ведомости дома 2 после расчёта за отработанный месяц. Поле bindings.successorReply (реплика преемника) нужно кадру 1 катсцены перевода.",
+   "purse": -20
+  },
+  {
+   "id": "transfer_gate",
+   "kind": "transfer",
+   "post": "gate",
+   "shift": null,
+   "order": null,
+   "speaker": {
+    "role": "Канцелярия префекта",
+    "name": null
+   },
+   "vtype": "up",
+   "pressure": [
+    "boss",
+    "need"
+   ],
+   "quote": null,
+   "requires": "transfer:gate",
+   "source": [
+    "В"
+   ],
+   "ref": null,
+   "lines": [
+    "Приказ. Назначить начальником караула у Овечьих ворот в Иерусалиме.",
+    "Печать заместителя передать Бравусу. Ключи и список постов принять по описи."
+   ],
+   "fromPost": "deputy",
+   "scale": "boss",
+   "cutscene": "cutscene_transfer",
+   "bindings": {
+    "newBoss": "Трибун Луций",
+    "place": "Овечьи ворота Иерусалима",
+    "seal": "Печать заместителя префекта",
+    "successor": "Бравус",
+    "bossReply": "Ключи твои. Посты сверить до смены. Пустая створка — на тебе.",
+    "successorReply": "Докладываю: печать принял. Бывший заместитель, подпись вот здесь."
+   },
+   "authorNote": "Вымысел. Цена переезда списывается один раз в ведомости дома 2 после расчёта за отработанный месяц. Поле bindings.successorReply (реплика преемника) нужно кадру 1 катсцены перевода.",
+   "purse": -20
+  },
+  {
+   "id": "transfer_temple",
+   "kind": "transfer",
+   "post": "temple",
+   "shift": null,
+   "order": null,
+   "speaker": {
+    "role": "Канцелярия префекта",
+    "name": null
+   },
+   "vtype": "up",
+   "pressure": [
+    "boss",
+    "need"
+   ],
+   "quote": null,
+   "requires": "transfer:temple",
+   "source": [
+    "В"
+   ],
+   "ref": null,
+   "lines": [
+    "Приказ. Назначить посредником префекта при Храме. Стол для жалоб предоставить у двора язычников.",
+    "Печать заместителя передать Северу, прибывшему из Рима."
+   ],
+   "fromPost": "deputy",
+   "scale": "temple",
+   "cutscene": "cutscene_transfer",
+   "bindings": {
+    "newBoss": "Заместитель префекта Север",
+    "place": "Стол у двора язычников, Иерусалим",
+    "seal": "Печать заместителя префекта",
+    "successor": "Север",
+    "bossReply": "Стол твой, посредник. Рим считает подписи. Лишних листов ко мне не присылай.",
+    "successorReply": "Подпись сюда. В Риме эта церемония занимает вдвое меньше времени."
+   },
+   "authorNote": "Вымысел. Цена переезда списывается один раз в ведомости дома 2 после расчёта за отработанный месяц. Поле bindings.successorReply (реплика преемника) нужно кадру 1 катсцены перевода.",
+   "purse": -20
+  },
+  {
+   "id": "transfer_market",
+   "kind": "transfer",
+   "post": "market",
+   "shift": null,
+   "order": null,
+   "speaker": {
+    "role": "Канцелярия префекта",
+    "name": null
+   },
+   "vtype": "up",
+   "pressure": [
+    "boss",
+    "need"
+   ],
+   "quote": null,
+   "requires": "transfer:market",
+   "source": [
+    "В"
+   ],
+   "ref": null,
+   "lines": [
+    "Приказ. Назначить надзирателем рынка в Кесарии. Гири и книгу проверок принять по описи.",
+    "Печать заместителя передать Писцу. В листе приёма указано имя Сабин."
+   ],
+   "fromPost": "deputy",
+   "scale": "people",
+   "cutscene": "cutscene_transfer",
+   "bindings": {
+    "newBoss": "Заместитель префекта Сабин",
+    "place": "Стол весов и мер, рынок Кесарии",
+    "seal": "Печать заместителя префекта",
+    "successor": "Сабин",
+    "bossReply": "Гири по описи, надзиратель. Теперь меня зовут по имени — Сабин. Пропуск на мою кухню держи отдельно.",
+    "successorReply": "Подпись сюда, бывший начальник. Перо возьми своё, мои я всегда носил с собой."
+   },
+   "authorNote": "Вымысел. Цена переезда списывается один раз в ведомости дома 2 после расчёта за отработанный месяц. Поле bindings.successorReply (реплика преемника) нужно кадру 1 катсцены перевода.",
+   "purse": -20
+  },
+  {
+   "id": "cutscene_transfer",
+   "kind": "cutscene",
+   "post": null,
+   "shift": null,
+   "order": null,
+   "speaker": {
+    "role": "Канцелярия префекта",
+    "name": null
+   },
+   "vtype": null,
+   "pressure": [
+    "boss",
+    "need"
+   ],
+   "quote": null,
+   "requires": "transfer:any",
+   "source": [
+    "В"
+   ],
+   "ref": null,
+   "lines": [
+    "Печать заместителя сдана. Ключи и описи переданы преемнику."
+   ],
+   "panels": [
+    {
+     "by": "{successor}",
+     "caption": "{successorReply}",
+     "shows": "{successor} принимает печать. В описи открыта строка «{seal}»."
+    },
+    {
+     "by": null,
+     "caption": "{place}. На столе уже лежит ведомость приёма, чернила в ней свежие.",
+     "shows": "{place}. Новое рабочее место: чужой стол, чужая чернильница."
+    },
+    {
+     "by": "{newBoss}",
+     "caption": "{bossReply}",
+     "shows": "{newBoss} у ведомости приёма."
+    },
+    {
+     "by": "Жена и Ноа",
+     "caption": "Опять сундуки? — А там будет море?",
+     "shows": "Порог дома. Жена с узлом в руках, Ноа, ей пять лет, держит рисунок с красным парусом."
+    }
+   ],
+   "authorNote": "Героя в кадре нет, голос героя убран. Из приказа подставляются печать, преемник, место, реплики преемника и нового начальника. Кадр 4: говорят жена и Ноа, пять лет."
+  }
+ ]
+}

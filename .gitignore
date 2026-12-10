@@ -8,3 +8,25 @@ desktop.ini
 dist/
 work/**/*_before_*
 *.bak
+# Бэкапы и временное (добавлено при переносе с компьютера 2026-12-10)
+*_before_*
+*backup*/
+*_backup.*
+*.log
+~$*
+.claude/settings.local.json
+app/.claude/settings.local.json
+# Крупные рабочие картинки и сырьё — остаются только на компьютере
+app/work/**/*.png
+app/work/**/*.jpg
+app/work/**/*.webp
+!app/work/thumb.png
+app/formats/research/journey/panorama/
+app/formats/research/journey/panorama4/
+app/genealogy/src/
+app/genealogy/sil/*.png
+app/genealogy/work/logs/
+graphify-out/
+app/index-old.html
+app/core/app.js
+app/core/app.css

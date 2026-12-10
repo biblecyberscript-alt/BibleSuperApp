@@ -1,0 +1,17 @@
+{
+  "_": "Правки Claude к данным Theographic по замечаниям Codex (work/notok.txt). drop — не люди (места, книги, титулы, группы); gender — исправление пола по Синодальному тексту.",
+  "drop": {
+    "rec98WOT9zocV0PkW": "Кархемис — город (2 Пар 35:20)",
+    "recyAXuMyBe8L55mI": "денница — нарицательное (Ис 14:12)",
+    "recxB8FtMdaueYjn6": "книга Праведного — не человек",
+    "recwn3F2U61PiQw5r": "начальник магов — должность",
+    "rec3iRWB27aVPkms8": "начальник евнухов — должность",
+    "recErRklcg3K4ajuB": "Реха — селение (1 Пар 4:12)",
+    "recmdH8p9mlRe4L3q": "Сеная — селение (Езд 2:35)",
+    "receNgv2RKDjBdYVz": "сыновья Яшена — группа",
+    "rec8IKQBXtzvfoVIp": "рефаим из Гефа — род, не человек"
+  },
+  "gender": {
+    "recgTlJx28QdBDEsl": "m"
+  }
+}

@@ -1,0 +1,33 @@
+// Слепок выдачи Путеводителя для вёрстки: node work/dump_guide.mjs > work/guide_dump.json
+import {readFileSync, readdirSync} from 'node:fs';
+import vm from 'node:vm';
+const root = new URL('../', import.meta.url);
+const source = p => readFileSync(new URL(p, root), 'utf8');
+const scripts = ['data/john-v1.js', 'data/entities-v3.js', 'core/sdk.js', ...readdirSync(new URL('formats/', root), {withFileTypes: true})
+  .filter(e => e.isDirectory()).map(e => 'formats/' + e.name + '/index.js').sort()];
+const m = new Map(), window = {localStorage: {getItem: k => m.get(k) || null, setItem: (k, v) => m.set(k, v)}, console};
+const ctx = vm.createContext({window, Date});
+for (const f of scripts) vm.runInContext(source(f), ctx, {filename: f});
+const b = window.BSA, R = 'bsa.research', J = x => JSON.parse(JSON.stringify(x));
+const z = (name, c) => J(b.zone(name, c)).filter(r => r.formatId === R);
+const out = {};
+out.banners0 = z('home.banners'); out.tiles0 = z('home.tiles');
+out.onboard = z('pages', {page: 'scene', scene: 'onboard'})[0];
+b.command(R, 'onboard', {answers: {read: 'new', like: 'who', time: 'short'}});
+out.banners1 = z('home.banners');
+out.plan0 = z('pages', {})[0];
+['JHN.1', 'JHN.2', 'JHN.3'].forEach(c => b.progress.markRead(c));
+const c4 = {chapterId: 'JHN.4', mode: 'step', stepId: (out.plan0.next && out.plan0.next.params && out.plan0.next.params.stepId) || undefined};
+out.planAfter3 = z('pages', {})[0];
+const nx = out.planAfter3.next; out.nextParams = nx;
+const c = {chapterId: 'JHN.4', mode: 'step', stepId: nx && nx.params && nx.params.stepId};
+out.inline4 = z('reader.inline', c); out.gutter4 = z('reader.gutter', c); out.footer4 = z('chapter.footer', c);
+out.inline4read = z('reader.inline', {chapterId: 'JHN.7', mode: 'read'});
+out.footer7 = z('chapter.footer', {chapterId: 'JHN.7', mode: 'read'});
+out.truth = z('pages', {page: 'scene', scene: 'truth', truthId: (out.planAfter3.pendingTruths || [])[0]})[0];
+out.chron = z('pages', {page: 'chronicle'})[0];
+out.finale = z('pages', {page: 'scene', scene: 'finale'})[0];
+out.after = z('pages', {page: 'scene', scene: 'after'})[0];
+out.churches = z('pages', {page: 'churches', query: 'Москва'})[0];
+out.settings = z('settings');
+console.log(JSON.stringify(out, null, 1));

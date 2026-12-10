@@ -1,0 +1,2044 @@
+{
+ "people": {
+  "aaron": {
+   "id": "aaron",
+   "ru": "Аарон",
+   "role": "Первосвященник и брат Моисея",
+   "tags": [
+    "Исход и странствия",
+    "Первосвященник"
+   ],
+   "about": "Брат Моисея и первосвященник, поставленный на служение Израилю."
+  },
+  "anna-prophetess": {
+   "id": "anna-prophetess",
+   "ru": "Анна-пророчица",
+   "role": "Служила при храме",
+   "tags": [
+    "Время Евангелий",
+    "Пророк",
+    "Вдова"
+   ],
+   "about": "Пророчица и вдова, говорившая о Младенце Иисусе ожидавшим избавления."
+  },
+  "joseph-husband-mary": {
+   "id": "joseph-husband-mary",
+   "ru": "Иосиф из Назарета",
+   "role": "Назван отцом Иисуса",
+   "tags": [
+    "Время Евангелий",
+    "Плотник"
+   ],
+   "about": "Муж Марии, принявший её и Младенца Иисуса под свою заботу."
+  },
+  "abihu": {
+   "id": "abihu",
+   "ru": "Авиуд",
+   "role": "Сын Аарона, священник",
+   "tags": [
+    "Исход и странствия",
+    "Священник"
+   ],
+   "about": "Сын Аарона, призванный к священническому служению."
+  },
+  "joshua": {
+   "id": "joshua",
+   "ru": "Иисус Навин",
+   "role": "Преемник Моисея",
+   "tags": [
+    "Исход и странствия",
+    "Вождь Израиля",
+    "Военачальник"
+   ],
+   "about": "Помощник и преемник Моисея, возглавивший Израиль при входе в обещанную землю."
+  },
+  "matthew-apostle": {
+   "id": "matthew-apostle",
+   "ru": "Матфей",
+   "role": "Мытарь и апостол",
+   "tags": [
+    "Время Евангелий",
+    "Мытарь",
+    "Апостол"
+   ],
+   "about": "Мытарь, которого Иисус призвал в число Двенадцати."
+  },
+  "herod-agrippa-i": {
+   "id": "herod-agrippa-i",
+   "ru": "Ирод Агриппа I",
+   "role": "Царь Иудеи",
+   "tags": [
+    "Ранняя Церковь",
+    "Царь"
+   ],
+   "about": "Царь Ирод, при котором был казнён Иаков Зеведеев и заключён Пётр."
+  },
+  "zipporah": {
+   "id": "zipporah",
+   "ru": "Сепфора",
+   "role": "Жена Моисея",
+   "tags": [
+    "Исход и странствия"
+   ],
+   "about": "Жена Моисея и мать его сыновей Гирсама и Елиезера."
+  },
+  "abiram": {
+   "id": "abiram",
+   "ru": "Авирон",
+   "role": "Участник выступления против Моисея",
+   "tags": [
+    "Исход и странствия"
+   ],
+   "about": "Один из тех, кто выступил против Моисея во время странствий Израиля."
+  },
+  "hur": {
+   "id": "hur",
+   "ru": "Ор",
+   "role": "Поддержал Моисея на холме",
+   "tags": [
+    "Исход и странствия"
+   ],
+   "about": "Соратник Моисея и Аарона во время странствий Израиля."
+  },
+  "philip-evangelist": {
+   "id": "philip-evangelist",
+   "ru": "Филипп-благовестник",
+   "role": "Один из семи служителей",
+   "tags": [
+    "Ранняя Церковь",
+    "Благовестник",
+    "Один из семи"
+   ],
+   "about": "Благовестник и один из семи, избранных для служения общине."
+  },
+  "pharaoh-exodus": {
+   "id": "pharaoh-exodus",
+   "ru": "Фараон Исхода",
+   "role": "Царь Египта при Исходе",
+   "tags": [
+    "Исход и странствия",
+    "Фараон",
+    "Древний Египет"
+   ],
+   "about": "Царь Египта, противившийся освобождению Израиля."
+  },
+  "zebedee-wife": {
+   "id": "zebedee-wife",
+   "ru": "Мать сыновей Зеведея",
+   "role": "Упомянута у Матфея",
+   "tags": [
+    "Время Евангелий",
+    "Свидетель у креста"
+   ],
+   "about": "Мать сыновей Зеведея, обращавшаяся к Иисусу с просьбой о сыновьях."
+  },
+  "moses": {
+   "id": "moses",
+   "ru": "Моисей",
+   "role": "Законодатель",
+   "tags": [
+    "Исход и странствия",
+    "Пророк",
+    "Законодатель",
+    "Вождь Израиля",
+    "Пастух",
+    "Древний Египет"
+   ],
+   "about": "Пророк, через которого Бог вывел Израиль из Египта и дал ему Закон."
+  },
+  "simeon-temple": {
+   "id": "simeon-temple",
+   "ru": "Симеон",
+   "role": "Праведник из Иерусалима",
+   "tags": [
+    "Время Евангелий",
+    "Праведник"
+   ],
+   "about": "Праведник, принявший Младенца Иисуса в храме и благословивший Бога."
+  },
+  "simon-zealot": {
+   "id": "simon-zealot",
+   "ru": "Симон Зилот",
+   "role": "Апостол",
+   "tags": [
+    "Время Евангелий",
+    "Апостол"
+   ],
+   "about": "Один из Двенадцати апостолов, названный Зилотом."
+  },
+  "zebedee": {
+   "id": "zebedee",
+   "ru": "Зеведей",
+   "role": "Отец Иакова и Иоанна",
+   "tags": [
+    "Время Евангелий",
+    "Рыбак"
+   ],
+   "about": "Рыбак, отец призванных Иисусом братьев Иакова и Иоанна."
+  },
+  "ithamar": {
+   "id": "ithamar",
+   "ru": "Ифамар",
+   "role": "Сын Аарона, священник",
+   "tags": [
+    "Исход и странствия",
+    "Священник"
+   ],
+   "about": "Сын Аарона, священник и распорядитель работ при скинии."
+  },
+  "amram": {
+   "id": "amram",
+   "ru": "Амрам",
+   "role": "Отец Моисея, Аарона и Мариам",
+   "tags": [
+    "Исход и странствия",
+    "Левит"
+   ],
+   "about": "Отец Моисея, Аарона и Мариам, из рода Левия."
+  },
+  "susanna": {
+   "id": "susanna",
+   "ru": "Сусанна",
+   "role": "Последовательница Иисуса",
+   "tags": [
+    "Время Евангелий",
+    "Поддерживала служение Иисуса"
+   ],
+   "about": "Одна из женщин, помогавших Иисусу и ученикам своим имуществом."
+  },
+  "dathan": {
+   "id": "dathan",
+   "ru": "Дафан",
+   "role": "Участник выступления против Моисея",
+   "tags": [
+    "Исход и странствия"
+   ],
+   "about": "Один из тех, кто выступил против Моисея во время странствий Израиля."
+  },
+  "gershom-moses": {
+   "id": "gershom-moses",
+   "ru": "Гирсам",
+   "role": "Сын Моисея",
+   "tags": [
+    "Исход и странствия"
+   ],
+   "about": "Сын Моисея и Сепфоры, родившийся во время пребывания Моисея в Мадиаме."
+  },
+  "eleazar-aaron": {
+   "id": "eleazar-aaron",
+   "ru": "Елеазар",
+   "role": "Сын Аарона, священник",
+   "tags": [
+    "Исход и странствия",
+    "Первосвященник"
+   ],
+   "about": "Сын Аарона, принявший от него первосвященническое служение."
+  },
+  "elijah": {
+   "id": "elijah",
+   "ru": "Илия",
+   "role": "Пророк",
+   "tags": [
+    "Эпоха царей",
+    "Пророк",
+    "Северное царство Израиля"
+   ],
+   "about": "Пророк, призывавший Израиль обратиться к Господу во дни Ахава."
+  },
+  "clopas": {
+   "id": "clopas",
+   "ru": "Клеопа",
+   "role": "Упомянут по имени Марии",
+   "tags": [
+    "Время Евангелий"
+   ],
+   "about": "Упомянут в связи с именем Марии Клеоповой в рассказе о распятии."
+  },
+  "bartholomew": {
+   "id": "bartholomew",
+   "ru": "Варфоломей",
+   "role": "Апостол",
+   "tags": [
+    "Время Евангелий",
+    "Апостол"
+   ],
+   "about": "Один из Двенадцати апостолов, названный в евангельских списках."
+  },
+  "mary-mother-jesus": {
+   "id": "mary-mother-jesus",
+   "ru": "Мария, мать Иисуса",
+   "role": "Мать Иисуса",
+   "tags": [
+    "Время Евангелий",
+    "Мать Иисуса Христа",
+    "Свидетель у креста"
+   ],
+   "about": "Матерь Иисуса Христа, принявшая благую весть о Его рождении."
+  },
+  "salome-follower": {
+   "id": "salome-follower",
+   "ru": "Саломия",
+   "role": "Последовательница Иисуса",
+   "tags": [
+    "Время Евангелий",
+    "Свидетель у креста"
+   ],
+   "about": "Последовательница Иисуса, бывшая у креста и пришедшая к Его гробнице."
+  },
+  "jochebed": {
+   "id": "jochebed",
+   "ru": "Иохаведа",
+   "role": "Мать Моисея, Аарона и Мариам",
+   "tags": [
+    "Исход и странствия"
+   ],
+   "about": "Мать Моисея, Аарона и Мариам, названная дочерью Левия."
+  },
+  "pontius-pilate": {
+   "id": "pontius-pilate",
+   "ru": "Понтий Пилат",
+   "role": "Римский наместник",
+   "tags": [
+    "Время Евангелий",
+    "Наместник"
+   ],
+   "about": "Римский наместник Иудеи, при котором Иисус был осуждён на распятие."
+  },
+  "herod-antipas": {
+   "id": "herod-antipas",
+   "ru": "Ирод Антипа",
+   "role": "Правитель Галилеи",
+   "tags": [
+    "Время Евангелий",
+    "Четвертовластник"
+   ],
+   "about": "Четвертовластник Галилеи, при котором Иоанна Крестителя заключили в темницу и казнили."
+  },
+  "nadab": {
+   "id": "nadab",
+   "ru": "Надав",
+   "role": "Сын Аарона, священник",
+   "tags": [
+    "Исход и странствия",
+    "Священник"
+   ],
+   "about": "Сын Аарона, призванный к священническому служению."
+  },
+  "korah": {
+   "id": "korah",
+   "ru": "Корей",
+   "role": "Левит, двоюродный брат Моисея",
+   "tags": [
+    "Исход и странствия",
+    "Левит"
+   ],
+   "about": "Левит из рода Каафа, выступивший против Моисея и Аарона."
+  },
+  "joseph-arimathea": {
+   "id": "joseph-arimathea",
+   "ru": "Иосиф из Аримафеи",
+   "role": "Ученик Иисуса",
+   "tags": [
+    "Время Евангелий",
+    "Ученик Иисуса",
+    "Член совета",
+    "Праведник"
+   ],
+   "about": "Ученик Иисуса и член совета, участвовавший в погребении Господа."
+  },
+  "james-zebedee": {
+   "id": "james-zebedee",
+   "ru": "Иаков Зеведеев",
+   "role": "Апостол, сын Зеведея",
+   "tags": [
+    "Время Евангелий",
+    "Апостол",
+    "Рыбак"
+   ],
+   "about": "Один из Двенадцати. Сын Зеведея и брат Иоанна."
+  },
+  "jethro": {
+   "id": "jethro",
+   "ru": "Иофор",
+   "role": "Священник Мадиамский",
+   "tags": [
+    "Исход и странствия",
+    "Священник"
+   ],
+   "about": "Мадиамский священник и тесть Моисея, давший ему совет о суде над народом."
+  },
+  "elizabeth": {
+   "id": "elizabeth",
+   "ru": "Елисавета",
+   "role": "Мать Иоанна Крестителя",
+   "tags": [
+    "Время Евангелий",
+    "Праведник"
+   ],
+   "about": "Праведница, мать Иоанна Крестителя и родственница Марии."
+  },
+  "barabbas": {
+   "id": "barabbas",
+   "ru": "Варавва",
+   "role": "Заключённый",
+   "tags": [
+    "Время Евангелий",
+    "Заключённый"
+   ],
+   "about": "Заключённый, которого Пилат отпустил вместо Иисуса."
+  },
+  "mary-clopas": {
+   "id": "mary-clopas",
+   "ru": "Мария Клеопова",
+   "role": "Свидетельница у креста",
+   "tags": [
+    "Время Евангелий",
+    "Свидетель у креста"
+   ],
+   "about": "Одна из женщин, которых Иоанн называет у креста Иисуса."
+  },
+  "gabriel": {
+   "id": "gabriel",
+   "ru": "Гавриил",
+   "role": "Небесный вестник",
+   "tags": [
+    "Время Евангелий",
+    "Ангел"
+   ],
+   "about": "Ангел, возвестивший Захарии рождение Иоанна, а Марии — рождение Иисуса."
+  },
+  "james-alphaeus": {
+   "id": "james-alphaeus",
+   "ru": "Иаков Алфеев",
+   "role": "Апостол",
+   "tags": [
+    "Время Евангелий",
+    "Апостол"
+   ],
+   "about": "Один из Двенадцати апостолов, названный сыном Алфея."
+  },
+  "mary-magdalene": {
+   "id": "mary-magdalene",
+   "ru": "Мария Магдалина",
+   "role": "Ученица и свидетельница",
+   "tags": [
+    "Время Евангелий",
+    "Свидетель Воскресшего",
+    "Поддерживала служение Иисуса",
+    "Свидетель у креста"
+   ],
+   "about": "Последовательница Иисуса. Увидела Воскресшего и сообщила об этом ученикам."
+  },
+  "eliezer-moses": {
+   "id": "eliezer-moses",
+   "ru": "Елиезер",
+   "role": "Сын Моисея",
+   "tags": [
+    "Исход и странствия"
+   ],
+   "about": "Сын Моисея и Сепфоры, названный вместе с Гирсамом."
+  },
+  "miriam": {
+   "id": "miriam",
+   "ru": "Мариам",
+   "role": "Пророчица, сестра Моисея",
+   "tags": [
+    "Исход и странствия",
+    "Пророк"
+   ],
+   "about": "Пророчица, сестра Моисея и Аарона, участвовавшая в Исходе."
+  },
+  "simon-magus": {
+   "id": "simon-magus",
+   "ru": "Симон из Самарии",
+   "role": "Волхв, споривший с апостолами",
+   "tags": [
+    "Ранняя Церковь",
+    "Волхв"
+   ],
+   "about": "Самарийский волхв, который попытался приобрести за деньги дар Божий."
+  },
+  "beloved-disciple": {
+   "id": "beloved-disciple",
+   "ru": "Ученик, которого любил Иисус",
+   "role": "Ученик, присутствовал у креста",
+   "tags": [
+    "Время Евангелий",
+    "Ученик Иисуса",
+    "Свидетель у креста"
+   ],
+   "about": "Ученик Иисуса, которому Он поручил заботу о Своей матери."
+  },
+  "kohath": {
+   "id": "kohath",
+   "ru": "Кааф",
+   "role": "Дед Моисея",
+   "tags": [
+    "Исход и странствия"
+   ],
+   "about": "Сын Левия и отец Амрама, дед Моисея по семейному перечню Исхода."
+  },
+  "caleb": {
+   "id": "caleb",
+   "ru": "Халев",
+   "role": "Соратник Моисея и Иисуса Навина",
+   "tags": [
+    "Исход и странствия",
+    "Разведчик"
+   ],
+   "about": "Один из разведчиков Ханаана, призывавший Израиль довериться Господу."
+  },
+  "mary-mother-james": {
+   "id": "mary-mother-james",
+   "ru": "Мария Иаковлева",
+   "role": "Последовательница Иисуса",
+   "tags": [
+    "Время Евангелий",
+    "Свидетель у креста"
+   ],
+   "about": "Мать Иакова и Иосии, стоявшая у креста и пришедшая к гробнице Иисуса."
+  },
+  "pharaoh-daughter-moses": {
+   "id": "pharaoh-daughter-moses",
+   "ru": "Дочь фараона",
+   "role": "Взяла Моисея как сына",
+   "tags": [
+    "Исход и странствия",
+    "Царевна",
+    "Древний Египет"
+   ],
+   "about": "Дочь египетского фараона, которая нашла младенца Моисея и приняла его как сына."
+  },
+  "joanna": {
+   "id": "joanna",
+   "ru": "Иоанна",
+   "role": "Последовательница Иисуса, жена Хузы",
+   "tags": [
+    "Время Евангелий",
+    "Поддерживала служение Иисуса"
+   ],
+   "about": "Последовательница Иисуса, помогавшая Ему и ученикам своим имуществом."
+  },
+  "john-zebedee": {
+   "id": "john-zebedee",
+   "ru": "Иоанн Зеведеев",
+   "role": "Апостол, сын Зеведея",
+   "tags": [
+    "Время Евангелий",
+    "Апостол",
+    "Рыбак"
+   ],
+   "about": "Один из Двенадцати. Сын Зеведея, брат Иакова и соработник Петра."
+  }
+ },
+ "items": [
+  {
+   "i": 264,
+   "hero": "herod-antipas",
+   "other": "pontius-pilate",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Лк 23:6–12"
+   ],
+   "i_global": 264
+  },
+  {
+   "i": 265,
+   "hero": "pontius-pilate",
+   "other": "herod-antipas",
+   "exportCat": "allies",
+   "exportLabel": "Сблизились во время суда",
+   "refs": [
+    "Лк 23:6–12"
+   ],
+   "i_global": 265
+  },
+  {
+   "i": 266,
+   "hero": "joseph-arimathea",
+   "other": "pontius-pilate",
+   "exportCat": "meetings",
+   "exportLabel": "Разрешил забрать тело Иисуса",
+   "refs": [
+    "Ин 19:38"
+   ],
+   "i_global": 266
+  },
+  {
+   "i": 267,
+   "hero": "pontius-pilate",
+   "other": "joseph-arimathea",
+   "exportCat": "meetings",
+   "exportLabel": "Просил выдать тело Иисуса",
+   "refs": [
+    "Ин 19:38"
+   ],
+   "i_global": 267
+  },
+  {
+   "i": 268,
+   "hero": "barabbas",
+   "other": "pontius-pilate",
+   "exportCat": "meetings",
+   "exportLabel": "Распорядился отпустить Варавву",
+   "refs": [
+    "Ин 18:39–40",
+    "Мф 27:15–26"
+   ],
+   "i_global": 268
+  },
+  {
+   "i": 269,
+   "hero": "pontius-pilate",
+   "other": "barabbas",
+   "exportCat": "meetings",
+   "exportLabel": "Распорядился отпустить Варавву",
+   "refs": [
+    "Ин 18:39–40",
+    "Мф 27:15–26"
+   ],
+   "i_global": 269
+  },
+  {
+   "i": 270,
+   "hero": "clopas",
+   "other": "mary-clopas",
+   "exportCat": "family",
+   "exportLabel": "Жена по распространённому чтению",
+   "refs": [
+    "Ин 19:25"
+   ],
+   "i_global": 270
+  },
+  {
+   "i": 271,
+   "hero": "mary-clopas",
+   "other": "clopas",
+   "exportCat": "family",
+   "exportLabel": "Муж по распространённому чтению",
+   "refs": [
+    "Ин 19:25"
+   ],
+   "i_global": 271
+  },
+  {
+   "i": 272,
+   "hero": "mary-clopas",
+   "other": "mary-mother-jesus",
+   "exportCat": "meetings",
+   "exportLabel": "Вместе у креста",
+   "refs": [
+    "Ин 19:25"
+   ],
+   "i_global": 272
+  },
+  {
+   "i": 273,
+   "hero": "mary-mother-jesus",
+   "other": "mary-clopas",
+   "exportCat": "meetings",
+   "exportLabel": "Вместе у креста",
+   "refs": [
+    "Ин 19:25"
+   ],
+   "i_global": 273
+  },
+  {
+   "i": 274,
+   "hero": "mary-clopas",
+   "other": "mary-magdalene",
+   "exportCat": "meetings",
+   "exportLabel": "Вместе у креста",
+   "refs": [
+    "Ин 19:25"
+   ],
+   "i_global": 274
+  },
+  {
+   "i": 275,
+   "hero": "mary-magdalene",
+   "other": "mary-clopas",
+   "exportCat": "meetings",
+   "exportLabel": "Вместе у креста",
+   "refs": [
+    "Ин 19:25"
+   ],
+   "i_global": 275
+  },
+  {
+   "i": 276,
+   "hero": "mary-magdalene",
+   "other": "mary-mother-jesus",
+   "exportCat": "meetings",
+   "exportLabel": "Вместе у креста",
+   "refs": [
+    "Ин 19:25"
+   ],
+   "i_global": 276
+  },
+  {
+   "i": 277,
+   "hero": "mary-mother-jesus",
+   "other": "mary-magdalene",
+   "exportCat": "meetings",
+   "exportLabel": "Вместе у креста",
+   "refs": [
+    "Ин 19:25"
+   ],
+   "i_global": 277
+  },
+  {
+   "i": 278,
+   "hero": "mary-magdalene",
+   "other": "mary-mother-james",
+   "exportCat": "allies",
+   "exportLabel": "Шли помазать тело Иисуса",
+   "refs": [
+    "Мк 16:1–8"
+   ],
+   "i_global": 278
+  },
+  {
+   "i": 279,
+   "hero": "mary-mother-james",
+   "other": "mary-magdalene",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Мк 16:1–8"
+   ],
+   "i_global": 279
+  },
+  {
+   "i": 280,
+   "hero": "mary-magdalene",
+   "other": "salome-follower",
+   "exportCat": "allies",
+   "exportLabel": "Шли помазать тело Иисуса",
+   "refs": [
+    "Мк 16:1–8"
+   ],
+   "i_global": 280
+  },
+  {
+   "i": 281,
+   "hero": "salome-follower",
+   "other": "mary-magdalene",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Мк 16:1–8"
+   ],
+   "i_global": 281
+  },
+  {
+   "i": 282,
+   "hero": "joanna",
+   "other": "mary-magdalene",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Лк 24:9–10",
+    "Лк 8:1–3"
+   ],
+   "i_global": 282
+  },
+  {
+   "i": 283,
+   "hero": "mary-magdalene",
+   "other": "joanna",
+   "exportCat": "allies",
+   "exportLabel": "Вместе следовали за Иисусом и возвестили о пустом гробе",
+   "refs": [
+    "Лк 24:9–10",
+    "Лк 8:1–3"
+   ],
+   "i_global": 283
+  },
+  {
+   "i": 284,
+   "hero": "mary-magdalene",
+   "other": "susanna",
+   "exportCat": "allies",
+   "exportLabel": "Вместе сопровождали Иисуса",
+   "refs": [
+    "Лк 8:1–3"
+   ],
+   "i_global": 284
+  },
+  {
+   "i": 285,
+   "hero": "susanna",
+   "other": "mary-magdalene",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Лк 8:1–3"
+   ],
+   "i_global": 285
+  },
+  {
+   "i": 286,
+   "hero": "beloved-disciple",
+   "other": "mary-magdalene",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "Ин 20:1–2"
+   ],
+   "i_global": 286
+  },
+  {
+   "i": 287,
+   "hero": "mary-magdalene",
+   "other": "beloved-disciple",
+   "exportCat": "meetings",
+   "exportLabel": "Сообщила ему об открытой гробнице",
+   "refs": [
+    "Ин 20:1–2"
+   ],
+   "i_global": 287
+  },
+  {
+   "i": 288,
+   "hero": "joseph-husband-mary",
+   "other": "mary-mother-jesus",
+   "exportCat": "family",
+   "exportLabel": "Жена",
+   "refs": [
+    "Мф 1:18–25"
+   ],
+   "i_global": 288
+  },
+  {
+   "i": 289,
+   "hero": "mary-mother-jesus",
+   "other": "joseph-husband-mary",
+   "exportCat": "family",
+   "exportLabel": "Муж",
+   "refs": [
+    "Мф 1:18–25"
+   ],
+   "i_global": 289
+  },
+  {
+   "i": 290,
+   "hero": "elizabeth",
+   "other": "mary-mother-jesus",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Лк 1:36",
+    "Лк 1:39–45"
+   ],
+   "i_global": 290
+  },
+  {
+   "i": 291,
+   "hero": "mary-mother-jesus",
+   "other": "elizabeth",
+   "exportCat": "family",
+   "exportLabel": "Родственница",
+   "refs": [
+    "Лк 1:36",
+    "Лк 1:39–45"
+   ],
+   "i_global": 291
+  },
+  {
+   "i": 292,
+   "hero": "gabriel",
+   "other": "mary-mother-jesus",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "Лк 1:26–38"
+   ],
+   "i_global": 292
+  },
+  {
+   "i": 293,
+   "hero": "mary-mother-jesus",
+   "other": "gabriel",
+   "exportCat": "meetings",
+   "exportLabel": "Возвестил о рождении Иисуса",
+   "refs": [
+    "Лк 1:26–38"
+   ],
+   "i_global": 293
+  },
+  {
+   "i": 294,
+   "hero": "mary-mother-jesus",
+   "other": "simeon-temple",
+   "exportCat": "meetings",
+   "exportLabel": "Встреча в храме",
+   "refs": [
+    "Лк 2:25–35"
+   ],
+   "i_global": 294
+  },
+  {
+   "i": 295,
+   "hero": "simeon-temple",
+   "other": "mary-mother-jesus",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "Лк 2:25–35"
+   ],
+   "i_global": 295
+  },
+  {
+   "i": 296,
+   "hero": "anna-prophetess",
+   "other": "mary-mother-jesus",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "Лк 2:36–38"
+   ],
+   "i_global": 296
+  },
+  {
+   "i": 297,
+   "hero": "mary-mother-jesus",
+   "other": "anna-prophetess",
+   "exportCat": "meetings",
+   "exportLabel": "Встреча в храме",
+   "refs": [
+    "Лк 2:36–38"
+   ],
+   "i_global": 297
+  },
+  {
+   "i": 298,
+   "hero": "beloved-disciple",
+   "other": "mary-mother-jesus",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Ин 19:26–27"
+   ],
+   "i_global": 298
+  },
+  {
+   "i": 299,
+   "hero": "mary-mother-jesus",
+   "other": "beloved-disciple",
+   "exportCat": "allies",
+   "exportLabel": "Иисус поручил ему заботу о матери",
+   "refs": [
+    "Ин 19:26–27"
+   ],
+   "i_global": 299
+  },
+  {
+   "i": 300,
+   "hero": "james-zebedee",
+   "other": "mary-mother-jesus",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 300
+  },
+  {
+   "i": 301,
+   "hero": "mary-mother-jesus",
+   "other": "james-zebedee",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 301
+  },
+  {
+   "i": 302,
+   "hero": "john-zebedee",
+   "other": "mary-mother-jesus",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 302
+  },
+  {
+   "i": 303,
+   "hero": "mary-mother-jesus",
+   "other": "john-zebedee",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 303
+  },
+  {
+   "i": 304,
+   "hero": "bartholomew",
+   "other": "mary-mother-jesus",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 304
+  },
+  {
+   "i": 305,
+   "hero": "mary-mother-jesus",
+   "other": "bartholomew",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 305
+  },
+  {
+   "i": 306,
+   "hero": "mary-mother-jesus",
+   "other": "matthew-apostle",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 306
+  },
+  {
+   "i": 307,
+   "hero": "matthew-apostle",
+   "other": "mary-mother-jesus",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 307
+  },
+  {
+   "i": 308,
+   "hero": "james-alphaeus",
+   "other": "mary-mother-jesus",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 308
+  },
+  {
+   "i": 309,
+   "hero": "mary-mother-jesus",
+   "other": "james-alphaeus",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 309
+  },
+  {
+   "i": 310,
+   "hero": "mary-mother-jesus",
+   "other": "simon-zealot",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 310
+  },
+  {
+   "i": 311,
+   "hero": "simon-zealot",
+   "other": "mary-mother-jesus",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 311
+  },
+  {
+   "i": 312,
+   "hero": "james-zebedee",
+   "other": "john-zebedee",
+   "exportCat": "family",
+   "exportLabel": "Брат",
+   "refs": [
+    "Ин 21:2",
+    "Мк 3:17",
+    "Мф 4:21–22"
+   ],
+   "i_global": 312
+  },
+  {
+   "i": 313,
+   "hero": "john-zebedee",
+   "other": "james-zebedee",
+   "exportCat": "family",
+   "exportLabel": "Брат",
+   "refs": [
+    "Ин 21:2",
+    "Мк 3:17",
+    "Мф 4:21–22"
+   ],
+   "i_global": 313
+  },
+  {
+   "i": 314,
+   "hero": "john-zebedee",
+   "other": "zebedee",
+   "exportCat": "family",
+   "exportLabel": "Отец",
+   "refs": [
+    "Ин 21:2",
+    "Мф 4:21–22"
+   ],
+   "i_global": 314
+  },
+  {
+   "i": 315,
+   "hero": "zebedee",
+   "other": "john-zebedee",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "Ин 21:2",
+    "Мф 4:21–22"
+   ],
+   "i_global": 315
+  },
+  {
+   "i": 316,
+   "hero": "john-zebedee",
+   "other": "zebedee-wife",
+   "exportCat": "family",
+   "exportLabel": "Мать",
+   "refs": [
+    "Мф 20:20",
+    "Мф 27:56"
+   ],
+   "i_global": 316
+  },
+  {
+   "i": 317,
+   "hero": "zebedee-wife",
+   "other": "john-zebedee",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Мф 20:20",
+    "Мф 27:56"
+   ],
+   "i_global": 317
+  },
+  {
+   "i": 318,
+   "hero": "john-zebedee",
+   "other": "moses",
+   "exportCat": "meetings",
+   "exportLabel": "Явился при Преображении",
+   "refs": [
+    "Мф 17:1–8"
+   ],
+   "i_global": 318
+  },
+  {
+   "i": 319,
+   "hero": "moses",
+   "other": "john-zebedee",
+   "exportCat": "meetings",
+   "exportLabel": "Свидетель Преображения",
+   "refs": [
+    "Мф 17:1–8"
+   ],
+   "i_global": 319
+  },
+  {
+   "i": 320,
+   "hero": "elijah",
+   "other": "john-zebedee",
+   "exportCat": "meetings",
+   "exportLabel": "Свидетель Преображения",
+   "refs": [
+    "Мф 17:1–8"
+   ],
+   "i_global": 320
+  },
+  {
+   "i": 321,
+   "hero": "john-zebedee",
+   "other": "elijah",
+   "exportCat": "meetings",
+   "exportLabel": "Явился при Преображении",
+   "refs": [
+    "Мф 17:1–8"
+   ],
+   "i_global": 321
+  },
+  {
+   "i": 322,
+   "hero": "john-zebedee",
+   "other": "simon-magus",
+   "exportCat": "meetings",
+   "exportLabel": "Симон предлагал деньги апостолам",
+   "refs": [
+    "Деян 8:14–24"
+   ],
+   "i_global": 322
+  },
+  {
+   "i": 323,
+   "hero": "simon-magus",
+   "other": "john-zebedee",
+   "exportCat": "meetings",
+   "exportLabel": "",
+   "refs": [
+    "Деян 8:14–24"
+   ],
+   "i_global": 323
+  },
+  {
+   "i": 324,
+   "hero": "john-zebedee",
+   "other": "philip-evangelist",
+   "exportCat": "allies",
+   "exportLabel": "Продолжили служение среди принявших слово в Самарии",
+   "refs": [
+    "Деян 8:5–17"
+   ],
+   "i_global": 324
+  },
+  {
+   "i": 325,
+   "hero": "philip-evangelist",
+   "other": "john-zebedee",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Деян 8:5–17"
+   ],
+   "i_global": 325
+  },
+  {
+   "i": 326,
+   "hero": "bartholomew",
+   "other": "john-zebedee",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 326
+  },
+  {
+   "i": 327,
+   "hero": "john-zebedee",
+   "other": "bartholomew",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 327
+  },
+  {
+   "i": 328,
+   "hero": "john-zebedee",
+   "other": "matthew-apostle",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 328
+  },
+  {
+   "i": 329,
+   "hero": "matthew-apostle",
+   "other": "john-zebedee",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 329
+  },
+  {
+   "i": 330,
+   "hero": "james-alphaeus",
+   "other": "john-zebedee",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 330
+  },
+  {
+   "i": 331,
+   "hero": "john-zebedee",
+   "other": "james-alphaeus",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 331
+  },
+  {
+   "i": 332,
+   "hero": "john-zebedee",
+   "other": "simon-zealot",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 332
+  },
+  {
+   "i": 333,
+   "hero": "simon-zealot",
+   "other": "john-zebedee",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 333
+  },
+  {
+   "i": 334,
+   "hero": "james-zebedee",
+   "other": "zebedee",
+   "exportCat": "family",
+   "exportLabel": "Отец",
+   "refs": [
+    "Ин 21:2",
+    "Мф 4:21–22"
+   ],
+   "i_global": 334
+  },
+  {
+   "i": 335,
+   "hero": "zebedee",
+   "other": "james-zebedee",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "Ин 21:2",
+    "Мф 4:21–22"
+   ],
+   "i_global": 335
+  },
+  {
+   "i": 336,
+   "hero": "james-zebedee",
+   "other": "zebedee-wife",
+   "exportCat": "family",
+   "exportLabel": "Мать",
+   "refs": [
+    "Мф 20:20",
+    "Мф 27:56"
+   ],
+   "i_global": 336
+  },
+  {
+   "i": 337,
+   "hero": "zebedee-wife",
+   "other": "james-zebedee",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Мф 20:20",
+    "Мф 27:56"
+   ],
+   "i_global": 337
+  },
+  {
+   "i": 338,
+   "hero": "james-zebedee",
+   "other": "moses",
+   "exportCat": "meetings",
+   "exportLabel": "Явился при Преображении",
+   "refs": [
+    "Мф 17:1–8"
+   ],
+   "i_global": 338
+  },
+  {
+   "i": 339,
+   "hero": "moses",
+   "other": "james-zebedee",
+   "exportCat": "meetings",
+   "exportLabel": "Свидетель Преображения",
+   "refs": [
+    "Мф 17:1–8"
+   ],
+   "i_global": 339
+  },
+  {
+   "i": 340,
+   "hero": "elijah",
+   "other": "james-zebedee",
+   "exportCat": "meetings",
+   "exportLabel": "Свидетель Преображения",
+   "refs": [
+    "Мф 17:1–8"
+   ],
+   "i_global": 340
+  },
+  {
+   "i": 341,
+   "hero": "james-zebedee",
+   "other": "elijah",
+   "exportCat": "meetings",
+   "exportLabel": "Явился при Преображении",
+   "refs": [
+    "Мф 17:1–8"
+   ],
+   "i_global": 341
+  },
+  {
+   "i": 342,
+   "hero": "herod-agrippa-i",
+   "other": "james-zebedee",
+   "exportCat": "enemies",
+   "exportLabel": "",
+   "refs": [
+    "Деян 12:1–2"
+   ],
+   "i_global": 342
+  },
+  {
+   "i": 343,
+   "hero": "james-zebedee",
+   "other": "herod-agrippa-i",
+   "exportCat": "enemies",
+   "exportLabel": "Распорядился казнить Иакова",
+   "refs": [
+    "Деян 12:1–2"
+   ],
+   "i_global": 343
+  },
+  {
+   "i": 344,
+   "hero": "bartholomew",
+   "other": "james-zebedee",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 344
+  },
+  {
+   "i": 345,
+   "hero": "james-zebedee",
+   "other": "bartholomew",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 345
+  },
+  {
+   "i": 346,
+   "hero": "james-zebedee",
+   "other": "matthew-apostle",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 346
+  },
+  {
+   "i": 347,
+   "hero": "matthew-apostle",
+   "other": "james-zebedee",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 347
+  },
+  {
+   "i": 348,
+   "hero": "james-alphaeus",
+   "other": "james-zebedee",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 348
+  },
+  {
+   "i": 349,
+   "hero": "james-zebedee",
+   "other": "james-alphaeus",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 349
+  },
+  {
+   "i": 350,
+   "hero": "james-zebedee",
+   "other": "simon-zealot",
+   "exportCat": "allies",
+   "exportLabel": "Собирались для молитвы в Иерусалиме",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 350
+  },
+  {
+   "i": 351,
+   "hero": "simon-zealot",
+   "other": "james-zebedee",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Деян 1:12–14"
+   ],
+   "i_global": 351
+  },
+  {
+   "i": 352,
+   "hero": "amram",
+   "other": "moses",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Исх 6:20",
+    "Чис 26:59"
+   ],
+   "i_global": 352
+  },
+  {
+   "i": 353,
+   "hero": "moses",
+   "other": "amram",
+   "exportCat": "family",
+   "exportLabel": "Отец",
+   "refs": [
+    "Исх 6:20",
+    "Чис 26:59"
+   ],
+   "i_global": 353
+  },
+  {
+   "i": 354,
+   "hero": "jochebed",
+   "other": "moses",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Исх 6:20",
+    "Чис 26:59"
+   ],
+   "i_global": 354
+  },
+  {
+   "i": 355,
+   "hero": "moses",
+   "other": "jochebed",
+   "exportCat": "family",
+   "exportLabel": "Мать",
+   "refs": [
+    "Исх 6:20",
+    "Чис 26:59"
+   ],
+   "i_global": 355
+  },
+  {
+   "i": 356,
+   "hero": "aaron",
+   "other": "moses",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Исх 15:20",
+    "Чис 26:59"
+   ],
+   "i_global": 356
+  },
+  {
+   "i": 357,
+   "hero": "moses",
+   "other": "aaron",
+   "exportCat": "family",
+   "exportLabel": "Брат",
+   "refs": [
+    "Исх 15:20",
+    "Чис 26:59"
+   ],
+   "i_global": 357
+  },
+  {
+   "i": 358,
+   "hero": "miriam",
+   "other": "moses",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Исх 15:20",
+    "Чис 26:59"
+   ],
+   "i_global": 358
+  },
+  {
+   "i": 359,
+   "hero": "moses",
+   "other": "miriam",
+   "exportCat": "family",
+   "exportLabel": "Сестра",
+   "refs": [
+    "Исх 15:20",
+    "Чис 26:59"
+   ],
+   "i_global": 359
+  },
+  {
+   "i": 360,
+   "hero": "moses",
+   "other": "zipporah",
+   "exportCat": "family",
+   "exportLabel": "Жена",
+   "refs": [
+    "Исх 18:2",
+    "Исх 2:21–22"
+   ],
+   "i_global": 360
+  },
+  {
+   "i": 361,
+   "hero": "zipporah",
+   "other": "moses",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Исх 18:2",
+    "Исх 2:21–22"
+   ],
+   "i_global": 361
+  },
+  {
+   "i": 362,
+   "hero": "jethro",
+   "other": "moses",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Исх 18:1–12",
+    "Исх 3:1"
+   ],
+   "i_global": 362
+  },
+  {
+   "i": 363,
+   "hero": "moses",
+   "other": "jethro",
+   "exportCat": "family",
+   "exportLabel": "Тесть",
+   "refs": [
+    "Исх 18:1–12",
+    "Исх 3:1"
+   ],
+   "i_global": 363
+  },
+  {
+   "i": 364,
+   "hero": "gershom-moses",
+   "other": "moses",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Исх 18:2–4"
+   ],
+   "i_global": 364
+  },
+  {
+   "i": 365,
+   "hero": "moses",
+   "other": "gershom-moses",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "Исх 18:2–4"
+   ],
+   "i_global": 365
+  },
+  {
+   "i": 366,
+   "hero": "eliezer-moses",
+   "other": "moses",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Исх 18:2–4"
+   ],
+   "i_global": 366
+  },
+  {
+   "i": 367,
+   "hero": "moses",
+   "other": "eliezer-moses",
+   "exportCat": "family",
+   "exportLabel": "Сын",
+   "refs": [
+    "Исх 18:2–4"
+   ],
+   "i_global": 367
+  },
+  {
+   "i": 368,
+   "hero": "kohath",
+   "other": "moses",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Исх 6:16–20"
+   ],
+   "i_global": 368
+  },
+  {
+   "i": 369,
+   "hero": "moses",
+   "other": "kohath",
+   "exportCat": "family",
+   "exportLabel": "Дед по отцу",
+   "refs": [
+    "Исх 6:16–20"
+   ],
+   "i_global": 369
+  },
+  {
+   "i": 370,
+   "hero": "korah",
+   "other": "moses",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Исх 6:18–21",
+    "Чис 16:1–3"
+   ],
+   "i_global": 370
+  },
+  {
+   "i": 371,
+   "hero": "moses",
+   "other": "korah",
+   "exportCat": "family",
+   "exportLabel": "Двоюродный брат; выступил против Моисея",
+   "refs": [
+    "Исх 6:18–21",
+    "Чис 16:1–3"
+   ],
+   "i_global": 371
+  },
+  {
+   "i": 372,
+   "hero": "moses",
+   "other": "nadab",
+   "exportCat": "family",
+   "exportLabel": "Племянник",
+   "refs": [
+    "Исх 6:23",
+    "Чис 26:59–60"
+   ],
+   "i_global": 372
+  },
+  {
+   "i": 373,
+   "hero": "nadab",
+   "other": "moses",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Исх 6:23",
+    "Чис 26:59–60"
+   ],
+   "i_global": 373
+  },
+  {
+   "i": 374,
+   "hero": "abihu",
+   "other": "moses",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Исх 6:23",
+    "Чис 26:59–60"
+   ],
+   "i_global": 374
+  },
+  {
+   "i": 375,
+   "hero": "moses",
+   "other": "abihu",
+   "exportCat": "family",
+   "exportLabel": "Племянник",
+   "refs": [
+    "Исх 6:23",
+    "Чис 26:59–60"
+   ],
+   "i_global": 375
+  },
+  {
+   "i": 376,
+   "hero": "eleazar-aaron",
+   "other": "moses",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Исх 6:23",
+    "Чис 26:59–60"
+   ],
+   "i_global": 376
+  },
+  {
+   "i": 377,
+   "hero": "moses",
+   "other": "eleazar-aaron",
+   "exportCat": "family",
+   "exportLabel": "Племянник",
+   "refs": [
+    "Исх 6:23",
+    "Чис 26:59–60"
+   ],
+   "i_global": 377
+  },
+  {
+   "i": 378,
+   "hero": "ithamar",
+   "other": "moses",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Исх 6:23",
+    "Чис 26:59–60"
+   ],
+   "i_global": 378
+  },
+  {
+   "i": 379,
+   "hero": "moses",
+   "other": "ithamar",
+   "exportCat": "family",
+   "exportLabel": "Племянник",
+   "refs": [
+    "Исх 6:23",
+    "Чис 26:59–60"
+   ],
+   "i_global": 379
+  },
+  {
+   "i": 380,
+   "hero": "joshua",
+   "other": "moses",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Втор 31:7–8",
+    "Исх 24:12–13"
+   ],
+   "i_global": 380
+  },
+  {
+   "i": 381,
+   "hero": "moses",
+   "other": "joshua",
+   "exportCat": "allies",
+   "exportLabel": "Помощник и преемник Моисея",
+   "refs": [
+    "Втор 31:7–8",
+    "Исх 24:12–13"
+   ],
+   "i_global": 381
+  },
+  {
+   "i": 382,
+   "hero": "caleb",
+   "other": "moses",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Чис 13:27–31",
+    "Чис 14:5–10"
+   ],
+   "i_global": 382
+  },
+  {
+   "i": 383,
+   "hero": "moses",
+   "other": "caleb",
+   "exportCat": "allies",
+   "exportLabel": "Отстаивал доверие Богу после разведки земли",
+   "refs": [
+    "Чис 13:27–31",
+    "Чис 14:5–10"
+   ],
+   "i_global": 383
+  },
+  {
+   "i": 384,
+   "hero": "hur",
+   "other": "moses",
+   "exportCat": "allies",
+   "exportLabel": "",
+   "refs": [
+    "Исх 17:10–13"
+   ],
+   "i_global": 384
+  },
+  {
+   "i": 385,
+   "hero": "moses",
+   "other": "hur",
+   "exportCat": "allies",
+   "exportLabel": "Вместе с Аароном поддерживал руки Моисея",
+   "refs": [
+    "Исх 17:10–13"
+   ],
+   "i_global": 385
+  },
+  {
+   "i": 386,
+   "hero": "moses",
+   "other": "pharaoh-exodus",
+   "exportCat": "enemies",
+   "exportLabel": "Отказался отпустить народ, затем преследовал его",
+   "refs": [
+    "Исх 12:29–32",
+    "Исх 14:5–9",
+    "Исх 5:1–9"
+   ],
+   "i_global": 386
+  },
+  {
+   "i": 387,
+   "hero": "pharaoh-exodus",
+   "other": "moses",
+   "exportCat": "enemies",
+   "exportLabel": "",
+   "refs": [
+    "Исх 12:29–32",
+    "Исх 14:5–9",
+    "Исх 5:1–9"
+   ],
+   "i_global": 387
+  },
+  {
+   "i": 388,
+   "hero": "moses",
+   "other": "pharaoh-daughter-moses",
+   "exportCat": "family",
+   "exportLabel": "Взяла Моисея как сына",
+   "refs": [
+    "Деян 7:21",
+    "Евр 11:24",
+    "Исх 2:5–10"
+   ],
+   "i_global": 388
+  },
+  {
+   "i": 389,
+   "hero": "pharaoh-daughter-moses",
+   "other": "moses",
+   "exportCat": "family",
+   "exportLabel": "",
+   "refs": [
+    "Деян 7:21",
+    "Евр 11:24",
+    "Исх 2:5–10"
+   ],
+   "i_global": 389
+  },
+  {
+   "i": 390,
+   "hero": "elijah",
+   "other": "moses",
+   "exportCat": "meetings",
+   "exportLabel": "Явился вместе с Илией",
+   "refs": [
+    "Мф 17:1–3"
+   ],
+   "i_global": 390
+  },
+  {
+   "i": 391,
+   "hero": "moses",
+   "other": "elijah",
+   "exportCat": "meetings",
+   "exportLabel": "Явился вместе с Моисеем",
+   "refs": [
+    "Мф 17:1–3"
+   ],
+   "i_global": 391
+  },
+  {
+   "i": 392,
+   "hero": "dathan",
+   "other": "moses",
+   "exportCat": "enemies",
+   "exportLabel": "",
+   "refs": [
+    "Чис 16:1–3",
+    "Чис 16:25–33"
+   ],
+   "i_global": 392
+  },
+  {
+   "i": 393,
+   "hero": "moses",
+   "other": "dathan",
+   "exportCat": "enemies",
+   "exportLabel": "Выступил против Моисея",
+   "refs": [
+    "Чис 16:1–3",
+    "Чис 16:25–33"
+   ],
+   "i_global": 393
+  },
+  {
+   "i": 394,
+   "hero": "abiram",
+   "other": "moses",
+   "exportCat": "enemies",
+   "exportLabel": "",
+   "refs": [
+    "Чис 16:1–3",
+    "Чис 16:25–33"
+   ],
+   "i_global": 394
+  },
+  {
+   "i": 395,
+   "hero": "moses",
+   "other": "abiram",
+   "exportCat": "enemies",
+   "exportLabel": "Выступил против Моисея",
+   "refs": [
+    "Чис 16:1–3",
+    "Чис 16:25–33"
+   ],
+   "i_global": 395
+  }
+ ]
+}

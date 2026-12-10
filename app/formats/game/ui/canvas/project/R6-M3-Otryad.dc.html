@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>M3 · Отряд на столе</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,400&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.hb{height:44px;min-width:44px;border:0;background:none;padding:0 1px;display:flex;align-items:center;justify-content:center;color:#EFE6D8;cursor:pointer}
+.chip{height:32px;padding:0 10px;border-radius:999px;background:rgba(20,14,10,.45);box-shadow:inset 0 0 0 1px rgba(239,230,216,.12);display:flex;align-items:center;gap:6px;font:500 13px Roboto,sans-serif;color:#EFE6D8}
+.chip b{font:700 12px 'JetBrains Mono',monospace}
+.hb:focus-visible .chip,.tok:focus-visible .coin{outline:2px solid #F4E6C6;outline-offset:2px}
+.scales{position:absolute;left:44px;right:44px;top:58px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.sc{display:flex;flex-direction:column;align-items:center;gap:4px}
+.dot{width:6px;height:6px;border-radius:50%}
+.ic{position:relative;width:30px;height:30px}
+.ic svg{position:absolute;left:0;bottom:0}
+.fill{position:absolute;left:0;right:0;bottom:0;overflow:hidden}
+.lab{font:500 9px/11px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+.say{position:absolute;left:16px;right:16px;top:128px;height:246px;box-sizing:border-box;justify-content:center;padding:14px 16px;border-radius:18px;background:#F1E9DC;color:#2A221C;box-shadow:0 12px 28px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:7px}
+.say p{margin:0}
+.card{position:absolute;left:70px;top:410px;width:250px;height:250px;border-radius:22px;overflow:hidden;box-shadow:0 26px 50px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.14)}
+.card img{position:absolute;left:50%;bottom:0;height:92%;transform:translateX(-50%)}
+.plate{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;display:flex;flex-direction:column;gap:2px}
+.back{position:absolute;left:70px;top:410px;width:250px;height:250px;border-radius:22px;background:repeating-linear-gradient(45deg,rgba(239,230,216,.05) 0 2px,transparent 2px 10px),#3A2E25;box-shadow:0 12px 26px rgba(0,0,0,.45),inset 0 0 0 1px rgba(239,230,216,.12)}
+.back i{position:absolute;inset:12px;border-radius:14px;border:1px solid rgba(239,230,216,.16)}
+.desk{position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(180deg,#5A4130 0,#4A3426 3px,#3B2A1F 40%,#2C1F17 100%);box-shadow:0 -10px 30px rgba(0,0,0,.45)}
+.tok{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;color:#EFE6D8;cursor:pointer}
+.coin{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7A6A55,#4A3E31);box-shadow:inset 0 0 0 1.5px #A89478,0 4px 8px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;font:900 16px Roboto,sans-serif}
+.tn{font:500 11px/13px Roboto,sans-serif}
+.ts{font:700 10px/12px 'JetBrains Mono',monospace;color:#E8C15A}
+.slot{position:relative;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center}
+.slot.open{border:1.5px dashed #8E7F6B}
+.slot.lock{background:rgba(42,34,28,.06);color:#A0927E}
+.slot .coin{width:40px;height:40px;font-size:14px}
+.pv{font:700 10px/12px 'JetBrains Mono',monospace}
+.btn{height:48px;padding:0 22px;border:0;border-radius:999px;background:#F4E6C6;color:#19252A;font:700 16px Roboto,sans-serif;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.ghost{height:44px;padding:0 16px;border:0;border-radius:999px;background:rgba(239,230,216,.1);color:#EFE6D8;font:500 14px Roboto,sans-serif;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; color: #EFE6D8; font-family: Roboto, system-ui, sans-serif; background: radial-gradient(ellipse 70% 45% at 50% 30%, rgba(255,190,110,.12) 0%, rgba(255,190,110,0) 70%), radial-gradient(ellipse 120% 80% at 50% 20%, #3A2F28 0%, #241C17 60%, #17110D 100%);">
+
+  <!-- Шапка -->
+  <div style="position: relative; display: flex; align-items: center; gap: 2px; padding: 8px 10px 0 6px;">
+    <button class="hb" aria-label="Выйти из игры" style="color: #CDBFA8;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px;">
+      <span style="font: 700 15px/18px Roboto, sans-serif;">Абруций</span>
+      <span style="font: 400 9px/12px 'JetBrains Mono', monospace; letter-spacing: .12em; color: #B3A48D;">ХОД 6 / 15</span>
+    </div>
+    <button class="hb" aria-label="Задачи: выполнено 0 из 2"><span class="chip">Задачи <b>0/2</b></span></button>
+    <button class="hb" aria-label="Дело: 2 из 14 записей"><span class="chip">Дело <b>2</b></span></button>
+    <button class="hb" aria-label="Дневник"><span class="chip" style="padding: 0 9px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></svg></span></button>
+  </div>
+
+  <!-- Шкалы: значки заливаются снизу по уровню, цвет направления -->
+  <div class="scales" role="group" aria-label="Шкалы: Храм 45, Народ 60, Казна 35, Армия 55">
+    <div class="sc" data-scale="Храм"><span class="dot"></span><div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="rgba(239,230,216,.2)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5 6v3a7 7 0 0 0 14 0V6M8.5 6v3a3.5 3.5 0 0 0 7 0V6M8 20h8"/></svg><div class="fill" style="height: 45%;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#9FB0EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5 6v3a7 7 0 0 0 14 0V6M8.5 6v3a3.5 3.5 0 0 0 7 0V6M8 20h8"/></svg></div></div><span class="lab" style="color: #9FB0EE;">Храм</span></div>
+    <div class="sc" data-scale="Народ"><span class="dot"></span><div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="rgba(239,230,216,.2)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg><div class="fill" style="height: 60%;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#8FCBA3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg></div></div><span class="lab" style="color: #8FCBA3;">Народ</span></div>
+    <div class="sc" data-scale="Казна"><span class="dot"></span><div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="rgba(239,230,216,.2)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l-2 3h-2zM7.5 9C5 12 4.5 15.5 5.5 18c.8 2 3 3 6.5 3s5.7-1 6.5-3c1-2.5.5-6-2-9z"/></svg><div class="fill" style="height: 35%;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#E8C15A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l-2 3h-2zM7.5 9C5 12 4.5 15.5 5.5 18c.8 2 3 3 6.5 3s5.7-1 6.5-3c1-2.5.5-6-2-9z"/></svg></div></div><span class="lab" style="color: #E8C15A;">Казна</span></div>
+    <div class="sc" data-scale="Армия"><span class="dot" style="background: #F6EFE3;"></span><div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="rgba(239,230,216,.2)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4l-9.5 9.5M20 4h-4M20 4v4M7 13l4 4M8.5 15.5L4 20"/></svg><div class="fill" style="height: 55%;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#EE8E80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4l-9.5 9.5M20 4h-4M20 4v4M7 13l4 4M8.5 15.5L4 20"/></svg></div></div><span class="lab" style="color: #EE8E80;">Армия</span></div>
+  </div>
+
+  <!-- Облачко приказа: что и зачем -->
+  <div class="say" style="height: 200px;">
+    <div style="display: flex; align-items: baseline; gap: 8px;"><span style="font: 400 9px/12px 'JetBrains Mono', monospace; letter-spacing: .14em; color: #7A6B5A; flex: 1;">ЦЕНТУРИОН БРАВУС · ПРИКАЗ</span><span style="font: 700 13px 'JetBrains Mono', monospace; color: #8A6A10;" aria-label="Сложность 2 звезды">★★</span></div>
+    <p style="font: 900 22px/24px Roboto, sans-serif; color: #2A221C;">Собрать показания в Иерусалиме</p>
+    <p style="font: 400 13px/18px Roboto, sans-serif;">Двое — и отчёт будет к следующему ходу. Чем сильнее отряд, тем полнее показания.</p>
+  </div>
+
+  <!-- Весы силы отряда: крупно, на стене -->
+  <div style="position: absolute; left: 20px; right: 20px; top: 352px; display: flex; flex-direction: column; gap: 10px;">
+    <div style="display: flex; align-items: baseline; gap: 10px;"><span style="font: 900 52px/52px Roboto, sans-serif; color: #F6EFE3;">350</span><span style="font: 500 14px Roboto, sans-serif; color: #B3A48D;">сила отряда</span><span style="margin-left: auto; padding: 6px 12px; border-radius: 999px; background: #8FCBA3; color: #17110D; font: 700 13px Roboto, sans-serif;">Полный отчёт</span></div>
+    <div style="position: relative; height: 40px;">
+      <div style="position: absolute; left: 0; right: 0; top: 8px; height: 14px; border-radius: 7px; overflow: hidden; display: flex;"><span style="width: 105px; background: rgba(238,142,128,.35);"></span><span style="width: 70px; background: rgba(232,193,90,.35);"></span><span style="flex: 1; background: rgba(143,203,163,.35);"></span></div>
+      <div style="position: absolute; left: 0; top: 8px; width: 306px; height: 14px; border-radius: 7px; background: linear-gradient(90deg, #EE8E80, #E8C15A 50%, #8FCBA3);"></div>
+      <span style="position: absolute; left: 104px; top: 2px; width: 2px; height: 26px; background: #EFE6D8;"></span><span style="position: absolute; left: 174px; top: 2px; width: 2px; height: 26px; background: #EFE6D8;"></span>
+      <span style="position: absolute; left: 0; top: 28px; font: 400 9px 'JetBrains Mono', monospace; color: #B3A48D;">ПРОВАЛ</span><span style="position: absolute; left: 108px; top: 28px; font: 400 9px 'JetBrains Mono', monospace; color: #B3A48D;">ЧАСТИЧНЫЙ</span><span style="position: absolute; left: 178px; top: 28px; font: 700 9px 'JetBrains Mono', monospace; color: #EFE6D8;">ПОЛНЫЙ · 200</span>
+    </div>
+  </div>
+
+  <!-- Гнёзда отряда на кромке стола: 2 открыто, 4 закрыто -->
+  <div style="position: absolute; left: 16px; right: 16px; top: 470px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px;">
+    <div class="slot" style="height: 96px; background: #2C1F17; box-shadow: inset 0 3px 8px rgba(0,0,0,.6);"><span class="coin">Ф</span><span class="pv" style="color: #EFE6D8;">210</span><span style="font: 400 8px 'JetBrains Mono', monospace; color: #8FCBA3;">+30</span></div>
+    <div class="slot" style="height: 96px; background: #2C1F17; box-shadow: inset 0 3px 8px rgba(0,0,0,.6);"><span class="coin">Ф</span><span class="pv" style="color: #EFE6D8;">140</span><span style="font: 400 8px 'JetBrains Mono', monospace; color: #8FCBA3;">+100</span></div>
+    <div class="slot" style="height: 96px; background: rgba(44,31,23,.55); color: #6E604F;" aria-label="Гнездо закрыто"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><div class="slot" style="height: 96px; background: rgba(44,31,23,.55); color: #6E604F;" aria-label="Гнездо закрыто"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><div class="slot" style="height: 96px; background: rgba(44,31,23,.55); color: #6E604F;" aria-label="Гнездо закрыто"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><div class="slot" style="height: 96px; background: rgba(44,31,23,.55); color: #6E604F;" aria-label="Гнездо закрыто"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+  </div>
+  <span style="position: absolute; left: 16px; right: 16px; top: 576px; font: 400 11px/14px Roboto, sans-serif; color: #B3A48D;">При отправке: Армия −5. Фабий и Феликс заняты до отчёта.</span>
+
+  <div style="position: absolute; left: 16px; right: 16px; top: 620px; display: flex; gap: 10px;">
+    <button class="ghost">Отложить</button>
+    <button class="btn" style="flex: 1;">Отправить отряд</button>
+  </div>
+
+  <!-- Стол: свободные агенты перетаскиваются в гнёзда приказа -->
+  <div class="desk" style="height: 136px;"></div>
+  <div style="position: absolute; left: 0; right: 0; bottom: 14px; display: flex; flex-direction: column; align-items: center; gap: 8px;">
+    <span style="font: 400 9px/12px 'JetBrains Mono', monospace; letter-spacing: .14em; color: #B3A48D;">ПЕРЕТАЩИТЕ АГЕНТА В ГНЕЗДО</span>
+    <div style="display: flex; gap: 18px;">
+      <button class="tok" aria-label="Прискус, рейтинг 290, работает один: в группе половина"><span class="coin">П</span><span class="tn">Прискус</span><span class="ts">★ 290</span></button>
+      <button class="tok" aria-label="Фабий в приказе"><span class="coin" style="background: transparent; box-shadow: none; border: 1.5px dashed #6E604F; color: #6E604F;">Ф</span><span class="tn" style="color: #8E7F6B;">Фабий</span><span class="ts" style="color: #8E7F6B; font-weight: 400;">в приказе</span></button>
+      <button class="tok" aria-label="Парвус, рейтинг 160, особая ставка: минус 5 казны"><span class="coin">П</span><span class="tn">Парвус</span><span class="ts">★ 160</span></button>
+      <button class="tok" aria-label="Феликс в приказе"><span class="coin" style="background: transparent; border: 1.5px dashed #6E604F; box-shadow: none; color: #6E604F;">Ф</span><span class="tn" style="color: #8E7F6B;">Феликс</span><span class="ts" style="color: #8E7F6B; font-weight: 400;">в приказе</span></button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

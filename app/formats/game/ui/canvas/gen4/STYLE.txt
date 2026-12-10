@@ -1,0 +1,8 @@
+STYLE (must match the attached reference avatars exactly):
+- Faceless low-poly vector portrait: flat faceted shading in large clean polygons, no noise, no gradients inside facets, no outlines.
+- The face is a smooth blank faceted skin shape: NO eyes, NO nose, NO mouth, NO eyebrows. Hair, beard, headwear and clothing are detailed in the same faceted style.
+- Light comes from the top right: the left half of the face is slightly darker.
+- Framing: bust from mid-chest up, character centered and facing the viewer, head in the upper third, shoulders reaching close to the left and right edges like the references.
+- Background: one solid flat color #C6EF1F (lime), no shadow, no vignette, no floor, no text, no frame.
+- Square image, 1024x1024.
+- Period: Roman province of Judea, 1st century AD. No anachronisms.

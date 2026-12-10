@@ -1,0 +1,5 @@
+assets/chars/clopas.webp
+assets/chars/joseph-barsabbas.webp
+assets/chars/mary-mother-mark.webp
+assets/chars/philip-evangelist.webp
+assets/chars/zebedee.webp

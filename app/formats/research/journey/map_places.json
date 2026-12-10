@@ -1,0 +1,932 @@
+[
+{
+"spec": "area:herod-realm",
+"name": "Царство Ирода",
+"alt": "разделено в 4 году до н. э.",
+"kind": null
+},
+{
+"spec": "area:u-judea",
+"name": "Префектура Иудея",
+"alt": "Иудея, Самария и Идумея; до 6 года н. э. этнархия Архелая",
+"kind": null
+},
+{
+"spec": "area:u-antipas",
+"name": "Тетрархия Ирода Антипы",
+"alt": "Галилея и Перея",
+"kind": null
+},
+{
+"spec": "area:u-salome",
+"name": "Удел Саломии",
+"alt": "Азот, Иамния и Фазаэлида; с 10 года н. э. имение Ливии",
+"kind": null
+},
+{
+"spec": "area:mediterranean",
+"name": "Великое море",
+"alt": "Средиземное море",
+"kind": null
+},
+{
+"spec": "area:egypt",
+"name": "Египет",
+"alt": "",
+"kind": null
+},
+{
+"spec": "area:sinai",
+"name": "Синай",
+"alt": "",
+"kind": null
+},
+{
+"spec": "area:arabia",
+"name": "Аравия",
+"alt": "",
+"kind": null
+},
+{
+"spec": "area:nabatea",
+"name": "Набатейское царство",
+"alt": "",
+"kind": null
+},
+{
+"spec": "area:cyprus",
+"name": "Кипр",
+"alt": "",
+"kind": null
+},
+{
+"spec": "area:phoenicia",
+"name": "Финикия",
+"alt": "",
+"kind": null
+},
+{
+"spec": "area:red-sea",
+"name": "Чермное море",
+"alt": "Красное море, Акабский залив",
+"kind": null
+},
+{
+"spec": "area:nile",
+"name": "Нил",
+"alt": "",
+"kind": null
+},
+{
+"spec": "area:dead-sea",
+"name": "Соленое море",
+"alt": "Мертвое море",
+"kind": null
+},
+{
+"spec": "area:galilee-sea",
+"name": "Море Галилейское",
+"alt": "Геннисаретское озеро, Тивериадское море",
+"kind": null
+},
+{
+"spec": "area:jordan",
+"name": "Иордан",
+"alt": "",
+"kind": null
+},
+{
+"spec": "area:lebanon",
+"name": "Ливан",
+"alt": "Ливанские горы",
+"kind": null
+},
+{
+"spec": "area:negev",
+"name": "Негев",
+"alt": "полуденная страна",
+"kind": null
+},
+{
+"spec": "area:judean-desert",
+"name": "Иудейская пустыня",
+"alt": "",
+"kind": null
+},
+{
+"spec": "area:gilead",
+"name": "Галаад",
+"alt": "",
+"kind": null
+},
+{
+"spec": "area:moab",
+"name": "Моав",
+"alt": "",
+"kind": null
+},
+{
+"spec": "area:edom",
+"name": "Едом",
+"alt": "Идумея ветхозаветная, гора Сеир",
+"kind": null
+},
+{
+"spec": "area:bashan",
+"name": "Васан",
+"alt": "",
+"kind": null
+},
+{
+"spec": "area:sharon",
+"name": "Равнина Сарон",
+"alt": "",
+"kind": null
+},
+{
+"spec": "area:jezreel-valley",
+"name": "Изреельская долина",
+"alt": "Ездрилон",
+"kind": null
+},
+{
+"spec": "area:huleh",
+"name": "Воды Меромские",
+"alt": "озеро Хула, Семехонитское",
+"kind": null
+},
+{
+"spec": "area:iturea",
+"name": "Итурея",
+"alt": "",
+"kind": null
+},
+{
+"spec": "area:trachonitis",
+"name": "Трахонитская область",
+"alt": "",
+"kind": null
+},
+{
+"spec": "area:gaulanitis",
+"name": "Гавланитида",
+"alt": "Голан",
+"kind": null
+},
+{
+"spec": "area:batanea",
+"name": "Батанея",
+"alt": "",
+"kind": null
+},
+{
+"spec": "area:auranitis",
+"name": "Авранитида",
+"alt": "Авран",
+"kind": null
+},
+{
+"spec": "area:shephelah",
+"name": "Шефела",
+"alt": "низменность",
+"kind": null
+},
+{
+"spec": "area:arabah",
+"name": "Арава",
+"alt": "равнина",
+"kind": null
+},
+{
+"spec": "region:judea",
+"name": "Иудея",
+"alt": null,
+"kind": null
+},
+{
+"spec": "region:samaria",
+"name": "Самария",
+"alt": null,
+"kind": null
+},
+{
+"spec": "region:idumea",
+"name": "Идумея",
+"alt": null,
+"kind": null
+},
+{
+"spec": "region:galilee",
+"name": "Галилея",
+"alt": null,
+"kind": null
+},
+{
+"spec": "region:perea",
+"name": "Перея",
+"alt": null,
+"kind": null
+},
+{
+"spec": "region:philip",
+"name": "Тетрархия Филиппа",
+"alt": null,
+"kind": null
+},
+{
+"spec": "region:decapolis",
+"name": "Десятиградие",
+"alt": null,
+"kind": null
+},
+{
+"spec": "region:salome_azotus",
+"name": "Владения Саломии: Азот и Иамния",
+"alt": null,
+"kind": null
+},
+{
+"spec": "region:salome_phasaelis",
+"name": "Владения Саломии: Фазаэлида",
+"alt": null,
+"kind": null
+},
+{
+"spec": "region:gaza_ascalon",
+"name": "Газа и Аскалон",
+"alt": null,
+"kind": null
+},
+{
+"spec": "region:syria",
+"name": "Римская провинция Сирия",
+"alt": null,
+"kind": null
+},
+{
+"spec": "place:mt-hermon",
+"name": "Ермон",
+"alt": "Хермон",
+"kind": "summit"
+},
+{
+"spec": "place:mt-carmel",
+"name": "Кармил",
+"alt": "Кармель",
+"kind": "summit"
+},
+{
+"spec": "place:masada",
+"name": "Масада",
+"alt": "",
+"kind": "fortress"
+},
+{
+"spec": "place:machaerus",
+"name": "Махерон",
+"alt": "Мукавир",
+"kind": "fortress"
+},
+{
+"spec": "place:herodium",
+"name": "Иродион",
+"alt": "Геродион",
+"kind": "fortress"
+},
+{
+"spec": "place:hyrcania",
+"name": "Гиркания",
+"alt": "",
+"kind": "fortress"
+},
+{
+"spec": "place:cypros",
+"name": "Кипрос",
+"alt": "",
+"kind": "fortress"
+},
+{
+"spec": "place:alexandrium",
+"name": "Александрион",
+"alt": "Сартаба",
+"kind": "fortress"
+},
+{
+"spec": "place:amathus",
+"name": "Амафунт",
+"alt": "",
+"kind": "city"
+},
+{
+"spec": "place:malatha",
+"name": "Малафа",
+"alt": "Малата",
+"kind": "village"
+},
+{
+"spec": "place:gadora",
+"name": "Гадора",
+"alt": "",
+"kind": "city"
+},
+{
+"spec": "place:archelais",
+"name": "Архелаида",
+"alt": "",
+"kind": "village"
+},
+{
+"spec": "place:phasaelis",
+"name": "Фазаэлида",
+"alt": "Фасаилис",
+"kind": "city"
+},
+{
+"spec": "place:thamna",
+"name": "Фамна",
+"alt": "Фамнаф-Сараи",
+"kind": "city"
+},
+{
+"spec": "place:ramathaim",
+"name": "Рамафаим",
+"alt": "Аримафея",
+"kind": "city"
+},
+{
+"spec": "place:schechem",
+"name": "Сихем",
+"alt": "",
+"kind": "city"
+},
+{
+"spec": "place:ginae",
+"name": "Гинея",
+"alt": "Дженин",
+"kind": "village"
+},
+{
+"spec": "place:gophna",
+"name": "Гофна",
+"alt": "Джифна",
+"kind": "city"
+},
+{
+"spec": "place:emmaus",
+"name": "Эммаус",
+"alt": "Никополь",
+"kind": "city"
+},
+{
+"spec": "place:gazara",
+"name": "Газара",
+"alt": "Газер",
+"kind": "city"
+},
+{
+"spec": "place:antipatris",
+"name": "Антипатрида",
+"alt": "Антипатрис",
+"kind": "city"
+},
+{
+"spec": "place:apollonia",
+"name": "Аполлония",
+"alt": "Арсуф",
+"kind": "city"
+},
+{
+"spec": "place:hippos",
+"name": "Гиппос",
+"alt": "Сусита",
+"kind": "city"
+},
+{
+"spec": "place:gadara",
+"name": "Гадара",
+"alt": "Умм-Кайс",
+"kind": "city"
+},
+{
+"spec": "place:scythopolis",
+"name": "Скифополь",
+"alt": "Беф-Сан",
+"kind": "city"
+},
+{
+"spec": "place:pella",
+"name": "Пелла",
+"alt": "Табакат-Фахль",
+"kind": "city"
+},
+{
+"spec": "place:gerasa",
+"name": "Гераса",
+"alt": "Джераш",
+"kind": "city"
+},
+{
+"spec": "place:philadelphia",
+"name": "Филадельфия",
+"alt": "Равва Аммонитская",
+"kind": "city"
+},
+{
+"spec": "place:adraa",
+"name": "Едрея",
+"alt": "Адраа",
+"kind": "city"
+},
+{
+"spec": "place:dion",
+"name": "Дион",
+"alt": "",
+"kind": "city"
+},
+{
+"spec": "place:abila",
+"name": "Авила",
+"alt": "Кувайлиба",
+"kind": "city"
+},
+{
+"spec": "place:canatha",
+"name": "Кенаф",
+"alt": "Канафа",
+"kind": "city"
+},
+{
+"spec": "place:soada",
+"name": "Соада",
+"alt": "Эс-Сувейда",
+"kind": "city"
+},
+{
+"spec": "place:damascus",
+"name": "Дамаск",
+"alt": "",
+"kind": "city"
+},
+{
+"spec": "place:bostra",
+"name": "Бостра",
+"alt": "Босра",
+"kind": "city"
+},
+{
+"spec": "place:bethsaida",
+"name": "Вифсаида",
+"alt": "Юлия",
+"kind": "city"
+},
+{
+"spec": "place:tiberias",
+"name": "Тивериада",
+"alt": "Тверия",
+"kind": "capital"
+},
+{
+"spec": "place:ptolemais",
+"name": "Птолемаида",
+"alt": "Акко",
+"kind": "city"
+},
+{
+"spec": "place:tyre",
+"name": "Тир",
+"alt": "Сур",
+"kind": "city"
+},
+{
+"spec": "place:sidon",
+"name": "Сидон",
+"alt": "Сайда",
+"kind": "city"
+},
+{
+"spec": "place:caesarea-maritima",
+"name": "Кесария Приморская",
+"alt": "Кесария Маритима",
+"kind": "capital"
+},
+{
+"spec": "place:joppa",
+"name": "Иоппия",
+"alt": "Яффа",
+"kind": "city"
+},
+{
+"spec": "place:lydda",
+"name": "Лидда",
+"alt": "Лод",
+"kind": "city"
+},
+{
+"spec": "place:samaria",
+"name": "Самария",
+"alt": "Севастия",
+"kind": "city"
+},
+{
+"spec": "place:neapolis",
+"name": "Неаполь",
+"alt": "Флавия Неаполь",
+"kind": "city"
+},
+{
+"spec": "place:jericho",
+"name": "Иерихон",
+"alt": "",
+"kind": "city"
+},
+{
+"spec": "place:baitogabra",
+"name": "Байтогабра",
+"alt": "Бет-Гуврин",
+"kind": "city"
+},
+{
+"spec": "place:ascalon",
+"name": "Аскалон",
+"alt": "Ашкелон",
+"kind": "city"
+},
+{
+"spec": "place:gaza",
+"name": "Газа",
+"alt": "",
+"kind": "city"
+},
+{
+"spec": "place:dora",
+"name": "Дора",
+"alt": "Дор",
+"kind": "city"
+},
+{
+"spec": "place:gabae",
+"name": "Габа",
+"alt": "Гиппеум",
+"kind": "city"
+},
+{
+"spec": "place:nazareth",
+"name": "Назарет",
+"alt": "",
+"kind": "village"
+},
+{
+"spec": "place:jezreel",
+"name": "Изреель",
+"alt": "",
+"kind": "city"
+},
+{
+"spec": "place:magdala",
+"name": "Магдала",
+"alt": "Мигдал",
+"kind": "city"
+},
+{
+"spec": "place:jotapata",
+"name": "Иотапата",
+"alt": "Йодфат",
+"kind": "fortress"
+},
+{
+"spec": "place:gennesaret",
+"name": "Геннисарет",
+"alt": "Геннисаретская равнина",
+"kind": "site"
+},
+{
+"spec": "place:capernaum",
+"name": "Капернаум",
+"alt": "Кфар-Нахум",
+"kind": "city"
+},
+{
+"spec": "place:chorazin",
+"name": "Хоразин",
+"alt": "Коразим",
+"kind": "village"
+},
+{
+"spec": "place:kedesh",
+"name": "Кедес",
+"alt": "Кедес Неффалимов",
+"kind": "city"
+},
+{
+"spec": "place:sarepta",
+"name": "Сарепта",
+"alt": "Сарепта Сидонская",
+"kind": "city"
+},
+{
+"spec": "place:abila-lysaniae",
+"name": "Авила Лисаниева",
+"alt": "Авила Авилинейская",
+"kind": "city"
+},
+{
+"spec": "place:gamala",
+"name": "Гамала",
+"alt": "Гамла",
+"kind": "fortress"
+},
+{
+"spec": "place:aere",
+"name": "Эра",
+"alt": "Эре",
+"kind": "village"
+},
+{
+"spec": "place:neue",
+"name": "Неве",
+"alt": "Нава",
+"kind": "village"
+},
+{
+"spec": "place:salecah",
+"name": "Салха",
+"alt": "Сальхад",
+"kind": "city"
+},
+{
+"spec": "place:shahba",
+"name": "Шахба",
+"alt": "Филиппополь",
+"kind": "village"
+},
+{
+"spec": "place:nelkomia",
+"name": "Нелкомия",
+"alt": "",
+"kind": "village"
+},
+{
+"spec": "place:raphana",
+"name": "Рафана",
+"alt": "",
+"kind": "city"
+},
+{
+"spec": "place:medeba",
+"name": "Медева",
+"alt": "Мадаба",
+"kind": "city"
+},
+{
+"spec": "place:heshbon",
+"name": "Есевон",
+"alt": "Хешбон",
+"kind": "city"
+},
+{
+"spec": "place:hebron",
+"name": "Хеврон",
+"alt": "Кириаф-Арба",
+"kind": "city"
+},
+{
+"spec": "place:areopolis",
+"name": "Ареополь",
+"alt": "Ар-Моав",
+"kind": "city"
+},
+{
+"spec": "place:engaddi",
+"name": "Эн-Геди",
+"alt": "Ен-Гадди",
+"kind": "village"
+},
+{
+"spec": "place:raphia",
+"name": "Рафия",
+"alt": "Рафах",
+"kind": "city"
+},
+{
+"spec": "place:callirrhoe",
+"name": "Каллироя",
+"alt": "Горячие источники Каллирои",
+"kind": "site"
+},
+{
+"spec": "place:dibon",
+"name": "Дивон",
+"alt": "Дибан",
+"kind": "city"
+},
+{
+"spec": "place:bethlehem",
+"name": "Вифлеем",
+"alt": "Вифлеем-Ефрафа",
+"kind": "village"
+},
+{
+"spec": "place:beth-haram",
+"name": "Беф-Гарам",
+"alt": "Ливиада",
+"kind": "city"
+},
+{
+"spec": "place:bethany",
+"name": "Вифания",
+"alt": "Эль-Айзария",
+"kind": "village"
+},
+{
+"spec": "place:beersheba",
+"name": "Вирсавия",
+"alt": "Беэр-Шева",
+"kind": "city"
+},
+{
+"spec": "place:haluza",
+"name": "Халуца",
+"alt": "Элуса",
+"kind": "city"
+},
+{
+"spec": "place:ashdod",
+"name": "Азот",
+"alt": "Ашдод",
+"kind": "city"
+},
+{
+"spec": "place:anthedon",
+"name": "Анфедон",
+"alt": "Агриппиада",
+"kind": "city"
+},
+{
+"spec": "place:adora",
+"name": "Адора",
+"alt": "Адораим",
+"kind": "city"
+},
+{
+"spec": "place:jamnia",
+"name": "Иамния",
+"alt": "Иавнеил",
+"kind": "city"
+},
+{
+"spec": "place:sepphoris",
+"name": "Сепфорис",
+"alt": "Циппори",
+"kind": "capital"
+},
+{
+"spec": "place:caesarea-philippi",
+"name": "Кесария Филиппова",
+"alt": "Панеада",
+"kind": "capital"
+},
+{
+"spec": "place:jerusalem",
+"name": "Иерусалим",
+"alt": "",
+"kind": "capital"
+},
+{
+"spec": "place:cana",
+"name": "Кана Галилейская",
+"alt": "Хирбет-Кана",
+"kind": "village"
+},
+{
+"spec": "place:nain",
+"name": "Наин",
+"alt": "Нейн",
+"kind": "village"
+},
+{
+"spec": "place:sychar",
+"name": "Сихарь",
+"alt": "Аскар",
+"kind": "village"
+},
+{
+"spec": "place:mt-tabor",
+"name": "Фавор",
+"alt": "Гора Фавор",
+"kind": "summit"
+},
+{
+"spec": "place:mt-gerizim",
+"name": "Гаризим",
+"alt": "Гора Гаризим",
+"kind": "summit"
+},
+{
+"spec": "place:mt-nebo",
+"name": "Нево",
+"alt": "Гора Нево",
+"kind": "summit"
+},
+{
+"spec": "place:bethabara",
+"name": "Вифавара",
+"alt": "Вифания за Иорданом",
+"kind": "site"
+},
+{
+"spec": "place:ephraim",
+"name": "Ефраим",
+"alt": "Ефрем",
+"kind": "village"
+},
+{
+"spec": "place:mt-olives",
+"name": "Гора Елеонская",
+"alt": "Елеон",
+"kind": "summit"
+},
+{
+"spec": "place:petra",
+"name": "Петра",
+"alt": "Ракму",
+"kind": "city"
+},
+{
+"spec": "place:memphis",
+"name": "Мемфис",
+"alt": "Ноф",
+"kind": "city"
+},
+{
+"spec": "place:pelusium",
+"name": "Син",
+"alt": "Пелусий",
+"kind": "city"
+},
+{
+"spec": "place:on",
+"name": "Он",
+"alt": "Илиополь",
+"kind": "city"
+},
+{
+"spec": "place:mt-sinai",
+"name": "Синай",
+"alt": "Хорив",
+"kind": "summit"
+},
+{
+"spec": "place:kadesh-barnea",
+"name": "Кадес-Варни",
+"alt": "Кадес",
+"kind": "site"
+},
+{
+"spec": "place:elath",
+"name": "Елаф",
+"alt": "Элана",
+"kind": "city"
+},
+{
+"spec": "place:paphos",
+"name": "Паф",
+"alt": "Неа-Пафос",
+"kind": "city"
+},
+{
+"spec": "place:salamis",
+"name": "Саламин",
+"alt": "Саламис Кипрский",
+"kind": "city"
+},
+{
+"spec": "place:tadmor",
+"name": "Фадмор",
+"alt": "Пальмира",
+"kind": "city"
+},
+{
+"spec": "place:hamath",
+"name": "Емаф",
+"alt": "Хама",
+"kind": "city"
+},
+{
+"spec": "place:gebal",
+"name": "Гевал",
+"alt": "Библ",
+"kind": "city"
+},
+{
+"spec": "place:arvad",
+"name": "Арвад",
+"alt": "Арадос",
+"kind": "city"
+},
+{
+"spec": "place:rameses",
+"name": "Раамсес",
+"alt": "Пи-Рамсес",
+"kind": "site"
+}
+]

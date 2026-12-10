@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>AC3 · Белый лён</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,400&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.hb{height:44px;min-width:44px;border:0;background:none;padding:0 1px;display:flex;align-items:center;justify-content:center;color:#EFE6D8;cursor:pointer}
+.chip{height:32px;padding:0 10px;border-radius:999px;background:rgba(20,14,10,.45);box-shadow:inset 0 0 0 1px rgba(239,230,216,.12);display:flex;align-items:center;gap:6px;font:500 13px Roboto,sans-serif;color:#EFE6D8}
+.chip b{font:700 12px 'JetBrains Mono',monospace}
+.hb:focus-visible .chip,.tok:focus-visible .coin{outline:2px solid #FFFFFF;outline-offset:2px}
+.scales{position:absolute;left:44px;right:44px;top:58px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.sc{display:flex;flex-direction:column;align-items:center;gap:4px}
+.dot{width:6px;height:6px;border-radius:50%}
+.ic{position:relative;width:30px;height:30px}
+.ic svg{position:absolute;left:0;bottom:0}
+.fill{position:absolute;left:0;right:0;bottom:0;overflow:hidden}
+.lab{font:500 9px/11px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+.say{position:absolute;left:16px;right:16px;top:128px;height:246px;box-sizing:border-box;justify-content:center;padding:14px 16px;border-radius:18px;background:#F1E9DC;color:#2A221C;box-shadow:0 12px 28px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:7px}
+.say p{margin:0}
+.card{position:absolute;left:70px;top:410px;width:250px;height:250px;border-radius:22px;overflow:hidden;box-shadow:0 26px 50px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.14)}
+.card img{position:absolute;left:50%;bottom:0;height:92%;transform:translateX(-50%)}
+.plate{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;display:flex;flex-direction:column;gap:2px}
+.back{position:absolute;left:70px;top:410px;width:250px;height:250px;border-radius:22px;background:repeating-linear-gradient(45deg,rgba(239,230,216,.05) 0 2px,transparent 2px 10px),#3A2E25;box-shadow:0 12px 26px rgba(0,0,0,.45),inset 0 0 0 1px rgba(239,230,216,.12)}
+.back i{position:absolute;inset:12px;border-radius:14px;border:1px solid rgba(239,230,216,.16)}
+.desk{position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(180deg,#5A4130 0,#4A3426 3px,#3B2A1F 40%,#2C1F17 100%);box-shadow:0 -10px 30px rgba(0,0,0,.45)}
+.tok{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;color:#EFE6D8;cursor:pointer}
+.coin{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7A6A55,#4A3E31);box-shadow:inset 0 0 0 1.5px #A89478,0 4px 8px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;font:900 16px Roboto,sans-serif}
+.tn{font:500 11px/13px Roboto,sans-serif}
+.ts{font:700 10px/12px 'JetBrains Mono',monospace;color:#E8C15A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; color: #EFE6D8; font-family: Roboto, system-ui, sans-serif; background: radial-gradient(ellipse 70% 45% at 50% 30%, rgba(255,190,110,.12) 0%, rgba(255,190,110,0) 70%), radial-gradient(ellipse 120% 80% at 50% 20%, #3A2F28 0%, #241C17 60%, #17110D 100%);">
+
+  <!-- Шапка -->
+  <div style="position: relative; display: flex; align-items: center; gap: 2px; padding: 8px 10px 0 6px;">
+    <button class="hb" aria-label="Выйти из игры" style="color: #CDBFA8;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px;">
+      <span style="font: 700 15px/18px Roboto, sans-serif;">Абруций</span>
+      <span style="font: 400 9px/12px 'JetBrains Mono', monospace; letter-spacing: .12em; color: #B3A48D;">ХОД 15 / 15</span>
+    </div>
+    <button class="hb" aria-label="Задачи: выполнено 1 из 2"><span class="chip">Задачи <b>1/2</b></span></button>
+    <button class="hb" aria-label="Дело: 7 из 14 записей"><span class="chip">Дело <b>7</b></span></button>
+    <button class="hb" aria-label="Дневник"><span class="chip" style="padding: 0 9px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></svg></span></button>
+  </div>
+
+  <!-- Шкалы: значки заливаются снизу по уровню, цвет направления -->
+  <div class="scales" role="group" aria-label="Шкалы: Храм 45, Народ 60, Казна 35, Армия 55">
+    <div class="sc" data-scale="Храм"><span class="dot" style="background: #F6EFE3;"></span><div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="rgba(239,230,216,.2)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5 6v3a7 7 0 0 0 14 0V6M8.5 6v3a3.5 3.5 0 0 0 7 0V6M8 20h8"/></svg><div class="fill" style="height: 45%;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#9FB0EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5 6v3a7 7 0 0 0 14 0V6M8.5 6v3a3.5 3.5 0 0 0 7 0V6M8 20h8"/></svg></div></div><span class="lab" style="color: #9FB0EE;">Храм</span></div>
+    <div class="sc" data-scale="Народ"><span class="dot"></span><div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="rgba(239,230,216,.2)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg><div class="fill" style="height: 60%;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#8FCBA3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg></div></div><span class="lab" style="color: #8FCBA3;">Народ</span></div>
+    <div class="sc" data-scale="Казна"><span class="dot"></span><div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="rgba(239,230,216,.2)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l-2 3h-2zM7.5 9C5 12 4.5 15.5 5.5 18c.8 2 3 3 6.5 3s5.7-1 6.5-3c1-2.5.5-6-2-9z"/></svg><div class="fill" style="height: 35%;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#E8C15A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l-2 3h-2zM7.5 9C5 12 4.5 15.5 5.5 18c.8 2 3 3 6.5 3s5.7-1 6.5-3c1-2.5.5-6-2-9z"/></svg></div></div><span class="lab" style="color: #E8C15A;">Казна</span></div>
+    <div class="sc" data-scale="Армия"><span class="dot" style="background: #F6EFE3;"></span><div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="rgba(239,230,216,.2)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4l-9.5 9.5M20 4h-4M20 4v4M7 13l4 4M8.5 15.5L4 20"/></svg><div class="fill" style="height: 55%;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#EE8E80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4l-9.5 9.5M20 4h-4M20 4v4M7 13l4 4M8.5 15.5L4 20"/></svg></div></div><span class="lab" style="color: #EE8E80;">Армия</span></div>
+  </div>
+
+  <!-- Его реплика: облачко над картой, растёт вверх -->
+  <div class="say">
+    <p style="font: 400 14px/20px Roboto, sans-serif; color: #4A3F35;">— У купальни Вифезда встал человек, болевший 38 лет, и понёс постель — в субботу. В Храме ищут, кто велел ему идти. <i style="color: #2A221C;">Исцелённый слышал: «встань, возьми постель твою и ходи.»</i></p>
+    <p style="font: 700 19px/25px Roboto, sans-serif;">Проверите сами — или оставите это Храму?</p>
+    <svg width="26" height="14" viewBox="0 0 26 14" aria-hidden="true" style="position: absolute; left: 50%; bottom: -13px; margin-left: -13px;"><path d="M0 0h26L13 14z" fill="#F1E9DC"/></svg>
+  </div>
+
+  <!-- Колода рубашкой вверх: всегда в одном месте -->
+  <div class="back" style="transform: translate(-3px, 10px) rotate(-3deg);"><i></i></div>
+  <div class="back" style="transform: translate(2px, 5px) rotate(2deg);"><i></i></div>
+
+  <!-- Карта персонажа (Храм → сине-фиолетовый фон), тянут вправо -->
+  <div class="card" style="background: radial-gradient(ellipse 80% 60% at 50% 35%, #4E5E9A 0%, #2F3965 60%, #1E2545 100%); transform: translateX(22px) rotate(7deg); transform-origin: 50% 140%;">
+    <img src="/_blob/185982aab61e344201e833075bc26190" alt="Посланник Авдий">
+    <div class="plate" style="background: linear-gradient(180deg, rgba(20,24,46,0) 0%, rgba(20,24,46,.92) 50%);">
+      <span style="font: 900 21px/23px Roboto, sans-serif; text-transform: uppercase; color: #F6EFE3;">Посланник</span>
+      <span style="font: 500 13px/16px Roboto, sans-serif; color: #C5CDEB;">Авдий</span>
+    </div>
+  </div>
+
+  <!-- Ответ героя: облачко на верхнем крае карты, хвостик уходит вправо — говорит герой «из-за кадра» -->
+  <div style="position: absolute; right: 22px; top: 396px;">
+    <div style="padding: 10px 16px; border-radius: 18px; background: #FFFFFF; color: #17110D; font: 700 17px/20px Roboto, sans-serif; box-shadow: 0 8px 22px rgba(0,0,0,.4), 0 0 20px rgba(255,255,255,.25); white-space: nowrap;">Не вмешиваться</div>
+    <svg width="18" height="16" viewBox="0 0 18 16" aria-hidden="true" style="position: absolute; right: -14px; top: 18px;"><path d="M0 0l18 12L0 16z" fill="#FFFFFF"/></svg>
+  </div>
+
+  <button style="position: absolute; left: 16px; right: 16px; top: 676px; height: 44px; border: 0; border-radius: 999px; background: #FFFFFF; color: #17110D; font: 700 16px Roboto, sans-serif; box-shadow: 0 0 18px rgba(255,255,255,.25);">Отправить · образец главной кнопки</button>
+  <!-- Стол с жетонами агентов -->
+  <div class="desk" style="height: 118px;"></div>
+  <div style="position: absolute; left: 0; right: 0; bottom: 16px; display: flex; flex-direction: column; align-items: center; gap: 8px;">
+    <span style="font: 400 9px/12px 'JetBrains Mono', monospace; letter-spacing: .14em; color: #B3A48D;">АГЕНТЫ</span>
+    <div style="display: flex; gap: 18px;">
+      <button class="tok" aria-label="Прискус, рейтинг 290"><span class="coin">П</span><span class="tn">Прискус</span><span class="ts">★ 290</span></button>
+      <button class="tok" aria-label="Фабий, рейтинг 190"><span class="coin">Ф</span><span class="tn">Фабий</span><span class="ts">★ 190</span></button>
+      <button class="tok" aria-label="Парвус, рейтинг 165"><span class="coin">П</span><span class="tn">Парвус</span><span class="ts">★ 165</span></button>
+      <button class="tok" aria-label="Феликс, рейтинг 50"><span class="coin">Ф</span><span class="tn">Феликс</span><span class="ts">★ 50</span></button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

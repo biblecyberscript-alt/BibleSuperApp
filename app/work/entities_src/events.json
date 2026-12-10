@@ -1,0 +1,585 @@
+[
+  {
+    "id": "event:jhn-1-testimony",
+    "title": "Ответ Иоанна посланникам из Иерусалима",
+    "ref": "JHN.1.19-28",
+    "place": "place:bethabara",
+    "participants": [
+      "person:john-baptist",
+      "group:jews",
+      "group:priests",
+      "group:levites",
+      "group:pharisees"
+    ]
+  },
+  {
+    "id": "event:jhn-1-lamb",
+    "title": "Иоанн свидетельствует об Иисусе",
+    "ref": "JHN.1.29-34",
+    "place": "place:bethabara",
+    "participants": [
+      "person:john-baptist",
+      "person:jesus-christ"
+    ]
+  },
+  {
+    "id": "event:jhn-1-first-disciples",
+    "title": "Первые ученики и встреча с Симоном",
+    "ref": "JHN.1.35-42",
+    "place": "place:bethabara",
+    "participants": [
+      "person:jesus-christ",
+      "person:john-baptist",
+      "person:andrew",
+      "person:peter",
+      "group:john-disciples"
+    ]
+  },
+  {
+    "id": "event:jhn-1-philip-nathanael",
+    "title": "Призвание Филиппа и встреча с Нафанаилом",
+    "ref": "JHN.1.43-51",
+    "place": "place:galilee",
+    "participants": [
+      "person:jesus-christ",
+      "person:philip-apostle",
+      "person:nathanael"
+    ]
+  },
+  {
+    "id": "event:jhn-2-cana",
+    "title": "Вода становится вином на браке в Кане",
+    "ref": "JHN.2.1-11",
+    "place": "place:cana",
+    "participants": [
+      "person:jesus-christ",
+      "person:mary-mother-jesus",
+      "person:wedding-master",
+      "person:cana-bridegroom",
+      "group:disciples"
+    ]
+  },
+  {
+    "id": "event:jhn-2-temple",
+    "title": "Иисус изгоняет торговцев из храма",
+    "ref": "JHN.2.13-22",
+    "place": "place:jerusalem-temple",
+    "participants": [
+      "person:jesus-christ",
+      "group:jews",
+      "group:disciples"
+    ]
+  },
+  {
+    "id": "event:jhn-3-nicodemus",
+    "title": "Ночная беседа с Никодимом",
+    "ref": "JHN.3.1-21",
+    "place": "place:jerusalem",
+    "participants": [
+      "person:jesus-christ",
+      "person:nicodemus"
+    ]
+  },
+  {
+    "id": "event:jhn-3-aenon",
+    "title": "Крещение в Еноне и свидетельство Иоанна",
+    "ref": "JHN.3.23-36",
+    "place": "place:aenon",
+    "participants": [
+      "person:john-baptist",
+      "group:john-disciples",
+      "group:jews"
+    ]
+  },
+  {
+    "id": "event:jhn-4-well",
+    "title": "Беседа с самарянкой у колодца",
+    "ref": "JHN.4.1-42",
+    "place": "place:sychar",
+    "participants": [
+      "person:jesus-christ",
+      "person:samaritan-woman",
+      "group:disciples",
+      "group:samaritans"
+    ]
+  },
+  {
+    "id": "event:jhn-4-official",
+    "title": "Исцеление сына царедворца",
+    "ref": "JHN.4.43-54",
+    "place": "place:cana",
+    "participants": [
+      "person:jesus-christ",
+      "person:royal-official-capernaum",
+      "person:official-son"
+    ]
+  },
+  {
+    "id": "event:jhn-5-bethesda",
+    "title": "Исцеление больного у Вифезды",
+    "ref": "JHN.5.1-9",
+    "place": "place:bethesda",
+    "participants": [
+      "person:jesus-christ",
+      "person:bethesda-paralytic"
+    ]
+  },
+  {
+    "id": "event:jhn-6-feeding",
+    "title": "Насыщение пяти тысяч",
+    "ref": "JHN.6.1-15",
+    "place": "place:tiberias-outskirts",
+    "participants": [
+      "person:jesus-christ",
+      "person:philip-apostle",
+      "person:andrew",
+      "person:boy-five-loaves",
+      "group:disciples"
+    ]
+  },
+  {
+    "id": "event:jhn-6-water",
+    "title": "Иисус идёт по морю к ученикам",
+    "ref": "JHN.6.16-21",
+    "place": "place:galilee-sea",
+    "participants": [
+      "person:jesus-christ",
+      "group:disciples"
+    ]
+  },
+  {
+    "id": "event:jhn-6-bread",
+    "title": "Беседа о хлебе жизни",
+    "ref": "JHN.6.22-59",
+    "place": "place:capernaum-synagogue",
+    "participants": [
+      "person:jesus-christ",
+      "group:jews"
+    ]
+  },
+  {
+    "id": "event:jhn-6-twelve",
+    "title": "Уход многих учеников и ответ Петра",
+    "ref": "JHN.6.60-71",
+    "place": "place:capernaum",
+    "participants": [
+      "person:jesus-christ",
+      "person:peter",
+      "person:judas-iscariot",
+      "group:disciples",
+      "group:twelve"
+    ]
+  },
+  {
+    "id": "event:jhn-7-tabernacles",
+    "title": "Иисус приходит на праздник Кущей",
+    "ref": "JHN.7.1-13",
+    "place": "place:jerusalem",
+    "participants": [
+      "person:jesus-christ",
+      "group:jesus-brothers",
+      "group:jews"
+    ]
+  },
+  {
+    "id": "event:jhn-7-teaching",
+    "title": "Учение в храме и попытка схватить Иисуса",
+    "ref": "JHN.7.14-36",
+    "place": "place:jerusalem-temple",
+    "participants": [
+      "person:jesus-christ",
+      "group:jews",
+      "group:jerusalemites",
+      "group:pharisees",
+      "group:chief-priests",
+      "group:temple-guards"
+    ]
+  },
+  {
+    "id": "event:jhn-7-guards",
+    "title": "Служители возвращаются, Никодим возражает",
+    "ref": "JHN.7.45-53",
+    "place": "place:jerusalem",
+    "participants": [
+      "person:nicodemus",
+      "group:temple-guards",
+      "group:chief-priests",
+      "group:pharisees"
+    ]
+  },
+  {
+    "id": "event:jhn-8-accused-woman",
+    "title": "Иисус и женщина, которую привели обвинители",
+    "ref": "JHN.8.1-11",
+    "place": "place:jerusalem-temple",
+    "participants": [
+      "person:jesus-christ",
+      "person:woman-adultery",
+      "group:scribes",
+      "group:pharisees"
+    ]
+  },
+  {
+    "id": "event:jhn-8-light",
+    "title": "Иисус говорит о свете мира",
+    "ref": "JHN.8.12-30",
+    "place": "place:temple-treasury",
+    "participants": [
+      "person:jesus-christ",
+      "group:pharisees",
+      "group:jews"
+    ]
+  },
+  {
+    "id": "event:jhn-8-abraham",
+    "title": "Спор о свободе и Аврааме",
+    "ref": "JHN.8.31-59",
+    "place": "place:jerusalem-temple",
+    "participants": [
+      "person:jesus-christ",
+      "group:jews"
+    ]
+  },
+  {
+    "id": "event:jhn-9-siloam",
+    "title": "Слепорождённый прозревает после омовения",
+    "ref": "JHN.9.1-12",
+    "place": "place:siloam",
+    "participants": [
+      "person:jesus-christ",
+      "person:man-born-blind",
+      "group:disciples"
+    ]
+  },
+  {
+    "id": "event:jhn-9-questioning",
+    "title": "Фарисеи расспрашивают прозревшего и его родителей",
+    "ref": "JHN.9.13-34",
+    "place": "place:jerusalem",
+    "participants": [
+      "person:man-born-blind",
+      "group:pharisees",
+      "group:jews",
+      "group:blind-mans-parents"
+    ]
+  },
+  {
+    "id": "event:jhn-10-shepherd",
+    "title": "Притча о добром пастыре",
+    "ref": "JHN.10.1-21",
+    "place": "place:jerusalem",
+    "participants": [
+      "person:jesus-christ",
+      "group:jews"
+    ]
+  },
+  {
+    "id": "event:jhn-10-dedication",
+    "title": "Спор на празднике Обновления",
+    "ref": "JHN.10.22-39",
+    "place": "place:solomons-portico",
+    "participants": [
+      "person:jesus-christ",
+      "group:jews"
+    ]
+  },
+  {
+    "id": "event:jhn-10-jordan",
+    "title": "Возвращение к месту крещения за Иорданом",
+    "ref": "JHN.10.40-42",
+    "place": "place:bethabara",
+    "participants": [
+      "person:jesus-christ"
+    ]
+  },
+  {
+    "id": "event:jhn-11-lazarus",
+    "title": "Воскрешение Лазаря",
+    "ref": "JHN.11.1-46",
+    "place": "place:bethany",
+    "participants": [
+      "person:jesus-christ",
+      "person:lazarus-bethany",
+      "person:mary-bethany",
+      "person:martha",
+      "person:thomas",
+      "group:disciples",
+      "group:jews"
+    ]
+  },
+  {
+    "id": "event:jhn-11-council",
+    "title": "Совет первосвященников и фарисеев",
+    "ref": "JHN.11.47-53",
+    "place": "place:jerusalem",
+    "participants": [
+      "person:caiaphas",
+      "group:chief-priests",
+      "group:pharisees"
+    ]
+  },
+  {
+    "id": "event:jhn-12-anointing",
+    "title": "Мария помазывает ноги Иисуса",
+    "ref": "JHN.12.1-11",
+    "place": "place:bethany",
+    "participants": [
+      "person:jesus-christ",
+      "person:mary-bethany",
+      "person:martha",
+      "person:lazarus-bethany",
+      "person:judas-iscariot",
+      "group:chief-priests"
+    ]
+  },
+  {
+    "id": "event:jhn-12-entry",
+    "title": "Вход Иисуса в Иерусалим",
+    "ref": "JHN.12.12-19",
+    "place": "place:jerusalem",
+    "participants": [
+      "person:jesus-christ",
+      "group:disciples",
+      "group:pharisees"
+    ]
+  },
+  {
+    "id": "event:jhn-12-greeks",
+    "title": "Еллины хотят увидеть Иисуса",
+    "ref": "JHN.12.20-36",
+    "place": "place:jerusalem",
+    "participants": [
+      "person:jesus-christ",
+      "group:greeks",
+      "person:philip-apostle",
+      "person:andrew"
+    ]
+  },
+  {
+    "id": "event:jhn-13-footwashing",
+    "title": "Иисус умывает ноги ученикам",
+    "ref": "JHN.13.1-20",
+    "place": "place:jerusalem",
+    "participants": [
+      "person:jesus-christ",
+      "person:peter",
+      "person:judas-iscariot",
+      "group:disciples"
+    ]
+  },
+  {
+    "id": "event:jhn-13-betrayal",
+    "title": "Уход Иуды и предупреждение Петру",
+    "ref": "JHN.13.21-38",
+    "place": "place:jerusalem",
+    "participants": [
+      "person:jesus-christ",
+      "person:judas-iscariot",
+      "person:peter",
+      "person:beloved-disciple",
+      "group:disciples"
+    ]
+  },
+  {
+    "id": "event:jhn-14-farewell",
+    "title": "Прощальная беседа и обещание Утешителя",
+    "ref": "JHN.14.1-31",
+    "place": "place:jerusalem",
+    "participants": [
+      "person:jesus-christ",
+      "person:thomas",
+      "person:philip-apostle",
+      "person:thaddaeus",
+      "group:disciples"
+    ]
+  },
+  {
+    "id": "event:jhn-15-vine",
+    "title": "Виноградная лоза и заповедь любви",
+    "ref": "JHN.15.1-27",
+    "place": "place:jerusalem",
+    "participants": [
+      "person:jesus-christ",
+      "group:disciples"
+    ]
+  },
+  {
+    "id": "event:jhn-16-sorrow",
+    "title": "Обещание утешения ученикам",
+    "ref": "JHN.16.1-33",
+    "place": "place:jerusalem",
+    "participants": [
+      "person:jesus-christ",
+      "group:disciples"
+    ]
+  },
+  {
+    "id": "event:jhn-17-prayer",
+    "title": "Молитва Иисуса перед арестом",
+    "ref": "JHN.17.1-26",
+    "place": "place:jerusalem",
+    "participants": [
+      "person:jesus-christ",
+      "group:disciples"
+    ]
+  },
+  {
+    "id": "event:jhn-18-arrest",
+    "title": "Арест Иисуса в саду за Кедроном",
+    "ref": "JHN.18.1-12",
+    "place": "place:kidron-garden",
+    "participants": [
+      "person:jesus-christ",
+      "person:judas-iscariot",
+      "person:peter",
+      "person:malchus",
+      "group:disciples",
+      "group:roman-soldiers",
+      "group:temple-guards"
+    ]
+  },
+  {
+    "id": "event:jhn-18-annas",
+    "title": "Допрос у Анны",
+    "ref": "JHN.18.13-24",
+    "place": "place:jerusalem",
+    "participants": [
+      "person:jesus-christ",
+      "person:annas",
+      "person:temple-officer-jesus"
+    ]
+  },
+  {
+    "id": "event:jhn-18-denial",
+    "title": "Пётр трижды отрекается от Иисуса",
+    "ref": "JHN.18.15-27",
+    "place": "place:high-priest-courtyard",
+    "participants": [
+      "person:peter",
+      "person:high-priest-acquaintance",
+      "person:high-priest-maid",
+      "person:malchus-relative"
+    ]
+  },
+  {
+    "id": "event:jhn-18-pilate",
+    "title": "Допрос у Пилата и выбор Вараввы",
+    "ref": "JHN.18.28-40",
+    "place": "place:praetorium",
+    "participants": [
+      "person:jesus-christ",
+      "person:pontius-pilate",
+      "person:barabbas",
+      "group:jews",
+      "group:chief-priests"
+    ]
+  },
+  {
+    "id": "event:jhn-19-sentencing",
+    "title": "Пилат отдаёт Иисуса на распятие",
+    "ref": "JHN.19.1-16",
+    "place": "place:gabbatha",
+    "participants": [
+      "person:jesus-christ",
+      "person:pontius-pilate",
+      "group:roman-soldiers",
+      "group:chief-priests",
+      "group:temple-guards",
+      "group:jews"
+    ]
+  },
+  {
+    "id": "event:jhn-19-cross",
+    "title": "Распятие и смерть Иисуса",
+    "ref": "JHN.19.17-37",
+    "place": "place:golgotha",
+    "participants": [
+      "person:jesus-christ",
+      "person:mary-mother-jesus",
+      "person:mary-clopas",
+      "person:mary-magdalene",
+      "person:beloved-disciple",
+      "person:soldier-pierced-side",
+      "group:roman-soldiers"
+    ]
+  },
+  {
+    "id": "event:jhn-19-burial",
+    "title": "Иосиф и Никодим погребают Иисуса",
+    "ref": "JHN.19.38-42",
+    "place": "place:jesus-tomb",
+    "participants": [
+      "person:jesus-christ",
+      "person:joseph-arimathea",
+      "person:nicodemus"
+    ]
+  },
+  {
+    "id": "event:jhn-20-empty-tomb",
+    "title": "Мария, Пётр и другой ученик у пустого гроба",
+    "ref": "JHN.20.1-10",
+    "place": "place:jesus-tomb",
+    "participants": [
+      "person:mary-magdalene",
+      "person:peter",
+      "person:beloved-disciple"
+    ]
+  },
+  {
+    "id": "event:jhn-20-mary",
+    "title": "Иисус является Марии Магдалине",
+    "ref": "JHN.20.11-18",
+    "place": "place:jesus-tomb",
+    "participants": [
+      "person:mary-magdalene",
+      "person:jesus-christ"
+    ]
+  },
+  {
+    "id": "event:jhn-20-disciples",
+    "title": "Иисус является собравшимся ученикам",
+    "ref": "JHN.20.19-23",
+    "place": "place:jerusalem",
+    "participants": [
+      "person:jesus-christ",
+      "group:disciples"
+    ]
+  },
+  {
+    "id": "event:jhn-20-thomas",
+    "title": "Иисус является Фоме",
+    "ref": "JHN.20.24-29",
+    "place": "place:jerusalem",
+    "participants": [
+      "person:jesus-christ",
+      "person:thomas",
+      "group:disciples"
+    ]
+  },
+  {
+    "id": "event:jhn-21-fishing",
+    "title": "Улов и трапеза на берегу",
+    "ref": "JHN.21.1-14",
+    "place": "place:galilee-sea",
+    "participants": [
+      "person:jesus-christ",
+      "person:peter",
+      "person:thomas",
+      "person:nathanael",
+      "person:beloved-disciple",
+      "group:sons-of-zebedee",
+      "group:disciples"
+    ]
+  },
+  {
+    "id": "event:jhn-21-peter",
+    "title": "Поручение Петру и вопрос о другом ученике",
+    "ref": "JHN.21.15-23",
+    "place": "place:galilee-sea",
+    "participants": [
+      "person:jesus-christ",
+      "person:peter",
+      "person:beloved-disciple"
+    ]
+  }
+]

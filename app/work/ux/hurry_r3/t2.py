@@ -1,0 +1,21 @@
+from lib import *
+async def sc(pg): return await pg.evaluate("document.getElementById('rscroll')&&document.getElementById('rscroll').scrollTop")
+async def hl(pg): return await pg.evaluate("history.length+' '+JSON.stringify(history.state)")
+async def head(pg): return (await text(pg))[:50].replace('\n','|')
+async def main():
+    async with async_playwright() as p:
+        b,c,pg=await open_(p)
+        await pg.wait_for_timeout(1000)
+        print('start',await head(pg),await hl(pg))
+        await pg.locator('[data-act=tab][data-id=home]').click(); print('tap Главная'); await pg.wait_for_timeout(700)
+        print('home',await head(pg),await hl(pg)); await pg.screenshot(path='t2_home.png')
+        await pg.locator('[data-act=goverse]').first.click(); print('tap Открыть в тексте'); await pg.wait_for_timeout(1200)
+        print('after',await head(pg),await sc(pg),await hl(pg)); await pg.screenshot(path='t2_a.png')
+        t=await text(pg); print([l for l in t.split('\n') if '4:24' in l or 'Вернуться' in l or 'Бог есть дух' in l][:5])
+        print('vis24', await pg.evaluate("(()=>{var e=document.querySelector('[data-v=\"JHN.4.24\"],#v-JHN-4-24,[id*=\"4.24\"]');if(!e)return 'noel';var r=e.getBoundingClientRect();return r.top})()"))
+        await pg.go_back(); await pg.wait_for_timeout(900)
+        print('BACK1',pg.url,await head(pg),await hl(pg)); await pg.screenshot(path='t2_b.png')
+        await pg.go_back(); await pg.wait_for_timeout(900)
+        print('BACK2',pg.url,await head(pg))
+        await b.close()
+asyncio.run(main())

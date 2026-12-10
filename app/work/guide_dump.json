@@ -1,0 +1,2460 @@
+{
+ "banners0": [
+  {
+   "contentKind": "reference",
+   "stub": false,
+   "id": "guide",
+   "title": "Пройдём Евангелие от Иоанна вместе?",
+   "subtitle": "~5 минут в день, без экзаменов",
+   "cta": "Начнём",
+   "open": "page:research",
+   "params": {
+    "page": "scene",
+    "scene": "onboard"
+   },
+   "formatId": "bsa.research"
+  }
+ ],
+ "tiles0": [
+  {
+   "contentKind": "reference",
+   "stub": false,
+   "id": "research",
+   "title": "Путеводитель",
+   "subtitle": "план 0 из 21",
+   "icon": "mascot",
+   "progress": {
+    "value": 0,
+    "label": "0/21"
+   },
+   "open": "page:research",
+   "formatId": "bsa.research"
+  }
+ ],
+ "onboard": {
+  "contentKind": "reference",
+  "stub": false,
+  "id": "research",
+  "kind": "scene",
+  "scene": "onboard",
+  "questions": [
+   {
+    "key": "read",
+    "question": "Ты уже читал(а) Библию?",
+    "subtitle": "От этого зависит, сколько я буду пояснять",
+    "cards": [
+     {
+      "id": "never",
+      "label": "Ещё нет"
+     },
+     {
+      "id": "some",
+      "label": "Немного"
+     },
+     {
+      "id": "often",
+      "label": "Читаю часто"
+     }
+    ],
+    "reply": {
+     "never": "Тогда начнём с самого начала и не будем спешить.",
+     "some": "Хорошо. Буду пояснять там, где текст неочевиден.",
+     "often": "Отлично. Буду реже вмешиваться и чаще спрашивать."
+    }
+   },
+   {
+    "key": "like",
+    "question": "Что тебе интереснее?",
+    "subtitle": "Подберу вопросы по пути",
+    "cards": [
+     {
+      "id": "who",
+      "label": "Кто такой Иисус"
+     },
+     {
+      "id": "life",
+      "label": "Вопросы жизни"
+     },
+     {
+      "id": "story",
+      "label": "История и люди"
+     }
+    ],
+    "reply": {
+     "who": "В каждой главе покажу, что Иисус говорит о Себе.",
+     "life": "Буду замечать, о чём текст спрашивает тебя самого.",
+     "story": "Буду рассказывать, как жили люди того времени."
+    }
+   },
+   {
+    "key": "time",
+    "question": "Сколько времени у тебя обычно есть?",
+    "subtitle": "Один шаг — около 5 минут",
+    "cards": [
+     {
+      "id": "5",
+      "label": "~5 минут"
+     },
+     {
+      "id": "10",
+      "label": "~10 минут"
+     },
+     {
+      "id": "0",
+      "label": "Сколько получится"
+     }
+    ],
+    "reply": {
+     "0": "Тогда просто продолжим, когда будет время.",
+     "5": "Один шаг за раз — как раз.",
+     "10": "Можно пройти два шага подряд."
+    }
+   }
+  ],
+  "command": "onboard",
+  "skip": "skipOnboard",
+  "draft": true,
+  "formatId": "bsa.research"
+ },
+ "banners1": [
+  {
+   "contentKind": "reference",
+   "stub": false,
+   "id": "guide",
+   "title": "Продолжим с Ин 1:1–18",
+   "subtitle": "Слово стало плотью · ~3 мин",
+   "cta": "Продолжить",
+   "open": "chapter:JHN.1",
+   "params": {
+    "verseId": "JHN.1.1",
+    "stepId": "step:1a"
+   },
+   "formatId": "bsa.research"
+  }
+ ],
+ "plan0": {
+  "contentKind": "reference",
+  "stub": false,
+  "id": "research",
+  "kind": "guidePlan",
+  "title": "План · Знакомство с Евангелием",
+  "plan": {
+   "id": "plan:intro",
+   "title": "Знакомство с Евангелием"
+  },
+  "draft": true,
+  "started": true,
+  "finished": false,
+  "onboarded": true,
+  "mascot": {
+   "text": "Начнём? Один шаг — около 5 минут.",
+   "refs": []
+  },
+  "next": {
+   "stepId": "step:1a",
+   "chapterId": "JHN.1",
+   "label": "Ин 1:1–18",
+   "title": "Слово стало плотью",
+   "minutes": 3,
+   "open": "chapter:JHN.1",
+   "params": {
+    "verseId": "JHN.1.1",
+    "stepId": "step:1a"
+   },
+   "cta": "Начать"
+  },
+  "here": {
+   "stepId": "step:1a",
+   "chapter": 1,
+   "area": "area:meet"
+  },
+  "offPlan": [],
+  "chapters": [
+   {
+    "n": 1,
+    "title": "Слово и первые ученики",
+    "state": "current",
+    "area": "area:meet",
+    "events": [
+     {
+      "id": "ev:1-word",
+      "title": "Слово стало плотью",
+      "ref": "JHN.1.1-18",
+      "state": "current"
+     },
+     {
+      "id": "ev:1-witness",
+      "title": "Свидетель у Иордана",
+      "ref": "JHN.1.19-34",
+      "state": "ahead"
+     },
+     {
+      "id": "ev:1-disciples",
+      "title": "Первые ученики",
+      "ref": "JHN.1.35-51",
+      "state": "ahead"
+     }
+    ],
+    "thought": {
+     "text": "Иоанн начинает не с рождения, а с того, что было «в начале»: Слово было у Бога (1:1). Потом это Слово приходит к людям (1:14) — и первые ученики идут за Ним и видят, где Он живёт (1:39).",
+     "refs": [
+      "JHN.1.1",
+      "JHN.1.14",
+      "JHN.1.39"
+     ]
+    },
+    "steps": [
+     {
+      "id": "step:1a",
+      "label": "Ин 1:1–18",
+      "title": "Слово стало плотью",
+      "state": "next"
+     },
+     {
+      "id": "step:1b",
+      "label": "Ин 1:19–51",
+      "title": "Свидетель и первые ученики",
+      "state": "ahead"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "title": "Вино и храм",
+    "state": "ahead",
+    "area": "area:meet",
+    "events": [
+     {
+      "id": "ev:2-cana",
+      "title": "Вино в Кане",
+      "ref": "JHN.2.1-12",
+      "state": "ahead"
+     },
+     {
+      "id": "ev:2-temple",
+      "title": "Храм и торговцы",
+      "ref": "JHN.2.13-25",
+      "state": "ahead"
+     }
+    ],
+    "thought": null,
+    "steps": [
+     {
+      "id": "step:2",
+      "label": "Ин 2:1–25",
+      "title": "Вино и храм",
+      "state": "ahead"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "title": "Ночной разговор",
+    "state": "ahead",
+    "area": "area:meet",
+    "events": [
+     {
+      "id": "ev:3-night",
+      "title": "Ночью с Никодимом",
+      "ref": "JHN.3.1-21",
+      "state": "ahead"
+     },
+     {
+      "id": "ev:3-john",
+      "title": "Ему расти, мне умаляться",
+      "ref": "JHN.3.22-36",
+      "state": "ahead"
+     }
+    ],
+    "thought": null,
+    "steps": [
+     {
+      "id": "step:3",
+      "label": "Ин 3:1–36",
+      "title": "Ночной разговор",
+      "state": "ahead"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "title": "Через Самарию",
+    "state": "ahead",
+    "area": "area:meet",
+    "events": [
+     {
+      "id": "ev:4-well",
+      "title": "Разговор у колодца",
+      "ref": "JHN.4.1-26",
+      "state": "ahead"
+     },
+     {
+      "id": "ev:4-town",
+      "title": "Город выходит навстречу",
+      "ref": "JHN.4.27-42",
+      "state": "ahead"
+     },
+     {
+      "id": "ev:4-son",
+      "title": "Сын царедворца",
+      "ref": "JHN.4.43-54",
+      "state": "ahead"
+     }
+    ],
+    "thought": null,
+    "steps": [
+     {
+      "id": "step:4a",
+      "label": "Ин 4:1–26",
+      "title": "Разговор у колодца",
+      "state": "ahead"
+     },
+     {
+      "id": "step:4b",
+      "label": "Ин 4:27–54",
+      "title": "Город и сын царедворца",
+      "state": "ahead"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "title": null,
+    "state": "ahead",
+    "area": "area:who",
+    "events": [],
+    "thought": null,
+    "steps": [
+     {
+      "id": "step:5",
+      "label": "Ин 5",
+      "title": "Ин 5",
+      "state": "ahead"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "title": null,
+    "state": "ahead",
+    "area": "area:who",
+    "events": [],
+    "thought": null,
+    "steps": [
+     {
+      "id": "step:6",
+      "label": "Ин 6",
+      "title": "Ин 6",
+      "state": "ahead"
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "title": null,
+    "state": "ahead",
+    "area": "area:who",
+    "events": [],
+    "thought": null,
+    "steps": [
+     {
+      "id": "step:7",
+      "label": "Ин 7",
+      "title": "Ин 7",
+      "state": "ahead"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "title": null,
+    "state": "ahead",
+    "area": "area:who",
+    "events": [],
+    "thought": null,
+    "steps": [
+     {
+      "id": "step:8",
+      "label": "Ин 8",
+      "title": "Ин 8",
+      "state": "ahead"
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "title": null,
+    "state": "ahead",
+    "area": "area:who",
+    "events": [],
+    "thought": null,
+    "steps": [
+     {
+      "id": "step:9",
+      "label": "Ин 9",
+      "title": "Ин 9",
+      "state": "ahead"
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "title": null,
+    "state": "ahead",
+    "area": "area:who",
+    "events": [],
+    "thought": null,
+    "steps": [
+     {
+      "id": "step:10",
+      "label": "Ин 10",
+      "title": "Ин 10",
+      "state": "ahead"
+     }
+    ]
+   },
+   {
+    "n": 11,
+    "title": null,
+    "state": "ahead",
+    "area": "area:hour",
+    "events": [],
+    "thought": null,
+    "steps": [
+     {
+      "id": "step:11",
+      "label": "Ин 11",
+      "title": "Ин 11",
+      "state": "ahead"
+     }
+    ]
+   },
+   {
+    "n": 12,
+    "title": null,
+    "state": "ahead",
+    "area": "area:hour",
+    "events": [],
+    "thought": null,
+    "steps": [
+     {
+      "id": "step:12",
+      "label": "Ин 12",
+      "title": "Ин 12",
+      "state": "ahead"
+     }
+    ]
+   },
+   {
+    "n": 13,
+    "title": null,
+    "state": "ahead",
+    "area": "area:room",
+    "events": [],
+    "thought": null,
+    "steps": [
+     {
+      "id": "step:13",
+      "label": "Ин 13",
+      "title": "Ин 13",
+      "state": "ahead"
+     }
+    ]
+   },
+   {
+    "n": 14,
+    "title": null,
+    "state": "ahead",
+    "area": "area:room",
+    "events": [],
+    "thought": null,
+    "steps": [
+     {
+      "id": "step:14",
+      "label": "Ин 14",
+      "title": "Ин 14",
+      "state": "ahead"
+     }
+    ]
+   },
+   {
+    "n": 15,
+    "title": null,
+    "state": "ahead",
+    "area": "area:room",
+    "events": [],
+    "thought": null,
+    "steps": [
+     {
+      "id": "step:15",
+      "label": "Ин 15",
+      "title": "Ин 15",
+      "state": "ahead"
+     }
+    ]
+   },
+   {
+    "n": 16,
+    "title": null,
+    "state": "ahead",
+    "area": "area:room",
+    "events": [],
+    "thought": null,
+    "steps": [
+     {
+      "id": "step:16",
+      "label": "Ин 16",
+      "title": "Ин 16",
+      "state": "ahead"
+     }
+    ]
+   },
+   {
+    "n": 17,
+    "title": null,
+    "state": "ahead",
+    "area": "area:room",
+    "events": [],
+    "thought": null,
+    "steps": [
+     {
+      "id": "step:17",
+      "label": "Ин 17",
+      "title": "Ин 17",
+      "state": "ahead"
+     }
+    ]
+   },
+   {
+    "n": 18,
+    "title": null,
+    "state": "ahead",
+    "area": "area:cross",
+    "events": [],
+    "thought": null,
+    "steps": [
+     {
+      "id": "step:18",
+      "label": "Ин 18",
+      "title": "Ин 18",
+      "state": "ahead"
+     }
+    ]
+   },
+   {
+    "n": 19,
+    "title": null,
+    "state": "ahead",
+    "area": "area:cross",
+    "events": [],
+    "thought": null,
+    "steps": [
+     {
+      "id": "step:19",
+      "label": "Ин 19",
+      "title": "Ин 19",
+      "state": "ahead"
+     }
+    ]
+   },
+   {
+    "n": 20,
+    "title": null,
+    "state": "ahead",
+    "area": "area:dawn",
+    "events": [],
+    "thought": null,
+    "steps": [
+     {
+      "id": "step:20",
+      "label": "Ин 20",
+      "title": "Ин 20",
+      "state": "ahead"
+     }
+    ]
+   },
+   {
+    "n": 21,
+    "title": null,
+    "state": "ahead",
+    "area": "area:dawn",
+    "events": [],
+    "thought": null,
+    "steps": [
+     {
+      "id": "step:21",
+      "label": "Ин 21",
+      "title": "Ин 21",
+      "state": "ahead"
+     }
+    ]
+   }
+  ],
+  "areas": [
+   {
+    "id": "area:meet",
+    "title": "Знакомство",
+    "from": 1,
+    "to": 4,
+    "state": "current",
+    "reveal": true
+   },
+   {
+    "id": "area:who",
+    "title": "Кто Он?",
+    "from": 5,
+    "to": 10,
+    "state": "fog",
+    "reveal": false
+   },
+   {
+    "id": "area:hour",
+    "title": "Час близок",
+    "from": 11,
+    "to": 12,
+    "state": "fog",
+    "reveal": false
+   },
+   {
+    "id": "area:room",
+    "title": "Горница",
+    "from": 13,
+    "to": 17,
+    "state": "fog",
+    "reveal": false
+   },
+   {
+    "id": "area:cross",
+    "title": "Крест",
+    "from": 18,
+    "to": 19,
+    "state": "fog",
+    "reveal": false
+   },
+   {
+    "id": "area:dawn",
+    "title": "Рассвет",
+    "from": 20,
+    "to": 21,
+    "state": "fog",
+    "reveal": false
+   }
+  ],
+  "truths": {
+   "open": 0,
+   "total": 4,
+   "items": [
+    {
+     "id": "truth:love",
+     "n": 1,
+     "open": false,
+     "form": "heart",
+     "line": null
+    },
+    {
+     "id": "truth:sin",
+     "n": 2,
+     "open": false,
+     "form": "chain",
+     "line": null
+    },
+    {
+     "id": "truth:cross",
+     "n": 3,
+     "open": false,
+     "form": "cross",
+     "line": null
+    },
+    {
+     "id": "truth:choice",
+     "n": 4,
+     "open": false,
+     "form": "door",
+     "line": null
+    }
+   ]
+  },
+  "pendingTruths": [],
+  "coming": [
+   {
+    "id": "plan:love",
+    "title": "Любовь",
+    "line": "Как Писание говорит о любви — от Бытия до посланий."
+   },
+   {
+    "id": "plan:wisdom",
+    "title": "Мудрость",
+    "line": "Притчи, Екклесиаст и слова Иисуса о мудрости."
+   },
+   {
+    "id": "plan:hope",
+    "title": "Надежда",
+    "line": "Обещания Бога, на которые опирались люди Библии."
+   }
+  ],
+  "facts": {
+   "open": 0
+  },
+  "theme": {
+   "id": "who",
+   "title": "Кто такой Иисус"
+  },
+  "themes": {
+   "who": "Кто такой Иисус",
+   "life": "Вопросы жизни",
+   "story": "История и люди"
+  },
+  "settings": {
+   "mascot": "steps"
+  },
+  "formatId": "bsa.research"
+ },
+ "planAfter3": {
+  "contentKind": "reference",
+  "stub": false,
+  "id": "research",
+  "kind": "guidePlan",
+  "title": "План · Знакомство с Евангелием",
+  "plan": {
+   "id": "plan:intro",
+   "title": "Знакомство с Евангелием"
+  },
+  "draft": true,
+  "started": true,
+  "finished": false,
+  "onboarded": true,
+  "mascot": null,
+  "next": {
+   "stepId": "step:4a",
+   "chapterId": "JHN.4",
+   "label": "Ин 4:1–26",
+   "title": "Разговор у колодца",
+   "minutes": 4,
+   "open": "chapter:JHN.4",
+   "params": {
+    "verseId": "JHN.4.1",
+    "stepId": "step:4a"
+   },
+   "cta": "Продолжить"
+  },
+  "here": {
+   "stepId": "step:4a",
+   "chapter": 4,
+   "area": "area:meet"
+  },
+  "offPlan": [],
+  "chapters": [
+   {
+    "n": 1,
+    "title": "Слово и первые ученики",
+    "state": "done",
+    "area": "area:meet",
+    "events": [
+     {
+      "id": "ev:1-word",
+      "title": "Слово стало плотью",
+      "ref": "JHN.1.1-18",
+      "state": "done"
+     },
+     {
+      "id": "ev:1-witness",
+      "title": "Свидетель у Иордана",
+      "ref": "JHN.1.19-34",
+      "state": "done"
+     },
+     {
+      "id": "ev:1-disciples",
+      "title": "Первые ученики",
+      "ref": "JHN.1.35-51",
+      "state": "done"
+     }
+    ],
+    "thought": {
+     "text": "Иоанн начинает не с рождения, а с того, что было «в начале»: Слово было у Бога (1:1). Потом это Слово приходит к людям (1:14) — и первые ученики идут за Ним и видят, где Он живёт (1:39).",
+     "refs": [
+      "JHN.1.1",
+      "JHN.1.14",
+      "JHN.1.39"
+     ]
+    },
+    "steps": [
+     {
+      "id": "step:1a",
+      "label": "Ин 1:1–18",
+      "title": "Слово стало плотью",
+      "state": "done"
+     },
+     {
+      "id": "step:1b",
+      "label": "Ин 1:19–51",
+      "title": "Свидетель и первые ученики",
+      "state": "done"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "title": "Вино и храм",
+    "state": "done",
+    "area": "area:meet",
+    "events": [
+     {
+      "id": "ev:2-cana",
+      "title": "Вино в Кане",
+      "ref": "JHN.2.1-12",
+      "state": "done"
+     },
+     {
+      "id": "ev:2-temple",
+      "title": "Храм и торговцы",
+      "ref": "JHN.2.13-25",
+      "state": "done"
+     }
+    ],
+    "thought": {
+     "text": "Две сцены рядом: свадьба, где не хватило вина, и храм, превращённый в рынок. В Кане Иисус «явил славу Свою» (2:11), а в храме говорит: «дома Отца Моего не делайте домом торговли» (2:16).",
+     "refs": [
+      "JHN.2.11",
+      "JHN.2.16"
+     ]
+    },
+    "steps": [
+     {
+      "id": "step:2",
+      "label": "Ин 2:1–25",
+      "title": "Вино и храм",
+      "state": "done"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "title": "Ночной разговор",
+    "state": "done",
+    "area": "area:meet",
+    "events": [
+     {
+      "id": "ev:3-night",
+      "title": "Ночью с Никодимом",
+      "ref": "JHN.3.1-21",
+      "state": "done"
+     },
+     {
+      "id": "ev:3-john",
+      "title": "Ему расти, мне умаляться",
+      "ref": "JHN.3.22-36",
+      "state": "done"
+     }
+    ],
+    "thought": {
+     "text": "Никодим приходит ночью с вопросами учёного человека (3:2), а слышит о рождении свыше (3:3) и о любви Бога к миру (3:16). Глава заканчивается словами Иоанна Крестителя: «Ему должно расти» (3:30).",
+     "refs": [
+      "JHN.3.2",
+      "JHN.3.3",
+      "JHN.3.16",
+      "JHN.3.30"
+     ]
+    },
+    "steps": [
+     {
+      "id": "step:3",
+      "label": "Ин 3:1–36",
+      "title": "Ночной разговор",
+      "state": "done"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "title": "Через Самарию",
+    "state": "current",
+    "area": "area:meet",
+    "events": [
+     {
+      "id": "ev:4-well",
+      "title": "Разговор у колодца",
+      "ref": "JHN.4.1-26",
+      "state": "current"
+     },
+     {
+      "id": "ev:4-town",
+      "title": "Город выходит навстречу",
+      "ref": "JHN.4.27-42",
+      "state": "ahead"
+     },
+     {
+      "id": "ev:4-son",
+      "title": "Сын царедворца",
+      "ref": "JHN.4.43-54",
+      "state": "ahead"
+     }
+    ],
+    "thought": {
+     "text": "Многие иудеи обходили Самарию стороной. А Иоанн пишет: «Надлежало же Ему проходить через Самарию» (4:4). Он говорит с самарянкой, остаётся в самарянском городе и слышит: «Он истинно Спаситель мира» (4:42).",
+     "refs": [
+      "JHN.4.4",
+      "JHN.4.42"
+     ]
+    },
+    "steps": [
+     {
+      "id": "step:4a",
+      "label": "Ин 4:1–26",
+      "title": "Разговор у колодца",
+      "state": "next"
+     },
+     {
+      "id": "step:4b",
+      "label": "Ин 4:27–54",
+      "title": "Город и сын царедворца",
+      "state": "ahead"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "title": null,
+    "state": "ahead",
+    "area": "area:who",
+    "events": [],
+    "thought": null,
+    "steps": [
+     {
+      "id": "step:5",
+      "label": "Ин 5",
+      "title": "Ин 5",
+      "state": "ahead"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "title": null,
+    "state": "ahead",
+    "area": "area:who",
+    "events": [],
+    "thought": null,
+    "steps": [
+     {
+      "id": "step:6",
+      "label": "Ин 6",
+      "title": "Ин 6",
+      "state": "ahead"
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "title": null,
+    "state": "ahead",
+    "area": "area:who",
+    "events": [],
+    "thought": null,
+    "steps": [
+     {
+      "id": "step:7",
+      "label": "Ин 7",
+      "title": "Ин 7",
+      "state": "ahead"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "title": null,
+    "state": "ahead",
+    "area": "area:who",
+    "events": [],
+    "thought": null,
+    "steps": [
+     {
+      "id": "step:8",
+      "label": "Ин 8",
+      "title": "Ин 8",
+      "state": "ahead"
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "title": null,
+    "state": "ahead",
+    "area": "area:who",
+    "events": [],
+    "thought": null,
+    "steps": [
+     {
+      "id": "step:9",
+      "label": "Ин 9",
+      "title": "Ин 9",
+      "state": "ahead"
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "title": null,
+    "state": "ahead",
+    "area": "area:who",
+    "events": [],
+    "thought": null,
+    "steps": [
+     {
+      "id": "step:10",
+      "label": "Ин 10",
+      "title": "Ин 10",
+      "state": "ahead"
+     }
+    ]
+   },
+   {
+    "n": 11,
+    "title": null,
+    "state": "ahead",
+    "area": "area:hour",
+    "events": [],
+    "thought": null,
+    "steps": [
+     {
+      "id": "step:11",
+      "label": "Ин 11",
+      "title": "Ин 11",
+      "state": "ahead"
+     }
+    ]
+   },
+   {
+    "n": 12,
+    "title": null,
+    "state": "ahead",
+    "area": "area:hour",
+    "events": [],
+    "thought": null,
+    "steps": [
+     {
+      "id": "step:12",
+      "label": "Ин 12",
+      "title": "Ин 12",
+      "state": "ahead"
+     }
+    ]
+   },
+   {
+    "n": 13,
+    "title": null,
+    "state": "ahead",
+    "area": "area:room",
+    "events": [],
+    "thought": null,
+    "steps": [
+     {
+      "id": "step:13",
+      "label": "Ин 13",
+      "title": "Ин 13",
+      "state": "ahead"
+     }
+    ]
+   },
+   {
+    "n": 14,
+    "title": null,
+    "state": "ahead",
+    "area": "area:room",
+    "events": [],
+    "thought": null,
+    "steps": [
+     {
+      "id": "step:14",
+      "label": "Ин 14",
+      "title": "Ин 14",
+      "state": "ahead"
+     }
+    ]
+   },
+   {
+    "n": 15,
+    "title": null,
+    "state": "ahead",
+    "area": "area:room",
+    "events": [],
+    "thought": null,
+    "steps": [
+     {
+      "id": "step:15",
+      "label": "Ин 15",
+      "title": "Ин 15",
+      "state": "ahead"
+     }
+    ]
+   },
+   {
+    "n": 16,
+    "title": null,
+    "state": "ahead",
+    "area": "area:room",
+    "events": [],
+    "thought": null,
+    "steps": [
+     {
+      "id": "step:16",
+      "label": "Ин 16",
+      "title": "Ин 16",
+      "state": "ahead"
+     }
+    ]
+   },
+   {
+    "n": 17,
+    "title": null,
+    "state": "ahead",
+    "area": "area:room",
+    "events": [],
+    "thought": null,
+    "steps": [
+     {
+      "id": "step:17",
+      "label": "Ин 17",
+      "title": "Ин 17",
+      "state": "ahead"
+     }
+    ]
+   },
+   {
+    "n": 18,
+    "title": null,
+    "state": "ahead",
+    "area": "area:cross",
+    "events": [],
+    "thought": null,
+    "steps": [
+     {
+      "id": "step:18",
+      "label": "Ин 18",
+      "title": "Ин 18",
+      "state": "ahead"
+     }
+    ]
+   },
+   {
+    "n": 19,
+    "title": null,
+    "state": "ahead",
+    "area": "area:cross",
+    "events": [],
+    "thought": null,
+    "steps": [
+     {
+      "id": "step:19",
+      "label": "Ин 19",
+      "title": "Ин 19",
+      "state": "ahead"
+     }
+    ]
+   },
+   {
+    "n": 20,
+    "title": null,
+    "state": "ahead",
+    "area": "area:dawn",
+    "events": [],
+    "thought": null,
+    "steps": [
+     {
+      "id": "step:20",
+      "label": "Ин 20",
+      "title": "Ин 20",
+      "state": "ahead"
+     }
+    ]
+   },
+   {
+    "n": 21,
+    "title": null,
+    "state": "ahead",
+    "area": "area:dawn",
+    "events": [],
+    "thought": null,
+    "steps": [
+     {
+      "id": "step:21",
+      "label": "Ин 21",
+      "title": "Ин 21",
+      "state": "ahead"
+     }
+    ]
+   }
+  ],
+  "areas": [
+   {
+    "id": "area:meet",
+    "title": "Знакомство",
+    "from": 1,
+    "to": 4,
+    "state": "current",
+    "reveal": true
+   },
+   {
+    "id": "area:who",
+    "title": "Кто Он?",
+    "from": 5,
+    "to": 10,
+    "state": "fog",
+    "reveal": false
+   },
+   {
+    "id": "area:hour",
+    "title": "Час близок",
+    "from": 11,
+    "to": 12,
+    "state": "fog",
+    "reveal": false
+   },
+   {
+    "id": "area:room",
+    "title": "Горница",
+    "from": 13,
+    "to": 17,
+    "state": "fog",
+    "reveal": false
+   },
+   {
+    "id": "area:cross",
+    "title": "Крест",
+    "from": 18,
+    "to": 19,
+    "state": "fog",
+    "reveal": false
+   },
+   {
+    "id": "area:dawn",
+    "title": "Рассвет",
+    "from": 20,
+    "to": 21,
+    "state": "fog",
+    "reveal": false
+   }
+  ],
+  "truths": {
+   "open": 1,
+   "total": 4,
+   "items": [
+    {
+     "id": "truth:love",
+     "n": 1,
+     "open": true,
+     "form": "heart",
+     "line": "Бог любит людей"
+    },
+    {
+     "id": "truth:sin",
+     "n": 2,
+     "open": false,
+     "form": "chain",
+     "line": null
+    },
+    {
+     "id": "truth:cross",
+     "n": 3,
+     "open": false,
+     "form": "cross",
+     "line": null
+    },
+    {
+     "id": "truth:choice",
+     "n": 4,
+     "open": false,
+     "form": "door",
+     "line": null
+    }
+   ]
+  },
+  "pendingTruths": [
+   {
+    "id": "truth:love",
+    "n": 1,
+    "open": true,
+    "form": "heart",
+    "line": "Бог любит людей",
+    "title": "Бог любит людей",
+    "verse": {
+     "id": "JHN.3.16",
+     "text": "Ибо так возлюбил Бог мир, что отдал Сына Своего Единородного, дабы всякий верующий в Него, не погиб, но имел жизнь вечную."
+    },
+    "text": {
+     "text": "Иоанн пишет: Бог так возлюбил мир, что отдал Сына Своего — чтобы верующий не погиб, но имел жизнь вечную (3:16).",
+     "refs": [
+      "JHN.3.16"
+     ]
+    }
+   }
+  ],
+  "coming": [
+   {
+    "id": "plan:love",
+    "title": "Любовь",
+    "line": "Как Писание говорит о любви — от Бытия до посланий."
+   },
+   {
+    "id": "plan:wisdom",
+    "title": "Мудрость",
+    "line": "Притчи, Екклесиаст и слова Иисуса о мудрости."
+   },
+   {
+    "id": "plan:hope",
+    "title": "Надежда",
+    "line": "Обещания Бога, на которые опирались люди Библии."
+   }
+  ],
+  "facts": {
+   "open": 57
+  },
+  "theme": {
+   "id": "who",
+   "title": "Кто такой Иисус"
+  },
+  "themes": {
+   "who": "Кто такой Иисус",
+   "life": "Вопросы жизни",
+   "story": "История и люди"
+  },
+  "settings": {
+   "mascot": "steps"
+  },
+  "formatId": "bsa.research"
+ },
+ "nextParams": {
+  "stepId": "step:4a",
+  "chapterId": "JHN.4",
+  "label": "Ин 4:1–26",
+  "title": "Разговор у колодца",
+  "minutes": 4,
+  "open": "chapter:JHN.4",
+  "params": {
+   "verseId": "JHN.4.1",
+   "stepId": "step:4a"
+  },
+  "cta": "Продолжить"
+ },
+ "inline4": [
+  {
+   "contentKind": "reference",
+   "stub": false,
+   "before": "JHN.4.1",
+   "block": {
+    "contentKind": "reference",
+    "stub": false,
+    "type": "guideStep",
+    "stepId": "step:4a",
+    "title": "Разговор у колодца",
+    "n": 1,
+    "total": 2,
+    "minutes": 4,
+    "label": "Ин 4:1–26",
+    "hook": {
+     "text": "Как Иисус говорит о Себе в этом разговоре? Следи за Его словами.",
+     "refs": [],
+     "theme": {
+      "id": "who",
+      "title": "Кто такой Иисус"
+     }
+    },
+    "welcome": null,
+    "hint": {
+     "formatId": "bsa.map",
+     "text": "«Иудея» есть на Карте — посмотри, где это",
+     "open": "page:map",
+     "params": {
+      "entityId": "place:judea"
+     },
+     "verseId": "JHN.4.3"
+    },
+    "draft": true
+   },
+   "formatId": "bsa.research"
+  },
+  {
+   "contentKind": "reference",
+   "stub": false,
+   "after": "JHN.4.26",
+   "block": {
+    "contentKind": "reference",
+    "stub": false,
+    "type": "guideSummary",
+    "stepId": "step:4a",
+    "n": 1,
+    "total": 2,
+    "chapter": {
+     "n": 4,
+     "title": "Через Самарию",
+     "events": [
+      {
+       "id": "ev:4-well",
+       "title": "Разговор у колодца",
+       "state": "current"
+      },
+      {
+       "id": "ev:4-town",
+       "title": "Город выходит навстречу",
+       "state": "ahead"
+      },
+      {
+       "id": "ev:4-son",
+       "title": "Сын царедворца",
+       "state": "ahead"
+      }
+     ]
+    },
+    "thought": {
+     "text": "Он сам заговорил с той, кого обходили другие, — и прямо сказал ей, Кто Он: «это Я, Который говорю с тобою» (4:26). Первой о Мессии в этой главе слышит самарянка.",
+     "refs": [
+      "JHN.4.26"
+     ]
+    },
+    "opened": [],
+    "truth": null,
+    "next": {
+     "stepId": "step:4b",
+     "chapterId": "JHN.4",
+     "label": "Ин 4:27–54",
+     "title": "Город и сын царедворца",
+     "minutes": 4,
+     "open": "chapter:JHN.4",
+     "params": {
+      "verseId": "JHN.4.27",
+      "stepId": "step:4b"
+     }
+    },
+    "finale": false,
+    "toPath": "page:research",
+    "toPathLabel": "К плану",
+    "command": "stepDone",
+    "draft": true
+   },
+   "formatId": "bsa.research"
+  }
+ ],
+ "gutter4": [
+  {
+   "contentKind": "reference",
+   "stub": false,
+   "verseId": "JHN.4.9",
+   "order": 0,
+   "mark": {
+    "kind": "question",
+    "id": "q:4-9",
+    "text": "Если бы ты был(а) на её месте, удивился(-ась) бы такой просьбе?",
+    "options": [
+     {
+      "id": "a",
+      "label": "Да, очень"
+     },
+     {
+      "id": "b",
+      "label": "Нет"
+     }
+    ],
+    "own": true,
+    "phrase": "как ты, будучи Иудей, просишь пить у меня, Самарянки?",
+    "event": {
+     "id": "ev:4-well",
+     "title": "Разговор у колодца"
+    },
+    "reply": {
+     "text": "Он заговорил первым — с той, кого обходили. И сразу говорит ей о даре Божием (4:10).",
+     "refs": [
+      "JHN.4.10"
+     ]
+    },
+    "truth": {
+     "n": 1,
+     "line": "Бог любит людей"
+    },
+    "theme": {
+     "id": "who",
+     "title": "Кто такой Иисус"
+    },
+    "command": "answer",
+    "answered": null,
+    "draft": true
+   },
+   "formatId": "bsa.research"
+  },
+  {
+   "contentKind": "reference",
+   "stub": false,
+   "verseId": "JHN.4.6",
+   "order": 1,
+   "mark": {
+    "kind": "fact",
+    "id": "jacobs-well",
+    "title": "Колодец Иакова",
+    "phrase": "колодезь Иаковлев",
+    "body": [
+     "Иаков купил участок у города Сихема и отдал его сыну Иосифу. Колодец на этой земле помнили как Иаковлев.",
+     "Поэтому самарянка называет Иакова «отцом нашим» и гордится, что он сам пил из этого колодца."
+    ],
+    "sources": [
+     {
+      "ref": "Быт 33:18–19",
+      "title": "Иаков покупает поле у Сихема",
+      "text": [
+       [
+        "18",
+        "Иаков, возвратившись из Месопотамии, благополучно пришел в город Сихем, который в земле Ханаанской, и расположился пред городом."
+       ],
+       [
+        "19",
+        "И купил часть поля, на котором раскинул шатер свой, у сынов Еммора, отца Сихемова, за сто монет."
+       ]
+      ]
+     },
+     {
+      "ref": "Быт 48:22",
+      "title": "Участок для Иосифа",
+      "text": [
+       [
+        "22",
+        "я даю тебе, преимущественно пред братьями твоими, один участок, который я взял из рук Аморреев мечом моим и луком моим."
+       ]
+      ]
+     },
+     {
+      "ref": "Ин 4:12",
+      "title": "Слова самарянки об Иакове",
+      "john": "JHN.4.12"
+     }
+    ],
+    "event": {
+     "id": "ev:4-well",
+     "title": "Разговор у колодца"
+    },
+    "open": false,
+    "command": "openFact",
+    "draft": true,
+    "question": "Колодец Иакова",
+    "mascot": "owl",
+    "answer": {
+     "title": "Колодец Иакова",
+     "body": [
+      "Иаков купил участок у города Сихема и отдал его сыну Иосифу. Колодец на этой земле помнили как Иаковлев.",
+      "Поэтому самарянка называет Иакова «отцом нашим» и гордится, что он сам пил из этого колодца."
+     ],
+     "sources": [
+      {
+       "ref": "Быт 33:18–19",
+       "title": "Иаков покупает поле у Сихема",
+       "text": [
+        [
+         "18",
+         "Иаков, возвратившись из Месопотамии, благополучно пришел в город Сихем, который в земле Ханаанской, и расположился пред городом."
+        ],
+        [
+         "19",
+         "И купил часть поля, на котором раскинул шатер свой, у сынов Еммора, отца Сихемова, за сто монет."
+        ]
+       ]
+      },
+      {
+       "ref": "Быт 48:22",
+       "title": "Участок для Иосифа",
+       "text": [
+        [
+         "22",
+         "я даю тебе, преимущественно пред братьями твоими, один участок, который я взял из рук Аморреев мечом моим и луком моим."
+        ]
+       ]
+      },
+      {
+       "ref": "Ин 4:12",
+       "title": "Слова самарянки об Иакове",
+       "john": "JHN.4.12"
+      }
+     ],
+     "ref": "JHN.4.6",
+     "contentKind": "reference"
+    }
+   },
+   "formatId": "bsa.research"
+  },
+  {
+   "contentKind": "reference",
+   "stub": false,
+   "verseId": "JHN.4.9",
+   "order": 1,
+   "mark": {
+    "kind": "fact",
+    "id": "samaritan-water",
+    "title": "Иудеи и самаряне: вековая вражда",
+    "phrase": "Иудеи с Самарянами не сообщаются",
+    "body": [
+     "Самаряне признавали только Пятикнижие и поклонялись на горе Гаризим, а не в Иерусалиме. Иудеи считали их веру искажённой и избегали даже общей посуды.",
+     "Поэтому просьба Иисуса дать Ему напиться из её сосуда так удивила женщину."
+    ],
+    "sources": [
+     {
+      "ref": "4 Царств 17:24–41",
+      "title": "Переселение народов в Самарию",
+      "text": [
+       [
+        "24",
+        "И перевел царь Ассирийский людей из Вавилона, и из Куты, и из Аввы, и из Емафа, и из Сепарваима, и поселил их в городах Самарийских вместо сынов Израилевых. И они овладели Самариею, и стали жить в городах ее."
+       ],
+       [
+        "33",
+        "Господа они чтили, и богам своим они служили по обычаю народов, из которых выселили их."
+       ]
+      ]
+     },
+     {
+      "ref": "Ин 4:19–22",
+      "title": "Где поклоняться: Гаризим или Иерусалим",
+      "john": "JHN.4.19"
+     },
+     {
+      "ref": "Иосиф Флавий",
+      "title": "Иудейские древности 13.9.1 · история",
+      "external": true,
+      "text": [
+       [
+        "",
+        "Иудейский правитель Иоанн Гиркан во II веке до н. э. взял Сихем и разрушил храм самарян на горе Гаризим."
+       ]
+      ]
+     }
+    ],
+    "event": {
+     "id": "ev:4-well",
+     "title": "Разговор у колодца"
+    },
+    "open": false,
+    "command": "openFact",
+    "draft": true,
+    "question": "Иудеи и самаряне: вековая вражда",
+    "mascot": "owl",
+    "answer": {
+     "title": "Иудеи и самаряне: вековая вражда",
+     "body": [
+      "Самаряне признавали только Пятикнижие и поклонялись на горе Гаризим, а не в Иерусалиме. Иудеи считали их веру искажённой и избегали даже общей посуды.",
+      "Поэтому просьба Иисуса дать Ему напиться из её сосуда так удивила женщину."
+     ],
+     "sources": [
+      {
+       "ref": "4 Царств 17:24–41",
+       "title": "Переселение народов в Самарию",
+       "text": [
+        [
+         "24",
+         "И перевел царь Ассирийский людей из Вавилона, и из Куты, и из Аввы, и из Емафа, и из Сепарваима, и поселил их в городах Самарийских вместо сынов Израилевых. И они овладели Самариею, и стали жить в городах ее."
+        ],
+        [
+         "33",
+         "Господа они чтили, и богам своим они служили по обычаю народов, из которых выселили их."
+        ]
+       ]
+      },
+      {
+       "ref": "Ин 4:19–22",
+       "title": "Где поклоняться: Гаризим или Иерусалим",
+       "john": "JHN.4.19"
+      },
+      {
+       "ref": "Иосиф Флавий",
+       "title": "Иудейские древности 13.9.1 · история",
+       "external": true,
+       "text": [
+        [
+         "",
+         "Иудейский правитель Иоанн Гиркан во II веке до н. э. взял Сихем и разрушил храм самарян на горе Гаризим."
+        ]
+       ]
+      }
+     ],
+     "ref": "JHN.4.9",
+     "contentKind": "reference"
+    }
+   },
+   "formatId": "bsa.research"
+  },
+  {
+   "contentKind": "reference",
+   "stub": false,
+   "verseId": "JHN.4.20",
+   "order": 1,
+   "mark": {
+    "kind": "fact",
+    "id": "mount-gerizim",
+    "title": "Гора Гаризим",
+    "phrase": "на этой горе",
+    "body": [
+     "Самарянка говорит о горе Гаризим возле Сихаря. Для самарян она была главной святыней, как Иерусалим для иудеев.",
+     "Ещё Моисей велел произносить с этой горы благословение народу."
+    ],
+    "sources": [
+     {
+      "ref": "Втор 11:29",
+      "title": "Благословение на горе Гаризим",
+      "text": [
+       [
+        "29",
+        "Когда введет тебя Господь, Бог твой, в ту землю, в которую ты идешь, чтоб овладеть ею, тогда произнеси благословение на горе Гаризим, а проклятие на горе Гевал."
+       ]
+      ]
+     },
+     {
+      "ref": "Ин 4:19–21",
+      "title": "Разговор о месте поклонения",
+      "john": "JHN.4.19"
+     }
+    ],
+    "event": {
+     "id": "ev:4-well",
+     "title": "Разговор у колодца"
+    },
+    "open": false,
+    "command": "openFact",
+    "draft": true,
+    "question": "Гора Гаризим",
+    "mascot": "owl",
+    "answer": {
+     "title": "Гора Гаризим",
+     "body": [
+      "Самарянка говорит о горе Гаризим возле Сихаря. Для самарян она была главной святыней, как Иерусалим для иудеев.",
+      "Ещё Моисей велел произносить с этой горы благословение народу."
+     ],
+     "sources": [
+      {
+       "ref": "Втор 11:29",
+       "title": "Благословение на горе Гаризим",
+       "text": [
+        [
+         "29",
+         "Когда введет тебя Господь, Бог твой, в ту землю, в которую ты идешь, чтоб овладеть ею, тогда произнеси благословение на горе Гаризим, а проклятие на горе Гевал."
+        ]
+       ]
+      },
+      {
+       "ref": "Ин 4:19–21",
+       "title": "Разговор о месте поклонения",
+       "john": "JHN.4.19"
+      }
+     ],
+     "ref": "JHN.4.20",
+     "contentKind": "reference"
+    }
+   },
+   "formatId": "bsa.research"
+  },
+  {
+   "contentKind": "reference",
+   "stub": false,
+   "verseId": "JHN.4.27",
+   "order": 1,
+   "mark": {
+    "kind": "fact",
+    "id": "talk-woman",
+    "title": "Разговор с женщиной",
+    "phrase": "удивились, что Он разговаривал с женщиною",
+    "body": [
+     "Учители того времени советовали не вести долгих разговоров с женщинами — даже с собственной женой.",
+     "Поэтому ученики и удивились, но промолчали."
+    ],
+    "sources": [
+     {
+      "ref": "Мишна",
+      "title": "Пиркей Авот 1:5 · история",
+      "external": true,
+      "text": [
+       [
+        "",
+        "Не умножай беседы с женщиной."
+       ]
+      ]
+     },
+     {
+      "ref": "Ин 4:27",
+      "title": "Удивление учеников",
+      "john": "JHN.4.27"
+     }
+    ],
+    "event": {
+     "id": "ev:4-town",
+     "title": "Город выходит навстречу"
+    },
+    "open": false,
+    "command": "openFact",
+    "draft": true,
+    "question": "Разговор с женщиной",
+    "mascot": "owl",
+    "answer": {
+     "title": "Разговор с женщиной",
+     "body": [
+      "Учители того времени советовали не вести долгих разговоров с женщинами — даже с собственной женой.",
+      "Поэтому ученики и удивились, но промолчали."
+     ],
+     "sources": [
+      {
+       "ref": "Мишна",
+       "title": "Пиркей Авот 1:5 · история",
+       "external": true,
+       "text": [
+        [
+         "",
+         "Не умножай беседы с женщиной."
+        ]
+       ]
+      },
+      {
+       "ref": "Ин 4:27",
+       "title": "Удивление учеников",
+       "john": "JHN.4.27"
+      }
+     ],
+     "ref": "JHN.4.27",
+     "contentKind": "reference"
+    }
+   },
+   "formatId": "bsa.research"
+  },
+  {
+   "contentKind": "reference",
+   "stub": false,
+   "verseId": "JHN.4.46",
+   "order": 1,
+   "mark": {
+    "kind": "fact",
+    "id": "royal-official",
+    "title": "Царедворец",
+    "phrase": "царедворец",
+    "body": [
+     "Так переведено слово «царский человек». Вероятно, он служил при дворе Ирода Антипы, правителя Галилеи, которого в народе звали царём.",
+     "Капернаум, где он жил, стоял на берегу Галилейского моря."
+    ],
+    "sources": [
+     {
+      "ref": "Ин 4:46",
+      "title": "Царедворец из Капернаума",
+      "john": "JHN.4.46"
+     },
+     {
+      "ref": "Мк 6:14",
+      "title": "Ирода называют царём",
+      "text": [
+       [
+        "14",
+        "Царь Ирод, услышав об Иисусе (ибо имя Его стало гласно), говорил: это Иоанн Креститель воскрес из мертвых, и потому чудеса творятся им."
+       ]
+      ]
+     }
+    ],
+    "event": {
+     "id": "ev:4-son",
+     "title": "Сын царедворца"
+    },
+    "open": false,
+    "command": "openFact",
+    "draft": true,
+    "question": "Царедворец",
+    "mascot": "owl",
+    "answer": {
+     "title": "Царедворец",
+     "body": [
+      "Так переведено слово «царский человек». Вероятно, он служил при дворе Ирода Антипы, правителя Галилеи, которого в народе звали царём.",
+      "Капернаум, где он жил, стоял на берегу Галилейского моря."
+     ],
+     "sources": [
+      {
+       "ref": "Ин 4:46",
+       "title": "Царедворец из Капернаума",
+       "john": "JHN.4.46"
+      },
+      {
+       "ref": "Мк 6:14",
+       "title": "Ирода называют царём",
+       "text": [
+        [
+         "14",
+         "Царь Ирод, услышав об Иисусе (ибо имя Его стало гласно), говорил: это Иоанн Креститель воскрес из мертвых, и потому чудеса творятся им."
+        ]
+       ]
+      }
+     ],
+     "ref": "JHN.4.46",
+     "contentKind": "reference"
+    }
+   },
+   "formatId": "bsa.research"
+  }
+ ],
+ "footer4": [
+  {
+   "contentKind": "reference",
+   "stub": false,
+   "block": {
+    "contentKind": "reference",
+    "stub": false,
+    "type": "guidePath",
+    "chapterId": "JHN.4",
+    "n": 4,
+    "title": "Через Самарию",
+    "read": false,
+    "path": {
+     "read": 3,
+     "total": 21,
+     "plan": "Знакомство с Евангелием"
+    },
+    "events": [
+     {
+      "id": "ev:4-well",
+      "title": "Разговор у колодца",
+      "ref": "JHN.4.1-26",
+      "label": "Ин 4:1–26",
+      "state": "ahead",
+      "key": {
+       "text": "это Я, Который говорю с тобою",
+       "ref": "JHN.4.26"
+      },
+      "people": [
+       "person:jesus-christ",
+       "person:samaritan-woman"
+      ],
+      "place": "place:sychar"
+     },
+     {
+      "id": "ev:4-town",
+      "title": "Город выходит навстречу",
+      "ref": "JHN.4.27-42",
+      "label": "Ин 4:27–42",
+      "state": "ahead",
+      "key": {
+       "text": "Он истинно Спаситель мира, Христос",
+       "ref": "JHN.4.42"
+      },
+      "people": [
+       "person:jesus-christ",
+       "person:samaritan-woman"
+      ],
+      "place": "place:sychar"
+     },
+     {
+      "id": "ev:4-son",
+      "title": "Сын царедворца",
+      "ref": "JHN.4.43-54",
+      "label": "Ин 4:43–54",
+      "state": "ahead",
+      "key": {
+       "text": "Он поверил слову, которое сказал ему Иисус",
+       "ref": "JHN.4.50"
+      },
+      "people": [
+       "person:jesus-christ",
+       "person:royal-official-capernaum",
+       "person:official-son"
+      ],
+      "place": "place:cana"
+     }
+    ],
+    "empty": false,
+    "truth": null,
+    "toPath": "page:research",
+    "label": "К плану"
+   },
+   "formatId": "bsa.research"
+  }
+ ],
+ "inline4read": [
+  {
+   "contentKind": "reference",
+   "stub": false,
+   "before": "JHN.7.1",
+   "block": {
+    "contentKind": "reference",
+    "stub": false,
+    "type": "guideStep",
+    "offPlan": {
+     "chapterId": "JHN.7",
+     "label": "Ин 7",
+     "planAt": {
+      "stepId": "step:4a",
+      "chapterId": "JHN.4",
+      "label": "Ин 4:1–26",
+      "title": "Разговор у колодца",
+      "minutes": 4,
+      "open": "chapter:JHN.4",
+      "params": {
+       "verseId": "JHN.4.1",
+       "stepId": "step:4a"
+      }
+     }
+    }
+   },
+   "formatId": "bsa.research"
+  }
+ ],
+ "footer7": [
+  {
+   "contentKind": "reference",
+   "stub": false,
+   "block": {
+    "contentKind": "reference",
+    "stub": false,
+    "type": "guidePath",
+    "chapterId": "JHN.7",
+    "n": 7,
+    "title": null,
+    "read": false,
+    "path": {
+     "read": 3,
+     "total": 21,
+     "plan": "Знакомство с Евангелием"
+    },
+    "events": [],
+    "empty": true,
+    "truth": null,
+    "toPath": "page:research",
+    "label": "К плану"
+   },
+   "formatId": "bsa.research"
+  }
+ ],
+ "truth": {
+  "contentKind": "reference",
+  "stub": false,
+  "id": "research",
+  "kind": "scene",
+  "scene": "truth",
+  "truth": {
+   "id": "truth:love",
+   "n": 1,
+   "open": true,
+   "form": "heart",
+   "line": "Бог любит людей",
+   "title": "Бог любит людей",
+   "verse": {
+    "id": "JHN.3.16",
+    "text": "Ибо так возлюбил Бог мир, что отдал Сына Своего Единородного, дабы всякий верующий в Него, не погиб, но имел жизнь вечную."
+   },
+   "text": {
+    "text": "Иоанн пишет: Бог так возлюбил мир, что отдал Сына Своего — чтобы верующий не погиб, но имел жизнь вечную (3:16).",
+    "refs": [
+     "JHN.3.16"
+    ]
+   }
+  },
+  "cells": [
+   {
+    "id": "truth:love",
+    "n": 1,
+    "open": true,
+    "form": "heart",
+    "line": "Бог любит людей"
+   },
+   {
+    "id": "truth:sin",
+    "n": 2,
+    "open": false,
+    "form": "chain",
+    "line": null
+   },
+   {
+    "id": "truth:cross",
+    "n": 3,
+    "open": false,
+    "form": "cross",
+    "line": null
+   },
+   {
+    "id": "truth:choice",
+    "n": 4,
+    "open": false,
+    "form": "door",
+    "line": null
+   }
+  ],
+  "toPath": "page:research",
+  "draft": true,
+  "formatId": "bsa.research"
+ },
+ "chron": {
+  "contentKind": "reference",
+  "stub": false,
+  "id": "research",
+  "kind": "chronicle",
+  "title": "Хроника",
+  "answersHidden": true,
+  "clear": "clearAnswers",
+  "draft": true,
+  "truths": {
+   "open": 1,
+   "total": 4,
+   "items": [
+    {
+     "id": "truth:love",
+     "n": 1,
+     "open": true,
+     "form": "heart",
+     "line": "Бог любит людей"
+    },
+    {
+     "id": "truth:sin",
+     "n": 2,
+     "open": false,
+     "form": "chain",
+     "line": null
+    },
+    {
+     "id": "truth:cross",
+     "n": 3,
+     "open": false,
+     "form": "cross",
+     "line": null
+    },
+    {
+     "id": "truth:choice",
+     "n": 4,
+     "open": false,
+     "form": "door",
+     "line": null
+    }
+   ]
+  },
+  "chapters": [
+   {
+    "chapter": 3,
+    "title": "Ночной разговор",
+    "events": [
+     {
+      "id": "ev:3-john",
+      "title": "Ему расти, мне умаляться",
+      "ref": "JHN.3.22-36",
+      "label": "Ин 3:22–36",
+      "state": "done",
+      "key": {
+       "text": "Ему должно расти, а мне умаляться",
+       "ref": "JHN.3.30"
+      },
+      "people": [
+       "person:john-baptist"
+      ],
+      "place": "place:aenon",
+      "thought": {
+       "text": "Ученики Иоанна тревожатся: все идут к Иисусу (3:26). А Иоанн радуется, как друг жениха (3:29). Его слова о себе: «Ему должно расти, а мне умаляться» (3:30).",
+       "refs": [
+        "JHN.3.26",
+        "JHN.3.29",
+        "JHN.3.30"
+       ]
+      },
+      "answer": null,
+      "facts": []
+     },
+     {
+      "id": "ev:3-night",
+      "title": "Ночью с Никодимом",
+      "ref": "JHN.3.1-21",
+      "label": "Ин 3:1–21",
+      "state": "done",
+      "key": {
+       "text": "Ибо так возлюбил Бог мир, что отдал Сына Своего",
+       "ref": "JHN.3.16"
+      },
+      "people": [
+       "person:jesus-christ",
+       "person:nicodemus"
+      ],
+      "place": "place:jerusalem",
+      "thought": {
+       "text": "Никодим знает много, но слышит то, чего не ждал: нужно родиться свыше (3:3). А потом — главное: Бог так возлюбил мир, что отдал Сына Своего (3:16). Не чтобы судить мир, а чтобы спасти (3:17).",
+       "refs": [
+        "JHN.3.3",
+        "JHN.3.16",
+        "JHN.3.17"
+       ]
+      },
+      "answer": null,
+      "facts": []
+     }
+    ]
+   },
+   {
+    "chapter": 2,
+    "title": "Вино и храм",
+    "events": [
+     {
+      "id": "ev:2-temple",
+      "title": "Храм и торговцы",
+      "ref": "JHN.2.13-25",
+      "label": "Ин 2:13–25",
+      "state": "done",
+      "key": {
+       "text": "дома Отца Моего не делайте домом торговли",
+       "ref": "JHN.2.16"
+      },
+      "people": [
+       "person:jesus-christ"
+      ],
+      "place": "place:jerusalem-temple",
+      "thought": {
+       "text": "Для Иисуса храм — дом Его Отца: «дома Отца Моего не делайте домом торговли» (2:16). А когда у Него просят знамения, Он говорит о храме тела Своего (2:21) — ученики поняли это только после воскресения (2:22).",
+       "refs": [
+        "JHN.2.16",
+        "JHN.2.21",
+        "JHN.2.22"
+       ]
+      },
+      "answer": null,
+      "facts": []
+     },
+     {
+      "id": "ev:2-cana",
+      "title": "Вино в Кане",
+      "ref": "JHN.2.1-12",
+      "label": "Ин 2:1–12",
+      "state": "done",
+      "key": {
+       "text": "и явил славу Свою; и уверовали в Него ученики Его",
+       "ref": "JHN.2.11"
+      },
+      "people": [
+       "person:jesus-christ",
+       "person:mary-mother-jesus",
+       "person:wedding-master",
+       "person:cana-bridegroom"
+      ],
+      "place": "place:cana",
+      "thought": {
+       "text": "Первое чудо у Иоанна — не на площади, а на семейном празднике. Мария просто говорит о нужде: «вина нет у них» (2:3). Иоанн называет это началом чудес, в котором Он «явил славу Свою» (2:11).",
+       "refs": [
+        "JHN.2.3",
+        "JHN.2.11"
+       ]
+      },
+      "answer": null,
+      "facts": []
+     }
+    ]
+   },
+   {
+    "chapter": 1,
+    "title": "Слово и первые ученики",
+    "events": [
+     {
+      "id": "ev:1-disciples",
+      "title": "Первые ученики",
+      "ref": "JHN.1.35-51",
+      "label": "Ин 1:35–51",
+      "state": "done",
+      "key": {
+       "text": "мы нашли Мессию",
+       "ref": "JHN.1.41"
+      },
+      "people": [
+       "person:jesus-christ",
+       "person:john-baptist",
+       "person:andrew",
+       "person:peter",
+       "person:philip-apostle",
+       "person:nathanael"
+      ],
+      "place": "place:bethabara",
+      "thought": {
+       "text": "Ученики приходят по цепочке: Андрей зовёт брата (1:41), Филипп — Нафанаила (1:45). Никто не спорит — звучит одно приглашение: «пойди и посмотри» (1:46).",
+       "refs": [
+        "JHN.1.41",
+        "JHN.1.45",
+        "JHN.1.46"
+       ]
+      },
+      "answer": null,
+      "facts": []
+     },
+     {
+      "id": "ev:1-witness",
+      "title": "Свидетель у Иордана",
+      "ref": "JHN.1.19-34",
+      "label": "Ин 1:19–34",
+      "state": "done",
+      "key": {
+       "text": "вот Агнец Божий, Который берет",
+       "ref": "JHN.1.29"
+      },
+      "people": [
+       "person:john-baptist",
+       "person:jesus-christ"
+      ],
+      "place": "place:bethabara",
+      "thought": {
+       "text": "Иоанн Креститель не говорит о себе: «я не Христос» (1:20). Он показывает на Другого — «вот Агнец Божий» (1:29). Это слово ещё вернётся в конце Евангелия.",
+       "refs": [
+        "JHN.1.20",
+        "JHN.1.29"
+       ]
+      },
+      "answer": null,
+      "facts": []
+     },
+     {
+      "id": "ev:1-word",
+      "title": "Слово стало плотью",
+      "ref": "JHN.1.1-18",
+      "label": "Ин 1:1–18",
+      "state": "done",
+      "key": {
+       "text": "И Слово стало плотию, и обитало с нами",
+       "ref": "JHN.1.14"
+      },
+      "people": [
+       "person:jesus-christ",
+       "person:john-baptist"
+      ],
+      "place": null,
+      "thought": {
+       "text": "Иоанн называет Иисуса Словом: через Него Бог говорит о Себе. И это Слово не осталось далеко — «обитало с нами» (1:14). Кто видел Его, видел славу: Слово было «полное благодати и истины».",
+       "refs": [
+        "JHN.1.14"
+       ]
+      },
+      "answer": null,
+      "facts": []
+     }
+    ]
+   }
+  ],
+  "formatId": "bsa.research"
+ },
+ "finale": {
+  "contentKind": "reference",
+  "stub": false,
+  "id": "research",
+  "kind": "scene",
+  "scene": "finale",
+  "verse": {
+   "id": "JHN.20.31",
+   "text": "Сие же написано, дабы вы уверовали, что Иисус есть Христос, Сын Божий, и, веруя, имели жизнь во имя Его."
+  },
+  "text": {
+   "text": "Иоанн написал это, чтобы ты поверил. Какой выбор сделаешь ты?",
+   "refs": [
+    "JHN.20.31"
+   ]
+  },
+  "options": [
+   {
+    "id": "trust",
+    "label": "Хочу довериться Иисусу"
+   },
+   {
+    "id": "more",
+    "label": "Хочу узнать больше"
+   },
+   {
+    "id": "notyet",
+    "label": "Пока не готов(а)"
+   }
+  ],
+  "chosen": null,
+  "command": "choose",
+  "draft": true,
+  "formatId": "bsa.research"
+ },
+ "after": {
+  "contentKind": "reference",
+  "stub": false,
+  "id": "research",
+  "kind": "scene",
+  "scene": "after",
+  "choice": "notyet",
+  "content": {
+   "title": "Это честно",
+   "line": "План остаётся с тобой. Можно вернуться к любой главе, когда захочется."
+  },
+  "draft": true,
+  "actions": [
+   {
+    "id": "churches",
+    "label": "Найти церковь рядом",
+    "open": "page:research",
+    "params": {
+     "page": "churches"
+    }
+   },
+   {
+    "id": "next",
+    "label": "Ин 21",
+    "open": "chapter:JHN.21",
+    "params": {
+     "verseId": "JHN.21.1"
+    }
+   },
+   {
+    "id": "chronicle",
+    "label": "Хроника",
+    "open": "page:research",
+    "params": {
+     "page": "chronicle"
+    }
+   }
+  ],
+  "formatId": "bsa.research"
+ },
+ "churches": {
+  "contentKind": "reference",
+  "stub": true,
+  "id": "research",
+  "kind": "churches",
+  "title": "Церкви рядом",
+  "query": "москва",
+  "cities": [
+   "Москва, Россия",
+   "Санкт-Петербург, Россия",
+   "Алматы, Казахстан",
+   "Астана, Казахстан",
+   "Минск, Беларусь",
+   "Берлин, Германия"
+  ],
+  "results": [
+   {
+    "country": "Россия",
+    "city": "Москва",
+    "name": "Пример: евангельская церковь",
+    "address": "ул. Примерная, 1",
+    "contacts": [
+     {
+      "kind": "phone",
+      "value": "+7 000 000-00-00"
+     }
+    ]
+   }
+  ],
+  "empty": null,
+  "formatId": "bsa.research"
+ },
+ "settings": [
+  {
+   "contentKind": "reference",
+   "stub": false,
+   "fields": [
+    {
+     "key": "mascot",
+     "type": "select",
+     "label": "Маскот в чтении",
+     "default": "steps",
+     "options": [
+      {
+       "id": "steps",
+       "name": "Только в шагах плана"
+      },
+      {
+       "id": "always",
+       "name": "Всегда"
+      },
+      {
+       "id": "quiet",
+       "name": "Тихо — только факты"
+      }
+     ]
+    }
+   ],
+   "formatId": "bsa.research"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+from h import *
+with sync_playwright() as p:
+    b,c,pg=setup(p)
+    tap(pg,'[data-act=continue]','Продолжить'); pg.evaluate("document.getElementById('rscroll').scrollBy(0,1300)"); pg.wait_for_timeout(700)
+    print('reading at', pg.evaluate("JSON.stringify(BSA_UI.ui.bm)"))
+    gohome(pg)
+    tap(pg,'[data-act=search]','лупа'); pg.keyboard.type('Вифан',delay=60); pg.wait_for_timeout(700)
+    tap(pg,'[data-act=ent][data-id="place:bethany"]','Вифания'); pg.wait_for_timeout(1200)
+    tap(pg,'[data-act=page][data-id=plchron]','Хроника')
+    tap(pg,'[data-act=goverse][data-id="JHN.11.1"]','событие ч.11')
+    print('bm now', pg.evaluate("JSON.stringify(BSA_UI.ui.bm)")); N[0]=0
+    print('--- возвращаюсь в 13 ---')
+    pg.wait_for_timeout(1500)
+    gohome(pg)
+    print(pg.inner_text('body')[:700].replace('\n',' | '))
+    snap(pg,'z1')
+    tap(pg,'[data-act=open]','Путеводитель: Продолжить')
+    print(pg.inner_text('body')[:120].replace('\n',' | ')); snap(pg,'z2')
+    print(els(pg)[:10])
+    b.close()

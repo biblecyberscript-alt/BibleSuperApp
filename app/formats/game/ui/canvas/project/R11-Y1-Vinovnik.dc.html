@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Y1 · Карта виновника</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,400&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.hb{height:44px;min-width:44px;border:0;background:none;padding:0 1px;display:flex;align-items:center;justify-content:center;color:#EFE6D8;cursor:pointer}
+.chip{height:32px;padding:0 10px;border-radius:999px;background:rgba(20,14,10,.45);box-shadow:inset 0 0 0 1px rgba(239,230,216,.12);display:flex;align-items:center;gap:6px;font:500 13px Roboto,sans-serif;color:#EFE6D8}
+.chip b{font:700 12px 'JetBrains Mono',monospace}
+.hb:focus-visible .chip,.tok:focus-visible .coin{outline:2px solid #F4E6C6;outline-offset:2px}
+.scales{position:absolute;left:44px;right:44px;top:58px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.sc{display:flex;flex-direction:column;align-items:center;gap:4px}
+.dot{width:6px;height:6px;border-radius:50%}
+.ic{position:relative;width:30px;height:30px}
+.ic svg{position:absolute;left:0;bottom:0}
+.fill{position:absolute;left:0;right:0;bottom:0;overflow:hidden}
+.lab{font:500 9px/11px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+.say{position:absolute;left:16px;right:16px;top:128px;height:246px;box-sizing:border-box;justify-content:center;padding:14px 16px;border-radius:18px;background:#F1E9DC;color:#2A221C;box-shadow:0 12px 28px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:7px}
+.say p{margin:0}
+.card{position:absolute;left:70px;top:410px;width:250px;height:250px;border-radius:22px;overflow:hidden;box-shadow:0 26px 50px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.14)}
+.card img{position:absolute;left:50%;bottom:0;height:92%;transform:translateX(-50%)}
+.plate{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;display:flex;flex-direction:column;gap:2px}
+.back{position:absolute;left:70px;top:410px;width:250px;height:250px;border-radius:22px;background:repeating-linear-gradient(45deg,rgba(239,230,216,.05) 0 2px,transparent 2px 10px),#3A2E25;box-shadow:0 12px 26px rgba(0,0,0,.45),inset 0 0 0 1px rgba(239,230,216,.12)}
+.back i{position:absolute;inset:12px;border-radius:14px;border:1px solid rgba(239,230,216,.16)}
+.desk{position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(180deg,#5A4130 0,#4A3426 3px,#3B2A1F 40%,#2C1F17 100%);box-shadow:0 -10px 30px rgba(0,0,0,.45)}
+.tok{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;color:#EFE6D8;cursor:pointer}
+.coin{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7A6A55,#4A3E31);box-shadow:inset 0 0 0 1.5px #A89478,0 4px 8px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;font:900 16px Roboto,sans-serif}
+.tn{font:500 11px/13px Roboto,sans-serif}
+.ts{font:700 10px/12px 'JetBrains Mono',monospace;color:#E8C15A}
+.think{position:relative;display:block;width:100%;box-sizing:border-box;text-align:left;border:1.5px solid rgba(244,230,198,.55);border-radius:18px;background:rgba(20,14,10,.55);color:#EFE6D8;font:italic 400 15px/21px Roboto,sans-serif;padding:11px 14px;cursor:pointer}
+.think.on{background:#F4E6C6;color:#19252A;border-color:#F4E6C6;font-weight:500;box-shadow:0 0 22px rgba(244,230,198,.3)}
+.think::after{content:"";position:absolute;right:18px;bottom:-9px;width:9px;height:9px;border-radius:50%;border:1.5px solid rgba(244,230,198,.55);background:#1A1410}
+.think.on::after{background:#F4E6C6;border-color:#F4E6C6}
+.mini{display:flex;align-items:flex-start;gap:10px}
+.mini .av{flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;position:relative}
+.mini .av img{position:absolute;left:50%;bottom:-2px;height:118%;transform:translateX(-50%)}
+.mini p{margin:0;font:400 14px/20px Roboto,sans-serif;color:#4A3F35}
+.mini b{display:block;font:900 11px/14px Roboto,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#2A221C;margin-bottom:2px}
+.altar{position:absolute;left:105px;width:180px;height:120px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#8D8170 0%,#6E6355 60%,#544A3F 100%);box-shadow:0 18px 36px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center}
+.altar span{font:700 11px/15px 'JetBrains Mono',monospace;letter-spacing:.16em;color:#2B241D;text-align:center}
+.flame{position:absolute;left:186px;width:18px;height:30px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 50% 70%,#FFF2C2,#FFB347 55%,rgba(255,140,40,0) 100%);filter:blur(.3px)}
+.folder{position:absolute;width:236px;height:168px;border-radius:4px 10px 10px 10px;background:linear-gradient(180deg,#D8C39A,#BFA77C);box-shadow:0 22px 40px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.35);color:#2A221C}
+.folder::before{content:"";position:absolute;left:0;top:-14px;width:96px;height:16px;border-radius:6px 6px 0 0;background:#CDB78E}
+.folder .lbl{position:absolute;left:18px;right:18px;top:40px;padding:10px 12px;background:#F4ECDC;border-radius:3px;box-shadow:0 1px 0 rgba(0,0,0,.15);font:900 18px/21px Roboto,sans-serif;text-transform:uppercase;text-align:center}
+.folder .no{position:absolute;left:18px;bottom:14px;font:400 9px/12px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#5B4B33}
+.letter{border-radius:10px;background:#EFE4CF;color:#2A221C;box-shadow:0 14px 30px rgba(0,0,0,.45);padding:14px 16px;position:relative}
+.seal{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#8C5DB4,#4E3466);box-shadow:0 2px 4px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;font:900 11px Roboto,sans-serif;color:#E9DDF5}
+.sec{height:44px;padding:0 14px;border:0;border-radius:999px;background:rgba(239,230,216,.1);color:#EFE6D8;font:500 14px Roboto,sans-serif;cursor:pointer}
+.btn{height:48px;padding:0 22px;border:0;border-radius:999px;background:#F4E6C6;color:#19252A;font:700 16px Roboto,sans-serif;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 20px rgba(244,230,198,.25)}
+@keyframes outblink{0%,100%{opacity:1;filter:drop-shadow(0 0 8px rgba(232,193,90,.95))}50%{opacity:.3;filter:none}}
+.sc.out{animation:outblink 1.1s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.sc.out{animation:none;filter:drop-shadow(0 0 8px rgba(232,193,90,.95))}}
+.meta{font:400 9px/12px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#7A6B5A}
+.dk{position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(180deg,#5A4130 0,#4A3426 3px,#3B2A1F 40%,#2C1F17 100%);box-shadow:0 -10px 30px rgba(0,0,0,.45)}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; color: #EFE6D8; font-family: Roboto, system-ui, sans-serif; background: radial-gradient(ellipse 70% 45% at 50% 30%, rgba(255,190,110,.12) 0%, rgba(255,190,110,0) 70%), radial-gradient(ellipse 120% 80% at 50% 20%, #3A2F28 0%, #241C17 60%, #17110D 100%);">
+
+  <!-- Шапка -->
+  <div style="position: relative; display: flex; align-items: center; gap: 2px; padding: 8px 10px 0 6px;">
+    <button class="hb" aria-label="Выйти из игры" style="color: #CDBFA8;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px;">
+      <span style="font: 700 15px/18px Roboto, sans-serif;">Абруций</span>
+      <span style="font: 400 9px/12px 'JetBrains Mono', monospace; letter-spacing: .12em; color: #B3A48D;">ХОД 7 / 15</span>
+    </div>
+    <button class="hb" aria-label="Задачи: выполнено 1 из 2"><span class="chip">Задачи <b>0/2</b></span></button>
+    <button class="hb" aria-label="Дело: 7 из 14 записей"><span class="chip">Дело <b>3</b></span></button>
+    <button class="hb" aria-label="Дневник"><span class="chip" style="padding: 0 9px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></svg></span></button>
+  </div>
+
+  <!-- Шкалы: значки заливаются снизу по уровню, цвет направления -->
+  <div class="scales" role="group" aria-label="Шкалы: Храм 45, Народ 60, Казна 35, Армия 55">
+    <div class="sc" data-scale="Храм"><span class="dot"></span><div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="rgba(239,230,216,.2)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5 6v3a7 7 0 0 0 14 0V6M8.5 6v3a3.5 3.5 0 0 0 7 0V6M8 20h8"/></svg><div class="fill" style="height: 45%;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#9FB0EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5 6v3a7 7 0 0 0 14 0V6M8.5 6v3a3.5 3.5 0 0 0 7 0V6M8 20h8"/></svg></div></div><span class="lab" style="color: #9FB0EE;">Храм</span></div>
+    <div class="sc" data-scale="Народ"><span class="dot"></span><div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="rgba(239,230,216,.2)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg><div class="fill" style="height: 60%;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#8FCBA3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg></div></div><span class="lab" style="color: #8FCBA3;">Народ</span></div>
+    <div class="sc out" data-scale="Казна" aria-label="Казна вне предела"><span class="dot"></span><div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="rgba(239,230,216,.2)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l-2 3h-2zM7.5 9C5 12 4.5 15.5 5.5 18c.8 2 3 3 6.5 3s5.7-1 6.5-3c1-2.5.5-6-2-9z"/></svg><div class="fill" style="height: 0%;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#E8C15A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l-2 3h-2zM7.5 9C5 12 4.5 15.5 5.5 18c.8 2 3 3 6.5 3s5.7-1 6.5-3c1-2.5.5-6-2-9z"/></svg></div></div><span class="lab" style="color: #E8C15A;">Казна</span></div>
+    <div class="sc" data-scale="Армия"><span class="dot"></span><div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="rgba(239,230,216,.2)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4l-9.5 9.5M20 4h-4M20 4v4M7 13l4 4M8.5 15.5L4 20"/></svg><div class="fill" style="height: 55%;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#EE8E80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4l-9.5 9.5M20 4h-4M20 4v4M7 13l4 4M8.5 15.5L4 20"/></svg></div></div><span class="lab" style="color: #EE8E80;">Армия</span></div>
+  </div>
+
+  <div class="say">
+    <span class="meta">СЛУЖБА ОКОНЧЕНА · РЕШЕНИЙ 7 / 15</span>
+    <p style="font: 700 19px/26px Roboto, sans-serif;">Гарнизон ждёт жалованья. Бравус принёс пустой мешок и письменное приглашение на ревизию.</p>
+    <svg width="26" height="14" viewBox="0 0 26 14" aria-hidden="true" style="position: absolute; left: 50%; bottom: -13px; margin-left: -13px;"><path d="M0 0h26L13 14z" fill="#F1E9DC"/></svg>
+  </div>
+  <!-- Колода: всегда на своём месте -->
+  <div class="back" style="transform: translate(-3px, 10px) rotate(-3deg);"><i></i></div>
+  <div class="back" style="transform: translate(2px, 5px) rotate(2deg);"><i></i></div>
+  <div class="card" style="background: radial-gradient(ellipse 80% 60% at 50% 35%, #8A3F35 0%, #5C2620 60%, #3A1612 100%);">
+    <img src="/_blob/58a8fbd51e24465055c458942712d5ff" alt="Центурион Бравус">
+    <svg width="64" height="64" viewBox="0 0 24 24" fill="#3A2A12" stroke="#E8C15A" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true" style="position: absolute; left: 18px; top: 92px; transform: rotate(-12deg);"><path d="M9 4h6l-2 3h-2zM7.5 9C5 12 4.5 15.5 5.5 18c.8 2 3 3 6.5 3s5.7-1 6.5-3c1-2.5.5-6-2-9z"/></svg>
+    <div class="plate" style="background: linear-gradient(180deg, rgba(40,14,11,0) 0%, rgba(40,14,11,.92) 50%);"><span style="font: 900 21px/23px Roboto, sans-serif; text-transform: uppercase; color: #F6EFE3;">Пустая казна</span><span style="font: 500 13px/16px Roboto, sans-serif; color: #EFC3BB;">Центурион Бравус</span></div>
+  </div>
+  <!-- Стол остаётся; вместо жетонов — действия -->
+  <div class="dk"></div>
+  <div style="position: absolute; left: 16px; right: 16px; bottom: 18px; display: flex; flex-direction: column; gap: 8px;">
+    <button class="btn" style="width: 100%;">Сыграть заново</button>
+    <div style="display: flex; gap: 8px;"><button class="sec" style="flex: 1;">Открыть дело · 3</button><button class="sec" style="flex: 1;">Читать Ин 2</button></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

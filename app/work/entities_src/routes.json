@@ -1,0 +1,340 @@
+[
+  {
+    "id": "route:jerusalem-bethabara@JHN.1.19",
+    "v": "JHN.1.19",
+    "from": "place:jerusalem",
+    "to": "place:bethabara",
+    "text": "прислали из Иерусалима",
+    "title": "Из Иерусалима в Вифавару"
+  },
+  {
+    "id": "route:bethabara-galilee@JHN.1.43",
+    "v": "JHN.1.43",
+    "from": "place:bethabara",
+    "to": "place:galilee",
+    "text": "восхотел идти в Галилею",
+    "title": "Из Вифавары в Галилею",
+    "inferred": true
+  },
+  {
+    "id": "route:cana-capernaum@JHN.2.12",
+    "v": "JHN.2.12",
+    "from": "place:cana",
+    "to": "place:capernaum",
+    "text": "пришел Он в Капернаум",
+    "title": "Из Каны в Капернаум",
+    "inferred": true
+  },
+  {
+    "id": "route:capernaum-jerusalem@JHN.2.13",
+    "v": "JHN.2.13",
+    "from": "place:capernaum",
+    "to": "place:jerusalem",
+    "text": "пришел в Иерусалим",
+    "title": "Из Капернаума в Иерусалим",
+    "inferred": true
+  },
+  {
+    "id": "route:jerusalem-judea@JHN.3.22",
+    "v": "JHN.3.22",
+    "from": "place:jerusalem",
+    "to": "place:judea",
+    "text": "пришел Иисус с учениками Своими в землю Иудейскую",
+    "title": "Из Иерусалима в Иудейскую землю",
+    "inferred": true
+  },
+  {
+    "id": "route:judea-galilee@JHN.4.3",
+    "v": "JHN.4.3",
+    "from": "place:judea",
+    "to": "place:galilee",
+    "via": [
+      "place:samaria"
+    ],
+    "text": "оставил Иудею и пошел опять в Галилею",
+    "title": "Из Иудеи в Галилею"
+  },
+  {
+    "id": "route:samaria-sychar@JHN.4.5",
+    "v": "JHN.4.5",
+    "from": "place:samaria",
+    "to": "place:sychar",
+    "text": "приходит Он в город Самарийский, называемый Сихарь",
+    "title": "Через Самарию к Сихарю",
+    "inferred": true
+  },
+  {
+    "id": "route:jacobs-well-sychar@JHN.4.8",
+    "v": "JHN.4.8",
+    "from": "place:jacobs-well",
+    "to": "place:sychar",
+    "text": "отлучились в город купить пищи",
+    "title": "От колодца Иакова в Сихарь",
+    "inferred": true
+  },
+  {
+    "id": "route:jacobs-well-sychar@JHN.4.28",
+    "v": "JHN.4.28",
+    "from": "place:jacobs-well",
+    "to": "place:sychar",
+    "text": "оставила водонос свой и пошла в город",
+    "title": "От колодца Иакова в Сихарь",
+    "inferred": true
+  },
+  {
+    "id": "route:sychar-jacobs-well@JHN.4.30",
+    "v": "JHN.4.30",
+    "from": "place:sychar",
+    "to": "place:jacobs-well",
+    "text": "вышли из города и пошли к Нему",
+    "title": "Из Сихаря к колодцу Иакова"
+  },
+  {
+    "id": "route:sychar-galilee@JHN.4.43",
+    "v": "JHN.4.43",
+    "from": "place:sychar",
+    "to": "place:galilee",
+    "text": "вышел оттуда и пошел в Галилею",
+    "title": "Из Сихаря в Галилею",
+    "inferred": true
+  },
+  {
+    "id": "route:galilee-jerusalem@JHN.4.45",
+    "v": "JHN.4.45",
+    "from": "place:galilee",
+    "to": "place:jerusalem",
+    "text": "ходили на праздник",
+    "title": "Из Галилеи в Иерусалим на праздник"
+  },
+  {
+    "id": "route:judea-galilee@JHN.4.47",
+    "v": "JHN.4.47",
+    "from": "place:judea",
+    "to": "place:galilee",
+    "via": [
+      "place:samaria"
+    ],
+    "text": "пришел из Иудеи в Галилею",
+    "title": "Из Иудеи в Галилею"
+  },
+  {
+    "id": "route:capernaum-cana@JHN.4.47",
+    "v": "JHN.4.47",
+    "from": "place:capernaum",
+    "to": "place:cana",
+    "text": "пришел к Нему",
+    "title": "Из Капернаума в Кану",
+    "inferred": true
+  },
+  {
+    "id": "route:cana-capernaum@JHN.4.50",
+    "v": "JHN.4.50",
+    "from": "place:cana",
+    "to": "place:capernaum",
+    "text": "и пошел",
+    "title": "Из Каны в Капернаум",
+    "inferred": true
+  },
+  {
+    "id": "route:judea-galilee@JHN.4.54",
+    "v": "JHN.4.54",
+    "from": "place:judea",
+    "to": "place:galilee",
+    "via": [
+      "place:samaria"
+    ],
+    "text": "возвратившись из Иудеи в Галилею",
+    "title": "Из Иудеи в Галилею"
+  },
+  {
+    "id": "route:cana-jerusalem@JHN.5.1",
+    "v": "JHN.5.1",
+    "from": "place:cana",
+    "to": "place:jerusalem",
+    "text": "пришел Иисус в Иерусалим",
+    "title": "Из Каны в Иерусалим",
+    "inferred": true
+  },
+  {
+    "id": "route:tiberias-outskirts-capernaum@JHN.6.17",
+    "v": "JHN.6.17",
+    "from": "place:tiberias-outskirts",
+    "to": "place:capernaum",
+    "via": [
+      "place:galilee-sea"
+    ],
+    "text": "отправились на ту сторону моря, в Капернаум",
+    "title": "Через Галилейское море в Капернаум",
+    "inferred": true
+  },
+  {
+    "id": "route:tiberias-tiberias-outskirts@JHN.6.23",
+    "v": "JHN.6.23",
+    "from": "place:tiberias",
+    "to": "place:tiberias-outskirts",
+    "text": "пришли из Тивериады другие лодки близко к тому месту",
+    "title": "Из Тивериады к месту насыщения"
+  },
+  {
+    "id": "route:tiberias-outskirts-capernaum@JHN.6.24",
+    "v": "JHN.6.24",
+    "from": "place:tiberias-outskirts",
+    "to": "place:capernaum",
+    "via": [
+      "place:galilee-sea"
+    ],
+    "text": "вошли в лодки и приплыли в Капернаум",
+    "title": "Через Галилейское море в Капернаум",
+    "inferred": true
+  },
+  {
+    "id": "route:galilee-jerusalem@JHN.7.10",
+    "v": "JHN.7.10",
+    "from": "place:galilee",
+    "to": "place:jerusalem",
+    "text": "пришел на праздник не явно, а как бы тайно",
+    "title": "Из Галилеи в Иерусалим на праздник",
+    "inferred": true
+  },
+  {
+    "id": "route:jerusalem-jerusalem-temple@JHN.7.14",
+    "v": "JHN.7.14",
+    "from": "place:jerusalem",
+    "to": "place:jerusalem-temple",
+    "text": "вошел Иисус в храм",
+    "title": "К храму в Иерусалиме",
+    "inferred": true
+  },
+  {
+    "id": "route:jerusalem-mt-olives@JHN.8.1",
+    "v": "JHN.8.1",
+    "from": "place:jerusalem",
+    "to": "place:mt-olives",
+    "text": "пошел на гору Елеонскую",
+    "title": "Из Иерусалима на Елеонскую гору",
+    "inferred": true
+  },
+  {
+    "id": "route:mt-olives-jerusalem-temple@JHN.8.2",
+    "v": "JHN.8.2",
+    "from": "place:mt-olives",
+    "to": "place:jerusalem-temple",
+    "text": "пришел в храм",
+    "title": "С Елеонской горы в храм",
+    "inferred": true
+  },
+  {
+    "id": "route:jerusalem-siloam@JHN.9.7",
+    "v": "JHN.9.7",
+    "from": "place:jerusalem",
+    "to": "place:siloam",
+    "text": "пойди, умойся в купальне Силоам",
+    "title": "К Силоамской купальне в Иерусалиме",
+    "inferred": true
+  },
+  {
+    "id": "route:jerusalem-bethabara@JHN.10.40",
+    "v": "JHN.10.40",
+    "from": "place:jerusalem",
+    "to": "place:bethabara",
+    "via": [
+      "place:jordan"
+    ],
+    "text": "пошел опять за Иордан, на то место, где прежде крестил Иоанн",
+    "title": "Из Иерусалима в Вифавару",
+    "inferred": true
+  },
+  {
+    "id": "route:bethabara-judea@JHN.11.7",
+    "v": "JHN.11.7",
+    "from": "place:bethabara",
+    "to": "place:judea",
+    "text": "пойдем опять в Иудею",
+    "title": "Из Вифавары в Иудею",
+    "inferred": true
+  },
+  {
+    "id": "route:bethabara-bethany@JHN.11.17",
+    "v": "JHN.11.17",
+    "from": "place:bethabara",
+    "to": "place:bethany",
+    "text": "Иисус, придя",
+    "title": "Из Вифавары в Вифанию",
+    "inferred": true
+  },
+  {
+    "id": "route:bethany-ephraim@JHN.11.54",
+    "v": "JHN.11.54",
+    "from": "place:bethany",
+    "to": "place:ephraim",
+    "text": "пошел оттуда в страну близ пустыни, в город, называемый Ефраим",
+    "title": "Из Вифании в Ефраим",
+    "inferred": true
+  },
+  {
+    "id": "route:ephraim-bethany@JHN.12.1",
+    "v": "JHN.12.1",
+    "from": "place:ephraim",
+    "to": "place:bethany",
+    "text": "пришел Иисус в Вифанию",
+    "title": "Из Ефраима в Вифанию",
+    "inferred": true
+  },
+  {
+    "id": "route:bethany-jerusalem@JHN.12.12",
+    "v": "JHN.12.12",
+    "from": "place:bethany",
+    "to": "place:jerusalem",
+    "text": "Иисус идет в Иерусалим",
+    "title": "Из Вифании в Иерусалим",
+    "inferred": true
+  },
+  {
+    "id": "route:jerusalem-kidron-garden@JHN.18.1",
+    "v": "JHN.18.1",
+    "from": "place:jerusalem",
+    "to": "place:kidron-garden",
+    "via": [
+      "place:kidron"
+    ],
+    "text": "вышел с учениками Своими за поток Кедрон, где был сад, в который вошел",
+    "title": "Из Иерусалима в сад за Кедроном",
+    "inferred": true
+  },
+  {
+    "id": "route:kidron-garden-high-priest-courtyard@JHN.18.15",
+    "v": "JHN.18.15",
+    "from": "place:kidron-garden",
+    "to": "place:high-priest-courtyard",
+    "text": "вошел с Иисусом во двор первосвященнический",
+    "title": "Из сада за Кедроном во двор первосвященника",
+    "inferred": true
+  },
+  {
+    "id": "route:jerusalem-praetorium@JHN.18.28",
+    "v": "JHN.18.28",
+    "from": "place:jerusalem",
+    "to": "place:praetorium",
+    "text": "От Каиафы повели Иисуса в преторию",
+    "title": "От Каиафы в преторию",
+    "inferred": true
+  },
+  {
+    "id": "route:praetorium-gabbatha@JHN.19.13",
+    "v": "JHN.19.13",
+    "from": "place:praetorium",
+    "to": "place:gabbatha",
+    "text": "вывел вон Иисуса и сел на судилище",
+    "title": "Из претории к судилищу",
+    "inferred": true
+  },
+  {
+    "id": "route:gabbatha-golgotha@JHN.19.17",
+    "v": "JHN.19.17",
+    "from": "place:gabbatha",
+    "to": "place:golgotha",
+    "text": "вышел на место, называемое Лобное, по–еврейски Голгофа",
+    "title": "От судилища на Голгофу",
+    "inferred": true
+  }
+]

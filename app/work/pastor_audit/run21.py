@@ -1,0 +1,25 @@
+from common import *
+def toastt(pg): return pg.evaluate("[...document.querySelectorAll('.toast, #toast, [role=status]')].map(e=>e.innerText)")
+with sync_playwright() as p:
+    b,pg=start(p)
+    pg.click('[data-act=tab][data-id=workshop]'); pg.wait_for_timeout(1000)
+    pg.locator('.frow').filter(has_text='Карта').first.click(); pg.wait_for_timeout(1500)
+    pg.click('[data-act=toast]:has-text("Все")'); pg.wait_for_timeout(400); print('Все toast:',toastt(pg))
+    pg.click('[data-act=fswitch]'); pg.wait_for_timeout(1000)
+    pg.screenshot(path=S+'29_format_map_off.png')
+    print('after off:', pg.evaluate("document.querySelector('[data-act=fswitch]').innerText"))
+    pg.click('[data-act=fswitch]'); pg.wait_for_timeout(1000)
+    pg.screenshot(path=S+'30_format_map_on_again.png')
+    print('after on:', pg.evaluate("document.querySelector('[data-act=fswitch]').innerText"))
+    pg.click('[data-act=back]'); pg.wait_for_timeout(800)
+    # off via workshop switch for dossier and look at reader/home
+    pg.click('[data-act=fswitch][data-id="bsa.dossier"]'); pg.wait_for_timeout(600)
+    pg.screenshot(path=S+'31_ws_dossier_off.png')
+    pg.click('[data-act=ws][data-id=shop]'); pg.wait_for_timeout(1200)
+    pg.screenshot(path=S+'32_ws_catalog.png')
+    print('--catalog'); dump(pg,n=40)
+    print(pg.evaluate("document.querySelector('.scroll').innerText.slice(0,1500)"))
+    print(summarize(pg.evaluate(AUDIT_JS)))
+    # open something in catalog
+    print(pg.logs)
+    b.close()

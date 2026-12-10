@@ -1,0 +1,3944 @@
+{
+  "meta": {
+    "title": "Заместитель Пилата",
+    "place": "Кесария Приморская",
+    "currency": "денарий",
+    "starting_purse": 40,
+    "salaries": {
+      "deputy": 100,
+      "gate_chief": 40
+    },
+    "shift_roles": [
+      "deputy",
+      "deputy",
+      "gate_chief"
+    ],
+    "transfer_after_shift": 2,
+    "slots_per_shift": [
+      13,
+      13,
+      13
+    ],
+    "limits": {
+      "playthrough_decisions": [
+        38,
+        42
+      ],
+      "ordinary_words": [
+        20,
+        55
+      ],
+      "ordinary_chars": 330,
+      "sentences": [
+        2,
+        4
+      ],
+      "extended_words_max": 70,
+      "extended_chars_max": 420,
+      "extended_share_max": 0.25,
+      "choice_words": [
+        1,
+        2
+      ],
+      "scene_words_max": 60,
+      "ledger_label_chars": 40,
+      "family_line_chars": 120,
+      "bible_total": [
+        3,
+        4
+      ],
+      "bible_per_window": 2,
+      "bible_window": 15,
+      "story_gap": [
+        3,
+        15
+      ]
+    },
+    "rules": {
+      "scheduling": "Разыгрывается ровно одна допустимая карточка в каждом слоте по порядку смен. Задержка считает показанные карточки других историй после предыдущей карточки этой истории и карточек, давших условия. Окна всех источников должны выполняться. next_card_id указывает прямое продолжение истории, а не следующий экран.",
+      "finances": "Сальдо в денариях. Отрицательное сальдо перед ведомостью означает аванс в счёт жалованья. Жалованье гасит долг раньше покупок. Жильё списывается целиком, недостающее идёт в долг; остальные строки можно купить только при достаточном остатке, в любом порядке. На втором месяце перевод вступает в силу до выплаты.",
+      "family": "Первый осмотр входит в завязку. Строка лечения означает оплаченный месяц визитов. Ни один подарок и ни один выбор лекаря сам по себе визитов не оплачивает. Итог зависит от трёх флагов оплаты лечения."
+    }
+  },
+  "stories": [
+    {
+      "id": "salt",
+      "title": "Склад с дельфином",
+      "genre": "экономика",
+      "theme": "Дощечка Натана с дельфином на дверях соляного склада",
+      "anchor": "Дощечка Натана с дельфином на дверях соляного склада",
+      "anchor_terms": [
+        "соль",
+        "солью",
+        "соли",
+        "соляной",
+        "дельфина"
+      ],
+      "visual_anchor": "Вырезанный дельфин на дощечке, грубые мешки",
+      "historical_notes": {
+        "fact": "Соль и соление рыбы принадлежат быту приморского города.",
+        "fiction": "Склад, сдача внаём, клеймо и порядок возов придуманы."
+      },
+      "outcome": "Возы ждут у стены или возчики доносят сухую соль до рынка.",
+      "endings": [
+        {
+          "id": "ending_salt_0",
+          "text": "Возы ждут у стены."
+        },
+        {
+          "id": "ending_salt_1",
+          "text": "Сухую соль доносят до рынка."
+        }
+      ],
+      "length": 8,
+      "entry_card_id": "salt_1",
+      "characters": [
+        "natan",
+        "iona",
+        "livia"
+      ]
+    },
+    {
+      "id": "roof",
+      "title": "Красный шнур",
+      "genre": "интрига",
+      "theme": "Черепица для казарм, связанная красным шнуром",
+      "anchor": "Черепица для казарм, связанная красным шнуром",
+      "anchor_terms": [
+        "черепицу",
+        "черепицей",
+        "черепицы",
+        "квинта",
+        "секст",
+        "сексту"
+      ],
+      "visual_anchor": "Красный шнур, глина на рукавах Квинта",
+      "historical_notes": {
+        "fact": "Кесария была местом римской администрации при Пилате.",
+        "fiction": "Закупка, счета, приказ и обе должности героя придуманы."
+      },
+      "outcome": "Секст ведёт запись у ворот или уходит, Квинта досматривают или снова пропускают по записи.",
+      "endings": [
+        {
+          "id": "ending_roof_0",
+          "text": "Квинта пропускают по накладной."
+        },
+        {
+          "id": "ending_roof_1",
+          "text": "Воз Квинта досматривают."
+        }
+      ],
+      "length": 7,
+      "entry_card_id": "roof_1",
+      "characters": [
+        "quint",
+        "sexta",
+        "tit"
+      ]
+    },
+    {
+      "id": "family",
+      "title": "Лия у окна",
+      "genre": "семья",
+      "theme": "Кашель шестилетней Лии",
+      "anchor": "Кашель шестилетней Лии",
+      "anchor_terms": [
+        "лия",
+        "лии",
+        "лию",
+        "руф",
+        "руфа",
+        "мирина",
+        "мирины"
+      ],
+      "visual_anchor": "Льняная занавеска, плетёная сумка Мирины",
+      "historical_notes": {
+        "fact": "Денарий — римская монета и условная счётная единица игры.",
+        "fiction": "Семья, лекари, болезнь, цены и график лечения придуманы."
+      },
+      "outcome": "Лия спит спокойнее, понемногу отходит или всё ещё тяжело кашляет.",
+      "endings": [
+        {
+          "id": "ending_lia_easier",
+          "text": "Лия спит спокойнее"
+        },
+        {
+          "id": "ending_lia_slow",
+          "text": "Лия понемногу отходит"
+        },
+        {
+          "id": "ending_lia_weak",
+          "text": "Лия всё ещё тяжело кашляет"
+        }
+      ],
+      "length": 6,
+      "entry_card_id": "family_1",
+      "characters": [
+        "mara",
+        "quint",
+        "ruf",
+        "mirina"
+      ]
+    },
+    {
+      "id": "shelter",
+      "title": "Циновки с синей каймой",
+      "genre": "доброта",
+      "theme": "Циновки Ноэмы с синей каймой",
+      "anchor": "Циновки Ноэмы с синей каймой",
+      "anchor_terms": [
+        "циновки",
+        "циновок",
+        "ночлежку",
+        "ночлежки",
+        "циновками"
+      ],
+      "visual_anchor": "Синяя кайма на свёрнутой циновке",
+      "historical_notes": {
+        "fact": "Парусное ремесло и плетёные циновки уместны в портовом быту.",
+        "fiction": "Ночлежка, выдача муки и порядок пропуска придуманы."
+      },
+      "outcome": "Воз успевает разгрузить циновки до закрытия ворот или ждёт до утра.",
+      "endings": [
+        {
+          "id": "ending_shelter_0",
+          "text": "Циновки остаются снаружи до утра."
+        },
+        {
+          "id": "ending_shelter_1",
+          "text": "Ночлежка получает циновки до закрытия ворот."
+        }
+      ],
+      "length": 4,
+      "entry_card_id": "shelter_1",
+      "characters": [
+        "noema"
+      ]
+    },
+    {
+      "id": "seal",
+      "title": "Ключ от пустого ящика",
+      "genre": "комедия бюрократии",
+      "theme": "Пустой ящик Фабия из-под канцелярской печати",
+      "anchor": "Пустой ящик Фабия из-под канцелярской печати",
+      "anchor_terms": [
+        "ящик",
+        "ящика",
+        "печать",
+        "печати"
+      ],
+      "visual_anchor": "Пустой деревянный ящик и бронзовый ключ",
+      "historical_notes": {
+        "fact": "Печати и записи на дощечках соответствуют общему античному быту.",
+        "fiction": "Опись, дело о пустом ящике и порядок передачи печати придуманы."
+      },
+      "outcome": "На ночной службе есть чем ставить оттиск, либо записи ждут дневной смены.",
+      "endings": [
+        {
+          "id": "ending_seal_0",
+          "text": "Ночные пропуска ждут оттиска до утра."
+        },
+        {
+          "id": "ending_seal_1",
+          "text": "Ночной дежурный ставит оттиски сам."
+        }
+      ],
+      "length": 4,
+      "entry_card_id": "seal_1",
+      "characters": [
+        "fab"
+      ]
+    },
+    {
+      "id": "weight",
+      "title": "Подпиленная гиря",
+      "genre": "детектив",
+      "theme": "Бронзовая гиря с насечкой",
+      "anchor": "Бронзовая гиря с насечкой",
+      "anchor_terms": [
+        "гирю",
+        "гире",
+        "гиря",
+        "гири",
+        "гирь"
+      ],
+      "visual_anchor": "Глубокая насечка и светлый спил на гире",
+      "historical_notes": {
+        "fact": "Весы и гири использовались в торговле.",
+        "fiction": "Рыночное дело, меры проверки и наказание придуманы."
+      },
+      "outcome": "Гирю изымают у ворот или воз уходит под ответственность владельца.",
+      "endings": [
+        {
+          "id": "ending_weight_0",
+          "text": "Воз уходит под ответственность владельца."
+        },
+        {
+          "id": "ending_weight_1",
+          "text": "Стража досматривает воз и изымает гири."
+        }
+      ],
+      "length": 3,
+      "entry_card_id": "weight_1",
+      "characters": [
+        "iona"
+      ]
+    },
+    {
+      "id": "gospel",
+      "title": "Вести с севера",
+      "genre": "слухи и дипломатия",
+      "theme": "Донесения с самарийской и галилейской дорог",
+      "anchor": "Донесения с самарийской и галилейской дорог",
+      "anchor_terms": [
+        "учитель",
+        "дороге",
+        "галилее"
+      ],
+      "visual_anchor": "Дорожный мешочек, трубка для письма, выгоревший плащ",
+      "historical_notes": {
+        "fact": "Лк 17:11–19, Ин 4:46–54, Ин 6:1–15. Галилеей правил Ирод Антипа.",
+        "fiction": "Дорога этих вестей в Кесарию, собеседники и их просьбы придуманы."
+      },
+      "outcome": "В селении решён вопрос об изоляции, гонцу дают подорожную или оставляют её без подписи, Дорон получает доступ к книге или уезжает без неё.",
+      "endings": [
+        {
+          "id": "ending_gospel_0",
+          "text": "Дорон уезжает без сведений из книги."
+        },
+        {
+          "id": "ending_gospel_1",
+          "text": "Дорон получает доступ к записям ворот."
+        },
+        {
+          "id": "ending_gospel_village_0",
+          "text": "Селению отказывают в изоляции вернувшихся жителей."
+        },
+        {
+          "id": "ending_gospel_village_1",
+          "text": "Селению разрешают временно поселить вернувшихся отдельно."
+        },
+        {
+          "id": "ending_gospel_courier_0",
+          "text": "Гонца оставляют без подорожной."
+        },
+        {
+          "id": "ending_gospel_courier_1",
+          "text": "Гонец получает подорожную до границы."
+        }
+      ],
+      "length": 3,
+      "entry_card_id": "gospel_1",
+      "characters": [
+        "joel",
+        "samai",
+        "doron"
+      ]
+    },
+    {
+      "id": "planks",
+      "title": "Две доски",
+      "genre": "быт и торговля",
+      "theme": "Доски Гаи над промоиной",
+      "anchor": "Доски Гаи над промоиной",
+      "anchor_terms": [
+        "доски",
+        "досок",
+        "доскам"
+      ],
+      "visual_anchor": "Две длинные доски, перевязанные тростником",
+      "historical_notes": {
+        "fact": "Торговля глиняной утварью принадлежит городскому быту.",
+        "fiction": "Промоина и порядок проезда придуманы."
+      },
+      "outcome": "Телеги пользуются досками утром или сохраняется объезд.",
+      "endings": [
+        {
+          "id": "ending_planks_0",
+          "text": "Для горшков сохраняется объезд."
+        },
+        {
+          "id": "ending_planks_1",
+          "text": "Гая везёт горшки по доскам."
+        }
+      ],
+      "length": 2,
+      "entry_card_id": "planks_1",
+      "characters": [
+        "gaia"
+      ]
+    },
+    {
+      "id": "lantern",
+      "title": "Лампа до рассвета",
+      "genre": "семья и обычай",
+      "theme": "Глиняная лампа Саломеи",
+      "anchor": "Глиняная лампа Саломеи",
+      "anchor_terms": [
+        "лампа",
+        "лампу",
+        "лампой",
+        "лампы"
+      ],
+      "visual_anchor": "Глиняная лампа с двумя носиками",
+      "historical_notes": {
+        "fact": "Погребение за пределами города допустимо как бытовой фон.",
+        "fiction": "Семья, гробница и пропуск процессии придуманы."
+      },
+      "outcome": "Саломея выходит к гробнице сразу или ждёт открытия ворот.",
+      "endings": [
+        {
+          "id": "ending_lantern_0",
+          "text": "Саломея ждёт открытия ворот."
+        },
+        {
+          "id": "ending_lantern_1",
+          "text": "Носилки выходят через створку."
+        }
+      ],
+      "length": 2,
+      "entry_card_id": "lantern_1",
+      "characters": [
+        "salome"
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "id": "mara",
+      "name": "Мара",
+      "role": "жена героя",
+      "interest": "Сберечь деньги и оставить Лию под присмотром",
+      "portrait": "Тёмные волосы под льняным платком, игольник на рукаве"
+    },
+    {
+      "id": "ruf",
+      "name": "Руф",
+      "role": "лекарь при гарнизоне",
+      "interest": "Самому наблюдать за дыханием больной",
+      "portrait": "Седая щетина, кожаная сумка с широким ремнём"
+    },
+    {
+      "id": "mirina",
+      "name": "Мирина",
+      "role": "городская лекарка",
+      "interest": "Сделать длительный уход доступным семье",
+      "portrait": "Проседь на висках, зелёный платок, плетёная сумка"
+    },
+    {
+      "id": "natan",
+      "name": "Натан",
+      "role": "держатель соляного склада",
+      "interest": "Заработать на хранении соли и сохранить покупателей",
+      "portrait": "Светлые брови в соляной пыли, дощечка с дельфином"
+    },
+    {
+      "id": "iona",
+      "name": "Иона",
+      "role": "рыночный весовщик",
+      "interest": "Сохранить доверие к рыночным весам",
+      "portrait": "Шрам на большом пальце, бронзовая гиря с насечкой"
+    },
+    {
+      "id": "sexta",
+      "name": "Секст",
+      "role": "писарь гарнизона",
+      "interest": "Сохранить своё имя под верными записями",
+      "portrait": "Худой, чёрные от чернил ногти, дощечки под ремнём"
+    },
+    {
+      "id": "tit",
+      "name": "Тит",
+      "role": "проверяющий гарнизонных счетов",
+      "interest": "Выяснить, куда ушли деньги за черепицу",
+      "portrait": "Стриженый седой затылок, моток красного шнура"
+    },
+    {
+      "id": "quint",
+      "name": "Квинт",
+      "role": "подрядчик гарнизона",
+      "interest": "Получить оплату и проводить возы быстро",
+      "portrait": "Крупное лицо, красная глина на обшлагах"
+    },
+    {
+      "id": "noema",
+      "name": "Ноэма",
+      "role": "парусница",
+      "interest": "Устроить ночлег и горячую еду для приезжих",
+      "portrait": "Седая коса, ладонь в кожаной накладке для шитья"
+    },
+    {
+      "id": "livia",
+      "name": "Ливия",
+      "role": "просительница из ночлежки",
+      "interest": "Довезти припасы и вернуть приюту воз",
+      "portrait": "Обрезанные у плеч волосы, циновка с синей каймой"
+    },
+    {
+      "id": "fab",
+      "name": "Фабий",
+      "role": "хранитель канцелярских печатей",
+      "interest": "Сдать имущество по описи и располагать рабочей печатью",
+      "portrait": "Выбритые щёки, пояс с бронзовым ключом"
+    },
+    {
+      "id": "gaia",
+      "name": "Гая",
+      "role": "торговка глиняной посудой",
+      "interest": "Сберечь горшки по дороге с ярмарки",
+      "portrait": "Широкий пояс, глина на рукавах, небольшой черепок в руке"
+    },
+    {
+      "id": "salome",
+      "name": "Саломея",
+      "role": "сестра покойного",
+      "interest": "Вынести брата к семейной гробнице до жары",
+      "portrait": "Серый плащ, глиняная лампа с двумя носиками"
+    },
+    {
+      "id": "joel",
+      "name": "Иоиль",
+      "role": "староста из Самарии",
+      "interest": "Добиться решения для селения",
+      "portrait": "Запылённая шапка, тёмный мешочек с дорожным хлебом"
+    },
+    {
+      "id": "samai",
+      "name": "Шаммай",
+      "role": "купец из Капернаума",
+      "interest": "Отправить весть сестре через границу",
+      "portrait": "Курчавые волосы, тонкая кожаная трубка для письма"
+    },
+    {
+      "id": "doron",
+      "name": "Дорон",
+      "role": "посланец галилейского двора",
+      "interest": "Узнать, пришёл ли Учитель в Кесарию",
+      "portrait": "Короткая борода, выгоревшая галилейская накидка"
+    }
+  ],
+  "cards": [
+    {
+      "id": "salt_1",
+      "story_id": "salt",
+      "character_id": "natan",
+      "role_required": "deputy",
+      "shift": 1,
+      "slot": 1,
+      "text": "На береговом складе соль отсыревает, пока город ищет сторожа. Я возьму его внаём и починю кровлю за свой счёт. Сдадите мне склад до конца сезона?",
+      "conditions": {
+        "answers": {},
+        "flags": {}
+      },
+      "delay_cards": {
+        "min": 0,
+        "max": 0
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "salt_leased": false
+          },
+          "purse": 0,
+          "next_card_id": "salt_2_city",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "salt_leased": true
+          },
+          "purse": 0,
+          "next_card_id": "salt_2_lease",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "family_1",
+      "story_id": "family",
+      "character_id": "mara",
+      "role_required": "deputy",
+      "shift": 1,
+      "slot": 2,
+      "text": "Мирина осмотрит Лию дома, я уже с ней говорила. Гарнизонный лекарь Руф берёт дороже, зато может ходить каждый день. Позвать к Лии Руфа?",
+      "conditions": {
+        "answers": {},
+        "flags": {}
+      },
+      "delay_cards": {
+        "min": 0,
+        "max": 0
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "doctor_ruf": false
+          },
+          "purse": 0,
+          "next_card_id": "family_2",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "doctor_ruf": true
+          },
+          "purse": 0,
+          "next_card_id": "family_2",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "roof_1",
+      "story_id": "roof",
+      "character_id": "quint",
+      "role_required": "deputy",
+      "shift": 1,
+      "slot": 3,
+      "text": "Я привёз черепицу для казарм, связки с красным шнуром стоят у склада. Мне сегодня платить возчикам. Оплатите черепицу до пересчёта?",
+      "conditions": {
+        "answers": {},
+        "flags": {}
+      },
+      "delay_cards": {
+        "min": 0,
+        "max": 0
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "tile_paid_early": false
+          },
+          "purse": 0,
+          "next_card_id": "roof_2_hold",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "tile_paid_early": true
+          },
+          "purse": 0,
+          "next_card_id": "roof_2_paid",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "shelter_1",
+      "story_id": "shelter",
+      "character_id": "noema",
+      "role_required": "deputy",
+      "shift": 1,
+      "slot": 4,
+      "text": "Приезжие с детьми ночуют на причале, а городской масляный склад пуст. У меня есть циновки с синей каймой, хватит на всех. Откроете склад под ночлежку?",
+      "conditions": {
+        "answers": {},
+        "flags": {}
+      },
+      "delay_cards": {
+        "min": 0,
+        "max": 0
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "shelter_city": false
+          },
+          "purse": 0,
+          "next_card_id": "shelter_2_sail",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "shelter_city": true
+          },
+          "purse": 0,
+          "next_card_id": "shelter_2_city",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "seal_1",
+      "story_id": "seal",
+      "character_id": "fab",
+      "role_required": "deputy",
+      "shift": 1,
+      "slot": 5,
+      "text": "В описи у меня ящик для печати, а печать давно на столе у писаря. Пустой ящик всё равно велят запирать на ночь. Разрешите вычеркнуть его из описи?",
+      "conditions": {
+        "answers": {},
+        "flags": {}
+      },
+      "delay_cards": {
+        "min": 0,
+        "max": 0
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "box_removed": false
+          },
+          "purse": 0,
+          "next_card_id": "seal_2_in",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "box_removed": true
+          },
+          "purse": 0,
+          "next_card_id": "seal_2_out",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "salt_2_lease",
+      "story_id": "salt",
+      "character_id": "natan",
+      "role_required": "deputy",
+      "shift": 1,
+      "slot": 6,
+      "text": "Вы сдали мне соляной склад, и я залатал кровлю. Скупщики путают мои сухие мешки с мокрыми с причала. Позволите ставить дельфина на мешках из склада?",
+      "conditions": {
+        "answers": {
+          "salt_1": "yes"
+        },
+        "flags": {}
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "salt_marked": false
+          },
+          "purse": 0,
+          "next_card_id": "salt_3_plain",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "salt_marked": true
+          },
+          "purse": 0,
+          "next_card_id": "salt_3_mark",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "salt_2_city",
+      "story_id": "salt",
+      "character_id": "natan",
+      "role_required": "deputy",
+      "shift": 1,
+      "slot": 6,
+      "text": "Вы оставили соляной склад городу. Я всё равно торгую там солью, а скупщики путают складские мешки с мокрыми с причала. Позволите сторожу отмечать сухие мешки дельфином?",
+      "conditions": {
+        "answers": {
+          "salt_1": "no"
+        },
+        "flags": {}
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "salt_marked": false
+          },
+          "purse": 0,
+          "next_card_id": "salt_3_plain",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "salt_marked": true
+          },
+          "purse": 0,
+          "next_card_id": "salt_3_mark",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "weight_1",
+      "story_id": "weight",
+      "character_id": "iona",
+      "role_required": "deputy",
+      "shift": 1,
+      "slot": 7,
+      "text": "Рыбаки принесли мне бронзовую гирю с насечкой. Она легче городской, а скупщики в порту платят за рыбу по таким гирям. Разрешите изъять эту до разбирательства?",
+      "conditions": {
+        "answers": {},
+        "flags": {}
+      },
+      "delay_cards": {
+        "min": 0,
+        "max": 0
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "measure_seized": false
+          },
+          "purse": 0,
+          "next_card_id": "weight_2_left",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "measure_seized": true
+          },
+          "purse": 0,
+          "next_card_id": "weight_2_taken",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "family_2",
+      "story_id": "family",
+      "character_id": "quint",
+      "role_required": "deputy",
+      "shift": 1,
+      "slot": 8,
+      "text": "Говорят, Лии нужен лекарь. Я дам сорок пять денариев на его визиты, если вы подпишете пропуск для моих возов с черепицей. На складе их примут без взвешивания. Подпишете?",
+      "conditions": {
+        "answers": {},
+        "flags": {}
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "tile_pass": false
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "tile_pass": true
+          },
+          "purse": 45,
+          "next_card_id": null,
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "gospel_1",
+      "story_id": "gospel",
+      "character_id": "joel",
+      "role_required": "deputy",
+      "shift": 1,
+      "slot": 9,
+      "text": "К нам вернулись десять прокажённых. Говорят, Учитель исцелил их на дороге у границы Самарии с Галилеей. Соседи боятся пускать их в селение. Прикажете пока поселить их отдельно?",
+      "conditions": {
+        "answers": {},
+        "flags": {}
+      },
+      "delay_cards": {
+        "min": 0,
+        "max": 0
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "village_isolated": false
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": "ending_gospel_village_0"
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "village_isolated": true
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": "ending_gospel_village_1"
+        }
+      ],
+      "bible": true,
+      "ref": "Лк 17:11–19",
+      "notes": "Вымышленное обращение по вести из Писания."
+    },
+    {
+      "id": "roof_2_paid",
+      "story_id": "roof",
+      "character_id": "sexta",
+      "role_required": "deputy",
+      "shift": 1,
+      "slot": 10,
+      "text": "Вы оплатили Квинту черепицу до пересчёта. Под красным шнуром теперь связки с чужим клеймом, а сколько было своих, никто не знает. Прикажете пересчитать весь склад?",
+      "conditions": {
+        "answers": {
+          "roof_1": "yes"
+        },
+        "flags": {}
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "roof_checked": false
+          },
+          "purse": 0,
+          "next_card_id": "roof_3_open",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "roof_checked": true
+          },
+          "purse": 0,
+          "next_card_id": "roof_3_count",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "roof_2_hold",
+      "story_id": "roof",
+      "character_id": "sexta",
+      "role_required": "deputy",
+      "shift": 1,
+      "slot": 10,
+      "text": "Вы удержали плату за черепицу до пересчёта. У связок с красным шнуром теперь два разных клейма, и я не знаю, какие записать Квинту. Прикажете пересчитать весь склад?",
+      "conditions": {
+        "answers": {
+          "roof_1": "no"
+        },
+        "flags": {}
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "roof_checked": false
+          },
+          "purse": 0,
+          "next_card_id": "roof_3_open",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "roof_checked": true
+          },
+          "purse": 0,
+          "next_card_id": "roof_3_count",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "salt_3_mark",
+      "story_id": "salt",
+      "character_id": "natan",
+      "role_required": "deputy",
+      "shift": 1,
+      "slot": 11,
+      "text": "Вы велели отмечать сухую соль дельфином. Такие мешки теперь раскупают с утра, а солильщики остаются без запаса на улов. Отложить для них часть соли?",
+      "conditions": {
+        "answers": {},
+        "flags": {
+          "salt_marked": true
+        }
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "salt_reserved": false
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "salt_reserved": true
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "salt_3_plain",
+      "story_id": "salt",
+      "character_id": "natan",
+      "role_required": "deputy",
+      "shift": 1,
+      "slot": 11,
+      "text": "Вы оставили соль без клейма дельфина. Солильщики приходят после торга и берут всё, что осталось, даже мокрую соль. Отложить для них часть сухой?",
+      "conditions": {
+        "answers": {},
+        "flags": {
+          "salt_marked": false
+        }
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "salt_reserved": false
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "salt_reserved": true
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "shelter_2_city",
+      "story_id": "shelter",
+      "character_id": "noema",
+      "role_required": "deputy",
+      "shift": 1,
+      "slot": 12,
+      "text": "Вы открыли масляный склад под ночлежку. Циновки уже на полу, а у детей с причала с утра во рту ничего не было. Отпустите нам муку из городского запаса?",
+      "conditions": {
+        "answers": {
+          "shelter_1": "yes"
+        },
+        "flags": {}
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "shelter_flour": false
+          },
+          "purse": 0,
+          "next_card_id": "shelter_3_buy",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "shelter_flour": true
+          },
+          "purse": 0,
+          "next_card_id": "shelter_3_flour",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "shelter_2_sail",
+      "story_id": "shelter",
+      "character_id": "noema",
+      "role_required": "deputy",
+      "shift": 1,
+      "slot": 12,
+      "text": "Вы оставили масляный склад под замком. Мы постелили циновки приезжим в моей парусной мастерской. Детям нечего есть. Отпустите нам муку из городского запаса?",
+      "conditions": {
+        "answers": {
+          "shelter_1": "no"
+        },
+        "flags": {}
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "shelter_flour": false
+          },
+          "purse": 0,
+          "next_card_id": "shelter_3_buy",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "shelter_flour": true
+          },
+          "purse": 0,
+          "next_card_id": "shelter_3_flour",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "seal_2_out",
+      "story_id": "seal",
+      "character_id": "fab",
+      "role_required": "deputy",
+      "shift": 1,
+      "slot": 13,
+      "text": "Вы вычеркнули пустой ящик из описи. Теперь проверяющий требует вернуть его, чтобы было куда класть акт о списании. Отдать ему ящик?",
+      "conditions": {
+        "answers": {
+          "seal_1": "yes"
+        },
+        "flags": {}
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "box_lent": false
+          },
+          "purse": 0,
+          "next_card_id": "seal_3_kept",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "box_lent": true
+          },
+          "purse": 0,
+          "next_card_id": "seal_3_loan",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "seal_2_in",
+      "story_id": "seal",
+      "character_id": "fab",
+      "role_required": "deputy",
+      "shift": 1,
+      "slot": 13,
+      "text": "Вы оставили пустой ящик в описи. Проверяющий нашёл для него дело: запереть акт об осмотре самого ящика. Отдать ему ящик?",
+      "conditions": {
+        "answers": {
+          "seal_1": "no"
+        },
+        "flags": {}
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "box_lent": false
+          },
+          "purse": 0,
+          "next_card_id": "seal_3_kept",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "box_lent": true
+          },
+          "purse": 0,
+          "next_card_id": "seal_3_loan",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "roof_3_count",
+      "story_id": "roof",
+      "character_id": "tit",
+      "role_required": "deputy",
+      "shift": 2,
+      "slot": 1,
+      "text": "Вы велели считать всю черепицу. Одни связки с красным шнуром возили снова и снова, а в книге каждый воз записан как новый. Гонец возьмёт с вас шесть денариев. Послать префекту запись под вашей печатью?",
+      "conditions": {
+        "answers": {},
+        "flags": {
+          "roof_checked": true
+        }
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "roof_reported": false
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "roof_reported": true
+          },
+          "purse": -6,
+          "next_card_id": null,
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "roof_3_open",
+      "story_id": "roof",
+      "character_id": "tit",
+      "role_required": "deputy",
+      "shift": 2,
+      "slot": 1,
+      "text": "Вы оставили склад черепицы без общего пересчёта. Я нашёл две расписки за один воз с красным шнуром. Гонец возьмёт с вас шесть денариев. Послать префекту обе расписки под вашей печатью?",
+      "conditions": {
+        "answers": {},
+        "flags": {
+          "roof_checked": false
+        }
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "roof_reported": false
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "roof_reported": true
+          },
+          "purse": -6,
+          "next_card_id": null,
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "family_3_ruf",
+      "story_id": "family",
+      "character_id": "ruf",
+      "role_required": "deputy",
+      "shift": 2,
+      "slot": 2,
+      "text": "Вы позвали меня к Лии. Ночью кашель всё ещё будит её. Мирина берёт меньше, и я могу рассказать ей, что увидел при осмотре. Позвать Мирину вместо меня?",
+      "conditions": {
+        "answers": {
+          "family_1": "yes"
+        },
+        "flags": {}
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "doctor_switched": false
+          },
+          "purse": 0,
+          "next_card_id": "family_4",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "doctor_switched": true,
+            "doctor_ruf": false
+          },
+          "purse": 0,
+          "next_card_id": "family_4",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "family_3_mirina",
+      "story_id": "family",
+      "character_id": "mirina",
+      "role_required": "deputy",
+      "shift": 2,
+      "slot": 2,
+      "text": "Вы позвали меня к Лии. Ночью кашель всё ещё будит её. Руф берёт дороже, но может заходить каждый день. Позвать Руфа вместо меня?",
+      "conditions": {
+        "answers": {
+          "family_1": "no"
+        },
+        "flags": {}
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "doctor_switched": false
+          },
+          "purse": 0,
+          "next_card_id": "family_4",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "doctor_switched": true,
+            "doctor_ruf": true
+          },
+          "purse": 0,
+          "next_card_id": "family_4",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "salt_4_11",
+      "story_id": "salt",
+      "character_id": "iona",
+      "role_required": "deputy",
+      "shift": 2,
+      "slot": 3,
+      "text": "Сухую соль вы отложили солильщикам, а лёгкую гирю с насечкой вы велели изъять, но у соляного склада нашли такую же. Велите сверять мешки со складской мерой при выдаче?",
+      "conditions": {
+        "answers": {},
+        "flags": {
+          "salt_reserved": true,
+          "measure_seized": true
+        }
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "salt_reweigh": false
+          },
+          "purse": 0,
+          "next_card_id": "salt_5_free",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "salt_reweigh": true
+          },
+          "purse": 0,
+          "next_card_id": "salt_5_weigh",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": "Пересечение соляного склада и рыночного дела о гире."
+    },
+    {
+      "id": "salt_4_10",
+      "story_id": "salt",
+      "character_id": "iona",
+      "role_required": "deputy",
+      "shift": 2,
+      "slot": 3,
+      "text": "Сухую соль вы отложили солильщикам, а лёгкую гирю с насечкой изымать не стали, и теперь ею взвешивают мешки соли. Велите сверять мешки со складской мерой при выдаче?",
+      "conditions": {
+        "answers": {},
+        "flags": {
+          "salt_reserved": true,
+          "measure_seized": false
+        }
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "salt_reweigh": false
+          },
+          "purse": 0,
+          "next_card_id": "salt_5_free",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "salt_reweigh": true
+          },
+          "purse": 0,
+          "next_card_id": "salt_5_weigh",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": "Пересечение соляного склада и рыночного дела о гире."
+    },
+    {
+      "id": "salt_4_01",
+      "story_id": "salt",
+      "character_id": "iona",
+      "role_required": "deputy",
+      "shift": 2,
+      "slot": 3,
+      "text": "Сухую соль вы оставили в общей продаже, а лёгкую гирю с насечкой вы велели изъять, но у соляного склада нашли такую же. Велите сверять мешки со складской мерой при выдаче?",
+      "conditions": {
+        "answers": {},
+        "flags": {
+          "salt_reserved": false,
+          "measure_seized": true
+        }
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "salt_reweigh": false
+          },
+          "purse": 0,
+          "next_card_id": "salt_5_free",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "salt_reweigh": true
+          },
+          "purse": 0,
+          "next_card_id": "salt_5_weigh",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": "Пересечение соляного склада и рыночного дела о гире."
+    },
+    {
+      "id": "salt_4_00",
+      "story_id": "salt",
+      "character_id": "iona",
+      "role_required": "deputy",
+      "shift": 2,
+      "slot": 3,
+      "text": "Сухую соль вы оставили в общей продаже, а лёгкую гирю с насечкой изымать не стали, и теперь ею взвешивают мешки соли. Велите сверять мешки со складской мерой при выдаче?",
+      "conditions": {
+        "answers": {},
+        "flags": {
+          "salt_reserved": false,
+          "measure_seized": false
+        }
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "salt_reweigh": false
+          },
+          "purse": 0,
+          "next_card_id": "salt_5_free",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "salt_reweigh": true
+          },
+          "purse": 0,
+          "next_card_id": "salt_5_weigh",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": "Пересечение соляного склада и рыночного дела о гире."
+    },
+    {
+      "id": "weight_2_taken",
+      "story_id": "weight",
+      "character_id": "iona",
+      "role_required": "deputy",
+      "shift": 2,
+      "slot": 4,
+      "text": "Вы велели изъять гирю с насечкой. Под спилом я нашёл знак мастерской, а мастер помнит, кто заказал десяток таких. Позовёте его дать показания при купцах?",
+      "conditions": {
+        "answers": {
+          "weight_1": "yes"
+        },
+        "flags": {}
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "weight_witness": false
+          },
+          "purse": 0,
+          "next_card_id": "weight_3_quiet",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "weight_witness": true
+          },
+          "purse": 0,
+          "next_card_id": "weight_3_open",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "weight_2_left",
+      "story_id": "weight",
+      "character_id": "iona",
+      "role_required": "deputy",
+      "shift": 2,
+      "slot": 4,
+      "text": "Вы отказались изымать гирю с насечкой. Я купил у скупщиков такую же и нашёл под спилом знак мастерской. Позовёте мастера дать показания при купцах?",
+      "conditions": {
+        "answers": {
+          "weight_1": "no"
+        },
+        "flags": {}
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "weight_witness": false
+          },
+          "purse": 0,
+          "next_card_id": "weight_3_quiet",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "weight_witness": true
+          },
+          "purse": 0,
+          "next_card_id": "weight_3_open",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "roof_4_pass",
+      "story_id": "roof",
+      "character_id": "sexta",
+      "role_required": "deputy",
+      "shift": 2,
+      "slot": 5,
+      "text": "Вы дали Квинту пропуск на черепицу без взвешивания. Мне принесли две записи о въезде одной телеги, и обе ссылаются на вашу подпись. Приобщить их к счетам по казармам?",
+      "conditions": {
+        "answers": {
+          "family_2": "yes"
+        },
+        "flags": {}
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "roof_book_public": false
+          },
+          "purse": 0,
+          "next_card_id": "roof_5_drawer",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "roof_book_public": true
+          },
+          "purse": 0,
+          "next_card_id": "roof_5_book",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "roof_4_weight",
+      "story_id": "roof",
+      "character_id": "sexta",
+      "role_required": "deputy",
+      "shift": 2,
+      "slot": 5,
+      "text": "Вы оставили возы Квинта под взвешиванием. Весовщик записал один и тот же вес черепицы за двумя разными возчиками. Приобщить обе записи к счетам по казармам?",
+      "conditions": {
+        "answers": {
+          "family_2": "no"
+        },
+        "flags": {}
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "roof_book_public": false
+          },
+          "purse": 0,
+          "next_card_id": "roof_5_drawer",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "roof_book_public": true
+          },
+          "purse": 0,
+          "next_card_id": "roof_5_book",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "planks_1",
+      "story_id": "planks",
+      "character_id": "gaia",
+      "role_required": "deputy",
+      "shift": 2,
+      "slot": 6,
+      "text": "У въезда с ярмарочной дороги промоину объезжают через весь берег. Я достала две крепкие доски, по ним пройдёт телега. Разрешите гончарам положить доски до починки дороги?",
+      "conditions": {
+        "answers": {},
+        "flags": {}
+      },
+      "delay_cards": {
+        "min": 0,
+        "max": 0
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "planks_allowed": false
+          },
+          "purse": 0,
+          "next_card_id": "planks_2_stored",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "planks_allowed": true
+          },
+          "purse": 0,
+          "next_card_id": "planks_2_laid",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "family_4",
+      "story_id": "family",
+      "character_id": "mara",
+      "role_required": "deputy",
+      "shift": 2,
+      "slot": 7,
+      "text": "Ноэма просит подшить парус и заплатит двадцать денариев за неделю работы. Пока буду у неё, сестра посидит с Лией. Взять работу?",
+      "conditions": {
+        "answers": {},
+        "flags": {}
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "mara_sews": false
+          },
+          "purse": 0,
+          "next_card_id": "family_5",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "mara_sews": true
+          },
+          "purse": 20,
+          "next_card_id": "family_5",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "salt_5_weigh",
+      "story_id": "salt",
+      "character_id": "natan",
+      "role_required": "deputy",
+      "shift": 2,
+      "slot": 8,
+      "text": "Вы велели перевешивать мешки соли у склада, и в мокрых мешках лишний вес. В городе за такую соль платят как за сухую. Велите сушить мокрые мешки за воротами?",
+      "conditions": {
+        "answers": {},
+        "flags": {
+          "salt_reweigh": true
+        }
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "salt_dry_rule": false
+          },
+          "purse": 0,
+          "next_card_id": "salt_6_wet",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "salt_dry_rule": true
+          },
+          "purse": 0,
+          "next_card_id": "salt_6_dry",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "salt_5_free",
+      "story_id": "salt",
+      "character_id": "natan",
+      "role_required": "deputy",
+      "shift": 2,
+      "slot": 8,
+      "text": "Вы оставили мешки соли без второго взвешивания. Солильщики жалуются: с мокрого мешка отнимаешь рогожу, а соли там на полмешка. Велите сушить мокрые мешки за воротами?",
+      "conditions": {
+        "answers": {},
+        "flags": {
+          "salt_reweigh": false
+        }
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "salt_dry_rule": false
+          },
+          "purse": 0,
+          "next_card_id": "salt_6_wet",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "salt_dry_rule": true
+          },
+          "purse": 0,
+          "next_card_id": "salt_6_dry",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "shelter_3_flour",
+      "story_id": "shelter",
+      "character_id": "noema",
+      "role_required": "deputy",
+      "shift": 2,
+      "slot": 9,
+      "text": "Вы дали нам муку, и теперь приезжим есть из чего варить похлёбку. Циновки и соль везут в ночлежку разными возами, у ворот каждый раз требуют бумагу. Дадите один пропуск на припасы?",
+      "conditions": {
+        "answers": {},
+        "flags": {
+          "shelter_flour": true
+        }
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "shelter_permit": false
+          },
+          "purse": 0,
+          "next_card_id": "shelter_4_none",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "shelter_permit": true
+          },
+          "purse": 0,
+          "next_card_id": "shelter_4_pass",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "shelter_3_buy",
+      "story_id": "shelter",
+      "character_id": "noema",
+      "role_required": "deputy",
+      "shift": 2,
+      "slot": 9,
+      "text": "Вы отказали в городской муке, и мы купили её вскладчину. Циновки и соль ещё за стеной, а за каждой телегой приходится посылать к писарю. Дадите один пропуск на припасы?",
+      "conditions": {
+        "answers": {},
+        "flags": {
+          "shelter_flour": false
+        }
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "shelter_permit": false
+          },
+          "purse": 0,
+          "next_card_id": "shelter_4_none",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "shelter_permit": true
+          },
+          "purse": 0,
+          "next_card_id": "shelter_4_pass",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "gospel_2",
+      "story_id": "gospel",
+      "character_id": "samai",
+      "role_required": "deputy",
+      "shift": 2,
+      "slot": 10,
+      "text": "В Капернауме говорят, сын царедворца поправился в тот час, когда Учитель из Назарета говорил с отцом. Моя сестра служит в том доме, хочу послать ей письмо. Дадите гонцу подорожную до границы?",
+      "conditions": {
+        "answers": {},
+        "flags": {}
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "gospel_courier": false
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": "ending_gospel_courier_0"
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "gospel_courier": true
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": "ending_gospel_courier_1"
+        }
+      ],
+      "bible": true,
+      "ref": "Ин 4:46–54",
+      "notes": "Вымышленное обращение по вести из Писания."
+    },
+    {
+      "id": "seal_3_loan",
+      "story_id": "seal",
+      "character_id": "fab",
+      "role_required": "deputy",
+      "shift": 2,
+      "slot": 11,
+      "text": "Вы отдали проверяющему пустой ящик. Он вернул его с актом и своей печатью внутри, а у канцелярии теперь две печати в одной описи. Отправить лишнюю к городским воротам?",
+      "conditions": {
+        "answers": {},
+        "flags": {
+          "box_lent": true
+        }
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "seal_at_gate": false
+          },
+          "purse": 0,
+          "next_card_id": "seal_4_office",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "seal_at_gate": true
+          },
+          "purse": 0,
+          "next_card_id": "seal_4_gate",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "seal_3_kept",
+      "story_id": "seal",
+      "character_id": "fab",
+      "role_required": "deputy",
+      "shift": 2,
+      "slot": 11,
+      "text": "Вы оставили пустой ящик у меня. Проверяющий сунул туда старую печать и вписал её в опись, теперь у нас две. Отправить лишнюю к городским воротам?",
+      "conditions": {
+        "answers": {},
+        "flags": {
+          "box_lent": false
+        }
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "seal_at_gate": false
+          },
+          "purse": 0,
+          "next_card_id": "seal_4_office",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "seal_at_gate": true
+          },
+          "purse": 0,
+          "next_card_id": "seal_4_gate",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "lantern_1",
+      "story_id": "lantern",
+      "character_id": "salome",
+      "role_required": "deputy",
+      "shift": 2,
+      "slot": 12,
+      "text": "Мы хотим вынести брата к семейной гробнице ещё до рассвета. Стража говорит, что ночью выпустит только с печатью префекта. Дадите пропуск для носилок с моей лампой?",
+      "conditions": {
+        "answers": {},
+        "flags": {}
+      },
+      "delay_cards": {
+        "min": 0,
+        "max": 0
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "funeral_permit": false
+          },
+          "purse": 0,
+          "next_card_id": "lantern_2_wait",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "funeral_permit": true
+          },
+          "purse": 0,
+          "next_card_id": "lantern_2_pass",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "roof_5_book",
+      "story_id": "roof",
+      "character_id": "quint",
+      "role_required": "deputy",
+      "shift": 2,
+      "slot": 13,
+      "text": "Вы приложили обе записи о возах с черепицей, теперь префект требует имя ответственного за приёмку. Если за все возы распишется Секст, спросят с него. Велите ему подписать новую ведомость?",
+      "conditions": {
+        "answers": {},
+        "flags": {
+          "roof_book_public": true
+        }
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "scribe_blamed": false
+          },
+          "purse": 0,
+          "next_card_id": "roof_6_free",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "scribe_blamed": true
+          },
+          "purse": 0,
+          "next_card_id": "roof_6_blamed",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "roof_5_drawer",
+      "story_id": "roof",
+      "character_id": "quint",
+      "role_required": "deputy",
+      "shift": 2,
+      "slot": 13,
+      "text": "Вы оставили обе записи о возах с черепицей у писаря, но префект всё равно требует имя ответственного. Если ведомость подпишет Секст, спросят с него. Велите ему подписать?",
+      "conditions": {
+        "answers": {},
+        "flags": {
+          "roof_book_public": false
+        }
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "scribe_blamed": false
+          },
+          "purse": 0,
+          "next_card_id": "roof_6_free",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "scribe_blamed": true
+          },
+          "purse": 0,
+          "next_card_id": "roof_6_blamed",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "salt_6_dry",
+      "story_id": "salt",
+      "character_id": "natan",
+      "role_required": "gate_chief",
+      "shift": 3,
+      "slot": 1,
+      "text": "Вы велели сушить соль за стеной. Ночью у разложенных мешков пропал воз, а теперь я к вам иду уже как к начальнику ворот. Пустите мокрые мешки во двор под присмотр?",
+      "conditions": {
+        "answers": {},
+        "flags": {
+          "salt_dry_rule": true
+        }
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "salt_yard": false
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "salt_yard": true
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "salt_6_wet",
+      "story_id": "salt",
+      "character_id": "natan",
+      "role_required": "gate_chief",
+      "shift": 3,
+      "slot": 1,
+      "text": "Вы разрешили возить мокрую соль в город. У ворот теперь лужа, а возчики боятся поскользнуться на камне. Пустите возы с мокрыми мешками в караульный двор, чтобы там стекла вода?",
+      "conditions": {
+        "answers": {},
+        "flags": {
+          "salt_dry_rule": false
+        }
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "salt_yard": false
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "salt_yard": true
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "family_5",
+      "story_id": "family",
+      "character_id": "mara",
+      "role_required": "gate_chief",
+      "shift": 3,
+      "slot": 2,
+      "text": "За наше шерстяное одеяло на рынке дают восемнадцать денариев. Их можно отложить на лечение Лии. Ночью тогда придётся дольше топить. Продать одеяло?",
+      "conditions": {
+        "answers": {},
+        "flags": {}
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "blanket_sold": false
+          },
+          "purse": 0,
+          "next_card_id": "family_6",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "blanket_sold": true
+          },
+          "purse": 18,
+          "next_card_id": "family_6",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "planks_2_laid",
+      "story_id": "planks",
+      "character_id": "gaia",
+      "role_required": "gate_chief",
+      "shift": 3,
+      "slot": 3,
+      "text": "Вы позволили гончарам положить доски над промоиной. Доски держат, а стража гонит все телеги в объезд. Пропустите утром по доскам возы с горшками?",
+      "conditions": {
+        "answers": {
+          "planks_1": "yes"
+        },
+        "flags": {}
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "planks_access": false
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": "ending_planks_0"
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "planks_access": true
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": "ending_planks_1"
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "planks_2_stored",
+      "story_id": "planks",
+      "character_id": "gaia",
+      "role_required": "gate_chief",
+      "shift": 3,
+      "slot": 3,
+      "text": "Вы не позволили класть доски над промоиной, и мои горшки бьются на объездной дороге. Землю размыло ещё сильнее. Разрешите положить доски только для утренних возов?",
+      "conditions": {
+        "answers": {
+          "planks_1": "no"
+        },
+        "flags": {}
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "planks_access": false
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": "ending_planks_0"
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "planks_access": true
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": "ending_planks_1"
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "roof_6_blamed",
+      "story_id": "roof",
+      "character_id": "sexta",
+      "role_required": "gate_chief",
+      "shift": 3,
+      "slot": 4,
+      "text": "Вы велели свалить приёмку черепицы на меня. Теперь я без места, а ваша стража заносит возы в книгу кто как умеет. Возьмёте меня писать у ворот?",
+      "conditions": {
+        "answers": {},
+        "flags": {
+          "scribe_blamed": true
+        }
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "scribe_at_gate": false
+          },
+          "purse": 0,
+          "next_card_id": "roof_7_no_scribe",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "scribe_at_gate": true
+          },
+          "purse": 0,
+          "next_card_id": "roof_7_scribe",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "roof_6_free",
+      "story_id": "roof",
+      "character_id": "sexta",
+      "role_required": "gate_chief",
+      "shift": 3,
+      "slot": 4,
+      "text": "Вы отказались свалить на меня приёмку черепицы. Складскую книгу всё равно забрали и меня от неё отстранили. Возьмёте меня записывать возы у ворот?",
+      "conditions": {
+        "answers": {},
+        "flags": {
+          "scribe_blamed": false
+        }
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "scribe_at_gate": false
+          },
+          "purse": 0,
+          "next_card_id": "roof_7_no_scribe",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "scribe_at_gate": true
+          },
+          "purse": 0,
+          "next_card_id": "roof_7_scribe",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "salt_7_11",
+      "story_id": "salt",
+      "character_id": "livia",
+      "role_required": "gate_chief",
+      "shift": 3,
+      "slot": 5,
+      "text": "Вы велели ставить мокрую соль во дворе стражи. Я варю для ночлежки Ноэмы, у меня ваш пропуск на припасы. Позволите донести один мешок до кухни на руках?",
+      "conditions": {
+        "answers": {},
+        "flags": {
+          "salt_yard": true,
+          "shelter_permit": true
+        }
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "shelter_salt_in": false
+          },
+          "purse": 0,
+          "next_card_id": "salt_8_out",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "shelter_salt_in": true
+          },
+          "purse": 0,
+          "next_card_id": "salt_8_in",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": "Пересечение распоряжения о мокрой соли и пропуска ночлежки."
+    },
+    {
+      "id": "salt_7_10",
+      "story_id": "salt",
+      "character_id": "livia",
+      "role_required": "gate_chief",
+      "shift": 3,
+      "slot": 5,
+      "text": "Вы велели ставить мокрую соль во дворе стражи. Пропуска на припасы для ночлежки Ноэмы вы не дали, а котёл уже на огне. Позволите донести один мешок до кухни на руках?",
+      "conditions": {
+        "answers": {},
+        "flags": {
+          "salt_yard": true,
+          "shelter_permit": false
+        }
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "shelter_salt_in": false
+          },
+          "purse": 0,
+          "next_card_id": "salt_8_out",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "shelter_salt_in": true
+          },
+          "purse": 0,
+          "next_card_id": "salt_8_in",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": "Пересечение распоряжения о мокрой соли и пропуска ночлежки."
+    },
+    {
+      "id": "salt_7_01",
+      "story_id": "salt",
+      "character_id": "livia",
+      "role_required": "gate_chief",
+      "shift": 3,
+      "slot": 5,
+      "text": "Вы не пустили мокрую соль во двор стражи, мешки лежат за воротами. Я варю для ночлежки Ноэмы, у меня ваш пропуск на припасы. Позволите донести один мешок до кухни на руках?",
+      "conditions": {
+        "answers": {},
+        "flags": {
+          "salt_yard": false,
+          "shelter_permit": true
+        }
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "shelter_salt_in": false
+          },
+          "purse": 0,
+          "next_card_id": "salt_8_out",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "shelter_salt_in": true
+          },
+          "purse": 0,
+          "next_card_id": "salt_8_in",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": "Пересечение распоряжения о мокрой соли и пропуска ночлежки."
+    },
+    {
+      "id": "salt_7_00",
+      "story_id": "salt",
+      "character_id": "livia",
+      "role_required": "gate_chief",
+      "shift": 3,
+      "slot": 5,
+      "text": "Вы не пустили мокрую соль во двор стражи, мешки лежат за воротами. Пропуска на припасы для ночлежки Ноэмы вы не дали, а котёл уже на огне. Позволите донести один мешок до кухни на руках?",
+      "conditions": {
+        "answers": {},
+        "flags": {
+          "salt_yard": false,
+          "shelter_permit": false
+        }
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "shelter_salt_in": false
+          },
+          "purse": 0,
+          "next_card_id": "salt_8_out",
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "shelter_salt_in": true
+          },
+          "purse": 0,
+          "next_card_id": "salt_8_in",
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": "Пересечение распоряжения о мокрой соли и пропуска ночлежки."
+    },
+    {
+      "id": "weight_3_open",
+      "story_id": "weight",
+      "character_id": "iona",
+      "role_required": "gate_chief",
+      "shift": 3,
+      "slot": 6,
+      "text": "Вы дали мастеру выступить при купцах, и он назвал заказчика подпиленных гирь. У ворот стоит его воз с бронзой. Обыщете воз, пока он не ушёл?",
+      "conditions": {
+        "answers": {},
+        "flags": {
+          "weight_witness": true
+        }
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "weight_searched": false
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": "ending_weight_0"
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "weight_searched": true
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": "ending_weight_1"
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "weight_3_quiet",
+      "story_id": "weight",
+      "character_id": "iona",
+      "role_required": "gate_chief",
+      "shift": 3,
+      "slot": 6,
+      "text": "Вы отказались звать мастера при купцах. Я сам видел, как он грузил скупщикам гири с насечкой. Их воз ещё у ворот. Обыщете его?",
+      "conditions": {
+        "answers": {},
+        "flags": {
+          "weight_witness": false
+        }
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "weight_searched": false
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": "ending_weight_0"
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "weight_searched": true
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": "ending_weight_1"
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "shelter_4_pass",
+      "story_id": "shelter",
+      "character_id": "noema",
+      "role_required": "gate_chief",
+      "shift": 3,
+      "slot": 7,
+      "text": "Вы дали ночлежке общий пропуск на припасы. Последний воз везёт циновки с синей каймой, а стража уже закрывает створки. Подождёте, пока он въедет?",
+      "conditions": {
+        "answers": {},
+        "flags": {
+          "shelter_permit": true
+        }
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "shelter_mats_in": false
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": "ending_shelter_0"
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "shelter_mats_in": true
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": "ending_shelter_1"
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "shelter_4_none",
+      "story_id": "shelter",
+      "character_id": "noema",
+      "role_required": "gate_chief",
+      "shift": 3,
+      "slot": 7,
+      "text": "Вы отказали ночлежке в общем пропуске. Воз с циновками с синей каймой досмотрели только сейчас, уже пора закрывать створки. Подождёте, пока он въедет?",
+      "conditions": {
+        "answers": {},
+        "flags": {
+          "shelter_permit": false
+        }
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "shelter_mats_in": false
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": "ending_shelter_0"
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "shelter_mats_in": true
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": "ending_shelter_1"
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "family_6",
+      "story_id": "family",
+      "character_id": "mara",
+      "role_required": "gate_chief",
+      "shift": 3,
+      "slot": 8,
+      "text": "Лекарь возьмёт меньше, если мы сами будем приводить Лию. До его двери далеко, по пути надо дать ей отдохнуть. Будем водить её на осмотры?",
+      "conditions": {
+        "answers": {},
+        "flags": {}
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "clinic_visits": false
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": null
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "clinic_visits": true
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": null
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "lantern_2_pass",
+      "story_id": "lantern",
+      "character_id": "salome",
+      "role_required": "gate_chief",
+      "shift": 3,
+      "slot": 9,
+      "text": "Вы дали бумагу, чтобы нас выпустили с носилками до рассвета. Лампа горит, но привратник говорит, что у него другой приказ. Откроете створку для носилок?",
+      "conditions": {
+        "answers": {
+          "lantern_1": "yes"
+        },
+        "flags": {}
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "funeral_departed": false
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": "ending_lantern_0"
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "funeral_departed": true
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": "ending_lantern_1"
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "lantern_2_wait",
+      "story_id": "lantern",
+      "character_id": "salome",
+      "role_required": "gate_chief",
+      "shift": 3,
+      "slot": 9,
+      "text": "Вы не дали бумаги для выноса брата до рассвета. Мы стоим с лампой и носилками у ворот, а солнце уже встаёт. Откроете створку для носилок?",
+      "conditions": {
+        "answers": {
+          "lantern_1": "no"
+        },
+        "flags": {}
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "funeral_departed": false
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": "ending_lantern_0"
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "funeral_departed": true
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": "ending_lantern_1"
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "gospel_3",
+      "story_id": "gospel",
+      "character_id": "doron",
+      "role_required": "gate_chief",
+      "shift": 3,
+      "slot": 10,
+      "text": "Я от Ирода Антипы. Говорят, в Галилее Учитель из Назарета накормил пять тысяч, и люди хотели сделать Его царём. При дворе боятся новых сборищ. Дадите взглянуть на записи у ворот?",
+      "conditions": {
+        "answers": {},
+        "flags": {}
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "gospel_log_shared": false
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": "ending_gospel_0"
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "gospel_log_shared": true
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": "ending_gospel_1"
+        }
+      ],
+      "bible": true,
+      "ref": "Ин 6:1–15",
+      "notes": "Вымышленное обращение по вести из Писания."
+    },
+    {
+      "id": "salt_8_in",
+      "story_id": "salt",
+      "character_id": "natan",
+      "role_required": "gate_chief",
+      "shift": 3,
+      "slot": 11,
+      "text": "Вы дали отнести мешок соли в ночлежку, и мои возчики видели, как его внесли без телеги. Они готовы тоже разгрузиться. Позволите им донести сухие мешки до рынка?",
+      "conditions": {
+        "answers": {},
+        "flags": {
+          "shelter_salt_in": true
+        }
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "salt_carry": false
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": "ending_salt_0"
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "salt_carry": true
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": "ending_salt_1"
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "salt_8_out",
+      "story_id": "salt",
+      "character_id": "natan",
+      "role_required": "gate_chief",
+      "shift": 3,
+      "slot": 11,
+      "text": "Вы задержали мешок соли для ночлежки. Мои возы уже стоят за ним, а на них сухая соль для рынка. Позволите возчикам донести сухие мешки через створку?",
+      "conditions": {
+        "answers": {},
+        "flags": {
+          "shelter_salt_in": false
+        }
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "salt_carry": false
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": "ending_salt_0"
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "salt_carry": true
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": "ending_salt_1"
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "roof_7_scribe",
+      "story_id": "roof",
+      "character_id": "sexta",
+      "role_required": "gate_chief",
+      "shift": 3,
+      "slot": 12,
+      "text": "Вы взяли меня вести книгу у ворот. Квинт сворачивает сюда с черепицей, метка та же: красный шнур. Велите остановить его воз для досмотра?",
+      "conditions": {
+        "answers": {},
+        "flags": {
+          "scribe_at_gate": true
+        }
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "quint_inspected": false
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": "ending_roof_0"
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "quint_inspected": true
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": "ending_roof_1"
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "roof_7_no_scribe",
+      "story_id": "roof",
+      "character_id": "quint",
+      "role_required": "gate_chief",
+      "shift": 3,
+      "slot": 12,
+      "text": "Вы не взяли Секста вести книгу у ворот. Я опять везу черепицу для казарм, связки с красным шнуром. Пропустите воз по накладной?",
+      "conditions": {
+        "answers": {},
+        "flags": {
+          "scribe_at_gate": false
+        }
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "quint_inspected": true
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": "ending_roof_1"
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "quint_inspected": false
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": "ending_roof_0"
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "seal_4_gate",
+      "story_id": "seal",
+      "character_id": "fab",
+      "role_required": "gate_chief",
+      "shift": 3,
+      "slot": 13,
+      "text": "Вы передали печать к воротам. Дневной писарь запирает её в ящике, а ночному велят ставить оттиски на пропусках. Разрешите держать ключ у дежурного?",
+      "conditions": {
+        "answers": {},
+        "flags": {
+          "seal_at_gate": true
+        }
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "night_seal": false
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": "ending_seal_0"
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "night_seal": true
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": "ending_seal_1"
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    },
+    {
+      "id": "seal_4_office",
+      "story_id": "seal",
+      "character_id": "fab",
+      "role_required": "gate_chief",
+      "shift": 3,
+      "slot": 13,
+      "text": "Вы оставили запасную печать в канцелярии. У ворот ночью пишут пропуска и складывают их в пустой ящик до утра. Разрешите приносить печать на ночь?",
+      "conditions": {
+        "answers": {},
+        "flags": {
+          "seal_at_gate": false
+        }
+      },
+      "delay_cards": {
+        "min": 3,
+        "max": 15
+      },
+      "choices": [
+        {
+          "id": "no",
+          "label": "Нет",
+          "set_flags": {
+            "night_seal": false
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": "ending_seal_0"
+        },
+        {
+          "id": "yes",
+          "label": "Да",
+          "set_flags": {
+            "night_seal": true
+          },
+          "purse": 0,
+          "next_card_id": null,
+          "ending_id": "ending_seal_1"
+        }
+      ],
+      "bible": false,
+      "ref": null,
+      "notes": ""
+    }
+  ],
+  "ledgers": [
+    {
+      "month": 1,
+      "salary": 100,
+      "items": [
+        {
+          "id": "housing",
+          "label": "Жильё",
+          "cost": 24,
+          "required": true,
+          "on_skip": "Невыплаченный остаток записывают в долг."
+        },
+        {
+          "id": "bread",
+          "label": "Хлеб",
+          "cost": 16,
+          "required": false,
+          "on_skip": "Семья делит последние лепёшки и голодает."
+        },
+        {
+          "id": "fuel",
+          "label": "Масло и дрова",
+          "cost": 12,
+          "required": false,
+          "on_skip": "В доме холодно, светильник гаснет рано."
+        },
+        {
+          "id": "treatment",
+          "label": "Лечение Лии",
+          "cost": {
+            "base": 48,
+            "adjustments": [
+              {
+                "when": {
+                  "flags": {
+                    "doctor_ruf": true
+                  }
+                },
+                "amount": 20
+              }
+            ]
+          },
+          "required": false,
+          "on_skip": "Без полного курса кашель не отступает."
+        }
+      ],
+      "extra": {
+        "id": "shoes",
+        "label": "Починить сандалии",
+        "cost": 11,
+        "required": false,
+        "on_skip": "Мара подвязывает Лии подошву шнурком."
+      },
+      "family_lines": [
+        {
+          "when": {
+            "flags": {
+              "m1_treatment_paid": true
+            }
+          },
+          "by": "mara",
+          "text": "Лекарь теперь к нам ходит. Лия ночью ещё просыпается, но под утро снова засыпает."
+        },
+        {
+          "when": {
+            "flags": {
+              "m1_treatment_paid": false
+            }
+          },
+          "by": "mara",
+          "text": "После первого осмотра лекарь больше не приходил. К утру Лия опять заходится кашлем."
+        },
+        {
+          "when": {
+            "flags": {
+              "m1_bread_paid": false
+            }
+          },
+          "by": "mara",
+          "text": "Хлеба осталось на одно утро. Разломлю последнюю лепёшку на троих."
+        },
+        {
+          "when": {
+            "flags": {
+              "m1_fuel_paid": false
+            }
+          },
+          "by": "mara",
+          "text": "Дров мало, лампу скоро погашу. Лия опять просит погреть ей руки."
+        },
+        {
+          "when": {
+            "flags": {
+              "m1_shoes_paid": false
+            }
+          },
+          "by": "mara",
+          "text": "Подвяжу Лии подошву шнурком. До лавки так дойдёт."
+        },
+        {
+          "when": {
+            "flags": {
+              "m1_housing_paid": false
+            }
+          },
+          "by": "mara",
+          "text": "За жильё остался долг. Хозяин запомнил, сколько мы должны."
+        }
+      ]
+    },
+    {
+      "month": 2,
+      "salary": 40,
+      "items": [
+        {
+          "id": "housing",
+          "label": "Жильё",
+          "cost": 24,
+          "required": true,
+          "on_skip": "Невыплаченный остаток записывают в долг."
+        },
+        {
+          "id": "bread",
+          "label": "Хлеб",
+          "cost": 16,
+          "required": false,
+          "on_skip": "Семья делит последние лепёшки и голодает."
+        },
+        {
+          "id": "fuel",
+          "label": "Масло и дрова",
+          "cost": 12,
+          "required": false,
+          "on_skip": "В доме холодно, светильник гаснет рано."
+        },
+        {
+          "id": "treatment",
+          "label": "Лечение Лии",
+          "cost": {
+            "base": 42,
+            "adjustments": [
+              {
+                "when": {
+                  "flags": {
+                    "doctor_ruf": true
+                  }
+                },
+                "amount": 18
+              }
+            ]
+          },
+          "required": false,
+          "on_skip": "Без полного курса кашель не отступает."
+        }
+      ],
+      "extra": {
+        "id": "letter",
+        "label": "Гонец к бабушке",
+        "cost": 10,
+        "required": false,
+        "on_skip": "Бабушка до следующего гонца не получает вестей о Лии."
+      },
+      "family_lines": [
+        {
+          "when": {
+            "flags": {
+              "m2_treatment_paid": true
+            }
+          },
+          "by": "mara",
+          "text": "Лекарь приходил весь месяц. Лия уже просит, чтобы я оставляла занавеску открытой."
+        },
+        {
+          "when": {
+            "flags": {
+              "m2_treatment_paid": false
+            }
+          },
+          "by": "mara",
+          "text": "В этом месяце лекарь не ходил. Кашель снова будит Лию по ночам."
+        },
+        {
+          "when": {
+            "flags": {
+              "m2_bread_paid": false
+            }
+          },
+          "by": "mara",
+          "text": "Хлеба осталось на одно утро. Разломлю последнюю лепёшку на троих."
+        },
+        {
+          "when": {
+            "flags": {
+              "m2_fuel_paid": false
+            }
+          },
+          "by": "mara",
+          "text": "Дров мало, лампу скоро погашу. Лия опять просит погреть ей руки."
+        },
+        {
+          "when": {
+            "flags": {
+              "m2_letter_paid": false
+            }
+          },
+          "by": "mara",
+          "text": "Мама так и не узнает, как Лия, пока не поедет следующий гонец."
+        },
+        {
+          "when": {
+            "flags": {
+              "m2_housing_paid": false
+            }
+          },
+          "by": "mara",
+          "text": "За жильё остался долг. Хозяин запомнил, сколько мы должны."
+        }
+      ]
+    },
+    {
+      "month": 3,
+      "salary": 40,
+      "items": [
+        {
+          "id": "housing",
+          "label": "Жильё",
+          "cost": 24,
+          "required": true,
+          "on_skip": "Невыплаченный остаток записывают в долг."
+        },
+        {
+          "id": "bread",
+          "label": "Хлеб",
+          "cost": 16,
+          "required": false,
+          "on_skip": "Семья делит последние лепёшки и голодает."
+        },
+        {
+          "id": "fuel",
+          "label": "Масло и дрова",
+          "cost": 12,
+          "required": false,
+          "on_skip": "В доме холодно, светильник гаснет рано."
+        },
+        {
+          "id": "treatment",
+          "label": "Лечение Лии",
+          "cost": {
+            "base": 38,
+            "adjustments": [
+              {
+                "when": {
+                  "flags": {
+                    "doctor_ruf": true
+                  }
+                },
+                "amount": 18
+              },
+              {
+                "when": {
+                  "flags": {
+                    "clinic_visits": true
+                  }
+                },
+                "amount": -14
+              }
+            ]
+          },
+          "required": false,
+          "on_skip": "Без полного курса кашель не отступает."
+        }
+      ],
+      "extra": {
+        "id": "cloak",
+        "label": "Залатать плащ",
+        "cost": 9,
+        "required": false,
+        "on_skip": "На ночном обходе у героя продувает плечо."
+      },
+      "family_lines": [
+        {
+          "when": {
+            "flags": {
+              "m3_treatment_paid": true
+            }
+          },
+          "by": "mara",
+          "text": "Лекарь досмотрел Лию до конца месяца. Сказал пока отпускать её только до окна."
+        },
+        {
+          "when": {
+            "flags": {
+              "m3_treatment_paid": false
+            }
+          },
+          "by": "mara",
+          "text": "В этом месяце Лию не лечили. К ночи кашель слышно из соседней комнаты."
+        },
+        {
+          "when": {
+            "flags": {
+              "m3_bread_paid": false
+            }
+          },
+          "by": "mara",
+          "text": "Хлеба осталось на одно утро. Разломлю последнюю лепёшку на троих."
+        },
+        {
+          "when": {
+            "flags": {
+              "blanket_sold": true,
+              "m3_fuel_paid": false
+            }
+          },
+          "by": "mara",
+          "text": "Одеяло продали, дров нет. Посижу у Лии и накрою её своим плащом."
+        },
+        {
+          "when": {
+            "flags": {
+              "blanket_sold": false,
+              "m3_fuel_paid": false
+            }
+          },
+          "by": "mara",
+          "text": "Дров нет. Погашу лампу и сяду у Лии под одеялом."
+        },
+        {
+          "when": {
+            "flags": {
+              "m3_cloak_paid": false
+            }
+          },
+          "by": "mara",
+          "text": "Возьми мой платок под плащ. На стене через прореху будет дуть."
+        },
+        {
+          "when": {
+            "flags": {
+              "m3_housing_paid": false
+            }
+          },
+          "by": "mara",
+          "text": "За жильё остался долг. Хозяин запомнил, сколько мы должны."
+        }
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "intro_caesarea",
+      "phase": "intro",
+      "text": "Кесария Приморская. Вы ведёте дела Понтия Пилата, пока он в отъезде. Префект обещал вернуться к Пасхе."
+    },
+    {
+      "id": "intro_duties",
+      "phase": "intro",
+      "text": "Днём к вам несут счета гарнизона, прошения купцов и жалобы с дорог. На ночь вы забираете домой только ключ от своего сундука."
+    },
+    {
+      "id": "intro_lia",
+      "phase": "intro",
+      "character_id": "mara",
+      "text": "Лии шесть. Она всё ещё кашляет под утро. Я нашла лекарку, которая согласна прийти."
+    },
+    {
+      "id": "transfer_scribe",
+      "phase": "transfer",
+      "when": {
+        "flags": {
+          "scribe_blamed": true
+        }
+      },
+      "text": "Ведомость о черепице составлена заново по вашему указанию. Первые расписки сохранены. Секст отстранён от складской книги. По приказу префекта вы назначены начальником городских ворот. С сегодняшнего дня жалованье — сорок денариев."
+    },
+    {
+      "id": "transfer_pass",
+      "phase": "transfer",
+      "when": {
+        "flags": {
+          "scribe_blamed": false,
+          "tile_pass": true
+        }
+      },
+      "text": "Обнаружен подписанный вами пропуск на черепицу без взвешивания. Приёмка по этому пропуску привела к недостаче. По приказу префекта вы назначены начальником городских ворот. С сегодняшнего дня жалованье — сорок денариев."
+    },
+    {
+      "id": "transfer_audit",
+      "phase": "transfer",
+      "when": {
+        "flags": {
+          "scribe_blamed": false,
+          "tile_pass": false,
+          "roof_reported": true
+        }
+      },
+      "text": "Ваше донесение о повторных записях принято. Пока шла проверка, ремонт казарм остановился. Ответственность за остановку возложена на вас. По приказу префекта вы назначены начальником городских ворот. С сегодняшнего дня жалованье — сорок денариев."
+    },
+    {
+      "id": "transfer_missing",
+      "phase": "transfer",
+      "when": {
+        "flags": {
+          "scribe_blamed": false,
+          "tile_pass": false,
+          "roof_reported": false
+        }
+      },
+      "text": "Гонец гарнизона донёс о недостаче черепицы. Донесения за вашей печатью не поступало. За приёмку отвечали вы. По приказу префекта вы назначены начальником городских ворот. С сегодняшнего дня жалованье — сорок денариев."
+    },
+    {
+      "id": "closing_mats",
+      "phase": "closing",
+      "character_id": "noema",
+      "when": {
+        "flags": {
+          "shelter_mats_in": true
+        }
+      },
+      "text": "Привезли циновки. Мальчик, который спал у причала на канате, сегодня лёг первым. Стражнику, что придержал створку, я оставила миску на ступеньке."
+    },
+    {
+      "id": "closing_wait",
+      "phase": "closing",
+      "character_id": "noema",
+      "when": {
+        "flags": {
+          "shelter_mats_in": false
+        }
+      },
+      "text": "Воз с циновками остался за стеной. Я отдала детям свою циновку. Утром приду за возом, как только откроете."
+    },
+    {
+      "id": "final_lia_easier",
+      "phase": "ending",
+      "character_id": "mara",
+      "ending_id": "ending_lia_easier",
+      "when": {
+        "flags": {
+          "m3_treatment_paid": true
+        },
+        "any": [
+          {
+            "m1_treatment_paid": true
+          },
+          {
+            "m2_treatment_paid": true
+          }
+        ]
+      },
+      "text": "Лия сегодня проспала до света. Кашель ещё есть, но она уже просит открыть занавеску и смотрит на улицу."
+    },
+    {
+      "id": "final_lia_slow",
+      "phase": "ending",
+      "character_id": "mara",
+      "ending_id": "ending_lia_slow",
+      "when": {
+        "any": [
+          {
+            "m1_treatment_paid": true,
+            "m2_treatment_paid": true,
+            "m3_treatment_paid": false
+          },
+          {
+            "m1_treatment_paid": false,
+            "m2_treatment_paid": false,
+            "m3_treatment_paid": true
+          }
+        ]
+      },
+      "text": "Лия уже встаёт с постели. До двери дойдёт, там сядет. Ночью я пока сплю рядом: кашель её ещё будит."
+    },
+    {
+      "id": "final_lia_weak",
+      "phase": "ending",
+      "character_id": "mara",
+      "ending_id": "ending_lia_weak",
+      "when": {
+        "flags": {
+          "m3_treatment_paid": false
+        },
+        "any": [
+          {
+            "m1_treatment_paid": false
+          },
+          {
+            "m2_treatment_paid": false
+          }
+        ]
+      },
+      "text": "Лия кашляла почти до света. Сейчас уснула. Поставь чашку у её постели, я подогрею ещё воды."
+    }
+  ]
+}
