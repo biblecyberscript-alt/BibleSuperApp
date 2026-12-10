@@ -49,7 +49,7 @@ BibleSuperApp/
 1. Начать с `MODULES.md`: найти модуль, который нужно поменять.
 2. Читать **только** его части (`app-v3.js.parts/NN-….js`, `app-v3.css.parts/NN-….css`, `formats/<id>/index.js`) и его бриф. Не читать `app-v3.js` целиком — это 380 КБ.
 3. Править часть. Затем склеить (на Windows — `py -3.11` вместо `python`): `python tools/bsa_parts.py join --app app` и проверить: `python tools/bsa_parts.py check --app app`.
-4. Если правили сам большой файл (например, на компьютере скриптом `apply_game.py`) — разрезать заново: `python tools/bsa_parts.py split --app app`.
+4. Если правили сам большой файл (например, скриптом) — разрезать заново: `python tools/bsa_parts.py split --app app`.
 5. Коротко дописать итог в `docs/STATE.md`.
 6. Сохранить в GitHub: коммит с понятным описанием и push. GitHub сам запустит проверку (вкладка Actions): склейка частей, синтаксис, test_sdk и test_guide. Красный крестик у коммита — что-то сломалось, зелёная галочка — всё в порядке.
 
