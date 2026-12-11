@@ -782,6 +782,12 @@ mark.ask.g{background:rgba(184,224,38,.32);color:inherit;text-decoration:none;pa
 .phead.plpg{height:300px}.phead.plpg .col{top:100px}
 .plpath{width:max-content;max-width:calc(100vw - 40px);position:relative;z-index:2}
 
+/* Страница объекта карты (область, государство, море): «В Библии» — стихи с карты; простая шапка на странице — с полями */
+.plbib{display:flex;flex-direction:column;gap:10px}
+.plbib .plgos{margin:0;font:400 14px/1.5 var(--f);color:var(--ink)}
+.plbib .plref{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:14px;background:var(--surface-2);font:400 13px/1.45 var(--f);color:var(--meta)}
+.plbib .plref b{font:600 12px var(--mono);color:var(--ink)}
+.screen .plplain{padding:0 20px}
 /* ---------- Бриф ядра v2 (2026-11-28): компактнее, масштаб экосистемы ---------- */
 /* Меню на 10 % компактнее */
 .nav{height:56px;padding:0 7px;gap:3px;bottom:16px}

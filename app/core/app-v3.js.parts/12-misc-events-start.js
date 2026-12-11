@@ -89,6 +89,7 @@
       case 'srcgo': askDone(); goRead(chOf(id), id, 1); break;
       case 'sclose': closeSheet(); break;
       case 'goverse': remQ(); closeSheet(true); goRead(chOf(id), id, 1); break;
+      case 'mplace': openPlace(mapId(id)); break;   // объект карты из списка «Внутри области»
       case 'page': var rs = sheetOn ? sheetRe : null; closeSheet(true); closeAsk(true); ui.stack.push({ id: id, params: { id: t.dataset.p }, reSheet: rs }); render(); break;
       case 'open': var prm = null; try { prm = JSON.parse(t.dataset.params || '{}'); } catch (x) {} openTarget(t.dataset.open, prm); break;
       case 'mapev': ui.stack[ui.stack.length - 1].params = { id: id }; render(); break;
@@ -169,7 +170,9 @@
   window.addEventListener('message', function (e) {
     var d = e.data || {}; if (d.type !== 'bsa-map-select' || !d.key) return;
     var fr = app.querySelector('iframe.mapfull'); if (!fr || fr.contentWindow !== e.source) return;
-    var id = ENT.entities[d.key] && placeBlock(d.key) ? d.key : 'map:' + d.key; if (isM(id)) MOBJ[d.key] = d.card || { name: d.name || d.key };
+    if (d.cards) Object.keys(d.cards).forEach(function (k) { MOBJ[k] = d.cards[k]; });
+    MOBJ[d.key] = d.card || MOBJ[d.key] || { name: d.name || d.key };
+    var id = mapId(d.key);   // Галилея, Иудея, Иордан… — это места Ин: открываются со всеми их блоками
     openPlace(id, null, true);
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (viewer) closeViewer(); else if (ask) closeAsk(true); else closeSheet(); } });

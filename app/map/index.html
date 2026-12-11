@@ -1960,7 +1960,24 @@ $('bm-zout').addEventListener('click', () => { goal.dist *= 1.5; clampGoal(); in
 function openMore() {   // в приложении (?inapp=1) «Подробнее» отдаёт выбор приложению: оно открывает свою шторку (договор bsa-map-select)
   const it = root.dataset.inapp && parent !== window && sel.items.length <= 1 && find(sel.type, sel.key);
   if (!it) return setSheet(true);
-  parent.postMessage({ type: 'bsa-map-select', key: sel.type + ':' + sel.key, card: { name: it.name, kind: (it.tags && it.tags.type) || kindOf(sel.type, it), sub: it.sub || '', region: it.region || '', desc: defn(it.desc || ''), certainty: it.certainty || '', color: it.color || undefined } }, '*');
+  parent.postMessage({ type: 'bsa-map-select', key: sel.type + ':' + sel.key, card: appCard(sel.type, it), cards: appCards() }, '*');
+}
+// Карточка объекта для страницы места в приложении: подчинение (path) и что внутри (inside) — ключи «тип:ключ», чтобы область/государство получили те же блоки, что и точечное место
+function appCard(type, it) {
+  const ref = (t, x) => [t + ':' + x.key, x.short || x.name], placesIn = id => D.places.filter(q => q.cell >= 0 && fine.region[q.cell] === id).sort((a, b) => a.level - b.level || a.rank - b.rank).map(q => ref('place', q));
+  let path = [], inside = [], col = '#7d8a90';
+  if (type === 'unit') { inside = it.regions.map(id => regById[id]).filter(Boolean).map(r => ref('region', r)).concat(...it.regions.map(placesIn)); col = stateHex(it.regions[0]); }
+  else if (type === 'region') { const u = unitOf[it.id]; if (u) path = [ref('unit', u)]; inside = placesIn(it.id); col = stateHex(it.id); }
+  else if (type === 'place') { const r = it.cell >= 0 && regById[fine.region[it.cell]], u = r && unitOf[r.id]; path = [...(u ? [ref('unit', u)] : []), ...(r ? [ref('region', r)] : [])]; if (r) col = stateHex(r.id); }
+  else col = it.style === 'sea' || it.key === 'jordan' || it.key === 'nile' ? '#6096aa' : '#7d8a90';
+  return { name: it.name, short: it.short || '', kind: (it.tags && it.tags.type) || kindOf(type, it), kindOf: kindOf(type, it), type, sub: it.sub || '', region: it.region || '', desc: defn(it.desc || ''), certainty: it.certainty || '', color: it.color || col,
+    tags: it.tags || null, gospel: it.gospel || '', refs: it.refs || [], ruler: it.ruler || '', alt: it.alt || '', path, inside };
+}
+let appAll = null;
+function appCards() {   // все объекты карты разом: из страницы области можно открыть её города и государство
+  if (appAll) return appAll; appAll = {};
+  for (const [t, list] of [['unit', D.units || []], ['region', D.regions], ['area', D.areas], ['place', D.places]]) for (const x of list) appAll[t + ':' + x.key] = appCard(t, x);
+  return appAll;
 }
 $('bm-info').addEventListener('click', openMore); $('bm-go').addEventListener('click', openMore);
 $('bm-lv').addEventListener('click', () => setLevel(hudLevel >= 3 ? 1 : hudLevel + 1));   // чип уровня: Города → Мир → Области → Города
@@ -2403,7 +2420,7 @@ function show(opts) {
     if (point) marks.push({ x: r.x, z: r.z, i: r.i, kind: 'here', text: FLAT ? '' : opts.name || r.name, sub: FLAT ? '' : opts.note || '' });
     setPaths({ lines: [], marks });
     if (FLAT) {
-      const id = r.type === 'region' ? (byKey['region:' + r.key] && fine.region[r.i]) : reg && reg.id, rb = id && regBox[id];
+      const id = r.type === 'region' ? (byKey['region:' + r.key] && fine.region[r.i]) : reg && reg.id, ub = r.type === 'unit' && r.it && (r.it.regions || []).map(k => regBox[k]).filter(Boolean).reduce((a, q) => a ? [Math.min(a[0], q[0]), Math.max(a[1], q[1]), Math.min(a[2], q[2]), Math.max(a[3], q[3])] : q.slice(), null), rb = ub || id && regBox[id];
       let b = rb ? rb.slice() : [r.x - 24, r.x + 24, r.z - 24, r.z + 24];
       if (point) b = [Math.min(b[0], r.x), Math.max(b[1], r.x), Math.min(b[2], r.z), Math.max(b[3], r.z)];
       fitFlat(b, rb ? 140 : 165, 900, [r.x, r.z]);
