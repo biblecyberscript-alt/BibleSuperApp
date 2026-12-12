@@ -493,3 +493,7 @@ map/data/contours-cabdc49d.js
 map/data/mapdata-v25.js
 map/index.html
 thumb.png
+assets/thumbs/map.svg
+assets/thumbs/map-cover.webp
+assets/thumbs/ill.webp
+assets/thumbs/game.webp
