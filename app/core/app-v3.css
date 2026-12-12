@@ -1559,6 +1559,27 @@ mark.ask.g{background:rgba(184,224,38,.16)}
 .sp-fin{flex-wrap:wrap;justify-content:center;width:min(92vw,420px)}
 .sp-fin .alt{flex-basis:100%;border:0;padding:2px 6px;font-weight:600;text-decoration:underline;text-underline-offset:3px;color:#CDBFA8}
 .sp-scroll .sub.nt{margin:-2px 0 6px 26px;font-size:12px;font-style:italic}
+/* Досье: «Ваши люди» и «Встреченные», карточка своего человека */
+.sp-pop .dsec{display:flex;align-items:baseline;justify-content:space-between;margin-top:6px;padding-bottom:4px;border-bottom:1px solid rgba(42,34,28,.16)}
+.sp-pop .dsec b{font:700 15px var(--f);color:var(--dk)}.sp-pop .dsec span{font:700 11px var(--mono);color:#7A6B5A}
+.sp-pop .agrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 4px}
+.sp-pop .agc{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 6px 9px;border-radius:12px;background:rgba(255,255,255,.42);border:1px solid rgba(42,34,28,.14);color:var(--dk);text-align:center}
+.sp-pop .agc:active{transform:scale(.97)}
+.sp-pop .agc .ph,.sp-pop .agh .ph{width:56px;height:56px;border-radius:50%;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#7A5A3A,#3B2A1F);box-shadow:0 0 0 2px #EFE4CF,0 0 0 3.5px rgba(138,106,34,.6)}
+.sp-pop .agc .ph img,.sp-pop .agh .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.sp-pop .agc b{font:700 15px var(--f);margin-top:3px}.sp-pop .agc .sk{font:400 12px/15px var(--f);color:#5A4E42;min-height:30px}
+.sp-pop .pips{display:inline-flex;gap:3px}.sp-pop .pips i{width:14px;height:5px;border-radius:3px;background:rgba(42,34,28,.16)}.sp-pop .pips i.on{background:#8A6A22}
+.sp-pop .stp{font:700 9.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:9px;background:rgba(63,122,85,.16);color:#2F6B45;margin-top:2px}
+.sp-pop .s-mis .stp,.sp-pop .stp.s-mis{background:rgba(138,106,34,.18);color:#7A5A12}
+.sp-pop .s-off .stp,.sp-pop .stp.s-off,.sp-pop .s-busy .stp,.sp-pop .stp.s-busy{background:rgba(42,34,28,.1);color:#7A6B5A}
+.sp-pop .agc.s-off{opacity:.55}
+.sp-pop .dback{align-self:flex-start;display:inline-flex;align-items:center;gap:2px;font:700 12px var(--f);color:#7A5A12;padding:2px 6px 2px 0}
+.sp-pop .agh{display:flex;gap:14px;align-items:center}.sp-pop .agh .ph{width:76px;height:76px;flex:none}
+.sp-pop .agh>div{display:flex;flex-direction:column;align-items:flex-start;gap:2px}.sp-pop .agh b{font:900 22px var(--f);color:var(--dk)}
+.sp-pop .agst{display:grid;grid-template-columns:auto 1fr;gap:14px;margin:6px 0 2px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.42);border:1px solid rgba(42,34,28,.12)}
+.sp-pop .agst>div{display:flex;flex-direction:column;gap:5px}.sp-pop .agst span:first-child{font:700 9.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#7A6B5A}.sp-pop .agst b{font:700 14px var(--f);color:var(--dk)}
+.sp-pop .go{margin-top:6px;height:44px;border-radius:22px;background:#2A2018;color:#F4E6C6;font:700 15px var(--f)}
+.sp-desk .row.dragx{cursor:grabbing}
 /* ---------- UX-волна 5 (ux13): нажатие на обложку, зоны 44 px, планшет ---------- */
 .cover.rc .shade{pointer-events:none}
 .cover.rc img.ill{cursor:zoom-in}

@@ -191,12 +191,38 @@
     return '<div class="dos"><div class="dp">' + spPortrait(w, 'mini') + '</div><div class="dt"><b>' + esc(w.name || w.role) + '</b><span>' + esc(w.name ? w.role : '') + '</span><em>' + (d.first ? 'Первая встреча · месяц ' + d.first : '') + (d.times > 1 ? ' · встреч: ' + d.times : '') + '</em></div></div>' +
       ((d.facts || []).length ? '<ul class="facts">' + d.facts.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' : '');
   }
+  // Досье: «Ваши люди» (бенефициарии) и «Встреченные». Данные агента: facts[0] = «звание · сила N · умение».
+  function spAgInfo(a) {
+    var f0 = String((a.facts || [])[0] || ''), m = /сила\s*(\d)/.exec(f0);
+    return { rank: f0.split(' · ')[0] || 'Бенефициарий', pow: m ? +m[1] : 0, traits: (a.facts || []).slice(1),
+      st: a.dismissed ? ['off', 'Отстранён'] : a.onMission ? ['mis', 'На поручении'] : a.free ? ['free', 'Свободен'] : ['busy', 'Занят'] };
+  }
+  function spPips(n) { var h = ''; for (var i = 1; i <= 3; i++) h += '<i class="' + (i <= n ? 'on' : '') + '"></i>'; return '<span class="pips" aria-label="Сила ' + n + ' из 3">' + h + '</span>'; }
+  function spPeople(g) {
+    var ag = (g.agents || []), met = (g.dossier || []);
+    var h = '<span class="who">Досье</span><div class="dsec"><b>Ваши люди</b><span>' + ag.filter(function (a) { return !a.dismissed; }).length + '</span></div><div class="agrid">' + ag.map(function (a) {
+      var k = spAgInfo(a);
+      return '<button class="agc s-' + k.st[0] + '" data-act="spsheet" data-id="a:' + a.index + '"><span class="ph"><img src="' + (a.full || a.portrait) + '" alt=""></span><b>' + esc(a.name) + '</b><span class="sk">' + esc(a.skill || k.rank) + '</span>' + spPips(k.pow) + '<span class="stp">' + k.st[1] + '</span></button>';
+    }).join('') + '</div>';
+    h += '<div class="dsec"><b>Встреченные</b><span>' + met.length + '</span></div>' + (met.map(function (d) { return '<button class="cr pr" data-act="spdos" data-id="' + esc(d.key) + '">' + (d.who.portrait ? '<img src="' + d.who.portrait + '" alt="">' : '') + '<span><b>' + esc(d.who.name || d.who.role) + '</b>' + esc(d.who.name ? d.who.role : '') + '</span>' + ((d.facts || []).length ? '<em>' + d.facts.length + '</em>' : '') + '</button>'; }).join('') || '<p class="tx2 mute">Пока никого. Люди появятся здесь после первой встречи.</p>');
+    return h;
+  }
+  function spAgent(g, i) {
+    var a = (g.agents || [])[i]; if (!a) return '<p class="tx2">Этого человека нет в вашей службе.</p>';
+    var k = spAgInfo(a), o = g.hud && g.hud.orders, can = a.free && o && o.deferred;
+    return '<button class="dback" data-act="spsheet" data-id="people">' + spSvg('<path d="M15 6l-6 6 6 6"/>', 'currentColor', 16, 2.2) + 'Досье</button>' +
+      '<div class="agh"><span class="ph"><img src="' + (a.full || a.portrait) + '" alt=""></span><div><span class="who">' + esc(k.rank) + '</span><b>' + esc(a.name) + '</b><span class="stp s-' + k.st[0] + '">' + k.st[1] + '</span></div></div>' +
+      '<div class="agst"><div><span>Сила</span>' + spPips(k.pow) + '</div><div><span>Умение</span><b>' + esc(a.skill || '—') + '</b></div>' + '</div>' +
+      (k.traits.length ? '<ul class="facts">' + k.traits.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' : '') +
+      '<p class="tx2 mute">' + (a.dismissed ? 'Отстранён от службы и больше не берёт поручений.' : a.onMission ? 'Сейчас выполняет поручение. Вернётся с вестями.' : 'Ждёт поручения. Когда придёт приказ, выберите его на столе внизу.') + '</p>' +
+      (can ? '<button class="go" data-act="sptag">Дать отложенное поручение</button>' : '');
+  }
   function spSheet(g) {
     var b = '', id = SP.sheet;
     if (id === 'case') b = '<span class="who">Дело · ' + (g.case || []).length + '</span>' + ((g.case || []).map(function (c) { return '<button class="cr" data-act="spref" data-id="' + esc(c.ref || '') + '"><b>' + esc(c.id) + '</b><span>' + esc(c.text) + '</span>' + (c.ref ? '<em>' + esc(ref(c.ref)) + '</em>' : '') + '</button>'; }).join('') || '<p class="tx2">Записей пока нет.</p>');
-    else if (id === 'people') b = '<span class="who">Досье · ' + (g.dossier || []).length + '</span>' + ((g.dossier || []).map(function (d) { return '<button class="cr pr" data-act="spdos" data-id="' + esc(d.key) + '">' + (d.who.portrait ? '<img src="' + d.who.portrait + '" alt="">' : '') + '<span><b>' + esc(d.who.name || d.who.role) + '</b>' + esc(d.who.name ? d.who.role : '') + '</span>' + ((d.facts || []).length ? '<em>' + d.facts.length + '</em>' : '') + '</button>'; }).join('') || '<p class="tx2">Пока никого.</p>');
-    else if (id.indexOf('p:') === 0) { var d = (g.dossier || []).filter(function (x) { return x.key === id.slice(2); })[0]; b = d ? spPerson(d) : '<p class="tx2">Этого человека вы ещё не встречали.</p>'; }
-    else if (id.indexOf('a:') === 0) { var a = g.agents[+id.slice(2)]; b = spPerson({ who: { name: a.name, role: 'Ваш человек', portrait: a.full || a.portrait, tone: 'own' }, facts: a.facts || [] }) + '<p class="tx2 mute">' + (a.onMission ? 'Сейчас на поручении.' : a.free ? 'Свободен, ждёт поручения.' : 'Отстранён.') + '</p>'; }
+    else if (id === 'people') b = spPeople(g);
+    else if (id.indexOf('p:') === 0) { var d = (g.dossier || []).filter(function (x) { return x.key === id.slice(2); })[0]; b = d ? (SP.fromList ? '<button class="dback" data-act="spsheet" data-id="people">' + spSvg('<path d="M15 6l-6 6 6 6"/>', 'currentColor', 16, 2.2) + 'Досье</button>' : '') + spPerson(d) : '<p class="tx2">Этого человека вы ещё не встречали.</p>'; }
+    else if (id.indexOf('a:') === 0) b = spAgent(g, +id.slice(2));
     else if (id.indexOf('o:') === 0) {
       var o = (g.desk || []).filter(function (x) { return x.id === id.slice(2); })[0] || {};
       if (o.kind === 'purse') return '<div class="sp-ov" data-act="spsheet" data-id=""></div><div class="sp-purse" role="dialog" aria-label="Кошель"><div class="flap"></div><div class="in"><div class="coins">' + COINS + COINS + COINS + '</div><b class="sum">' + o.amount + ' <small>дин.</small></b>' +
@@ -223,7 +249,7 @@
     function tap() {
       if (s.kind === 'finale') { spFinale(s.gestures.tap); return; }
       var dz = s.who && s.who.label && (g.dossier || []).filter(function (d) { return d.key === s.who.key; })[0];
-      if (dz && (dz.facts || []).length) { SP.sheet = 'p:' + s.who.label; render(); return; }
+      if (dz && (dz.facts || []).length) { SP.sheet = 'p:' + s.who.key; render(); return; }
       if (lb[0] === lb[1]) { card.classList.add('nudge'); setTimeout(function () { card.classList.remove('nudge'); }, 400); return; }
       var pk = function (d) { card.style.transition = 'transform .35s'; card.style.transform = d ? 'translateX(' + d + 'px) rotate(' + (d / 18) + 'deg)' : ''; lean(d); };
       pk(-60); setTimeout(function () { pk(60); }, 900); setTimeout(function () { pk(0); card.style.transition = ''; }, 1800);
@@ -289,8 +315,8 @@
       case 'spsend': if (SP.team.length) spAct({ t: 'send', team: SP.team.slice() }); break;
       case 'spdefer': spAct({ t: 'defer' }); break;
       case 'sptag': if (g.hud.orders && g.hud.orders.deferred) { SP.sheet = 'order'; SP.team = []; render(); } else toast('Отложенных поручений нет'); break;
-      case 'spsheet': SP.sheet = id || null; render(); break;
-      case 'spdos': SP.sheet = 'p:' + id; render(); break;
+      case 'spsheet': SP.fromList = false; SP.sheet = id || null; render(); break;
+      case 'spdos': SP.fromList = true; SP.sheet = 'p:' + id; render(); break;
       case 'spobj': SP.sheet = id === 'case' ? 'case' : 'o:' + id; render(); break;
       case 'spschelp': SP.help = id && SP.help !== id ? id : null; render(); break;
       case 'sppurse': SP.sheet = 'o:purse'; render(); break;

@@ -172,6 +172,34 @@
     var id = ENT.entities[d.key] && placeBlock(d.key) ? d.key : 'map:' + d.key; if (isM(id)) MOBJ[d.key] = d.card || { name: d.name || d.key };
     openPlace(id, null, true);
   });
+  // Горизонтальные ленты (сборки, чипы, стол в игре и др.): мышью — перетаскиванием, колесом — вбок.
+  // Пальцем они листаются сами. Карусель главной (.htr) и карта игры (#spcard) ведут свои жесты.
+  (function () {
+    function rail(t) {
+      for (var el = t; el && el !== app && el.nodeType === 1; el = el.parentElement) {
+        if (el.id === 'htr' || el.id === 'spcard') return null;
+        var ox = getComputedStyle(el).overflowX;
+        if ((ox === 'auto' || ox === 'scroll') && el.scrollWidth > el.clientWidth + 2) return el;
+      }
+      return null;
+    }
+    var r = null, x0 = 0, s0 = 0, moved = false, just = false;
+    app.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' || e.button !== 0) return; r = rail(e.target); if (r) { x0 = e.clientX; s0 = r.scrollLeft; moved = false; } }, true);
+    window.addEventListener('pointermove', function (e) {
+      if (!r) return;
+      if (!moved && Math.abs(e.clientX - x0) > 6) { moved = true; r.style.scrollSnapType = 'none'; r.style.scrollBehavior = 'auto'; r.classList.add('dragx'); }
+      if (moved) { r.scrollLeft = s0 - (e.clientX - x0); e.preventDefault(); }
+    });
+    window.addEventListener('pointerup', function () { if (!r) return; if (moved) { r.style.scrollSnapType = ''; r.style.scrollBehavior = ''; r.classList.remove('dragx'); just = true; setTimeout(function () { just = false; }, 0); } r = null; });
+    app.addEventListener('click', function (e) { if (just) { e.stopPropagation(); e.preventDefault(); just = false; } }, true);
+    app.addEventListener('wheel', function (e) {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.ctrlKey) return;
+      var el = rail(e.target); if (!el || el.id === 'htr') return;
+      var max = el.scrollWidth - el.clientWidth, d = e.deltaY;
+      if ((d < 0 && el.scrollLeft <= 0) || (d > 0 && el.scrollLeft >= max - 1)) return;  // край ленты — дальше листается страница
+      el.scrollLeft += d; e.preventDefault();
+    }, { passive: false });
+  })();
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (viewer) closeViewer(); else if (ask) closeAsk(true); else closeSheet(); } });
 
   // Первый запуск: все официальные форматы, кроме игры, включены
