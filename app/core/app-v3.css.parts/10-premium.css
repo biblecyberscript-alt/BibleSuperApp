@@ -1,0 +1,84 @@
+/* ---------- Премиальная доводка главной и Мастерской (по разбору Codex Astra, 2026-12-12) ---------- */
+/* Поверхности: карточка заметно отделена от фона, подложка иконки — от карточки */
+.app{--surface:#243238;--surface-2:#304249;--hair:rgba(255,255,255,.07);--hi:inset 0 1px 0 rgba(255,255,255,.045)}
+.app[data-theme=light]{--ground:#F5F7F8;--ground-top:#FFFFFF;--surface:#FFFFFF;--surface-2:#EEF2F4;--sheet:#FFFFFF;--muted:#4F6673;--meta:#3A4448;--hair:rgba(25,37,42,.08);--hi:0 1px 2px rgba(25,37,42,.05);--okg:#5F7F08}
+.flow3,.frow,.wit,.author3,.seg,.wsearch,.fstate{border:1px solid var(--hair);box-shadow:var(--hi)}
+/* Шкала текста: заголовок экрана 28/32, раздел 18/24, карточка 16/21, вторичный 13/18 */
+.ptitle{margin:54px 16px 0;font:900 28px/32px var(--f);letter-spacing:-.01em}
+.sh3{margin:28px 16px 12px}.sh3 b,.flow3 .bh b{font:700 18px/24px var(--f);text-transform:none;letter-spacing:0}
+.sh3 span{font:500 11px var(--mono);letter-spacing:.04em;text-transform:none;color:var(--muted)}
+.flow3 .bh button{text-transform:none;font:500 13px var(--f);letter-spacing:0;color:var(--muted)}
+/* Главная: единый отступ 16 px, чистая обложка */
+.hhd{padding:50px 16px 12px}
+.htr{padding:0 16px;scroll-padding:0 16px}
+.flow3{margin:16px 16px 0;padding:16px 10px 18px;border-radius:24px}
+.hcar .hdots{background:none;padding:0;left:34px;bottom:14px}
+.hplus{width:52px;height:52px;border-radius:26px;margin-left:-26px;top:-26px;border-width:6px}
+.bn .stn{cursor:pointer}
+.bn.hero .idt>span{font:700 15px/1.2 var(--f);text-transform:none;letter-spacing:0}
+.bn.hero .idt em{font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;font-style:normal;color:var(--meta)}
+/* Обложка главы в светлой теме остаётся тёмной: белая типографика поверх иллюстрации */
+.app[data-theme=light] .bn.hero{--surface:#19252A;--surface-2:#24333A;--ink:#F2F6F8;--text:#DCE4E7;--meta:#B5C3C9;--muted:#9FB0B7;--track:rgba(242,246,248,.22);color:#F2F6F8}
+/* Лаунчер: подписи в две строки, «скоро» отдельно */
+.flow3 .grid{gap:14px 4px}
+.ap{min-height:80px}
+.ap>span{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:13px;min-height:26px;font-size:11px}
+.ap i{border-radius:15px;box-shadow:var(--hi)}
+.flow3 .lsep{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:6px 6px 0;font:500 11px var(--mono);letter-spacing:.04em;color:var(--muted)}
+.flow3 .lsep::after{content:"";flex:1;height:1px;background:var(--line)}
+.ap.soon{min-height:72px}.ap.soon i{width:44px;height:44px;border-radius:14px}.ap.soon>span{color:var(--muted)}
+/* Переключатель 48×28, лайм во включённом состоянии, без дублирующей подписи */
+.switch{width:48px;height:28px;border-radius:14px}
+.switch::after{top:2px;left:2px;width:24px;height:24px;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.switch.on{background:var(--lime)}.switch.on::after{left:22px;background:#FFFFFF}
+.switch::before,.switch.on::before{content:none}
+.frow button.switch{width:62px;height:42px}
+/* Мастерская */
+.wsearch{margin:14px 16px 0;height:44px;border-radius:22px}
+.seg{margin:14px 16px 0;height:44px;border-radius:22px}
+.wcnt{margin:12px 16px 6px;color:var(--muted)}
+.list .lsub{list-style:none;margin:14px 4px 2px;font:700 18px/24px var(--f);color:var(--ink)}
+.frow{padding:12px;border-radius:20px}.frow .thumb{width:48px;height:48px;border-radius:14px;overflow:hidden}
+.frow .s{color:var(--muted)}
+.chips3{padding:16px 16px 0;scroll-padding-inline:16px}.chips3 button{height:34px;padding:0 14px}
+.wfeat{position:relative;display:block;margin:16px 16px 0;width:calc(100% - 32px);height:196px;border-radius:24px;overflow:hidden;text-align:left;color:#F2F6F8;background:#2A2018;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.wfeat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.wfeat .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,12,10,0) 30%,rgba(15,12,10,.86) 100%)}
+.wfeat .t{position:absolute;left:20px;right:120px;bottom:18px;display:flex;flex-direction:column;gap:4px}
+.wfeat .k{font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#E8D9B5}
+.wfeat b{font:900 24px/28px var(--f);letter-spacing:-.01em}
+.wfeat .s{font:400 13px/18px var(--f);color:rgba(242,246,248,.82)}
+.wfeat .cta{position:absolute;right:16px;bottom:18px;height:40px;padding:0 14px 0 18px;border-radius:20px;background:#F4E6C6;color:#19252A;display:flex;align-items:center;gap:4px;font:700 14px var(--f)}
+.wfeat:active,.pack3:active{transform:scale(.985)}
+.packs3{gap:12px;padding:0 16px;scroll-padding-inline:16px}
+.pack3{position:relative;overflow:hidden;width:260px;min-height:156px;padding:16px;border-radius:22px;background:var(--pbg,#2B3A41);color:#F2F6F8;box-shadow:0 12px 28px rgba(0,0,0,.22)}
+.app[data-theme=light] .pack3{color:#F2F6F8}
+.pack3 .pim{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.pack3 .psh{position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--pbg) 30%,transparent) 0%,color-mix(in srgb,var(--pbg) 92%,#000) 100%)}
+.pack3>*:not(.pim):not(.psh){position:relative}
+.pack3 .ics i{background:rgba(15,23,26,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.1)}
+.pack3 b{font:700 18px/22px var(--f);text-transform:none}
+.pack3>span{font:400 13px var(--f);opacity:.85}
+.wlist{gap:8px}
+.wit{min-height:66px;padding:12px 12px 12px 14px;border-radius:16px}
+.wit .li{width:44px;height:44px;border-radius:13px}
+.wit .t>span.d{color:var(--text);font:400 13px/18px var(--f)}
+.wit .t>span:not(.d){font-size:12px}
+.wlist.soon .wit{background:transparent;box-shadow:none}
+.wlist.soon .wit .li{background:transparent;border:1px solid var(--line-2)}
+.app[data-theme=light] :is(.wit .shield,.flow3 .shield) svg{stroke:var(--okg)}
+.pkhead h1{font:900 28px/32px var(--f);text-transform:none;letter-spacing:-.01em}
+.author3{border-radius:24px}
+/* Страница формата: состояние отдельно от действия */
+.fstate{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:var(--surface)}
+.fstate .t{flex:1;display:flex;flex-direction:column;gap:2px}.fstate b{font:700 15px var(--f)}.fstate .t span{font:400 13px/18px var(--f);color:var(--muted)}
+.app[data-theme=light] .adds .t span{color:var(--muted)}.app[data-theme=light] .adds .t b{color:var(--ink)}
+.app[data-theme=light] .fcov .grad{background:linear-gradient(180deg,rgba(25,37,42,.45) 0%,rgba(25,37,42,0) 25%,rgba(245,247,248,0) 62%,var(--ground) 100%)}
+/* Нижнее меню: постоянная ширина на всех вкладках */
+.nav{width:320px;justify-content:space-between;padding:0 8px}
+.nav button{flex:none}.nav button.on{flex:1}
+.flow3 .lsep{display:block;margin:4px 6px 0;padding-top:14px;border-top:1px solid var(--line);height:auto;background:none}
+.flow3 .lsep::after{content:none}
+.ap>span{font-size:10.5px;letter-spacing:-.01em;-webkit-hyphens:auto;hyphens:auto;text-overflow:clip}
+.wfeat .sh{background:linear-gradient(180deg,rgba(15,12,10,.2) 0%,rgba(15,12,10,.38) 38%,rgba(15,12,10,.9) 100%)}
+.wfeat .k{color:#F4E6C6;text-shadow:0 1px 6px rgba(0,0,0,.6)}
