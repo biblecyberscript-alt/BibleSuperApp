@@ -987,7 +987,6 @@
   function openLayers() {
     var rows = LIVE2.concat([['bsa.game', 'fgame', 'Игровой режим']], H.status('bsa.keyverses').installed ? [['bsa.keyverses', 'star', 'Ключевые стихи']] : []).map(function (x) {
       var st = H.status(x[0]), f = FMT[x[0]];
-      if (x[0] === 'bsa.game' && !st.enabled) return '<div class="lrow dim"><span class="li">' + I(x[1], 20) + '</span><span class="t"><b>' + x[2] + '</b><span>Откроется после всей книги</span></span>' + I('lock', 18, 'var(--accent)') + '</div>';
       return '<button class="lrow" data-act="lswitch" data-id="' + x[0] + '"><span class="li">' + I(x[1], 20) + '</span><span class="t"><b>' + x[2] + '</b><span>' + esc(!st.enabled && st.wanted ? 'Ждёт: ' + (st.blockedBy || []).map(function (b) { return b.label; }).join(', ') : f.sub()) + '</span></span><span class="switch' + (st.wanted ? ' on' : '') + '" role="switch" aria-checked="' + !!st.wanted + '"></span></button>';
     }).join('');
     openSheet('<div class="pad"><div><h2>Слои главы</h2><span class="meta">Форматы поверх текста. Сам текст не меняется.</span></div><div class="lrows">' + rows +
@@ -1035,7 +1034,7 @@
   function openGames() {
     var gs = H.status('bsa.game'), r = H.readCount();
     openSheet('<div class="pad"><div><h2>Игры</h2><span class="meta">Игры по событиям Евангелия</span></div><div class="lrows">' +
-      '<button class="lrow" data-act="fmtopen" data-id="bsa.game"><span class="li">' + I('fgame', 20) + '</span><span class="t"><b>Заместитель Пилата</b><span>' + (gs.enabled ? 'Игровой режим · 16+' : 'Откроется после всей книги · ' + r + ' из ' + LAST) + '</span></span>' + I(gs.enabled ? 'right' : 'lock', 18, 'var(--accent)', 2) + '</button>' +
+      '<button class="lrow" data-act="fmtopen" data-id="bsa.game"><span class="li">' + I('fgame', 20) + '</span><span class="t"><b>Заместитель Пилата</b><span>' + (gs.enabled ? 'Игровой режим · 16+' : 'Формат выключен') + '</span></span>' + I(gs.enabled ? 'right' : 'lock', 18, 'var(--accent)', 2) + '</button>' +
       '<button class="lrow dim" data-act="toast" data-msg="' + esc(soonMsg('Квиз для группы')) + '"><span class="li">' + I('fquiz', 20) + '</span><span class="t"><b>Квиз для группы</b><span>Идея · скоро</span></span></button>' +
       '<button class="lrow dim" data-act="toast" data-msg="' + esc(soonMsg('Запомнить стих')) + '"><span class="li">' + I('fmem', 20) + '</span><span class="t"><b>Запомнить стих</b><span>Идея · скоро</span></span></button></div></div>', { label: 'Игры' });
   }
@@ -1171,7 +1170,6 @@
       var kvIn = H.status('bsa.keyverses').installed;
       h += '<p class="meta wcnt">' + (LIVE2.length + (kvIn ? 1 : 0)) + ' из ' + (LIVE2.length + SOON2.length + 1) + ' · игра откроется после книги</p><ul class="list">' + OFFICIAL.concat(kvIn ? ['bsa.keyverses'] : []).map(function (fid) {
         var st = H.status(fid), f = FMT[fid];
-        if (fid === 'bsa.game' && !st.enabled) { var r = H.readCount(); return '<li><button class="frow wait" data-act="page" data-id="format" data-p="' + fid + '"><span class="thumb" style="background:rgba(242,246,248,.05)">' + I('game', 26, 'var(--muted)') + '</span><span class="t"><b style="color:#C9D5DA">Игровой режим</b><span class="mini-bar"><span><i style="width:' + Math.round(100 * r / LAST) + '%"></i></span>' + r + ' из ' + LAST + '</span></span>' + I('lock', 20, 'var(--accent)') + '</button></li>'; }
         var blocked = !st.enabled && st.wanted;
         return '<li><div class="frow"><button style="display:contents;text-align:left" data-act="page" data-id="format" data-p="' + fid + '"><span class="thumb">' + fthumb(fid) + '</span><span class="t"><b>' + f.name + '</b><span class="s">' + esc(blocked ? 'Ждёт: ' + (st.blockedBy || []).map(function (b) { return b.label; }).join(', ') : f.sub()) + '</span></span></button><button class="switch' + (st.wanted ? ' on' : '') + '" role="switch" aria-checked="' + !!st.wanted + '" aria-label="' + f.name + '" data-act="fswitch" data-id="' + fid + '"></button></div></li>';
       }).join('') + '</ul>';
@@ -1246,7 +1244,7 @@
     'bsa.map': [['pin', 'Места в тексте', 'Подчёркнутые места открывают превью и карту'], ['route', 'Маршруты', 'Значок пути на поле: откуда и куда шли'], ['map', 'Карта', 'Земля Евангелий с событиями и участниками']],
     'bsa.dossier': [['person', 'Люди в тексте', 'Подчёркнутые имена открывают превью'], ['group', 'Связи', 'Родство, союзники, противники, встречи — только из Писания'], ['book', 'Полная карточка', 'Всё о каждом человеке в одном месте']],
     'bsa.research': [['q', 'Вопросы на полях', 'Значок «?» у трудных мест текста'], ['doc', 'Источники', 'Каждый ответ ссылается на Писание и историю'], ['star', 'Коллекции фактов', 'Факты о местах и народах, Искры за открытия']],
-    'bsa.game': [['game', 'Игровой режим', 'Решения и их последствия по событиям Евангелия'], ['book', 'Сохранение по главам', 'Можно вернуться к любой главе'], ['lock', 'После всей книги', 'Открывается, когда прочитаны все главы']]
+    'bsa.game': [['game', 'Игровой режим', 'Решения и их последствия по событиям Евангелия'], ['book', 'Сохранение по главам', 'Можно вернуться к любой главе'], ['book', 'Совет: сначала вся книга', 'Играть можно сразу; лучше после 21 главы Иоанна']]
   };
   function pageFormat(fid) {
     var f = FMT[fid], st = H.status(fid), m = H.man(fid) || {};
@@ -1257,7 +1255,7 @@
     if (fid === 'bsa.illustrations' && st.enabled) { var b = ill(ui.ch) || {}; body += '<h2 style="margin:6px 0 0;font:700 17px var(--f)">Стиль</h2><div class="radio" style="grid-auto-flow:row;grid-template-columns:1fr 1fr;height:auto">' + (b.styles || []).map(function (s) { return '<button style="height:40px" class="' + (s.id === b.styleId ? 'on' : '') + '" data-act="setstyle" data-id="' + s.id + '">' + esc(s.name) + '</button>'; }).join('') + '</div>'; }
     body += '<div class="sec-h" style="margin:10px 0 0">Отзывы · пример<a href="#" data-act="toast" data-msg="В полной версии: отзывы о форматах.">Все ›</a></div><div style="display:flex;align-items:center;gap:14px"><b style="font:900 40px/1 var(--f)">4,8</b><span style="display:flex;flex-direction:column;gap:4px"><span>' + [1, 1, 1, 1, 1].map(function () { return starIc(15); }).join('') + '</span><span class="meta">Оценки читателей · пример</span></span></div>' +
       '<div class="review"><b style="font:700 14px var(--f)">Алина ' + [1, 1, 1, 1, 1].map(function () { return starIc(11); }).join('') + '</b><p>Младший брат сам открыл главу, чтобы посмотреть картинку. Потом дочитал.</p></div><div style="height:90px"></div></div>';
-    var fix = fid === 'bsa.game' && !st.enabled ? (ui.show ? '<button class="btn w" data-act="demo" data-id="readAll">Для показа: отметить книгу прочитанной</button>' : '') : (st.enabled && LIVE2.some(function (x) { return x[0] === fid; }) ? '<button class="btn w" data-act="fmtlib" data-id="' + fid + '">Открыть</button>' : '') + (fid === 'bsa.keyverses' && st.enabled ? '<button class="btn w" data-act="kvgo">Посмотреть в главе</button>' : '') + '<button class="btn w' + (st.wanted ? ' ghost' : '') + '" data-act="fswitch" data-id="' + fid + '">' + (st.wanted ? I('check', 18, 'currentColor', 2.4) + 'Включён · выключить' : st.installed ? 'Включить' : 'Добавить') + '</button>' + (fid === 'bsa.keyverses' && st.installed ? '<button class="btn w ghost" data-act="fdel" data-id="' + fid + '">' + (delArm === fid ? 'Нажмите ещё раз: удалить' : 'Удалить формат') + '</button>' : '');
+    var fix = (st.enabled && LIVE2.some(function (x) { return x[0] === fid; }) ? '<button class="btn w" data-act="fmtlib" data-id="' + fid + '">Открыть</button>' : '') + (fid === 'bsa.keyverses' && st.enabled ? '<button class="btn w" data-act="kvgo">Посмотреть в главе</button>' : '') + '<button class="btn w' + (st.wanted ? ' ghost' : '') + '" data-act="fswitch" data-id="' + fid + '">' + (st.wanted ? I('check', 18, 'currentColor', 2.4) + 'Включён · выключить' : st.installed ? 'Включить' : 'Добавить') + '</button>' + (fid === 'bsa.keyverses' && st.installed ? '<button class="btn w ghost" data-act="fdel" data-id="' + fid + '">' + (delArm === fid ? 'Нажмите ещё раз: удалить' : 'Удалить формат') + '</button>' : '');
     return shell(body, { fix: fix });
   }
   function pageVitrine(id) { var x = VITRINE.filter(function (v) { return v.id === id; })[0]; if (x.fid) return pageFormat(x.fid); return shell('<div class="fcov"><span style="position:absolute;inset:0;background:' + x.bg + ';display:flex;align-items:center;justify-content:center">' + I(x.icon, 96, '#F2F6F8', 1.4) + '</span><span class="grad"></span></div><div class="fbody"><h1>' + esc(x.name) + '</h1>' + vmeta(x) + '<p class="desc">' + esc(x.long) + '</p><p class="meta">Идея формата от сообщества. Появится в открытой Мастерской.</p></div>', { fix: '<button class="btn w" data-act="toast" data-msg="В полной версии: форматы от сообщества.">Добавить</button>' }); }
@@ -1538,7 +1536,7 @@
       return shell(body, o);
     }
     var gs = H.status('bsa.game');
-    body = libTitle('Игры', 'Игры по событиям Евангелия') + '<div class="lcards"><button class="lgame" data-act="fmtopen" data-id="bsa.game"><span class="pv"><i></i><i></i><i>' + I('fgame', 34, '#F4E6C6', 1.5) + '</i></span><span class="t"><b>Заместитель Пилата</b><span>' + (gs.enabled ? 'Игровой режим · 16+ · решения свайпом' : 'Откроется после всей книги · ' + H.readCount() + ' из ' + LAST) + '</span></span>' + I(gs.enabled ? 'right' : 'lock', 18, 'var(--accent)', 2) + '</button>' +
+    body = libTitle('Игры', 'Игры по событиям Евангелия') + '<div class="lcards"><button class="lgame" data-act="fmtopen" data-id="bsa.game"><span class="pv"><i></i><i></i><i>' + I('fgame', 34, '#F4E6C6', 1.5) + '</i></span><span class="t"><b>Заместитель Пилата</b><span>' + (gs.enabled ? 'Игровой режим · 16+ · решения свайпом' : 'Формат выключен') + '</span></span>' + I(gs.enabled ? 'right' : 'lock', 18, 'var(--accent)', 2) + '</button>' +
       [['Квиз для группы', 'fquiz'], ['Запомнить стих', 'fmem']].map(function (x) { return '<button class="lgame soon" data-act="toast" data-msg="' + esc(soonMsg(x[0])) + '"><span class="pv">' + I(x[1], 34, 'var(--muted)', 1.5) + '</span><span class="t"><b>' + x[0] + '</b><span>В полной версии</span></span></button>'; }).join('') + '</div>';
     return shell(body, { right: o.right });
   }
@@ -1754,7 +1752,7 @@
   }
   function pageGame() {
     var st = H.status('bsa.game');
-    if (!st.enabled) { var r = H.readCount(); return titled('Заместитель Пилата', '<div class="game">' + I('lock', 40, 'var(--accent)', 1.6) + '<b style="font:900 20px var(--f)">Откроется после всей книги</b><span class="meta">Игра 16+ · служба при Пилате, Кесария, 29 год</span><span class="meta">Вымышленные истории на фоне реальной эпохи. Пилат — префект Иудеи (так на Камне Пилата).</span><span class="mini-bar" style="width:100%"><span><i style="width:' + Math.round(100 * r / LAST) + '%"></i></span>' + r + ' из ' + LAST + '</span>' + (ui.show ? '<button class="btn sm ghost" data-act="demo" data-id="readAll">Для показа: отметить книгу прочитанной</button>' : '') + '</div>'); }
+    if (!st.enabled) return titled('Заместитель Пилата', '<div class="game">' + I('game', 40, 'var(--accent)', 1.6) + '<b style="font:900 20px var(--f)">Игровой режим выключен</b><span class="meta">' + esc((st.blockedBy || []).map(function (b) { return b.label; }).join(' · ') || 'Включите формат «Игровой режим» в Мастерской.') + '</span><button class="btn sm ghost" data-act="page" data-id="format" data-p="bsa.game">Открыть настройки формата</button></div>');
     var g = spG(); if (!g || !g.screen) return titled('Заместитель Пилата', '<div class="game"><b>Игра не загрузилась</b></div>');
     var vis = ui.stack[ui.stack.length - 1]; if (SP.visit !== vis) { SP.visit = vis; SP.menu = true; SP.msheet = null; SP.mconf = false; }
     if (SP.menu) return spMenu(g);
@@ -1770,6 +1768,11 @@
       spDesk(g, s) + (led ? spScroll(s) : '') + (SP.sheet ? spSheet(g) : '') + '</div>';
   }
   // Пред-меню: обложка, «Продолжить», «Новая игра», «Как играть», «Об игре»
+  // Рекомендация (не замок): игра открыта сразу, но лучше сначала прочитать все главы Иоанна.
+  function spRec() {
+    var r = H.readCount(); if (r >= LAST) return '';
+    return '<div class="sp-rec" role="note"><b>Совет перед игрой</b><span>Рекомендуем сначала прочитать все ' + LAST + ' главу Евангелия от Иоанна: так события и люди в игре будут понятнее. Прочитано ' + r + ' из ' + LAST + '.</span></div>';
+  }
   function spMenu(g) {
     var prog = g.log > 1 && !g.finished, b = function (id, t, cls) { return '<button class="' + (cls || 'sec') + '" data-act="spmenu" data-id="' + id + '">' + t + '</button>'; };
     var sheets = {
@@ -1779,7 +1782,7 @@
     return '<div class="screen sp spm" id="sp"><div class="cov" style="background-image:url(formats/game/assets/cover.webp)"></div><div class="shade"></div>' +
       '<button class="hb x" data-act="spmenu" data-id="exit" aria-label="Выйти из игры">' + spSvg('<path d="M6 6l12 12M18 6L6 18"/>', '#EFE6D8', 20, 2) + '</button>' +
       '<div class="mt"><span class="k">Игра 16+ · Кесария, 29 год</span><b>Заместитель<br>Пилата</b></div>' +
-      '<div class="mb">' + (prog ? b('go', 'Продолжить', 'pri') : '') + b('new', SP.mconf ? 'Точно начать заново?' : 'Новая игра', prog ? (SP.mconf ? 'warn' : 'sec') : 'pri') + '<div class="row">' + b('help', 'Как играть') + b('about', 'Об игре') + '</div></div>' +
+      spRec() + '<div class="mb">' + (prog ? b('go', 'Продолжить', 'pri') : '') + b('new', SP.mconf ? 'Точно начать заново?' : 'Новая игра', prog ? (SP.mconf ? 'warn' : 'sec') : 'pri') + '<div class="row">' + b('help', 'Как играть') + b('about', 'Об игре') + '</div></div>' +
       (sh ? '<div class="sp-ov" data-act="spmenu" data-id="close"></div><div class="sp-win doc t-none sp-pop"><div class="wb"><span class="who">' + sh[0] + '</span>' + sh[1].map(function (l) { return '<p class="tx2">' + esc(l) + '</p>'; }).join('') + '</div><button class="x" data-act="spmenu" data-id="close" aria-label="Закрыть">' + spSvg('<path d="M6 6l12 12M18 6L6 18"/>', 'currentColor', 18, 2.2) + '</button></div>' : '') + '</div>';
   }
   function spPerson(d) {
@@ -2426,7 +2429,7 @@
     { t: 'Мастерская', d: 'Каталог: сборки, новое, авторы.', say: 'Всё дополнительное — форматы. Их включают и выключают, а новые приходят от сообщества.', run: function () { ui.wsTab = 'shop'; go('workshop'); } },
     { t: 'Установка формата', d: 'Страница формата и кнопка установки.', say: 'У каждого формата своя страница: что он делает, кто автор. Установил — и он появился в ленте главы и на главной.', run: function () { ui.tab = 'workshop'; ui.stack = [{ id: 'format', params: { id: 'bsa.research' } }]; render(); } },
     { t: 'Карта и персонажи вместе', d: 'События и участники.', say: 'Форматы усиливают друг друга: на карте видны события и их участники.', run: function () { enable(['bsa.map', 'bsa.dossier']); ui.stack = [{ id: 'map', params: { id: 'jhn-4-samaritan' } }]; var ev = (ENT.events || []).filter(function (e) { return e.ref.indexOf('JHN.4.') === 0; })[0]; if (ev) ui.stack[0].params.id = ev.id; render(); } },
-    { t: 'Игровой режим', d: 'Открывается после всей книги.', say: 'Прочитал Евангелие — открывается игра по мотивам. Для показа отмечу книгу прочитанной.', run: function () { enable(['bsa.dossier', 'bsa.game']); BSA.demo.readAll(); ui.stack = [{ id: 'game', params: {} }]; render(); } }
+    { t: 'Игровой режим', d: 'Открыт сразу; совет — сначала прочитать всю книгу.', say: 'Игра по мотивам открыта сразу. Перед стартом приложение советует прочитать все 21 главу Иоанна, но не запрещает играть.', run: function () { enable(['bsa.dossier', 'bsa.game']); ui.stack = [{ id: 'game', params: {} }]; render(); } }
   ];
   function enable(ids) { ids.forEach(function (id) { if (!H.status(id).wanted) setFormat(id, true); }); }
   function go(tab) { closeSheet(true); ui.stack = []; tabBack = jumpBack = null; ui.tab = tab; saveUi(); render(); }

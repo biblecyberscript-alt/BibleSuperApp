@@ -149,7 +149,7 @@
   }
   function pageGame() {
     var st = H.status('bsa.game');
-    if (!st.enabled) { var r = H.readCount(); return titled('Заместитель Пилата', '<div class="game">' + I('lock', 40, 'var(--accent)', 1.6) + '<b style="font:900 20px var(--f)">Откроется после всей книги</b><span class="meta">Игра 16+ · служба при Пилате, Кесария, 29 год</span><span class="meta">Вымышленные истории на фоне реальной эпохи. Пилат — префект Иудеи (так на Камне Пилата).</span><span class="mini-bar" style="width:100%"><span><i style="width:' + Math.round(100 * r / LAST) + '%"></i></span>' + r + ' из ' + LAST + '</span>' + (ui.show ? '<button class="btn sm ghost" data-act="demo" data-id="readAll">Для показа: отметить книгу прочитанной</button>' : '') + '</div>'); }
+    if (!st.enabled) return titled('Заместитель Пилата', '<div class="game">' + I('game', 40, 'var(--accent)', 1.6) + '<b style="font:900 20px var(--f)">Игровой режим выключен</b><span class="meta">' + esc((st.blockedBy || []).map(function (b) { return b.label; }).join(' · ') || 'Включите формат «Игровой режим» в Мастерской.') + '</span><button class="btn sm ghost" data-act="page" data-id="format" data-p="bsa.game">Открыть настройки формата</button></div>');
     var g = spG(); if (!g || !g.screen) return titled('Заместитель Пилата', '<div class="game"><b>Игра не загрузилась</b></div>');
     var vis = ui.stack[ui.stack.length - 1]; if (SP.visit !== vis) { SP.visit = vis; SP.menu = true; SP.msheet = null; SP.mconf = false; }
     if (SP.menu) return spMenu(g);
@@ -165,6 +165,11 @@
       spDesk(g, s) + (led ? spScroll(s) : '') + (SP.sheet ? spSheet(g) : '') + '</div>';
   }
   // Пред-меню: обложка, «Продолжить», «Новая игра», «Как играть», «Об игре»
+  // Рекомендация (не замок): игра открыта сразу, но лучше сначала прочитать все главы Иоанна.
+  function spRec() {
+    var r = H.readCount(); if (r >= LAST) return '';
+    return '<div class="sp-rec" role="note"><b>Совет перед игрой</b><span>Рекомендуем сначала прочитать все ' + LAST + ' главу Евангелия от Иоанна: так события и люди в игре будут понятнее. Прочитано ' + r + ' из ' + LAST + '.</span></div>';
+  }
   function spMenu(g) {
     var prog = g.log > 1 && !g.finished, b = function (id, t, cls) { return '<button class="' + (cls || 'sec') + '" data-act="spmenu" data-id="' + id + '">' + t + '</button>'; };
     var sheets = {
@@ -174,7 +179,7 @@
     return '<div class="screen sp spm" id="sp"><div class="cov" style="background-image:url(formats/game/assets/cover.webp)"></div><div class="shade"></div>' +
       '<button class="hb x" data-act="spmenu" data-id="exit" aria-label="Выйти из игры">' + spSvg('<path d="M6 6l12 12M18 6L6 18"/>', '#EFE6D8', 20, 2) + '</button>' +
       '<div class="mt"><span class="k">Игра 16+ · Кесария, 29 год</span><b>Заместитель<br>Пилата</b></div>' +
-      '<div class="mb">' + (prog ? b('go', 'Продолжить', 'pri') : '') + b('new', SP.mconf ? 'Точно начать заново?' : 'Новая игра', prog ? (SP.mconf ? 'warn' : 'sec') : 'pri') + '<div class="row">' + b('help', 'Как играть') + b('about', 'Об игре') + '</div></div>' +
+      spRec() + '<div class="mb">' + (prog ? b('go', 'Продолжить', 'pri') : '') + b('new', SP.mconf ? 'Точно начать заново?' : 'Новая игра', prog ? (SP.mconf ? 'warn' : 'sec') : 'pri') + '<div class="row">' + b('help', 'Как играть') + b('about', 'Об игре') + '</div></div>' +
       (sh ? '<div class="sp-ov" data-act="spmenu" data-id="close"></div><div class="sp-win doc t-none sp-pop"><div class="wb"><span class="who">' + sh[0] + '</span>' + sh[1].map(function (l) { return '<p class="tx2">' + esc(l) + '</p>'; }).join('') + '</div><button class="x" data-act="spmenu" data-id="close" aria-label="Закрыть">' + spSvg('<path d="M6 6l12 12M18 6L6 18"/>', 'currentColor', 18, 2.2) + '</button></div>' : '') + '</div>';
   }
   function spPerson(d) {

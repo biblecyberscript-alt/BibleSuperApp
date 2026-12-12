@@ -318,3 +318,7 @@
 .sp-wz .sp-win.ord.ping{animation:spping .6s}@keyframes spping{30%{box-shadow:0 0 0 4px var(--cn),0 12px 28px rgba(0,0,0,.35)}}
 @media (prefers-reduced-motion:reduce){.sp-wz .sp-win.ord.ping{animation:none}}
 /* ---------- конец блока игры ---------- */
+/* Совет перед игрой: прочитать всего Иоанна (рекомендация, не замок) */
+.spm .sp-rec{position:absolute;left:24px;right:24px;top:190px;z-index:2;display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:16px;background:rgba(20,15,11,.62);border:1.5px solid rgba(244,230,198,.35);color:#EFE6D8;font:500 13px/18px var(--f);animation:spin .5s .2s var(--ease) both}
+.spm .sp-rec b{font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#F4E6C6}
+@media (prefers-reduced-motion:reduce){.spm .sp-rec{animation:none}}

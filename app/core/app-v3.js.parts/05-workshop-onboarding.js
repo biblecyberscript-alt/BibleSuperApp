@@ -129,7 +129,6 @@
       var kvIn = H.status('bsa.keyverses').installed;
       h += '<p class="meta wcnt">' + (LIVE2.length + (kvIn ? 1 : 0)) + ' из ' + (LIVE2.length + SOON2.length + 1) + ' · игра откроется после книги</p><ul class="list">' + OFFICIAL.concat(kvIn ? ['bsa.keyverses'] : []).map(function (fid) {
         var st = H.status(fid), f = FMT[fid];
-        if (fid === 'bsa.game' && !st.enabled) { var r = H.readCount(); return '<li><button class="frow wait" data-act="page" data-id="format" data-p="' + fid + '"><span class="thumb" style="background:rgba(242,246,248,.05)">' + I('game', 26, 'var(--muted)') + '</span><span class="t"><b style="color:#C9D5DA">Игровой режим</b><span class="mini-bar"><span><i style="width:' + Math.round(100 * r / LAST) + '%"></i></span>' + r + ' из ' + LAST + '</span></span>' + I('lock', 20, 'var(--accent)') + '</button></li>'; }
         var blocked = !st.enabled && st.wanted;
         return '<li><div class="frow"><button style="display:contents;text-align:left" data-act="page" data-id="format" data-p="' + fid + '"><span class="thumb">' + fthumb(fid) + '</span><span class="t"><b>' + f.name + '</b><span class="s">' + esc(blocked ? 'Ждёт: ' + (st.blockedBy || []).map(function (b) { return b.label; }).join(', ') : f.sub()) + '</span></span></button><button class="switch' + (st.wanted ? ' on' : '') + '" role="switch" aria-checked="' + !!st.wanted + '" aria-label="' + f.name + '" data-act="fswitch" data-id="' + fid + '"></button></div></li>';
       }).join('') + '</ul>';

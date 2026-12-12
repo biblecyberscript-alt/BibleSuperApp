@@ -249,7 +249,8 @@
 
   const getLog = ch => BSA.storage.get(id, ch, []);
   const setLog = (ch, l) => BSA.storage.set(id, ch, l);
-  const unlocked = ch => BSA.progress.summary('JHN').journey.some(s => s.chapterId === ch);
+  // Игра открыта сразу. Прочитать все 21 главу Иоанна — только рекомендация (её показывает экран игры).
+  const unlocked = () => true;
   const seeded = log => log.length && log[0].t === 'seed' ? log : [{ t: 'seed', seed: ((Date.now() ^ Math.floor(Math.random() * 4294967296)) >>> 0) || 1 }];
   function push(ch, action) {
     const log = seeded(getLog(ch)), r = current(log);
@@ -266,9 +267,9 @@
   const banner = { id: 'game', title: 'Заместитель Пилата', subtitle: 'Игра 16+: Кесария Приморская, служба при Пилате' };
   BSA.register({
     id, name: 'Игровой режим', version: '8.0.0', kind: 'tool', levels: [3],
-    requires: ['bsa.dossier'], requiresProgress: 'JHN', optionalDependencies: [],
+    requires: ['bsa.dossier'], optionalDependencies: [],
     activation: ['onPage:game'], permissions: ['storage', 'progress'],
-    contributes: { 'home.banners': { lockedBanner: Object.assign({ cta: 'Условия открытия', open: 'format:' + id }, banner) }, 'home.tiles': {}, pages: {} },
+    contributes: { 'home.banners': { lockedBanner: Object.assign({ cta: 'Включить', open: 'format:' + id }, banner) }, 'home.tiles': {}, pages: {} },
     extensionPoints: [], contentKinds: ['game'], ageRating: '16+', size: 'Средний', author: 'BSA', trust: 'Прототип', stub: false
   }, {
     'home.banners'() { return Object.assign({ cta: 'Играть', open }, banner); },
