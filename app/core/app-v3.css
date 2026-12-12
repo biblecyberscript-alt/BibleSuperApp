@@ -2036,3 +2036,11 @@ section.flow3{padding-bottom:12px}
 .home-wow .bn.hero .pic{background:#0D171B}
 .home-wow .bn.hero .pic img{top:20px;height:calc(100% - 20px);-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.3) 34px,#000 104px);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.3) 34px,#000 104px)}
 .home-wow .hpromise{margin:20px 20px 0;letter-spacing:-.01em}
+/* «Первый свет», волна 3 — финальные правки Astra (W2: 8,93) */
+.home-wow .hpromise{margin-top:12px}
+.wc.live[data-id="bsa.illustrations"] i img{transform:scale(1.3)}
+.wc.soon i svg{transform:scale(1.1)}
+.home-wow:not(.lit) .wglow{background:radial-gradient(ellipse 72% 55% at 48% 28%,color-mix(in srgb,#68D4CB 13%,transparent) 0%,transparent 72%)}
+.app[data-theme=light] .home-wow:not(.lit) .wglow{background:radial-gradient(ellipse 72% 70% at 48% 30%,color-mix(in srgb,#68D4CB 13%,transparent) 0%,transparent 72%)}
+.home-wow .bn.typo .pic::before{color:rgba(197,244,91,.13)}
+.home-wow .bn.typo .pic{background:radial-gradient(ellipse 80% 70% at 70% 20%,#2F5650 0%,#17272E 45%,#0D171B 100%)}
