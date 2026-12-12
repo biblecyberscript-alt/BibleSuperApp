@@ -45,7 +45,7 @@
     var b = H.on('bsa.illustrations') ? ill(n) : null, img = b && b.image, bm = ui.bm && ui.bm.ch === n ? ui.bm : { ch: n, v: 1 }, total = CH[n].verses.length;
     var left = Math.max(1, Math.round(words(n) * (1 - (bm.v - 1) / total) / 150));
     var pct = Math.round(100 * (bm.v - 1) / total), cont = bm.v > 1 || H.readCount();
-    var go = '<span class="go3"><span class="t"><span class="m">' + (cont ? 'Продолжить с Ин ' + n + ':' + bm.v : 'Начать с Ин ' + n) + '</span><span class="idt"><b>' + n + '</b><span><em>Глава</em>Евангелие от Иоанна</span></span><span class="s">' + (bm.v > 1 ? 'ещё ' + left + ' мин · ' + pct + '%' : chMeta(n)) + '</span><span class="bar"><i style="width:' + pct + '%"></i></span></span><span class="go">' + I('arrow', 22, 'currentColor', 2.2) + '</span></span>', out = [];
+    var go = '<span class="go3"><span class="t"><span class="m">' + (cont ? 'Продолжить · стих ' + bm.v : 'Начать чтение') + '</span><span class="idt"><b>' + n + '</b><span><em>Глава</em>Евангелие от Иоанна</span></span><span class="s">' + (bm.v > 1 ? 'ещё ' + left + ' мин · ' + pct + '%' : chMeta(n)) + '</span><span class="bar"><i style="width:' + pct + '%"></i></span></span><span class="go">' + I('arrow', 22, 'currentColor', 2.2) + '</span></span>', out = [];
     out.push('<div class="bn hero' + (img ? '' : ' typo') + '"><button class="pic" data-act="continue" aria-label="' + (cont ? 'Продолжить' : 'Начать') + ' чтение главы ' + n + '">' + (img ? '<img src="' + img + '" alt="" data-focus="' + (b.focus || 0.5) + '" data-safe="' + (b.safe || [b.focus - 0.11, b.focus + 0.11]).join(',') + '">' : '') + '</button>' +
       (img ? '<button class="stn" data-act="nextstyle" data-ch="' + n + '" aria-label="Стиль иллюстрации: ' + esc(styleName(b)) + ', сменить">' + I('fill', 14) + esc(styleName(b)) + '</button>' : '') + '<button class="gob" data-act="continue">' + go + '</button></div>');
     var vd = VERSE['JHN.4.24'];
@@ -59,7 +59,7 @@
     var n = (ui.bm && ui.bm.ch) || ui.ch, bs = banners(n);
     return '<div class="screen"><div class="scroll" id="hscroll"><header class="hhd"><img src="assets/brand/logo.webp" alt="Bible Super App"><button class="glass" data-act="search" aria-label="Поиск">' + I('search', 18, 'currentColor', 2) + '</button></header>' +
       '<div class="hcar"><div class="htr" id="htr">' + bs.join('') + '</div><div class="hdots" id="hdots" aria-hidden="true">' + bs.map(function (x, i) { return '<i class="' + (i ? '' : 'on') + '"></i>'; }).join('') + '</div></div>' +
-      launcher() + '<p class="hpromise">Текст Библии не меняется. Карта, персонажи, путеводитель и иллюстрации подключаются к нему как приложения и работают вместе.</p>' + '<div class="pad-nav"></div></div></div>';
+      launcher() + '<p class="hpromise">Текст Библии неизменен. Форматы подключаются к нему и работают вместе.</p>' + '<div class="pad-nav"></div></div></div>';
   }
   // Карусель: листается пальцем (scroll-snap) и мышью (перетаскивание), точки следят за прокруткой, клик по точке листает
   function wireCar(tr, dots, onIdx) {

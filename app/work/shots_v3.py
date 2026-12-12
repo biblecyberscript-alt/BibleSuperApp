@@ -147,7 +147,7 @@ STEPS = {
  'fbA_home_ch1': ON + "BSA_UI.ui.bm={ch:1,v:5}; BSA_UI.ui.tab='home'; BSA_UI.render();" + W.format(500),
  'fbA_ws': ON + "BSA_UI.ui.tab='workshop'; BSA_UI.ui.wsTab='shop'; BSA_UI.render(); document.querySelector('.wauth').scrollIntoView();" + W.format(300),
  'fbA_ws_light': ON + "BSA_UI.ui.theme='light'; BSA_UI.ui.tab='workshop'; BSA_UI.ui.wsTab='shop'; BSA_UI.render(); document.querySelector('.wauth').scrollIntoView();" + W.format(300),
- 'fbA_plus': ON + "BSA_UI.ui.tab='home'; BSA_UI.render(); document.querySelector('.hplus').click();" + W.format(300),
+ 'fbA_plus': ON + "BSA_UI.ui.tab='home'; BSA_UI.render(); document.querySelector('.addf').click();" + W.format(300),
  'fbA_lib_map': ON + "BSA_UI.ui.tab='home'; BSA_UI.render(); document.querySelector('[data-act=fmtlib][data-id=\"bsa.map\"]').click();" + W.format(400),
  'fbA_lib_people': ON + "BSA_UI.ui.tab='home'; BSA_UI.render(); document.querySelector('[data-act=fmtlib][data-id=\"bsa.dossier\"]').click();" + W.format(400),
  'fbA_lib_plans': ON + "BSA_UI.ui.tab='home'; BSA_UI.render(); document.querySelector('[data-act=fmtlib][data-id=\"bsa.research\"]').click();" + W.format(400),
