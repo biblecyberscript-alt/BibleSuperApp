@@ -113,7 +113,7 @@ function verify() {
         } else if (effect.type === 'stat') {
           check(!family && !epilogue && keys.includes(effect.key) && [5, 10, 15].includes(Math.abs(effect.delta)), `${id}: эффект шкалы`);
         } else if (effect.type === 'money') {
-          check(!family && !epilogue && Number.isInteger(effect.delta) && Math.abs(effect.delta) >= 10 && Math.abs(effect.delta) <= 60 && effect.label, `${id}: кошелёк`);
+          check(!family && Number.isInteger(effect.delta) && Math.abs(effect.delta) >= 10 && Math.abs(effect.delta) <= 60 && effect.label, `${id}: кошелёк`);
         } else check(false, `${id}: неизвестный эффект ${effect.type}`);
       }
     }

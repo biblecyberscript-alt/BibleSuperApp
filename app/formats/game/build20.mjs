@@ -13,7 +13,7 @@ sim = sim.replace(/^import .*$/gm, '')
   .replace(/^export /gm, '');
 const snap = 'return { ...frame, screen: outcomes.screens, month, day };';
 if (!sim.includes(snap)) throw new Error('sim.mjs изменился: не найден event()');
-sim = sim.replace(snap, 'return { ...frame, screen: outcomes.screens, month, day, live: { stats: { ...stats }, wallet, role, monthCards, flags: { ...flags }, money: moneyEntries.slice() } };');
+sim = sim.replace(snap, 'return { ...frame, screen: outcomes.screens, month, day, live: { stats: { ...stats }, wallet, role, monthCards, flags: { ...flags }, money: moneyEntries.slice(), agents: agents.map(agent => ({ index: agent.index, busy: agent.busy, pts: agent.pts, rank: agent.rank })) } };');
 const src = read('src/game20.js');
 const out = src.replace('/*@DATA*/null', JSON.stringify(campaign)).replace('/*@SIM*/', sim);
 writeFileSync(new URL(process.argv[2] || 'index.js', here), out);

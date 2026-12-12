@@ -1551,6 +1551,11 @@ mark.ask.g{background:rgba(184,224,38,.16)}
 .spm .sp-rec{position:absolute;left:24px;right:24px;top:190px;z-index:2;display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:16px;background:rgba(20,15,11,.62);border:1.5px solid rgba(244,230,198,.35);color:#EFE6D8;font:500 13px/18px var(--f);animation:spin .5s .2s var(--ease) both}
 .spm .sp-rec b{font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#F4E6C6}
 @media (prefers-reduced-motion:reduce){.spm .sp-rec{animation:none}}
+
+/* Раунд 2: стрелки направления над шкалами в первых решениях, умение агента в поручении */
+.sp.hl .dot[data-al]:not([data-al=""])::after,.sp.hr .dot[data-ar]:not([data-ar=""])::after{position:absolute;left:50%;top:-16px;transform:translateX(-50%);font:900 12px/1 var(--f);color:var(--cn)}
+.sp.hl .dot[data-al]::after{content:attr(data-al)}.sp.hr .dot[data-ar]::after{content:attr(data-ar)}
+.opa span em{display:block;font-style:normal;font-size:10px;opacity:.75;line-height:12px}
 /* ---------- UX-волна 5 (ux13): нажатие на обложку, зоны 44 px, планшет ---------- */
 .cover.rc .shade{pointer-events:none}
 .cover.rc img.ill{cursor:zoom-in}
