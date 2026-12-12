@@ -217,3 +217,30 @@ section.flow3{padding-bottom:12px}
 .wfeat .t,.wfeat .cta{z-index:1}
 .wfeat::after{width:100%}
 .wfeat::after{background:linear-gradient(180deg,#3A2618 0%,rgba(58,38,24,.9) 34%,rgba(58,38,24,0) 66%)}
+/* ---- раунд 5 ---- */
+/* все баннеры главной одной высоты; точки лежат на обложке */
+.htr .bn,.htr .bn.hero{height:332px}
+.hcar .hdots{bottom:14px}
+/* баннер игры: небо уходит выше кадра, мягкая маска сверху */
+.wfeat img{object-position:50% 26%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 36%),linear-gradient(180deg,transparent 0,#000 48%);mask-image:linear-gradient(90deg,transparent 0,#000 36%),linear-gradient(180deg,transparent 0,#000 48%)}
+.wfeat::after{background:linear-gradient(180deg,#2A1C14 0%,rgba(42,28,20,.7) 30%,rgba(42,28,20,0) 55%);mix-blend-mode:normal;opacity:.9}
+/* обложка Карты: без увеличения, ниже по высоте — чёткая; водяной знак срезан снизу */
+.fcov:has(img[src*="place-galilee-sea"]){height:250px}
+.fcov img[src*="place-galilee-sea"]{transform:none;height:290px!important;object-position:50% 0}
+/* лента форматов: мягкое затухание справа вместо обрезанной подписи */
+.lrib{-webkit-mask-image:linear-gradient(90deg,#000 76%,transparent 100%);mask-image:linear-gradient(90deg,#000 76%,transparent 100%)}
+/* Каталог: «Скоро» без рамок и плашек */
+.wlist.soon{gap:2px}
+.wlist.soon .wit{border:0;box-shadow:none;background:transparent;min-height:58px;padding:8px 4px}
+.wlist.soon .wit .li{border:0;background:var(--surface)}
+.wit .soonb{flex:none;font:500 12px var(--f);color:var(--muted);padding:0 6px;min-height:44px}
+/* светлая тема: шапка сборки плавно переходит в фон, звёзды янтарные */
+.app[data-theme=light] .pkhead{padding-bottom:56px;margin-bottom:-28px}
+.app[data-theme=light] .pkhead .psh{background:linear-gradient(180deg,rgba(15,23,26,.25) 0%,color-mix(in srgb,var(--pbg) 70%,#0F171A) 56%,color-mix(in srgb,var(--pbg) 60%,#0F171A) 78%,var(--ground) 100%)}
+.app[data-theme=light]{--star:#C98A0B}
+/* подтверждение состояния вместо «кнопки» */
+.pkdone{background:color-mix(in srgb,var(--lime) 14%,var(--ground));border:0;color:var(--ink);font-weight:600}
+.app[data-theme=light] .pkdone{background:color-mix(in srgb,#64860C 12%,#FFFFFF)}
+.app[data-theme=light] .hcar .hdots i{background:rgba(242,246,248,.35)}.app[data-theme=light] .hcar .hdots i.on{background:#F2F6F8}
+.bn.hero .go3{padding-bottom:40px}.hcar .hdots{bottom:16px;left:34px}
+.app[data-theme=light] .pkhead{margin-bottom:0}
