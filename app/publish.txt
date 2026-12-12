@@ -264,6 +264,15 @@ assets/chars/zichri-izhar.webp
 assets/chars/zilpah.webp
 assets/chars/zimran.webp
 assets/chars/zipporah.webp
+assets/guide/f1-read.webp
+assets/guide/f2-wave.webp
+assets/guide/icon-head.webp
+assets/guide/w1-hello.webp
+assets/guide/w2-think.webp
+assets/guide/w3-point.webp
+assets/guide/w4-book.webp
+assets/guide/w5-joy.webp
+assets/guide/w6-lean.webp
 assets/home/chrono.webp
 assets/home/guide.webp
 assets/home/verse.webp

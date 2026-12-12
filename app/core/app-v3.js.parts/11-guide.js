@@ -4,13 +4,13 @@
   function gz(zone, ctx) { return G() ? H.zone(zone, ctx || {}).filter(function (x) { return x.formatId === GR; }) : []; }
   function gpage(p) { return gz('pages', p || {})[0] || null; }
   function gcmd(name, p) { return BSA.command(GR, name, p || {}); }
-  var MFACE = {
-    joy: '<path d="M-14 2q4-6 8 0M6 2q4-6 8 0" stroke="#1E2A2F" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M-7 8q7 9 14 0" fill="none" stroke="#1E2A2F" stroke-width="3" stroke-linecap="round"/>',
-    calm: '<path d="M-10 0h.01M10 0h.01" stroke="#1E2A2F" stroke-width="6" stroke-linecap="round"/><path d="M-6 9q6 5 12 0" fill="none" stroke="#1E2A2F" stroke-width="3" stroke-linecap="round"/>',
-    think: '<path d="M-6 -2h.01M13 -2h.01" stroke="#1E2A2F" stroke-width="6" stroke-linecap="round"/><path d="M-4 11q3-2 6 0t5 0" fill="none" stroke="#1E2A2F" stroke-width="3" stroke-linecap="round"/>'
-  };
-  // Маскот — листок бумаги с лицом фломастером, лаймовый загнутый уголок (холст главной v2)
-  function MASCOT(s, face) { return '<svg class="mascot" width="' + s + '" height="' + s + '" viewBox="0 0 120 120" aria-hidden="true"><path d="M22 14 L86 10 L104 30 L100 108 L20 110 Z" fill="#F2F6F8" stroke="#19252A" stroke-width="5"/><path d="M86 10 L104 30 L100 108 L64 62 Z" fill="#C9D5DA"/><path d="M86 10 L88 32 L104 30 Z" fill="#B8E026"/><g transform="translate(54 62)">' + (MFACE[face] || MFACE.calm) + '</g></svg>'; }
+  // Маскот — молодой учёный, лоу-поли (нарисован в Codex, исходники design/guide-mascot/v3, сборка work/guide_mascot.py).
+  // MASCOT — голова в круге (чип, пилюля, значки); MPEEK — поза по пояс, «выглядывает из-за окна»; MFIG — фигурка в рост.
+  var GMA = 'assets/guide/';
+  var MPOSE = { calm: 'w6-lean', think: 'w2-think', fact: 'w3-point', joy: 'w5-joy', hello: 'w1-hello', read: 'w4-book' };
+  function MASCOT(s) { return '<span class="mascot mhead" style="width:' + s + 'px;height:' + s + 'px"><img src="' + GMA + 'icon-head.webp" alt="" decoding="async"></span>'; }
+  function MPEEK(face, cls) { return '<img class="gpk' + (cls ? ' ' + cls : '') + '" src="' + GMA + (MPOSE[face] || MPOSE.calm) + '.webp" alt="" aria-hidden="true" decoding="async">'; }
+  function MFIG(name) { return '<img class="gfig" src="' + GMA + name + '.webp" alt="" aria-hidden="true" decoding="async">'; }
   // Знак истины: оригами-сердце (знаки истин 2–4 — TODO, пока тоже сердце)
   function TRUTH(s, c) { return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 104 L16 58 L28 24 L60 40 L92 24 L104 58 Z" fill="' + (c || '#19252A') + '"/><path d="M60 40 L60 104 L16 58 Z" fill="' + (c || '#19252A') + '" opacity=".72"/></svg>'; }
   var LOCK = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" fill="#B5C3C9"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#B5C3C9" stroke-width="2"/></svg>';
@@ -52,7 +52,7 @@
   var gOpenNow = null, gPill = null;
   function gMarkBy(id, vid) { var r = gMarks(chOf(vid)).filter(function (g) { return g.mark.id === id; })[0]; return r && r.mark; }
   function gCloseCloud(keep) {
-    var c = app.querySelector('.gcl'); if (c) c.remove();
+    var c = app.querySelector('.gcl'); if (c) c.remove(); app.querySelectorAll('.gpkw').forEach(function (x) { x.remove(); });
     app.querySelectorAll('.v mark.g').forEach(function (m) { var v = m.closest('.v'); if (v) v.querySelector('p').innerHTML = '<sup>' + vOf(v.dataset.vid) + '</sup>' + verseText(VERSE[v.dataset.vid]); });
     var was = gOpenNow; if (!keep) gOpenNow = null;
     if (was) { var b = app.querySelector('.gm.g.on'); if (b) { b.classList.remove('on'); var m = gMarkBy(was.id, was.vid); if (m && gDone(m)) { b.classList.add('done'); b.innerHTML = GOK; } } }
@@ -68,16 +68,17 @@
     d.innerHTML = kind === 'q' ? gQuestionHtml(m) : gFactHtml(m, vid);
     sc.appendChild(d);
     // под строкой, если хватает места до чипа, иначе над ней; строку не перекрывает (ui-rules §1)
-    var scr = document.getElementById('scr'), top = row.offsetTop + scr.offsetTop, hb = row.offsetHeight, ch = d.offsetHeight, view = sc.clientHeight, chip = 150;
-    var below = top + hb + 8, rel = below - sc.scrollTop;
-    var up = rel + ch > view - chip && top - ch - 8 - sc.scrollTop > 70;
+    var scr = document.getElementById('scr'), top = row.offsetTop + scr.offsetTop, hb = row.offsetHeight, ch = d.offsetHeight, view = sc.clientHeight, chip = 150, PK = 92;  // PK — сколько маскот выглядывает над облаком
+    var below = top + hb + 8 + PK, rel = below - sc.scrollTop;
+    var up = rel + ch > view - chip && top - ch - 8 - PK - sc.scrollTop > 70;
     d.style.top = (up ? top - ch - 8 : below) + 'px'; d.classList.add(up ? 'up' : 'down');
     d.style.minHeight = ch + 'px';
-    if (!keepScroll) { var ct = up ? top - ch - 8 : top, cb = up ? top + hb : below + ch; if (ct - sc.scrollTop < 112 || cb - sc.scrollTop > view - chip) sc.scrollTo({ top: Math.max(0, ct - 112), behavior: 'smooth' }); }
+    var pk = document.createElement('div'); pk.className = 'gpkw'; pk.innerHTML = MPEEK(kind === 'q' ? (m.answered ? 'joy' : 'think') : 'fact'); pk.style.top = (parseFloat(d.style.top) - PK) + 'px'; sc.appendChild(pk);
+    if (!keepScroll) { var ct = up ? top - ch - 8 - PK : top, cb = up ? top + hb : below + ch; if (ct - sc.scrollTop < 112 || cb - sc.scrollTop > view - chip) sc.scrollTo({ top: Math.max(0, ct - 112), behavior: 'smooth' }); }
     gSwipe(d);
   }
   function gQuestionHtml(m) {
-    var a = m.answered, h = '<span class="gmas">' + MASCOT(50, a ? 'joy' : 'think') + '</span><p class="gq">' + esc(m.text) + '</p>';
+    var a = m.answered, h = '<p class="gq">' + esc(m.text) + '</p>';
     var ao = a && a.option;
     h += '<div class="gopts">' + m.options.map(function (o) { return '<button class="gopt' + (ao === o.id ? ' on' : '') + '" data-act="g" data-g="ans" data-id="' + esc(m.id) + '" data-o="' + o.id + '" aria-pressed="' + (ao === o.id) + '">' + esc(o.label) + '</button>'; }).join('') + (m.own ? '<button class="gopt own' + (ao === 'own' ? ' on' : '') + '" data-act="g" data-g="own"' + (ao === 'own' ? ' hidden' : '') + '>Свои мысли</button><div class="gown"' + (ao === 'own' ? '' : ' hidden') + '><textarea rows="3" placeholder="Твои мысли — видны только тебе" aria-label="Свои мысли">' + esc(ao === 'own' ? a.text || '' : '') + '</textarea><button class="btn sm" data-act="g" data-g="ans" data-id="' + esc(m.id) + '" data-o="own">Сохранить</button></div>' : '') + '</div>';
     if (a) {
@@ -87,7 +88,7 @@
     return h + '<button class="gcx" data-act="g" data-g="close" aria-label="Закрыть">×</button><button class="sr" data-act="g" data-g="close">Закрыть</button>';
   }
   function gFactHtml(m, vid) {
-    var h = '<span class="gmas">' + MASCOT(46, 'calm') + '</span><span class="glab">Факт · ' + esc(ref(m.origin || vid)) + '</span><b class="gft">' + esc(m.title) + '</b>' + (m.body || []).map(function (p) { return '<p class="gfb">' + lr(esc(p)) + '</p>'; }).join('');
+    var h = '<span class="glab">Факт · ' + esc(ref(m.origin || vid)) + '</span><b class="gft">' + esc(m.title) + '</b>' + (m.body || []).map(function (p) { return '<p class="gfb">' + lr(esc(p)) + '</p>'; }).join('');
     if ((m.sources || []).length) h += '<details class="gsrc" ontoggle="if(this.open)this.scrollIntoView(false)"><summary>Источники · ' + m.sources.length + '</summary>' + m.sources.map(function (s) { return '<div><b>' + esc(s.ref) + '</b>' + (s.title ? ' · ' + esc(s.title) : '') + (s.text ? s.text.map(function (x) { return '<p><sup>' + esc(x[0]) + '</sup>' + esc(x[1]) + '</p>'; }).join('') : '') + '</div>'; }).join('') + '</details>';
     if (m.event) h += '<button class="gev" data-act="g" data-g="chron"><i></i>К событию «' + esc(m.event.title) + '» в хронике</button>';
     return h + '<button class="gcx" data-act="g" data-g="close" aria-label="Закрыть">×</button><button class="sr" data-act="g" data-g="close">Закрыть</button>';
@@ -103,12 +104,14 @@
     if (b.offPlan) { var pa = b.offPlan.planAt; return '<div class="gchip quiet" id="gchip">' + MASCOT(30, 'calm') + '<span class="t">' + esc(b.offPlan.label) + ' засчитается в план.' + (pa ? ' Он ждёт на ' + esc(pa.label) : '') + '</span>' + (pa ? '<button class="gl" data-act="open" data-open="' + esc(pa.open) + '" data-params="' + esc(JSON.stringify(pa.params || {})) + '">К ' + esc(pa.label.split(':')[0]) + '</button>' : '') + '</div>'; }
     var msg = b.welcome || b.hook, cloud = '';
     if (msg && !ui.gHookOff[b.stepId]) cloud = '<div class="gbub" id="gbub">' + (b.welcome ? '<span class="glab">С возвращением</span>' : b.hook.theme ? '<span class="glab">Тема «' + esc(b.hook.theme.title) + '»</span>' : '') + '<p>' + gText(msg) + '</p></div>';
-    return cloud + '<div class="gchip" id="gchip" data-step="' + esc(b.stepId) + '"' + (b.hint ? ' data-hint="' + esc(JSON.stringify(b.hint)) + '"' : '') + '><span class="gcm">' + MASCOT(34, 'calm') + '</span><span class="t"><b>' + esc(b.title) + '</b><span class="gcn">' + gCnt() + '</span><span class="gpr"><i id="gprog"></i></span></span><span class="gmin">~' + b.minutes + ' мин</span></div>';
+    return cloud + '<div class="gchip' + (ui.gChipMode === 'fig' ? ' fig' : '') + '" id="gchip" data-step="' + esc(b.stepId) + '"' + (b.hint ? ' data-hint="' + esc(JSON.stringify(b.hint)) + '"' : '') + '>' + gChipMas() + '<span class="t"><b>' + esc(b.title) + '</b><span class="gcn">' + gCnt() + '</span><span class="gpr"><i id="gprog"></i></span></span><span class="gmin">~' + b.minutes + ' мин</span></div>';
   }
+  // Маскот в чипе: голова в круге (по умолчанию) или фигурка в рост у правого края — переключается в «⋯» плана (тест)
+  function gChipMas() { return ui.gChipMode === 'fig' ? MFIG('f1-read') : '<span class="gcm">' + MASCOT(40) + '</span>'; }
   function gHint(h) {
     var c = document.getElementById('gchip'); if (!c || c.classList.contains('hint') || gOpenNow) return;
     var old = c.innerHTML; c.classList.add('hint');
-    c.innerHTML = '<span class="gcm">' + MASCOT(34, 'joy') + '</span><span class="t"><b>' + esc(h.text) + '</b></span><button class="gl" data-act="g" data-g="hint">Открыть</button>';
+    c.innerHTML = gChipMas() + '<span class="t"><b>' + esc(h.text) + '</b></span><button class="gl" data-act="g" data-g="hint">Открыть</button>';
     c._hint = h; gcmd('seen', { kind: 'hint', id: h.formatId });
     setTimeout(function () { if (c.isConnected && c.classList.contains('hint')) { c.classList.remove('hint'); c.innerHTML = old; } }, 9000);
   }
@@ -117,7 +120,7 @@
   function gMoment(html) { var o = app.querySelector('.gmo'); if (o) o.remove(); var d = document.createElement('div'); d.className = 'gmo'; d.setAttribute('role', 'dialog'); d.innerHTML = html; (app.querySelector('.screen') || app).appendChild(d); return d; }
   function gEvList(evs) { return '<div class="gevs">' + evs.map(function (e) { return '<div class="gerow ' + e.state + '"><span class="gdot">' + (e.state === 'done' ? I('check', 11, 'currentColor', 3.6) : '') + '</span><span class="t">' + esc(e.title) + '</span>' + (e.ref ? '<span class="r">' + esc(rangeRef(e.ref).replace('Ин ', '')) + '</span>' : '') + '</div>'; }).join('') + '</div>'; }
   function gSummary(b) {
-    var nx = b.next, h = '<div class="gmc"><span class="gmas">' + MASCOT(54, 'joy') + '</span><span class="glab">Иоанн ' + b.chapter.n + '</span><b class="gtt">' + esc(b.chapter.title) + '</b>' + gEvList(b.chapter.events.map(function (e) { return Object.assign({}, e, { state: e.state === 'current' ? 'done' : e.state }); })) + '<i class="gsep"></i>' +
+    var nx = b.next, h = '<div class="gmc pk">' + MPEEK('joy', 'top') + '<span class="glab">Иоанн ' + b.chapter.n + '</span><b class="gtt">' + esc(b.chapter.title) + '</b>' + gEvList(b.chapter.events.map(function (e) { return Object.assign({}, e, { state: e.state === 'current' ? 'done' : e.state }); })) + '<i class="gsep"></i>' +
       (b.thought ? '<p class="gth">' + gTextPlain(b.thought) + '</p>' : '') +
       ((b.opened || []).length ? '<div class="gop"><span class="glab">Открыто · факты</span><div>' + b.opened.map(function (f) { return '<button class="gfc" data-act="g" data-g="factsheet" data-id="' + esc(f.factId) + '"><i></i>' + esc(f.title) + '</button>'; }).join('') + '</div></div>' : '') + '</div>';
     h += '<div class="gbtm">' + (b.finale ? '<button class="btn w" data-act="g" data-g="scene" data-id="finale">К финалу</button>' : nx ? '<button class="btn w" data-act="open" data-open="' + esc(nx.open) + '" data-params="' + esc(JSON.stringify(nx.params || {})) + '">Дальше: ' + esc(nx.label) + ' · ~' + nx.minutes + ' мин</button>' : '') + '<button class="glink" data-act="g" data-g="plan">' + esc(b.toPathLabel || 'К плану') + '</button></div>';
@@ -268,20 +271,20 @@
     if (scene === 'onboard') {
       var o = ui.gOnb || (ui.gOnb = { i: 0, a: {} }), q = s.questions[o.i], pk = o.a[q.key], pick = q.multi ? (pk && pk.length ? pk[0] : null) : pk;
       return '<div class="screen gscene">' + '<div class="gtop"><button class="glass" data-act="g" data-g="onbback" aria-label="Назад">' + I('left', 20, 'currentColor', 2) + '</button><span class="gdots">' + s.questions.map(function (x, i) { return '<i class="' + (i <= o.i ? 'on' : '') + '"></i>'; }).join('') + '</span><button class="glink" data-act="g" data-g="onbskip">Пропустить всё</button></div>' +
-        '<div class="gsc"><span class="gbig">' + MASCOT(112, pick ? 'joy' : 'calm') + '</span><div class="gsay"><b>' + esc(q.question) + '</b><span>' + esc(pick ? q.reply[pick] : q.subtitle) + '</span></div>' +
+        '<div class="gsc">' + MPEEK(pick ? 'joy' : 'hello', 'big') + '<div class="gsay"><b>' + esc(q.question) + '</b><span>' + esc(pick ? q.reply[pick] : q.subtitle) + '</span></div>' +
         '<div class="gcards">' + q.cards.map(function (c) { var on = q.multi ? pk && pk.indexOf(c.id) >= 0 : pick === c.id; return '<button class="gcardo' + (on ? ' on' : '') + '" data-act="g" data-g="onbpick" data-id="' + esc(c.id) + '" aria-pressed="' + !!on + '">' + esc(c.label) + '</button>'; }).join('') + '</div></div>' +
         '<div class="gbtm fixed"><button class="btn w"' + (pick ? '' : ' disabled') + ' data-act="g" data-g="onbnext">' + (o.i < s.questions.length - 1 ? 'Далее' : 'Начнём') + '</button></div>' + (s.draft ? '<p class="gdraft abs">Тексты — черновик</p>' : '') + '</div>';
     }
     if (scene === 'finale') {
       var ch = s.chosen;
       return '<div class="screen gscene">' + '<div class="gtop"><button class="glass" data-act="back" aria-label="Назад">' + I('left', 20, 'currentColor', 2) + '</button><span></span></div>' +
-        '<div class="gsc"><span class="gbig">' + MASCOT(112, 'calm') + '</span><div class="gsay"><span class="gverse">«' + esc(s.verse.text) + '»<i>' + esc(ref(s.verse.id)) + '</i></span><b>' + gTextPlain(s.text) + '</b></div>' +
+        '<div class="gsc">' + MPEEK('read', 'big') + '<div class="gsay"><span class="gverse">«' + esc(s.verse.text) + '»<i>' + esc(ref(s.verse.id)) + '</i></span><b>' + gTextPlain(s.text) + '</b></div>' +
         '<div class="gmcs">' + s.options.map(function (c) { return '<button class="gmco' + (ch === c.id ? ' on' : '') + '" data-act="g" data-g="finpick" data-id="' + esc(c.id) + '">' + esc(c.label) + '</button>'; }).join('') + '</div></div>' + (s.draft ? '<p class="gdraft abs">Тексты — черновик</p>' : '') + '</div>';
     }
     if (scene === 'after') {
       var c2 = s.content || {};
       return '<div class="screen gscene">' + '<div class="gtop"><button class="glass" data-act="back" aria-label="Назад">' + I('left', 20, 'currentColor', 2) + '</button><span></span></div>' +
-        '<div class="gsc"><span class="gbig">' + MASCOT(112, 'joy') + '</span><div class="gsay"><b>' + esc(c2.title || '') + '</b><span>' + esc(c2.line || '') + '</span>' + (c2.prayer ? '<p class="gprayer">' + esc(c2.prayer) + '</p>' : '') + '</div>' +
+        '<div class="gsc">' + MPEEK('joy', 'big') + '<div class="gsay"><b>' + esc(c2.title || '') + '</b><span>' + esc(c2.line || '') + '</span>' + (c2.prayer ? '<p class="gprayer">' + esc(c2.prayer) + '</p>' : '') + '</div>' +
         '<div class="gmcs">' + (s.actions || []).map(function (a, i) { return '<button class="gmco' + (i ? '' : ' main') + '" data-act="open" data-open="' + esc(a.open) + '" data-params="' + esc(JSON.stringify(a.params || {})) + '">' + esc(a.label) + '</button>'; }).join('') + '</div></div>' + (s.draft ? '<p class="gdraft abs">Тексты — черновик</p>' : '') + '</div>';
     }
     return titled('Путеводитель', '');
@@ -298,7 +301,7 @@
   function gMenu() {
     var p = gPlan() || {}, th = p.themes || {};
     openSheet('<div class="pad"><h2 style="font-size:22px">План</h2><span class="mono">Тема вопросов</span>' + ((p.likes || []).length > 1 ? '<p class="meta">Выбрано: ' + esc(p.likes.map(function (k) { return th[k]; }).join(' · ')) + '. Вопросы подбираются по первой теме.</p>' : '') + '<div class="chips">' + Object.keys(th).map(function (k) { return '<button class="tag' + (p.theme && p.theme.id === k ? ' on' : '') + '" data-act="g" data-g="theme" data-id="' + k + '">' + esc(th[k]) + '</button>'; }).join('') + '</div>' +
-      '<button class="setrow" data-act="g" data-g="clear">Удалить мои ответы</button><button class="setrow" data-act="g" data-g="restart" style="color:var(--meta)">Начать план заново</button></div>', { label: 'План' });
+      '<button class="setrow" data-act="g" data-g="chipmode">Маскот у плашки шага: ' + (ui.gChipMode === 'fig' ? 'в полный рост' : 'в кружке') + '</button><button class="setrow" data-act="g" data-g="clear">Удалить мои ответы</button><button class="setrow" data-act="g" data-g="restart" style="color:var(--meta)">Начать план заново</button></div>', { label: 'План' });
   }
   function guideAct(g, t) {
     var id = t.dataset.id;
@@ -310,7 +313,7 @@
         var txt = t.dataset.o === 'own' ? (t.parentNode.querySelector('textarea') || {}).value : null;
         if (t.dataset.o === 'own' && !(txt || '').trim()) return;
         gcmd('answer', { questionId: id, option: t.dataset.o, text: txt || undefined }); gMarkCache = {};
-        var cl = app.querySelector('.gcl'), m = gMarkBy(id, gOpenNow.vid); if (cl && m) { cl.innerHTML = gQuestionHtml(m); }
+        var cl = app.querySelector('.gcl'), m = gMarkBy(id, gOpenNow.vid); if (cl && m) { cl.innerHTML = gQuestionHtml(m); var pw = app.querySelector('.gpkw'); if (pw) pw.innerHTML = MPEEK('joy'); }
         break;
       case 'ref': if (gOpenNow) { gPillOn(); gCloseCloud(true); scrollToVerse(t.dataset.v, true); } break;
       case 'back': var pp = gPill; gPillOff(); gPill = null; if (pp) { scrollToVerse(pp.vid, true); setTimeout(function () { gOpenCloud(pp.kind, pp.id, pp.vid, true); }, 380); } break;
@@ -325,6 +328,7 @@
       case 'pch': ui.planCh = +id; render(); break;
       case 'thought': var pl = gPlan(); gThought(pl.chapters[+id - 1].thought); break;
       case 'menu': gMenu(); break;
+      case 'chipmode': ui.gChipMode = ui.gChipMode === 'fig' ? 'circle' : 'fig'; saveUi(); closeSheet(); toast(ui.gChipMode === 'fig' ? 'Маскот у плашки — в полный рост' : 'Маскот у плашки — в кружке'); render(); break;
       case 'theme': gcmd('setTheme', { like: id }); gReset(); closeSheet(); toast('Тема вопросов изменена'); break;
       case 'clear': gcmd('clearAnswers'); gReset(); closeSheet(); toast('Ответы удалены с устройства'); render(); break;
       case 'restart': gcmd('restart'); gReset(); ui.gShown = {}; ui.gOnb = null; closeSheet(); render(); break;

@@ -419,7 +419,7 @@ mark.ask.g{background:rgba(184,224,38,.16)}
 .screen:has(#bmchip) .mtchip{bottom:148px}.screen:has(.gpq:not(.off)) .mtchip{bottom:158px}.screen:has(.gpq:not(.off)):has(#bmchip) .mtchip{bottom:214px}
 /* ux8: спокойный экран чтения */
 .gcx{position:absolute;top:2px;right:2px;width:44px;height:44px;border-radius:22px;font:400 28px/44px var(--f);color:var(--g-cloud-ink);text-align:center;padding:0;z-index:2}
-.gcl .gmas{right:48px}.gcl .gq,.gcl .gft{padding-right:104px}
+.gcl .gq,.gcl .gft{padding-right:40px}
 .gchip.cov{opacity:0;pointer-events:none}
 .gbub.wait{display:none}
 @media (prefers-reduced-motion:reduce){.gbub,.gchip{transition:none}}
