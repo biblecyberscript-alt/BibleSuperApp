@@ -36,11 +36,10 @@
       return '<button class="ap' + (H.status(x[0]).enabled ? '' : ' off') + '"' + (ed ? edMsg : ' data-act="fmtlib" data-id="' + x[0] + '"') + '><i class="th">' + (FMT[x[0]] ? fthumb(x[0]) : I(x[1], 23)) + '</i><span>' + x[2] + '</span></button>';
     });
     t.push('<button class="ap"' + (ed ? edMsg : ' data-act="fmtlib" data-id="bsa.game"') + '><i class="th"><img src="formats/game/assets/cover.webp" alt="" style="object-position:50% 18%"></i><span>Игры</span></button>');
-    t.push('<span class="lsep">Скоро в Мастерской</span>');
-    SOON2.forEach(function (x, i) { if (i >= 4 && !ui.soonAll) return; t.push('<button class="ap soon" data-act="toast" data-msg="' + esc(soonMsg(x[1])) + '"><i>' + I(x[0], 23) + '</i><span>' + x[1] + '</span></button>'); });
-    if (!ui.soonAll && SOON2.length > 4) t.push('<button class="ap more" data-act="soonall"><i>+' + (SOON2.length - 4) + '</i><span>Ещё идеи</span></button>');
+    var SEP = '<!--sep-->'; t.push(SEP);
+    SOON2.forEach(function (x, i) { t.push('<button class="ap soon" data-act="toast" data-msg="' + esc(soonMsg(x[1])) + '"><i>' + I(x[0], 23) + '</i><span>' + x[1] + '</span></button>'); });
     var live = LIVE2.length + (H.status('bsa.keyverses').installed ? 1 : 0), all = LIVE2.length + SOON2.length + 1;  // игра считается отдельно (открывается после книги)
-    return '<section class="flow3' + (ed ? ' edit' : '') + '" aria-label="Форматы"><button class="hplus" data-act="ws" data-id="shop" aria-label="Мастерская: добавить формат">' + I('plus', 22, 'currentColor', 2.6) + '</button><div class="bh"><b>Мои форматы</b><button data-act="hedit">' + (ed ? 'Готово' : 'Изменить') + '</button></div><div class="grid">' + t.join('') + '</div></section>';
+    return '<section class="flow3' + (ed ? ' edit' : '') + '" aria-label="Форматы"><div class="bh"><b>Мои форматы</b><span class="bha"><button data-act="hedit">' + (ed ? 'Готово' : 'Изменить') + '</button><button class="addf" data-act="ws" data-id="shop" aria-label="Мастерская: добавить формат">' + I('plus', 16, 'currentColor', 2.6) + 'Добавить</button></span></div><div class="lrib">' + t.slice(0, t.indexOf(SEP)).join('') + '</div><button class="soonln" data-act="ws" data-id="shop"><span class="ics">' + SOON2.slice(0, 4).map(function (x) { return '<i>' + I(x[0], 15) + '</i>'; }).join('') + '</span><span class="t"><b>Скоро в Мастерской</b><span>' + SOON2.length + ' ' + plural(SOON2.length, 'идея', 'идеи', 'идей') + ' от сообщества</span></span>' + I('right', 18, 'var(--muted)', 2.2) + '</button></section>';
   }
   function banners(n) {
     var b = H.on('bsa.illustrations') ? ill(n) : null, img = b && b.image, bm = ui.bm && ui.bm.ch === n ? ui.bm : { ch: n, v: 1 }, total = CH[n].verses.length;

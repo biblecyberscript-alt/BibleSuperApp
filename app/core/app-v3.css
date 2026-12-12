@@ -1757,3 +1757,45 @@ mark.ask.g{background:rgba(184,224,38,.16)}
 .ap i{width:54px;height:54px}
 .ap>span{font-size:10.5px}.flow3 .grid{gap:16px 0}
 .ap>span{font-size:10px;letter-spacing:-.01em}
+/* ---- раунд 3 ---- */
+/* главная: обложка ниже на 36 px, лаунчер — две ленты с видимым продолжением, плюс в заголовке */
+.htr .bn.hero{height:344px}
+.hcar+.flow3{margin-top:16px;padding-top:16px}
+section.flow3{padding:16px 0 18px}
+section.flow3 .bh{margin:0 16px 12px}
+section.flow3 .bh.sm{margin:18px 16px 10px;padding-top:16px;border-top:1px solid var(--line)}
+section.flow3 .bh.sm b{font:600 15px/20px var(--f);color:var(--meta)}
+section.flow3 .bha{display:flex;align-items:center;gap:6px}
+section.flow3 .addf{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 12px 0 9px;border-radius:16px;background:var(--surface-2);color:var(--ink);font:600 13px var(--f)}
+.lrib{display:flex;gap:8px;overflow-x:auto;padding:0 16px 2px;scroll-padding-inline:16px;scroll-snap-type:x proximity;scrollbar-width:none}
+.lrib::-webkit-scrollbar{display:none}
+.lrib .ap{flex:none;width:76px;min-height:0;scroll-snap-align:start}
+.lrib .ap>span{font:500 12px/15px var(--f);letter-spacing:0;white-space:nowrap;overflow:visible;text-overflow:clip;max-width:none}
+.lrib .ap i{width:60px;height:60px;border-radius:18px}
+.lrib.soonr .ap{width:68px}.lrib.soonr .ap i{width:52px;height:52px;border-radius:16px}
+.lrib.soonr .ap>span{font-size:11.5px;color:var(--muted)}
+/* плитки форматов: одинаковый фон и кадрирование */
+.ap i.th,.frow .thumb{background:#24333A}
+.ap i.th img,.frow .thumb img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+/* баннер игры: белое небо уходит в коричневую среду, текст отдельно от героев */
+.wfeat img{width:62%;mix-blend-mode:multiply;filter:contrast(1.08) saturate(1.05);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
+.wfeat{background:linear-gradient(100deg,#1E1510 0%,#3A2618 46%,#6A4628 100%)}
+.wfeat .t{right:46%}
+.wfeat b{font-size:22px;line-height:26px}
+/* страница формата: заголовки преимуществ основным цветом */
+.adds b{font:600 15px/20px var(--f);color:var(--ink)}.adds span{font:400 14px/20px var(--f);color:var(--muted)}
+.app[data-theme=light] .fcov .grad{background:linear-gradient(180deg,rgba(25,37,42,.4) 0%,rgba(25,37,42,0) 25%,rgba(245,247,248,0) 78%,var(--ground) 100%)}
+/* закреплённые панели: сплошная шапка, мягкое затухание над кнопками */
+.ptop.solid{background:var(--ground)}
+.fixbtn{padding-top:56px;background:linear-gradient(180deg,color-mix(in srgb,var(--ground) 0%,transparent) 0,color-mix(in srgb,var(--ground) 85%,transparent) 40%,var(--ground) 62%)}
+/* Каталог: вторая строка только автор и рейтинг */
+.wit .t>span:not(.d){overflow:visible}
+.lrib{gap:14px}
+.lrib .ap{width:auto;min-width:64px;padding:0 2px}
+.soonln{display:flex;align-items:center;gap:12px;width:calc(100% - 32px);margin:16px 16px 0;padding:14px 0 0;border-top:1px solid var(--line);text-align:left;color:var(--ink)}
+.soonln .ics{display:flex}.soonln .ics i{width:30px;height:30px;border-radius:10px;margin-right:-8px;background:var(--surface-2);border:2px solid var(--surface);display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.soonln .t{flex:1;display:flex;flex-direction:column;gap:1px;margin-left:10px}.soonln b{font:600 14px var(--f)}.soonln .t span{font:400 12.5px var(--f);color:var(--muted)}
+section.flow3{padding-bottom:16px}
+.wfeat .t{top:20px;right:44%}.wfeat .s{max-width:170px}
+.wfeat .cta{bottom:18px}
+.wfeat .cta{left:auto;right:16px;bottom:18px}.wfeat .t{top:auto;bottom:20px;right:40%}.wfeat .s{max-width:none}
