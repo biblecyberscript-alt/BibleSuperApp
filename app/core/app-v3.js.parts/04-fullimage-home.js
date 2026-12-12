@@ -31,15 +31,19 @@
   var SOON2 = [['faudio', 'Вслух'], ['fchrono', 'Хронология'], ['flex', 'Оригинал'], ['fmusic', 'Музыка'], ['fquiz', 'Квиз'], ['fnotes', 'Заметки'], ['fcards', 'Открытки'], ['ffeast', 'Праздники'], ['ftree', 'Родословие'], ['ftr', 'Переводы'], ['fpod', 'Подкаст'], ['ffriend', 'Вдвоём'], ['fjournal', 'Дневник'], ['fcomic', 'Комиксы'], ['fmem', 'Запомнить']];
   function soonMsg(n) { return 'В полной версии: «' + n + '» — формат от сообщества.'; }
   function fold() { return '<i class="fold"><b></b><b></b><b></b><b></b></i>'; }
+  // Главная «Первый свет»: сетка всех форматов 5×N — первый ряд действующие (художественные плитки), ниже идеи сообщества
+  var SOFT = { 'Путеводитель': 'Путе&shy;водитель', 'Иллюстрации': 'Иллю&shy;страции', 'Хронология': 'Хроно&shy;логия', 'Родословие': 'Родо&shy;словие', 'Праздники': 'Празд&shy;ники', 'Ключевые стихи': 'Ключевые стихи' };
+  var SOON_TONE = { faudio: 'c', fchrono: 'c', flex: 'c', fmusic: 'w', fquiz: 'v', fnotes: 'c', fcards: 'w', ffeast: 'w', ftree: 'c', ftr: 'c', fpod: 'v', ffriend: 'v', fjournal: 'w', fcomic: 'w', fmem: 'c' };
   function launcher() {
-    var ed = ui.hedit, edMsg = ' data-act="toast" data-msg="В полной версии: перетаскивание и удаление плиток."', t = LIVE2.map(function (x) {
-      return '<button class="ap' + (H.status(x[0]).enabled ? '' : ' off') + '"' + (ed ? edMsg : ' data-act="fmtlib" data-id="' + x[0] + '"') + '><i class="th">' + (FMT[x[0]] ? fthumb(x[0]) : I(x[1], 23)) + '</i><span>' + x[2] + '</span></button>';
-    });
-    t.push('<button class="ap"' + (ed ? edMsg : ' data-act="fmtlib" data-id="bsa.game"') + '><i class="th"><img src="assets/thumbs/game.webp" alt=""></i><span>Игры</span></button>');
-    var SEP = '<!--sep-->'; t.push(SEP);
-    SOON2.forEach(function (x, i) { t.push('<button class="ap soon" data-act="toast" data-msg="' + esc(soonMsg(x[1])) + '"><i>' + I(x[0], 23) + '</i><span>' + x[1] + '</span></button>'); });
-    var live = LIVE2.length + (H.status('bsa.keyverses').installed ? 1 : 0), all = LIVE2.length + SOON2.length + 1;  // игра считается отдельно (открывается после книги)
-    return '<section class="flow3' + (ed ? ' edit' : '') + '" aria-label="Форматы"><div class="bh"><b>Мои форматы</b><span class="bha"><button data-act="hedit">' + (ed ? 'Готово' : 'Изменить') + '</button><button class="addf" data-act="ws" data-id="shop" aria-label="Мастерская: добавить формат">' + I('plus', 16, 'currentColor', 2.6) + 'Добавить</button></span></div><div class="lrib">' + t.slice(0, t.indexOf(SEP)).join('') + '</div><button class="soonln" data-act="ws" data-id="shop"><span class="ics">' + SOON2.slice(0, 4).map(function (x) { return '<i>' + I(x[0], 15) + '</i>'; }).join('') + '</span><span class="t"><b>Скоро в Мастерской</b><span>' + SOON2.length + ' ' + plural(SOON2.length, 'идея', 'идеи', 'идей') + ' от сообщества</span></span>' + I('right', 18, 'var(--muted)', 2.2) + '</button></section>';
+    var act = LIVE2.slice(); if (H.status('bsa.keyverses').installed) act.push(['bsa.keyverses', 'star', 'Ключевые стихи']);
+    var lab = function (t) { return SOFT[t] || esc(t); }, k = 0, cell = function (cls, attrs, ic, t) { var c = k % 5, r = Math.floor(k / 5); k++; return '<button class="wc ' + cls + '" style="--c:' + c + ';--r:' + r + '" ' + attrs + '><i>' + ic + '</i><span>' + lab(t) + '</span></button>'; };
+    var live = act.map(function (x) { return cell('live' + (H.status(x[0]).enabled ? '' : ' off'), 'data-act="fmtlib" data-id="' + x[0] + '"', FMT[x[0]] ? fthumb(x[0]) : I(x[1], 24), x[2]); });
+    live.push(cell('live', 'data-act="fmtlib" data-id="bsa.game"', '<img src="assets/thumbs/game.webp" alt="">', 'Игры'));
+    k = Math.ceil(k / 5) * 5;
+    var soon = SOON2.map(function (x) { return cell('soon t-' + (SOON_TONE[x[0]] || 'c'), 'data-act="toast" data-msg="' + esc(soonMsg(x[1])) + '"', I(x[0], 23, 'currentColor', 1.75), x[1]); });
+    var on = act.filter(function (x) { return H.status(x[0]).enabled; }).length + (H.status('bsa.game').enabled ? 1 : 0), all = act.length + 1 + SOON2.length;
+    return '<section class="wow" aria-label="Форматы"><div class="wglow" aria-hidden="true"></div><div class="wh"><b>Форматы</b><span class="cnt"><em>' + on + '</em> из ' + all + '</span><button class="wplus" data-act="ws" data-id="shop" aria-label="Мастерская: добавить формат">' + I('plus', 18, 'currentColor', 2.4) + '</button></div>' +
+      '<div class="wgrid">' + live.join('') + '</div><div class="wsep"><span>Скоро в Мастерской</span><i></i><em>' + SOON2.length + '</em></div><div class="wgrid soon">' + soon.join('') + '</div></section>';
   }
   function banners(n) {
     var b = H.on('bsa.illustrations') ? ill(n) : null, img = b && b.image, bm = ui.bm && ui.bm.ch === n ? ui.bm : { ch: n, v: 1 }, total = CH[n].verses.length;
@@ -57,9 +61,10 @@
   }
   function renderHome() {
     var n = (ui.bm && ui.bm.ch) || ui.ch, bs = banners(n);
-    return '<div class="screen"><div class="scroll" id="hscroll"><header class="hhd"><img src="assets/brand/logo.webp" alt="Bible Super App"><button class="glass" data-act="search" aria-label="Поиск">' + I('search', 18, 'currentColor', 2) + '</button></header>' +
+    var intro = !ui.homeSeen; ui.homeSeen = true;
+    return '<div class="screen home-wow' + (intro ? ' intro' : '') + '"><div class="scroll" id="hscroll"><header class="hhd"><img src="assets/brand/logo.webp" alt="Bible Super App"><button class="glass" data-act="search" aria-label="Поиск">' + I('search', 18, 'currentColor', 2) + '</button></header>' +
       '<div class="hcar"><div class="htr" id="htr">' + bs.join('') + '</div><div class="hdots" id="hdots" aria-hidden="true">' + bs.map(function (x, i) { return '<i class="' + (i ? '' : 'on') + '"></i>'; }).join('') + '</div></div>' +
-      launcher() + '<p class="hpromise">Текст Библии неизменен. Форматы подключаются к нему и работают вместе.</p>' + '<div class="pad-nav"></div></div></div>';
+      '<div class="hfade" aria-hidden="true"></div>' + launcher() + '<p class="hpromise">Текст Библии неизменен. Форматы работают вокруг него.</p>' + '<div class="pad-nav"></div></div></div>';
   }
   // Карусель: листается пальцем (scroll-snap) и мышью (перетаскивание), точки следят за прокруткой, клик по точке листает
   function wireCar(tr, dots, onIdx) {
@@ -93,6 +98,23 @@
     var sc = document.getElementById('hscroll'); if (!sc) return;
     sc.addEventListener('scroll', function () { var nav = document.getElementById('nav'), dy = sc.scrollTop - (sc._y || 0); if (nav && Date.now() < navCalm) { sc._y = sc.scrollTop; return; } if (nav && Math.abs(dy) > 6) { nav.classList.toggle('hide', dy > 0 && sc.scrollTop > 80); sc._y = sc.scrollTop; navBack(); } }, { passive: true });
     wireCar(document.getElementById('htr'), document.getElementById('hdots'));
+    chapterLight(sc);
+  }
+  // Свет главы: два цвета из обложки (тёплый — из светлых участков, глубокий — из низа) продолжаются под сеткой форматов
+  var LIGHT = {};
+  function chapterLight(sc) {
+    var img = sc.querySelector('.bn.hero .pic img'), box = sc.closest('.screen'); if (!img || !box) return;
+    function put(c) { box.style.setProperty('--gA', c[0]); box.style.setProperty('--gB', c[1]); box.classList.add('lit'); }
+    if (LIGHT[img.src]) return put(LIGHT[img.src]);
+    function go() {
+      try {
+        var cv = document.createElement('canvas'), w = 12, h = 16; cv.width = w; cv.height = h; var x = cv.getContext('2d'); x.drawImage(img, 0, 0, w, h);
+        var d = x.getImageData(0, 0, w, h).data, best = null, bl = -1, lo = [0, 0, 0], n = 0;
+        for (var i = 0; i < d.length; i += 4) { var r = d[i], g = d[i + 1], b = d[i + 2], l = r + g + b, sat = Math.max(r, g, b) - Math.min(r, g, b); if (l + sat * 2 > bl && l < 700) { bl = l + sat * 2; best = [r, g, b]; } if (i / 4 >= w * h * 0.6) { lo[0] += r; lo[1] += g; lo[2] += b; n++; } }
+        var c = ['rgb(' + best.join(',') + ')', 'rgb(' + lo.map(function (v) { return Math.round(v / n); }).join(',') + ')']; LIGHT[img.src] = c; put(c);
+      } catch (e) {}
+    }
+    if (img.complete && img.naturalWidth) go(); else img.addEventListener('load', go, { once: true });
   }
 
   /* Стили иллюстрации: какие стили дают главе свою картинку (картинка «<глава>-<стиль>.webp»), без своего списка в интерфейсе */
