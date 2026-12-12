@@ -428,3 +428,4 @@ section.flow3{padding-bottom:12px}
 .app[data-theme=light] .home-wow:not(.lit) .wglow{background:radial-gradient(ellipse 72% 70% at 48% 30%,color-mix(in srgb,#68D4CB 13%,transparent) 0%,transparent 72%)}
 .home-wow .bn.typo .pic::before{color:rgba(197,244,91,.13)}
 .home-wow .bn.typo .pic{background:radial-gradient(ellipse 80% 70% at 70% 20%,#2F5650 0%,#17272E 45%,#0D171B 100%)}
+@media (max-height:800px){.home-wow .hpromise{display:none}}
