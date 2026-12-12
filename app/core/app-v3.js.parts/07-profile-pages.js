@@ -21,7 +21,7 @@
   /* ---------- Страницы ---------- */
   function shell(body, opt) {
     opt = opt || {};
-    return '<div class="screen"><div class="scroll">' + body + '<div class="pad-nav"></div></div><div class="ptop"><button class="glass" data-act="back" aria-label="Назад">' + I('left', 20, 'currentColor', 2) + '</button>' + (opt.right || '') + '</div>' + (opt.fix ? '<div class="fixbtn">' + opt.fix + '</div>' : '') + '</div>';
+    return '<div class="screen"><div class="scroll">' + body + '<div class="pad-nav"></div></div><div class="ptop"><button class="glass" data-act="back" aria-label="Назад">' + I('left', 20, 'currentColor', 2) + '</button><span class="ptt"></span>' + (opt.right || '') + '</div>' + (opt.fix ? '<div class="fixbtn">' + opt.fix + '</div>' : '') + '</div>';
   }
   function titled(t, body) { return shell('<h1 class="ptitle" style="margin-top:110px">' + esc(t) + '</h1>' + body); }
   function renderPage(p) {
@@ -58,6 +58,7 @@
     'bsa.research': [['q', 'Вопросы на полях', 'Значок «?» у трудных мест текста'], ['doc', 'Источники', 'Каждый ответ ссылается на Писание и историю'], ['star', 'Коллекции фактов', 'Факты о местах и народах, Искры за открытия']],
     'bsa.game': [['game', 'Игровой режим', 'Решения и их последствия по событиям Евангелия'], ['book', 'Сохранение по главам', 'Можно вернуться к любой главе'], ['book', 'Совет: сначала вся книга', 'Играть можно сразу; лучше после 21 главы Иоанна']]
   };
+  var REV = { _: ['Алина', 'Удобно, что всё рядом с текстом и не уводит из главы.'], 'bsa.illustrations': ['Алина', 'Младший брат сам открыл главу, чтобы посмотреть картинку. Потом дочитал.'], 'bsa.map': ['Олег', 'Наконец понял, где Сихарь и почему путь шёл через Самарию. Карта открывается прямо из стиха.'], 'bsa.dossier': ['Ирина', 'Нажала на имя — и сразу видно, кто это и с кем связан. Для группы очень выручает.'], 'bsa.research': ['Тимур', 'План на 21 день держит в ритме, а вопросы после главы хорошо заходят на встрече.'], 'bsa.game': ['Денис', 'Сначала думал, что это просто карточки, но решения потом догоняют. Захотелось перечитать 18-ю главу.'] };
   function pageFormat(fid) {
     var f = FMT[fid], st = H.status(fid), m = H.man(fid) || {};
     var cover = fid === 'bsa.illustrations' ? split4() : f.thumb ? '<img src="' + f.thumb + '" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">' : '<span style="position:absolute;inset:0;background:linear-gradient(135deg,#2B3A41,#19252A);display:flex;align-items:center;justify-content:center">' + (f.icon === 'owl' ? OWL(120) : I(f.icon, 96, '#F2F6F8', 1.4)) + '</span>';
@@ -68,7 +69,7 @@
       '<h2 style="margin:6px 0 0;font:700 17px var(--f)">Что появится в приложении</h2>' + (ADDS[fid] || []).map(function (a) { return '<div class="adds"><span class="i">' + I(a[0], 20, 'var(--ink)', 1.7) + '</span><span class="t"><b>' + a[1] + '</b><span>' + a[2] + '</span></span></div>'; }).join('');
     if (fid === 'bsa.illustrations' && st.enabled) { var b = ill(ui.ch) || {}; body += '<h2 style="margin:6px 0 0;font:700 17px var(--f)">Стиль</h2><div class="radio" style="grid-auto-flow:row;grid-template-columns:1fr 1fr;height:auto">' + (b.styles || []).map(function (s) { return '<button style="height:40px" class="' + (s.id === b.styleId ? 'on' : '') + '" data-act="setstyle" data-id="' + s.id + '">' + esc(s.name) + '</button>'; }).join('') + '</div>'; }
     body += '<div class="sec-h" style="margin:10px 0 0">Отзывы · пример<a href="#" data-act="toast" data-msg="В полной версии: отзывы о форматах.">Все ›</a></div><div style="display:flex;align-items:center;gap:14px"><b style="font:900 40px/1 var(--f)">' + rate + '</b><span style="display:flex;flex-direction:column;gap:4px"><span>' + [1, 1, 1, 1, 1].map(function () { return starIc(15); }).join('') + '</span><span class="meta">Оценки читателей · пример</span></span></div>' +
-      '<div class="review"><b style="font:700 14px var(--f)">Алина ' + [1, 1, 1, 1, 1].map(function () { return starIc(11); }).join('') + '</b><p>Младший брат сам открыл главу, чтобы посмотреть картинку. Потом дочитал.</p></div><div style="height:90px"></div></div>';
+      '<div class="review"><b style="font:700 14px var(--f)">' + esc((REV[fid] || REV._)[0]) + ' ' + [1, 1, 1, 1, 1].map(function () { return starIc(11); }).join('') + '</b><p>' + esc((REV[fid] || REV._)[1]) + '</p></div><div style="height:90px"></div></div>';
     var fix = (st.enabled && LIVE2.some(function (x) { return x[0] === fid; }) ? '<button class="btn w" data-act="fmtlib" data-id="' + fid + '">Открыть</button>' : '') + (fid === 'bsa.keyverses' && st.enabled ? '<button class="btn w" data-act="kvgo">Посмотреть в главе</button>' : '') + (st.wanted ? (fid === 'bsa.game' ? '<button class="btn w" data-act="fmtopen" data-id="bsa.game">Играть</button>' : '') : '<button class="btn w" data-act="fswitch" data-id="' + fid + '">' + (st.installed ? 'Включить' : 'Добавить') + '</button>') + (fid === 'bsa.keyverses' && st.installed ? '<button class="btn w ghost" data-act="fdel" data-id="' + fid + '">' + (delArm === fid ? 'Нажмите ещё раз: удалить' : 'Удалить формат') + '</button>' : '');
     return shell(body, { fix: fix });
   }

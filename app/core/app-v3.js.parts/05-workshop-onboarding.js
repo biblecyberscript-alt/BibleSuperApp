@@ -8,18 +8,18 @@
   var NEWW = [
     { k: 'bsa.illustrations', d: 'Картинка к каждой главе в пяти стилях', ic: 'fill', name: 'Стили иллюстраций', by: 'Команда BSA', off: true, cat: 'art', meta: '★ 4,8 · ↓ 1,2 тыс.' },
     { k: 'bsa.keyverses', d: 'Главные стихи главы подсвечены в тексте', ic: 'star', name: 'Ключевые стихи', by: 'Команда BSA', off: true, cat: 'study', meta: 'Черновик · требует проверки' },
-    { k: 'fchrono', d: 'События Евангелия на одной ленте времени', ic: 'fchrono', name: 'Хронология', by: 'Мария С.', cat: 'study', meta: 'скоро · ждут 1,2 тыс.' },
-    { k: 'faudio', d: 'Глава звучит голосом диктора', ic: 'faudio', name: 'Чтение вслух', by: 'Даниил К.', cat: 'audio', meta: 'скоро · ждут 890' },
+    { k: 'fchrono', d: 'События Евангелия на одной ленте времени', ic: 'fchrono', name: 'Хронология', by: 'Мария С.', cat: 'study', meta: 'ждут 1,2 тыс.' },
+    { k: 'faudio', d: 'Глава звучит голосом диктора', ic: 'faudio', name: 'Чтение вслух', by: 'Даниил К.', cat: 'audio', meta: 'ждут 890' },
     { k: 'bsa.map', d: 'Места и маршруты прямо из текста', ic: 'fmap', name: 'Карта «Земля Евангелий»', by: 'Команда BSA', off: true, cat: 'maps', meta: '★ 4,9 · ↓ 2,4 тыс.' },
-    { k: 'fquiz', d: 'Вопросы по главе для встречи группы', ic: 'fquiz', name: 'Квиз для группы', by: 'Лидер Артём', cat: 'games', meta: 'скоро · ждут 410' },
-    { k: 'fcards', d: 'Красивая открытка со стихом за минуту', ic: 'fcards', name: 'Открытки со стихом', by: 'Аня Л.', cat: 'make', meta: 'скоро · ждут 260' }
+    { k: 'fquiz', d: 'Вопросы по главе для встречи группы', ic: 'fquiz', name: 'Квиз для группы', by: 'Лидер Артём', cat: 'games', meta: 'ждут 410' },
+    { k: 'fcards', d: 'Красивая открытка со стихом за минуту', ic: 'fcards', name: 'Открытки со стихом', by: 'Аня Л.', cat: 'make', meta: 'ждут 260' }
   ];
   function fmtIc(k) { var l = LIVE2.filter(function (x) { return x[0] === k; })[0] || SOON2.filter(function (x) { return x[0] === k; })[0]; return k === 'bsa.game' ? 'fgame' : !l ? 'plus' : l[0].indexOf('bsa.') === 0 ? l[1] : l[0]; }
   function fmtName(k) { var l = LIVE2.filter(function (x) { return x[0] === k; })[0]; if (l) return l[2]; var s = SOON2.filter(function (x) { return x[0] === k; })[0]; return s ? s[1] : k; }
   function newRow(x) {
     var live = x.k.indexOf('bsa.') === 0, added = live && H.status(x.k).wanted;
     return '<div class="wit"' + (live ? ' role="button" tabindex="0" data-act="fmtopen" data-id="' + x.k + '"' : '') + '><span class="li">' + I(x.ic, 21) + '</span><span class="t"><b>' + esc(x.name) + (x.off ? '<span class="shield" title="Официальный формат">' + I('shield', 14, 'var(--lime)', 2) + '</span>' : '') + '</b><span class="d">' + esc(x.d || '') + '</span><span>' + esc(x.by + ' · ' + x.meta) + '</span></span>' +
-      (live ? '<button class="add' + (added ? ' on' : '') + '" data-act="' + (added ? 'fmtopen' : 'lswitch2') + '" data-id="' + x.k + '">' + (added ? 'Есть' : 'Добавить') + '</button>' : '<button class="add w" data-act="toast" data-msg="' + esc(soonMsg(x.name)) + '">Скоро</button>') + '</div>';
+      (live ? (added ? '<span class="inst">' + I('check', 15, 'currentColor', 2.6) + 'Установлен</span>' : '<button class="add" data-act="lswitch2" data-id="' + x.k + '">Добавить</button>') : '<button class="add w" data-act="toast" data-msg="' + esc(soonMsg(x.name)) + '">Скоро</button>') + '</div>';
   }
   function wsShop() {
     var cat = ui.wsCat || 'all', list = NEWW.filter(function (x) { return cat === 'all' || x.cat === cat; });
@@ -38,8 +38,9 @@
   function pagePack(id) {
     var p = PACKS.filter(function (x) { return x.id === id; })[0]; if (!p) return titled('Сборка', '');
     var rows = p.items.map(function (k) { var live = k.indexOf('bsa.') === 0, st = live ? H.status(k) : null; return '<div class="wit"><span class="li">' + I(fmtIc(k), 21) + '</span><span class="t"><b>' + esc(fmtName(k)) + '</b><span>' + (live ? (st.wanted ? 'Подключён' : 'Официальный формат') : 'Идея · скоро') + '</span></span>' + (live ? (st.wanted ? I('check', 18, 'var(--lime)', 2.4) : '') : '') + '</div>'; }).join('');
-    return shell('<div class="pkhead" style="background:linear-gradient(160deg,' + p.bg + ',var(--ground) 92%)"><span class="ics">' + p.items.map(function (k) { return '<i>' + I(fmtIc(k), 22) + '</i>'; }).join('') + '</span><span class="mono">Сборка · ' + esc(p.by) + '</span><h1>' + esc(p.name) + '</h1><p>' + esc(p.desc) + '</p></div><div class="wlist" style="margin-top:6px">' + rows + '</div><p class="meta" style="margin:14px 20px">Идеи «скоро» подключатся сами, когда появятся в Мастерской.</p>',
-      { fix: '<button class="btn w" data-act="packadd" data-id="' + p.id + '">Добавить сборку</button>' });
+    var avail = p.items.filter(function (k) { return k.indexOf('bsa.') === 0; }), onN = avail.filter(function (k) { return H.status(k).wanted; }).length, soonN = p.items.length - avail.length;
+    return shell('<div class="pkhead" style="--pbg:' + p.bg + '">' + (p.img ? '<img class="pim" src="' + p.img + '" alt="">' : '') + '<span class="psh"></span><span class="ics">' + p.items.map(function (k) { return '<i>' + I(fmtIc(k), 22) + '</i>'; }).join('') + '</span><span class="mono">Сборка · ' + esc(p.by) + '</span><h1>' + esc(p.name) + '</h1><p>' + esc(p.desc) + '</p></div><div class="wlist" style="margin-top:6px">' + rows + '</div><p class="meta" style="margin:14px 20px">Идеи «скоро» подключатся сами, когда появятся в Мастерской.</p>',
+      { fix: (onN < avail.length ? '<button class="btn w" data-act="packadd" data-id="' + p.id + '">Подключить ' + (avail.length - onN) + ' ' + plural(avail.length - onN, 'формат', 'формата', 'форматов') + '</button>' : '<div class="pkdone">' + I('check', 18, 'currentColor', 2.4) + 'Всё доступное уже подключено' + (soonN ? ' · ещё ' + soonN + ' скоро' : '') + '</div>') });
   }
   function pageAuthor() {
     return shell('<div class="pkhead" style="background:linear-gradient(160deg,color-mix(in srgb,var(--lime) 22%,var(--surface)),var(--ground) 92%)"><span class="ics"><i>' + I('plus', 22) + '</i></span><span class="mono">Мастерская · для авторов</span><h1>Стать автором</h1><p>Формат — это данные и логика поверх текста: карты, игры, иллюстрации, планы. Текст Писания формат не меняет.</p></div>' +

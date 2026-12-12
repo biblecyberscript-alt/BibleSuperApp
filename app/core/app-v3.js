@@ -733,11 +733,12 @@
   function fold() { return '<i class="fold"><b></b><b></b><b></b><b></b></i>'; }
   function launcher() {
     var ed = ui.hedit, edMsg = ' data-act="toast" data-msg="В полной версии: перетаскивание и удаление плиток."', t = LIVE2.map(function (x) {
-      return '<button class="ap' + (H.status(x[0]).enabled ? '' : ' off') + '"' + (ed ? edMsg : ' data-act="fmtlib" data-id="' + x[0] + '"') + '><i>' + I(x[1], 23) + '</i><span>' + x[2] + '</span></button>';
+      return '<button class="ap' + (H.status(x[0]).enabled ? '' : ' off') + '"' + (ed ? edMsg : ' data-act="fmtlib" data-id="' + x[0] + '"') + '><i class="th">' + (FMT[x[0]] ? fthumb(x[0]) : I(x[1], 23)) + '</i><span>' + x[2] + '</span></button>';
     });
-    t.push('<button class="ap"' + (ed ? edMsg : ' data-act="fmtlib" data-id="bsa.game"') + '>' + fold() + '<span>Игры</span></button>');
+    t.push('<button class="ap"' + (ed ? edMsg : ' data-act="fmtlib" data-id="bsa.game"') + '><i class="th"><img src="formats/game/assets/cover.webp" alt="" style="object-position:50% 18%"></i><span>Игры</span></button>');
     t.push('<span class="lsep">Скоро в Мастерской</span>');
-    SOON2.forEach(function (x) { t.push('<button class="ap soon" data-act="toast" data-msg="' + esc(soonMsg(x[1])) + '"><i>' + I(x[0], 23) + '</i><span>' + x[1] + '</span></button>'); });
+    SOON2.forEach(function (x, i) { if (i >= 4 && !ui.soonAll) return; t.push('<button class="ap soon" data-act="toast" data-msg="' + esc(soonMsg(x[1])) + '"><i>' + I(x[0], 23) + '</i><span>' + x[1] + '</span></button>'); });
+    if (!ui.soonAll && SOON2.length > 4) t.push('<button class="ap more" data-act="soonall"><i>+' + (SOON2.length - 4) + '</i><span>Ещё идеи</span></button>');
     var live = LIVE2.length + (H.status('bsa.keyverses').installed ? 1 : 0), all = LIVE2.length + SOON2.length + 1;  // игра считается отдельно (открывается после книги)
     return '<section class="flow3' + (ed ? ' edit' : '') + '" aria-label="Форматы"><button class="hplus" data-act="ws" data-id="shop" aria-label="Мастерская: добавить формат">' + I('plus', 22, 'currentColor', 2.6) + '</button><div class="bh"><b>Мои форматы</b><button data-act="hedit">' + (ed ? 'Готово' : 'Изменить') + '</button></div><div class="grid">' + t.join('') + '</div></section>';
   }
@@ -1050,18 +1051,18 @@
   var NEWW = [
     { k: 'bsa.illustrations', d: 'Картинка к каждой главе в пяти стилях', ic: 'fill', name: 'Стили иллюстраций', by: 'Команда BSA', off: true, cat: 'art', meta: '★ 4,8 · ↓ 1,2 тыс.' },
     { k: 'bsa.keyverses', d: 'Главные стихи главы подсвечены в тексте', ic: 'star', name: 'Ключевые стихи', by: 'Команда BSA', off: true, cat: 'study', meta: 'Черновик · требует проверки' },
-    { k: 'fchrono', d: 'События Евангелия на одной ленте времени', ic: 'fchrono', name: 'Хронология', by: 'Мария С.', cat: 'study', meta: 'скоро · ждут 1,2 тыс.' },
-    { k: 'faudio', d: 'Глава звучит голосом диктора', ic: 'faudio', name: 'Чтение вслух', by: 'Даниил К.', cat: 'audio', meta: 'скоро · ждут 890' },
+    { k: 'fchrono', d: 'События Евангелия на одной ленте времени', ic: 'fchrono', name: 'Хронология', by: 'Мария С.', cat: 'study', meta: 'ждут 1,2 тыс.' },
+    { k: 'faudio', d: 'Глава звучит голосом диктора', ic: 'faudio', name: 'Чтение вслух', by: 'Даниил К.', cat: 'audio', meta: 'ждут 890' },
     { k: 'bsa.map', d: 'Места и маршруты прямо из текста', ic: 'fmap', name: 'Карта «Земля Евангелий»', by: 'Команда BSA', off: true, cat: 'maps', meta: '★ 4,9 · ↓ 2,4 тыс.' },
-    { k: 'fquiz', d: 'Вопросы по главе для встречи группы', ic: 'fquiz', name: 'Квиз для группы', by: 'Лидер Артём', cat: 'games', meta: 'скоро · ждут 410' },
-    { k: 'fcards', d: 'Красивая открытка со стихом за минуту', ic: 'fcards', name: 'Открытки со стихом', by: 'Аня Л.', cat: 'make', meta: 'скоро · ждут 260' }
+    { k: 'fquiz', d: 'Вопросы по главе для встречи группы', ic: 'fquiz', name: 'Квиз для группы', by: 'Лидер Артём', cat: 'games', meta: 'ждут 410' },
+    { k: 'fcards', d: 'Красивая открытка со стихом за минуту', ic: 'fcards', name: 'Открытки со стихом', by: 'Аня Л.', cat: 'make', meta: 'ждут 260' }
   ];
   function fmtIc(k) { var l = LIVE2.filter(function (x) { return x[0] === k; })[0] || SOON2.filter(function (x) { return x[0] === k; })[0]; return k === 'bsa.game' ? 'fgame' : !l ? 'plus' : l[0].indexOf('bsa.') === 0 ? l[1] : l[0]; }
   function fmtName(k) { var l = LIVE2.filter(function (x) { return x[0] === k; })[0]; if (l) return l[2]; var s = SOON2.filter(function (x) { return x[0] === k; })[0]; return s ? s[1] : k; }
   function newRow(x) {
     var live = x.k.indexOf('bsa.') === 0, added = live && H.status(x.k).wanted;
     return '<div class="wit"' + (live ? ' role="button" tabindex="0" data-act="fmtopen" data-id="' + x.k + '"' : '') + '><span class="li">' + I(x.ic, 21) + '</span><span class="t"><b>' + esc(x.name) + (x.off ? '<span class="shield" title="Официальный формат">' + I('shield', 14, 'var(--lime)', 2) + '</span>' : '') + '</b><span class="d">' + esc(x.d || '') + '</span><span>' + esc(x.by + ' · ' + x.meta) + '</span></span>' +
-      (live ? '<button class="add' + (added ? ' on' : '') + '" data-act="' + (added ? 'fmtopen' : 'lswitch2') + '" data-id="' + x.k + '">' + (added ? 'Есть' : 'Добавить') + '</button>' : '<button class="add w" data-act="toast" data-msg="' + esc(soonMsg(x.name)) + '">Скоро</button>') + '</div>';
+      (live ? (added ? '<span class="inst">' + I('check', 15, 'currentColor', 2.6) + 'Установлен</span>' : '<button class="add" data-act="lswitch2" data-id="' + x.k + '">Добавить</button>') : '<button class="add w" data-act="toast" data-msg="' + esc(soonMsg(x.name)) + '">Скоро</button>') + '</div>';
   }
   function wsShop() {
     var cat = ui.wsCat || 'all', list = NEWW.filter(function (x) { return cat === 'all' || x.cat === cat; });
@@ -1080,8 +1081,9 @@
   function pagePack(id) {
     var p = PACKS.filter(function (x) { return x.id === id; })[0]; if (!p) return titled('Сборка', '');
     var rows = p.items.map(function (k) { var live = k.indexOf('bsa.') === 0, st = live ? H.status(k) : null; return '<div class="wit"><span class="li">' + I(fmtIc(k), 21) + '</span><span class="t"><b>' + esc(fmtName(k)) + '</b><span>' + (live ? (st.wanted ? 'Подключён' : 'Официальный формат') : 'Идея · скоро') + '</span></span>' + (live ? (st.wanted ? I('check', 18, 'var(--lime)', 2.4) : '') : '') + '</div>'; }).join('');
-    return shell('<div class="pkhead" style="background:linear-gradient(160deg,' + p.bg + ',var(--ground) 92%)"><span class="ics">' + p.items.map(function (k) { return '<i>' + I(fmtIc(k), 22) + '</i>'; }).join('') + '</span><span class="mono">Сборка · ' + esc(p.by) + '</span><h1>' + esc(p.name) + '</h1><p>' + esc(p.desc) + '</p></div><div class="wlist" style="margin-top:6px">' + rows + '</div><p class="meta" style="margin:14px 20px">Идеи «скоро» подключатся сами, когда появятся в Мастерской.</p>',
-      { fix: '<button class="btn w" data-act="packadd" data-id="' + p.id + '">Добавить сборку</button>' });
+    var avail = p.items.filter(function (k) { return k.indexOf('bsa.') === 0; }), onN = avail.filter(function (k) { return H.status(k).wanted; }).length, soonN = p.items.length - avail.length;
+    return shell('<div class="pkhead" style="--pbg:' + p.bg + '">' + (p.img ? '<img class="pim" src="' + p.img + '" alt="">' : '') + '<span class="psh"></span><span class="ics">' + p.items.map(function (k) { return '<i>' + I(fmtIc(k), 22) + '</i>'; }).join('') + '</span><span class="mono">Сборка · ' + esc(p.by) + '</span><h1>' + esc(p.name) + '</h1><p>' + esc(p.desc) + '</p></div><div class="wlist" style="margin-top:6px">' + rows + '</div><p class="meta" style="margin:14px 20px">Идеи «скоро» подключатся сами, когда появятся в Мастерской.</p>',
+      { fix: (onN < avail.length ? '<button class="btn w" data-act="packadd" data-id="' + p.id + '">Подключить ' + (avail.length - onN) + ' ' + plural(avail.length - onN, 'формат', 'формата', 'форматов') + '</button>' : '<div class="pkdone">' + I('check', 18, 'currentColor', 2.4) + 'Всё доступное уже подключено' + (soonN ? ' · ещё ' + soonN + ' скоро' : '') + '</div>') });
   }
   function pageAuthor() {
     return shell('<div class="pkhead" style="background:linear-gradient(160deg,color-mix(in srgb,var(--lime) 22%,var(--surface)),var(--ground) 92%)"><span class="ics"><i>' + I('plus', 22) + '</i></span><span class="mono">Мастерская · для авторов</span><h1>Стать автором</h1><p>Формат — это данные и логика поверх текста: карты, игры, иллюстрации, планы. Текст Писания формат не меняет.</p></div>' +
@@ -1214,7 +1216,7 @@
   /* ---------- Страницы ---------- */
   function shell(body, opt) {
     opt = opt || {};
-    return '<div class="screen"><div class="scroll">' + body + '<div class="pad-nav"></div></div><div class="ptop"><button class="glass" data-act="back" aria-label="Назад">' + I('left', 20, 'currentColor', 2) + '</button>' + (opt.right || '') + '</div>' + (opt.fix ? '<div class="fixbtn">' + opt.fix + '</div>' : '') + '</div>';
+    return '<div class="screen"><div class="scroll">' + body + '<div class="pad-nav"></div></div><div class="ptop"><button class="glass" data-act="back" aria-label="Назад">' + I('left', 20, 'currentColor', 2) + '</button><span class="ptt"></span>' + (opt.right || '') + '</div>' + (opt.fix ? '<div class="fixbtn">' + opt.fix + '</div>' : '') + '</div>';
   }
   function titled(t, body) { return shell('<h1 class="ptitle" style="margin-top:110px">' + esc(t) + '</h1>' + body); }
   function renderPage(p) {
@@ -1251,6 +1253,7 @@
     'bsa.research': [['q', 'Вопросы на полях', 'Значок «?» у трудных мест текста'], ['doc', 'Источники', 'Каждый ответ ссылается на Писание и историю'], ['star', 'Коллекции фактов', 'Факты о местах и народах, Искры за открытия']],
     'bsa.game': [['game', 'Игровой режим', 'Решения и их последствия по событиям Евангелия'], ['book', 'Сохранение по главам', 'Можно вернуться к любой главе'], ['book', 'Совет: сначала вся книга', 'Играть можно сразу; лучше после 21 главы Иоанна']]
   };
+  var REV = { _: ['Алина', 'Удобно, что всё рядом с текстом и не уводит из главы.'], 'bsa.illustrations': ['Алина', 'Младший брат сам открыл главу, чтобы посмотреть картинку. Потом дочитал.'], 'bsa.map': ['Олег', 'Наконец понял, где Сихарь и почему путь шёл через Самарию. Карта открывается прямо из стиха.'], 'bsa.dossier': ['Ирина', 'Нажала на имя — и сразу видно, кто это и с кем связан. Для группы очень выручает.'], 'bsa.research': ['Тимур', 'План на 21 день держит в ритме, а вопросы после главы хорошо заходят на встрече.'], 'bsa.game': ['Денис', 'Сначала думал, что это просто карточки, но решения потом догоняют. Захотелось перечитать 18-ю главу.'] };
   function pageFormat(fid) {
     var f = FMT[fid], st = H.status(fid), m = H.man(fid) || {};
     var cover = fid === 'bsa.illustrations' ? split4() : f.thumb ? '<img src="' + f.thumb + '" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">' : '<span style="position:absolute;inset:0;background:linear-gradient(135deg,#2B3A41,#19252A);display:flex;align-items:center;justify-content:center">' + (f.icon === 'owl' ? OWL(120) : I(f.icon, 96, '#F2F6F8', 1.4)) + '</span>';
@@ -1261,7 +1264,7 @@
       '<h2 style="margin:6px 0 0;font:700 17px var(--f)">Что появится в приложении</h2>' + (ADDS[fid] || []).map(function (a) { return '<div class="adds"><span class="i">' + I(a[0], 20, 'var(--ink)', 1.7) + '</span><span class="t"><b>' + a[1] + '</b><span>' + a[2] + '</span></span></div>'; }).join('');
     if (fid === 'bsa.illustrations' && st.enabled) { var b = ill(ui.ch) || {}; body += '<h2 style="margin:6px 0 0;font:700 17px var(--f)">Стиль</h2><div class="radio" style="grid-auto-flow:row;grid-template-columns:1fr 1fr;height:auto">' + (b.styles || []).map(function (s) { return '<button style="height:40px" class="' + (s.id === b.styleId ? 'on' : '') + '" data-act="setstyle" data-id="' + s.id + '">' + esc(s.name) + '</button>'; }).join('') + '</div>'; }
     body += '<div class="sec-h" style="margin:10px 0 0">Отзывы · пример<a href="#" data-act="toast" data-msg="В полной версии: отзывы о форматах.">Все ›</a></div><div style="display:flex;align-items:center;gap:14px"><b style="font:900 40px/1 var(--f)">' + rate + '</b><span style="display:flex;flex-direction:column;gap:4px"><span>' + [1, 1, 1, 1, 1].map(function () { return starIc(15); }).join('') + '</span><span class="meta">Оценки читателей · пример</span></span></div>' +
-      '<div class="review"><b style="font:700 14px var(--f)">Алина ' + [1, 1, 1, 1, 1].map(function () { return starIc(11); }).join('') + '</b><p>Младший брат сам открыл главу, чтобы посмотреть картинку. Потом дочитал.</p></div><div style="height:90px"></div></div>';
+      '<div class="review"><b style="font:700 14px var(--f)">' + esc((REV[fid] || REV._)[0]) + ' ' + [1, 1, 1, 1, 1].map(function () { return starIc(11); }).join('') + '</b><p>' + esc((REV[fid] || REV._)[1]) + '</p></div><div style="height:90px"></div></div>';
     var fix = (st.enabled && LIVE2.some(function (x) { return x[0] === fid; }) ? '<button class="btn w" data-act="fmtlib" data-id="' + fid + '">Открыть</button>' : '') + (fid === 'bsa.keyverses' && st.enabled ? '<button class="btn w" data-act="kvgo">Посмотреть в главе</button>' : '') + (st.wanted ? (fid === 'bsa.game' ? '<button class="btn w" data-act="fmtopen" data-id="bsa.game">Играть</button>' : '') : '<button class="btn w" data-act="fswitch" data-id="' + fid + '">' + (st.installed ? 'Включить' : 'Добавить') + '</button>') + (fid === 'bsa.keyverses' && st.installed ? '<button class="btn w ghost" data-act="fdel" data-id="' + fid + '">' + (delArm === fid ? 'Нажмите ещё раз: удалить' : 'Удалить формат') + '</button>' : '');
     return shell(body, { fix: fix });
   }
@@ -2555,6 +2558,7 @@
       case 'kv': var kvr = t.closest('.v'); if (kvr) t.setAttribute('aria-expanded', kvr.classList.toggle('kvo')); break;
       case 'kvgo': ui.stack = []; goRead(1, 'JHN.1.14'); break;
       case 'fmtlib': ui.stack.push({ id: 'lib', params: { id: id } }); render(); break;
+      case 'soonall': ui.soonAll = true; render(); break;
       case 'ws': closeSheet(true); ui.stack = []; tabBack = jumpBack = null; ui.tab = 'workshop'; ui.wsTab = id; saveUi(); render(); break;
       case 'fswitch': fToggle(id); render(); break;
       case 'fdel': if (delArm === id) { delArm = null; BSA.setInstalled(id, false); toast(FMT[id].name + ': удалено. Вернуть можно в Каталоге'); } else { delArm = id; toast('Нажмите «Удалить» ещё раз'); setTimeout(function () { if (delArm === id) { delArm = null; if (ui.stack.length && ui.stack[ui.stack.length - 1].id === 'format') render(); } }, 4000); } render(); break;
@@ -2628,6 +2632,13 @@
     var id = ENT.entities[d.key] && placeBlock(d.key) ? d.key : 'map:' + d.key; if (isM(id)) MOBJ[d.key] = d.card || { name: d.name || d.key };
     openPlace(id, null, true);
   });
+  // Страницы с обложкой: при прокрутке кнопка «Назад» уходит в непрозрачную шапку с названием страницы
+  app.addEventListener('scroll', function (e) {
+    var sc = e.target; if (!sc.classList || !sc.classList.contains('scroll')) return;
+    var top = sc.parentElement && sc.parentElement.querySelector(':scope > .ptop'); if (!top) return;
+    var h1 = sc.querySelector('h1'), lim = h1 ? h1.offsetTop + h1.offsetHeight - 56 : 220, on = sc.scrollTop > lim;
+    if (on !== top.classList.contains('solid')) { top.classList.toggle('solid', on); var t = top.querySelector('.ptt'); if (t && h1) t.textContent = h1.textContent; }
+  }, true);
   // Горизонтальные ленты (сборки, чипы, стол в игре и др.): мышью — перетаскиванием, колесом — вбок.
   // Пальцем они листаются сами. Карусель главной (.htr) и карта игры (#spcard) ведут свои жесты.
   (function () {

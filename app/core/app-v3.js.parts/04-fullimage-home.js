@@ -33,11 +33,12 @@
   function fold() { return '<i class="fold"><b></b><b></b><b></b><b></b></i>'; }
   function launcher() {
     var ed = ui.hedit, edMsg = ' data-act="toast" data-msg="В полной версии: перетаскивание и удаление плиток."', t = LIVE2.map(function (x) {
-      return '<button class="ap' + (H.status(x[0]).enabled ? '' : ' off') + '"' + (ed ? edMsg : ' data-act="fmtlib" data-id="' + x[0] + '"') + '><i>' + I(x[1], 23) + '</i><span>' + x[2] + '</span></button>';
+      return '<button class="ap' + (H.status(x[0]).enabled ? '' : ' off') + '"' + (ed ? edMsg : ' data-act="fmtlib" data-id="' + x[0] + '"') + '><i class="th">' + (FMT[x[0]] ? fthumb(x[0]) : I(x[1], 23)) + '</i><span>' + x[2] + '</span></button>';
     });
-    t.push('<button class="ap"' + (ed ? edMsg : ' data-act="fmtlib" data-id="bsa.game"') + '>' + fold() + '<span>Игры</span></button>');
+    t.push('<button class="ap"' + (ed ? edMsg : ' data-act="fmtlib" data-id="bsa.game"') + '><i class="th"><img src="formats/game/assets/cover.webp" alt="" style="object-position:50% 18%"></i><span>Игры</span></button>');
     t.push('<span class="lsep">Скоро в Мастерской</span>');
-    SOON2.forEach(function (x) { t.push('<button class="ap soon" data-act="toast" data-msg="' + esc(soonMsg(x[1])) + '"><i>' + I(x[0], 23) + '</i><span>' + x[1] + '</span></button>'); });
+    SOON2.forEach(function (x, i) { if (i >= 4 && !ui.soonAll) return; t.push('<button class="ap soon" data-act="toast" data-msg="' + esc(soonMsg(x[1])) + '"><i>' + I(x[0], 23) + '</i><span>' + x[1] + '</span></button>'); });
+    if (!ui.soonAll && SOON2.length > 4) t.push('<button class="ap more" data-act="soonall"><i>+' + (SOON2.length - 4) + '</i><span>Ещё идеи</span></button>');
     var live = LIVE2.length + (H.status('bsa.keyverses').installed ? 1 : 0), all = LIVE2.length + SOON2.length + 1;  // игра считается отдельно (открывается после книги)
     return '<section class="flow3' + (ed ? ' edit' : '') + '" aria-label="Форматы"><button class="hplus" data-act="ws" data-id="shop" aria-label="Мастерская: добавить формат">' + I('plus', 22, 'currentColor', 2.6) + '</button><div class="bh"><b>Мои форматы</b><button data-act="hedit">' + (ed ? 'Готово' : 'Изменить') + '</button></div><div class="grid">' + t.join('') + '</div></section>';
   }
