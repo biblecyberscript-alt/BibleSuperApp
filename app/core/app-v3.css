@@ -1227,6 +1227,10 @@ mark.ask.g{background:rgba(184,224,38,.16)}
 @media (prefers-reduced-motion:reduce){.gbub,.gchip{transition:none}}
 .toast.shint{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 96px)}
 
+/* Подсказки поиска: «Недавние» и «Попробуйте» — чипы */
+.sqex{display:flex;flex-wrap:wrap;gap:8px;padding:2px 18px 8px}
+.sqex button{height:36px;padding:0 14px;border-radius:18px;background:var(--surface);border:1px solid var(--line);color:var(--ink);font:500 14px var(--f);white-space:nowrap}
+.sqex button:active{transform:scale(.97)}
 /* ---------- «Слон в претории» v6 — свой полный экран (холст RcoRm5bm57eBCQTNFcVovm, game-ui-handover-v6.md) ---------- */
 .sp{--cn:#F4E6C6;--pp:#F1E9DC;--dk:#2A221C;--ink2:#EFE6D8;z-index:5;color:var(--ink2);background:radial-gradient(ellipse 70% 45% at 50% 30%,rgba(255,190,110,.12),rgba(255,190,110,0) 70%),radial-gradient(ellipse 120% 80% at 50% 20%,#3A2F28 0%,#241C17 60%,#17110D 100%);overflow:hidden;user-select:none;-webkit-user-select:none}
 .sp.heavy{background:radial-gradient(ellipse 70% 45% at 50% 30%,rgba(200,60,40,.16),rgba(200,60,40,0) 70%),radial-gradient(ellipse 120% 80% at 50% 20%,#3A2622 0%,#24170F 60%,#170D0A 100%)}
@@ -2045,3 +2049,13 @@ section.flow3{padding-bottom:12px}
 .home-wow .bn.typo .pic::before{color:rgba(197,244,91,.13)}
 .home-wow .bn.typo .pic{background:radial-gradient(ellipse 80% 70% at 70% 20%,#2F5650 0%,#17272E 45%,#0D171B 100%)}
 @media (max-height:800px){.home-wow .hpromise{display:none}}
+/* ---------- Мастерская: палитра Midnight Olive как на Главной (вкладка, страница формата, страница сборки) ---------- */
+.screen:is(:has(>.scroll>.wsearch),:has(.fcov),:has(.pkhead)){--ground:#0D171B;--ground-top:#17272E;--surface:#17272E;--surface-2:#23383F;--ink:#F6F8F7;--text:#E3EAEC;--meta:#A6B6C0;--muted:#A6B6C0;--lime:#C5F45B;--hair:rgba(255,255,255,.07);background:var(--ground)}
+.app[data-theme=light] .screen:is(:has(>.scroll>.wsearch),:has(.fcov),:has(.pkhead)){--ground:#F4F6F3;--ground-top:#FFFFFF;--surface:#FFFFFF;--surface-2:#E7EDEB;--ink:#142126;--text:#142126;--meta:#50616A;--muted:#50616A;--lime:#B8E026;--hair:rgba(20,33,38,.08)}
+.screen:is(:has(>.scroll>.wsearch),:has(.fcov),:has(.pkhead)) .scroll{background:var(--ground)}
+.screen:is(:has(>.scroll>.wsearch),:has(.fcov),:has(.pkhead)) :is(.ap i.th,.frow .thumb),.app[data-theme=light] .screen:is(:has(>.scroll>.wsearch),:has(.fcov),:has(.pkhead)) :is(.ap i.th,.frow .thumb){background:var(--surface-2)}
+.screen:is(:has(>.scroll>.wsearch),:has(.fcov),:has(.pkhead)) .ptop.solid{background:var(--ground)}
+.screen:is(:has(>.scroll>.wsearch),:has(.fcov),:has(.pkhead)) .ptop.solid .glass{background:var(--surface);border-color:var(--hair)}
+.screen:is(:has(>.scroll>.wsearch),:has(.fcov),:has(.pkhead)) .fixbtn{background:linear-gradient(180deg,color-mix(in srgb,var(--ground) 0%,transparent) 0,var(--ground) 50%)}
+.screen:has(.pkhead) .pkhead .psh{background:linear-gradient(180deg,rgba(13,23,27,.25) 0%,color-mix(in srgb,var(--pbg) 70%,#0D171B) 70%,var(--ground) 100%)}
+.app[data-theme=light] .screen:has(.pkhead) .pkhead .psh{background:linear-gradient(180deg,rgba(13,23,27,.25) 0%,color-mix(in srgb,var(--pbg) 70%,#0D171B) 62%,color-mix(in srgb,var(--pbg) 70%,#0D171B) 86%,var(--ground) 100%)}

@@ -429,3 +429,13 @@ section.flow3{padding-bottom:12px}
 .home-wow .bn.typo .pic::before{color:rgba(197,244,91,.13)}
 .home-wow .bn.typo .pic{background:radial-gradient(ellipse 80% 70% at 70% 20%,#2F5650 0%,#17272E 45%,#0D171B 100%)}
 @media (max-height:800px){.home-wow .hpromise{display:none}}
+/* ---------- Мастерская: палитра Midnight Olive как на Главной (вкладка, страница формата, страница сборки) ---------- */
+.screen:is(:has(>.scroll>.wsearch),:has(.fcov),:has(.pkhead)){--ground:#0D171B;--ground-top:#17272E;--surface:#17272E;--surface-2:#23383F;--ink:#F6F8F7;--text:#E3EAEC;--meta:#A6B6C0;--muted:#A6B6C0;--lime:#C5F45B;--hair:rgba(255,255,255,.07);background:var(--ground)}
+.app[data-theme=light] .screen:is(:has(>.scroll>.wsearch),:has(.fcov),:has(.pkhead)){--ground:#F4F6F3;--ground-top:#FFFFFF;--surface:#FFFFFF;--surface-2:#E7EDEB;--ink:#142126;--text:#142126;--meta:#50616A;--muted:#50616A;--lime:#B8E026;--hair:rgba(20,33,38,.08)}
+.screen:is(:has(>.scroll>.wsearch),:has(.fcov),:has(.pkhead)) .scroll{background:var(--ground)}
+.screen:is(:has(>.scroll>.wsearch),:has(.fcov),:has(.pkhead)) :is(.ap i.th,.frow .thumb),.app[data-theme=light] .screen:is(:has(>.scroll>.wsearch),:has(.fcov),:has(.pkhead)) :is(.ap i.th,.frow .thumb){background:var(--surface-2)}
+.screen:is(:has(>.scroll>.wsearch),:has(.fcov),:has(.pkhead)) .ptop.solid{background:var(--ground)}
+.screen:is(:has(>.scroll>.wsearch),:has(.fcov),:has(.pkhead)) .ptop.solid .glass{background:var(--surface);border-color:var(--hair)}
+.screen:is(:has(>.scroll>.wsearch),:has(.fcov),:has(.pkhead)) .fixbtn{background:linear-gradient(180deg,color-mix(in srgb,var(--ground) 0%,transparent) 0,var(--ground) 50%)}
+.screen:has(.pkhead) .pkhead .psh{background:linear-gradient(180deg,rgba(13,23,27,.25) 0%,color-mix(in srgb,var(--pbg) 70%,#0D171B) 70%,var(--ground) 100%)}
+.app[data-theme=light] .screen:has(.pkhead) .pkhead .psh{background:linear-gradient(180deg,rgba(13,23,27,.25) 0%,color-mix(in srgb,var(--pbg) 70%,#0D171B) 62%,color-mix(in srgb,var(--pbg) 70%,#0D171B) 86%,var(--ground) 100%)}
