@@ -254,7 +254,7 @@
 .sp-fin button{padding:8px 14px;border-radius:18px;font:700 13px var(--f)}
 .sp-fin .sec{background:none;border:1.5px solid rgba(205,191,168,.45);color:#E7DCCB}
 .sp-fin .pri{background:var(--cn);color:#19252A;border:0}
-@media (max-height:700px){.sp-cw .hint.b{display:none}.spc .pl .r{font-size:16px;line-height:18px}.sp-fin{bottom:-40px}}
+@media (max-height:700px){.sp-cw .hint.b:not(.sw1){display:none}.spc .pl .r{font-size:16px;line-height:18px}.sp-fin{bottom:-40px}}
 .spc.deck .tag{background:none;padding:0;border-radius:0;box-shadow:none;font-size:72px;white-space:nowrap}
 /* правки Самуила 2026-12-04: появление карты из колоды с переворотом, ответ заливкой внутри карты, кошелёк изнутри */
 .sp-cw{perspective:900px}

@@ -76,18 +76,16 @@ check('Зависимости, приостановка и возобновле�
   assert.equal(b.status(needs).enabled, false);
 });
 
-check('21 отдельная глава, баннер с замком и путь по книге', () => {
+check('21 отдельная глава, игра без замка и путь по книге', () => {
   const b = boot(), read = [];
   b.on('chapter:read', row => read.push(row.chapterId));
   assert.equal(b.progress.markRead('JHN.22'), false);
   for (let i = 1; i < 21; i++) assert.equal(b.progress.markRead('JHN.' + i), true);
   assert.equal(b.progress.markRead('JHN.20'), false);
   assert.equal(read.length, 20);
-  assert.equal(b.status(game).blockedBy[0].type, 'progress');
-  assert.deepEqual(zone(b, 'home.banners')[0].locked.progress, {read: 20, total: 21});
-  assert.equal(page(b, 'game'), undefined);
+  // С 2026-12-12 игра открыта сразу: прогресс чтения — только совет, не замок.
   b.demo.enableAll();
-  assert.equal(b.status(game).enabled, false);
+  assert.equal(b.status(game).enabled, true);
   let s = b.progress.summary('JHN', 'JHN.20');
   assert.equal(s.journey[19].state, 'current');
   assert.equal(s.journey[20].state, 'open');
@@ -220,13 +218,13 @@ check('Стили, обложка и библиотека иллюстраций
 
 check('Заместитель Пилата: экран, действия и сохранение по главам', () => {
   const store = memory(), b = boot(store);
-  assert.equal(b.command(game, 'act', {chapterId, action: {t: 'tap'}}), false);
   b.demo.readAll();
   let section = page(b, 'game', {chapterId}).sections[0];
-  assert.deepEqual(section.scales.map(m => m.label), ['Начальство', 'Казна', 'Порядок', 'Общины']);
+  assert.deepEqual(section.scales.map(m => m.label), ['Пилат', 'Казна', 'Порядок', 'Общины']);
   assert.equal(section.screen.kind, 'doc');
   assert.equal(b.command(game, 'act', {chapterId, action: {t: 'ledger', checked: []}}), false);
   assert.equal(b.command(game, 'act', {chapterId, action: {t: 'tap'}}), true);
+  assert.equal(b.command(game, 'act', {chapterId, action: {t: 'tap'}}), true); // два экрана вступления
   section = page(b, 'game', {chapterId}).sections[0];
   assert.equal(section.screen.kind, 'card');
   assert.ok(section.screen.who.portrait);
@@ -254,7 +252,7 @@ check('Пустой справочник, недоступное хранили�
   assert.equal(b.zone('chapter.header', {chapterId}).length, 0);
   b.demo.preset('full');
   assert.equal(b.status(research).enabled, true);
-  assert.equal(b.status(game).enabled, false);
+  assert.equal(b.status(game).enabled, true); // игра без замка
   const store = memory();
   store.setItem(key, '{');
   const persisted = boot(store);

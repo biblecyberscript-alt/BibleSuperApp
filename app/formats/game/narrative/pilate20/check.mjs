@@ -56,7 +56,7 @@ function verify() {
     F01: 'F02', F02: 'F03', F03: 'R01', R02_PUNISH: 'F05', R02_FORGIVE: 'F05',
   };
   const expectedFamilyTiming = {
-    F01: [7, 12], F02: [7, 12], F03: [3, 7], F04: [0, 0], F05: [0, 0],
+    F01: [6, 9], F02: [3, 5], F03: [3, 7], F04: [0, 0], F05: [0, 0],
     R01: [2, 10], R02_PUNISH: [4, 8], R02_FORGIVE: [4, 8],
   };
   const keys = ['pilate', 'treasury', 'order', 'communities'];
@@ -119,7 +119,7 @@ function verify() {
     }
   }
   same(campaign.nodes.find(node => node.id === 'R01')?.choices.map(choice => choice.other_cards), [[5, 10], [2, 5]], 'Задержки двух маршрутов R01');
-  same(campaign.nodes.find(node => node.id === 'F01')?.trigger, { type: 'after_opening', other_cards: [5, 8] }, 'Условие F01');
+  same(campaign.nodes.find(node => node.id === 'F01')?.trigger, { type: 'after_opening', other_cards: [2, 2] }, 'Условие F01');
   same(campaign.nodes.find(node => node.id === 'F04')?.trigger, {
     type: 'once_after_flags', flags: ['family_rome_plan_known', 'demoted'], ordinary_cards: [2, 5],
   }, 'Условие F04');

@@ -67,7 +67,9 @@ function chooseDemotion(stats, firstAxis, random, force) {
   const candidates = axes.filter((_, i) => distances[i] === minimum);
   const key = candidates.includes(firstAxis) ? firstAxis : choose(random, candidates);
   const edge = stats[key] === 50 ? choose(random, [0, 100]) : stats[key] < 50 ? 0 : 100;
-  return { type: minimum === 0 ? 'edge' : 'fallback', key, edge, value: stats[key], text: campaign.demotion_orders[key][edge] };
+  // Шкалы удержаны — это не провал: префект переводит героя к воротам особым поручением.
+  if (minimum > 0) return { type: 'transfer', key, edge, value: stats[key], text: campaign.transfer_order };
+  return { type: 'edge', key, edge, value: stats[key], text: campaign.demotion_orders[key][edge] };
 }
 
 function chooseStyle(style, node, random) {
@@ -110,6 +112,9 @@ export function* play(seed) {
   let moneyEntries = [];
   let beforeF05 = false;
   const f04 = nodes.get('F04');
+  const opening = (campaign.opening ?? []).slice();
+  const openingSet = new Set(opening);
+  let openingStep = 0;
   const event = frame => {
     outcomes.screens++;
     return { ...frame, screen: outcomes.screens, month, day };
@@ -138,6 +143,7 @@ export function* play(seed) {
     if (unseen.size !== 0) throw new Error('Понижение до показа всех 15 завязок');
     role = gates;
     flags.demoted = true;
+    if (reason.type === 'transfer') flags.transferred = true;
     if (flags.lucius_post === 'chief') flags.lucius_gate_section = 'other_section';
     for (const [id, ticket] of queue) {
       if (ticket.node.required_role === deputy) {
@@ -173,6 +179,18 @@ export function* play(seed) {
     if (timed.length) {
       const nearest = Math.min(...timed.map(item => item.remaining));
       return choose(deckRandom, timed.filter(item => item.remaining === nearest)).ticket;
+    }
+    // Первая партия начинается с выстроенного ряда историй; каждое третье место — последствие уже принятого решения.
+    while (opening.length && seen.has(opening[0])) opening.shift();
+    if (opening.length && !mustOpen) {
+      openingStep++;
+      const follow = eligible.filter(({ ticket }) => !ticket.node.start && /^P/.test(ticket.node.id));
+      if (openingStep % 3 === 0 && follow.length) {
+        const soonest = Math.min(...follow.map(item => item.remaining));
+        return follow.find(item => item.remaining === soonest).ticket;
+      }
+      const scripted = eligible.find(({ ticket }) => ticket.node.id === opening[0]);
+      if (scripted) return scripted.ticket;
     }
     if (mustOpen) {
       return choose(deckRandom, eligible.filter(({ ticket }) => unseen.has(ticket.node.id)))?.ticket;
@@ -228,7 +246,9 @@ export function* play(seed) {
       }
     }
     if (choice.next) {
-      const range = choice.other_cards ?? [node.min_other_cards_before_next, node.max_other_cards_before_next];
+      // Истории первого ряда отвечают быстро: игрок сразу видит, что мир помнит его решения.
+      const range = choice.other_cards ?? (node.start && openingSet.has(node.id) ? [3, 5]
+        : [node.min_other_cards_before_next, node.max_other_cards_before_next]);
       enqueue(choice.next, range, {
         daysAfter: choice.other_cards && node.urgent ? 0 : node.min_days_before_next,
         sameWatch: node.same_watch,
@@ -254,13 +274,13 @@ export function* play(seed) {
       text: waitingInWatch
         ? 'Стража у ворот продолжает дежурство.'
         : 'Дежурство окончено. Следующие вести принесут вестовые.',
-      note: 'В полной версии здесь — стража, приказы и поручения.',
+      note: null,
     });
     advanceDay();
   }
 
   function* settle(startRole) {
-    const salary = campaign.salary[startRole];
+    const salary = startRole === gates && flags.transferred ? campaign.salary.gate_special : campaign.salary[startRole];
     const remittances = campaign.remittances.map(item => ({
       ...item,
       amount: item.amount + (item.surcharge ? choose(marketRandom, item.surcharge) : 0),
@@ -290,7 +310,7 @@ export function* play(seed) {
 
   openingTickets(queue, deputy);
   enqueue('F01', nodes.get('F01').trigger.other_cards);
-  yield event({ kind: 'intro', text: 'В Кесарии вы вступаете в должность заместителя префекта. Сегодня к вам придут первые просители.' });
+  yield event({ kind: 'intro', text: 'Пилат доверил вам дела Кесарии. Пока вы сидите за этим столом, ваше слово имеет силу его слова. Первый проситель уже ждёт.' });
   for (month = 1; month <= monthCount; month++) {
     monthCards = 0;
     day = (month - 1) * days + 1;
@@ -327,7 +347,7 @@ export function* play(seed) {
       throw new Error(`Неполная ветка ворот ${story.id}`);
     }
   }
-  yield event({ kind: 'final', wallet, target: campaign.rome.target, paused: outcomes.paused.length, skippedPhysician: Boolean(flags.skipped_physician) });
+  yield event({ kind: 'final', wallet, target: campaign.rome.target, paused: outcomes.paused.length, skippedPhysician: Boolean(flags.skipped_physician), skippedFuel: Boolean(flags.skipped_fuel) });
   return { ...outcomes, seen, flags, wallet };
 }
 
@@ -406,8 +426,9 @@ export function finalText(frame) {
   const purse = frame.wallet >= frame.target
     ? `В кошельке ${frame.wallet} ${coins} — на дорогу Ливии в Рим (${frame.target}) хватает.`
     : `В кошельке ${frame.wallet} из ${frame.target} динариев. На дорогу Ливии в Рим ещё предстоит накопить.`;
-  const health = frame.skippedPhysician ? ' Ливии хуже: не каждый месяц удавалось послать к лекарю.' : '';
-  return `Смена у ворот окончена. ${purse}${health}`;
+  const health = frame.skippedPhysician ? ' Ливии хуже: не каждый месяц удавалось послать к лекарю.'
+    : frame.skippedFuel ? ' Дома всю зиму берегли дрова и масло, и Ливия часто мёрзла.' : '';
+  return `${purse}${health}`;
 }
 
 async function interactive(seed) {
