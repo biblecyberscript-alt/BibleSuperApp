@@ -114,7 +114,7 @@ STEPS = {
  'tour_map': ON + "BSA_UI.runStep(9);" + W.format(500),
  'light': ON +"BSA_UI.ui.theme='light'; BSA_UI.goRead(4);" + W.format(300) + "document.getElementById('rscroll').scrollTop=700;" + W.format(300),
  'k2_home_light': ON + "BSA_UI.ui.theme='light'; BSA_UI.ui.tab='home'; BSA_UI.render();",
- 'k2_home_edit': ON + "BSA_UI.ui.tab='home'; BSA_UI.render(); document.querySelector('[data-act=hedit]').click();" + W.format(300) + "document.getElementById('hscroll').scrollTop=400;" + W.format(300),
+ 'k2_home_edit': ON + "BSA_UI.ui.tab='home'; BSA_UI.render(); " + W.format(300) + "document.getElementById('hscroll').scrollTop=400;" + W.format(300),
  'k2_home_b2': ON + "BSA_UI.ui.tab='home'; BSA_UI.render(); var t=document.getElementById('htr'); t.scrollLeft=t.firstChild.offsetWidth+8;" + W.format(500),
  'k2_games': ON + "BSA_UI.ui.tab='home'; BSA_UI.render(); document.querySelector('[data-act=fmtlib][data-id=\"bsa.game\"]').click();" + W.format(500),
  'k2_layers': rd(4, "document.querySelector('[data-act=layers]').click();" + W.format(500)),
