@@ -91,7 +91,7 @@
   const isLetter = n => n.story_id === 'F';
   const SEVERUS = { key: 'Север', name: 'Север', role: 'советник префекта', label: 'Север, советник префекта', portrait: A + 'severus.webp', tone: 'boss' };
   const STORY = Object.fromEntries(campaign.stories.map(s => [s.id, s.title]));
-  const VERSION = 3; // версия сценария: старый журнал ходов к новой очереди карточек не подходит
+  const VERSION = 4; // версия сценария: старый журнал ходов к новой очереди карточек не подходит
   // Итог службы: по одному последствию из трёх разных областей — человек, город, личный выбор.
   function consequences(F, seed) {
     const person = [], city = [], self = [];
@@ -105,20 +105,22 @@
       : F.grove_compensation === 'denied' ? 'Оливы Матфия срубили, и он не получил ни монеты.'
       : 'Вы разрешили провести дорогу через рощу Матфия. Вопрос о возмещении остался вашему преемнику.');
     else if (F.grove_road) person.push('Роща Матфия уцелела. Его отец сажал эти оливы.');
-    if (F.dor_land === 'ceded') person.push('Несколько семей у Дора отдали свою землю Симону за долги.');
-    else if (F.dor_land === 'abandoned') person.push('Чтобы заплатить сбор, в селении у Дора продали почти всё зерно. Несколько семей ушли искать работу в Кесарии.');
-    else if (F.dor_tax === 'relief') person.push('Селение Елиазара у Дора посеяло своё последнее зерно.');
-    else if (F.dor_tax === 'deferred') person.push('Селение Елиазара сохранило землю и отдаёт сбор после урожая.');
-    if (F.water_source === 'private_paid') city.push('Воду в южном квартале продаёт Тимон, по монете за кувшин.');
+    if (F.dor_land === 'ceded') person.push('Несколько семей у Дора пашут теперь свою бывшую землю на Симона.');
+    else if (F.dor_land === 'abandoned') person.push('Две семьи из селения у Дора пришли в Кесарию искать работу. В этом году им нечего было сеять.');
+    else if (F.dor_tax === 'relief') person.push('Семена селения Елиазара дожидаются весны. Его сын уже размечает поле.');
+    else if (F.dor_tax === 'deferred') person.push('Селение Елиазара сохранило землю и отдаст сбор после жатвы.');
+    if (F.water_source === 'private_paid') city.push('Воду в южном квартале продаёт Тимон. Он берёт плату за каждый кувшин.');
     else if (F.water_source === 'public_purchase') city.push('Город выкупил источник, и вода в южном квартале снова бесплатна.');
     else if (F.water_source === 'none') city.push('Дети южного квартала всё так же носят воду через весь город.');
-    else if (F.water_source) city.push('Дети южного квартала теперь ходят за водой к новой цистерне, а не через весь город.');
+    else if (F.water_source === 'cistern') city.push('Старую цистерну восстановили. Дети южного квартала ходят за водой к ней, а не через весь город.');
+    else if (F.water_source) city.push('В южный квартал провели воду. Дети больше не ходят с кувшинами через весь город.');
     if (F.west_pier === 'reinforced') city.push('Западный причал укрепили, и большие корабли вернулись в гавань.');
     else if (F.west_pier === 'closed') city.push('Западный причал всё ещё закрыт.');
     if (F.statue_rivals === 'public_works') city.push('Богатые семьи Кесарии соревнуются теперь не в статуях, а в колодцах.');
     if (F.statue_square === 'crowded') city.push('На площади пять статуй Тиберия. Горожане назначают встречи у самой высокой.');
     if (F.mission_m_road === 'ok') city.push('Зерно на дороге к Дору больше не пропадает.');
     if (F.mission_m_harbour === 'ok') city.push('В гавани больше не разгружают пурпур по ночам.');
+    if (F.mission_m_seals === 'ok') city.push('Фабий узнал руку резчика, который подделывал печати на складских приказах.');
     if (F.malch_ring === true) self.push('Перстень Зенона всё ещё у вас. Зенон рассказывает купцам, что вы его приняли.');
     else if (F.malch_case === 'records_restored') self.push('Вы не взяли перстень Зенона и вскрыли подкуп в собственной канцелярии.');
     else if (F.malch_expects_favor) self.push('Перстень Зенона вы вернули при свидетелях.');
@@ -126,7 +128,7 @@
     if (F.courier_forgiven === true) self.push('Вы простили Феликса, и он по-прежнему возит ваши письма домой.');
     else if (F.courier_forgiven === false) self.push('Дело Феликса вы передали старшему. Письма домой теперь возит другой гонец.');
     const pick = (list, k) => list.length ? list[(seed + k) % list.length] : null;
-    return [pick(person, 0), pick(city, 1), self[0] && /^Перстень/.test(self[0]) ? self[0] : pick(self, 2)].filter(Boolean);
+    return [['Люди', pick(person, 0)], ['Город', pick(city, 1)], ['Ваш выбор', self[0] && /^Перстень/.test(self[0]) ? self[0] : pick(self, 2)]].filter(x => x[1]);
   }
   const same = n => n.choices[0].label === n.choices[1].label;
   function who(n) {
@@ -149,9 +151,38 @@
   // Переклички между историями: прежние решения слышны в новых сценах.
   function echo(n, text, F) {
     if (n.id === 'G04_B' && F.order_languages === 'multilingual_policy') return text + ' Объявим по-гречески и по-арамейски, как вы завели в претории?';
-    if (n.id === 'P11_A' && F.statue_rivals === 'public_works') return text + ' Семьи, что строят колодцы вместо статуй, обещали помочь камнем.';
+    if ((n.id === 'P11_A' || n.id === 'P11_B' || n.id === 'P11_C') && F.statue_rivals === 'public_works') return text + ' Семьи, что строят колодцы вместо статуй, обещали прислать камень.';
+    if (n.id === 'P07_A' && F.play === 'staff_performance') return 'Помните комедию про чиновника, который берёт деньги за воздух? Я после неё кое-что проверил. ' + text;
+    if (n.id === 'G02_C' && F.mission_m_seals === 'ok') return text + ' Фабий просил показать ему этот оттиск: такую же зарубку он видел на складском приказе в прошлом месяце.';
+    else if (n.id === 'G02_C' && F.nathan === 'safe') return text + ' Писец Нафан, которого вы не выдали Антипе, вызвался помочь сверить почерк.';
     return text;
   }
+  // Что досье помнит о решении: человеческой фразой, а не подписью кнопки.
+  const MEMORY = {
+    P10_A: ['Вы потребовали с селения у Дора сбор сразу.', 'Вы простили селению у Дора сбор за этот год.'],
+    P10_C: ['Вы не отдали землю селения Симону.', 'Вы позволили Симону забрать землю селения за долги.'],
+    P10_G: ['Вы не дали селению отсрочки.', 'Вы позволили селению заплатить после жатвы.'],
+    P01_A: ['Вы не отдали Деметрию все поставки зерна.', 'Вы отдали Деметрию все поставки зерна гарнизону.'],
+    P03_A: ['Вы не отдали красильщику участок у берега.', 'Вы отдали красильщику участок у берега.'],
+    P04_A: ['Вы запретили комедию Филона.', 'Вы разрешили комедию Филона.'],
+    P05_A: ['Вы не освободили работников от работы в субботу.', 'Вы освободили работников от работы в субботу.'],
+    P06_A: ['Вы велели искать другую дорогу, роща Матфия уцелела.', 'Вы велели рубить рощу Матфия ради дороги.'],
+    P06_B: ['Вы отказались заплатить Матфию за срубленные оливы.', 'Вы заплатили Матфию за его оливы.'],
+    P08_A: ['Вы не назначили Луция начальником ворот по просьбе отца.', 'Вы назначили Луция начальником ворот по просьбе отца.'],
+    P08_C: ['Вы не взяли Луция в стражу.', 'Вы приняли Луция простым стражником.'],
+    P09_A: ['Вы не дали серебра на новую статую Тиберия.', 'Вы доплатили за новую статую Тиберия.'],
+    P11_A: ['Вы не дали серебра на воду для южного квартала.', 'Вы дали серебро на воду для южного квартала.'],
+    P11_C: ['Вы не позволили Тимону продавать воду.', 'Вы позволили Тимону продавать воду за плату.'],
+    P12_A: ['Вы не выдали писца Нафана людям Антипы.', 'Вы согласились выдать писца Нафана Антипе.'],
+    P12_B: ['Вы выдали Нафана, не читая его записей.', 'Вы прочли записи Нафана.'],
+    P13_A: ['Вы отказались от перстня Зенона.', 'Вы приняли золотой перстень Зенона.'],
+    P13_D: ['Вы оставили перстень Зенона себе.', 'Вы вернули перстень Зенону при свидетелях.'],
+    P15_A: ['Вы оставили купцам их ослов.', 'Вы велели забрать ослов за долги.'],
+    G01_A: ['Вы не выпустили повитуху Рахиль ночью.', 'Вы выпустили повитуху Рахиль к роженице.'],
+    G03_A: ['Вы задержали Клеона у ворот.', 'Вы выпустили Клеона из города.'],
+    G03_C: ['Вы передали дело Клеона старшему.', 'Вы оставили Клеона под защитой стражи.'],
+    G04_A: ['Похоронная процессия ждала в общей очереди.', 'Вы пропустили похоронную процессию первой.'],
+    G05_A: ['Вы не остановили проход ради гуся Марты.', 'Вы остановили проход, чтобы спасти гуся Марты.'] };
   const REPLY = {
     wife: { letter: 'Я расспрошу лекарей и купцов, которые ходят в Рим. Ты только пиши мне правду о том, как она себя чувствует. Даже если тебе страшно писать.', answer: 'Спасибо, что позволил мне не притворяться храброй. Сегодня я впервые за долгое время хорошо спала.' },
     daughter: { letter: 'Ливия, я помню. Ты просила привезти тебе раковину, в которой слышно море. Я уже нашёл одну. Она лежит на моём столе.', answer: 'Ливия просила прочитать твоё письмо ещё раз. Потом ещё раз. Теперь она уверена, что в Кесарии море помещается в ладони.' } };
@@ -166,13 +197,10 @@
     if (f.kind === 'order') { const m = MTEXT[f.mission]; return { kind: 'order', input: 'order', id: f.mission, title: m.title, stars: m.stars, slots: 1, noDefer: true, text: m.text, mission: f.mission }; }
     if (f.kind === 'report') { const m = MTEXT[f.mission], say = f.ok ? m.ok : m.fail;
       return tap({ kind: 'doc', id: 'report_' + f.mission, tone: 'report', result: f.ok ? 'full' : 'fail', team: [f.agent],
-        lines: [{ by: f.agent, text: say[0] }].concat(f.helper && m.helper ? [{ by: null, text: m.helper }] : [], [{ by: null, text: say[1] }, { by: null, text: f.agent + (f.ok ? ' повышен в звании.' : ' понижен в звании.') }]) }); }
+        lines: [{ by: f.agent, text: say[0] }].concat((f.helper || []).filter(h => m.helpers && m.helpers[h]).map(h => ({ by: null, text: m.helpers[h] })), [{ by: null, text: say[1] }, { by: null, text: f.agent + (f.ok ? (f.rankChanged ? ' повышен в звании.' : ' получил награду.') : (f.rankChanged ? ' понижен в звании.' : ' получил взыскание.')) }]) }); }
     if (f.kind === 'card') {
       const n = f.node;
-      if (isLetter(n)) {
-        const pre = n.id === 'F03' && st && st.reply ? [REPLY[st.reply].answer] : [];
-        return tap({ kind: 'letter', id: n.id, hand: 'family', from: 'Письмо от жены', lines: pre.concat([dot(f.text)]) });
-      }
+      if (isLetter(n)) return letterScreen(f, st);
       if (same(n)) return tap({ kind: 'doc', id: n.id, who: who(n), lines: [{ by: null, text: dot(f.text) }], left: { label: n.choices[0].label, hint: [], money: 0 }, right: { label: n.choices[1].label, hint: [], money: 0 } });
       return { kind: 'card', input: 'swipe', id: n.id, cont: false, who: who(n), text: dot(echo(n, f.text, F)), ask: null, quote: null, left: side(n.choices[0], n.labels && n.labels[0]), right: side(n.choices[1], n.labels && n.labels[1]), tone: null, prop: null };
     }
@@ -181,15 +209,25 @@
       return { kind: 'ledger', input: 'ledger', id: 'ledger' + f.month, home: f.month, family: true, start: f.openingWallet, salary: f.salary,
         shiftMoney: f.moneyEntries.map(m => ({ label: m.label, amount: m.delta })), short: 0,
         rent: req.length ? { label: 'Семье на жильё и хлеб', due: req.reduce((a, r) => a + r.amount, 0), paid: 0, debt: 0 } : null,
-        items: opt.map(r => ({ id: r.key, label: r.label, amount: r.amount, min: r.amount - (r.saving || 0), missed: r.missed[0] })), budget: f.extraBudget, purse: f.wallet,
+        items: opt.map(r => { const prev = (f.live && f.live.flags['short_' + r.key]) || 0; return { id: r.key, label: r.label, amount: r.amount, min: r.amount - (r.saving || 0), prev, missed: r.missed[Math.min(prev, r.missed.length - 1)] }; }), budget: f.extraBudget, purse: f.wallet,
         rome: f.romeKnown ? { label: campaign.rome.label, target: campaign.rome.target, left: Math.max(0, campaign.months.count - f.month) } : null };
     }
     if (f.kind === 'final') return { kind: 'finale', input: 'finale', id: 'final', title: 'Конец первой части', lines: ['Заместитель Пилата',
       'У Иоанна есть рассказ об отце, который пришёл к Иисусу просить за своего умирающего сына.',
       'О слуге сотника рассказывают Матфей (8:5–13) и Лука (7:1–10). Пилат и Иисус встретятся в главах 18 и 19 Евангелия от Иоанна.'],
       deck: { tag: 'Ч. II', plate: 'Часть II — в полной версии' }, ending: 'gate',
-      gestures: { left: { label: 'Заново', action: 'restart' }, right: { label: 'Прочитать историю отца · Ин 4:46–54', action: 'read', ref: 'JHN.4.46' }, tap: { label: 'Досье', action: 'open_case' } } };
+      gestures: { left: { label: 'Заново', action: 'restart' }, right: { label: 'Прочитать историю отца · Ин 4:46–54', action: 'read', ref: 'JHN.4.46' }, alt: { label: 'Пилат и Иисус · Ин 18:28–19:22', action: 'read', ref: 'JHN.18.28' }, tap: { label: 'Досье', action: 'open_case' } } };
     return tap({ kind: 'doc', id: f.kind, lines: [] });
+  }
+  function letterLines(f, st) {
+    const n = f.node, pre = n.id === 'F03' && st && st.reply ? [REPLY[st.reply].answer] : [];
+    return pre.concat([dot(f.text)]);
+  }
+  function letterScreen(f, st) {
+    const lines = letterLines(f, st);
+    // Последнее письмо — кульминация: оно приходит, когда вещи уже собраны.
+    if (f.node.id === 'F05' && st && st.notes && st.notes.finale) return fold({ kind: 'letter', id: 'F05', hand: 'family', from: 'Письмо от жены', lines: ['Вы уже собрали вещи, когда у ворот остановился последний гонец.'].concat(lines) }, 'Сложить письмо');
+    return tap({ kind: 'letter', id: f.node.id, hand: 'family', from: 'Письмо от жены', lines });
   }
   function handed(f) {
     const h = f.handed || []; if (!h.length) return [];
@@ -210,7 +248,8 @@
     m_road: { title: 'Повозки на дороге к Дору', stars: 2, text: 'Из Кесарии вышли десять повозок с зерном. До Дора добрались восемь. Завтра выходит новый обоз. Нужен тот, кто знает эту дорогу или умеет водить обозы. Кого отправить?',
       ok: ['Возницы сбывали мешки у брода, а потом жаловались на разбойников. Больше не будут.', 'Зерно у Дора теперь доходит целиком. На дорогах спокойнее.'],
       fail: ['Обоз ограбили у брода. Сам я цел, а мешков нет.', 'В селениях у Дора ворчат: зерно опять не дошло.'],
-      helper: 'Сын Елиазара из селения у Дора сам вызвался показать нам, где прячут мешки. Он помнит, кто оставил им семенное зерно.' },
+      helpers: { dor: 'Сын Елиазара из селения у Дора сам вызвался показать нам, где прячут мешки. Он помнит, кто оставил им семенное зерно.',
+        donkey: 'Тобия, тот самый хозяин осла, которому вы позволили платить частями, дал обозу своих ослов. Сказал, что долг платежом красен.' } },
     m_seals: { title: 'Две одинаковые печати', stars: 2, text: 'Со склада принесли два приказа на выдачу зерна. Подписи разные, а печати одинаковы до последней царапины. Кто из ваших людей разберётся в печатях?',
       ok: ['Одну печать вырезали с другой, господин. Вот здесь, у края, резчик ошибся. Я знаю, чья это рука.', 'Префекту доложили, что подделку раскрыли ваши люди.'],
       fail: ['Печати одинаковые, господин, хоть убейте. Я не вижу разницы.', 'Зерно по поддельному приказу уже вывезли. Казна в убытке.'] } };
@@ -219,6 +258,12 @@
     treasury: ['Казначей показывает пустые сундуки. Гарнизону нечем платить к новолунию.', 'Сундуки ломятся, а город нищает. Из Рима могут спросить, откуда столько.'],
     order: ['На рынке драки, у ворот толпа. Стража не успевает.', 'Солдаты на каждом углу. Город молчит, но смотрит исподлобья.'],
     communities: ['Народ недоволен. В синагоге и на рынке ваше имя произносят со злостью.', 'Общины несут вам дары наперебой. Префект спрашивает, чей вы человек.'] };
+  const WARN_GATE = {
+    pilate: ['Префект требует ежедневных донесений от вашей стражи. Похоже, он больше не доверяет вашим словам.', 'Префект хвалит ваши ворота при всех. Его советники смотрят на вас настороженно.'],
+    treasury: ['Казначей урезал довольствие страже ворот. Говорит, взять больше негде.', 'Пошлины у ворот текут рекой. Купцы жалуются, что с них дерут втридорога.'],
+    order: ['У ворот давка и драки. Стражники не успевают досматривать повозки.', 'Ваши стражники досматривают каждого. Очередь тянется до рынка, люди ропщут.'],
+    communities: ['У ворот на вас смотрят исподлобья. Старейшины больше не здороваются.', 'Старейшины хвалят вас при каждом случае. Префект спрашивает, чей вы человек.'] };
+  const SEVERUS_M2 = 'В первый месяц к вам приходили с просьбами. Теперь приходят с подарками. Они уже знают, чего вы стоите. Или думают, что знают.';
   const ORDER2 = 'Префект в гневе: «Я поставил его у ворот, а он и там всё портит». В претории о вас больше не вспоминают добрым словом.';
   const WARN_SEVERUS = [{ by: null, text: 'Купцы принесут вам подарки. Старейшины потребуют справедливости. Пилат потребует порядка.' },
     { by: null, text: 'И ещё одно. Если однажды весь город станет хвалить вас больше, чем его, я бы на вашем месте насторожился.' },
@@ -231,32 +276,60 @@
       : 'Кесария спокойна, и я этим доволен. Продолжайте. И помните: из Рима смотрят на нас обоих.';
   }
   const doc = o => tap(Object.assign({ kind: 'doc' }, o));
-  function layerInit(st) { st.extra = []; st.warned = {}; st.decisions = 0; st.post2 = false; st.notes = {}; st.letters = {}; st.reply = null; }
-  // Финал: последние вести, итог службы, дом, письмо, конец части.
-  function queueFinale(st, f) {
-    const F = f.live.flags, gone = f.demotion || {}, money = f.wallet, target = campaign.rome.target;
-    const news = consequences(F, st.seed);
-    st.extra.push(doc({ id: 'fin_news', who: SEVERUS, lines: [{ by: null, text: 'Сегодня вас сменят. Я собрал последние вести о людях, которых вы принимали. Думал, вы захотите узнать.' }].concat(news.map(t => ({ by: null, text: t }))) }));
-    const cargo = F.sextus_task === 'completed' || F.forged_orders === 'referred' ? 'Подделки со складов раскрыты, и я знаю, кто снимал печати.' : 'Кто снимал печати со складских приказов, так и не ясно.';
-    if (gone.type === 'transfer') st.extra.push(tap({ kind: 'letter', id: 'fin_pilate', hand: 'boss', who: PILATE.who, from: 'Письмо префекта', lines: ['Ваш отчёт я прочёл. ' + cargo + ' Кесария прожила эти месяцы спокойнее, чем я ожидал. Можете ехать домой.'] }));
-    else st.extra.push(doc({ id: 'fin_pilate', who: SEVERUS, lines: [{ by: null, text: 'Приказ префекта о вашем отстранении остаётся в силе. Сегодня кончается и служба у ворот. Завтра можете отправляться домой.' }].concat(F.lucius_post === 'watch_leader' ? [{ by: null, text: 'Луций просил передать: он запомнит, кто дал ему начать с простой службы.' }] : []) }));
+  function layerInit(st) { st.extra = []; st.warned = {}; st.decisions = 0; st.post2 = false; st.notes = {}; st.letters = {}; st.reply = null; st.ledgers = 0; st.ringSold = false; st.demoKey = null; }
+  // Финал: последние вести, письмо Пилата, (перстень), дом, последнее письмо жены, конец части.
+  const CARGO = {
+    left: 'Приказы на складе повторяются. Вы позволили гонцу уйти, прежде чем мы успели разобраться.',
+    unchecked: 'Я поручил вам разобраться с грузами. Вы так и не выяснили, чья печать открывает мои склады.',
+    delayed: 'Поддельные приказы вы нашли. Но почему человек с настоящим приказом так и не доставил зерно?',
+    completed: 'Два поддельных приказа переданы мне. Настоящий груз доставлен. Теперь я знаю, с чего начать поиски виновных.' };
+  function pilateLetter(F, post2) {
+    const key = F.sextus_task || F.sextus_case, found = F.sextus_task === 'delayed' || F.sextus_task === 'completed';
+    let cargo = CARGO[key] || 'Кто снимал печати со складских приказов, так и не ясно.';
+    if (found && F.mission_m_seals === 'ok') cargo += ' Ваш Фабий узнал руку резчика. Его уже ищут.';
+    if (post2) return 'Ваш отчёт я прочёл. ' + (found ? 'Поддельные распоряжения вы отыскали. Это я учту. Но службой у ворот я недоволен.' : cargo) + ' Я доверил вам ворота, потому что вы удержали город. Последние донесения заставили меня усомниться в своём решении. На этом ваша служба окончена.';
+    return 'Ваш отчёт я прочёл. ' + cargo + ' Кесария прожила эти месяцы спокойнее, чем я ожидал. Можете ехать домой.';
+  }
+  const times = n => n === 1 ? 'один месяц' : n === 2 ? 'два месяца' : 'три месяца';
+  function homeScreen(st) {
+    const L = st.finL, F = L.flags, target = campaign.rome.target, money = L.wallet + (st.ringSold ? campaign.ring_value : 0);
     const home = money >= target
       ? ['Вы пересчитали серебро ещё раз. ' + coins(money) + '.', 'На дорогу, жильё и лекаря в Риме хватит. Поможет ли он Ливии, вы по-прежнему не знаете.']
       : ['В кошельке ' + coins(money) + '. До поездки в Рим не хватает ещё ' + (target - money) + '.', 'Вы три месяца находили серебро для чужих дорог, зерна и воды. Теперь его нужно найти для собственной дочери.'];
-    const care = f.physicianShort ? 'Лекаря звали реже, чем он просил: ' + f.physicianShort + ' ' + (f.physicianShort === 1 ? 'месяц' : 'месяца') + ' вы посылали меньше.' : 'Все визиты лекаря оплачены. Жена знает, чего вам это стоило.';
-    const warm = f.fuelShort ? 'Дома топили одну комнату, и Ливия спала рядом с матерью.' : null;
-    st.extra.push(tap({ kind: 'home', id: 'fin_home', home: 3, final: true, lines: home.map(t => ({ by: null, text: t })).concat([{ by: null, text: care }], warm ? [{ by: null, text: warm }] : [], st.reply === 'daughter' ? [{ by: null, text: 'Раковина для Ливии лежит в дорожной сумке.' }] : []) }));
-    st.extra.push(fold({ kind: 'letter', id: 'fin_letter', hand: 'family', from: 'Письмо от жены', lines: ['Под остальными письмами вы находите то, которое перечитывали чаще других.', st.letters.F05 || ''] }, 'Сложить письмо'));
+    const ps = F.short_physician || 0, fs = F.short_fuel || 0;
+    const care = ps ? (ps === 1 ? 'Один месяц' : ps === 2 ? 'Два месяца' : 'Три месяца') + ' вы посылали лекарю меньше, чем он просил. Он приходил реже.' : 'Все визиты лекаря оплачены. Жена знает, чего вам это стоило.';
+    const warm = fs ? 'Дома ' + times(fs) + ' топили одну комнату, и Ливия спала рядом с матерью.' : null;
+    const extra = [];
+    if (st.ringSold) extra.push('Перстень Зенона остался у ювелира в Кесарии.');
+    if (st.reply === 'daughter') extra.push('Раковина для Ливии лежит в дорожной сумке.');
+    if (st.reply === 'wife') extra.push('Последнее письмо жены вы положили поверх остальных. Теперь она пишет вам, как проходит каждый день, даже когда день тяжёлый.');
+    return tap({ kind: 'home', id: 'fin_home', home: 3, final: true, lines: home.concat([care], warm ? [warm] : [], extra).map(t => ({ by: null, text: t })) });
+  }
+  function queueFinale(st, f) {
+    const L = f.live, F = L.flags, target = campaign.rome.target;
+    st.finL = L;
+    const news = consequences(F, st.seed);
+    st.extra.push(doc({ id: 'fin_news', who: SEVERUS, lines: [{ by: null, text: 'Сегодня вас сменят. Я собрал последние вести о людях, которых вы принимали. Думал, вы захотите узнать.' }].concat(news.map(x => ({ by: x[0], text: x[1] }))) }));
+    if (F.transferred) st.extra.push(tap({ kind: 'letter', id: 'fin_pilate', hand: 'boss', who: PILATE.who, from: 'Письмо префекта', lines: [pilateLetter(F, st.post2)] }));
+    else st.extra.push(doc({ id: 'fin_pilate', who: SEVERUS, lines: [{ by: null, text: 'Приказ префекта о вашем отстранении остаётся в силе. Сегодня кончается и служба у ворот. Завтра можете отправляться домой.' }].concat(F.lucius_post === 'watch_leader' ? [{ by: null, text: 'Луций просил передать: он запомнит, кто дал ему начать с простой службы.' }] : []) }));
+    // Перстень — не серебро: продать его или нет, решает сам игрок, когда денег на Рим не хватает.
+    if (F.malch_ring === true && L.wallet < target) st.extra.push({ kind: 'card', input: 'swipe', id: 'ring_sale', cont: false, who: person('Ювелир', 'рынок Кесарии', 'narod'),
+      text: 'За этого орла дам двадцать динариев. Хорошая работа. Кажется, я даже знаю, кто его делал.' + (L.wallet + campaign.ring_value >= target ? ' С ними вам хватит на дорогу.' : ''), ask: null, quote: null,
+      left: { label: 'Оставить перстень', hint: [], money: 0 }, right: { label: 'Продать за ' + campaign.ring_value, hint: [], money: 1 }, tone: null, prop: null });
+    st.extra.push(homeScreen(st));
   }
   function queueExtras(st) {
     const f = st.frame, L = f.live; if (!L) return;
-    if (f.kind === 'final') { if (!st.notes.finale) { st.notes.finale = true; queueFinale(st, f); } return; }
+    // Финал собирается перед последним письмом жены (или перед итогом, если письма нет).
+    if ((f.kind === 'final' || (f.kind === 'card' && f.node.id === 'F05' && f.month === campaign.months.count && st.ledgers >= campaign.months.count)) && !st.notes.finale) { st.notes.finale = true; queueFinale(st, f); return; }
+    if (f.kind === 'final') return;
+    if (f.kind === 'demotion') { st.demoKey = f.key; for (const s of [0, 1]) st.warned[f.key + s + 'gate_chief'] = true; }
     // Предупреждения не опережают приказ о переводе.
     if (f.kind !== 'demotion') for (const k of SC) {
       const v = L.stats[k], side = v <= 10 ? 0 : v >= 90 ? 1 : -1, key = k + side + L.role;
       if (side < 0 || st.warned[key]) continue;
       st.warned[key] = true;
-      st.extra.push(doc({ id: 'warn_' + key, tone: 'bell', scale: k, lines: [{ by: null, text: WARN[k][side] }] }));
+      st.extra.push(doc({ id: 'warn_' + key, tone: 'bell', scale: k, lines: [{ by: null, text: (L.role === 'gate_chief' ? WARN_GATE : WARN)[k][side] }] }));
     }
     // У ворот второй раз не понижают: за новый край — только гнев префекта.
     const prev = st.prev || L;
@@ -264,7 +337,8 @@
       st.post2 = true;
       st.extra.push(doc({ id: 'demotion2', tone: 'fall', title: 'Гнев префекта', caseTitle: 'Ворота', lines: [{ by: null, text: ORDER2 }] }));
     }
-    if (f.kind === 'demotion' && !st.notes.lucius) {
+    // Луций встречает героя уже у ворот: после приказа и ведомости, перед первой воротной историей.
+    if (f.kind === 'card' && /^G/.test(f.node.id) && !st.notes.lucius) {
       st.notes.lucius = true;
       const lp = L.flags.lucius_post;
       const say = lp === 'watch_leader' ? 'Господин, ваша смена заступает с рассветом. Помните, я просил взять меня простым стражником? Тогда я даже не знал, как закрывают эти ворота. Теперь я научу вас.'
@@ -273,10 +347,11 @@
     }
     if (f.kind === 'card' && f.node.id === 'G02_A' && L.flags.transferred && !st.notes.cargo) {
       st.notes.cargo = true;
-      st.extra.push(doc({ id: 'cargo', who: person('Децим', 'стражник ворот', 'ag_guard', 'army'), lines: [{ by: null, text: 'За этот месяц со склада трижды выдали зерно по одному и тому же приказу. Сегодня за ним пришли в четвёртый раз. Гонец ждёт у ворот. Вы ведь искали, кто таскает казённые грузы?' }] }));
+      st.extra.push(doc({ id: 'cargo', who: person('Децим', 'стражник ворот', 'ag_guard', 'army'), lines: [{ by: null, text: 'Со склада у ворот дважды выдали зерно по одному приказу. Сегодня явился третий гонец с такой же печатью. Он ждёт у ворот. Вы ведь искали, куда пропадают казённые грузы?' }] }));
     }
     if (f.kind === 'card' && f.month === 2 && L.role === 'deputy_prefect' && !st.notes.pilate) {
       st.notes.pilate = true;
+      st.extra.push(doc({ id: 'severus_m2', who: SEVERUS, lines: [{ by: null, text: SEVERUS_M2 }] }));
       st.extra.push(tap({ kind: 'letter', id: 'pilate_note', hand: 'boss', who: PILATE.who, from: 'Записка префекта', lines: [pilateNote(L.stats.pilate)] }));
     }
   }
@@ -309,6 +384,10 @@
         st.reply = a.side === 'right' ? 'daughter' : 'wife';
         st.extra.splice(1, 0, tap({ kind: 'letter', id: 'reply_letter', hand: 'father', from: 'Ваше письмо', lines: [REPLY[st.reply].letter] }));
       }
+      if (x.id === 'ring_sale') {
+        st.ringSold = a.side === 'right';
+        const i = st.extra.findIndex(y => y.id === 'fin_home'); if (i > 0) st.extra[i] = homeScreen(st);
+      }
       st.prev = st.frame.live; st.extra.shift(); return true;
     }
     const f = st.frame, scr = screenOf(f, st);
@@ -316,9 +395,10 @@
     if (f.kind === 'order') { const ag = f.live.agents[a.team[0]]; if (!ag || ag.busy) return false; }
     if (scr.input === 'swipe') st.decisions++;
     if (f.kind === 'card' && !isLetter(f.node)) { const w = who(f.node); if (w) { const m = st.met.get(w.key) || { who: w, first: f.month, times: 0, facts: [] }; m.times++;
-      if (scr.input === 'swipe') m.facts.push('Месяц ' + f.month + ' · «' + (STORY[f.node.story_id] || '') + '»: вы — «' + (a.side === 'right' ? scr.right.label : scr.left.label) + '».');
+      if (scr.input === 'swipe') m.facts.push('Месяц ' + f.month + '. ' + (MEMORY[f.node.id] ? MEMORY[f.node.id][a.side === 'right' ? 1 : 0] : '«' + (STORY[f.node.story_id] || '') + '»: вы ответили «' + (a.side === 'right' ? scr.right.label : scr.left.label) + '».'));
       st.met.set(w.key, m); } }
-    if (f.kind === 'card' && isLetter(f.node)) st.letters[f.node.id] = dot(f.text);
+    if (f.kind === 'card' && isLetter(f.node)) st.letters[f.node.id] = letterLines(f, st).join(' ');
+    if (f.kind === 'ledger') st.ledgers++;
     st.prev = f.live;
     const r = st.gen.next(reply(f, scr, a));
     st.frame = r.done ? Object.assign({}, f, { kind: 'final', wallet: r.value.wallet, target: campaign.rome.target }) : r.value;
@@ -350,11 +430,21 @@
       : { id: screen.kind, question: ((screen.lines || [])[0] || {}).text || (screen.lines || [])[0] || screen.title || 'Итог месяца', person: null };
     const LET = { F01: 'Ливия у окна', F02: 'Другой лекарь', F03: 'Дорога в Рим', F04: 'Новое назначение', F05: 'Может быть, нам поискать Его?' };
     const got = Object.keys(st.letters);
-    const keep = (got.length ? [{ id: 'letters', kind: 'scroll', title: 'Письма из дома · ' + got.length, lines: got.map(k => '«' + LET[k] + '». ' + st.letters[k]) }] : [])
-      .concat(st.reply === 'daughter' ? [{ id: 'shell', kind: 'scroll', title: 'Раковина для Ливии', lines: ['Если приложить к уху, слышно море. Ливия просила привезти такую.'] }] : [])
-      .concat(L.flags.malch_ring === true ? [{ id: 'ring', kind: 'scroll', title: 'Перстень Зенона', lines: ['Золотой перстень с орлом. Подарок ювелира Зенона. «Только знак уважения, не более».'] }] : []);
-    const pays = campaign.months.count - f.month + (f.kind === 'ledger' ? 0 : 1);
-    const rome = L.flags.family_rome_plan_known ? [{ id: 'rome', kind: 'scroll', title: 'Дорога Ливии в Рим', lines: ['Дорога морем, жильё и помощь лекаря обойдутся семье в ' + campaign.rome.target + ' динариев.', 'Сейчас отложено ' + L.wallet + '.', 'До конца службы ' + (pays === 1 ? 'осталось одно жалованье' : 'осталось жалований: ' + pays) + '. Всё, что остаётся после пересылок семье, копится на дорогу.'] }] : [];
+    const keep = (got.length ? [{ id: 'letters', kind: 'scroll', icon: 'letters', title: 'Письма из дома · ' + got.length, lines: got.map(k => '«' + LET[k] + '». ' + st.letters[k]) }] : [])
+      .concat(st.reply === 'daughter' ? [{ id: 'shell', kind: 'scroll', icon: 'shell', title: 'Раковина для Ливии', lines: ['Если приложить к уху, слышно море. Ливия просила привезти такую.'] }] : [])
+      .concat(L.flags.malch_ring === true && !st.ringSold ? [{ id: 'ring', kind: 'scroll', icon: 'ring', title: 'Перстень Зенона', lines: ['Золотой перстень с орлом. Подарок ювелира Зенона. «Только знак уважения, не более».', 'Ювелиры оценили бы его в ' + campaign.ring_value + ' динариев. Это не серебро в кошельке: перстень ещё нужно продать.'] }] : []);
+    // Сколько жалований ещё впереди: по числу уже закрытых ведомостей.
+    const pays = Math.max(0, campaign.months.count - st.ledgers), nw = ['', 'одно жалованье', 'два жалованья', 'три жалованья'];
+    const ps = L.flags.short_physician || 0, fs = L.flags.short_fuel || 0;
+    const careLine = st.ledgers ? (ps ? 'Лекарю вы ' + (ps === 1 ? 'один раз' : ps + ' раза') + ' посылали меньше.' : 'Лекаря вы оплачивали полностью.') + (fs ? ' На дровах сэкономили ' + (fs === 1 ? 'один раз' : fs + ' раза') + '.' : '') : null;
+    const rome = L.flags.family_rome_plan_known ? [{ id: 'rome', kind: 'scroll', icon: 'ship', title: 'Дорога Ливии в Рим', lines: ['Дорога морем, жильё и помощь лекаря обойдутся семье в ' + campaign.rome.target + ' динариев.',
+      pays ? 'Сейчас отложено ' + L.wallet + '. До конца службы осталось ' + nw[pays] + '. Всё, что остаётся после пересылок семье, копится на дорогу.' : 'Все три жалованья получены. На дорогу собрано ' + coins(L.wallet) + '.'].concat(careLine ? [careLine] : []) }] : [];
+    // Шансы агента по той же формуле, что в симуляторе: сила + умение + помощники + бросок 0..2 ≥ сложность.
+    const mission = f.kind === 'order' ? campaign.missions.find(m => m.id === f.mission) : null;
+    const odds = a => { if (!mission) return null; const c = campaign.agents[a.index];
+      const bonus = (mission.fit[c.skill] || 0) + (mission.helpers || []).filter(h => h.values.includes(L.flags[h.flag])).reduce((x, h) => x + h.bonus, 0);
+      const k = [0, 1, 2].filter(r => a.pts + bonus + r >= mission.need).length;
+      return { chance: k / 3, label: ['Не справится один', 'Рискованно', 'Хорошие шансы', 'Подходящий человек'][k] }; };
     return {
       title: 'Заместитель Пилата', chapterId, v: 20, command: 'choose', act: 'act',
       scales, items: [legacy], index: 0, finished, screen,
@@ -362,11 +452,11 @@
         turn: Math.min(limit, L.monthCards + 1), turns: limit, rule: '', orders: null },
       table: { desk: post.desk, drawing: null, prop: null },
       agents: L.agents.map(a => { const c = campaign.agents[a.index], i = AGENT_INFO[c.key], rank = campaign.agent_ranks[a.rank];
-        return { index: a.index, key: c.key, name: c.name, skill: i.skill, portrait: A + i.head + '.webp', full: A + i.head + '.webp', free: !a.busy, dismissed: false, onMission: !!a.busy,
+        return { index: a.index, key: c.key, name: c.name, skill: i.skill, odds: odds(a), portrait: A + i.head + '.webp', full: A + i.head + '.webp', free: !a.busy, dismissed: false, onMission: !!a.busy,
           facts: [rank[0].toUpperCase() + rank.slice(1) + ' · сила ' + a.pts + ' · ' + i.skill].concat(i.facts) }; }),
-      arrows: st.decisions < 10,
+      arrows: st.decisions < 10, hintLabels: st.decisions < 6,
       desk: [{ id: 'purse', kind: 'purse', title: 'Кошель', amount: L.wallet, entries: L.money.map(m => ({ label: m.label, amount: m.delta })) }].concat(rome, keep),
-      dossier: [PILATE].concat([...st.met.values()].map(m => ({ key: m.who.label, who: m.who, first: m.first, times: m.times, facts: m.facts.slice(-4) }))),
+      dossier: [PILATE].concat([...st.met.values()].map(m => ({ key: m.who.key, who: m.who, first: m.first, times: m.times, facts: m.facts.slice(-4) }))),
       case: [], scaleHelp: HELP,
       delta: { scales: SC.map(k => ({ id: k, d: L.stats[k] - prev.stats[k] })), purse: L.wallet - prev.wallet },
       ending: finished ? 'gate' : null, turnsMade: r.log.length, log: r.log.length

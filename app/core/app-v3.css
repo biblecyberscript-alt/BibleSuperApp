@@ -1556,6 +1556,9 @@ mark.ask.g{background:rgba(184,224,38,.16)}
 .sp.hl .dot[data-al]:not([data-al=""])::after,.sp.hr .dot[data-ar]:not([data-ar=""])::after{position:absolute;left:50%;top:-16px;transform:translateX(-50%);font:900 12px/1 var(--f);color:var(--cn)}
 .sp.hl .dot[data-al]::after{content:attr(data-al)}.sp.hr .dot[data-ar]::after{content:attr(data-ar)}
 .opa span em{display:block;font-style:normal;font-size:10px;opacity:.75;line-height:12px}
+.sp-fin{flex-wrap:wrap;justify-content:center;width:min(92vw,420px)}
+.sp-fin .alt{flex-basis:100%;border:0;padding:2px 6px;font-weight:600;text-decoration:underline;text-underline-offset:3px;color:#CDBFA8}
+.sp-scroll .sub.nt{margin:-2px 0 6px 26px;font-size:12px;font-style:italic}
 /* ---------- UX-волна 5 (ux13): нажатие на обложку, зоны 44 px, планшет ---------- */
 .cover.rc .shade{pointer-events:none}
 .cover.rc img.ill{cursor:zoom-in}

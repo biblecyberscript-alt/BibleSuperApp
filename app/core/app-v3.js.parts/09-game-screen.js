@@ -16,7 +16,7 @@
   };
   var SP_DESK = { praetorium: 'Претория', gate: 'Городские ворота', toll: 'Застава у Иерихона', temple: 'Двор язычников', market: 'Рынок Кесарии' };
   function spSvg(d, c, s, w) { return '<svg width="' + (s || 30) + '" height="' + (s || 30) + '" viewBox="0 0 24 24" fill="none" stroke="' + c + '" stroke-width="' + (w || 2.2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
-  var SP_IC = { folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>', people: '<path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14a6.5 6.5 0 0 1 3.5 6"/>', clock: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 3h6"/>', house: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>', mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>', scroll: '<path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8"/><path d="M6 4a2 2 0 0 0-2 2v2h4V6a2 2 0 0 0-2-2zM8 20a2 2 0 0 1-2-2V8"/><path d="M10 9h6M10 13h6"/>', purse: '<path d="M8 6l2-3h4l2 3"/><path d="M6 7h12l1.5 4.5c1 3.5-1.5 9.5-7.5 9.5S3.5 15 4.5 11.5z"/><path d="M10 13h4"/>', draw: '<path d="M4 5h16v14H4z"/><path d="M7 15l3-4 3 3 2-2 2 3"/><circle cx="9" cy="8.5" r="1.2"/>' };
+  var SP_IC = { folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>', people: '<path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14a6.5 6.5 0 0 1 3.5 6"/>', clock: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 3h6"/>', house: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>', mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>', scroll: '<path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8"/><path d="M6 4a2 2 0 0 0-2 2v2h4V6a2 2 0 0 0-2-2zM8 20a2 2 0 0 1-2-2V8"/><path d="M10 9h6M10 13h6"/>', purse: '<path d="M8 6l2-3h4l2 3"/><path d="M6 7h12l1.5 4.5c1 3.5-1.5 9.5-7.5 9.5S3.5 15 4.5 11.5z"/><path d="M10 13h4"/>', draw: '<path d="M4 5h16v14H4z"/><path d="M7 15l3-4 3 3 2-2 2 3"/><circle cx="9" cy="8.5" r="1.2"/>', ring: '<circle cx="12" cy="15" r="5.5"/><path d="M9.5 9.5L8 6l4-2.5L16 6l-1.5 3.5"/><path d="M10.5 6.5h3"/>', shell: '<path d="M12 20c-4.5 0-8-3.5-8-7.5C4 8 7.5 4 12 4s8 4 8 8.5c0 4-3.5 7.5-8 7.5z"/><path d="M12 20V4M12 20L6.5 7M12 20l5.5-13M12 20L4.5 11M12 20l7.5-9"/>', letters: '<rect x="3" y="8" width="16" height="11" rx="1.5"/><path d="M3 9.5l8 5.5 8-5.5"/><path d="M6 8V5.5h15V16h-2"/>', ship: '<path d="M3 16l2 4h14l2-4z"/><path d="M12 3v13M12 4l6 9h-6M12 6l-4.5 7H12"/>' };
   var COINS = '<svg width="22" height="20" viewBox="0 0 22 20" aria-hidden="true"><ellipse cx="9" cy="15.5" rx="7" ry="2.6" fill="#8A6A22"/><ellipse cx="9" cy="14" rx="7" ry="2.6" fill="#E8C15A"/><ellipse cx="9" cy="11" rx="7" ry="2.6" fill="#8A6A22"/><ellipse cx="9" cy="9.5" rx="7" ry="2.6" fill="#F2D27A"/><ellipse cx="9" cy="9.5" rx="4" ry="1.2" fill="none" stroke="#B8902E" stroke-width=".9"/><ellipse cx="15.5" cy="16" rx="5.5" ry="2.2" fill="#8A6A22"/><ellipse cx="15.5" cy="14.6" rx="5.5" ry="2.2" fill="#E8C15A"/></svg>';
 
   function spG() { var p = H.zone('pages', { chapterId: GAME_CH }).filter(function (x) { return x.formatId === 'bsa.game'; })[0]; return p && p.sections && p.sections[0]; }
@@ -83,7 +83,8 @@
   }
   // Итог месяца: свиток поверх колоды. Было → пришло (зелёным) → ушло (красным) → на руках → траты дома (галочки пустые) → «Продолжить»
   function spScroll(s) {
-    var ch = SP.led || (SP.led = []);
+    // Полная пересылка семье отмечена заранее: сэкономить игрок решает сам, сняв галочку.
+    var ch = SP.led || (SP.led = s.items.map(function (i) { return i.id; }));
     var shiftM = s.shiftMoney || [], inc = shiftM.filter(function (m) { return m.amount > 0; }), out = shiftM.filter(function (m) { return m.amount < 0; });
     var start = s.start != null ? s.start : s.purse - shiftM.reduce(function (a, m) { return a + m.amount; }, 0);
     var row = function (l, v, cls) { return '<div class="lr' + (cls ? ' ' + cls : '') + '"><span>' + l + '</span><b>' + v + '</b></div>'; };
@@ -98,7 +99,7 @@
     h += row('На руках', s.budget, 'mid');
     var cost = function (i) { return ch.indexOf(i.id) >= 0 ? i.amount : (i.min != null ? i.min : 0); };
     var sum = s.items.reduce(function (a, i) { return a + cost(i); }, 0), left = s.budget - sum;
-    h += '<span class="sh">' + (s.family ? 'Семье · отметьте, что переслать' : 'На дом · отметьте, что оплатить') + '</span>' + s.items.map(function (i) { var on = ch.indexOf(i.id) >= 0; return '<button class="lr chk' + (on ? ' on' : '') + '" data-act="spled" data-id="' + i.id + '" aria-pressed="' + on + '"><span><i class="bx">' + (on ? spSvg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 'currentColor', 12, 3) : '') + '</i>' + esc(i.label) + (!on && i.min != null ? ' · поменьше' : '') + '</span><b>−' + cost(i) + '</b></button>'; }).join('') + (s.items.some(function (i) { return i.min != null; }) ? '<p class="sub">Галочка — переслать полностью. Без галочки семья получит меньше.</p>' : '');
+    h += '<span class="sh">' + (s.family ? 'Семье · выберите сумму пересылки' : 'На дом · отметьте, что оплатить') + '</span>' + s.items.map(function (i) { var on = ch.indexOf(i.id) >= 0; return '<button class="lr chk' + (on ? ' on' : '') + '" data-act="spled" data-id="' + i.id + '" aria-pressed="' + on + '"><span><i class="bx">' + (on ? spSvg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 'currentColor', 12, 3) : '') + '</i>' + esc(i.label) + (!on && i.min != null ? ' · меньше на ' + (i.amount - i.min) : '') + '</span><b>−' + cost(i) + '</b></button>' + (!on && i.min != null ? '<p class="sub nt">' + (i.prev ? 'Вы уже посылали меньше. ' : '') + 'Жена напишет: «' + esc(i.missed || '') + '»</p>' : ''); }).join('') + (s.items.some(function (i) { return i.min != null; }) ? '<p class="sub">Галочка — переслать полностью. Снимите её, чтобы послать меньше.</p>' : '');
     var cheapest = Math.min.apply(null, s.items.map(function (i) { return i.amount; }).concat([Infinity]));
     var can = ch.length > 0 || cheapest > s.budget || s.items.some(function (i) { return i.min != null; });
     return '<div class="sp-scroll" role="dialog" aria-label="Итог месяца"><div class="rod"></div><div class="wb">' + h + '</div><div class="foot">' + row(left < 0 ? 'Не хватает' : 'Останется', left < 0 ? minus(left) : left, 'tot' + (left < 0 ? ' neg' : '')) + (s.rome ? row(esc(s.rome.label) + (s.rome.left ? ' · впереди жалований: ' + s.rome.left : ''), Math.max(0, left) + ' из ' + s.rome.target, 'base') : '') +
@@ -106,9 +107,9 @@
   }
   // Лист приказа: гнёзда, размытый шанс без чисел
   function spOrder(s, g, deferred) {
-    var n = s.slots || 1, team = SP.team.slice(0, n), str = team.length / n;
+    var n = s.slots || 1, team = SP.team.slice(0, n), pick = g.agents[team[0]], od = pick && pick.odds, str = od ? od.chance : 0;
     var slots = ''; for (var i = 0; i < n; i++) { var a = g.agents[team[i]]; slots += '<button class="slt' + (a ? ' on' : '') + '" data-act="spslot" data-id="' + i + '" aria-label="' + (a ? a.name + ', убрать' : 'Пустое гнездо') + '">' + (a ? '<img src="' + a.portrait + '" alt="">' : '+') + '</button>'; }
-    return '<span class="who">' + (deferred ? 'Отложенное поручение' : 'Поручение') + ' · ' + '★'.repeat(s.stars || 1) + '</span><b class="ot">' + esc(s.title) + '</b>' + (s.text ? '<p class="tx2">' + esc(s.text) + '</p>' : '') + (team.length || n > 1 ? '<div class="slts">' + slots + '</div>' : '') + '<p class="oh">' + (team.length ? 'Выбран ' + esc((g.agents[team[0]] || {}).name || '') + ' · теперь «Отправить»' : 'Кого послать? Под именем написано, что человек умеет') + '</p>' + (team.length < n ? '<div class="opk">' + g.agents.filter(function (a) { return a.free && team.indexOf(a.index) < 0; }).map(function (a) { return '<button class="opa" data-act="spag" data-id="' + a.index + '"><img src="' + a.portrait + '" alt=""><span>' + esc(a.name) + (a.skill ? '<em>' + esc(a.skill) + '</em>' : '') + '</span></button>'; }).join('') + '</div>' : '') + '<div class="fog"><i style="left:' + Math.round(-60 + str * 60) + '%"></i></div>' +
+    return '<span class="who">' + (deferred ? 'Отложенное поручение' : 'Поручение') + ' · ' + '★'.repeat(s.stars || 1) + '</span><b class="ot">' + esc(s.title) + '</b>' + (s.text ? '<p class="tx2">' + esc(s.text) + '</p>' : '') + (team.length || n > 1 ? '<div class="slts">' + slots + '</div>' : '') + '<p class="oh">' + (team.length ? 'Выбран ' + esc((pick || {}).name || '') + (od ? ' · ' + esc(od.label) : '') + ' · теперь «Отправить»' : 'Кого послать? Под именем написано, что человек умеет') + '</p>' + (team.length < n ? '<div class="opk">' + g.agents.filter(function (a) { return a.free && team.indexOf(a.index) < 0; }).map(function (a) { return '<button class="opa" data-act="spag" data-id="' + a.index + '"><img src="' + a.portrait + '" alt=""><span>' + esc(a.name) + (a.skill ? '<em>' + esc(a.skill) + '</em>' : '') + '</span></button>'; }).join('') + '</div>' : '') + (team.length ? '<div class="fog"><i style="left:' + Math.round(-60 + str * 60) + '%"></i></div>' : '') +
       '<div class="obt">' + (deferred ? '<button class="sec" data-act="spsheet" data-id="">Закрыть</button>' : s.noDefer ? '' : '<button class="sec" data-act="spdefer">Отложить</button>') + '<button class="pri" data-act="spsend"' + (team.length ? '' : ' disabled') + '>Отправить</button></div>';
   }
   function spHud(g, s) {
@@ -132,7 +133,7 @@
     var IC = { scroll: SP_IC.scroll, purse: SP_IC.purse, case: SP_IC.folder, drawing: SP_IC.draw, letter: SP_IC.mail };
     (g.desk || []).forEach(function (o) {
       if (o.kind === 'scroll' && !(o.lines || []).length) return;
-      h += '<button class="prop k-' + o.kind + '" data-act="spobj" data-id="' + esc(o.id) + '"><i>' + spSvg(IC[o.kind] || SP_IC.scroll, '#4A3F35', 24, 1.8) + '</i><span>' + esc(o.kind === 'purse' ? o.amount + ' дин.' : o.kind === 'case' ? 'Дело · ' + o.count : o.title) + '</span></button>';
+      h += '<button class="prop k-' + o.kind + '" data-act="spobj" data-id="' + esc(o.id) + '"><i>' + spSvg((o.icon && SP_IC[o.icon]) || IC[o.kind] || SP_IC.scroll, '#4A3F35', 24, 1.8) + '</i><span>' + esc(o.kind === 'purse' ? o.amount + ' дин.' : o.kind === 'case' ? 'Дело · ' + o.count : o.title) + '</span></button>';
     });
     if (t.prop) h += '<div class="prop k-visit"><i>' + spSvg(SP_IC.scroll, '#4A3F35', 24, 1.8) + '</i><span>' + esc(t.prop) + '</span></div>';
     if (g.hud.orders && g.hud.orders.deferred) h += '<button class="tagb" data-act="sptag" aria-label="Отложенное поручение"><b>' + esc(g.hud.orders.title || 'Поручение') + '</b><span id="sptag">' + spLeft(g) + ' с · ' + g.hud.orders.cardsLeft + ' ' + plural(g.hud.orders.cardsLeft, 'карта', 'карты', 'карт') + '</span></button>';
@@ -156,10 +157,10 @@
     if (SP.menu) return spMenu(g);
     var k = spKey(g), fresh = k !== SP.key; if (fresh) { SP.key = k; SP.panel = 0; SP.team = []; SP.led = null; } else SP.anim = null;
     var s = g.screen, lb = spLabels(s), led = s.kind === 'ledger';
-    var dz = s.who && (g.dossier || []).filter(function (d) { return d.key === s.who.label; })[0];
-    var tapHint = s.kind === 'finale' ? '<div class="sp-fin"><button class="sec" data-act="greset">' + esc(s.gestures.left.label) + '</button><button class="pri" data-act="spref" data-id="' + esc(s.gestures.right.ref || '') + '">' + esc(s.gestures.right.label) + '</button></div>' : dz && (dz.facts || []).length ? '<span class="hint b">Нажать — досье</span>' : '';
+    var dz = s.who && (g.dossier || []).filter(function (d) { return d.key === s.who.key; })[0];
+    var tapHint = s.kind === 'finale' ? '<div class="sp-fin"><button class="sec" data-act="greset">' + esc(s.gestures.left.label) + '</button><button class="pri" data-act="spref" data-id="' + esc(s.gestures.right.ref || '') + '">' + esc(s.gestures.right.label) + '</button>' + (s.gestures.alt ? '<button class="sec alt" data-act="spref" data-id="' + esc(s.gestures.alt.ref) + '">' + esc(s.gestures.alt.label) + '</button>' : '') + '</div>' : dz && (dz.facts || []).length ? '<span class="hint b">Нажать — досье</span>' : '';
     if (s.input === 'order') tapHint = '<span class="hint b sw1">↑ Выберите человека, затем «Отправить»</span>';
-    if (s.input === 'swipe' && g.log <= 6 && !(s.kind === 'cutscene')) tapHint = '<span class="hint b sw1">← ' + esc(lb[0]) + ' · свайп · ' + esc(lb[1]) + ' →</span>';
+    if (s.input === 'swipe' && (g.hintLabels != null ? g.hintLabels : g.log <= 6) && !(s.kind === 'cutscene')) tapHint = '<span class="hint b sw1">← ' + esc(lb[0]) + ' · свайп · ' + esc(lb[1]) + ' →</span>';
     // Первые экраны без выбора: явно учим жесту, иначе новичок нажимает на карту и застревает.
     if (s.input === 'tap' && g.log <= 2) tapHint = '<span class="hint b sw1">Смахните карту в любую сторону</span>';
     return '<div class="screen sp' + (s.tone === 'pat' || s.tone === 'fall' ? ' heavy' : '') + (fresh ? '' : ' still') + '" id="sp">' + spHud(g, s) + '<div class="sp-wz">' + spWin(s) + '</div>' +
@@ -221,7 +222,7 @@
     var x0 = null, y0 = 0, dx = 0, lock = null, blocked = s.input === 'order';
     function tap() {
       if (s.kind === 'finale') { spFinale(s.gestures.tap); return; }
-      var dz = s.who && s.who.label && (g.dossier || []).filter(function (d) { return d.key === s.who.label; })[0];
+      var dz = s.who && s.who.label && (g.dossier || []).filter(function (d) { return d.key === s.who.key; })[0];
       if (dz && (dz.facts || []).length) { SP.sheet = 'p:' + s.who.label; render(); return; }
       if (lb[0] === lb[1]) { card.classList.add('nudge'); setTimeout(function () { card.classList.remove('nudge'); }, 400); return; }
       var pk = function (d) { card.style.transition = 'transform .35s'; card.style.transform = d ? 'translateX(' + d + 'px) rotate(' + (d / 18) + 'deg)' : ''; lean(d); };

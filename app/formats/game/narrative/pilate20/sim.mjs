@@ -9,6 +9,8 @@ const axes = Object.keys(campaign.initial_stats);
 const deputy = 'deputy_prefect';
 const gates = 'gate_chief';
 const familyIds = ['F01', 'F02', 'F03', 'F04', 'F05'];
+const MUST_OPEN_SLACK = 4; // запас экранов, когда завязки открываются без лимита
+const EDGE_MEMORY = 20; // шкала, задержанная у края, считается непоправленной, пока ближе 20 к краю
 export const styles = ['random', 'yes', 'no', 'honest', 'greedy'];
 export const styleNames = {
   random: 'Случайный', yes: 'Да всему', no: 'Нет всему', honest: 'Честный', greedy: 'Жадный',
@@ -40,44 +42,6 @@ for (let i = 0; i < axes.length; i++) {
       bounds.reduce((sum, [, high]) => sum + high, 50) >= 100) {
     throw new Error(`Завязки могут исчерпать шкалу ${axes[i]} до показа всех историй`);
   }
-}
-
-function reserveFor(unseen) {
-  const reserved = axes.map(() => [0, 0]);
-  for (const id of unseen) {
-    const bounds = openingExtremes[id];
-    for (let i = 0; i < axes.length; i++) {
-      reserved[i][0] += bounds[i][0];
-      reserved[i][1] += bounds[i][1];
-    }
-  }
-  return reserved;
-}
-
-// Сдвиг шкалы от поручения не должен лишить игрока возможности увидеть все завязки.
-function safeShift(key, delta, unseen, stats) {
-  if (unseen.size === 0) return true;
-  const [low, high] = reserveFor(unseen)[axes.indexOf(key)];
-  const result = stats[key] + delta;
-  return result + low > 0 && result + high < 100;
-}
-
-function canShowWhileOpening(node, unseen, stats) {
-  if (node.required_role !== deputy || node.start || unseen.size === 0) return true;
-  const reserved = axes.map(() => [0, 0]);
-  for (const id of unseen) {
-    const bounds = openingExtremes[id];
-    for (let i = 0; i < axes.length; i++) {
-      reserved[i][0] += bounds[i][0];
-      reserved[i][1] += bounds[i][1];
-    }
-  }
-  return node.choices.every(choice => choice.effects.every(effect => {
-    if (effect.type !== 'stat') return true;
-    const [low, high] = reserved[axes.indexOf(effect.key)];
-    const result = stats[effect.key] + effect.delta;
-    return result + low > 0 && result + high < 100;
-  }));
 }
 
 function chooseDemotion(stats, firstAxis, random, force, flags = {}) {
@@ -141,6 +105,7 @@ export function* play(seed, opts = {}) {
   let month = 1;
   let moneyEntries = [];
   let beforeF05 = false;
+  let pendingEdge;
   const f04 = nodes.get('F04');
   const opening = (campaign.opening ?? []).slice();
   if (opts.replay) {
@@ -210,22 +175,32 @@ export function* play(seed, opts = {}) {
     let mustOpen = false;
     if (role === deputy && month < gatesAt && unseen.size) {
       const left = month === 1 ? deputyScreens[0] - monthCards + deputyScreens[1] : deputyScreens[1] - monthCards;
-      mustOpen = left <= unseen.size + 26;
+      mustOpen = left <= unseen.size + MUST_OPEN_SLACK;
     }
     const full = openCount() >= openLimit();
     const held = [];
     for (const ticket of queue.values()) {
       const { node } = ticket;
+      if (node.id === 'F05') continue;
       if (node.required_role !== 'any' && node.required_role !== role) continue;
       if (node.requires?.some(flag => !flags[flag])) continue;
       const presentCount = ticket.ordinary ? ordinaryCards : cards;
       if (presentCount < (ticket.available ?? 0) || day < (ticket.day ?? day)) continue;
 
-      if (node.start && /^P/.test(node.id) && full && !mustOpen && !(opening[0] === node.id)) { held.push({ ticket, remaining: Infinity }); continue; }
+      if (node.start && /^P/.test(node.id) && full && !mustOpen) { held.push({ ticket, remaining: Infinity }); continue; }
       eligible.push({ ticket, remaining: (ticket.deadline ?? Infinity) - presentCount });
     }
-    // Лимит открытых дел не должен оставлять стол пустым.
-    if (!eligible.length && held.length) eligible.push(...held);
+    // Лимит открытых дел не должен оставлять стол пустым: сначала ускоряем ответ по уже открытому делу,
+    // и только если ждать нечего — открываем новое.
+    if (!eligible.length && held.length) {
+      const waiting = [...queue.values()].filter(({ node }) => node.required_role === role && !node.start && /^P/.test(node.id)
+        && !node.requires?.some(flag => !flags[flag]));
+      if (waiting.length) {
+        const soonest = Math.min(...waiting.map(ticket => ticket.available ?? 0));
+        return waiting.find(ticket => (ticket.available ?? 0) === soonest);
+      }
+      eligible.push(...held);
+    }
     const familyDue = eligible.filter(({ ticket, remaining }) => remaining <= 1 && /^[FR]/.test(ticket.node.id));
     const timed = familyDue.length ? familyDue : eligible.filter(({ ticket, remaining }) => remaining <= 0 && ticket.urgent);
     if (timed.length) {
@@ -294,6 +269,8 @@ export function* play(seed, opts = {}) {
         const result = Math.min(100 - guard, Math.max(guard, stats[effect.key] + effect.delta));
         stats[effect.key] = result;
         if ((result === 0 || result === 100) && firstAxis === undefined) firstAxis = effect.key;
+        // Край, задержанный до открытия всех дел, запоминаем: если шкала так и не отошла от края, перевод случится позже.
+        if (guard && (result === 1 || result === 99) && pendingEdge === undefined) pendingEdge = effect.key;
       }
       if (effect.type === 'money') {
         wallet += effect.delta;
@@ -305,8 +282,8 @@ export function* play(seed, opts = {}) {
       // Истории первого ряда отвечают быстро: игрок сразу видит, что мир помнит его решения.
       const epilogue = /_E\d+$/.test(choice.next);
       // Первая история (Елиазар) проходит быстро целиком: игрок видит законченное дело в первые минуты.
-      const range = choice.other_cards ?? (node.story_id === nodes.get(campaign.opening[0]).story_id ? [1, 2]
-        : node.start && openingSet.has(node.id) ? [2, 4]
+      const range = choice.other_cards ?? (node.story_id === nodes.get(campaign.opening[0]).story_id ? [1, 1]
+        : node.start && /^P/.test(node.id) && openingSet.has(node.id) ? [2, 4]
         : epilogue && node.required_role === deputy ? [1, 3]
         : node.required_role === deputy ? [Math.min(node.min_other_cards_before_next, 2), Math.min(node.max_other_cards_before_next, 6)]
         : [node.min_other_cards_before_next, node.max_other_cards_before_next]);
@@ -318,6 +295,16 @@ export function* play(seed, opts = {}) {
     }
     addF04();
     advanceDay();
+    if (role === deputy && firstAxis === undefined && pendingEdge !== undefined && unseen.size === 0) {
+      const value = stats[pendingEdge];
+      const key = pendingEdge;
+      pendingEdge = undefined;
+      if (value <= EDGE_MEMORY || value >= 100 - EDGE_MEMORY) {
+        const edge = value < 50 ? 0 : 100;
+        yield* switchRole({ type: 'edge', key, edge, value, text: campaign.demotion_orders[key][edge] });
+        return;
+      }
+    }
     if (role === deputy && firstAxis !== undefined) {
       yield* switchRole(chooseDemotion(stats, firstAxis, deckRandom, false, flags));
       return;
@@ -331,10 +318,13 @@ export function* play(seed, opts = {}) {
       reports.splice(reports.indexOf(report), 1);
       const agent = agents[report.agent], mission = report.mission;
       let bonus = mission.fit[agent.skill] ?? 0;
-      const helper = mission.helper && flags[mission.helper.flag] !== undefined && mission.helper.values.includes(flags[mission.helper.flag]);
-      if (helper) bonus += mission.helper.bonus;
+      // Помощники — люди из прежних историй, которых герой когда-то пощадил.
+      const helpers = (mission.helpers ?? []).filter(item => flags[item.flag] !== undefined && item.values.includes(flags[item.flag]));
+      for (const item of helpers) bonus += item.bonus;
+      const helper = helpers.map(item => item.id);
       const ok = agent.pts + bonus + integer(deckRandom, 0, 2) >= mission.need;
       agent.busy = null;
+      const wasRank = agent.rank;
       agent.rank = Math.max(0, Math.min(campaign.agent_ranks.length - 1, agent.rank + (ok ? 1 : -1)));
       if (ok) agent.pts++;
       flags['mission_' + mission.id] = ok ? 'ok' : 'fail';
@@ -345,7 +335,7 @@ export function* play(seed, opts = {}) {
         stats[effect.key] = result;
       }
       missionsDone.push({ id: mission.id, ok, agent: agent.name });
-      yield event({ kind: 'report', mission: mission.id, ok, agent: agent.name, rank: campaign.agent_ranks[agent.rank], helper, applied });
+      yield event({ kind: 'report', mission: mission.id, ok, agent: agent.name, rank: campaign.agent_ranks[agent.rank], rankChanged: agent.rank !== wasRank, helper, applied });
     }
     for (const mission of campaign.missions) {
       if (flags['mission_' + mission.id] || flags['mission_' + mission.id + '_sent']) continue;
@@ -425,11 +415,12 @@ export function* play(seed, opts = {}) {
     const limit = month < gatesAt ? deputyScreens[month - 1] : 100;
     while (monthCards < limit && queue.size) {
       if (month < gatesAt && month === outcomes.demotion?.month) break;
-      const ticket = getNext();
-      if (month === monthCount && queue.size === 1 && ticket?.node.id === 'F05') {
+      // Письмо жены об Иисусе — кульминация: оно приходит после последней ведомости, когда вещи уже собраны.
+      if (month === monthCount && queue.size === 1 && queue.has('F05')) {
         beforeF05 = true;
         break;
       }
+      const ticket = getNext();
       if (ticket) {
         yield* show(ticket);
       } else {
@@ -456,7 +447,7 @@ export function* play(seed, opts = {}) {
       throw new Error(`Неполная ветка ворот ${story.id}`);
     }
   }
-  yield event({ kind: 'final', wallet, target: campaign.rome.target, paused: outcomes.paused.length, physicianShort: flags.short_physician ?? 0, fuelShort: flags.short_fuel ?? 0, missions: missionsDone.slice(), demotion: outcomes.demotion });
+  yield event({ kind: 'final', wallet, ring: flags.malch_ring === true ? campaign.ring_value : 0, target: campaign.rome.target, paused: outcomes.paused.length, physicianShort: flags.short_physician ?? 0, fuelShort: flags.short_fuel ?? 0, missions: missionsDone.slice(), demotion: outcomes.demotion });
   return { ...outcomes, seen, flags, wallet, missions: missionsDone };
 }
 
@@ -513,7 +504,7 @@ export function balance(runs = 20_000) {
       summary.courier[courier] = (summary.courier[courier] ?? 0) + 1;
       for (const id of result.seen) styleCoverage.add(id);
       countSpan(summary.wallet, result.wallet);
-      if (result.wallet >= campaign.rome.target) summary.funded++;
+      if (result.wallet + (result.flags.malch_ring === true ? campaign.ring_value : 0) >= campaign.rome.target) summary.funded++;
       countSpan(summary.screens, result.screens);
       countSpan(summary.decisions, result.decisions);
       countSpan(summary.waits, result.waits);
@@ -548,7 +539,7 @@ async function interactive(seed) {
       let reply;
       if (frame.kind === 'card') {
         console.log(`\n${frame.node.speaker}\n${frame.text}`);
-        const labels = frame.node.choices.map(choice => choice.label);
+        const labels = frame.node.labels ?? frame.node.choices.map(choice => choice.label);
         if (labels[0] === labels[1]) {
           await keyboard.question(`${labels[0]} [Enter] `);
           reply = 0;
