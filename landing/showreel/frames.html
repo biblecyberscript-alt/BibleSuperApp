@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>BSA · кадры шоурила для лендинга</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap">
+<!--
+  Кадры шоурила Bible Super App для лендинга.
+  frames.html?f=home   — один кадр 1600×1000 (так его снимает render.mjs);
+  frames.html          — все кадры подряд (просмотр);
+  frames.html?still=1  — без анимации (для рендера PNG).
+  В кадре только интерфейс (телефоны на фоне-сетке). Тексты к кадрам — в FRAMES (chip, h, lead, tags); render.mjs
+  выгружает их в out/captions.json, чтобы лендинг ставил подписи своей вёрсткой.
+  Всё оформление — на CSS-переменных из фирменного стиля (те же, что в app/core/app-v3.css): графит, один лаймовый акцент,
+  Roboto 900 для заголовков и JetBrains Mono для лейблов. Блоки .phone, .grid, .halo и анимацию hover можно брать в лендинг как есть.
+-->
+<style>
+:root{
+  --ground:#19252A; --ground-top:#2F3A3F; --media:#0F171A; --surface:#222F35;
+  --ink:#F2F6F8; --meta:#B5C3C9; --accent:#82979F; --dim:color-mix(in srgb,var(--accent) 80%,var(--ground));
+  --lime:#B8E026; --glow:drop-shadow(0 0 14px color-mix(in srgb,var(--lime) 65%,transparent));
+  --f:Roboto,system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b1214;font-family:var(--f);color:var(--ink);-webkit-font-smoothing:antialiased}
+body.list{display:flex;flex-direction:column;align-items:center;gap:40px;padding:40px 0}
+body.list .stage{zoom:.6}
+
+/* ===== кадр ===== */
+.stage{position:relative;width:1600px;height:1000px;overflow:hidden;isolation:isolate;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 9%,var(--ground)) 0%,var(--ground) 55%,var(--media) 100%)}
+.stage .bgimg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(26px) saturate(1.1);opacity:.42;transform:scale(1.08);z-index:-2}
+.stage .bgimg.sharp{filter:blur(3px) saturate(1.05);opacity:.32}
+.stage .shade{position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(120% 90% at 72% 55%,transparent 0%,color-mix(in srgb,var(--ground) 60%,transparent) 55%,var(--ground) 100%)}
+.stage.center .shade{background:radial-gradient(90% 90% at 50% 55%,transparent 0%,color-mix(in srgb,var(--ground) 60%,transparent) 60%,var(--ground) 100%)}
+.stage.mirror .shade{background:radial-gradient(120% 90% at 28% 55%,transparent 0%,color-mix(in srgb,var(--ground) 60%,transparent) 55%,var(--ground) 100%)}
+
+/* сетка — только SVG-штрихи (CSS-волоски пропадают при уменьшении) */
+.grid{position:absolute;inset:0;z-index:0;pointer-events:none}
+.grid path{stroke:rgba(145,168,179,.16);stroke-width:1.5;fill:none}
+.grid .x{stroke:rgba(145,168,179,.55);stroke-width:1.5}
+.grid .sq{fill:var(--lime);filter:var(--glow)}
+.grid text{font:400 13px var(--mono);fill:var(--dim);letter-spacing:.12em}
+
+/* ===== телефон ===== */
+.scene{position:absolute;inset:0;z-index:3;perspective:1900px;pointer-events:none}
+.phone{--w:390px;position:absolute;width:calc(var(--w) + 26px);aspect-ratio:416/870;border-radius:64px;padding:13px;
+  background:linear-gradient(145deg,#3a474d 0%,#141c20 18%,#0b1013 60%,#2a353a 100%);
+  box-shadow:0 0 0 1.5px rgba(255,255,255,.08) inset,0 0 0 2px #05090b,0 60px 90px -30px rgba(0,0,0,.75),0 30px 160px -40px rgba(0,0,0,.6);
+  transform-style:preserve-3d}
+.phone .scr{position:relative;width:100%;height:100%;border-radius:52px;overflow:hidden;background:#000}
+.phone .scr img{display:block;width:100%;height:100%;object-fit:cover}
+.phone .scr::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 32%)}
+.phone .isl{position:absolute;z-index:2;left:50%;top:24px;width:118px;height:34px;margin-left:-59px;border-radius:20px;background:#000}
+.phone .btn{position:absolute;width:4px;border-radius:2px;background:#20292d}
+.phone .btn.a{left:-3px;top:190px;height:62px}.phone .btn.b{left:-3px;top:270px;height:62px}.phone .btn.c{right:-3px;top:230px;height:100px}
+.halo{position:absolute;z-index:2;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--lime) 22%,transparent),transparent);filter:blur(10px)}
+
+/* парение: мелко, медленно, у каждого объекта своя фаза (выключается ?still=1) */
+@keyframes hover{0%{translate:0 0;rotate:0deg}25%{translate:4px -9px;rotate:.25deg}50%{translate:-2px -14px;rotate:-.15deg}75%{translate:-5px -5px;rotate:.2deg}100%{translate:0 0;rotate:0deg}}
+.hv{animation:hover var(--T,8s) ease-in-out infinite;animation-delay:var(--D,0s)}
+.still *{animation:none!important}
+</style>
+</head>
+<body>
+<script>
+// ---------- данные кадров ----------
+// Подписи — по реальному тексту приложения (онбординг, экраны, брифы). Скриншоты — screens/*.webp, их снимает shoot.mjs.
+const S = n => 'screens/' + n + '.webp';
+const FRAMES = [
+  { id:'hero', n:'00', block:'Bible Super App',
+    chip:'Евангелие от Иоанна', h:['Библия.','Слово в слово.'],
+    lead:'Текст не меняется. Всё остальное — рядом с ним: карта, персонажи, путеводитель, иллюстрации и игра.',
+    tags:['Офлайн','Синодальный перевод','Форматы из Мастерской'],
+    hero:true },
+  { id:'home', n:'01', block:'Главная', chip:'Главная', h:['Начни','с главы 1'],
+    lead:'Иллюстрация главы, кнопка «читать дальше» и все форматы под рукой — на одном экране.',
+    tags:['Аниме-стиль','4 из 20 форматов','Лента главы'],
+    phones:[{s:'home',x:1010,y:65,ry:-12,rz:2,k:.89}] },
+  { id:'layers', n:'02', block:'Меню', mirror:true, chip:'Слои главы', h:['Включай','что нужно'],
+    lead:'Форматы ложатся поверх текста. Сам текст не меняется — карту, персонажей и путеводитель можно выключить в одно касание.',
+    tags:['Карта','Персонажи','Путеводитель','Иллюстрации'],
+    phones:[{s:'layers',x:200,y:65,ry:12,rz:-2,k:.89}] },
+  { id:'john', n:'03', block:'Персонажи', chip:'Формат «Персонажи»', h:['Иоанн','Креститель'],
+    lead:'Посланный Богом вестник, крестивший в воде при Иордане. Семья, связи и хроника — только то, что ты уже прочитал.',
+    tags:['Пророк и вестник','Первое упоминание · Ин 1:6','Без спойлеров'],
+    bg:'john', phones:[{s:'john',x:1010,y:65,ry:-12,rz:2,k:.89}] },
+  { id:'jesus', n:'04', block:'Персонажи', mirror:true, chip:'Формат «Персонажи»', h:['Иисус','Христос'],
+    lead:'Сын Божий, обещанный Мессия и Спаситель мира. Родословное древо, встречи и 43 события хроники.',
+    tags:['Учитель и Мессия','Родословное древо','43 события'],
+    bg:'jesus', phones:[{s:'jesus-tree',x:80,y:80,ry:18,rz:-3,k:.8,z:-120,dim:1},{s:'jesus',x:340,y:65,ry:10,rz:-1,k:.89}] },
+  { id:'map', n:'05', block:'Карта', chip:'Карта «Земля Евангелий»', h:['Галилея,','Самария, Иудея'],
+    lead:'Объёмная карта с рельефом, дорогами и городами. Три области сразу — от Капернаума до Иерусалима.',
+    tags:['3D-рельеф','Дороги и города','Три области'],
+    bg:'map', bgSharp:1, phones:[{s:'map',x:1010,y:65,ry:-12,rz:2,k:.89}] },
+  { id:'game', n:'06', block:'Игровой режим', mirror:true, chip:'Игра 16+ · Кесария, 29 год', h:['Заместитель','Пилата'],
+    lead:'Вымышленные истории на фоне реальной эпохи. Принимай просителей, отправляй людей и держи порядок в Кесарии.',
+    tags:['Свайп: нет / да','Претория','Кесария Приморская'],
+    bg:'game', phones:[{s:'game',x:80,y:80,ry:18,rz:-3,k:.8,z:-120},{s:'game-card',x:360,y:65,ry:10,rz:-1,k:.89}] },
+  { id:'guide', n:'07', block:'Путеводитель', chip:'Читалка + путеводитель', h:['Читай','и спрашивай'],
+    lead:'Путеводитель задаёт вопрос прямо в тексте главы — там, где самаритянка удивляется просьбе Иисуса.',
+    tags:['Иоанн 4','Вопрос к стиху 4:9','План чтения'],
+    phones:[{s:'guide',x:1010,y:65,ry:-12,rz:2,k:.89}] },
+  { id:'workshop', n:'08', block:'Мастерская', mirror:true, chip:'Мастерская', h:['Собери','свой BSA'],
+    lead:'Каталог форматов и готовые сборки от лидеров групп и команды: включай то, что нужно тебе и твоей группе.',
+    tags:['Сборки','Новое на неделе','Стать автором'],
+    phones:[{s:'workshop',x:200,y:65,ry:12,rz:-2,k:.89}] },
+  { id:'illustration', n:'09', block:'Иллюстрации', chip:'Иллюстрация во весь экран', h:['Глава 4','в картинках'],
+    lead:'Каждая глава — с иллюстрацией. Открой её во весь экран и листай стили.',
+    tags:['Аниме','Лоу-поли','Кибер','Кубики'],
+    bg:'illustration', bgSharp:1, phones:[{s:'illustration',x:1010,y:65,ry:-12,rz:2,k:.89}] },
+];
+
+// ---------- сборка ----------
+const qs = new URLSearchParams(location.search), still = qs.has('still');
+if (still) document.body.classList.add('still');
+
+function gridSVG(seed){
+  const W=1600,H=1000,cw=121.44,ch=129.6,x0=34.5,y0=46.5; let p='',marks='';
+  for(let x=x0;x<W;x+=cw)p+=`M${x.toFixed(1)} 0V${H}`;
+  for(let y=y0;y<H;y+=ch)p+=`M0 ${y.toFixed(1)}H${W}`;
+  const cross=(x,y)=>`<path class="x" d="M${x-11} ${y}H${x+11}M${x} ${y-11}V${y+11}"/>`;
+  let r=seed*9301+49297; const rnd=()=>((r=(r*9301+49297)%233280)/233280);
+  for(let i=0;i<13;i++)for(let j=0;j<8;j++){const x=x0+i*cw,y=y0+j*ch,v=rnd();
+    if(v<.09)marks+=cross(x,y); else if(v<.13)marks+=`<rect class="sq" x="${x-4.5}" y="${y-4.5}" width="9" height="9"/>`;
+    else if(v<.16)marks+=`<text x="${x+8}" y="${y-8}">${String(i+1).padStart(2,'0')}</text>`;}
+  return `<svg class="grid" viewBox="0 0 ${W} ${H}"><path d="${p}"/>${marks}</svg>`;
+}
+function phoneHTML(p,i){
+  const k=p.k||1, s=`left:${p.x}px;top:${p.y}px;transform:translateZ(${p.z||0}px) rotateY(${p.ry||0}deg) rotateZ(${p.rz||0}deg) scale(${k});transform-origin:50% 50%;${p.dim?'filter:brightness(.8);':''}--T:${7+i*1.7}s;--D:${-i*2.3}s`;
+  return `<div class="phone hv" style="${s}"><i class="btn a"></i><i class="btn b"></i><i class="btn c"></i><div class="scr"><img src="${S(p.s)}" alt=""><span class="isl"></span></div></div>`;
+}
+// Кадр — только UI: фон-сетка и телефоны, без надписей поверх. Подписи — отдельно (captions.json, его пишет render.mjs).
+const POS={ one:[{x:592,ry:-8,rz:1.5,k:.96}], two:[{x:410,ry:14,rz:-2,k:.88,z:-120,dim:1},{x:780,ry:-8,rz:1.5,k:.96}] };
+function frameHTML(F,idx){
+  let scene='';
+  if(F.hero){
+    const row=['guide','john','home','map','game'], ord=[0,4,1,3,2];
+    scene=`<div class="halo" style="left:500px;top:720px;width:600px;height:220px"></div>`+ord.map(i=>phoneHTML({s:row[i],x:592+(i-2)*255,y:65+Math.abs(i-2)*22,ry:-(i-2)*7,rz:(i-2)*3,k:[.8,.88,.96,.88,.8][i],z:-Math.abs(i-2)*40},i)).join('');
+  } else {
+    const ps=F.phones.map((p,i)=>Object.assign({},p,(F.phones.length>1?POS.two:POS.one)[i],{y:65}));
+    const main=ps[ps.length-1];
+    scene=`<div class="halo" style="left:${main.x-80}px;top:${main.y+600}px;width:580px;height:240px"></div>`+ps.map(phoneHTML).join('');
+  }
+  return `<section class="stage center" id="f-${F.id}">
+    ${F.bg?`<div class="bgimg${F.bgSharp?' sharp':''}" style="background-image:url(${S(F.bg)})"></div>`:''}<div class="shade"></div>
+    ${gridSVG(idx+3)}
+    <div class="scene">${scene}</div>
+  </section>`;
+}
+// подписи к кадрам для лендинга (в картинку не входят)
+window.CAPTIONS = FRAMES.map(F=>({id:F.id, n:F.n, block:F.block, label:F.chip, title:F.h.join(' '), title_lines:F.h, text:F.lead, tags:F.tags}));
+const only = qs.get('f');
+const list = only ? FRAMES.filter(F=>F.id===only) : FRAMES;
+if(!only) document.body.classList.add('list');
+document.body.insertAdjacentHTML('beforeend', list.map(F=>frameHTML(F,FRAMES.indexOf(F))).join(''));
+window.FRAMES = FRAMES.map(F=>F.id);
+</script>
+</body>
+</html>
