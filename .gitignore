@@ -37,3 +37,6 @@ app/formats/game/narrative/**/log*.txt
 app/formats/game/narrative/**/run.txt
 app/formats/game/_test20_index.js
 node_modules/
+
+landing/showreel/screens/*.png
+landing/showreel/out/
