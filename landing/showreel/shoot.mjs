@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
-import { SCREENS, MAP } from './scenes.mjs';
+import { SCREENS, MAP, MASCOT } from './scenes.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
@@ -16,7 +16,9 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 const server = createServer(async (req, res) => {
   const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^([/\\])+/, '') || 'index.html';
   try {
-    let body = await readFile(join(APP, path));
+    // /__landing/… — файлы этой папки (маскот и т. п.), остальное — из app/
+    const own = path.replace(/\\/g, '/').startsWith('__landing/');
+    let body = await readFile(own ? join(HERE, path.replace(/^__landing[/\\]/, '')) : join(APP, path));
     // только для съёмки: открываем камеру карты, чтобы наклонить её (в самом приложении ничего не меняется)
     if (path.replace(/\\/g, '/') === 'map/index.html') body = body.toString().replace('window.BSAMap = {', 'window.__cam={cam,goal,invalidate};window.BSAMap = {');
     res.writeHead(200, { 'content-type': (TYPES[extname(path)] || 'application/octet-stream') + '; charset=utf-8' }).end(body);
@@ -45,7 +47,7 @@ for (const n of names) {
   } else {
     await pg.goto(BASE); await pg.waitForTimeout(400);
     await pg.evaluate('document.fonts.ready');
-    try { await pg.evaluate('(async()=>{' + SCREENS[n] + '})()'); } catch (e) { errs.push('шаг: ' + e.message.split('\n')[0]); }
+    try { await pg.evaluate('(async()=>{' + SCREENS[n] + MASCOT + '})()'); } catch (e) { errs.push('шаг: ' + e.message.split('\n')[0]); }
     await pg.waitForTimeout(500);
   }
   await pg.screenshot({ path: join(OUT, n + '.png') });

@@ -6,6 +6,29 @@ const newGame = `BSA_UI.ui.onboarded=true;BSA_UI.runStep(10);${wait(600)}`
   + `var b=[...document.querySelectorAll('button,[data-act]')].find(x=>/Новая игра/.test(x.textContent));b&&b.click();${wait(900)}`;
 const nextCard = `var c=document.getElementById('spcard');c.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));c.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));${wait(900)}`;
 
+// Маскот путеводителя — молодой пастор в очках (лоу-поли, файлы mascot/*.webp из guide-mascot/v3).
+// В прототипе пока нарисован «листик» (svg.mascot в app-v3.js.parts/11-guide.js). Для кадров подменяем его на лету:
+// аватар-голова в маленьких местах, а над облаком вопроса — поза «думает», выглядывает из-за верхнего края окна.
+export const MASCOT = `
+const M='/__landing/mascot/';
+document.querySelectorAll('svg.mascot').forEach(s=>{
+  const host=s.parentElement, cloud=host&&host.classList.contains('gmas')&&host.closest('.gcl');
+  if(cloud){
+    const sc=document.getElementById('rscroll'); if(sc){ sc.scrollTop -= 215 - cloud.getBoundingClientRect().top; }
+    host.style.visibility='hidden';
+    if(getComputedStyle(cloud).position==='static') cloud.style.position='relative';
+    cloud.style.overflow='visible';
+    const p=document.createElement('img'); p.src=M+'w2-think.webp'; p.alt='';
+    p.style.cssText='position:absolute;right:10px;bottom:calc(100% - 3px);width:112px;height:auto;pointer-events:none;z-index:3;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))';
+    cloud.appendChild(p); return;
+  }
+  const w=s.getAttribute('width')||40, i=document.createElement('img'); i.src=M+'icon-head.webp'; i.alt='';
+  i.style.cssText='width:'+w+'px;height:'+w+'px;border-radius:50%;object-fit:cover;object-position:50% 20%;background:#D9EFA0;display:block';
+  s.replaceWith(i);
+});
+await Promise.race([Promise.all([...document.querySelectorAll('img[src^="/__landing"]')].map(i=>i.decode().catch(()=>{}))), new Promise(r=>setTimeout(r,2000))]);
+`;
+
 export const SCREENS = {
   home: `BSA_UI.ui.onboarded=true;BSA_UI.ui.tab='home';BSA_UI.render();${wait(600)}`,
   layers: `BSA_UI.ui.onboarded=true;BSA_UI.goRead(4);${wait(300)}document.querySelector('[data-act=layers]').click();${wait(600)}`,
@@ -23,8 +46,8 @@ export const SCREENS = {
   illustration: `BSA_UI.ui.onboarded=true;BSA_UI.goRead(4);${wait(300)}BSA_UI.openViewer();${wait(900)}`,
 };
 
-// 3D-карта: три области выделены вместе, средняя высота (~140 км), камера наклонена — видны города и рельеф.
+// 3D-карта: три области выделены вместе, средняя высота (~250 км, без подписей городов), камера наклонена — рельеф, города точками.
 export const MAP = {
   regions: ['galilee', 'samaria', 'judea'],
-  view: { x: 4, z: -32, dist: 300, tilt: -20, yaw: 0 },
+  view: { x: -4, z: -42, dist: 410, tilt: -16, yaw: 0 },
 };

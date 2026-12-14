@@ -32,4 +32,7 @@ for (const id of ids) {
   await pg.locator('.stage').screenshot({ path: join(OUT, `${id}.png`) });
   console.log('✓', id);
 }
+const { writeFile } = await import('node:fs/promises');
+await writeFile(join(OUT, 'captions.json'), JSON.stringify(await pg.evaluate('window.CAPTIONS'), null, 2));
+console.log('✓ captions.json');
 await browser.close(); server.close();
