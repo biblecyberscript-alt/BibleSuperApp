@@ -179,11 +179,26 @@
       await softMap(CLIPS.place.f, function () { CLIPS.place.go({ place: 'region:galilee' }); });
     },
     go: function (m) { var f = CLIPS.place.f; if (f && f.contentWindow) f.contentWindow.postMessage({ bsaMap: m }, '*'); },
+    // плавный пролёт камеры: расстояние меняется по логарифму, точка — по кривой ease-in-out
+    fly: function (to, ms) {
+      var M = CLIPS.place.f && CLIPS.place.f.contentWindow && CLIPS.place.f.contentWindow.BSAMap; if (!M) return wait(ms);
+      var c = M.state().cam, x0 = c.x, z0 = c.z, d0 = c.dist, x1 = to.x == null ? x0 : to.x, z1 = to.z == null ? z0 : to.z, d1 = to.dist, t0 = performance.now();
+      return new Promise(function (res) { (function f(now) { var k = Math.min(1, (now - t0) / ms), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+        M.view(x0 + (x1 - x0) * e, z0 + (z1 - z0) * e, d0 * Math.pow(d1 / d0, e)); if (k < 1) requestAnimationFrame(f); else res(); })(t0); });
+    },
+    cam: function () { var M = CLIPS.place.f && CLIPS.place.f.contentWindow && CLIPS.place.f.contentWindow.BSAMap; return M ? M.state().cam : { x: 0, z: 0, dist: 400 }; },
     play: async function () {
-      // прогулка по областям: каждая подсвечивается по очереди, прошлая плавно гаснет (средний план — виден объёмный рельеф)
-      var go = CLIPS.place.go, stops = ['region:gaulanitis', 'region:decapolis', 'region:perea', 'region:judea', 'region:samaria', 'region:galilee'];
-      await wait(2200);
-      for (var i = 0; i < stops.length; i++) { go({ place: stops[i] }); await wait(2600); }
+      // область → город → совсем близко → другая область → город → отлёт на верхний слой → Иерусалим → Иудея
+      var P = CLIPS.place, go = P.go;
+      await wait(2000);
+      go({ place: 'place:capernaum' }); await wait(2600);
+      var c = P.cam(); await P.fly({ dist: c.dist * .38 }, 2200); await wait(1300);
+      go({ place: 'region:samaria' }); await wait(2600);
+      go({ place: 'place:sychar' }); await wait(2600);
+      await P.fly({ dist: 1770 }, 2600); await wait(1800);
+      go({ place: 'place:jerusalem' }); await wait(3200);
+      go({ place: 'region:judea' }); await wait(2400);
+      go({ place: 'region:galilee' });
     }
   };
 

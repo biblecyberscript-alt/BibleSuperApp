@@ -234,7 +234,6 @@
     .copy { position: relative; left: auto; top: auto; transform: none; width: auto; padding: 104px 22px 0; text-align: center; }
     .tag { margin-bottom: 16px; font-size: 10.5px; }
     h1 { font-size: clamp(29px, 8.6vw, 50px); }
-    .orbit, .fx { display: none; } /* на телефоне — только заголовок и телефоны, без мелочи вокруг */
     .chip { width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 14px; }
     .chip svg { width: 24px; height: 24px; }
     .deep .floor { top: 64%; }
@@ -415,7 +414,7 @@
     var DW = { w: 1100, h: 1000, l: [30, 100, 'scale(.8) rotateY(24deg) rotateZ(-5deg)'], c: [340, 63, 'rotateX(3deg)'], r: [650, 100, 'scale(.8) rotateY(-24deg) rotateZ(5deg)'] };
     var DM = { w: 760, h: 960, l: [-80, 80, 'scale(.74) rotateY(30deg) rotateZ(-6deg)'], c: [170, 30, 'rotateX(3deg)'], r: [420, 80, 'scale(.74) rotateY(-30deg) rotateZ(6deg)'] };
     // карточки: [x %, y %] на широком и на узком экране (доли «героя»); глубина задана классом
-    var PW = [[36, 18], [8, 19], [10, 84], [33, 85], [50, 14], [88, 18]];
+    var PW = [[52, 18], [87, 16], [69, 14], [96, 42], [46, 31], [97, 72]];
     var PM = [[12, 13], [88, 13], [8, 30], [92, 31], [9, 46], [91, 46]];
     function fit() {
       var m = mobile(), D = m ? DM : DW, hw = hero.clientWidth, hh = hero.clientHeight, k, left, top;
@@ -433,33 +432,38 @@
     addEventListener('scroll', kick, { passive: true });
     function kick() {}
     function step() { raf = 0; tx += (mx - tx) * .08; ty += (my - ty) * .08; move(); if (Math.abs(mx - tx) > .001 || Math.abs(my - ty) > .001) kick(); }
-    // мелкие значки-идеи: вдалеке по краям, медленно парят; не заходят на телефоны и текст
+    // превью форматов: плотной россыпью сверху и по бокам от телефонов, на фоне (за телефонами); медленно кружат
+    // не заходят на заголовок, текст, кнопки и шапку; под телефонами ничего нет
     var orb = document.getElementById('orbit'), chips = [].slice.call(orb.querySelectorAll('.chip'));
-    var CW = [[22, 8], [40, 7], [28, 15], [45, 22], [64, 12], [77, 11], [98, 34], [98, 58], [98, 80], [2, 46], [3, 72], [20, 95], [35, 70], [3, 90]];
-    var CM = [[6, 3], [94, 3], [4, 20], [96, 22], [3, 38], [97, 40], [50, 1], [30, 3], [70, 3], [5, 52], [95, 53], [50, 46], [20, 47], [80, 47]];
-    function busy() { // прямоугольники, куда нельзя: телефоны, заголовок, текст, кнопки, шапка
+    var CW = [[44, 15], [58, 10], [62, 23], [48, 8], [78, 12], [81, 25], [93, 21], [99, 31], [94, 37], [99, 50], [97, 60], [56, 29], [74, 21], [46, 23]];
+    // на телефоне: [x %, сдвиг в px от верха блока телефонов] — по бокам над боковыми телефонами
+    var CM = [[6, -6], [94, -2], [18, 14], [82, 18], [4, 46], [96, 50], [26, -14], [74, -10], [14, 70], [86, 72], [8, 22], [92, 26], [30, 6], [70, 8]];
+    var KM = [[12, 34], [88, 38], [21, 52], [79, 50], [5, 88], [95, 92]];
+    function busy() {
       var hr = hero.getBoundingClientRect(), R = [];
-      [].slice.call(document.querySelectorAll('.dev, .copy h1, .copy p, .copy .cbtn, .copy .tag, .copy .note, header .logo, header nav, header .cbtn, .down')).forEach(function (e) { var r = e.getBoundingClientRect(); if (r.width) R.push([r.left - hr.left, r.top - hr.top, r.right - hr.left, r.bottom - hr.top]); });
+      [].slice.call(document.querySelectorAll('.copy h1, .copy p, .copy .cbtn, .copy .tag, .copy .note, header .logo, header nav, header .cbtn, .down')).forEach(function (e) { var r = e.getBoundingClientRect(); if (r.width) R.push([r.left - hr.left, r.top - hr.top, r.right - hr.left, r.bottom - hr.top]); });
       return R;
     }
     function clear(x, y, h, R, pad) { return !R.some(function (r) { return x + h + pad > r[0] && x - h - pad < r[2] && y + h + pad > r[1] && y - h - pad < r[3]; }); }
     function orbitSetup() {
-      var m = mobile(), hw = hero.clientWidth, hh = hero.clientHeight, R = busy(), P = m ? CM : CW;
-      chips.forEach(function (c, i) { var p = P[i % P.length], x = p[0] / 100 * hw, y = p[1] / 100 * hh, s = (m ? .7 : .78) - (i % 3) * .08;
-        c.dataset.x = x; c.dataset.y = y; c.dataset.s = s; c.classList.toggle('hid', !clear(x, y, 29 * s, R, m ? 8 : 34)); });
-      cards.forEach(function (c) { var x = parseFloat(c.style.left) / 100 * hw, y = parseFloat(c.style.top) / 100 * hh, h = 64 * parseFloat(c.dataset.s); c.classList.toggle('hid', !clear(x, y, h, R, m ? 8 : 30)); });
+      var m = mobile(), hw = hero.clientWidth, hh = hero.clientHeight, R = busy(), hr = hero.getBoundingClientRect(), dt = dv.getBoundingClientRect().top - hr.top;
+      chips.forEach(function (c, i) { var p = (m ? CM : CW)[i % 14], x = p[0] / 100 * hw, y = m ? dt + p[1] : p[1] / 100 * hh, s = (m ? .62 : .8) - (i % 3) * .08;
+        c.dataset.x = x; c.dataset.y = y; c.dataset.s = s; c.classList.toggle('hid', !clear(x, y, 29 * s, R, 6)); });
+      cards.forEach(function (c, i) {
+        if (m) { c.style.left = (KM[i][0] / 100 * hw) + 'px'; c.style.top = (dt + KM[i][1]) + 'px'; c.dataset.s = (c.classList.contains('mid') ? .42 : .5); }
+        var x = parseFloat(c.style.left) * (m ? 1 : hw / 100), y = parseFloat(c.style.top) * (m ? 1 : hh / 100), h = 64 * parseFloat(c.dataset.s); c.classList.toggle('hid', !clear(x, y, h, R, 6)); });
     }
     function move(now) {
       var sy = scrollY, t = (now || performance.now()) / 1000;
       document.getElementById('grid').style.transform = 'translate(' + (-tx * 18) + 'px,' + (-ty * 14 - sy * .25) + 'px)';
-      cards.forEach(function (c) { var k = c.classList.contains('far') ? .35 : c.classList.contains('mid') ? .7 : 1.15; c.style.transform = 'translate(' + (-tx * 46 * k) + 'px,' + (-ty * 34 * k - sy * (k - .6) * .35) + 'px) rotate(' + (c.dataset.r || 0) + 'deg) scale(' + (c.dataset.s || 1) + ')'; });
+      cards.forEach(function (c, i) { var k = c.classList.contains('far') ? .35 : c.classList.contains('mid') ? .7 : 1.15, an = t * (i % 2 ? .15 : -.13) + i * 2.4, ra = 10 + (i % 3) * 5; c.style.transform = 'translate(' + (-tx * 46 * k + Math.cos(an) * ra).toFixed(1) + 'px,' + (-ty * 34 * k - sy * (k - .6) * .35 + Math.sin(an) * ra * .8).toFixed(1) + 'px) rotate(' + (c.dataset.r || 0) + 'deg) scale(' + (c.dataset.s || 1) + ')'; });
       // телефоны парят (разные фазы) и чуть поворачиваются к мыши
       ['l', 'c', 'r'].forEach(function (n, i) { var D = mobile() ? DM : DW, b = D[n][2], ph = i * 2.1;
         var pk = n === 'c' ? 1 : .75; devs[n].style.transform = b + ' translate(' + (tx * 14 * pk).toFixed(2) + 'px,' + (Math.sin(t * .8 + ph) * 9 + ty * 10 * pk).toFixed(2) + 'px) rotateY(' + (tx * 12 + Math.sin(t * .5 + ph) * 1.2).toFixed(2) + 'deg) rotateX(' + (-ty * 9 + Math.cos(t * .6 + ph) * .8).toFixed(2) + 'deg)'; });
       chips.forEach(function (c, i) {
-        var s = +c.dataset.s || .7, x = +c.dataset.x + Math.sin(t * .23 + i * 1.7) * 7 - tx * 16, y = +c.dataset.y + Math.cos(t * .19 + i * 2.3) * 9 - ty * 12 - sy * .12;
+        var s = +c.dataset.s || .7, ra = 8 + (i % 4) * 4, an = t * (i % 2 ? .21 : -.17) + i * 1.9, x = +c.dataset.x + Math.cos(an) * ra - tx * 16, y = +c.dataset.y + Math.sin(an) * ra * .8 - ty * 12 - sy * .12;
         c.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + s.toFixed(3) + ')';
-        c.style.opacity = (.42 + (i % 3) * .1).toFixed(2); c.style.filter = i % 3 === 2 ? 'blur(.8px)' : '';
+        c.style.opacity = (.55 + (i % 3) * .12).toFixed(2); c.style.filter = i % 3 === 2 ? 'blur(.8px)' : '';
       });
     }
     (function loop(now) { tx += (mx - tx) * .06; ty += (my - ty) * .06; move(now); requestAnimationFrame(loop); })(performance.now());
