@@ -169,21 +169,21 @@
       }
     }
   };
-  // слева — только карта: путь Иисуса из Иудеи в Галилею через Самарию (Ин 4) и пролёты по его точкам
+  // слева — только карта: пролёты по областям Палестины, каждая подсвечивается по очереди
   CLIPS.place = {
     prep: async function () {
       await toReader(); jumpVerse('JHN.4.5', 300);
       await act('.v[data-vid="JHN.4.5"] [data-act=ent][data-id="place:sychar"]'); await wait(500);
       await act('[data-act=page][data-id=map]');
       CLIPS.place.f = await until(function () { return $('.app iframe'); }, 2500);
-      await softMap(CLIPS.place.f, function () { CLIPS.place.go({ route: ['place:jerusalem', 'place:sychar', 'place:cana'] }); });
+      await softMap(CLIPS.place.f, function () { CLIPS.place.go({ place: 'region:galilee' }); });
     },
     go: function (m) { var f = CLIPS.place.f; if (f && f.contentWindow) f.contentWindow.postMessage({ bsaMap: m }, '*'); },
     play: async function () {
-      var go = CLIPS.place.go, stops = ['place:jerusalem', 'region:judea', 'place:sychar', 'region:samaria', 'place:cana', 'region:galilee', 'place:capernaum'];
-      await wait(2600);
-      for (var i = 0; i < stops.length; i++) { go({ place: stops[i] }); await wait(2300); }
-      go({ route: ['place:jerusalem', 'place:sychar', 'place:cana'] }); await wait(800);
+      // прогулка по областям: каждая подсвечивается по очереди, прошлая плавно гаснет (средний план — виден объёмный рельеф)
+      var go = CLIPS.place.go, stops = ['region:gaulanitis', 'region:decapolis', 'region:perea', 'region:judea', 'region:samaria', 'region:galilee'];
+      await wait(2200);
+      for (var i = 0; i < stops.length; i++) { go({ place: stops[i] }); await wait(2600); }
     }
   };
 
