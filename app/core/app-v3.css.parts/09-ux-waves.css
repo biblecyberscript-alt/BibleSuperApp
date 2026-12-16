@@ -32,3 +32,18 @@
 .mtq{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font:400 15px/1.45 var(--f);color:var(--ink)}
 .mtv .t{gap:4px}.mtv .s{display:block;font-size:14px;line-height:1.4}
 .mtbar{display:flex;gap:10px;position:sticky;bottom:0;padding:10px 0 4px;background:var(--sheet)}.mtbar .btn{flex:1}
+/* 2026-12-16 · вырез камеры (Dynamic Island). Шапки стояли на жёстких 40–52 px и на iPhone с «островом» (safe-area 59 px) заезжали под него.
+   --sate — безопасная зона сверху от системы; --sat — она же, но не меньше прежних 44 px; --satx — сколько добавить к старым отступам.
+   На компьютере и в артефакте --satx = 0, всё как было. Мокап на лендинге задаёт --sate сам (у iframe env() = 0). */
+.app{--sate:env(safe-area-inset-top,0px);--sat:max(44px,var(--sate));--satx:calc(var(--sat) - 44px)}
+.sticky{height:calc(96px + var(--satx))}
+.top3{top:calc(48px + var(--satx))}
+.cover .top,.ptop,.onb .skip,.viewer .vshare,.viewer .back{top:calc(52px + var(--satx))}
+.onb .logo{top:calc(58px + var(--satx))}
+.viewer .vtitle{top:calc(54px + var(--satx))}
+.search{padding-top:calc(52px + var(--satx))}
+.ptop2,.gtop{padding-top:calc(44px + var(--satx))}
+.hhd{padding-top:calc(50px + var(--satx))}
+.sp-top{padding-top:calc(40px + var(--satx))}
+.spm .mt{top:calc(64px + var(--satx))}
+.spm>.x{top:calc(12px + var(--sate))}
