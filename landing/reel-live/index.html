@@ -33,12 +33,12 @@
 
   /* глубина за сеткой: перспективный «пол» из линий, уходящий к светящемуся горизонту */
   .deep { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; perspective: 600px; }
-  .deep .floor { position: absolute; left: -60%; right: -60%; top: 58%; height: 120%; transform: rotateX(72deg); transform-origin: 50% 0;
-    background-image: linear-gradient(rgba(184,224,38,.18) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(184,224,38,.18) 1.5px, transparent 1.5px);
-    background-size: 90px 90px; animation: floorrun 6s linear infinite;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 60%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 60%, transparent 100%); opacity: .55; }
-  @keyframes floorrun { to { background-position: 0 90px; } }
-  .deep .hz { position: absolute; left: -10%; right: -10%; top: 50%; height: 30%; background: radial-gradient(50% 60% at 50% 30%, rgba(184,224,38,.16), transparent 70%); filter: blur(10px); }
+  /* пейзаж Иудеи за сеткой: холмы и город на холме, тонированы под фирменный тёмный фон; сверху растворяется в небе */
+  .deep .land { position: absolute; left: -3%; right: -3%; bottom: -2%; height: 68vh; will-change: transform;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.55) 30%, #000 60%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.55) 30%, #000 60%); }
+  .deep .land img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; display: block; opacity: .9; }
+  .deep .land::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(13,20,23,.55) 100%), linear-gradient(90deg, rgba(25,37,42,.45), transparent 45%); }
+  .deep .hz { position: absolute; left: -10%; right: -10%; top: 46%; height: 30%; background: radial-gradient(50% 60% at 50% 30%, rgba(184,224,38,.16), transparent 70%); filter: blur(10px); }
   .deep .neb { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; filter: blur(60px); opacity: .5; animation: neb 24s ease-in-out infinite alternate; }
   .deep .n1 { left: -20vmax; top: -25vmax; background: radial-gradient(circle, rgba(64,130,140,.45), transparent 65%); }
   .deep .n2 { right: -25vmax; top: 5vmax; background: radial-gradient(circle, rgba(70,80,140,.35), transparent 65%); animation-delay: -12s; }
@@ -48,6 +48,7 @@
   /* форматы-идеи: маленькие стеклянные чипы кружат по орбитам вокруг телефонов (за ними и перед ними) */
   .orbit { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
   .chip.hid, .card.hid { visibility: hidden; }
+  .copy .sub { text-wrap: balance; }
   .chip { position: absolute; left: 0; top: 0; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 18px; will-change: transform, opacity;
     background: linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.05) 60%); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
     box-shadow: inset 0 1px 0 rgba(255,255,255,.25), inset 0 0 0 1px rgba(255,255,255,.1), 0 14px 28px -12px rgba(0,0,0,.7); display: grid; place-items: center; }
@@ -236,7 +237,8 @@
     h1 { font-size: clamp(29px, 8.6vw, 50px); }
     .chip { width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 14px; }
     .chip svg { width: 24px; height: 24px; }
-    .deep .floor { top: 64%; }
+    .deep .land { height: 62vh; }
+    .fx { display: none; } /* на телефоне карточки не спорят с мокапами — остаются только тихие значки вдалеке */
     .sub { margin: 16px auto 24px; font-size: 16.5px; }
     .cta { justify-content: center; }
     .cta .note { width: 100%; text-align: center; }
@@ -252,7 +254,7 @@
 </head>
 <body>
 <div class="bg"></div>
-<div class="deep" aria-hidden="true"><i class="neb n1"></i><i class="neb n2"></i><div class="hz"></div><div class="floor"></div></div>
+<div class="deep" aria-hidden="true"><i class="neb n1"></i><i class="neb n2"></i><div class="land" id="land"><img src="img/land.webp" alt=""></div><div class="hz"></div></div>
 <svg class="grid" id="grid" aria-hidden="true"></svg>
 <canvas id="sparks" aria-hidden="true"></canvas>
 <div class="vign"></div>
@@ -269,11 +271,10 @@
   <div class="copy">
     <div class="tag"><i></i>Bible Super App · R&amp;D · прототип</div>
     <h1><span>Библейское</span><span class="l">суперприложение</span></h1>
-    <p class="sub">Объединяем современные инструменты <b>вокруг Писания</b>: карта, персонажи, путеводитель, иллюстрации и игры — прямо в тексте.</p>
+    <p class="sub">Объединяем современные инструменты <b>вокруг Писания</b></p>
     <div class="cta">
       <a class="cbtn main" href="https://claude.ai/artifact/QdxizmHXtAJhKfRhTHywpe" target="_blank" rel="noopener">Открыть прототип
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-      <span class="note">20+ форматов · один текст</span>
     </div>
   </div>
 
@@ -412,13 +413,13 @@
     // ---- раскладки ----
     var hero = document.querySelector('.hero'), dv = document.getElementById('devices'), devs = { l: dv.querySelector('.dev.l'), c: dv.querySelector('.dev.c'), r: dv.querySelector('.dev.r') }, cards = [].slice.call(document.querySelectorAll('.card'));
     var DW = { w: 1100, h: 1000, l: [30, 100, 'scale(.8) rotateY(24deg) rotateZ(-5deg)'], c: [340, 63, 'rotateX(3deg)'], r: [650, 100, 'scale(.8) rotateY(-24deg) rotateZ(5deg)'] };
-    var DM = { w: 760, h: 960, l: [-80, 80, 'scale(.74) rotateY(30deg) rotateZ(-6deg)'], c: [170, 30, 'rotateX(3deg)'], r: [420, 80, 'scale(.74) rotateY(-30deg) rotateZ(6deg)'] };
+    var DM = { w: 760, h: 960, l: [60, 96, 'scale(.74) rotateY(28deg) rotateZ(-6deg)'], c: [170, 30, 'rotateX(3deg)'], r: [280, 96, 'scale(.74) rotateY(-28deg) rotateZ(6deg)'] };
     // карточки: [x %, y %] на широком и на узком экране (доли «героя»); глубина задана классом
     var PW = [[52, 18], [87, 16], [69, 14], [96, 42], [46, 31], [97, 72]];
     var PM = [[12, 13], [88, 13], [8, 30], [92, 31], [9, 46], [91, 46]];
     function fit() {
       var m = mobile(), D = m ? DM : DW, hw = hero.clientWidth, hh = hero.clientHeight, k, left, top;
-      if (m) { k = Math.min(hw * .8 / 420, 1); dv.style.width = D.w + 'px'; dv.style.height = D.h + 'px'; dv.style.left = ((hw - D.w) / 2) + 'px'; dv.style.top = '0'; dv.style.margin = '18px 0 ' + (-(D.h * (1 - k)) + 10) + 'px'; dv.style.transformOrigin = '50% 0'; }
+      if (m) { k = Math.min(hw * .96 / 600, 1); dv.style.width = D.w + 'px'; dv.style.height = D.h + 'px'; dv.style.left = ((hw - D.w) / 2) + 'px'; dv.style.top = '0'; dv.style.margin = '18px 0 ' + (-(D.h * (1 - k)) + 10) + 'px'; dv.style.transformOrigin = '50% 0'; }
       else { k = Math.min(hh * .9 / D.h, hw * .54 / D.w); dv.style.width = D.w + 'px'; dv.style.height = D.h + 'px'; dv.style.margin = '0'; dv.style.left = (hw * .695 - D.w / 2) + 'px'; dv.style.top = (hh * .53 - D.h / 2) + 'px'; dv.style.transformOrigin = '50% 50%'; }
       dv.style.transform = 'scale(' + k + ')';
       ['l', 'c', 'r'].forEach(function (n) { var d = D[n]; devs[n].style.left = d[0] + 'px'; devs[n].style.top = d[1] + 'px'; devs[n].style.transform = d[2]; });
@@ -434,10 +435,10 @@
     function step() { raf = 0; tx += (mx - tx) * .08; ty += (my - ty) * .08; move(); if (Math.abs(mx - tx) > .001 || Math.abs(my - ty) > .001) kick(); }
     // превью форматов: плотной россыпью сверху и по бокам от телефонов, на фоне (за телефонами); медленно кружат
     // не заходят на заголовок, текст, кнопки и шапку; под телефонами ничего нет
-    var orb = document.getElementById('orbit'), chips = [].slice.call(orb.querySelectorAll('.chip'));
-    var CW = [[44, 15], [58, 10], [62, 23], [48, 8], [78, 12], [81, 25], [93, 21], [99, 31], [94, 37], [99, 50], [97, 60], [56, 29], [74, 21], [46, 23]];
+    var land = document.getElementById('land'), orb = document.getElementById('orbit'), chips = [].slice.call(orb.querySelectorAll('.chip'));
+    var CW = [[44, 15], [58, 10], [33, 13, 1], [48, 8], [78, 12], [22, 22, 1], [93, 21], [99, 31], [3, 28, 1], [99, 50], [97, 60], [7, 92, 1], [74, 21], [31, 90, 1]];
     // на телефоне: [x %, сдвиг в px от верха блока телефонов] — по бокам над боковыми телефонами
-    var CM = [[6, -6], [94, -2], [18, 14], [82, 18], [4, 46], [96, 50], [26, -14], [74, -10], [14, 70], [86, 72], [8, 22], [92, 26], [30, 6], [70, 8]];
+    var CM = [[6, -10], [94, -6], [50, -330, 1], [82, 10], [4, 40], [96, 44], [8, -300, 1], [74, -16], [92, -310, 1], [86, 66], [8, 18], [50, -40, 1], [26, -18], [70, 8]];
     var KM = [[12, 34], [88, 38], [21, 52], [79, 50], [5, 88], [95, 92]];
     function busy() {
       var hr = hero.getBoundingClientRect(), R = [];
@@ -447,23 +448,23 @@
     function clear(x, y, h, R, pad) { return !R.some(function (r) { return x + h + pad > r[0] && x - h - pad < r[2] && y + h + pad > r[1] && y - h - pad < r[3]; }); }
     function orbitSetup() {
       var m = mobile(), hw = hero.clientWidth, hh = hero.clientHeight, R = busy(), hr = hero.getBoundingClientRect(), dt = dv.getBoundingClientRect().top - hr.top;
-      chips.forEach(function (c, i) { var p = (m ? CM : CW)[i % 14], x = p[0] / 100 * hw, y = m ? dt + p[1] : p[1] / 100 * hh, s = (m ? .62 : .8) - (i % 3) * .08;
-        c.dataset.x = x; c.dataset.y = y; c.dataset.s = s; c.classList.toggle('hid', !clear(x, y, 29 * s, R, 6)); });
+      chips.forEach(function (c, i) { var p = (m ? CM : CW)[i % 14], x = p[0] / 100 * hw, y = m ? dt + p[1] : p[1] / 100 * hh, f = p[2] || m ? 1 : 0, s = f ? .5 : (m ? .62 : .8) - (i % 3) * .06;
+        c.dataset.x = x; c.dataset.y = y; c.dataset.s = s; c.dataset.f = f; c.classList.toggle('hid', !clear(x, y, 29 * s, R, 6)); });
       cards.forEach(function (c, i) {
         if (m) { c.style.left = (KM[i][0] / 100 * hw) + 'px'; c.style.top = (dt + KM[i][1]) + 'px'; c.dataset.s = (c.classList.contains('mid') ? .42 : .5); }
         var x = parseFloat(c.style.left) * (m ? 1 : hw / 100), y = parseFloat(c.style.top) * (m ? 1 : hh / 100), h = 64 * parseFloat(c.dataset.s); c.classList.toggle('hid', !clear(x, y, h, R, 6)); });
     }
     function move(now) {
       var sy = scrollY, t = (now || performance.now()) / 1000;
-      document.getElementById('grid').style.transform = 'translate(' + (-tx * 18) + 'px,' + (-ty * 14 - sy * .25) + 'px)';
+      document.getElementById('grid').style.transform = 'translate(' + (-tx * 18) + 'px,' + (-ty * 14 - sy * .25) + 'px)'; land.style.transform = 'translate(' + (-tx * 12).toFixed(1) + 'px,' + (-ty * 8 + sy * .12).toFixed(1) + 'px) scale(1.03)';
       cards.forEach(function (c, i) { var k = c.classList.contains('far') ? .35 : c.classList.contains('mid') ? .7 : 1.15, an = t * (i % 2 ? .15 : -.13) + i * 2.4, ra = 10 + (i % 3) * 5; c.style.transform = 'translate(' + (-tx * 46 * k + Math.cos(an) * ra).toFixed(1) + 'px,' + (-ty * 34 * k - sy * (k - .6) * .35 + Math.sin(an) * ra * .8).toFixed(1) + 'px) rotate(' + (c.dataset.r || 0) + 'deg) scale(' + (c.dataset.s || 1) + ')'; });
       // телефоны парят (разные фазы) и чуть поворачиваются к мыши
       ['l', 'c', 'r'].forEach(function (n, i) { var D = mobile() ? DM : DW, b = D[n][2], ph = i * 2.1;
         var pk = n === 'c' ? 1 : .75; devs[n].style.transform = b + ' translate(' + (tx * 14 * pk).toFixed(2) + 'px,' + (Math.sin(t * .8 + ph) * 9 + ty * 10 * pk).toFixed(2) + 'px) rotateY(' + (tx * 12 + Math.sin(t * .5 + ph) * 1.2).toFixed(2) + 'deg) rotateX(' + (-ty * 9 + Math.cos(t * .6 + ph) * .8).toFixed(2) + 'deg)'; });
       chips.forEach(function (c, i) {
-        var s = +c.dataset.s || .7, ra = 8 + (i % 4) * 4, an = t * (i % 2 ? .21 : -.17) + i * 1.9, x = +c.dataset.x + Math.cos(an) * ra - tx * 16, y = +c.dataset.y + Math.sin(an) * ra * .8 - ty * 12 - sy * .12;
+        var s = +c.dataset.s || .7, ra = 8 + (i % 4) * 4, an = t * (i % 2 ? .21 : -.17) + i * 1.9, f = +c.dataset.f, pk = f ? 6 : 16, x = +c.dataset.x + Math.cos(an) * ra - tx * pk, y = +c.dataset.y + Math.sin(an) * ra * .8 - ty * pk * .75 - sy * (f ? .05 : .12);
         c.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + s.toFixed(3) + ')';
-        c.style.opacity = (.55 + (i % 3) * .12).toFixed(2); c.style.filter = i % 3 === 2 ? 'blur(.8px)' : '';
+        c.style.opacity = f ? '.26' : (.55 + (i % 3) * .1).toFixed(2); c.style.filter = f ? 'blur(1.4px)' : '';
       });
     }
     (function loop(now) { tx += (mx - tx) * .06; ty += (my - ty) * .06; move(now); requestAnimationFrame(loop); })(performance.now());
