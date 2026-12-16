@@ -11,7 +11,7 @@ APP = HERE.parent.parent / 'app'
 DIST = HERE / 'dist'
 PRE_CHARS = {'assets/chars/%s.webp' % k for k in ('jesus-christ', 'mary-mother-jesus', 'joseph-husband-mary', 'jacob-father-joseph', 'james-brother-jesus', 'joses-brother-jesus', 'simon-brother-jesus', 'jude-brother-jesus', 'samaritan-woman', 'jesus-brothers')}
 
-HEAD = '''<style>html,body{background:#19252a}#app.app{--sate:59px}
+HEAD = '''<style>html,body{background:#0b1114}html:not(.reel-on) #app{opacity:0}#app.app{--sate:59px}
 /* в шоу-риле превью места — готовая картинка без подгрузки живой карты */
 .phead iframe.live{display:none}
 /* и без эффекта «проявления» портрета и карты из знака BSA: картинки уже загружены */
