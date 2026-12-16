@@ -135,13 +135,13 @@
   function verseTop(vid, y) { var s = sc(), v = s && s.querySelector('.v[data-vid="' + vid + '"]'); return v ? s.scrollTop + v.getBoundingClientRect().top - s.getBoundingClientRect().top - y : 0; }
 
   /* ---------- три экрана лендинга: каждый крутится сам по себе и возвращается в исходное состояние (loop) ---------- */
-  // центр — главный экран: иллюстрация главы → вниз к вопросу путеводителя (шторка снизу) → ответ → обратно к иллюстрации
+  // центр — главный экран: иллюстрация главы → вниз к отметке путеводителя (шторка снизу) → обратно, и обложка дважды меняет стиль
+  // родной «плиточной» сменой приложения: Аниме → Кубический мир → Кибердревность
   CLIPS.home = { loop: true,
-    prep: async function () { await toReader(); sc().scrollTop = 0; await wait(300); },
+    prep: async function () { BSA.settings.set('bsa.illustrations', 'styleId', 'cyber'); await toReader(); sc().scrollTop = 0; await wait(300); },
     play: async function () {
-      await wait(1700);
-      // круг за кругом — разные отметки путеводителя главы: вопрос (первый раз — с живым ответом), затем факты, и снова по кругу.
-      // Перезагрузки нет: уже отвеченный вопрос просто открывается с ответом.
+      await wait(1300);
+      // круг за кругом — разные отметки путеводителя главы: вопрос (первый раз — с живым ответом), затем факты, и снова по кругу
       var marks = [].slice.call(document.querySelectorAll('.gm.g[data-g=q]')).concat([].slice.call(document.querySelectorAll('.gm.g[data-g=f]'))).slice(0, 4);
       if (!marks.length) { await wait(1500); return; }
       var H = CLIPS.home, k = (H.n = (H.n || 0) + 1) - 1, q = marks[k % marks.length], vid = q.dataset.v, mid = q.dataset.id;
@@ -150,41 +150,42 @@
       q = el('.gm.g[data-id="' + mid + '"]') || q; q.click(); await wait(1500);
       var o = q.dataset.g === 'q' && await until(function () { return el('.gcl:not(.gone) .gopt:not(.own):not(.on)'); }, 600);
       if (o && !el('.gcl:not(.gone) .gopt.on')) { o.click(); await wait(2300); } else await wait(1900);
-      await act('.gcl:not(.gone) .gcx'); await wait(500);
-      await glide(0, H.back); await wait(600);
+      await act('.gcl:not(.gone) .gcx'); await wait(400);
+      U.nextStyle(4, 'anime'); await wait(300);   // обложка сейчас за кадром — тихо возвращаем первый стиль
+      await glide(0, H.back); await wait(1100);
+      U.nextStyle(4, 'cube'); await wait(1900);
+      U.nextStyle(4, 'cyber'); await wait(1600);
     }
   };
-  // справа — персонажи: превью Иисуса → родословное древо → хроника его жизни → обратно к тексту
+  // справа — персонажи: текст плавно едет, по очереди открываются Иоанн Креститель и Иисус (по ~2,8 с)
   CLIPS.people = { loop: true,
-    prep: async function () { await toReader(); jumpVerse('JHN.4.6', 340); await wait(150); await glide(sc().scrollTop - 50, 300); await wait(200); },  // лёгкий подъём — показывает шапку читалки
+    prep: async function () { await toReader(); jumpVerse('JHN.4.1', 330); await wait(200); },
     play: async function () {
-      await wait(900);
-      await act('.v[data-vid="JHN.4.6"] [data-act=ent][data-id="person:jesus-christ"]'); await wait(1500);
-      await act('[data-act=page][data-id=pfamily]'); await wait(2100);
-      await act('[data-act=back]'); await wait(650);
-      await act('[data-act=page][data-id=pchron]'); await wait(2300);
-      await act('[data-act=back]'); await wait(650);
-      await act('button[data-act=sclose]'); await wait(700);
+      var who = [['JHN.4.1', 'person:john-baptist', 330], ['JHN.4.6', 'person:jesus-christ', 300]];
+      for (var i = 0; i < who.length; i++) {
+        var w = who[i], to = verseTop(w[0], w[2]); await glide(to, Math.min(2200, 1100 + Math.abs(to - sc().scrollTop) * .6)); await wait(500);
+        await act('.v[data-vid="' + w[0] + '"] [data-act=ent][data-id="' + w[1] + '"]'); await wait(2800);
+        await act('button[data-act=sclose]'); await wait(800);
+      }
     }
   };
-  // слева — места: превью Сихаря → карта, приближение → пролёт по областям с подсветкой → обратно к тексту
-  CLIPS.place = { loop: true,
-    prep: async function () { await toReader(); jumpVerse('JHN.4.5', 340); await wait(150); await glide(sc().scrollTop - 50, 300); await wait(200); },  // лёгкий подъём — показывает шапку читалки
-    play: async function () {
-      await wait(900);
-      await act('.v[data-vid="JHN.4.5"] [data-act=ent][data-id="place:sychar"]'); await wait(1500);
+  // слева — только карта: путь Иисуса из Иудеи в Галилею через Самарию (Ин 4) и пролёты по его точкам
+  CLIPS.place = {
+    prep: async function () {
+      await toReader(); jumpVerse('JHN.4.5', 300);
+      await act('.v[data-vid="JHN.4.5"] [data-act=ent][data-id="place:sychar"]'); await wait(500);
       await act('[data-act=page][data-id=map]');
-      var mf = await until(function () { return $('.app iframe'); }, 2500), go = function (k) { if (mf && mf.contentWindow) mf.contentWindow.postMessage({ bsaMap: { place: k } }, '*'); };
-      // карта проявляется сразу на Самарии (там Сихарь) — рельеф уже прорисован; дальше пролёт по соседним областям
-      await softMap(mf, function () { go('region:samaria'); }); await wait(1300);
-      go('region:galilee'); await wait(1800);
-      go('region:judea'); await wait(1800);
-      go('region:samaria'); await wait(1500);
-      await act('[data-act=back]'); await wait(650);
-      await act('button[data-act=sclose]'); await wait(700);
+      CLIPS.place.f = await until(function () { return $('.app iframe'); }, 2500);
+      await softMap(CLIPS.place.f, function () { CLIPS.place.go({ route: ['place:jerusalem', 'place:sychar', 'place:cana'] }); });
+    },
+    go: function (m) { var f = CLIPS.place.f; if (f && f.contentWindow) f.contentWindow.postMessage({ bsaMap: m }, '*'); },
+    play: async function () {
+      var go = CLIPS.place.go, stops = ['place:jerusalem', 'region:judea', 'place:sychar', 'region:samaria', 'place:cana', 'region:galilee', 'place:capernaum'];
+      await wait(2600);
+      for (var i = 0; i < stops.length; i++) { go({ place: stops[i] }); await wait(2300); }
+      go({ route: ['place:jerusalem', 'place:sychar', 'place:cana'] }); await wait(800);
     }
   };
-
 
   async function reel() {
     // исходное состояние: онбординг пройден, форматы включены, главы 1–3 прочитаны (путеводитель ведёт по главе 4)
@@ -196,6 +197,7 @@
     var list = CLIPS[one] ? [one] : ORDER;
     if (one === 'idle') { await veilOff(); return; }  // ?clip=idle — приложение без сценария (для отладки)
     if (one) document.documentElement.classList.add('clip-' + one);
+    if (one === 'place') { await CLIPS.place.prep(); await veilOff(); for (;;) await CLIPS.place.play(); }
     if (CLIPS[one] && CLIPS[one].loop) {  // один экран лендинга: подготовка под шторкой один раз, дальше бесконечно без затемнений
       var c1 = CLIPS[one]; await c1.prep(); await veilOff();
       for (;;) { await c1.play(); }
