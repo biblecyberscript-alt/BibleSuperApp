@@ -2,24 +2,68 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bible Super App · шоу-рил</title>
-<meta name="claude:search" content="Посадочная страница Bible Super App: три мокапа iPhone под разным наклоном, в каждом само крутится настоящее приложение (слева пролёты по карте, в центре иллюстрация главы и путеводитель в шторке снизу, справа персонажи). Вокруг летают квадратные стеклянные карточки форматов без подписей — карта, персонажи, путеводитель, иллюстрации, игра, хроника — как идея суперприложения. Раскладка подстраивается под компьютер и телефон.">
+<meta name="claude:search" content="Посадочная страница Bible Super App — «Библейское суперприложение»: шапка с логотипом и кнопкой «Стать партнёром», заголовок и подпись «Объединяем современные инструменты вокруг Писания», кнопка «Открыть прототип», стрелка вниз к разделу «Как это работает». Справа три телефона под наклоном с настоящим приложением (карта, путеводитель, персонажи), вокруг на технологичной лаймовой сетке парят двадцать стеклянных карточек форматов с параллаксом. Есть мобильная и компьютерная раскладка.">
 <link rel="icon" href="assets/brand/logo-mark.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap">
 <style>
-  /* Лендинг: три телефона под наклоном с настоящим приложением (reel.html?clip=…) и летающие вокруг стеклянные карточки форматов.
-     Две раскладки сцены — широкая (компьютер) и высокая (телефон); сцена целиком масштабируется под окно. */
-  :root { --lime: #C6EE3A; --ink: #EEF2F4; --f: Roboto, system-ui, sans-serif; }
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #0a0f12; color: var(--ink); font-family: var(--f); -webkit-font-smoothing: antialiased; }
-  body { background:
-      radial-gradient(40vmax 28vmax at 50% 86%, rgba(198,238,58,.12), transparent 70%),
-      radial-gradient(42vmax 34vmax at 14% 28%, rgba(48,96,104,.32), transparent 70%),
-      radial-gradient(42vmax 34vmax at 86% 32%, rgba(64,78,120,.28), transparent 70%),
-      #0a0f12; }
-  .stage { position: absolute; left: 50%; top: 50%; transform-origin: 50% 50%; perspective: 2600px; }
+  /* Лендинг BSA: технологичная сетка → парящие карточки форматов (параллакс) → три телефона с настоящим приложением → текст и кнопки.
+     Фирменный стиль: графит #19252A, один лаймовый акцент #B8E026, Roboto 900 капсом, JetBrains Mono для меток. */
+  :root { --ground: #19252A; --lime: #B8E026; --lime2: #D6FF3A; --ink: #F2F6F8; --acc: #82979F; --f: Roboto, system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  html, body { margin: 0; background: #0d1518; color: var(--ink); font-family: var(--f); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
 
+  /* ---------- фон и сетка (за всем) ---------- */
+  .bg { position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background: radial-gradient(60vw 50vh at 72% 38%, rgba(184,224,38,.07), transparent 70%),
+      radial-gradient(50vw 60vh at 10% 10%, rgba(70,120,130,.22), transparent 70%),
+      radial-gradient(60vw 50vh at 90% 100%, rgba(60,80,120,.18), transparent 70%),
+      linear-gradient(180deg, #1f2c31 0%, #19252A 45%, #121c20 100%); }
+  .grid { position: fixed; left: -10vw; top: -10vh; width: 120vw; height: 120vh; z-index: 0; pointer-events: none; will-change: transform; }
+  .grid .ln { stroke: rgba(145,168,179,.16); stroke-width: 1.2; }
+  .grid .cr { stroke: rgba(184,224,38,.55); stroke-width: 1.4; }
+  .grid .sq { fill: var(--lime); filter: drop-shadow(0 0 6px rgba(184,224,38,.7)); }
+  .grid text { font: 500 11px var(--mono); fill: rgba(130,151,159,.75); letter-spacing: .12em; }
+  .vign { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(5,9,11,.55) 100%); }
+
+  /* ---------- шапка ---------- */
+  header { position: absolute; left: 0; right: 0; top: 0; z-index: 20; display: flex; align-items: center; gap: 28px; padding: 26px clamp(20px, 5vw, 72px); }
+  header .logo img { height: 30px; display: block; }
+  header nav { display: flex; gap: 26px; margin-left: auto; font: 500 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--acc); }
+  header nav a:hover { color: var(--ink); }
+  .cbtn { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 22px; border-radius: 16px; font: 700 13px var(--mono); letter-spacing: .1em; text-transform: uppercase; transition: transform .2s, box-shadow .2s, background .2s; white-space: nowrap; }
+  .cbtn.out { border: 2px solid var(--lime); color: var(--ink); background: rgba(25,37,42,.45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); height: 44px; }
+  .cbtn.out:hover { box-shadow: 0 0 22px rgba(184,224,38,.35); }
+  .cbtn.main { background: var(--lime); color: #11191c; height: 58px; padding: 0 28px; border-radius: 18px; font-size: 14px; box-shadow: 0 0 0 1px rgba(214,255,58,.4), 0 14px 40px -10px rgba(184,224,38,.6); }
+  .cbtn.main:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(214,255,58,.6), 0 18px 50px -8px rgba(184,224,38,.75); }
+  .cbtn svg { flex: none; }
+
+  /* ---------- первый экран ---------- */
+  .hero { position: relative; z-index: 1; min-height: 100vh; min-height: 100svh; overflow: hidden; }
+  .fx { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  .copy { position: absolute; z-index: 5; left: clamp(20px, 6vw, 96px); top: 50%; transform: translateY(-50%); width: min(540px, 36vw); }
+  .tag { display: inline-flex; align-items: center; gap: 10px; font: 500 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--acc); margin-bottom: 26px; }
+  .tag i { width: 9px; height: 9px; background: var(--lime); box-shadow: 0 0 10px var(--lime); }
+  h1 { margin: 0; font: 900 clamp(38px, 3.9vw, 66px)/.98 var(--f); letter-spacing: -.01em; text-transform: uppercase; }
+  h1 span { display: block; }
+  h1 .l { color: var(--lime); text-shadow: 0 0 28px rgba(184,224,38,.45); }
+  .sub { margin: 26px 0 36px; font: 400 clamp(17px, 1.4vw, 21px)/1.5 var(--f); color: rgba(242,246,248,.78); max-width: 460px; }
+  .sub b { color: var(--ink); font-weight: 500; }
+  .cta { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .cta .note { font: 500 11px var(--mono); letter-spacing: .12em; color: var(--acc); text-transform: uppercase; }
+  .down { position: absolute; z-index: 6; left: 50%; bottom: 26px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; font: 500 11px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--acc); }
+  .down .ring { width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid rgba(184,224,38,.55); display: grid; place-items: center; animation: bob 2.2s ease-in-out infinite; }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
+  .down:hover .ring { box-shadow: 0 0 18px rgba(184,224,38,.4); }
+
+  /* три телефона: своя сцена, масштабируется под место */
+  .devices { position: absolute; z-index: 3; perspective: 2600px; transform-origin: 50% 50%; }
   /* ---------- телефон ---------- */
-  .dev { position: absolute; width: 420px; height: 874px; transform-origin: 50% 50%; transform-style: preserve-3d; transition: transform .6s ease; }
+  .dev { position: absolute; width: 420px; height: 874px; transform-origin: 50% 50%; transform-style: preserve-3d;  }
   .floor { position: absolute; left: 50%; bottom: -40px; width: 480px; height: 64px; margin-left: -240px; border-radius: 50%;
     background: radial-gradient(closest-side, rgba(0,0,0,.65), rgba(0,0,0,0)); filter: blur(6px); }
   .phone { position: absolute; inset: 0; border-radius: 68px; padding: 4px;
@@ -48,22 +92,32 @@
   .dev.l, .dev.r { z-index: 1; } .dev.c { z-index: 2; }
   .dev.l .phone, .dev.r .phone { filter: brightness(.9); }
 
-  /* ---------- карточки форматов: квадратное «стекло», без подписей, парят вокруг ---------- */
-  .card { position: absolute; width: 128px; height: 128px; margin: -64px 0 0 -64px; z-index: 3; transform: rotate(var(--r, 0deg)) scale(var(--s, 1)); }
+
+  .dev .phone { box-shadow: 0 60px 100px -24px rgba(0,0,0,.8), 0 18px 40px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.08); }
+  .dev.l, .dev.r { z-index: 1; } .dev.c { z-index: 2; }
+  .dev.l .phone, .dev.r .phone { filter: brightness(.9); }
+
+  /* ---------- карточки форматов: стекло, парят на трёх глубинах ---------- */
+  .card { position: absolute; width: 128px; height: 128px; margin: -64px 0 0 -64px; will-change: transform; }
   .card .fl { position: absolute; inset: 0; border-radius: 30px; overflow: hidden; animation: float var(--d, 7s) ease-in-out var(--dl, 0s) infinite alternate;
     background: linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.04) 60%);
-    -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3);
+    -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3);
     box-shadow: inset 0 1px 0 rgba(255,255,255,.24), inset 0 0 0 1px rgba(255,255,255,.1), 0 24px 44px -16px rgba(0,0,0,.75); }
   .card .fl::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(90px 60px at 20% 0%, rgba(255,255,255,.12), transparent 70%); }
+  .card.far .fl { filter: blur(1.4px) saturate(.8); opacity: .55; }
+  .card.mid .fl { opacity: .9; }
   @keyframes float { 0% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(var(--fx, 8px), calc(var(--fy, -14px) * .6)) rotate(calc(var(--fr, 3deg) * -.5)); } 100% { transform: translate(calc(var(--fx, 8px) * -.4), var(--fy, -14px)) rotate(var(--fr, 3deg)); } }
   .card .art { position: absolute; inset: 10px; border-radius: 21px; overflow: hidden; }
+  /* значок формата-идеи: крупная линия-иконка с лаймовым свечением */
+  .card .ic { position: absolute; inset: 0; display: grid; place-items: center; }
+  .card .ic svg { width: 56px; height: 56px; fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+  .card .ic svg .a { stroke: var(--lime2); filter: drop-shadow(0 0 5px rgba(184,224,38,.8)); }
+  .card .ic svg .af { fill: var(--lime2); stroke: none; filter: drop-shadow(0 0 5px rgba(184,224,38,.8)); }
+  .card .ic svg .pulse { animation: icp 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes icp { 0%,100% { opacity: .55; transform: scale(.92); } 50% { opacity: 1; transform: scale(1.06); } }
 
-  /* карта: кадры настоящей карты приложения (объёмные гексы), медленный наезд и смена кадра */
-  .a-map img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: kb 12s ease-in-out infinite; }
-  .a-map img.m2 { animation: kb 12s ease-in-out infinite, mapx 12s ease-in-out infinite; }
-  @keyframes kb { 0%,100% { transform: scale(1.12) translate(2%, 1%); } 50% { transform: scale(1.32) translate(-3%, -2%); } }
-  @keyframes mapx { 0%,40% { opacity: 0; } 50%,90% { opacity: 1; } 100% { opacity: 0; } }
-
+  /* карта: «проваливание» вглубь — дальний, средний и ближний планы настоящей карты, общий центр у Капернаума */
+  .a-map img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 33.3%; will-change: transform, opacity; }
   /* персонажи: три лица на ветке, мягко «дышат» по очереди */
   .a-ppl svg { position: absolute; inset: 0; }
   .a-ppl .av { position: absolute; width: 40px; height: 40px; border-radius: 50%; background: #1d2a2f 50% 18% / cover; box-shadow: 0 0 0 2px rgba(198,238,58,.9), 0 6px 14px rgba(0,0,0,.5); animation: bob 3s ease-in-out infinite; }
@@ -100,7 +154,7 @@
   .a-ill .tiles { position: absolute; inset: 0; pointer-events: none; }
   .a-ill .tiles i { position: absolute; background-repeat: no-repeat; animation: tileOut .23s cubic-bezier(.4,0,.2,1) both; }
   @keyframes tileOut { to { transform: scale(.3); opacity: 0; } }
-  .a-ill .nm { display: none;  position: absolute; left: 8px; bottom: 7px; padding: 3px 7px; border-radius: 8px; font: 600 9.5px/1 var(--f); letter-spacing: .02em; color: #fff; background: rgba(10,15,18,.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .a-ill .nm { display: none;  display: none;  position: absolute; left: 8px; bottom: 7px; padding: 3px 7px; border-radius: 8px; font: 600 9.5px/1 var(--f); letter-spacing: .02em; color: #fff; background: rgba(10,15,18,.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 
   /* игра: колода разных карт-персонажей; верхняя улетает за край то вправо, то влево, следующая поднимается */
   .a-game .cd { position: absolute; left: 50%; top: 14px; width: 58px; height: 80px; margin-left: -29px; border-radius: 9px; overflow: hidden;
@@ -119,25 +173,101 @@
   .a-chr .axis::after { content: ""; position: absolute; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 10px var(--lime); animation: run 4s ease-in-out infinite alternate; }
   @keyframes run { from { left: 0; } to { left: calc(100% - 8px); } }
 
-  @media (prefers-reduced-motion: reduce) { .card *, .card *::before, .card *::after { animation: none !important; } }
+
+  @media (prefers-reduced-motion: reduce) { .card *, .card *::before, .card *::after, .down .ring { animation: none !important; } }
+
+  /* ---------- как это работает ---------- */
+  .how { position: relative; z-index: 2; padding: 120px clamp(20px, 6vw, 96px) 110px; }
+  .how h2 { margin: 0 0 14px; font: 900 clamp(32px, 3.6vw, 56px)/1 var(--f); text-transform: uppercase; letter-spacing: -.01em; }
+  .how h2 span { color: var(--lime); text-shadow: 0 0 22px rgba(184,224,38,.4); }
+  .how .lead { margin: 0 0 54px; color: rgba(242,246,248,.7); font-size: 18px; line-height: 1.5; max-width: 620px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .step { position: relative; border-radius: 26px; padding: 22px; min-height: 420px; overflow: hidden; background: rgba(25,37,42,.6); border: 1px solid rgba(130,151,159,.3);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 30px 60px -30px rgba(0,0,0,.7); }
+  .step img { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 62%; object-fit: cover; object-position: 50% 20%; -webkit-mask-image: linear-gradient(180deg, transparent, #000 30%); mask-image: linear-gradient(180deg, transparent, #000 30%); opacity: .95; }
+  .step .n { font: 700 12px var(--mono); letter-spacing: .14em; color: var(--lime); }
+  .step h3 { margin: 12px 0 10px; font: 900 24px/1.1 var(--f); text-transform: uppercase; }
+  .step p { margin: 0; color: rgba(242,246,248,.72); font-size: 15.5px; line-height: 1.5; max-width: 320px; position: relative; z-index: 1; }
+  .partner { position: relative; z-index: 2; margin: 0 clamp(20px, 6vw, 96px) 90px; border-radius: 30px; padding: 46px clamp(22px, 4vw, 56px); display: flex; align-items: center; gap: 30px; flex-wrap: wrap;
+    background: linear-gradient(120deg, rgba(184,224,38,.14), rgba(25,37,42,.7) 50%); border: 1px solid rgba(184,224,38,.35); }
+  .partner h3 { margin: 0 0 8px; font: 900 clamp(24px, 2.4vw, 36px)/1.05 var(--f); text-transform: uppercase; }
+  .partner p { margin: 0; color: rgba(242,246,248,.72); max-width: 560px; line-height: 1.5; }
+  .partner .cbtn { margin-left: auto; }
+  footer { position: relative; z-index: 2; padding: 0 clamp(20px, 6vw, 96px) 40px; display: flex; justify-content: space-between; font: 500 11px var(--mono); letter-spacing: .14em; color: var(--acc); text-transform: uppercase; }
+
+  /* ---------- телефон / узкий экран ---------- */
+  @media (max-width: 899px) {
+    header { padding: 18px 18px; gap: 12px; }
+    header nav { display: none; }
+    header .cbtn.out { margin-left: auto; height: 38px; padding: 0 14px; font-size: 11px; border-radius: 13px; }
+    header .logo img { height: 24px; }
+    .hero { min-height: 0; padding-bottom: 96px; }
+    .copy { position: relative; left: auto; top: auto; transform: none; width: auto; padding: 104px 22px 0; text-align: center; }
+    .tag { margin-bottom: 16px; font-size: 10.5px; }
+    h1 { font-size: clamp(27px, 8.3vw, 48px); }
+    .sub { margin: 16px auto 24px; font-size: 16.5px; }
+    .cta { justify-content: center; }
+    .cta .note { width: 100%; text-align: center; }
+    .devices { position: relative; }
+    .down { bottom: 22px; }
+    .how { padding-top: 70px; }
+    .steps { grid-template-columns: 1fr; }
+    .step { min-height: 380px; }
+    .partner .cbtn { margin-left: 0; }
+    footer { flex-direction: column; gap: 8px; }
+  }
 </style>
 </head>
 <body>
-<div class="stage" id="stage">
-  <div class="dev l" data-clip="place" data-title="Карта"></div>
-  <div class="dev c" data-clip="home" data-title="Чтение и путеводитель"></div>
-  <div class="dev r" data-clip="people" data-title="Персонажи"></div>
+<div class="bg"></div>
+<svg class="grid" id="grid" aria-hidden="true"></svg>
+<div class="vign"></div>
 
-  <div class="card" aria-label="Карта"><div class="fl"><div class="art a-map"><img src="img/map-near.webp" alt=""><img class="m2" src="img/map-route.webp" alt=""></div></div></div>
-  <div class="card" aria-label="Персонажи"><div class="fl"><div class="art a-ppl"><svg viewBox="0 0 108 108" aria-hidden="true">
-      <path class="ln" d="M54 52 V64 H26 V70" fill="none" stroke="rgba(238,242,244,.5)" stroke-width="1.6"/><path class="ln" d="M54 64 H84 V70" fill="none" stroke="rgba(238,242,244,.5)" stroke-width="1.6"/></svg>
-      <i class="av p1"></i><i class="av p2"></i><i class="av p3"></i></div></div></div>
-  <div class="card" aria-label="Путеводитель"><div class="fl"><div class="art a-gd"><div class="sheet"></div><div class="bub"><i></i><i></i><i></i><div class="q">?</div></div>
-      <div class="head"><img src="assets/guide/icon-head.webp" alt=""></div></div></div></div>
-  <div class="card" aria-label="Иллюстрации"><div class="fl"><div class="art a-ill" id="illsw"><img src="assets/ill/jhn4-anime.webp" alt=""></div></div></div>
-  <div class="card" aria-label="Игра"><div class="fl"><div class="art a-game" id="deck"></div></div></div>
-  <div class="card" aria-label="Хроника"><div class="fl"><div class="art a-chr"><div class="bars"></div><div class="axis"></div></div></div></div>
-</div>
+<section class="hero" id="top">
+  <header>
+    <a class="logo" href="#top" aria-label="Bible Super App"><img src="assets/brand/logo.webp" alt="Bible Super App"></a>
+    <nav aria-label="Разделы"><a href="#how">Как это работает</a><a href="#formats">Форматы</a><a href="#partner">Партнёрам</a></nav>
+    <a class="cbtn out" href="#partner">Стать партнёром</a>
+  </header>
+
+  <div class="fx" id="formats" aria-label="Форматы суперприложения"><div class="card near" aria-label="Карта"><div class="fl"><div class="art a-map"><img src="img/map-z0.webp" alt=""><img src="img/map-z1.webp" alt=""><img src="img/map-z2.webp" alt=""></div></div></div><div class="card mid" aria-label="Персонажи"><div class="fl"><div class="art a-ppl"><svg viewBox="0 0 108 108" aria-hidden="true"><path class="ln" d="M54 52 V64 H26 V70" fill="none" stroke="rgba(238,242,244,.5)" stroke-width="1.6"/><path class="ln" d="M54 64 H84 V70" fill="none" stroke="rgba(238,242,244,.5)" stroke-width="1.6"/></svg><i class="av p1"></i><i class="av p2"></i><i class="av p3"></i></div></div></div><div class="card near" aria-label="Путеводитель"><div class="fl"><div class="art a-gd"><div class="sheet"></div><div class="bub"><i></i><i></i><i></i><div class="q">?</div></div><div class="head"><img src="assets/guide/icon-head.webp" alt=""></div></div></div></div><div class="card near" aria-label="Иллюстрации"><div class="fl"><div class="art a-ill" id="illsw"><img src="assets/ill/jhn4-anime.webp" alt=""></div></div></div><div class="card mid" aria-label="Игра"><div class="fl"><div class="art a-game" id="deck"></div></div></div><div class="card mid" aria-label="Хроника"><div class="fl"><div class="art a-chr"><div class="bars"></div><div class="axis"></div></div></div></div><div class="card mid" aria-label="Ключевые стихи"><div class="fl"><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 30c0-7 3-12 9-14M10 30h7v7h-7zM24 30c0-7 3-12 9-14M24 30h7v7h-7z"/><path class="a pulse" d="M38 8l1.6 3.4 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z"/></svg></div></div></div><div class="card far" aria-label="Аудио-Библия"><div class="fl"><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24v0M12 18v12M18 12v24M24 16v16M30 8v32M36 15v18M42 21v6"/><path class="a pulse" d="M30 8v32"/></svg></div></div></div><div class="card mid" aria-label="Язык оригинала"><div class="fl"><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 38 16 10l8 28M11 28h10"/><path class="a" d="M28 38h12M30 38c-3-3-4-7-4-11 0-7 4-11 8-11s8 4 8 11c0 4-1 8-4 11"/></svg></div></div></div><div class="card far" aria-label="Параллельные места"><div class="fl"><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="8" width="16" height="22" rx="3"/><rect x="26" y="18" width="16" height="22" rx="3"/><path class="a" d="M16 34c0 5 4 6 10 2M32 14c0-5-4-6-10-2"/></svg></div></div></div><div class="card far" aria-label="Заметки"><div class="fl"><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38l2-8L32 10l6 6-20 20z"/><path class="a" d="M28 14l6 6M8 42h32"/></svg></div></div></div><div class="card mid" aria-label="Молитвы"><div class="fl"><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="18" y="22" width="12" height="20" rx="2"/><path d="M24 22v-3"/><path class="a pulse" d="M24 6c4 4 5 7 3 10s-6 3-6 0c0-3 3-4 3-10z"/></svg></div></div></div><div class="card far" aria-label="План чтения"><div class="fl"><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="34" height="30" rx="5"/><path d="M7 18h34M15 6v8M33 6v8"/><path class="a" d="M16 29l5 5 11-11"/></svg></div></div></div><div class="card mid" aria-label="Викторина"><div class="fl"><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="8" width="16" height="16" rx="4"/><rect x="7" y="28" width="16" height="13" rx="4"/><path class="a" d="M11 16l3 3 6-7"/><path d="M30 14c0-4 3-6 6-6s6 2 6 6c0 5-6 5-6 10M36 31v1"/></svg></div></div></div><div class="card far" aria-label="Словарь"><div class="fl"><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10c6-3 11-3 16 1v29c-5-4-10-4-16-1zM40 10c-6-3-11-3-16 1v29c5-4 10-4 16-1z"/><path class="a" d="M12 28l3-9 3 9M13 25h4"/></svg></div></div></div><div class="card far" aria-label="Археология"><div class="fl"><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 40h28M12 36h24M14 14h20M12 10h24l-2 4H14zM16 14v22M24 14v22M32 14v22"/><path class="a" d="M6 44h36"/></svg></div></div></div><div class="card mid" aria-label="Сообщество"><div class="fl"><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="15" r="6"/><circle cx="11" cy="20" r="4.5"/><circle cx="37" cy="20" r="4.5"/><path d="M14 38c0-6 4-10 10-10s10 4 10 10M3 36c0-5 3-8 8-8M45 36c0-5-3-8-8-8"/><path class="a pulse" d="M24 4v2"/></svg></div></div></div><div class="card far" aria-label="Псалмы и музыка"><div class="fl"><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 36V12l22-5v24"/><circle cx="13" cy="36" r="5"/><circle class="a" cx="35" cy="31" r="5"/></svg></div></div></div><div class="card far" aria-label="3D и AR"><div class="fl"><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 41 14v20L24 43 7 34V14z"/><path d="M7 14l17 9 17-9M24 23v20"/><path class="a pulse" d="M24 23 41 14"/></svg></div></div></div><div class="card far" aria-label="Детский режим"><div class="fl"><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M17 21v1M31 21v1"/><path class="a" d="M16 29c4 5 12 5 16 0"/></svg></div></div></div></div>
+
+  <div class="copy">
+    <div class="tag"><i></i>Bible Super App · R&amp;D · прототип</div>
+    <h1><span>Библейское</span><span class="l">суперприложение</span></h1>
+    <p class="sub">Объединяем современные инструменты <b>вокруг Писания</b>: карта, персонажи, путеводитель, иллюстрации и игры — прямо в тексте.</p>
+    <div class="cta">
+      <a class="cbtn main" href="https://claude.ai/artifact/QdxizmHXtAJhKfRhTHywpe" target="_blank" rel="noopener">Открыть прототип
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      <span class="note">20+ форматов · один текст</span>
+    </div>
+  </div>
+
+  <div class="devices" id="devices">
+    <div class="dev l" data-clip="place" data-title="Карта"></div>
+    <div class="dev c" data-clip="home" data-title="Чтение и путеводитель"></div>
+    <div class="dev r" data-clip="people" data-title="Персонажи"></div>
+  </div>
+
+  <a class="down" href="#how"><span>Как это работает</span><span class="ring"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B8E026" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a>
+</section>
+
+<section class="how" id="how">
+  <div class="tag"><i></i>BSA / 02 · как это работает</div>
+  <h2>Один текст — <span>много миров</span></h2>
+  <p class="lead">Вы просто читаете Евангелие. Всё остальное приложение раскрывает вокруг стиха: где это было, кто эти люди, что это значит для вас.</p>
+  <div class="steps">
+    <div class="step"><span class="n">01</span><h3>Читаете</h3><p>Глава открывается иллюстрацией. Стиль картинки меняется в одно касание: аниме, кубический мир, кибердревность.</p><img src="assets/home/verse.webp" alt="" loading="lazy"></div>
+    <div class="step"><span class="n">02</span><h3>Касаетесь слова</h3><p>Имя или место в тексте — дверь: карточка персонажа, родословное древо, хроника, карта с пролётом к месту.</p><img src="assets/home/chrono.webp" alt="" loading="lazy"></div>
+    <div class="step"><span class="n">03</span><h3>Идёте с путеводителем</h3><p>Путеводитель задаёт вопросы прямо по тексту, отвечает фактами и ведёт по плану чтения.</p><img src="assets/home/guide.webp" alt="" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="partner" id="partner">
+  <div><h3>Стать партнёром</h3><p>Церкви, издательства, школы и разработчики: добавляйте свои форматы в суперприложение или стройте вместе с нами.</p></div>
+  <a class="cbtn main" href="#partner">Связаться</a>
+</section>
+<footer><span>BSA · Bible Super App</span><span>R&amp;D · 2026</span></footer>
 
 <template id="phone">
   <div class="floor"></div>
@@ -162,7 +292,8 @@
 </template>
 <script>
   (function () {
-    // три телефона из одного шаблона; центральный стартует первым, боковые — чуть позже, чтобы не грузить всё разом
+    var mobile = function () { return innerWidth < 900; };
+    // ---- телефоны: центральный стартует первым, боковые — позже ----
     var tpl = document.getElementById('phone');
     document.querySelectorAll('.dev').forEach(function (d, i) {
       d.appendChild(tpl.content.cloneNode(true));
@@ -199,23 +330,64 @@
       setTimeout(next, 1400);
     })();
 
-    /* ---- раскладки: телефоны — [left, top, transform], карточки — [x, y, наклон, масштаб] (центр карточки) ---- */
-    var WIDE = { w: 1560, h: 1040,
-      dev: { l: [210, 130, 'scale(.8) rotateY(24deg) rotateZ(-5deg)'], c: [570, 83, 'rotateY(0deg) rotateX(3deg)'], r: [930, 130, 'scale(.8) rotateY(-24deg) rotateZ(5deg)'] },
-      card: [[150, 210, -8, 1], [118, 610, 6, .92], [330, 920, -4, .86], [1410, 220, 7, 1], [1440, 620, -6, .92], [1230, 920, 5, .86]] };
-    var TALL = { w: 920, h: 1900,
-      dev: { l: [-20, 560, 'scale(.74) rotateY(28deg) rotateZ(-6deg)'], c: [250, 510, 'rotateX(3deg)'], r: [520, 560, 'scale(.74) rotateY(-28deg) rotateZ(6deg)'] },
-      card: [[150, 270, -8, 1.1], [460, 200, 4, 1.1], [770, 280, 8, 1.1], [150, 1620, 6, 1.1], [460, 1690, -4, 1.1], [770, 1610, -7, 1.1]] };
-    var st = document.getElementById('stage'), devs = { l: st.querySelector('.dev.l'), c: st.querySelector('.dev.c'), r: st.querySelector('.dev.r') }, cards = st.querySelectorAll('.card');
-    var FLOAT = [[9, -16, 4, 7.5], [-10, -12, -3, 8.6], [8, -18, 3, 6.8], [-9, -14, -4, 7.9], [10, -12, 3, 9.2], [-8, -16, -3, 7.1]];
-    cards.forEach(function (c, i) { var f = FLOAT[i]; c.style.setProperty('--fx', f[0] + 'px'); c.style.setProperty('--fy', f[1] + 'px'); c.style.setProperty('--fr', f[2] + 'deg'); c.style.setProperty('--d', f[3] + 's'); c.style.setProperty('--dl', (-i * 1.3) + 's'); });
+
+    // ---- карта: зум «вглубь» и обратно по трём планам (каждый следующий в 2,8 раза ближе) ----
+    (function () {
+      var ims = document.querySelectorAll('.a-map img'), Z = 2.8, t0 = performance.now();
+      function e(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+      (function f(now) {
+        var T = ((now - t0) / 1000) % 11, z;   // 0–1.2 с — даль, 1.2–4.5 — вглубь, 4.5–6.2 — у Капернаума, 6.2–9.8 — обратно, дальше пауза
+        z = T < 1.2 ? 0 : T < 4.5 ? 2 * e((T - 1.2) / 3.3) : T < 6.2 ? 2 : T < 9.8 ? 2 * (1 - e((T - 6.2) / 3.6)) : 0;
+        for (var i = 0; i < ims.length; i++) {
+          var sc = Math.pow(Z, z - i), op = i === 0 ? 1 : Math.max(0, Math.min(1, (z - (i - 1) - .5) / .4));
+          ims[i].style.transform = 'scale(' + sc.toFixed(4) + ')'; ims[i].style.opacity = op.toFixed(3);
+        }
+        requestAnimationFrame(f);
+      })(t0);
+    })();
+
+    // ---- сетка BSA: линии, перекрестия, лаймовые квадратики, моно-метки ----
+    (function () {
+      var g = document.getElementById('grid'), W = Math.max(innerWidth, 1200) * 1.2, H = Math.max(innerHeight, 900) * 1.2, CW = 101.2, CH = 108, h = '';
+      g.setAttribute('viewBox', '0 0 ' + W + ' ' + H); g.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+      var d = ''; for (var x = 34.5; x < W; x += CW) d += 'M' + x.toFixed(1) + ' 0V' + H; for (var y = 46.5; y < H; y += CH) d += 'M0 ' + y.toFixed(1) + 'H' + W;
+      h += '<path class="ln" d="' + d + '"/>';
+      var marks = [[2, 1], [9, 2], [14, 1], [4, 6], [12, 7], [7, 4], [16, 5], [1, 8]], lab = ['01', 'BSA / 01', '02', 'R&D', '03', 'S-S', '04', '05'];
+      marks.forEach(function (m, i) { var cx = 34.5 + m[0] * CW, cy = 46.5 + m[1] * CH; h += '<path class="cr" d="M' + (cx - 11) + ' ' + cy + 'H' + (cx + 11) + 'M' + cx + ' ' + (cy - 11) + 'V' + (cy + 11) + '"/>'; if (i % 2) h += '<rect class="sq" x="' + (cx + CW - 4.5) + '" y="' + (cy - 4.5) + '" width="9" height="9"/>'; h += '<text x="' + (cx + 8) + '" y="' + (cy + 22) + '">' + lab[i] + '</text>'; });
+      g.innerHTML = h;
+    })();
+
+    // ---- раскладки ----
+    var hero = document.querySelector('.hero'), dv = document.getElementById('devices'), devs = { l: dv.querySelector('.dev.l'), c: dv.querySelector('.dev.c'), r: dv.querySelector('.dev.r') }, cards = [].slice.call(document.querySelectorAll('.card'));
+    var DW = { w: 1100, h: 1000, l: [30, 100, 'scale(.8) rotateY(24deg) rotateZ(-5deg)'], c: [340, 63, 'rotateX(3deg)'], r: [650, 100, 'scale(.8) rotateY(-24deg) rotateZ(5deg)'] };
+    var DM = { w: 760, h: 960, l: [-80, 80, 'scale(.74) rotateY(30deg) rotateZ(-6deg)'], c: [170, 30, 'rotateX(3deg)'], r: [420, 80, 'scale(.74) rotateY(-30deg) rotateZ(6deg)'] };
+    // карточки: [x %, y %] на широком и на узком экране (доли «героя»); глубина задана классом
+    var PW = [[47, 22], [94, 30], [43, 79], [93, 70], [86, 15], [70, 94],  [40, 15], [97, 50], [43, 58], [86, 91], [4, 18], [31, 92], [55, 10], [99, 16], [3, 74], [22, 15], [24, 80], [58, 95], [15, 92], [98, 92]];
+    var PM = [[12, 47], [90, 50], [10, 88], [90, 86], [93, 37], [28, 97],  [72, 97], [8, 68], [94, 68], [50, 99], [10, 5], [88, 5], [30, 2], [70, 2], [4, 22], [96, 22], [6, 38], [94, 12], [6, 97], [94, 97]];
     function fit() {
-      var L = innerWidth / innerHeight < .8 ? TALL : WIDE, k = Math.min(innerHeight * .98 / L.h, innerWidth * .98 / L.w);
-      st.style.width = L.w + 'px'; st.style.height = L.h + 'px'; st.style.margin = (-L.h / 2) + 'px 0 0 ' + (-L.w / 2) + 'px'; st.style.transform = 'scale(' + k + ')';
-      Object.keys(devs).forEach(function (n) { var d = L.dev[n]; devs[n].style.left = d[0] + 'px'; devs[n].style.top = d[1] + 'px'; devs[n].style.transform = d[2]; });
-      cards.forEach(function (c, i) { var p = L.card[i]; c.style.left = p[0] + 'px'; c.style.top = p[1] + 'px'; c.style.setProperty('--r', p[2] + 'deg'); c.style.setProperty('--s', p[3]); });
+      var m = mobile(), D = m ? DM : DW, hw = hero.clientWidth, hh = hero.clientHeight, k, left, top;
+      if (m) { k = Math.min(hw * .98 / D.w, 1); dv.style.width = D.w + 'px'; dv.style.height = D.h + 'px'; dv.style.left = ((hw - D.w) / 2) + 'px'; dv.style.top = '0'; dv.style.margin = '18px 0 ' + (-(D.h * (1 - k)) + 10) + 'px'; dv.style.transformOrigin = '50% 0'; }
+      else { k = Math.min(hh * .9 / D.h, hw * .54 / D.w); dv.style.width = D.w + 'px'; dv.style.height = D.h + 'px'; dv.style.margin = '0'; dv.style.left = (hw * .695 - D.w / 2) + 'px'; dv.style.top = (hh * .53 - D.h / 2) + 'px'; dv.style.transformOrigin = '50% 50%'; }
+      dv.style.transform = 'scale(' + k + ')';
+      ['l', 'c', 'r'].forEach(function (n) { var d = D[n]; devs[n].style.left = d[0] + 'px'; devs[n].style.top = d[1] + 'px'; devs[n].style.transform = d[2]; });
+      var P = m ? PM : PW, cs = m ? .8 : Math.max(.75, Math.min(1.1, hw / 1500));
+      cards.forEach(function (c, i) { var p = P[i]; c.style.left = p[0] + '%'; c.style.top = p[1] + '%'; c.dataset.s = (c.classList.contains('far') ? .58 : c.classList.contains('mid') ? .8 : 1) * cs; });
+      move();
     }
-    addEventListener('resize', fit); fit();
+    // ---- параллакс: мышь и прокрутка двигают слои по-разному (сетка — меньше всех, ближние карточки — больше) ----
+    var mx = 0, my = 0, tx = 0, ty = 0, raf = 0;
+    addEventListener('pointermove', function (e) { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; kick(); }, { passive: true });
+    addEventListener('scroll', kick, { passive: true });
+    function kick() { if (!raf) raf = requestAnimationFrame(step); }
+    function step() { raf = 0; tx += (mx - tx) * .08; ty += (my - ty) * .08; move(); if (Math.abs(mx - tx) > .001 || Math.abs(my - ty) > .001) kick(); }
+    function move() {
+      var sy = scrollY;
+      document.getElementById('grid').style.transform = 'translate(' + (-tx * 18) + 'px,' + (-ty * 14 - sy * .25) + 'px)';
+      cards.forEach(function (c) { var k = c.classList.contains('far') ? .35 : c.classList.contains('mid') ? .7 : 1.15; c.style.transform = 'translate(' + (-tx * 46 * k) + 'px,' + (-ty * 34 * k - sy * (k - .6) * .35) + 'px) rotate(' + (c.dataset.r || 0) + 'deg) scale(' + (c.dataset.s || 1) + ')'; });
+    }
+    var FL = [[9, -16, 4, 7.5], [-10, -12, -3, 8.6], [8, -18, 3, 6.8], [-9, -14, -4, 7.9], [10, -12, 3, 9.2], [-8, -16, -3, 7.1]];
+    cards.forEach(function (c, i) { var f = FL[i % FL.length]; c.dataset.r = ((i * 37) % 17) - 8; c.style.setProperty('--fx', f[0] + 'px'); c.style.setProperty('--fy', f[1] + 'px'); c.style.setProperty('--fr', f[2] + 'deg'); c.style.setProperty('--d', (f[3] + (i % 3)) + 's'); c.style.setProperty('--dl', (-i * 1.3) + 's'); });
+    addEventListener('resize', fit); fit(); setTimeout(fit, 300);
   })();
 </script>
 </body>
