@@ -457,3 +457,19 @@ section.flow3{padding-bottom:12px}
 .sp-top{padding-top:calc(40px + var(--satx))}
 .spm .mt{top:calc(64px + var(--satx))}
 .spm>.x{top:calc(12px + var(--sate))}
+
+/* Путеводитель — шторка снизу (2026-12-16) вместо облака у стиха: меньше шума над текстом.
+   .gsh — обёртка у низа экрана: маскот выглядывает из-за верхнего края, под ним сама шторка .gcl.gsheet */
+.gsh{position:absolute;left:0;right:0;bottom:0;z-index:70;pointer-events:none;animation:gshin .42s cubic-bezier(.2,.9,.25,1) both}
+.gsh.out{animation:gshout .28s ease-in both}
+@keyframes gshin{from{transform:translateY(105%)}to{transform:none}}
+@keyframes gshout{to{transform:translateY(105%)}}
+.gsh .gpkw{position:relative;right:auto;top:auto;height:96px;margin:0 26px -14px auto;width:max-content;z-index:0;animation:gpkin .5s .18s var(--ease) both}
+.gcl.gsheet{position:relative;left:auto;right:auto;top:auto!important;z-index:1;pointer-events:auto;min-height:0!important;max-height:56vh;
+  padding:24px 20px calc(20px + env(safe-area-inset-bottom,0px));border-radius:28px 28px 0 0;
+  background:rgba(238,242,244,.93);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);
+  box-shadow:0 -1px 0 rgba(255,255,255,.7) inset,0 -18px 50px rgba(0,0,0,.45);animation:none}
+.gcl.gsheet::before{display:block;content:"";top:9px;left:50%;right:auto;width:38px;height:4px;border-radius:2px;transform:translateX(-50%);background:var(--g-cloud-ink);opacity:.18}
+.gcl.gsheet .gcx{top:12px;right:10px}
+@media (prefers-reduced-motion:reduce){.gsh,.gsh.out,.gsh .gpkw{animation:none}}
+.gcl.gsheet .gopt:not(.on):not(.own){background:rgba(25,37,42,.08)}

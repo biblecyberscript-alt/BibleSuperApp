@@ -4,31 +4,38 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bible Super App · шоу-рил</title>
-<meta name="claude:search" content="Посадочная страница с мокапом iPhone по центру тёмного фона. Внутри телефона само проигрывается приложение Bible Super App: карточка персонажа и родословное древо, карта с подсветкой областей, вопрос путеводителя, смена стилей иллюстрации и свайпы в игре. Похоже на шоу-рил или демо-ролик приложения для лендинга.">
+<meta name="claude:search" content="Посадочная страница Bible Super App: три мокапа iPhone на тёмном фоне, в каждом само крутится настоящее приложение (слева место и карта с пролётом по областям, в центре иллюстрация главы и путеводитель в шторке снизу, справа персонаж, родословное древо и хроника). Под ними ряд квадратных стеклянных карточек форматов: карта, персонажи, путеводитель, иллюстрации, игра, хроника — с маленькими зацикленными анимациями.">
 <link rel="icon" href="assets/brand/logo-mark.webp">
 <style>
-  /* Лендинг: только телефон по центру, внутри — настоящее приложение (reel.html), которое само себя показывает. */
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1013; }
-  body {
-    background: radial-gradient(60vmax 50vmax at 50% 46%, #1b272c 0%, #121a1e 45%, #0b1013 100%); }
-  .stage { position: absolute; left: 50%; top: 50%; width: 420px; height: 874px; margin: -437px 0 0 -210px; transform-origin: 50% 50%; }
-  .floor { position: absolute; left: 50%; bottom: -46px; width: 520px; height: 70px; margin-left: -260px; border-radius: 50%;
-    background: radial-gradient(closest-side, rgba(0,0,0,.6), rgba(0,0,0,0)); filter: blur(6px); }
-  /* корпус: титановая рамка + чёрный безель */
+  /* Лендинг: три телефона с настоящим приложением (reel.html?clip=…) и ряд стеклянных карточек форматов.
+     Всё рисуется на «сцене» 1320×1180 и целиком масштабируется под окно. */
+  :root { --lime: #C6EE3A; --lime2: #B8E026; --ink: #EEF2F4; --sub: rgba(238,242,244,.62); --f: Roboto, system-ui, sans-serif; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0a0f12; color: var(--ink); font-family: var(--f); -webkit-font-smoothing: antialiased; }
+  body { background:
+      radial-gradient(38vmax 26vmax at 50% 88%, rgba(198,238,58,.13), transparent 70%),
+      radial-gradient(40vmax 34vmax at 16% 30%, rgba(48,96,104,.30), transparent 70%),
+      radial-gradient(40vmax 34vmax at 84% 34%, rgba(64,78,120,.26), transparent 70%),
+      radial-gradient(70vmax 60vmax at 50% 40%, #16212526 0%, #0a0f12 100%); }
+  .stage { position: absolute; left: 50%; top: 50%; width: 1320px; height: 1180px; margin: -590px 0 0 -660px; transform-origin: 50% 50%; }
+
+  /* ---------- телефон ---------- */
+  .dev { position: absolute; width: 420px; height: 874px; transform-origin: 50% 100%; }
+  .dev.c { left: 450px; top: 0; z-index: 3; }
+  .dev.l { left: 70px; top: 40px; z-index: 2; transform: scale(.86); }
+  .dev.r { left: 830px; top: 40px; z-index: 2; transform: scale(.86); }
+  .dev.l .phone, .dev.r .phone { filter: brightness(.94); }
+  .floor { position: absolute; left: 50%; bottom: -40px; width: 480px; height: 64px; margin-left: -240px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(0,0,0,.65), rgba(0,0,0,0)); filter: blur(6px); }
   .phone { position: absolute; inset: 0; border-radius: 68px; padding: 4px;
     background: linear-gradient(145deg, #5d6266 0%, #2a2d30 18%, #46494c 42%, #1d1f21 70%, #54585b 100%);
     box-shadow: 0 50px 90px -20px rgba(0,0,0,.75), 0 18px 40px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.08); }
   .bezel { position: absolute; inset: 4px; border-radius: 64px; background: #050607; box-shadow: inset 0 0 0 1.5px #1a1c1e; }
-  .screen { position: absolute; left: 15px; top: 15px; width: 390px; height: 844px; border-radius: 52px; overflow: hidden; background: #19252a;
+  .screen { position: absolute; left: 15px; top: 15px; width: 390px; height: 844px; border-radius: 52px; overflow: hidden; background: #0b1114;
     isolation: isolate; -webkit-mask-image: -webkit-radial-gradient(white, black); }
-  .screen iframe { position: absolute; inset: 0; width: 390px; height: 844px; border: 0; display: block; pointer-events: none; background: #19252a; }
-  /* кнопки на торцах */
+  .screen iframe { position: absolute; inset: 0; width: 390px; height: 844px; border: 0; display: block; pointer-events: none; background: #0b1114; }
   .btn { position: absolute; width: 4px; border-radius: 2px; background: linear-gradient(90deg, #2b2e31, #5a5e61 60%, #2b2e31); }
-  .b-act { left: -3px; top: 168px; height: 32px; }
-  .b-up { left: -3px; top: 228px; height: 62px; }
-  .b-dn { left: -3px; top: 304px; height: 62px; }
-  .b-pw { right: -3px; top: 260px; height: 98px; }
-  /* «остров», статус-бар, полоска «домой» — поверх экрана, как у настоящего iPhone */
+  .b-act { left: -3px; top: 168px; height: 32px; } .b-up { left: -3px; top: 228px; height: 62px; }
+  .b-dn { left: -3px; top: 304px; height: 62px; } .b-pw { right: -3px; top: 260px; height: 98px; }
   .island { position: absolute; left: 50%; top: 11px; width: 124px; height: 36px; margin-left: -62px; border-radius: 20px; background: #000; z-index: 5; }
   .island::after { content: ""; position: absolute; right: 22px; top: 12px; width: 12px; height: 12px; border-radius: 50%;
     background: radial-gradient(circle at 40% 35%, #2a3550 0, #0c1020 55%, #000 100%); }
@@ -40,17 +47,123 @@
     background: rgba(255,255,255,.85); z-index: 4; box-shadow: 0 0 4px rgba(0,0,0,.3); }
   .glare { position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: 52px;
     background: linear-gradient(115deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 28%); }
-  @media (prefers-reduced-motion: reduce) { .stage { transition: none; } }
+
+  /* ---------- карточки форматов: квадратное «стекло» ---------- */
+  .cards { position: absolute; left: 0; right: 0; top: 960px; display: flex; justify-content: center; gap: 18px; }
+  .card { position: relative; width: 168px; height: 168px; border-radius: 30px; overflow: hidden;
+    background: linear-gradient(160deg, rgba(255,255,255,.11), rgba(255,255,255,.035) 60%);
+    -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 0 0 1px rgba(255,255,255,.09), 0 20px 40px -18px rgba(0,0,0,.7); }
+  .card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: radial-gradient(120px 70px at 20% 0%, rgba(255,255,255,.10), transparent 70%); }
+  .card .art { position: absolute; left: 14px; right: 14px; top: 14px; height: 92px; border-radius: 18px; overflow: hidden; }
+  .card b { position: absolute; left: 18px; bottom: 34px; font: 600 16px/1 var(--f); letter-spacing: .01em; }
+  .card span { position: absolute; left: 18px; right: 12px; bottom: 16px; font: 400 11.5px/1.2 var(--f); color: var(--sub); white-space: nowrap; }
+  .card i.dot { position: absolute; right: 16px; bottom: 37px; width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 10px var(--lime); }
+
+  /* карта: подложка, маршрут рисуется, метка пульсирует */
+  .a-map { background: url(assets/thumbs/map-cover.webp) 50% 45% / cover; }
+  .a-map::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,15,18,.05), rgba(10,15,18,.45)); }
+  .a-map svg { position: absolute; inset: 0; }
+  .a-map .route { stroke-dasharray: 6 6; animation: route 3.2s linear infinite; }
+  @keyframes route { to { stroke-dashoffset: -48; } }
+  .a-map .pin { animation: pin 2.4s ease-out infinite; transform-origin: 96px 38px; transform-box: view-box; }
+  @keyframes pin { 0% { transform: scale(.4); opacity: .9; } 80%,100% { transform: scale(2.6); opacity: 0; } }
+
+  /* персонажи: три лица на ветке, мягко «дышат» по очереди */
+  .a-ppl svg { position: absolute; inset: 0; }
+  .a-ppl .av { position: absolute; width: 40px; height: 40px; border-radius: 50%; background: #1d2a2f 50% 18% / cover; box-shadow: 0 0 0 2px rgba(198,238,58,.9), 0 6px 14px rgba(0,0,0,.5); animation: bob 3s ease-in-out infinite; }
+  .a-ppl .av.p1 { left: 50px; top: 4px; background-image: url(assets/chars/jesus-christ.webp); width: 44px; height: 44px; }
+  .a-ppl .av.p2 { left: 6px; top: 48px; background-image: url(assets/chars/mary-mother-jesus.webp); animation-delay: -1s; box-shadow: 0 0 0 2px rgba(255,255,255,.5), 0 6px 14px rgba(0,0,0,.5); }
+  .a-ppl .av.p3 { left: 98px; top: 48px; background-image: url(assets/chars/samaritan-woman.webp); animation-delay: -2s; box-shadow: 0 0 0 2px rgba(255,255,255,.5), 0 6px 14px rgba(0,0,0,.5); }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  .a-ppl .ln { stroke-dasharray: 60; stroke-dashoffset: 60; animation: draw 3s ease-in-out infinite; }
+  @keyframes draw { 0% { stroke-dashoffset: 60; } 40%,80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -60; } }
+
+  /* путеводитель: голова маскота и облачко, которое печатает «…» и задаёт «?» */
+  .a-gd .head { position: absolute; left: 4px; bottom: 0; width: 66px; height: 66px; border-radius: 50%; overflow: hidden;
+    background: radial-gradient(circle at 50% 30%, #D4F25C, #B8E026 70%); box-shadow: 0 8px 18px rgba(0,0,0,.45); }
+  .a-gd .head img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .a-gd .bub { position: absolute; left: 62px; top: 8px; width: 66px; height: 40px; border-radius: 16px 16px 16px 4px; background: #EEF2F4;
+    animation: bub 3.6s cubic-bezier(.2,.9,.3,1.2) infinite; transform-origin: 0 100%; }
+  .a-gd .bub i { position: absolute; top: 17px; width: 7px; height: 7px; border-radius: 50%; background: #19252A; animation: typing 1.2s infinite; }
+  .a-gd .bub i:nth-child(1) { left: 17px; } .a-gd .bub i:nth-child(2) { left: 30px; animation-delay: .15s; } .a-gd .bub i:nth-child(3) { left: 43px; animation-delay: .3s; }
+  .a-gd .q { position: absolute; left: 0; right: 0; top: 5px; text-align: center; font: 700 22px/30px var(--f); color: #19252A; opacity: 0; animation: qshow 3.6s infinite; }
+  .a-gd .bub i { animation-name: typing, hide; animation-duration: 1.2s, 3.6s; animation-iteration-count: infinite, infinite; }
+  @keyframes bub { 0% { transform: scale(0); } 12%,88% { transform: scale(1); } 100% { transform: scale(0); } }
+  @keyframes typing { 0%,100% { transform: translateY(0); opacity: .45; } 30% { transform: translateY(-4px); opacity: 1; } }
+  @keyframes hide { 0%,50% { visibility: visible; } 51%,100% { visibility: hidden; } }
+  @keyframes qshow { 0%,50% { opacity: 0; transform: scale(.6); } 58%,90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  .a-gd .sheet { position: absolute; left: 70px; right: 0; bottom: 0; height: 26px; border-radius: 10px 10px 0 0; background: rgba(238,242,244,.9); }
+  .a-gd .sheet::before { content: ""; position: absolute; left: 50%; top: 5px; width: 18px; height: 3px; margin-left: -9px; border-radius: 2px; background: #19252A; opacity: .25; }
+  .a-gd .sheet::after { content: ""; position: absolute; left: 8px; right: 14px; top: 13px; height: 6px; border-radius: 3px; background: #19252A; opacity: .85; animation: pickopt 3.6s infinite; transform-origin: 0 50%; }
+  @keyframes pickopt { 0%,55% { transform: scaleX(.15); opacity: .2; } 70%,100% { transform: scaleX(1); opacity: .85; } }
+
+  /* иллюстрации: одна сцена в разных стилях, смена «шторкой» как в приложении */
+  .a-ill .im { position: absolute; inset: 0; background: 50% 50% / cover; }
+  .a-ill .im.s1 { background-image: url(assets/ill/jhn4-anime.webp); }
+  .a-ill .im.s2 { background-image: url(assets/ill/jhn4-cube.webp); animation: wipe 6s infinite; }
+  .a-ill .im.s3 { background-image: url(assets/ill/jhn4-lowpoly.webp); animation: wipe 6s -3s infinite; }
+  @keyframes wipe { 0% { clip-path: inset(0 100% 0 0); } 18%,50% { clip-path: inset(0 0 0 0); } 68%,100% { clip-path: inset(0 0 0 100%); } }
+  .a-ill .edge { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--lime); box-shadow: 0 0 12px var(--lime); animation: edge 3s linear infinite; }
+  @keyframes edge { 0% { left: 0; opacity: 1; } 36% { left: 100%; opacity: 1; } 37%,100% { left: 100%; opacity: 0; } }
+
+  /* игра: колода, верхняя карта уходит то вправо, то влево */
+  .a-game .cd { position: absolute; left: 50%; top: 6px; width: 60px; height: 80px; margin-left: -30px; border-radius: 10px;
+    background: url(assets/thumbs/game.webp) 50% 30% / cover; box-shadow: 0 0 0 1.5px rgba(255,255,255,.25), 0 10px 20px rgba(0,0,0,.5); }
+  .a-game .cd.b1 { transform: rotate(-8deg) translateX(-10px); filter: brightness(.55); }
+  .a-game .cd.b2 { transform: rotate(7deg) translateX(10px); filter: brightness(.7); }
+  .a-game .cd.top { animation: swipe 3.4s cubic-bezier(.5,0,.3,1) infinite; }
+  @keyframes swipe { 0%,22% { transform: none; opacity: 1; } 42% { transform: translateX(70px) rotate(18deg); opacity: 0; }
+    43%,50% { transform: translateY(14px) scale(.9); opacity: 0; } 58%,72% { transform: none; opacity: 1; }
+    92% { transform: translateX(-70px) rotate(-18deg); opacity: 0; } 93% { transform: translateY(14px) scale(.9); opacity: 0; } 100% { transform: none; opacity: 1; } }
+
+  /* хроника: столбики событий растут волной, по шкале бежит точка */
+  .a-chr .bars { position: absolute; left: 8px; right: 8px; bottom: 22px; height: 56px; display: flex; align-items: flex-end; gap: 5px; }
+  .a-chr .bars i { flex: 1; border-radius: 3px 3px 1px 1px; background: rgba(238,242,244,.28); animation: bar 2.8s ease-in-out infinite; transform-origin: 50% 100%; }
+  .a-chr .bars i.on { background: var(--lime); }
+  @keyframes bar { 0%,100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
+  .a-chr .axis { position: absolute; left: 8px; right: 8px; bottom: 12px; height: 2px; border-radius: 1px; background: rgba(238,242,244,.22); }
+  .a-chr .axis::after { content: ""; position: absolute; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 10px var(--lime); animation: run 4s ease-in-out infinite alternate; }
+  @keyframes run { from { left: 0; } to { left: calc(100% - 8px); } }
+
+  @media (prefers-reduced-motion: reduce) { .card *, .card *::before, .card *::after { animation: none !important; } }
 </style>
 </head>
 <body>
 <div class="stage" id="stage">
+  <div class="dev l" data-clip="place" data-title="Места и карта"></div>
+  <div class="dev c" data-clip="home" data-title="Чтение и путеводитель"></div>
+  <div class="dev r" data-clip="people" data-title="Персонажи, древо и хроника"></div>
+
+  <div class="cards">
+    <div class="card"><div class="art a-map"><svg viewBox="0 0 140 92" aria-hidden="true">
+      <path class="route" d="M20 76 C 40 50, 60 66, 74 46 S 92 30, 96 38" fill="none" stroke="#C6EE3A" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="20" cy="76" r="3.5" fill="#EEF2F4"/><circle class="pin" cx="96" cy="38" r="7" fill="none" stroke="#C6EE3A" stroke-width="2"/><circle cx="96" cy="38" r="4.5" fill="#C6EE3A"/></svg></div>
+      <b>Карта</b><span>Места и маршруты</span><i class="dot"></i></div>
+    <div class="card"><div class="art a-ppl"><svg viewBox="0 0 140 92" aria-hidden="true">
+      <path class="ln" d="M70 48 V60 H26 V66" fill="none" stroke="rgba(238,242,244,.5)" stroke-width="1.6"/><path class="ln" d="M70 60 H118 V66" fill="none" stroke="rgba(238,242,244,.5)" stroke-width="1.6"/></svg>
+      <i class="av p1"></i><i class="av p2"></i><i class="av p3"></i></div>
+      <b>Персонажи</b><span>Кто есть кто и родство</span><i class="dot"></i></div>
+    <div class="card"><div class="art a-gd"><div class="sheet"></div><div class="bub"><i></i><i></i><i></i><div class="q">?</div></div>
+      <div class="head"><img src="assets/guide/icon-head.webp" alt=""></div></div>
+      <b>Путеводитель</b><span>Вопросы прямо в тексте</span><i class="dot"></i></div>
+    <div class="card"><div class="art a-ill"><i class="im s1"></i><i class="im s2"></i><i class="im s3"></i></div>
+      <b>Иллюстрации</b><span>Каждая глава в стилях</span><i class="dot"></i></div>
+    <div class="card"><div class="art a-game"><i class="cd b1"></i><i class="cd b2"></i><i class="cd top"></i></div>
+      <b>Игра</b><span>Решения на карточках</span><i class="dot"></i></div>
+    <div class="card"><div class="art a-chr"><div class="bars"></div><div class="axis"></div></div>
+      <b>Хроника</b><span>События по времени</span><i class="dot"></i></div>
+  </div>
+</div>
+
+<template id="phone">
   <div class="floor"></div>
   <div class="phone">
     <i class="btn b-act"></i><i class="btn b-up"></i><i class="btn b-dn"></i><i class="btn b-pw"></i>
     <div class="bezel"></div>
     <div class="screen">
-      <iframe id="reel" src="reel.html" title="Bible Super App — показ приложения" tabindex="-1" aria-hidden="true"></iframe>
+      <iframe tabindex="-1" aria-hidden="true"></iframe>
       <div class="glare"></div>
       <div class="status">
         <span class="t">9:41</span>
@@ -64,12 +177,22 @@
       <div class="home"></div>
     </div>
   </div>
-</div>
+</template>
 <script>
-  // телефон всегда целиком в окне: масштаб от высоты и ширины
   (function () {
+    // три телефона из одного шаблона; центральный стартует первым, боковые — чуть позже, чтобы не грузить всё разом
+    var tpl = document.getElementById('phone');
+    document.querySelectorAll('.dev').forEach(function (d, i) {
+      d.appendChild(tpl.content.cloneNode(true));
+      var f = d.querySelector('iframe'); f.title = 'Bible Super App — ' + d.dataset.title;
+      setTimeout(function () { f.src = 'reel.html?clip=' + d.dataset.clip; }, d.classList.contains('c') ? 0 : 900 + i * 500);
+    });
+    // столбики хроники
+    var bars = document.querySelector('.a-chr .bars'), h = [.5, .8, .35, .95, .6, .4, .75, .55, .9, .3, .65];
+    h.forEach(function (v, i) { var b = document.createElement('i'); b.style.height = v * 100 + '%'; b.style.animationDelay = (-i * .22) + 's'; if (i === 3 || i === 8) b.className = 'on'; bars.appendChild(b); });
+    // вся сцена целиком в окне
     var st = document.getElementById('stage');
-    function fit() { var k = Math.min(innerHeight * 0.9 / 874, innerWidth * 0.92 / 420); st.style.transform = 'scale(' + k + ')'; }
+    function fit() { var k = Math.min(innerHeight * 0.95 / 1180, innerWidth * 0.96 / 1320); st.style.transform = 'scale(' + k + ')'; }
     addEventListener('resize', fit); fit();
   })();
 </script>

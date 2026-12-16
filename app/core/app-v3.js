@@ -2220,7 +2220,9 @@
   var gOpenNow = null, gPill = null;
   function gMarkBy(id, vid) { var r = gMarks(chOf(vid)).filter(function (g) { return g.mark.id === id; })[0]; return r && r.mark; }
   function gCloseCloud(keep) {
-    var c = app.querySelector('.gcl'); if (c) c.remove(); app.querySelectorAll('.gpkw').forEach(function (x) { x.remove(); });
+    // шторка уезжает вниз и удаляется; .gone — чтобы новая шторка не путалась со старой, пока та уезжает
+    app.querySelectorAll('.gsh:not(.out)').forEach(function (w) { w.classList.add('out'); var g = w.querySelector('.gcl'); if (g) g.classList.add('gone'); setTimeout(function () { w.remove(); }, 300); });
+    app.querySelectorAll('.gpkw').forEach(function (x) { if (!x.closest('.gsh')) x.remove(); });
     app.querySelectorAll('.v mark.g').forEach(function (m) { var v = m.closest('.v'); if (v) v.querySelector('p').innerHTML = '<sup>' + vOf(v.dataset.vid) + '</sup>' + verseText(VERSE[v.dataset.vid]); });
     var was = gOpenNow; if (!keep) gOpenNow = null;
     if (was) { var b = app.querySelector('.gm.g.on'); if (b) { b.classList.remove('on'); var m = gMarkBy(was.id, was.vid); if (m && gDone(m)) { b.classList.add('done'); b.innerHTML = GOK; } } }
@@ -2232,17 +2234,17 @@
     if (kind === 'f' && !m.open) { gcmd('openFact', { factId: id }); gMarkCache = {}; }
     if (m.phrase) row.querySelector('p').innerHTML = '<sup>' + vOf(vid) + '</sup>' + verseText(VERSE[vid], m.phrase).replace('<mark class="ask">', '<mark class="ask g">');
     var btn = row.querySelector('.gm.g[data-id="' + id + '"]'); if (btn) { btn.classList.add('on'); btn.classList.remove('done'); btn.innerHTML = kind === 'q' ? GQ : GI; }
-    var d = document.createElement('div'); d.className = 'gcl'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', kind === 'q' ? 'Вопрос' : 'Факт');
+    // путеводитель — шторка снизу экрана (2026-12-16): маскот выглядывает из-за её края, стих остаётся виден над ней
+    var d = document.createElement('div'); d.className = 'gcl gsheet'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', kind === 'q' ? 'Вопрос' : 'Факт');
     d.innerHTML = kind === 'q' ? gQuestionHtml(m) : gFactHtml(m, vid);
-    sc.appendChild(d);
-    // под строкой, если хватает места до чипа, иначе над ней; строку не перекрывает (ui-rules §1)
-    var scr = document.getElementById('scr'), top = row.offsetTop + scr.offsetTop, hb = row.offsetHeight, ch = d.offsetHeight, view = sc.clientHeight, chip = 150, PK = 92;  // PK — сколько маскот выглядывает над облаком
-    var below = top + hb + 8 + PK, rel = below - sc.scrollTop;
-    var up = rel + ch > view - chip && top - ch - 8 - PK - sc.scrollTop > 70;
-    d.style.top = (up ? top - ch - 8 : below) + 'px'; d.classList.add(up ? 'up' : 'down');
-    d.style.minHeight = ch + 'px';
-    var pk = document.createElement('div'); pk.className = 'gpkw'; pk.innerHTML = MPEEK(kind === 'q' ? (m.answered ? 'joy' : 'think') : 'fact'); pk.style.top = (parseFloat(d.style.top) - PK) + 'px'; sc.appendChild(pk);
-    if (!keepScroll) { var ct = up ? top - ch - 8 - PK : top, cb = up ? top + hb : below + ch; if (ct - sc.scrollTop < 112 || cb - sc.scrollTop > view - chip) sc.scrollTo({ top: Math.max(0, ct - 112), behavior: 'smooth' }); }
+    var host = app.querySelector('.screen') || app, w = document.createElement('div'); w.className = 'gsh';
+    var pk = document.createElement('div'); pk.className = 'gpkw'; pk.innerHTML = MPEEK(kind === 'q' ? (m.answered ? 'joy' : 'think') : 'fact');
+    w.appendChild(pk); w.appendChild(d); host.appendChild(w);
+    if (!keepScroll) {
+      var sr = sc.getBoundingClientRect(), rt = row.getBoundingClientRect().top - sr.top, hb = row.offsetHeight, vis = d.getBoundingClientRect().top - sr.top - 18;
+      var want = Math.max(112, Math.min(rt, vis - hb));
+      if (rt < 112 || rt + hb > vis) sc.scrollTo({ top: Math.max(0, sc.scrollTop + rt - want), behavior: 'smooth' });
+    }
     gSwipe(d);
   }
   function gQuestionHtml(m) {
@@ -2481,7 +2483,7 @@
         var txt = t.dataset.o === 'own' ? (t.parentNode.querySelector('textarea') || {}).value : null;
         if (t.dataset.o === 'own' && !(txt || '').trim()) return;
         gcmd('answer', { questionId: id, option: t.dataset.o, text: txt || undefined }); gMarkCache = {};
-        var cl = app.querySelector('.gcl'), m = gMarkBy(id, gOpenNow.vid); if (cl && m) { cl.innerHTML = gQuestionHtml(m); var pw = app.querySelector('.gpkw'); if (pw) pw.innerHTML = MPEEK('joy'); }
+        var cl = app.querySelector('.gcl:not(.gone)'), m = gMarkBy(id, gOpenNow.vid); if (cl && m) { cl.innerHTML = gQuestionHtml(m); var pw = app.querySelector('.gsh:not(.out) .gpkw'); if (pw) pw.innerHTML = MPEEK('joy'); }
         break;
       case 'ref': if (gOpenNow) { gPillOn(); gCloseCloud(true); scrollToVerse(t.dataset.v, true); } break;
       case 'back': var pp = gPill; gPillOff(); gPill = null; if (pp) { scrollToVerse(pp.vid, true); setTimeout(function () { gOpenCloud(pp.kind, pp.id, pp.vid, true); }, 380); } break;

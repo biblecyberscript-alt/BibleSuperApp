@@ -4,6 +4,7 @@
    Пальца и видимых нажатий нет: приложение «живёт само». Всё, что готовит клип (открыть главу, прокрутить к стиху,
    закрыть прошлую шторку), делается под короткой затемняющей шторкой между клипами.
    ?clip=map (person, map, guide, ill, game) — крутить только один клип, например для превью формата при наведении.
+   ?clip=home / people / place — три экрана лендинга: каждый зациклен сам на себя, без затемнений между кругами.
    Хранилище в reel.html — в памяти, после полного круга страница перезагружается. */
 (function () {
   'use strict';
@@ -20,7 +21,7 @@
 
   /* ---------- шторка между клипами ---------- */
   var css = document.createElement('style');
-  css.textContent = '#reel-veil{position:fixed;inset:0;background:#0b1114;z-index:2147483001;pointer-events:none;transition:opacity .26s ease}';
+  css.textContent = 'html.clip-people .gbub,html.clip-place .gbub,html.clip-people .shint,html.clip-place .shint{display:none!important}#reel-veil{position:fixed;inset:0;background:#0b1114;z-index:2147483001;pointer-events:none;transition:opacity .26s ease}';
   document.head.appendChild(css);
   var veil = document.createElement('div'); veil.id = 'reel-veil'; document.body.appendChild(veil); document.documentElement.classList.add('reel-on');
   async function veilOn() { veil.style.opacity = 1; await wait(270); }
@@ -35,6 +36,7 @@
   function opened() { return el('.gcl .gcx') || el('[data-act=vclose]') || el('[data-act=back]') || el('button[data-act=sclose]'); }
   async function closeAll() { for (var i = 0; i < 6; i++) { var b = opened() || await until(opened, 600); if (!b) break; if (window.REEL_LOG) console.warn("close", b.outerHTML.slice(0, 90)); b.click(); await until(function () { return opened() !== b; }, 900); await wait(250); } }
 
+  function pick(sel) { var a = document.querySelectorAll(sel); for (var i = 0; i < a.length; i++) if (seen(a[i]) || a[i].isConnected) return a[i]; return null; }
   function sc() { return document.getElementById('rscroll'); }
   // поставить стих на нужную высоту экрана — мгновенно, под шторкой
   function jumpVerse(vid, y) { var s = sc(), v = s && s.querySelector('.v[data-vid="' + vid + '"]'); if (!v) return; s.scrollTop += v.getBoundingClientRect().top - s.getBoundingClientRect().top - y; }
@@ -121,6 +123,59 @@
     }
   };
   var ORDER = ['person', 'map', 'guide', 'ill', 'game'];
+  // плавная прокрутка читалки «сама собой» (без пальца)
+  function glide(to, ms) { var s = sc(); if (!s) return Promise.resolve(); var from = s.scrollTop; to = Math.max(0, Math.min(to, s.scrollHeight - s.clientHeight)); return tween(ms || 1400, function (k) { s.scrollTop = from + (to - from) * k; }); }
+  function verseTop(vid, y) { var s = sc(), v = s && s.querySelector('.v[data-vid="' + vid + '"]'); return v ? s.scrollTop + v.getBoundingClientRect().top - s.getBoundingClientRect().top - y : 0; }
+
+  /* ---------- три экрана лендинга: каждый крутится сам по себе и возвращается в исходное состояние (loop) ---------- */
+  // центр — главный экран: иллюстрация главы → вниз к вопросу путеводителя (шторка снизу) → ответ → обратно к иллюстрации
+  CLIPS.home = { loop: true,
+    prep: async function () { await toReader(); sc().scrollTop = 0; await wait(300); },
+    play: async function () {
+      await wait(1700);
+      // каждый круг — новый вопрос главы; когда все отвечены, начинаем с чистого листа (хранилище в памяти)
+      var used = CLIPS.home.used = CLIPS.home.used || {};
+      var q = [].filter.call(document.querySelectorAll('.gm.g[data-g=q]'), function (b) { return !used[b.dataset.id] && !b.classList.contains('done'); })[0];
+      if (!q) { await veilOn(); location.reload(); return; }
+      used[q.dataset.id] = 1;
+      var vid = q.dataset.v;
+      await glide(verseTop(vid, 250), 1600); await wait(450);
+      q = el('.gm.g[data-g=q][data-v="' + vid + '"]') || q; q.click(); await wait(1500);
+      var o = await until(function () { return el('.gcl:not(.gone) .gopt:not(.own)'); }, 2000); if (o) o.click(); await wait(2300);
+      await act('.gcl:not(.gone) .gcx'); await wait(500);
+      await glide(0, 1600); await wait(600);
+    }
+  };
+  // справа — персонажи: превью Иисуса → родословное древо → хроника его жизни → обратно к тексту
+  CLIPS.people = { loop: true,
+    prep: async function () { await toReader(); jumpVerse('JHN.4.6', 340); await wait(150); await glide(sc().scrollTop - 50, 300); await wait(200); },  // лёгкий подъём — показывает шапку читалки
+    play: async function () {
+      await wait(900);
+      await act('.v[data-vid="JHN.4.6"] [data-act=ent][data-id="person:jesus-christ"]'); await wait(1500);
+      await act('[data-act=page][data-id=pfamily]'); await wait(2100);
+      await act('[data-act=back]'); await wait(650);
+      await act('[data-act=page][data-id=pchron]'); await wait(2300);
+      await act('[data-act=back]'); await wait(650);
+      await act('button[data-act=sclose]'); await wait(700);
+    }
+  };
+  // слева — места: превью Сихаря → карта, приближение → пролёт по областям с подсветкой → обратно к тексту
+  CLIPS.place = { loop: true,
+    prep: async function () { await toReader(); jumpVerse('JHN.4.5', 340); await wait(150); await glide(sc().scrollTop - 50, 300); await wait(200); },  // лёгкий подъём — показывает шапку читалки
+    play: async function () {
+      await wait(900);
+      await act('.v[data-vid="JHN.4.5"] [data-act=ent][data-id="place:sychar"]'); await wait(1500);
+      await act('[data-act=page][data-id=map]');
+      var mf = await until(function () { return $('.app iframe'); }, 2500), go = function (k) { if (mf && mf.contentWindow) mf.contentWindow.postMessage({ bsaMap: { place: k } }, '*'); };
+      await wait(1600);
+      go('region:galilee'); await wait(1700);
+      go('region:samaria'); await wait(1700);
+      go('region:judea'); await wait(1800);
+      await act('[data-act=back]'); await wait(650);
+      await act('button[data-act=sclose]'); await wait(700);
+    }
+  };
+
 
   async function reel() {
     // исходное состояние: онбординг пройден, форматы включены, главы 1–3 прочитаны (путеводитель ведёт по главе 4)
@@ -130,6 +185,11 @@
     await preload();
     var one = (location.search.match(/[?&]clip=(\w+)/) || [])[1];
     var list = CLIPS[one] ? [one] : ORDER;
+    if (one) document.documentElement.classList.add('clip-' + one);
+    if (CLIPS[one] && CLIPS[one].loop) {  // один экран лендинга: подготовка под шторкой один раз, дальше бесконечно без затемнений
+      var c1 = CLIPS[one]; await c1.prep(); await veilOff();
+      for (;;) { await c1.play(); }
+    }
     for (var round = 0; ; round++) {
       for (var i = 0; i < list.length; i++) {
         var c = CLIPS[list[i]];
