@@ -123,7 +123,8 @@
       if (nav && Math.abs(dy) > 6) { nav.classList.toggle('hide', dy > 0 && sc.scrollTop > 400 && !(end && sc.scrollTop + sc.clientHeight > end.offsetTop - 80)); sc._y = sc.scrollTop; navBack(); }
       if (nav && end && sc.scrollTop + sc.clientHeight > end.offsetTop - 80) nav.classList.remove('hide');
       if (ui.chTab === 'text') trackBookmark(sc);
-      if (!marked && end && sc.scrollTop + sc.clientHeight > end.offsetTop + 60) { marked = true; BSA.progress.markRead('JHN.' + n); delete ui.pos[n]; saveUi(); document.querySelectorAll('.gcn,.gpl,.gcnt').forEach(function (x) { x.textContent = gCnt(); }); var hh = end.querySelector('h2'); if (hh) hh.textContent = hh.dataset.done || ('Глава ' + n + ' прочитана'); var gok = end.querySelector('.ok'); if (gok) gok.classList.add('on'); gReset(); }
+      if (!marked && end && sc.scrollTop + sc.clientHeight > end.offsetTop + 60) { marked = true; BSA.progress.markRead('JHN.' + n); delete ui.pos[n]; saveUi(); document.querySelectorAll('.gcn,.gpl,.gcnt').forEach(function (x) { x.textContent = gCnt(); }); var hh = end.querySelector('h2'); if (hh) hh.textContent = hh.dataset.done || ('Глава ' + n + ' прочитана'); var gok = end.querySelector('.ok'); if (gok) gok.classList.add('on'); gReset();
+ }
     }, { passive: true });
   }
   // нижнее меню вернуть, когда прокрутка остановилась
@@ -147,16 +148,18 @@
     if (to > hN) { hN = to; hSync(); return; }
     hN = to; hBusy = true;
     try {
-      var want = ui.stack.length + (sheetOn ? 1 : 0) + (tabBack ? 1 : 0) + (jumpBack ? 1 : 0), jb = null;
+      var want = ui.stack.length + (sheetOn ? 1 : 0) + (tabBack ? 1 : 0) + (jumpBack ? 1 : 0), jb = null, re = null;
       for (; want > to; want--) {
+        re = null;
         if (sheetOn) { closeSheet(true); }
-        else if (ui.stack.length) ui.stack.pop();
+        else if (ui.stack.length) re = ui.stack.pop().reSheet || null;
         else if (jumpBack) { jb = jumpBack; jumpBack = null; ui.ch = jb.ch; ui.chTab = 'text'; ui.noAnc = true; saveUi(); }
         else if (tabBack) { ui.tab = tabBack; tabBack = null; saveUi(); }
       }
       if (jb) scrollMem['bible:' + jb.ch + ':text'] = jb.y;
       render();
       if (jb) { var rs = document.getElementById('rscroll'); if (rs) rs.scrollTop = jb.y; }
+      if (re) re();  // страница была открыта из шторки — вернуть шторку
     } finally { hBusy = false; hSync(); }
   });
   var bmT = null;

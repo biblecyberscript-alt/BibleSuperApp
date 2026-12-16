@@ -55,7 +55,7 @@
     switch (a) {
       case 'g': guideAct(t.dataset.g, t); break;
       case 'tab': closeSheet(true); closeAsk(true); ui.stack = []; tabBack = jumpBack = null; ui.tab = id; saveUi(); render(); break;
-      case 'back': ui.stack.pop(); render(); break;
+      case 'back': var bk = ui.stack.pop(); render(); if (bk && bk.reSheet) bk.reSheet(); break;
       case 'libf': lib.f[lib.fid] = id; libRefresh(); break;
       case 'read': if (+t.dataset.ch >= 1 && +t.dataset.ch <= LAST) { var rn = +t.dataset.ch, rb = ui.bm; goRead(rn, null, rb && rb.ch !== rn && rb.v > 1 && !H.isRead(rb.ch) ? 2 : undefined); } break;
       case 'door': openDoor(+t.dataset.ch); break;
@@ -89,7 +89,8 @@
       case 'srcgo': askDone(); goRead(chOf(id), id, 1); break;
       case 'sclose': closeSheet(); break;
       case 'goverse': remQ(); closeSheet(true); goRead(chOf(id), id, 1); break;
-      case 'page': closeSheet(true); closeAsk(true); ui.stack.push({ id: id, params: { id: t.dataset.p } }); render(); break;
+      case 'mplace': openPlace(mapId(id)); break;   // объект карты из списка «Внутри области»
+      case 'page': var rs = sheetOn ? sheetRe : null; closeSheet(true); closeAsk(true); ui.stack.push({ id: id, params: { id: t.dataset.p }, reSheet: rs }); render(); break;
       case 'open': var prm = null; try { prm = JSON.parse(t.dataset.params || '{}'); } catch (x) {} openTarget(t.dataset.open, prm); break;
       case 'mapev': ui.stack[ui.stack.length - 1].params = { id: id }; render(); break;
       case 'sqex': sq = id; render(); setTimeout(function () { var i = document.getElementById('sq'); if (i) { i.focus(); i.setSelectionRange(sq.length, sq.length); } }, 50); break;
@@ -170,7 +171,9 @@
   window.addEventListener('message', function (e) {
     var d = e.data || {}; if (d.type !== 'bsa-map-select' || !d.key) return;
     var fr = app.querySelector('iframe.mapfull'); if (!fr || fr.contentWindow !== e.source) return;
-    var id = ENT.entities[d.key] && placeBlock(d.key) ? d.key : 'map:' + d.key; if (isM(id)) MOBJ[d.key] = d.card || { name: d.name || d.key };
+    if (d.cards) Object.keys(d.cards).forEach(function (k) { MOBJ[k] = d.cards[k]; });
+    MOBJ[d.key] = d.card || MOBJ[d.key] || { name: d.name || d.key };
+    var id = mapId(d.key);   // Галилея, Иудея, Иордан… — это места Ин: открываются со всеми их блоками
     openPlace(id, null, true);
   });
   // Страницы с обложкой: при прокрутке кнопка «Назад» уходит в непрозрачную шапку с названием страницы
