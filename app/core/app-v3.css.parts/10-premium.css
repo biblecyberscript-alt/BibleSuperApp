@@ -439,3 +439,21 @@ section.flow3{padding-bottom:12px}
 .screen:is(:has(>.scroll>.wsearch),:has(.fcov),:has(.pkhead)) .fixbtn{background:linear-gradient(180deg,color-mix(in srgb,var(--ground) 0%,transparent) 0,var(--ground) 50%)}
 .screen:has(.pkhead) .pkhead .psh{background:linear-gradient(180deg,rgba(13,23,27,.25) 0%,color-mix(in srgb,var(--pbg) 70%,#0D171B) 70%,var(--ground) 100%)}
 .app[data-theme=light] .screen:has(.pkhead) .pkhead .psh{background:linear-gradient(180deg,rgba(13,23,27,.25) 0%,color-mix(in srgb,var(--pbg) 70%,#0D171B) 62%,color-mix(in srgb,var(--pbg) 70%,#0D171B) 86%,var(--ground) 100%)}
+/* 2026-12-16 · вырез камеры (Dynamic Island). Шапки стояли на жёстких 40–52 px и на iPhone с «островом» (safe-area 59 px) заезжали под него.
+   --sate — безопасная зона сверху от системы; --sat — она же, но не меньше прежних 44 px; --satx — сколько добавить к старым отступам.
+   На компьютере и в артефакте --satx = 0, всё как было. Мокап на лендинге задаёт --sate сам (у iframe env() = 0). */
+.app{--sate:env(safe-area-inset-top,0px);--sat:max(44px,var(--sate));--satx:calc(var(--sat) - 44px)}
+.sticky{height:calc(96px + var(--satx))}
+.top3{top:calc(48px + var(--satx))}
+.cover .top,.ptop,.onb .skip,.viewer .vshare,.viewer .back{top:calc(52px + var(--satx))}
+.onb .logo{top:calc(58px + var(--satx))}
+.viewer .vtitle{top:calc(54px + var(--satx))}
+.search{padding-top:calc(52px + var(--satx))}
+.ptop2,.gtop{padding-top:calc(44px + var(--satx))}
+.hhd{padding-top:calc(50px + var(--satx))}
+.home-wow .hhd{padding-top:calc(40px + var(--satx))}
+.ptop.solid{padding-top:calc(44px + var(--satx))}
+.ptitle{margin-top:calc(46px + var(--satx))}
+.sp-top{padding-top:calc(40px + var(--satx))}
+.spm .mt{top:calc(64px + var(--satx))}
+.spm>.x{top:calc(12px + var(--sate))}

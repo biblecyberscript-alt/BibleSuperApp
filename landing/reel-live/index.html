@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bible Super App · шоу-рил</title>
+<meta name="claude:search" content="Посадочная страница с мокапом iPhone по центру тёмного фона. Внутри телефона само проигрывается приложение Bible Super App: карточка персонажа и родословное древо, карта с подсветкой областей, вопрос путеводителя, смена стилей иллюстрации и свайпы в игре. Похоже на шоу-рил или демо-ролик приложения для лендинга.">
+<link rel="icon" href="assets/brand/logo-mark.webp">
+<style>
+  /* Лендинг: только телефон по центру, внутри — настоящее приложение (reel.html), которое само себя показывает. */
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1013; }
+  body {
+    background: radial-gradient(60vmax 50vmax at 50% 46%, #1b272c 0%, #121a1e 45%, #0b1013 100%); }
+  .stage { position: absolute; left: 50%; top: 50%; width: 420px; height: 874px; margin: -437px 0 0 -210px; transform-origin: 50% 50%; }
+  .floor { position: absolute; left: 50%; bottom: -46px; width: 520px; height: 70px; margin-left: -260px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(0,0,0,.6), rgba(0,0,0,0)); filter: blur(6px); }
+  /* корпус: титановая рамка + чёрный безель */
+  .phone { position: absolute; inset: 0; border-radius: 68px; padding: 4px;
+    background: linear-gradient(145deg, #5d6266 0%, #2a2d30 18%, #46494c 42%, #1d1f21 70%, #54585b 100%);
+    box-shadow: 0 50px 90px -20px rgba(0,0,0,.75), 0 18px 40px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.08); }
+  .bezel { position: absolute; inset: 4px; border-radius: 64px; background: #050607; box-shadow: inset 0 0 0 1.5px #1a1c1e; }
+  .screen { position: absolute; left: 15px; top: 15px; width: 390px; height: 844px; border-radius: 52px; overflow: hidden; background: #19252a;
+    isolation: isolate; -webkit-mask-image: -webkit-radial-gradient(white, black); }
+  .screen iframe { position: absolute; inset: 0; width: 390px; height: 844px; border: 0; display: block; pointer-events: none; background: #19252a; }
+  /* кнопки на торцах */
+  .btn { position: absolute; width: 4px; border-radius: 2px; background: linear-gradient(90deg, #2b2e31, #5a5e61 60%, #2b2e31); }
+  .b-act { left: -3px; top: 168px; height: 32px; }
+  .b-up { left: -3px; top: 228px; height: 62px; }
+  .b-dn { left: -3px; top: 304px; height: 62px; }
+  .b-pw { right: -3px; top: 260px; height: 98px; }
+  /* «остров», статус-бар, полоска «домой» — поверх экрана, как у настоящего iPhone */
+  .island { position: absolute; left: 50%; top: 11px; width: 124px; height: 36px; margin-left: -62px; border-radius: 20px; background: #000; z-index: 5; }
+  .island::after { content: ""; position: absolute; right: 22px; top: 12px; width: 12px; height: 12px; border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #2a3550 0, #0c1020 55%, #000 100%); }
+  .status { position: absolute; left: 0; right: 0; top: 0; height: 54px; z-index: 4; pointer-events: none; color: #fff;
+    font: 600 16.5px/1 -apple-system, "SF Pro Text", "Segoe UI", Roboto, sans-serif; text-shadow: 0 0 6px rgba(0,0,0,.25); }
+  .status .t { position: absolute; left: 50px; top: 19px; letter-spacing: -.01em; }
+  .status .r { position: absolute; right: 30px; top: 19px; display: flex; gap: 6px; align-items: center; }
+  .home { position: absolute; left: 50%; bottom: 8px; width: 136px; height: 5px; margin-left: -68px; border-radius: 3px;
+    background: rgba(255,255,255,.85); z-index: 4; box-shadow: 0 0 4px rgba(0,0,0,.3); }
+  .glare { position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: 52px;
+    background: linear-gradient(115deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 28%); }
+  @media (prefers-reduced-motion: reduce) { .stage { transition: none; } }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="floor"></div>
+  <div class="phone">
+    <i class="btn b-act"></i><i class="btn b-up"></i><i class="btn b-dn"></i><i class="btn b-pw"></i>
+    <div class="bezel"></div>
+    <div class="screen">
+      <iframe id="reel" src="reel.html" title="Bible Super App — показ приложения" tabindex="-1" aria-hidden="true"></iframe>
+      <div class="glare"></div>
+      <div class="status">
+        <span class="t">9:41</span>
+        <span class="r">
+          <svg width="18" height="12" viewBox="0 0 18 12" fill="#fff" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+          <svg width="16" height="12" viewBox="0 0 16 12" fill="#fff" aria-hidden="true"><path d="M8 2.4c2.3 0 4.4.9 6 2.4l1.2-1.3A10.3 10.3 0 0 0 8 .6C5.2.6 2.7 1.7.8 3.5L2 4.8a8.5 8.5 0 0 1 6-2.4z"/><path d="M8 5.9c1.4 0 2.6.5 3.6 1.4l1.2-1.3A7 7 0 0 0 8 4.1C6.2 4.1 4.5 4.8 3.2 6l1.2 1.3c1-.9 2.2-1.4 3.6-1.4z"/><path d="M8 9.3c.5 0 1 .2 1.3.5L8 11.2 6.7 9.8c.3-.3.8-.5 1.3-.5z"/></svg>
+          <svg width="27" height="13" viewBox="0 0 27 13" aria-hidden="true"><rect x=".5" y=".5" width="22" height="12" rx="3.6" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="2" y="2" width="19" height="9" rx="2.2" fill="#fff"/><path d="M24.5 4.3v4.4c.9-.3 1.5-1.2 1.5-2.2s-.6-1.9-1.5-2.2z" fill="#fff" fill-opacity=".45"/></svg>
+        </span>
+      </div>
+      <div class="island"></div>
+      <div class="home"></div>
+    </div>
+  </div>
+</div>
+<script>
+  // телефон всегда целиком в окне: масштаб от высоты и ширины
+  (function () {
+    var st = document.getElementById('stage');
+    function fit() { var k = Math.min(innerHeight * 0.9 / 874, innerWidth * 0.92 / 420); st.style.transform = 'scale(' + k + ')'; }
+    addEventListener('resize', fit); fit();
+  })();
+</script>
+</body>
+</html>
