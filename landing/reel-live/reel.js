@@ -14,6 +14,9 @@
   var easeOut = function (t) { return 1 - Math.pow(1 - t, 3); };
   function tween(ms, fn, ef) { ms *= SLOW; return new Promise(function (res) { var t0 = performance.now(); (function f(now) { var k = Math.min(1, (now - t0) / ms); fn((ef || ease)(k)); if (k < 1) requestAnimationFrame(f); else res(); })(t0); }); }
 
+  // синтетический палец не настоящий указатель: захват указателя для него молча пропускаем
+  var spc = Element.prototype.setPointerCapture; Element.prototype.setPointerCapture = function (id) { try { return spc.call(this, id); } catch (e) {} };
+
   /* ---------- палец ---------- */
   var css = document.createElement('style');
   css.textContent =
@@ -80,20 +83,29 @@
   }
   function swipable() { var c = $('#spcard'); return c && !$('.sp-win.ord') && !$('.sp .ledger'); }
 
+  // заранее: картинки сцен (декодированные) и файлы карты в кэше браузера — без видимых подгрузок
+  function preload() {
+    var list = window.REEL_PRELOAD || [];
+    var imgs = list.map(function (u) { var i = new Image(); i.src = u; return (i.decode ? i.decode() : Promise.resolve()).catch(function () {}); });
+    ['map/index.html', 'map/data/mapdata-v25.js', 'map/data/contours-cabdc49d.js'].forEach(function (u) { try { fetch(u).catch(function () {}); } catch (e) {} });
+    return Promise.race([Promise.all(imgs).then(function () { return wait(900); }), wait(4000)]);
+  }
+
   /* ---------- сценарий ---------- */
   async function reel() {
     // исходное состояние: онбординг пройден, форматы включены, главы 1–3 прочитаны (путеводитель ведёт по главе 4)
     U.ui.onboarded = true; BSA.demo.enableAll();
     ['JHN.1', 'JHN.2', 'JHN.3'].forEach(function (c) { BSA.progress.markRead(c); });
     U.gReset(); U.goRead(4);
-    await wait(450); veil.style.opacity = 0; await wait(1300);
+    await preload(); veil.style.opacity = 0; await wait(1300);
 
     // 1 · персонаж → родословное древо
     await drag(sc(), toVerse('JHN.4.5', 150), 1200); await wait(500);
     await tap(pick('.v[data-vid="JHN.4.6"] [data-act=ent][data-id="person:jesus-christ"]') || '[data-act=ent][data-id="person:jesus-christ"]', { hold: 120 });
     await wait(1600);
     await tap('[data-act=page][data-id=pfamily]'); await wait(2000);
-    await tap('[data-act=back]'); await wait(700);
+    await tap('[data-act=back]'); await wait(800);   // «Назад» возвращает в шторку персонажа — закрываем её крестиком
+    var px = el('button[data-act=sclose]'); if (px) { await tap(px); await wait(500); }
 
     // 2 · место → карта: подлёт, две области по очереди
     await tap(pick('.v[data-vid="JHN.4.5"] [data-act=ent][data-id="place:sychar"]') || '[data-act=ent][data-id="place:sychar"]');
@@ -102,8 +114,8 @@
     var mf = $('.app iframe'), post = function (k) { if (mf && mf.contentWindow) mf.contentWindow.postMessage({ bsaMap: { place: k } }, '*'); };
     await tapAt(205, 360, function () { post('region:galilee'); }); await wait(2400);
     await tapAt(190, 470, function () { post('region:samaria'); }); await wait(2300);
-    await tap('[data-act=back]'); await wait(600);
-    var x = el('[data-act=sclose]'); if (x) { await tap(x); await wait(600); }
+    await tap('[data-act=back]'); await wait(700);   // карта закрывается в шторку места — закрываем и её
+    var x = el('button[data-act=sclose]'); if (x) { await tap(x); await wait(500); }
 
     // 3 · вопрос путеводителя → ответ → плашка прогресса снизу
     var s = sc(); if (s) { var q = $('.v[data-vid="JHN.4.9"]'); if (!q || !inView(q, 200, 600)) { await drag(s, toVerse('JHN.4.9', 380), 900); await wait(300); } }
@@ -126,7 +138,7 @@
     await tap('[data-act=fmtlib][data-id="bsa.game"]'); await wait(900);
     await tap('[data-act=fmtopen][data-id="bsa.game"]'); await wait(1600);
     await tap('[data-act=spmenu][data-id=new]'); await wait(1400);
-    var dirs = [1, -1, 1, -1];
+    var dirs = [1, -1, 1];
     for (var n = 0; n < dirs.length; n++) { if (!swipable()) break; await swipe(dirs[n]); await wait(n ? 1300 : 1000); }
     await wait(700);
 
