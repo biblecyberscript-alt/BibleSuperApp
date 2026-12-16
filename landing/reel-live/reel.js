@@ -21,10 +21,11 @@
 
   /* ---------- шторка между клипами ---------- */
   var css = document.createElement('style');
-  css.textContent = 'html.clip-people .gbub,html.clip-place .gbub,html.clip-people .shint,html.clip-place .shint{display:none!important}#reel-veil{position:fixed;inset:0;background:#0b1114;z-index:2147483001;pointer-events:none;transition:opacity .26s ease}';
+  css.textContent = 'html[class*=clip-] .gbub,html[class*=clip-] .shint,html[class*=clip-] .toast,html[class*=clip-] .gpq,html[class*=clip-] .gpill,html[class*=clip-] .gchip{display:none!important}' +
+    '#reel-veil{position:fixed;inset:0;background:#0b1114;z-index:2147483001;pointer-events:none;transition:opacity .7s ease}';
   document.head.appendChild(css);
   var veil = document.createElement('div'); veil.id = 'reel-veil'; document.body.appendChild(veil); document.documentElement.classList.add('reel-on');
-  async function veilOn() { veil.style.opacity = 1; await wait(270); }
+  async function veilOn() { veil.style.opacity = 1; await wait(720); }
   async function veilOff() { veil.style.opacity = 0; await wait(120); }
 
   // первый видимый элемент: в DOM бывают спрятанные копии кнопок (например, «закрыть» у закрытой шторки)
@@ -37,6 +38,12 @@
   async function closeAll() { for (var i = 0; i < 6; i++) { var b = opened() || await until(opened, 600); if (!b) break; if (window.REEL_LOG) console.warn("close", b.outerHTML.slice(0, 90)); b.click(); await until(function () { return opened() !== b; }, 900); await wait(250); } }
 
   function pick(sel) { var a = document.querySelectorAll(sel); for (var i = 0; i < a.length; i++) if (seen(a[i]) || a[i].isConnected) return a[i]; return null; }
+  // карта грузится в своём iframe: прячем её, пока не нарисована, и проявляем мягко — без вспышки тёмного экрана и «подгрузки» тайлов
+  async function softMap(f, first) {
+    if (!f) return; f.style.opacity = 0; f.style.transition = 'opacity .6s ease';
+    await new Promise(function (r) { var done = false; function ok() { if (!done) { done = true; r(); } } f.addEventListener('load', ok, { once: true }); setTimeout(ok, 2500); });
+    await wait(400); if (first) first(); await wait(1300); f.style.opacity = 1; await wait(400);
+  }
   function sc() { return document.getElementById('rscroll'); }
   // поставить стих на нужную высоту экрана — мгновенно, под шторкой
   function jumpVerse(vid, y) { var s = sc(), v = s && s.querySelector('.v[data-vid="' + vid + '"]'); if (!v) return; s.scrollTop += v.getBoundingClientRect().top - s.getBoundingClientRect().top - y; }
@@ -133,17 +140,18 @@
     prep: async function () { await toReader(); sc().scrollTop = 0; await wait(300); },
     play: async function () {
       await wait(1700);
-      // каждый круг — новый вопрос главы; когда все отвечены, начинаем с чистого листа (хранилище в памяти)
-      var used = CLIPS.home.used = CLIPS.home.used || {};
-      var q = [].filter.call(document.querySelectorAll('.gm.g[data-g=q]'), function (b) { return !used[b.dataset.id] && !b.classList.contains('done'); })[0];
-      if (!q) { await veilOn(); location.reload(); return; }
-      used[q.dataset.id] = 1;
-      var vid = q.dataset.v;
-      await glide(verseTop(vid, 250), 1600); await wait(450);
-      q = el('.gm.g[data-g=q][data-v="' + vid + '"]') || q; q.click(); await wait(1500);
-      var o = await until(function () { return el('.gcl:not(.gone) .gopt:not(.own)'); }, 2000); if (o) o.click(); await wait(2300);
+      // круг за кругом — разные отметки путеводителя главы: вопрос (первый раз — с живым ответом), затем факты, и снова по кругу.
+      // Перезагрузки нет: уже отвеченный вопрос просто открывается с ответом.
+      var marks = [].slice.call(document.querySelectorAll('.gm.g[data-g=q]')).concat([].slice.call(document.querySelectorAll('.gm.g[data-g=f]'))).slice(0, 4);
+      if (!marks.length) { await wait(1500); return; }
+      var H = CLIPS.home, k = (H.n = (H.n || 0) + 1) - 1, q = marks[k % marks.length], vid = q.dataset.v, mid = q.dataset.id;
+      var to = verseTop(vid, 250), dist = Math.abs(to - sc().scrollTop); H.back = Math.min(2600, 1300 + dist * .5);
+      await glide(to, H.back); await wait(450);
+      q = el('.gm.g[data-id="' + mid + '"]') || q; q.click(); await wait(1500);
+      var o = q.dataset.g === 'q' && await until(function () { return el('.gcl:not(.gone) .gopt:not(.own):not(.on)'); }, 600);
+      if (o && !el('.gcl:not(.gone) .gopt.on')) { o.click(); await wait(2300); } else await wait(1900);
       await act('.gcl:not(.gone) .gcx'); await wait(500);
-      await glide(0, 1600); await wait(600);
+      await glide(0, H.back); await wait(600);
     }
   };
   // справа — персонажи: превью Иисуса → родословное древо → хроника его жизни → обратно к тексту
@@ -167,10 +175,11 @@
       await act('.v[data-vid="JHN.4.5"] [data-act=ent][data-id="place:sychar"]'); await wait(1500);
       await act('[data-act=page][data-id=map]');
       var mf = await until(function () { return $('.app iframe'); }, 2500), go = function (k) { if (mf && mf.contentWindow) mf.contentWindow.postMessage({ bsaMap: { place: k } }, '*'); };
-      await wait(1600);
-      go('region:galilee'); await wait(1700);
-      go('region:samaria'); await wait(1700);
+      // карта проявляется сразу на Самарии (там Сихарь) — рельеф уже прорисован; дальше пролёт по соседним областям
+      await softMap(mf, function () { go('region:samaria'); }); await wait(1300);
+      go('region:galilee'); await wait(1800);
       go('region:judea'); await wait(1800);
+      go('region:samaria'); await wait(1500);
       await act('[data-act=back]'); await wait(650);
       await act('button[data-act=sclose]'); await wait(700);
     }
@@ -185,6 +194,7 @@
     await preload();
     var one = (location.search.match(/[?&]clip=(\w+)/) || [])[1];
     var list = CLIPS[one] ? [one] : ORDER;
+    if (one === 'idle') { await veilOff(); return; }  // ?clip=idle — приложение без сценария (для отладки)
     if (one) document.documentElement.classList.add('clip-' + one);
     if (CLIPS[one] && CLIPS[one].loop) {  // один экран лендинга: подготовка под шторкой один раз, дальше бесконечно без затемнений
       var c1 = CLIPS[one]; await c1.prep(); await veilOff();
