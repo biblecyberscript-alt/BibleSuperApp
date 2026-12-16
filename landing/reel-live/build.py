@@ -37,6 +37,7 @@ def main():
     src = src.replace('</body>', '<script>window.REEL_PRELOAD=' + json.dumps(pre) + '</script>\n<script src="reel.js"></script>\n</body>')
     (DIST / 'reel.html').write_text(src, encoding='utf-8')
     for f in ('index.html', 'reel.js'): shutil.copy2(HERE / f, DIST / f)
+    shutil.copytree(HERE / 'img', DIST / 'img')  # картинки лендинга (кадры настоящей карты для карточки)
     allf = ['index.html', 'reel.html', 'reel.js'] + files
     (DIST / 'files.txt').write_text('\n'.join(allf) + '\n', encoding='utf-8')
     print('dist:', len(allf), 'файлов (лимит артефакта 512)')

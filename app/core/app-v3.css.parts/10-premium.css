@@ -464,7 +464,7 @@ section.flow3{padding-bottom:12px}
 .gsh.out{animation:gshout .28s ease-in both}
 @keyframes gshin{from{transform:translateY(105%)}to{transform:none}}
 @keyframes gshout{to{transform:translateY(105%)}}
-.gsh .gpkw{position:relative;right:auto;top:auto;height:96px;margin:0 26px -14px auto;width:max-content;z-index:0;animation:gpkin .5s .18s var(--ease) both}
+.gsh .gpkw{position:relative;right:auto;top:auto;height:132px;margin:0 22px -20px auto;width:max-content;z-index:0;animation:gpkin .5s .18s var(--ease) both}
 .gcl.gsheet{position:relative;left:auto;right:auto;top:auto!important;z-index:1;pointer-events:auto;min-height:0!important;max-height:56vh;
   padding:24px 20px calc(20px + env(safe-area-inset-bottom,0px));border-radius:28px 28px 0 0;
   background:rgba(238,242,244,.93);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);
