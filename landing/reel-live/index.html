@@ -679,6 +679,76 @@
     .partner .cbtn { margin-left: 0; }
     footer { flex-direction: column; gap: 8px; }
   }
+  /* ---------- 03 · проблема → решение ---------- */
+  :root { --red: #FF5A5F; }
+  .prob { position: relative; padding: 96px clamp(20px, 5vw, 80px) 90px; }
+  .prob > .prh, .prob > .pcs { position: relative; z-index: 3; }
+  .prob::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: radial-gradient(60% 40% at 15% 18%, rgba(255,90,95,.09), transparent 70%), radial-gradient(60% 45% at 85% 88%, rgba(184,224,38,.09), transparent 70%),
+      linear-gradient(180deg, rgba(9,14,16,0) 0, rgba(9,14,16,.9) 110px, rgba(9,14,16,.92) calc(100% - 110px), rgba(9,14,16,0) 100%); }
+  .prob::after { content: ""; position: absolute; left: 0; right: 0; top: 110px; bottom: 110px; z-index: 1; pointer-events: none; opacity: .35;
+    background-image: linear-gradient(rgba(130,151,159,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(130,151,159,.09) 1px, transparent 1px); background-size: 48px 48px;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 20%, #000 80%, transparent); mask-image: linear-gradient(180deg, transparent, #000 20%, #000 80%, transparent); }
+  .prh { text-align: center; max-width: 980px; margin: 0 auto 56px; }
+  .prh .tag { margin-bottom: 20px; }
+  .prob h2 { margin: 0; font: 900 clamp(30px, 3.3vw, 50px)/1.08 var(--f); letter-spacing: -.01em; text-wrap: balance; }
+  .prob h2 em { font-style: normal; color: var(--red); text-shadow: 0 0 24px rgba(255,90,95,.35); }
+  .prob h2 b { font-weight: 900; color: var(--lime); text-shadow: 0 0 24px rgba(184,224,38,.4); }
+  .pcs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; max-width: 1280px; margin: 0 auto; align-items: stretch; }
+  .prc { position: relative; display: flex; flex-direction: column; border-radius: 28px; padding: 26px 24px 28px; overflow: hidden;
+    background: linear-gradient(180deg, rgba(255,90,95,.07), rgba(20,29,33,.92) 30%, rgba(17,25,28,.94) 55%, rgba(184,224,38,.06));
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.06), 0 30px 60px -30px rgba(0,0,0,.7); }
+  .prc::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(255,90,95,.7), transparent); }
+  .prc-h { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+  .pn { font: 700 13px var(--mono); letter-spacing: .12em; color: rgba(255,90,95,.85); }
+  .pq { font: 800 21px/1.2 var(--f); color: var(--ink); }
+  .lb { display: inline-flex; align-items: center; gap: 8px; font: 700 11px var(--mono); letter-spacing: .16em; text-transform: uppercase; }
+  .lb i { width: 8px; height: 8px; border-radius: 2px; }
+  .lb.r { color: var(--red); } .lb.r i { background: var(--red); box-shadow: 0 0 10px var(--red); }
+  .lb.g { color: var(--lime); } .lb.g i { background: var(--lime); box-shadow: 0 0 10px var(--lime); }
+  .pp p { margin: 10px 0 0; color: rgba(242,246,248,.74); font-size: 15.5px; line-height: 1.5; }
+  .ps { display: flex; align-items: center; gap: 12px; margin: 22px 0 18px; }
+  .ps::before { content: ""; order: 2; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(184,224,38,.6), rgba(184,224,38,0)); }
+  .pv { position: relative; display: flex; justify-content: center; margin: 0 -24px; padding: 6px 24px 0; height: 372px; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 86%, transparent); mask-image: linear-gradient(180deg, #000 86%, transparent);
+    background: radial-gradient(55% 70% at 50% 100%, rgba(184,224,38,.16), transparent 70%); }
+  .pm { position: relative; width: 250px; flex: none; height: max-content; border-radius: 40px 40px 0 0; padding: 8px 8px 0; background: linear-gradient(180deg, #3a454b, #20292d);
+    box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.12), 0 0 0 1px rgba(0,0,0,.4), 0 -6px 40px -8px rgba(184,224,38,.3);
+    }
+  .pm img { display: block; width: 100%; height: auto; border-radius: 32px 32px 0 0; }
+  .pm .isl { position: absolute; left: 50%; top: 17px; width: 68px; height: 19px; margin-left: -34px; border-radius: 12px; background: #05080a; }
+  .pm .lock { position: absolute; left: 50%; top: 46%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(16,24,27,.78); box-shadow: 0 0 0 2px var(--lime), 0 0 34px rgba(184,224,38,.55); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+  .pm .lock svg { width: 34px; height: 34px; fill: none; stroke: var(--lime); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 5px rgba(184,224,38,.8)); }
+  .prc h3 { margin: 22px 0 8px; font: 900 23px/1.15 var(--f); color: var(--lime); text-shadow: 0 0 20px rgba(184,224,38,.25); }
+  .pd { margin: 0; color: rgba(242,246,248,.78); font-size: 15.5px; line-height: 1.55; }
+  @media (max-width: 1100px) and (min-width: 900px) { .pcs { gap: 16px; } .prc { padding: 22px 18px 24px; } .pv { margin: 0 -18px; } .pm { width: 220px; } .pv { height: 340px; } }
+  @media (max-width: 899px) {
+    .prob { padding: 64px 16px 56px; }
+    .prh { text-align: left; margin-bottom: 30px; padding: 0 4px; }
+    .prob h2 { font-size: 28px; line-height: 1.12; }
+    .pcs { grid-template-columns: 1fr; gap: 40px; }
+    .prc { padding: 22px 20px 24px; border-radius: 24px; }
+    .pv { margin: 0 -20px; height: 362px; }
+    .pm { width: 240px; }
+    .pq { font-size: 20px; }
+    .prc h3 { font-size: 22px; }
+  }
+  /* ---------- неоновая линия-путеводитель по лендингу ---------- */
+  .guide { position: absolute; left: 0; top: 0; width: 100%; z-index: 2; pointer-events: none; overflow: visible; }
+  .guide path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .guide .gt { stroke: rgba(130,151,159,.16); stroke-width: 1.5; stroke-dasharray: 2 7; }
+  .guide .gw { stroke: rgba(184,224,38,.22); stroke-width: 7; }
+  .guide .gl { stroke: #D6FF3A; stroke-width: 2; }
+  .guide .nd { fill: #10181b; stroke: rgba(130,151,159,.4); stroke-width: 1.5; transition: fill .3s, stroke .3s; }
+  .guide .nd.on { fill: var(--lime); stroke: var(--lime); filter: drop-shadow(0 0 6px rgba(184,224,38,.9)); }
+  .ghead { position: absolute; left: 0; top: 0; z-index: 2; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #eaffb0; pointer-events: none;
+    box-shadow: 0 0 0 3px rgba(184,224,38,.35), 0 0 18px 4px rgba(184,224,38,.75); will-change: transform; opacity: 0; transition: opacity .3s; }
+  .ghead.on { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .ghead { display: none; } }
+  /* ---------- плотнее отступы ---------- */
+  .mission { padding-top: 92px; }
+  .partner { margin-bottom: 64px; }
+  @media (max-width: 899px) { .mission { padding-top: 64px; } .partner { margin-bottom: 44px; } }
 </style>
 </head>
 <body>
@@ -689,10 +759,11 @@
 <canvas id="sparks2" aria-hidden="true"></canvas>
 <div class="vign"></div>
 
+<svg class="guide" id="guide" aria-hidden="true"></svg>
 <section class="hero" id="top">
   <header>
     <a class="logo" href="#top" aria-label="Bible Super App"><img src="assets/brand/logo.webp" alt="Bible Super App"></a>
-    <nav aria-label="Разделы"><a href="#mission">Миссия</a><a href="#formats">Форматы</a><a href="#partner">Партнёрам</a></nav>
+    <nav aria-label="Разделы"><a href="#mission">Миссия</a><a href="#problem">Решения</a><a href="#formats">Форматы</a><a href="#partner">Партнёрам</a></nav>
     <a class="cbtn out" href="#partner">Стать партнёром</a>
   </header>
 
@@ -731,6 +802,40 @@
     <p class="mtext">Мы стремимся объединить знания, опыт и творческий потенциал христианского сообщества с возможностями современных технологий, чтобы помочь каждому <b>самостоятельно изучать Священное Писание</b>.</p>
   </div>
   <div class="stagewrap" id="stagewrap"><div class="stage" id="stage" aria-label="Платформа: форматы подключаются к библейскому тексту"></div></div>
+</section>
+
+<section class="prob" id="problem" aria-labelledby="prob-h">
+  <div class="prh">
+    <div class="tag"><i></i>03 · Проблема → решение</div>
+    <h2 id="prob-h">Почему изучать Библию с&nbsp;современными инструментами всё ещё <em>сложно</em> — и&nbsp;как мы это <b>меняем</b></h2>
+  </div>
+  <div class="pcs">
+    <article class="prc" data-k="1">
+      <div class="prc-h"><span class="pn">01</span><span class="pq">Инструменты разбросаны</span></div>
+      <div class="pp"><span class="lb r"><i></i>Проблема</span><p>Полезные ресурсы раскиданы по десяткам сайтов и приложений — переключаться между ними неудобно.</p></div>
+      <div class="ps"><span class="lb g"><i></i>Решение</span></div>
+      <div class="pv"><div class="pm"><img src="img/pr-tools.webp" alt="Читалка: панель инструментов под иллюстрацией главы" loading="lazy" width="600" height="954"><b class="isl"></b></div></div>
+      <h3>Объединение</h3>
+      <p class="pd">Мини-приложения подключаются прямо к библейскому тексту. Вы сами выбираете, какие инструменты задействовать и как сочетать их между собой.</p>
+    </article>
+    <article class="prc" data-k="2">
+      <div class="prc-h"><span class="pn">02</span><span class="pq">Новым идеям негде жить</span></div>
+      <div class="pp"><span class="lb r"><i></i>Проблема</span><p>Авторам и разработчикам негде удобно разместить свои материалы, чтобы их нашли читатели.</p></div>
+      <div class="ps"><span class="lb g"><i></i>Решение</span></div>
+      <div class="pv"><div class="pm"><img src="img/pr-shop.webp" alt="Мастерская: каталог инструментов с кнопками «Добавить» и «Установлен»" loading="lazy" width="600" height="954"><b class="isl"></b></div></div>
+      <h3>Мастерская сообщества</h3>
+      <p class="pd">Открытая Мастерская, где авторы публикуют инструменты, а пользователи подключают их в один клик.</p>
+    </article>
+    <article class="prc" data-k="3">
+      <div class="prc-h"><span class="pn">03</span><span class="pq">Недоверие к авторам</span></div>
+      <div class="pp"><span class="lb r"><i></i>Проблема</span><p>Когда материалы создают разные люди, непонятно, можно ли им доверять и не повредят ли они тексту Библии.</p></div>
+      <div class="ps"><span class="lb g"><i></i>Решение</span></div>
+      <div class="pv"><div class="pm"><img src="img/pr-lock.webp" alt="Читалка: текст Библии защищён, материалы открываются в отдельных окнах" loading="lazy" width="600" height="954"><b class="isl"></b>
+        <span class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/><path d="M12 14.6v2.2"/></svg></span></div></div>
+      <h3>Защита и модерация</h3>
+      <p class="pd">Текст защищён технически: его невозможно изменить или вставить что-то между строк — дополнительные материалы открываются только в отдельных окнах. В общий каталог попадают лишь проверенные разработки, а новинки выносятся в отдельный раздел.</p>
+    </article>
+  </div>
 </section>
 
 <section class="partner" id="partner">
@@ -1359,6 +1464,77 @@
       new IntersectionObserver(function (es) { es.forEach(function (e) { inView = e.isIntersecting; if (inView && !cycle.on) { cycle.on = 1; setTimeout(cycle, 250); } }); }, { threshold: .15 }).observe(stage);
       addEventListener('resize', fit); fit(); setTimeout(fit, 400); if (document.fonts) document.fonts.ready.then(fit);
       requestAnimationFrame(mapFrame);
+    })();
+    // ---- неоновая линия-путеводитель: тянется по центру от блока к блоку и прорисовывается вместе с прокруткой ----
+    (function () {
+      var svg = document.getElementById('guide'), head = document.createElement('div'); head.className = 'ghead'; svg.after(head);
+      var NS = 'http://www.w3.org/2000/svg', segs = [], nodes = [], raf = 0;
+      function R(el) { var r = el.getBoundingClientRect(), y = scrollY; return { t: r.top + y, b: r.bottom + y, l: r.left, r: r.right, cx: (r.left + r.right) / 2 }; }
+      function d(pts) { // ломаная со скруглёнными углами
+        var s = 'M' + pts[0][0] + ' ' + pts[0][1], rr = 16;
+        for (var i = 1; i < pts.length; i++) { var p = pts[i], n = pts[i + 1];
+          if (!n) { s += ' L' + p[0] + ' ' + p[1]; break; }
+          var a = pts[i - 1], l1 = Math.hypot(p[0] - a[0], p[1] - a[1]), l2 = Math.hypot(n[0] - p[0], n[1] - p[1]), k = Math.min(rr, l1 / 2, l2 / 2);
+          var p1 = [p[0] - (p[0] - a[0]) / l1 * k, p[1] - (p[1] - a[1]) / l1 * k], p2 = [p[0] + (n[0] - p[0]) / l2 * k, p[1] + (n[1] - p[1]) / l2 * k];
+          s += ' L' + p1[0] + ' ' + p1[1] + ' Q' + p[0] + ' ' + p[1] + ' ' + p2[0] + ' ' + p2[1]; }
+        return s; }
+      function el(n, c) { var e = document.createElementNS(NS, n); if (c) e.setAttribute('class', c); svg.appendChild(e); return e; }
+      function build() {
+        svg.innerHTML = ''; segs = []; nodes = [];
+        var H = document.documentElement.scrollHeight, W = document.documentElement.clientWidth, cx = Math.round(W / 2);
+        svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.style.height = H + 'px';
+        var ring = document.querySelector('.down .ring'), mh = document.querySelector('.mhead'), prh = document.querySelector('.prh'), cs = [].slice.call(document.querySelectorAll('.prc')), pt = document.querySelector('.partner');
+        if (!ring || !mh || !prh || cs.length < 3 || !pt) return;
+        var rg = R(ring), m = R(mh), h = R(prh), c = cs.map(R), P = R(pt), list = [];
+        list.push([[cx, rg.b + 10], [cx, m.t - 28]]);
+        list.push([[cx, m.b + 26], [cx, h.t - 28]]);
+        var row = Math.abs(c[0].t - c[2].t) < 40;
+        if (row) {
+          var ys = (h.b + c[0].t) / 2, ym = (Math.max(c[0].b, c[1].b, c[2].b) + P.t) / 2;
+          list.push([[cx, h.b + 16], [cx, c[1].t]]);
+          list.push([[cx, ys], [c[0].cx, ys], [c[0].cx, c[0].t]]);
+          list.push([[cx, ys], [c[2].cx, ys], [c[2].cx, c[2].t]]);
+          list.push([[c[0].cx, c[0].b], [c[0].cx, ym], [cx, ym]]);
+          list.push([[c[2].cx, c[2].b], [c[2].cx, ym], [cx, ym]]);
+          list.push([[cx, c[1].b], [cx, P.t]]);
+        } else {
+          list.push([[cx, h.b + 14], [cx, c[0].t]]);
+          for (var i = 0; i < c.length - 1; i++) list.push([[cx, c[i].b], [cx, c[i + 1].t]]);
+          list.push([[cx, c[c.length - 1].b], [cx, P.t]]);
+        }
+        list.forEach(function (pts) {
+          var dd = d(pts), tr = el('path', 'gt'), gw = el('path', 'gw'), gl = el('path', 'gl'); tr.setAttribute('d', dd); gw.setAttribute('d', dd); gl.setAttribute('d', dd);
+          var L = gl.getTotalLength(), pl = 0, seg = [0]; for (var j = 1; j < pts.length; j++) { pl += Math.hypot(pts[j][0] - pts[j - 1][0], pts[j][1] - pts[j - 1][1]); seg.push(pl); }
+          [gw, gl].forEach(function (p) { p.style.strokeDasharray = L + ' ' + L; p.style.strokeDashoffset = L; });
+          segs.push({ pts: pts, L: L, pl: pl, cum: seg, gw: gw, gl: gl, last: -1 });
+        });
+        // узлы на концах участков, которые упираются в блоки
+        var seen = {};
+        list.forEach(function (pts) { [pts[0], pts[pts.length - 1]].forEach(function (q) { var k = q[0] + ':' + Math.round(q[1]); if (seen[k]) return; seen[k] = 1; var n = el('circle', 'nd'); n.setAttribute('cx', q[0]); n.setAttribute('cy', q[1]); n.setAttribute('r', 4.5); nodes.push({ e: n, y: q[1], on: false }); }); });
+        upd();
+      }
+      function drawn(s, py) { // длина ломаной, уже «пройденная» к уровню py
+        var pts = s.pts, acc = 0;
+        for (var j = 1; j < pts.length; j++) { var a = pts[j - 1], b = pts[j], len = s.cum[j] - s.cum[j - 1];
+          if (a[1] === b[1]) { if (py >= a[1]) { acc += len; continue; } return acc; }
+          var y0 = Math.min(a[1], b[1]), y1 = Math.max(a[1], b[1]);
+          if (py >= y1) { acc += len; continue; }
+          if (py <= y0) return acc;
+          acc += len * (py - y0) / (y1 - y0); return acc; }
+        return acc; }
+      function upd() {
+        raf = 0; var py = scrollY + innerHeight * .62, tip = null;
+        segs.forEach(function (s) { var k = Math.max(0, Math.min(1, drawn(s, py) / (s.pl || 1))), v = s.L * (1 - k);
+          if (Math.abs(v - s.last) > .5) { s.gw.style.strokeDashoffset = v; s.gl.style.strokeDashoffset = v; s.last = v; }
+          if (k > 0 && k < 1) { var p = s.gl.getPointAtLength(s.L * k); if (!tip || p.y > tip.y) tip = p; } });
+        nodes.forEach(function (n) { var on = py >= n.y - 2; if (on !== n.on) { n.on = on; n.e.classList.toggle('on', on); } });
+        if (tip) { head.style.transform = 'translate(' + tip.x + 'px,' + tip.y + 'px)'; head.classList.add('on'); } else head.classList.remove('on');
+      }
+      function q() { if (!raf) raf = requestAnimationFrame(upd); }
+      var bt = 0; function rb() { clearTimeout(bt); bt = setTimeout(build, 120); }
+      addEventListener('scroll', q, { passive: true }); addEventListener('resize', rb); addEventListener('load', rb);
+      if (window.ResizeObserver) new ResizeObserver(rb).observe(document.body);
+      setTimeout(build, 400);
     })();
     addEventListener('resize', fit); fit(); setTimeout(fit, 300);
   })();
