@@ -464,13 +464,14 @@
   /* v13: живое приложение в мокапе + глитч-смена экранов */
   .scr2 .brand, .scr2 .sheet { visibility: hidden; }
   .scr2 .fr { position: absolute; left: 0; top: 0; width: 390px; height: 844px; background: url(img/m-scr.webp) 0 0 / 100% 600% no-repeat; }
-  .scr2 .fr.top { transition: transform .55s cubic-bezier(.65,0,.35,1); }
-  .scr2 .fr.top.off { visibility: hidden; transition: none; }
-  .scr2 .fr.top.up { transform: translateY(-100%); }
   .scr2 .px { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 3; }
-  .scr2 .px i { position: absolute; width: 39px; height: 39px; background: var(--c, #fff); opacity: 0; transform: scale(0); border-radius: 3px;
-    transition: transform .11s cubic-bezier(.5,0,.3,1), opacity .11s, border-radius .11s; transition-delay: calc(var(--e) * .15s); }
-  .scr2.p-in .px i { opacity: 1; transform: scale(1.04); border-radius: 0; transition-delay: calc(var(--d) * .08s); }
+  .scr2 .px i { position: absolute; width: 30px; height: 30px; opacity: 0; background: url(img/m-scr.webp) no-repeat; background-size: 390px 5064px;
+    background-position: calc(var(--x) * -1) calc(var(--y) * -1 - var(--fy, 0px)); }
+  .scr2 .px i::after { content: ""; position: absolute; inset: 0; background: #B8E026; box-shadow: 0 0 10px rgba(184,224,38,.9); opacity: 0; }
+  .scr2.p-in .px i { animation: ptin .42s cubic-bezier(.2,.8,.3,1) var(--d) both; }
+  .scr2.p-in .px i::after { animation: ptfl .42s ease-out var(--d) both; }
+  @keyframes ptin { 0% { opacity: 0; transform: scale(.15); } 35% { opacity: 1; transform: scale(.7); } 100% { opacity: 1; transform: scale(1.02); } }
+  @keyframes ptfl { 0% { opacity: 1; } 40% { opacity: .85; } 100% { opacity: 0; } }
   /* линии в такт глитчу: импульс бежит быстрее и мерцает, рамка телефона вспыхивает */
   .ln.zap { animation: lnf .25s linear infinite; filter: brightness(1.5); }
   .rb.zap::after { animation: rbf2 .35s linear infinite; }
@@ -951,22 +952,24 @@
         '<div class="prom">Текст Библии неизменен. Форматы работают вокруг него.</div></div>';
       // v14: внутри мокапа — статичные кадры приложения (спрайт img/m-scr.webp: читалка, карта, игра, путеводитель, Иисус, иллюстрация)
       var FRI = { reader: 0, map: 1, game: 2, guide: 3, people: 4, ill: 5 };
-      var fr0 = document.createElement('div'), fr1 = document.createElement('div'); fr0.className = 'fr'; fr1.className = 'fr top off';
+      var fr0 = document.createElement('div'), fr1 = document.createElement('div'); fr0.className = 'fr'; fr1.className = 'fr top';
       scr.appendChild(fr0); scr.appendChild(fr1);
       function frPos(k) { fr1.style.backgroundPosition = '0 ' + (FRI[k] * 20) + '%'; }
       // переход между экранами: белые квадраты-«пиксели» быстро закрывают экран и так же рассыпаются, открывая новый
-      var gl = document.createElement('div'); gl.className = 'px'; (function () { var C = 10, R = 22, h = '';
-        for (var r = 0; r < R; r++) for (var c = 0; c < C; c++) { var d = (c / C) * .35 + (r / R) * .35 + Math.random() * .3, e = (1 - r / R) * .35 + (c / C) * .25 + Math.random() * .4;
-          h += '<i style="left:' + c * 39 + 'px;top:' + r * 39 + 'px;--d:' + d.toFixed(2) + ';--e:' + e.toFixed(2) + (Math.random() < .22 ? ';--c:#eefad0' : '') + '"></i>'; }
+      // переход: новый кадр собирается из частиц-плиток по диагонали; каждая плитка сначала вспыхивает лаймом и гаснет в картинку
+      var gl = document.createElement('div'); gl.className = 'px'; (function () { var S = 30, C = 13, R = 29, h = '';
+        for (var r = 0; r < R; r++) for (var c = 0; c < C; c++) { var d = ((c / C) * .45 + (r / R) * .55) * .32 + Math.random() * .1;
+          h += '<i style="left:' + c * S + 'px;top:' + r * S + 'px;--x:' + c * S + 'px;--y:' + r * S + 'px;--d:' + d.toFixed(3) + 's"></i>'; }
         gl.innerHTML = h; })();
       scr.appendChild(gl);
-      // быстрый переход: квадраты закрывают экран, под ними меняется кадр, квадраты рассыпаются
+      var gTok = 0, gNext = null;
       async function glitchTo(k, p) {
+        var tok = ++gTok; if (gNext) frPos(gNext); gNext = k;
         var zap = (p ? p.rb.concat(p.lns) : []);
         zap.forEach(function (r) { r.classList.add('zap'); }); ph.classList.add('zap');
-        scr.classList.add('p-in'); await wait(190);
-        if (fr1.classList.contains('up')) { fr1.classList.add('off'); fr1.classList.remove('up'); void fr1.offsetWidth; } fr1.classList.remove('off'); frPos(k); scr.classList.remove('p-in');
-        await wait(260); zap.forEach(function (r) { r.classList.remove('zap'); }); ph.classList.remove('zap');
+        scr.classList.remove('p-in'); gl.style.setProperty('--fy', (FRI[k] * 844) + 'px'); void gl.offsetWidth; scr.classList.add('p-in');
+        await wait(820); zap.forEach(function (r) { r.classList.remove('zap'); }); ph.classList.remove('zap');
+        if (tok !== gTok) return; frPos(k); gNext = null; scr.classList.remove('p-in');
       }
       ph.querySelector('iframe').replaceWith(scr);
       extrude(ph.querySelector('.phone'), 28, 2, '#6a7378', '#121517');
@@ -1253,14 +1256,13 @@
             glitchTo(n, p);
             await wait(90);
             for (j = 0; j < p.mn.length; j++) { m = p.mn[j]; m.near = 1; m.ph.classList.add('on'); mcnt2.textContent = ++mdone; m.e.classList.remove('dim'); m.e.classList.add('on'); m.sk[1].classList.add('on'); place(n); await wait(70); m.c.classList.add('up'); m.r.classList.add('on'); }
-            await wait(n === 'ill' ? 380 : 260);
-            if (n === 'ill') { fr1.classList.add('up'); await wait(560); fr1.classList.add('off'); }
+            await wait(320);
           }
-          await wait(1100);
+          await wait(1100); glitchTo('reader', null);
           ORD.forEach(function (m) { var p = PL[m]; near[m] = 0; lit(m, false); p.lns.forEach(function (l) { l.classList.remove('on'); }); skOn(p, false); p.cel.classList.remove('up'); p.tg.classList.remove('on');
             p.rb.forEach(function (r) { r.classList.remove('on'); }); p.mn.forEach(function (q) { q.on = 0; q.near = 0; q.ph.classList.remove('on'); q.e.classList.add('dim'); q.e.classList.remove('on'); q.c.classList.remove('up'); q.r.classList.remove('on'); q.sk.forEach(function (s) { s.classList.remove('on'); }); }); place(m);
             tiles[m].classList.remove('full', 'hot'); if (p.el) p.el.classList.remove('hot'); });
-          cnt.textContent = 0; mdone = 0; mcnt2.textContent = 0; fr1.classList.add('off'); await wait(500);
+          cnt.textContent = 0; mdone = 0; mcnt2.textContent = 0; await wait(500);
         }
       }
 
