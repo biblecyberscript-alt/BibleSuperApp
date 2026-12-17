@@ -461,6 +461,16 @@
   .pl .bbo.c1 { top: 88px; } .pl .bbo.c2 { top: 94px; }
   .pl .bbo.dlg { top: 41px; }
   .dim .bbo.ch img { filter: grayscale(.85) brightness(.42) drop-shadow(0 6px 8px rgba(0,0,0,.45)); }
+  /* v12: реальные кадры приложения в мокапе */
+  .scr2 .brand, .scr2 .sheet { visibility: hidden; }
+  .scr2 .frs { position: absolute; inset: 0; overflow: hidden; background: #10181b; }
+  .scr2 .fr { position: absolute; inset: 0; background: url(img/m-scr.webp) 0 0 / 100% 600% no-repeat; opacity: 0; transform: translateY(5%); transition: opacity .32s ease, transform .42s cubic-bezier(.2,.8,.2,1); }
+  .scr2 .fr.base { opacity: 1; transform: none; transition: none; }
+  .scr2 .fr.on { opacity: 1; transform: none; z-index: 2; }
+  .scr2 .fr.out { z-index: 1; }
+  .scr2 .fr.up { transform: translateY(-100%); opacity: 1; transition: transform .85s cubic-bezier(.65,0,.35,1); z-index: 2; }
+  .scr2 .fr { bottom: auto; top: 44px; height: auto; aspect-ratio: 390 / 844; }
+  .scr2 .frs { background: #141e22; }
 
   .chip { position: absolute; left: 0; top: 0; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 18px; will-change: transform, opacity;
     background: linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.05) 60%); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
@@ -934,6 +944,14 @@
         '<div class="tiles">' + TL.map(function (t) { return '<div class="wc" data-k="' + t[0] + '"><i>' + t[2] + '</i><span>' + t[1] + '</span></div>'; }).join('') + '</div>' +
         '<div class="wsep">Доп. форматы<i></i><em><b id="mcnt2">0</b> из 12</em></div><div class="soon" id="msoon"></div>' +
         '<div class="prom">Текст Библии неизменен. Форматы работают вокруг него.</div></div>';
+      // v12: внутри мокапа — реальные кадры приложения; спрайт img/m-scr.webp (читалка, карта, игра, путеводитель, персонаж, обложка)
+      var FRI = { reader: 0, map: 1, game: 2, guide: 3, people: 4, ill: 5 }, frs = {};
+      var frw = document.createElement('div'); frw.className = 'frs';
+      Object.keys(FRI).forEach(function (k) { var d = document.createElement('div'); d.className = 'fr' + (k === 'reader' ? ' base' : ''); d.style.backgroundPosition = '0 ' + (FRI[k] * 20) + '%'; frw.appendChild(d); frs[k] = d; });
+      scr.appendChild(frw);
+      var frCur = null;
+      function frShow(k) { var d = frs[k]; if (frCur && frCur !== d) { var o = frCur; o.classList.add('out'); setTimeout(function () { o.classList.remove('on', 'out', 'up'); }, 420); } d.classList.remove('up', 'out'); void d.offsetWidth; d.classList.add('on'); frCur = d; }
+      function frHome(slide) { if (!frCur) return; var o = frCur; frCur = null; o.classList.add(slide ? 'up' : 'out'); setTimeout(function () { o.classList.remove('on', 'out', 'up'); }, slide ? 900 : 420); }
       ph.querySelector('iframe').replaceWith(scr);
       extrude(ph.querySelector('.phone'), 28, 2, '#6a7378', '#121517');
       var phshd = mk('div', 'phshd');
@@ -1214,12 +1232,12 @@
             for (j = 0; j < p.mn.length; j++) { m = p.mn[j]; m.on = 1; m.sk[0].classList.add('on'); place(n); await wait(60); }
             ORD.forEach(function (q) { tiles[q].classList.remove('hot'); if (PL[q].el) PL[q].el.classList.remove('hot'); });
             p.cel.classList.add('up'); p.tg.classList.add('on'); p.rb.forEach(function (r) { r.classList.add('on'); });
-            tiles[n].classList.add('full', 'hot'); if (p.el) p.el.classList.add('hot'); cnt.textContent = i + 1;
+            tiles[n].classList.add('full', 'hot'); if (p.el) p.el.classList.add('hot'); cnt.textContent = i + 1; frShow(n);
             await wait(90);
             for (j = 0; j < p.mn.length; j++) { m = p.mn[j]; m.near = 1; m.ph.classList.add('on'); mcnt2.textContent = ++mdone; m.e.classList.remove('dim'); m.e.classList.add('on'); m.sk[1].classList.add('on'); place(n); await wait(80); m.c.classList.add('up'); m.r.classList.add('on'); }
             await wait(300);
           }
-          await wait(1500);
+          await wait(700); frHome(true); await wait(1500);
           ORD.forEach(function (m) { var p = PL[m]; near[m] = 0; lit(m, false); p.lns.forEach(function (l) { l.classList.remove('on'); }); skOn(p, false); p.cel.classList.remove('up'); p.tg.classList.remove('on');
             p.rb.forEach(function (r) { r.classList.remove('on'); }); p.mn.forEach(function (q) { q.on = 0; q.near = 0; q.ph.classList.remove('on'); q.e.classList.add('dim'); q.e.classList.remove('on'); q.c.classList.remove('up'); q.r.classList.remove('on'); q.sk.forEach(function (s) { s.classList.remove('on'); }); }); place(m);
             tiles[m].classList.remove('full', 'hot'); if (p.el) p.el.classList.remove('hot'); });
