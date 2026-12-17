@@ -141,8 +141,9 @@
     prep: async function () { BSA.settings.set('bsa.illustrations', 'styleId', 'cyber'); await toReader(); sc().scrollTop = 0; await wait(300); },
     play: async function () {
       await wait(500);
-      // круг за кругом — разные отметки-факты путеводителя главы (одно окно, без смены содержимого)
-      var marks = [].slice.call(document.querySelectorAll('.gm.g[data-g=f]')).slice(0, 4);
+      // одна отметка-факт путеводителя (одно окно, без смены содержимого)
+      var marks = [].slice.call(document.querySelectorAll('.gm.g[data-id="mount-gerizim"]'));   // путеводитель — про гору Гаризим (Ин 4:20)
+      if (!marks.length) marks = [].slice.call(document.querySelectorAll('.gm.g[data-g=f]')).slice(0, 4);
       if (!marks.length) marks = [].slice.call(document.querySelectorAll('.gm.g')).slice(0, 4);
       if (!marks.length) { await wait(1500); return; }
       var H = CLIPS.home, k = (H.n = (H.n || 0) + 1) - 1, q = marks[k % marks.length], vid = q.dataset.v, mid = q.dataset.id;
