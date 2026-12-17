@@ -437,6 +437,23 @@
   .pl .joy .js i { left: -4px; top: -14px; width: 8px; height: 14px; background: linear-gradient(90deg, #1b2023, #4d575c, #1b2023); }
   .pl .joy .js b { left: -14px; top: -14px; width: 28px; height: 28px; transform: translateZ(14px); background: repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,.07) 0 1px, transparent 1px 3px), radial-gradient(circle at 45% 40%, #59646a, #2d3438 62%, #1d2326); box-shadow: inset 0 0 0 2.5px #4a555a, 0 0 0 1.5px rgba(184,224,38,.85), 0 0 12px rgba(184,224,38,.35); }
   .pl .mascot { left: 10px; top: 28px; }
+  /* v10 */
+  .pl .psh { left: 18px; top: 22px; width: 70px; height: 121px; }
+  .pl .psh img.pc { width: 70px; height: 121px; transform: translateZ(10px); animation: psf2 5s ease-in-out infinite; }
+  @keyframes psf2 { 50% { transform: translateZ(14px); } }
+  .pl .psh img.pb { width: 70px; height: 121px; transform: translate(-4px, 4px) rotate(-4deg) translateZ(4px); }
+  .pl .psh .pc, .pl .psh .pb { box-shadow: 0 0 0 1px rgba(32,40,43,.25), 0 10px 16px rgba(0,0,0,.35); }
+  .pl .qz { left: 106px; width: 110px; }
+  .pl .mascot { left: 6px; top: 6px; }
+  .pl .deck.gd { left: 125px; top: 17px; }
+  .pl .dp { display: block; left: 98px; top: 104px; }
+  .pl .inv { position: absolute; left: 200px; top: 14px; width: 86px; padding: 5px 6px 6px; border-radius: 8px; background: rgba(42,31,23,.96); box-shadow: 0 0 0 1px rgba(239,230,216,.35), 0 12px 18px rgba(0,0,0,.45); transform: translateZ(16px); }
+  .pl .inv b { display: block; margin-bottom: 4px; color: #efe6d8; font: 800 6.4px/1 var(--f); letter-spacing: .08em; text-transform: uppercase; }
+  .pl .inv div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .pl .inv i { aspect-ratio: 1; border-radius: 5px; background: #3a2c21; box-shadow: inset 0 0 0 1px rgba(239,230,216,.18); display: grid; place-items: center; }
+  .pl .inv i:first-child { box-shadow: inset 0 0 0 1.5px #B8E026; }
+  .pl .inv svg { width: 17px; height: 17px; }
+  .engw .lg { height: 30px; margin-right: 26px; opacity: .8; }
 
   .chip { position: absolute; left: 0; top: 0; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 18px; will-change: transform, opacity;
     background: linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.05) 60%); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
@@ -938,6 +955,14 @@
       };
       function mi(n) { var s = SI[n] || MI[n]; return '<i class="dl" style="color:' + s[1] + ';background:' + s[2] + '">' + s[0] + '</i>'; }
       var ILL = 'assets/ill/jhn4-', CH = 'assets/chars/';
+      // предметы инвентаря игры
+      function iv(p) { return '<svg viewBox="0 0 24 24">' + p + '</svg>'; }
+      var INV = [iv('<circle cx="12" cy="12" r="7" fill="#e3b341" stroke="#8a6418" stroke-width="1.6"/><path d="M12 8.5v7M10 10h3.5a1.5 1.5 0 0 1 0 3H10" stroke="#8a6418" stroke-width="1.3" fill="none"/>'),
+        iv('<path d="M7 5h10v14H7z" fill="#efe6d8"/><circle cx="7" cy="5" r="2" fill="#d8cbb2"/><circle cx="17" cy="19" r="2" fill="#d8cbb2"/><path d="M9.5 9h5M9.5 12h5M9.5 15h3" stroke="#8a7a5c" stroke-width="1.2"/>'),
+        iv('<path d="M9 4h6v2l-1 2c3 1 4 4 3 8-1 3-3 4-5 4s-4-1-5-4c-1-4 0-7 3-8L9 6z" fill="#c27a4a"/><path d="M8 12h8" stroke="#8c5030" stroke-width="1.2"/>'),
+        iv('<circle cx="8" cy="12" r="3.6" fill="none" stroke="#e3b341" stroke-width="2"/><path d="M11.5 12H20M17 12v3M19.5 12v2.4" stroke="#e3b341" stroke-width="2"/>'),
+        iv('<ellipse cx="12" cy="13" rx="8" ry="5" fill="#d49a55"/><path d="M8 11l1.5 2M11.5 10l1.5 2M15 11l1.5 2" stroke="#9c6a32" stroke-width="1.2"/>'),
+        iv('<path d="M4 15c2 3 12 3 14 0l2-2h-3c-2-2-9-2-11 0z" fill="#c9a36a"/><path d="M19 9c1.5 1.5 1 3 0 4-1-1-1.5-2.5 0-4z" fill="#ffb02e"/>')];
       function deck(cls, top, under) { return '<div class="deck ' + cls + '">' + under.map(function (u) { return '<i><img class="dl" src="' + CH + u + '.webp" alt=""></i>'; }).join('') + '<div class="top"><img class="dl" src="' + CH + top + '.webp" alt=""></div></div>'; }
       var QZ = [['Кто сидел у колодца в полдень?', ['Иисус', 'Пётр', 'Никодим']], ['Что Иисус попросил у женщины?', ['Хлеба', 'Воды', 'Совета']], ['Где поклоняться: на&nbsp;Гаризиме или в&nbsp;Иерусалиме?', ['На горе Гаризим', 'В Иерусалиме', 'В духе и истине']]];
       var PL = {
@@ -949,14 +974,14 @@
           '<div class="chips"><i class="dl"></i><i class="dl"></i><i class="dl"></i><i class="dl b"></i><i class="dl b"></i><i class="dl c"></i></div>' +
           '<div class="joy"><i class="jb dl"></i><div class="js"><i></i><i></i><b class="dl"></b></div></div>' +
           '<div class="dp dl"><i></i><i></i><i></i><i></i></div><i class="ab a1 dl"></i><i class="ab a2 dl"></i>' +
-          '<div class="deck gd">' + ['m-gc3', 'm-gc2', 'm-gc3'].map(function (u) { return '<i><img class="dl" src="img/' + u + '.webp" alt=""></i>'; }).join('') + '<div class="top"><img class="dl" src="img/m-gc0.webp" alt=""></div></div>' + '<canvas class="lp dl" data-s="camp" data-x="40" data-y="60"></canvas><canvas class="lp dl" data-s="oasis" data-x="150" data-y="42"></canvas>' +
+          '<div class="deck gd">' + ['m-gc3', 'm-gc2', 'm-gc3'].map(function (u) { return '<i><img class="dl" src="img/' + u + '.webp" alt=""></i>'; }).join('') + '<div class="top"><img class="dl" src="img/m-gc0.webp" alt=""></div></div>' + '<canvas class="lp dl" data-s="camp" data-x="40" data-y="60"></canvas><div class="inv dl"><b>Инвентарь</b><div>' + INV.map(function (v) { return '<i>' + v + '</i>'; }).join('') + '</div></div>' +
           '<div class="bbo fire"><svg viewBox="0 0 30 34"><path class="fl" d="M15 4c5 6 8 10 8 15a8 8 0 0 1-16 0c0-4 3-6 4-10 1 3 2 4 4 5 0-4 0-7 0-10z" fill="#ffb02e"/><path class="fl2" d="M15 13c3 3 4 5 4 7a4 4 0 0 1-8 0c0-2 2-4 4-7z" fill="#fff3a6"/></svg></div>' },
         guide: { w: 210, d: 150, hz: 120, tag: 'Интерактив', mini: ['Вслух', 'Заметки'], sc: 1, html:
           QZ.map(function (q, i) { return '<div class="qz q' + (i + 1) + ' dl"><div class="qq">' + q[0] + '</div>' + q[1].map(function (o, j) { return '<div class="qo o' + (j + 1) + '">' + o + '</div>'; }).join('') + '</div>'; }).join('') +
           '<div class="mascot"><img src="assets/guide/w3-point.webp" alt=""></div>' },
         people: { w: 210, d: 150, hz: 75, tag: 'Персонажи', mini: ['Родословие', 'Хронология'], sc: 1, html:
           // шторка персонажа как в приложении, мини-схема связей, дашборд в цветах приложения
-          '<div class="psh"><img class="pb dl" src="img/m-psheet2.webp" alt=""><img class="pc dl" src="img/m-psheet.webp" alt=""></div>' +
+          '<div class="psh"><img class="pb dl" src="img/m-psL2.webp" alt=""><img class="pc dl" src="img/m-psL1.webp" alt=""></div>' +
           '<div class="sch"><svg class="sl dl" viewBox="0 0 64 110"><path d="M32 24 L12 92" stroke="#B8E026" stroke-width="2"/><path d="M32 24 L52 92" stroke="#d8a48c" stroke-width="2" stroke-dasharray="4 3"/><circle cx="32" cy="24" r="4" fill="#B8E026"/><circle cx="12" cy="92" r="3.4" fill="#B8E026"/><circle cx="52" cy="92" r="3.4" fill="#d8a48c"/></svg>' +
           [['jesus-christ', 32, 24, '#B8E026'], ['peter', 12, 92, '#a3c29c'], ['samaritan-woman', 52, 92, '#d8a48c']].map(function (n, i) { return '<div class="bbo nd n' + (i + 1) + '" style="left:' + (n[1] - 13) + 'px;top:' + (n[2] - 40) + 'px"><img class="dl" src="' + CH + n[0] + '.webp" alt="" style="box-shadow:0 0 0 2px ' + n[3] + '"><i></i></div>'; }).join('') + '</div>' +
           '<div class="dash"><i class="dpan dl"></i>' + [[6, 14, '#B8E026,#5a6e12'], [18, 26, '#a3c29c,#4d6649'], [30, 20, '#d8a48c,#7a5040'], [42, 32, '#ab9fd2,#4f4778']].map(function (b) { return '<i class="x3d" data-h="' + b[1] + '" data-c="' + b[2] + '" style="left:' + b[0] + 'px;top:52px;width:9px;height:9px;background:' + b[2].split(',')[0] + '"></i>'; }).join('') +
@@ -1155,7 +1180,8 @@
         // надписи на торцах платформы: плоская проекция грани (без 3D, чтобы текст не резался)
         function face(e, w, x, y, du) { var o = P(x, y, 0); e.style.width = w + 'px'; e.style.height = L.T + 'px'; e.style.left = e.style.top = '0px'; e.style.transformOrigin = '0 0';
           e.style.transform = 'matrix(' + [du[0], du[1], 0, SZ, origin[0] + o[0], origin[1] + o[1]].join(',') + ')'; }
-        engw.style.cssText = ''; engs.style.display = 'none'; engw.innerHTML = L.eng === 'l' ? 'Мастерская <b>·</b> сообщества' : 'Мастерская<br>сообщества';
+        engw.style.cssText = ''; engs.style.display = 'none'; engw.innerHTML = L.eng === 'l' ? '<img class="lg" src="assets/brand/logo.webp" alt="Bible Super App">Мастерская <b>·</b> сообщества' : 'Мастерская<br>сообщества';
+        engw.style.letterSpacing = '.26em';
         (L.eng === 'l' ? stage : world).appendChild(engw);
         if (L.eng === 'l') face(engw, L.PY - 160, -L.PX / 2, -(L.PY - 160) / 2, P(0, 1, 0));
         else { engw.style.cssText = 'letter-spacing:.16em;font-size:15px;line-height:17px;white-space:normal;text-align:center'; box(engw, -114, L.PY / 2 + 1.5, 172, L.T); engw.style.transformOrigin = '50% 50%'; engw.style.transform = 'translateZ(' + (-L.T / 2) + 'px) rotateX(-90deg)'; }
