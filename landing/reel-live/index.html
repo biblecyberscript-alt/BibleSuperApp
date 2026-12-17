@@ -323,9 +323,11 @@
   .pl .dlg > div::after { content: ""; position: absolute; right: 20px; bottom: -5px; width: 9px; height: 9px; background: rgba(242,246,248,.97); transform: rotate(45deg); }
   .pl .lp { position: absolute; }
   .pl .fire { left: 182px; top: 118px; width: 20px; height: 24px; }
-  .pl .chips i:nth-child(1), .pl .chips i:nth-child(2), .pl .chips i:nth-child(3) { left: 14px; top: 96px; } .pl .chips i:nth-child(4), .pl .chips i:nth-child(5) { left: 40px; top: 110px; }
-  .pl .chips i:nth-child(6) { left: 12px; top: 130px; }
-  .pl .joy { left: 34px; top: 150px; } .pl .dp { left: 96px; top: 160px; } .pl .ab.a1 { left: 150px; top: 184px; } .pl .ab.a2 { left: 166px; top: 168px; }
+  .pl .chips i:nth-child(1), .pl .chips i:nth-child(2), .pl .chips i:nth-child(3) { left: 18px; top: 100px; } .pl .chips i:nth-child(4), .pl .chips i:nth-child(5) { left: 42px; top: 114px; }
+  .pl .chips i:nth-child(6) { left: 18px; top: 128px; animation: chipm 4.4s ease-in-out infinite alternate; }
+  @keyframes chipm { 0%, 30% { transform: translateZ(2px); } 50% { transform: translate(12px, -7px) translateZ(26px); } 70%, 100% { transform: translate(24px, -14px) translateZ(8px); } }
+  .pl .joy { left: 18px; top: 158px; } .pl .dp { left: 100px; top: 162px; } .pl .ab { display: none; }
+  .pl .deck.gd { left: 76px; top: 98px; width: 40px; height: 56px; }
   /* персонажи: 3D-дашборд */
   .pl .dash { position: absolute; left: 140px; top: 24px; width: 80px; height: 130px; }
   .pl .dpan { position: absolute; left: 0; top: 20px; width: 80px; height: 66px; border-radius: 6px; background: linear-gradient(rgba(184,224,38,.12) 1px, transparent 1px) 0 0 / 100% 11px, #16252a; box-shadow: inset 0 0 0 1px rgba(184,224,38,.55); transform: translateZ(1.5px); }
@@ -336,6 +338,66 @@
   .pl .dsc { position: absolute; left: 0; top: -24px; width: 80px; height: 44px; transform-origin: 50% 100%; transform: rotateX(-90deg); }
   .pl .dsc svg { width: 100%; height: 100%; display: block; }
   .dim .dash .x3d, .dim .dash .ex.c3 { filter: grayscale(.85) brightness(.42); }
+
+  /* мини-ячейки на платформе: сначала «плюс», при подключении — значок формата строго по центру */
+  .cel.sm > i svg { position: static; inset: auto; width: 20px; height: 20px; }
+  .cel.sm > i.dl svg { stroke: currentColor; }
+  .cel.sm > i.pls { position: absolute; inset: 6px; border-radius: 8px; display: grid; place-items: center; transform: translateZ(.6px); box-shadow: inset 0 0 0 1.5px rgba(130,151,159,.3); transition: opacity .35s; }
+  .cel.sm > i.pls svg { stroke: #7d8e94; stroke-width: 2.2; width: 18px; height: 18px; }
+  .cel.sm.up > i.pls { opacity: 0; }
+  .cel.sm > i.dl { opacity: 0; transition: opacity .45s .12s, filter .5s; }
+  .cel.sm.up > i.dl { opacity: 1; }
+
+  /* персонажи: шторка как в приложении */
+  .pl .psh { position: absolute; left: 8px; top: 12px; width: 90px; height: 136px; }
+  .pl .psh .pb { position: absolute; inset: 0; border-radius: 14px 14px 6px 6px; background: rgba(184,224,38,.16); box-shadow: inset 0 0 0 1px rgba(184,224,38,.4); transform: translateZ(3px); }
+  .pl .psh .pc { position: absolute; inset: 0; padding: 6px 7px; border-radius: 14px 14px 6px 6px; background: #26343A; color: #F2F6F8; font-family: var(--f); box-shadow: 0 0 0 1px rgba(242,246,248,.16), 0 14px 20px rgba(0,0,0,.45); transform: translateZ(16px); animation: psf 5s ease-in-out infinite; }
+  @keyframes psf { 50% { transform: translateZ(22px); } }
+  .pl .pc .gr { display: block; width: 20px; height: 3px; margin: 0 auto 7px; border-radius: 2px; background: rgba(242,246,248,.3); }
+  .pl .pc .ph { display: flex; align-items: center; gap: 5px; }
+  .pl .pc .ph img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; box-shadow: 0 0 0 1.5px #B8E026; flex: none; }
+  .pl .pc .ph b { display: block; font: 800 7.4px/1.1 var(--f); }
+  .pl .pc .ph s { display: block; width: 30px; height: 3px; margin-top: 3px; border-radius: 2px; background: rgba(169,184,190,.5); }
+  .pl .pc .pt { display: flex; gap: 3px; margin: 7px 0 5px; }
+  .pl .pc .pt i { padding: 3px 5px; border-radius: 6px; background: rgba(242,246,248,.1); color: #C9D5DA; font: 700 5.6px/1 var(--f); font-style: normal; }
+  .pl .pc .pt i.l { background: #B8E026; color: #19252A; }
+  .pl .pc u { display: block; height: 3.5px; margin-top: 4px; border-radius: 2px; background: rgba(201,213,218,.28); }
+  .pl .pc u.s { width: 60%; }
+  .pl .pc .st { display: flex; align-items: center; margin-top: 9px; }
+  .pl .pc .st img { width: 16px; height: 16px; margin-right: -4px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; box-shadow: 0 0 0 1.5px #26343A; }
+  .pl .pc .st em { margin-left: 8px; color: #A9B8BE; font: 700 6px var(--mono); font-style: normal; }
+  /* мини-схема связей: персонажи на стойках, линии по плите */
+  .pl .sch { position: absolute; left: 102px; top: 30px; width: 64px; height: 110px; }
+  .pl .sch .sl { position: absolute; left: 0; top: 0; width: 64px; height: 110px; overflow: visible; transform: translateZ(1px); }
+  .pl .bbo.nd { width: 26px; height: 40px; }
+  .pl .bbo.nd img { display: block; width: 26px; height: 26px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; background: #26343A; }
+  .pl .bbo.nd i { display: block; width: 2px; height: 14px; margin: 0 auto; background: linear-gradient(rgba(242,246,248,.75), rgba(242,246,248,.15)); }
+  /* дашборд в цветах приложения */
+  .pl .dash { left: 170px; top: 18px; width: 56px; height: 130px; }
+  .pl .dpan { width: 56px; height: 50px; top: 26px; border-radius: 6px; background: linear-gradient(rgba(242,246,248,.06) 1px, transparent 1px) 0 0 / 100% 10px, #26343A; box-shadow: inset 0 0 0 1px rgba(242,246,248,.18); }
+  .pl .dring { left: 10px; top: 84px; width: 36px; height: 36px; }
+  .pl .dsc { left: 0; top: -14px; width: 56px; height: 40px; padding: 5px 6px; box-sizing: border-box; border-radius: 6px; background: #26343A; box-shadow: 0 0 0 1px rgba(184,224,38,.55); color: #F2F6F8; display: flex; flex-direction: column; gap: 4px; }
+  .pl .dsc b { font: 800 6px/1 var(--f); }
+  .pl .dsc p { margin: 0; display: flex; align-items: center; gap: 3px; }
+  .pl .dsc p i { width: 5px; height: 5px; border-radius: 50%; flex: none; }
+  .pl .dsc p s { flex: 1; height: 3px; border-radius: 2px; background: rgba(242,246,248,.12); display: block; }
+  .pl .dsc p em { display: block; height: 100%; border-radius: 2px; }
+  /* иллюстрации: две карточки по три парящих слоя */
+  .pl .ic { position: absolute; top: 20px; width: 96px; height: 122px; animation: icf 5s ease-in-out infinite; }
+  .pl .ic.c1 { left: 14px; } .pl .ic.c2 { left: 120px; animation-delay: -2.5s; }
+  @keyframes icf { 50% { transform: translateZ(7px); } }
+  .pl .ic .k1 { position: absolute; inset: 0; border-radius: 8px; background: #f4f1e8; box-shadow: 0 0 0 1px rgba(0,0,0,.4), 0 14px 22px rgba(0,0,0,.4); transform: translateZ(8px); }
+  .pl .ic .k2 { position: absolute; left: 6px; top: 6px; right: 6px; bottom: 22px; border-radius: 5px; background-size: cover; background-position: 50% 40%; box-shadow: 0 0 0 1.5px #141414, 0 8px 14px rgba(0,0,0,.35); transform: translateZ(22px); }
+  .pl .ic .cg { bottom: 6px; display: grid; grid-template-columns: 1.25fr 1fr; grid-template-rows: 1fr 1fr; gap: 3px; padding: 3px; background: #f4f1e8; }
+  .pl .ic .cg b { border: 1.5px solid #141414; border-radius: 2px; background-size: 260%; }
+  .pl .ic .cg b:first-child { grid-row: span 2; }
+  .pl .ic .k3 { position: absolute; inset: 0; transform: translateZ(36px); }
+  .pl .ic .cap { position: absolute; left: 50%; bottom: 5px; transform: translateX(-50%); padding: 3px 7px; border-radius: 7px; background: #19252A; color: #F2F6F8; font: 800 6.6px/1 var(--f); white-space: nowrap; box-shadow: 0 0 0 1.5px #B8E026; }
+  .pl .ic .bub { position: absolute; padding: 3px 5px; border-radius: 9px; background: #fff; color: #111; font: 800 6.6px/1.15 "Comic Sans MS", var(--f); border: 1px solid #111; max-width: 56px; box-shadow: 0 4px 8px rgba(0,0,0,.3); }
+  .pl .ic .bub::after { content: ""; position: absolute; left: 10px; bottom: -4px; width: 6px; height: 6px; background: #fff; border: solid #111; border-width: 0 1px 1px 0; transform: rotate(45deg); }
+  .pl .ic .bub.r::after { left: auto; right: 10px; }
+  .pl .ic .fx { position: absolute; right: 10px; bottom: 12px; font: 900 14px "Comic Sans MS", var(--f); color: #ffd43a; -webkit-text-stroke: .9px #111; transform: rotate(-8deg); }
+  .pl .mascot { left: -10px; top: 44px; } .pl .qz { left: 86px; }
 
   .chip { position: absolute; left: 0; top: 0; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 18px; will-change: transform, opacity;
     background: linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.05) 60%); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
@@ -849,20 +911,25 @@
           '<div class="chips"><i class="dl"></i><i class="dl"></i><i class="dl"></i><i class="dl b"></i><i class="dl b"></i><i class="dl c"></i></div>' +
           '<div class="joy"><i class="jb dl"></i><div class="js"><i></i><i></i><b class="dl"></b></div></div>' +
           '<div class="dp dl"><i></i><i></i><i></i><i></i></div><i class="ab a1 dl"></i><i class="ab a2 dl"></i>' +
-          '<canvas class="lp dl" data-s="castle" data-x="62" data-y="48"></canvas><canvas class="lp dl" data-s="oasis" data-x="150" data-y="104"></canvas>' +
+          deck('d1 gd', 'jesus-christ', ['peter', 'andrew', 'nathanael']) + '<canvas class="lp dl" data-s="camp" data-x="56" data-y="42"></canvas><canvas class="lp dl" data-s="oasis" data-x="150" data-y="104"></canvas>' +
           '<div class="bbo fire"><svg viewBox="0 0 30 34"><path class="fl" d="M15 4c5 6 8 10 8 15a8 8 0 0 1-16 0c0-4 3-6 4-10 1 3 2 4 4 5 0-4 0-7 0-10z" fill="#ffb02e"/><path class="fl2" d="M15 13c3 3 4 5 4 7a4 4 0 0 1-8 0c0-2 2-4 4-7z" fill="#fff3a6"/></svg></div>' },
         guide: { w: 210, d: 150, hz: 120, tag: 'Интерактив', mini: ['Вслух', 'Заметки'], sc: 1, html:
           QZ.map(function (q, i) { return '<div class="qz q' + (i + 1) + ' dl"><div class="qq">' + q[0] + '</div>' + q[1].map(function (o, j) { return '<div class="qo o' + (j + 1) + '">' + o + '</div>'; }).join('') + '</div>'; }).join('') +
           '<div class="mascot"><img src="assets/guide/w3-point.webp" alt=""></div>' },
-        people: { w: 210, d: 150, hz: 75, tag: 'Персонажи', mini: ['Родословие', 'Хронология'], sc: 1, html: deck('d1', 'jesus-christ', ['peter', 'andrew', 'nathanael']) + deck('d2', 'samaritan-woman', ['mary-magdalene', 'martha', 'mary-bethany']) +
-          // 3D-дашборд: панель, столбцы, кольцо и стоящий экран с графиком
-          '<div class="dash"><i class="dpan dl"></i>' + [[10, 62, 16], [28, 62, 30], [46, 62, 22], [64, 62, 40]].map(function (b) { return '<i class="x3d lime" data-h="' + b[2] + '" style="left:' + b[0] + 'px;top:' + b[1] + 'px;width:12px;height:12px"></i>'; }).join('') +
-          '<div class="dring dl"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="none" stroke="rgba(242,246,248,.18)" stroke-width="6"/><circle class="rg" cx="20" cy="20" r="15" fill="none" stroke="#B8E026" stroke-width="6" stroke-dasharray="66 94" transform="rotate(-90 20 20)"/></svg></div>' +
-          '<div class="dsc dl"><svg viewBox="0 0 80 44"><rect x="0" y="0" width="80" height="44" rx="5" fill="#16252a" stroke="#B8E026" stroke-opacity=".7"/><path d="M6 36 L18 28 L30 31 L42 18 L54 22 L66 10 L74 13" fill="none" stroke="#B8E026" stroke-width="2.2" stroke-linejoin="round"/><path d="M6 38h68" stroke="rgba(242,246,248,.25)"/><text x="6" y="10" font-size="6.5" font-family="Roboto" font-weight="700" fill="#e9f0f2">Иоанн 4 · связи</text></svg></div></div>' },
+        people: { w: 210, d: 150, hz: 75, tag: 'Персонажи', mini: ['Родословие', 'Хронология'], sc: 1, html:
+          // шторка персонажа как в приложении, мини-схема связей, дашборд в цветах приложения
+          '<div class="psh"><i class="pb dl"></i><div class="pc dl"><i class="gr"></i><div class="ph"><img src="' + CH + 'jesus-christ.webp" alt=""><div><b>Иисус Христос</b><s></s></div></div>' +
+          '<div class="pt"><i class="l">Мессия</i><i>Учитель</i></div><u></u><u></u><u class="s"></u><div class="st"><img src="' + CH + 'peter.webp" alt=""><img src="' + CH + 'andrew.webp" alt=""><img src="' + CH + 'samaritan-woman.webp" alt=""><em>+9</em></div></div></div>' +
+          '<div class="sch"><svg class="sl dl" viewBox="0 0 64 110"><path d="M32 24 L12 92" stroke="#B8E026" stroke-width="2"/><path d="M32 24 L52 92" stroke="#d8a48c" stroke-width="2" stroke-dasharray="4 3"/><circle cx="32" cy="24" r="4" fill="#B8E026"/><circle cx="12" cy="92" r="3.4" fill="#B8E026"/><circle cx="52" cy="92" r="3.4" fill="#d8a48c"/></svg>' +
+          [['jesus-christ', 32, 24, '#B8E026'], ['peter', 12, 92, '#a3c29c'], ['samaritan-woman', 52, 92, '#d8a48c']].map(function (n, i) { return '<div class="bbo nd n' + (i + 1) + '" style="left:' + (n[1] - 13) + 'px;top:' + (n[2] - 40) + 'px"><img class="dl" src="' + CH + n[0] + '.webp" alt="" style="box-shadow:0 0 0 2px ' + n[3] + '"><i></i></div>'; }).join('') + '</div>' +
+          '<div class="dash"><i class="dpan dl"></i>' + [[6, 14, '#B8E026,#5a6e12'], [18, 26, '#a3c29c,#4d6649'], [30, 20, '#d8a48c,#7a5040'], [42, 32, '#ab9fd2,#4f4778']].map(function (b) { return '<i class="x3d" data-h="' + b[1] + '" data-c="' + b[2] + '" style="left:' + b[0] + 'px;top:52px;width:9px;height:9px;background:' + b[2].split(',')[0] + '"></i>'; }).join('') +
+          '<div class="dring dl"><svg viewBox="0 0 40 40"><g fill="none" stroke-width="7" transform="rotate(-90 20 20)"><circle cx="20" cy="20" r="14" stroke="#B8E026" stroke-dasharray="30 88"/><circle cx="20" cy="20" r="14" stroke="#a3c29c" stroke-dasharray="22 88" stroke-dashoffset="-31"/><circle cx="20" cy="20" r="14" stroke="#d8a48c" stroke-dasharray="18 88" stroke-dashoffset="-54"/><circle cx="20" cy="20" r="14" stroke="#ab9fd2" stroke-dasharray="15 88" stroke-dashoffset="-73"/></g><text x="20" y="23" text-anchor="middle" font-size="9" font-family="Roboto" font-weight="800" fill="#F2F6F8">12</text></svg></div>' +
+          '<div class="dsc dl"><b>Связи</b>' + [['#B8E026', 86], ['#a3c29c', 64], ['#d8a48c', 48]].map(function (r) { return '<p><i style="background:' + r[0] + '"></i><s><em style="width:' + r[1] + '%;background:' + r[0] + '"></em></s></p>'; }).join('') + '</div></div>' },
         ill: { w: 210, d: 150, hz: 100, tag: 'Иллюстрации', mini: ['Открытки', 'Комиксы'], sc: 1, html:
-          '<div class="cm l1 dl"><b style="background-image:url(' + ILL + 'cyber.webp);background-position:20% 40%"></b><b style="background-image:url(' + ILL + 'cyber.webp);background-position:80% 30%"></b></div>' +
-          '<div class="cm l2 dl"><b style="background-image:url(' + ILL + 'cube.webp);background-position:30% 50%"></b><b style="background-image:url(' + ILL + 'cube.webp);background-position:85% 40%"></b></div>' +
-          '<div class="cm l3 dl"><b style="background-image:url(' + ILL + 'anime.webp);background-position:35% 45%"><span class="bub" style="left:5px;top:5px">Дай Мне пить</span></b><b style="background-image:url(' + ILL + 'anime.webp);background-position:90% 25%"><span class="bub r" style="right:3px;top:4px;max-width:52px">Как Ты, иудей, просишь?</span></b><b style="background-image:url(' + ILL + 'anime.webp);background-position:70% 80%"><span class="fx">!</span></b></div>' }
+          // две карточки, каждая из трёх парящих слоёв: подложка, рисунок, надписи
+          '<div class="ic c1"><i class="k1 dl"></i><b class="k2 dl" style="background-image:url(' + ILL + 'cube.webp)"></b><div class="k3 dl"><span class="cap">Иоанн 4:7</span></div></div>' +
+          '<div class="ic c2"><i class="k1 dl"></i><div class="k2 cg dl"><b style="background-image:url(' + ILL + 'anime.webp);background-position:35% 45%"></b><b style="background-image:url(' + ILL + 'anime.webp);background-position:90% 25%"></b><b style="background-image:url(' + ILL + 'anime.webp);background-position:70% 80%"></b></div>' +
+          '<div class="k3 dl"><span class="bub" style="left:4px;top:10px">Дай Мне пить</span><span class="bub r" style="right:2px;top:56px">Как Ты просишь?</span><span class="fx">!</span></div></div>' }
       };
       // все тела «насажены» на одну ось z = ZC: линии идут из середины корпусов и входят в гнёзда в боку платформы
       var ZC = -24, PT = 30, MT2 = 20, FM = 46;
@@ -870,7 +937,7 @@
       ORD.forEach(function (k) { var p = PL[k];
         p.fsh = mk('div', 'fsh');
         if (k !== 'map') { p.el = mk('div', 'pl dim', (p.sc ? '<div class="sc9">' + p.html + '</div>' : p.html) + '<div class="rim"></div>'); extrude(p.el, PT, 3, '#34474e', '#0b1315');
-          [].forEach.call(p.el.querySelectorAll('.x3d'), function (e) { var h = +e.dataset.h, lm = e.classList.contains('lime'); extrude(e, h, 3, lm ? '#a6cc22' : '#d4c196', lm ? '#3f520c' : '#7d6a48'); [].forEach.call(e.querySelectorAll('.ex'), function (l) { l.classList.add('c3'); }); e.style.transform = 'translateZ(' + h + 'px)'; });
+          [].forEach.call(p.el.querySelectorAll('.x3d'), function (e) { var h = +e.dataset.h, lm = e.classList.contains('lime'), cc = e.dataset.c ? e.dataset.c.split(',') : lm ? ['#a6cc22', '#3f520c'] : ['#d4c196', '#7d6a48']; extrude(e, h, 3, cc[0], cc[1]); [].forEach.call(e.querySelectorAll('.ex'), function (l) { l.classList.add('c3'); }); e.style.transform = 'translateZ(' + h + 'px)'; });
           [].forEach.call(p.el.querySelectorAll('.mascot,.bbo'), function (m) { m.style.transform = 'translateZ(' + (m.classList.contains('dlg') ? 50 : 2) + 'px) ' + BB; }); }
         p.lns = [0, 1, 2].map(function () { return mk('div', 'ln'); }); p.trk = [0, 1, 2].map(function () { return mk('div', 'lt'); });
         p.sk = [0, 1, 2].map(function () { return [sock('a'), sock('b')]; });
@@ -879,7 +946,7 @@
         p.rb = [mk('div', 'rb'), mk('div', 'rb')];
         p.mn = p.mini.map(function (n) { var e = mk('div', 'mini dim', mi(n)); extrude(e, MT2, 2, '#3a4f56', '#0b1315');
           // ячейка этого мини-формата на основной платформе
-          var c = mk('div', 'cel sm', mi(n)); extrude(c, 30, 3, '#3b5057', '#101a1d');
+          var c = mk('div', 'cel sm', '<i class="pls"><svg viewBox="0 0 24 24"><path d="M12 6.5v11M6.5 12h11"/></svg></i>' + mi(n)); extrude(c, 30, 3, '#3b5057', '#101a1d');
           return { e: e, l: mk('div', 'mln'), lt: mk('div', 'mlt'), sk: [sock('a m'), sock('b m')], c: c, w: mk('div', 'well sm'), r: mk('div', 'rb') }; });
       });
 
@@ -887,7 +954,7 @@
       var mcv = mk('canvas', 'mapcv dim'), MW = 480, MH = 380, OX = 240, OY = 210, cT, sT, cP, sP, hexes = null, base = null, selc = null, cities = [], route = [], ship = null;
       mcv.style.width = MW + 'px'; mcv.style.height = MH + 'px';
       stage.appendChild(world);
-      [pfshd, glow, pf, phshd, ph].forEach(function (e) { world.appendChild(e); }); stage.appendChild(engw); stage.appendChild(engs);
+      [pfshd, glow, pf, phshd].forEach(function (e) { world.appendChild(e); }); stage.appendChild(engw); stage.appendChild(engs);
 
       // раскладки: камера, платформа, зазор до плит (G) и запас «вдали» (F), масштаб телефона, плиты: край (t/b) и сдвиг по x
       var LW = { rz: -45, rx: 58, PX: 620, PY: 860, T: 48, G: 150, F: 80, ph: .66, eng: 'l', tdx: { ill: -40 }, pl: { map: ['t', -205], game: ['t', 205], guide: ['b', -250], people: ['b', 0], ill: ['b', 250] } };
@@ -901,6 +968,7 @@
         function minis() { p.mn.forEach(function (m) { [m.w, m.c, m.r, m.lt, m.l, m.sk[0], m.sk[1], m.e].forEach(ap); }); }
         function wires() { p.trk.concat(p.lns).forEach(ap); p.sk.forEach(function (s) { ap(s[0]); ap(s[1]); }); }
         if (top) { minis(); ap(p.el || mcv); wires(); } else { wires(); ap(p.el); minis(); } });
+      ap(ph);
       var L, k = 1, origin = [0, 0], near = {};
       function at(e, x, y, tf) { e.style.left = x + 'px'; e.style.top = y + 'px'; if (tf != null) e.style.transform = tf; }
       function zt(z) { return ' translateZ(' + z + 'px)'; }
@@ -935,16 +1003,21 @@
           for (i = 0; i < n; i++) { var an = rot + i / n * 6.2832; pts.push([x + r * Math.cos(an), y + r * Math.sin(an)]); }
           q(pts.map(function (p) { return [p[0], p[1], t]; }), c, [x, y, z - 1]);
           for (i = 0; i < n; i++) { var p1 = pts[i], p2 = pts[(i + 1) % n]; q([[p1[0], p1[1], z], [p2[0], p2[1], z], [p2[0], p2[1], t], [p1[0], p1[1], t]], c, o); } }
-        if (kind === 'castle') {
-          var ST = '#d9c8a0', S2 = '#cdb88c', RF = '#cf6a40', i, sx, sy;
-          cyl(0, 0, 0, 30, 3, 8, '#7fa35a', Math.PI / 8);
-          bx(0, -15, 3, 30, 5, 15, ST); bx(0, 15, 3, 30, 5, 15, ST); bx(-15, 0, 3, 5, 30, 15, ST); bx(15, 0, 3, 5, 30, 15, ST);
-          for (i = -1; i <= 1; i++) { bx(i * 8, 15, 18, 4, 5, 3.5, ST); bx(i * 8, -15, 18, 4, 5, 3.5, ST); bx(15, i * 8, 18, 5, 4, 3.5, ST); bx(-15, i * 8, 18, 5, 4, 3.5, ST); }
-          bx(0, 0, 3, 14, 14, 30, '#e8dab5'); pyr(0, 0, 33, 18, 18, 15, RF);
-          bx(0, 0, 48, 1, 1, 12, '#3b3f40'); q([[0, 0, 60], [0, 0, 55], [9, 0, 57.5]], '#B8E026', [0, -5, 57], 1);
-          for (sx = -1; sx <= 1; sx += 2) for (sy = -1; sy <= 1; sy += 2) { bx(sx * 15, sy * 15, 3, 10, 10, 24, S2); pyr(sx * 15, sy * 15, 27, 13, 13, 12, RF); }
-          q([[-4, 17.6, 3], [4, 17.6, 3], [4, 17.6, 11], [0, 17.6, 14], [-4, 17.6, 11]], '#3a2a1e', [0, 0, 8]);
-          q([[-17.6, -4, 3], [-17.6, 4, 3], [-17.6, 4, 11], [-17.6, 0, 14], [-17.6, -4, 11]], '#3a2a1e', [0, 0, 8]);
+        // двускатный шатёр из козьей шерсти, повёрнутый на угол r
+        function tent(x, y, w, d, h, c, r, door) { var cs = Math.cos(r), sn = Math.sin(r);
+          function T(p) { return [x + p[0] * cs - p[1] * sn, y + p[0] * sn + p[1] * cs, 2.5 + p[2]]; }
+          var a = w / 2, b = d / 2, o = [x, y, 2.5 + h / 3];
+          q([[-a, -b, 0], [a, -b, 0], [a, 0, h], [-a, 0, h]].map(T), c, o); q([[-a, b, 0], [a, b, 0], [a, 0, h], [-a, 0, h]].map(T), c, o);
+          q([[-a, -b, 0], [-a, b, 0], [-a, 0, h]].map(T), c, o); q([[a, -b, 0], [a, b, 0], [a, 0, h]].map(T), c, o);
+          if (door) q([[a + .3, -b * .45, 0], [a + .3, b * .45, 0], [a + .3, 0, h * .62]].map(T), '#2a1d14', o);
+          q([[-a * .98, -b * .52, h * .48], [a * .98, -b * .52, h * .48], [a * .98, -b * .38, h * .62], [-a * .98, -b * .38, h * .62]].map(T), '#e9dcc0', o); }
+        if (kind === 'camp') {
+          cyl(0, 0, 0, 32, 2.5, 9, '#d9bd84', .2);
+          tent(-14, -10, 22, 15, 12, '#4b3a2c', .2, 1); tent(12, -14, 18, 13, 11, '#cdb68c', -.5, 1); tent(-16, 14, 16, 12, 10, '#a77d52', .9, 1); tent(16, 12, 20, 14, 11, '#3e3128', -.2, 1);
+          for (var i = 0; i < 7; i++) { var an = i / 7 * 6.2832; bx(Math.cos(an) * 5, Math.sin(an) * 5, 2.5, 2.4, 2.4, 1.8, '#8d877c'); }
+          pyr(0, 0, 2.5, 5, 5, 7, '#ff9a2e'); pyr(.4, .4, 2.5, 2.6, 2.6, 4.5, '#ffe27a');
+          cyl(-2, 26, 2.5, 2.2, 4.5, 6, '#b8724a'); cyl(2.5, 27, 2.5, 1.8, 3.6, 6, '#c98458');
+          bx(26, -2, 2.5, .9, .9, 20, '#5b4632'); q([[26, -2, 22.5], [26, -2, 17.5], [34, -2, 20]], '#B8E026', [26, -7, 20], 1);
         } else {
           cyl(0, 0, 0, 30, 2.5, 9, '#e6c88c', .3);
           cyl(-5, 5, 2.5, 13, .8, 8, '#4fc3e0', .2); cyl(-5, 5, 2.5, 15.5, .4, 8, '#7fb35a', .2);
@@ -962,11 +1035,13 @@
         Ln = Ln.map(function (v) { return v / ll; });
         function sub(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; } function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
         [].forEach.call(world.querySelectorAll('canvas.lp'), function (cv) {
-          var W = 130, H = 116, ox = 65, oy = 86, g = cv.getContext('2d');
+          var F = lpModel(cv.dataset.s), g = cv.getContext('2d'), mnx = 1e9, mxx = -1e9, mny = 1e9, mxy = -1e9, low = null;
+          F.forEach(function (f) { f.p.forEach(function (p) { var s2 = P(p[0], p[1], p[2]); mnx = Math.min(mnx, s2[0]); mxx = Math.max(mxx, s2[0]); mny = Math.min(mny, s2[1]); if (s2[1] > mxy) { mxy = s2[1]; low = p; } }); });
+          var W = Math.ceil(mxx - mnx + 8), H = Math.ceil(mxy - mny + 6), ox = 4 - mnx, oy = 4 - mny, lp = P(low[0], low[1], low[2]), ax = ox + lp[0], ay = oy + lp[1];
           cv.width = W * 2; cv.height = H * 2; cv.style.width = W + 'px'; cv.style.height = H + 'px';
-          cv.style.left = (+cv.dataset.x - ox) + 'px'; cv.style.top = (+cv.dataset.y - oy) + 'px'; cv.style.transformOrigin = ox + 'px ' + oy + 'px'; cv.style.transform = 'translateZ(.5px) ' + BB;
+          cv.style.left = (+cv.dataset.x + low[0] - ax) + 'px'; cv.style.top = (+cv.dataset.y + low[1] - ay) + 'px'; cv.style.transformOrigin = ax + 'px ' + ay + 'px';
+          cv.style.transform = 'translateZ(' + (low[2] + .5) + 'px) ' + BB;
           g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, W, H);
-          var F = lpModel(cv.dataset.s);
           F.forEach(function (f) { var a = f.p[0], u = sub(f.p[1], a), v = sub(f.p[2], a), n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], nl = Math.hypot(n[0], n[1], n[2]) || 1, c = [0, 0, 0];
             f.p.forEach(function (p) { c[0] += p[0]; c[1] += p[1]; c[2] += p[2]; }); c = c.map(function (x) { return x / f.p.length; });
             n = n.map(function (x) { return x / nl; }); if (dot(n, sub(c, f.o)) < 0) n = n.map(function (x) { return -x; });
@@ -1096,8 +1171,10 @@
           var m = bump(u, v, .88, .08, .14, .16, 30) + bump(u, v, .55, .2, .12, .1, 16) + bump(u, v, .3, .34, .07, .07, 20) + bump(u, v, .5, .47, .06, .05, 34) + bump(u, v, .53, .55, .06, .05, 28)
             + bump(u, v, .5, .78, .1, .16, 24) + (u > .8 ? 12 * Math.min(1, (u - .8) * 8) : 0) + fbm(u * 6 + 3, v * 6) * 7;
           var reg = u > .76 ? 'east' : u < coast + .06 ? 'coast' : v < .36 ? 'gal' : v < .62 ? 'sam' : 'jud';
+          // плодородие: Галилея, прибрежная равнина, долина Иордана и часть Самарии зелёные, Иудея и восток — пустыня
+          var fert = { gal: .85, coast: .7, sam: .55, jud: .18, east: .1 }[reg] + (v > .3 && v < .9 && Math.abs(u - (.715 + .02 * Math.sin(v * 12))) < .07 ? .55 : 0) + (lake || Math.hypot(u - .7, v - .25) < .2 ? .3 : 0) - Math.max(0, m - 18) / 40 + (fbm(u * 7 + 9, v * 7) - .5) * .5 - (v > .62 && u > .55 ? .25 : 0);
           var z = water ? 1.5 : 2.5 + m * .9;
-          list.push({ x: x, y: y, u: u, v: v, water: water, z: z, m: m, reg: reg, sel: !water && reg === 'sam', mt: !water && m > 25 && rnd(col, row) > .35, tree: !water && m < 16 && fbm(u * 9, v * 9 + 5) > .62, d: x * sT + y * cT });
+          list.push({ x: x, y: y, u: u, v: v, water: water, z: z, m: m, reg: reg, sel: !water && reg === 'sam', f: Math.max(0, Math.min(1, fert)), mt: !water && m > 25 && rnd(col, row) > .35, tree: !water && m < 20 && fert > .62 && fbm(u * 9, v * 9 + 5) > .5, d: x * sT + y * cT });
         }
         list.sort(function (a, b) { return a.d - b.d; }); hexes = list;
         function near2(u, v) { var best = null, bd = 9; list.forEach(function (h) { if (h.water) return; var dd = Math.hypot(h.u - u, h.v - v); if (dd < bd) { bd = dd; best = h; } }); return best; }
@@ -1111,7 +1188,7 @@
       }
       function poly(g, q) { g.beginPath(); g.moveTo(q[0][0], q[0][1]); for (var i = 1; i < q.length; i++) g.lineTo(q[i][0], q[i][1]); g.closePath(); }
       function hexPts(h, R) { var pts = []; for (var a = 0; a < 6; a++) { var an = Math.PI / 180 * (60 * a + 30); pts.push([h.x + R * Math.cos(an), h.y + R * Math.sin(an)]); } return pts; }
-      function topCol(h) { if (h.water) return WAT; var c = mixc(LAND, REG[h.reg], h.sel ? .86 : .52); c = mixc(c, [150, 168, 160], Math.min(.35, h.m / 90)); return mixc(c, [226, 232, 226], Math.max(0, (h.m - 26) / 36)); }
+      function topCol(h) { if (h.water) return WAT; var c = mixc(h.f < .4 ? mixc([224, 196, 140], [214, 182, 124], h.f * 2.5) : mixc([196, 186, 120], [104, 170, 76], (h.f - .4) / .6), [0, 0, 0], 0); if (h.sel) c = mixc(c, [255, 250, 225], .18); c = mixc(c, [184, 166, 134], Math.min(.3, Math.max(0, h.m - 10) / 80)); return mixc(c, [226, 232, 226], Math.max(0, (h.m - 26) / 36)); }
       function prism(g, h, R) {
         var pts = hexPts(h, R), col = topCol(h), lift = h.sel ? 2 : 0, zt = h.z + lift;
         for (var a = 0; a < 6; a++) { var p1 = pts[a], p2 = pts[(a + 1) % 6], mx = (p1[0] + p2[0]) / 2 - h.x, my = (p1[1] + p2[1]) / 2 - h.y; if (mx * sT + my * cT <= 0) continue;
