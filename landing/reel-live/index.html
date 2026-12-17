@@ -170,7 +170,7 @@
   .lt { width: 3px; border-radius: 2px; transform: translateZ(.4px); transition: top .5s cubic-bezier(.3,.9,.3,1), height .5s cubic-bezier(.3,.9,.3,1); background: repeating-linear-gradient(180deg, rgba(130,151,159,.3) 0 7px, transparent 7px 13px); }
   @keyframes lnf { to { background-position: 0 var(--fy); } }
   /* метка направления — стоит поперёк линий */
-  .tg { height: 28px; padding: 0 14px; display: flex; align-items: center; justify-content: center; font: 800 14px var(--f); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; color: rgba(184,224,38,.55); background: rgba(16,24,27,.9); box-shadow: inset 0 0 0 1.5px rgba(184,224,38,.35); border-radius: 3px; backface-visibility: hidden; transition: background .5s, color .5s, box-shadow .5s; }
+  .tg { height: 40px; padding: 0 20px; display: flex; align-items: center; justify-content: center; font: 800 19px var(--f); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; color: rgba(184,224,38,.55); background: rgba(16,24,27,.9); box-shadow: inset 0 0 0 1.5px rgba(184,224,38,.35); border-radius: 3px; backface-visibility: hidden; transition: background .5s, color .5s, box-shadow .5s; }
   .tg.on { background: var(--lime); color: #10181b; box-shadow: 0 0 24px rgba(184,224,38,.6); }
   .mapcv { position: absolute; transition: transform .5s cubic-bezier(.3,.9,.3,1), filter .6s; }
   .mapcv.dim { filter: grayscale(.8) brightness(.45); }
@@ -464,14 +464,12 @@
   /* v13: живое приложение в мокапе + глитч-смена экранов */
   .scr2 .brand, .scr2 .sheet { visibility: hidden; }
   .scr2 .fr { position: absolute; left: 0; top: 0; width: 390px; height: 844px; background: url(img/m-scr.webp) 0 0 / 100% 600% no-repeat; }
-  .scr2 .px { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 3; }
-  .scr2 .px i { position: absolute; width: 30px; height: 30px; opacity: 0; background: url(img/m-scr.webp) no-repeat; background-size: 390px 5064px;
-    background-position: calc(var(--x) * -1) calc(var(--y) * -1 - var(--fy, 0px)); }
-  .scr2 .px i::after { content: ""; position: absolute; inset: 0; background: #B8E026; box-shadow: 0 0 10px rgba(184,224,38,.9); opacity: 0; }
-  .scr2.p-in .px i { animation: ptin .42s cubic-bezier(.2,.8,.3,1) var(--d) both; }
-  .scr2.p-in .px i::after { animation: ptfl .42s ease-out var(--d) both; }
-  @keyframes ptin { 0% { opacity: 0; transform: scale(.15); } 35% { opacity: 1; transform: scale(.7); } 100% { opacity: 1; transform: scale(1.02); } }
-  @keyframes ptfl { 0% { opacity: 1; } 40% { opacity: .85; } 100% { opacity: 0; } }
+  .scr2 .fr.nx { opacity: 0; will-change: opacity; }
+  .scr2.p-in .fr.nx { opacity: 1; transition: opacity .5s ease; }
+  .scr2 .sw { position: absolute; left: 0; top: 0; width: 390px; height: 120px; pointer-events: none; opacity: 0; will-change: transform;
+    background: linear-gradient(180deg, rgba(184,224,38,0), rgba(184,224,38,.35) 75%, rgba(220,255,120,.95) 97%, rgba(184,224,38,0)); transform: translateY(-130px); }
+  .scr2.p-in .sw { animation: swp .5s cubic-bezier(.4,0,.2,1) both; }
+  @keyframes swp { 0% { opacity: 1; transform: translateY(-130px); } 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(860px); } }
   /* линии в такт глитчу: импульс бежит быстрее и мерцает, рамка телефона вспыхивает */
   .ln.zap { animation: lnf .25s linear infinite; filter: brightness(1.5); }
   .rb.zap::after { animation: rbf2 .35s linear infinite; }
@@ -956,20 +954,17 @@
       scr.appendChild(fr0); scr.appendChild(fr1);
       function frPos(k) { fr1.style.backgroundPosition = '0 ' + (FRI[k] * 20) + '%'; }
       // переход между экранами: белые квадраты-«пиксели» быстро закрывают экран и так же рассыпаются, открывая новый
-      // переход: новый кадр собирается из частиц-плиток по диагонали; каждая плитка сначала вспыхивает лаймом и гаснет в картинку
-      var gl = document.createElement('div'); gl.className = 'px'; (function () { var S = 30, C = 13, R = 29, h = '';
-        for (var r = 0; r < R; r++) for (var c = 0; c < C; c++) { var d = ((c / C) * .45 + (r / R) * .55) * .32 + Math.random() * .1;
-          h += '<i style="left:' + c * S + 'px;top:' + r * S + 'px;--x:' + c * S + 'px;--y:' + r * S + 'px;--d:' + d.toFixed(3) + 's"></i>'; }
-        gl.innerHTML = h; })();
-      scr.appendChild(gl);
-      var gTok = 0, gNext = null;
+      // переход: новый кадр проявляется поверх старого, по экрану сверху вниз проходит лаймовая полоса (только opacity и transform — дёшево)
+      var fr2 = document.createElement('div'); fr2.className = 'fr nx'; var gl = document.createElement('div'); gl.className = 'sw';
+      scr.appendChild(fr2); scr.appendChild(gl);
+      var gTok = 0;
       async function glitchTo(k, p) {
-        var tok = ++gTok; if (gNext) frPos(gNext); gNext = k;
+        var tok = ++gTok;
         var zap = (p ? p.rb.concat(p.lns) : []);
         zap.forEach(function (r) { r.classList.add('zap'); }); ph.classList.add('zap');
-        scr.classList.remove('p-in'); gl.style.setProperty('--fy', (FRI[k] * 844) + 'px'); void gl.offsetWidth; scr.classList.add('p-in');
-        await wait(820); zap.forEach(function (r) { r.classList.remove('zap'); }); ph.classList.remove('zap');
-        if (tok !== gTok) return; frPos(k); gNext = null; scr.classList.remove('p-in');
+        scr.classList.remove('p-in'); fr2.style.backgroundPosition = '0 ' + (FRI[k] * 20) + '%'; void fr2.offsetWidth; scr.classList.add('p-in');
+        await wait(560); zap.forEach(function (r) { r.classList.remove('zap'); }); ph.classList.remove('zap');
+        if (tok !== gTok) return; frPos(k); scr.classList.remove('p-in');
       }
       ph.querySelector('iframe').replaceWith(scr);
       extrude(ph.querySelector('.phone'), 28, 2, '#6a7378', '#121517');
@@ -1229,7 +1224,7 @@
         else { engw.style.cssText = 'letter-spacing:.16em;font-size:15px;line-height:17px;white-space:normal;text-align:center'; box(engw, -114, L.PY / 2 + 1.5, 172, L.T); engw.style.transformOrigin = '50% 50%'; engw.style.transform = 'translateZ(' + (-L.T / 2) + 'px) rotateX(-90deg)'; }
         var pm = PL.map; mcv.style.left = (pm.mx - OX) + 'px'; mcv.style.top = (pm.my - OY) + 'px'; mcv.style.transformOrigin = OX + 'px ' + OY + 'px'; place('map');
         // метки направлений: по центру между плитой и платформой, линии проходят сквозь них (метка поверх, линии уходят под неё)
-        ORD.forEach(function (kk) { var p = PL[kk], tw = p.tg.offsetWidth || 120, th = 28; p.tg.style.position = 'absolute'; p.tg.style.left = p.tg.style.top = '0px'; p.tg.style.transformOrigin = '0 0';
+        ORD.forEach(function (kk) { var p = PL[kk], tw = p.tg.offsetWidth || 160, th = p.tg.offsetHeight || 40; p.tg.style.position = 'absolute'; p.tg.style.left = p.tg.style.top = '0px'; p.tg.style.transformOrigin = '0 0';
           if (L.bbt) { var c = P(p.tcx, p.tyy, ZC); p.tg.style.transform = 'translate(' + (origin[0] + c[0] - tw / 2) + 'px,' + (origin[1] + c[1] - th / 2) + 'px)'; }
           else { var o = P(p.tcx - tw / 2, p.tyy, ZC + th / 2), u = P(1, 0, 0); p.tg.style.transform = 'matrix(' + [u[0], u[1], 0, SZ, origin[0] + o[0], origin[1] + o[1]].join(',') + ')'; } });
         if (!hexes) { buildHex(); drawBase(); mcv.width = MW * 2; mcv.height = MH * 2; }
