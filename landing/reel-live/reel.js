@@ -140,16 +140,15 @@
   CLIPS.home = { loop: true,
     prep: async function () { BSA.settings.set('bsa.illustrations', 'styleId', 'cyber'); await toReader(); sc().scrollTop = 0; await wait(300); },
     play: async function () {
-      await wait(1300);
-      // круг за кругом — разные отметки путеводителя главы: вопрос (первый раз — с живым ответом), затем факты, и снова по кругу
-      var marks = [].slice.call(document.querySelectorAll('.gm.g[data-g=q]')).concat([].slice.call(document.querySelectorAll('.gm.g[data-g=f]'))).slice(0, 4);
+      await wait(500);
+      // круг за кругом — разные отметки-факты путеводителя главы (одно окно, без смены содержимого)
+      var marks = [].slice.call(document.querySelectorAll('.gm.g[data-g=f]')).slice(0, 4);
+      if (!marks.length) marks = [].slice.call(document.querySelectorAll('.gm.g')).slice(0, 4);
       if (!marks.length) { await wait(1500); return; }
       var H = CLIPS.home, k = (H.n = (H.n || 0) + 1) - 1, q = marks[k % marks.length], vid = q.dataset.v, mid = q.dataset.id;
       var to = verseTop(vid, 250), dist = Math.abs(to - sc().scrollTop); H.back = Math.min(2600, 1300 + dist * .5);
-      await glide(to, H.back); await wait(450);
-      q = el('.gm.g[data-id="' + mid + '"]') || q; q.click(); await wait(1500);
-      var o = q.dataset.g === 'q' && await until(function () { return el('.gcl:not(.gone) .gopt:not(.own):not(.on)'); }, 600);
-      if (o && !el('.gcl:not(.gone) .gopt.on')) { o.click(); await wait(2300); } else await wait(1900);
+      await glide(to, H.back); await wait(350);
+      q = el('.gm.g[data-id="' + mid + '"]') || q; q.click(); await wait(3200);
       await act('.gcl:not(.gone) .gcx'); await wait(400);
       U.nextStyle(4, 'anime'); await wait(300);   // обложка сейчас за кадром — тихо возвращаем первый стиль
       await glide(0, H.back); await wait(1100);
@@ -159,15 +158,15 @@
   };
   // справа — персонажи: текст плавно едет, по очереди открываются Иоанн Креститель и Иисус (по ~2,8 с)
   CLIPS.people = { loop: true,
-    // первый кадр — уже открытая шторка Иоанна Крестителя; текст между персонажами проезжает коротко
-    prep: async function () { await toReader(); jumpVerse('JHN.4.1', 330); await wait(200); await act('.v[data-vid="JHN.4.1"] [data-act=ent][data-id="person:john-baptist"]'); await wait(900); CLIPS.people.open = 1; },
+    // первый кадр — уже открытая шторка Иисуса Христа; текст между персонажами проезжает коротко
+    prep: async function () { await toReader(); jumpVerse('JHN.4.6', 300); await wait(200); await act('.v[data-vid="JHN.4.6"] [data-act=ent][data-id="person:jesus-christ"]'); await wait(900); CLIPS.people.open = 1; },
     play: async function () {
-      var who = [['JHN.4.1', 'person:john-baptist', 330], ['JHN.4.6', 'person:jesus-christ', 300]];
+      var who = [['JHN.4.6', 'person:jesus-christ', 300], ['JHN.4.1', 'person:john-baptist', 330]];
       for (var i = 0; i < who.length; i++) {
         var w = who[i];
         if (!CLIPS.people.open) { var to = verseTop(w[0], w[2]); await glide(to, Math.min(1000, 600 + Math.abs(to - sc().scrollTop) * .3)); await wait(150);
           await act('.v[data-vid="' + w[0] + '"] [data-act=ent][data-id="' + w[1] + '"]'); }
-        CLIPS.people.open = 0; await wait(3800);
+        CLIPS.people.open = 0; await wait(3000);
         await act('button[data-act=sclose]'); await wait(450);
       }
     }
