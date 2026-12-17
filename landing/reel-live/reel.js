@@ -159,13 +159,16 @@
   };
   // справа — персонажи: текст плавно едет, по очереди открываются Иоанн Креститель и Иисус (по ~2,8 с)
   CLIPS.people = { loop: true,
-    prep: async function () { await toReader(); jumpVerse('JHN.4.1', 330); await wait(200); },
+    // первый кадр — уже открытая шторка Иоанна Крестителя; текст между персонажами проезжает коротко
+    prep: async function () { await toReader(); jumpVerse('JHN.4.1', 330); await wait(200); await act('.v[data-vid="JHN.4.1"] [data-act=ent][data-id="person:john-baptist"]'); await wait(900); CLIPS.people.open = 1; },
     play: async function () {
       var who = [['JHN.4.1', 'person:john-baptist', 330], ['JHN.4.6', 'person:jesus-christ', 300]];
       for (var i = 0; i < who.length; i++) {
-        var w = who[i], to = verseTop(w[0], w[2]); await glide(to, Math.min(2200, 1100 + Math.abs(to - sc().scrollTop) * .6)); await wait(500);
-        await act('.v[data-vid="' + w[0] + '"] [data-act=ent][data-id="' + w[1] + '"]'); await wait(2800);
-        await act('button[data-act=sclose]'); await wait(800);
+        var w = who[i];
+        if (!CLIPS.people.open) { var to = verseTop(w[0], w[2]); await glide(to, Math.min(1000, 600 + Math.abs(to - sc().scrollTop) * .3)); await wait(150);
+          await act('.v[data-vid="' + w[0] + '"] [data-act=ent][data-id="' + w[1] + '"]'); }
+        CLIPS.people.open = 0; await wait(3800);
+        await act('button[data-act=sclose]'); await wait(450);
       }
     }
   };
@@ -202,6 +205,8 @@
     }
   };
 
+  // лендинг держит над телефоном готовый первый кадр, пока клип не подготовится, — сообщаем, что можно убрать
+  function ready(one) { document.documentElement.dataset.reelReady = one; try { parent.postMessage({ reelReady: one }, '*'); } catch (e) {} }
   async function reel() {
     // исходное состояние: онбординг пройден, форматы включены, главы 1–3 прочитаны (путеводитель ведёт по главе 4)
     U.ui.onboarded = true; BSA.demo.enableAll();
@@ -212,9 +217,9 @@
     var list = CLIPS[one] ? [one] : ORDER;
     if (one === 'idle') { await veilOff(); return; }  // ?clip=idle — приложение без сценария (для отладки)
     if (one) document.documentElement.classList.add('clip-' + one);
-    if (one === 'place') { await CLIPS.place.prep(); await veilOff(); for (;;) await CLIPS.place.play(); }
+    if (one === 'place') { await CLIPS.place.prep(); await veilOff(); ready(one); for (;;) await CLIPS.place.play(); }
     if (CLIPS[one] && CLIPS[one].loop) {  // один экран лендинга: подготовка под шторкой один раз, дальше бесконечно без затемнений
-      var c1 = CLIPS[one]; await c1.prep(); await veilOff();
+      var c1 = CLIPS[one]; await c1.prep(); await veilOff(); ready(one);
       for (;;) { await c1.play(); }
     }
     for (var round = 0; ; round++) {

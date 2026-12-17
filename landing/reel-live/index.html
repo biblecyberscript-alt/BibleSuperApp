@@ -48,6 +48,14 @@
   /* форматы-идеи: маленькие стеклянные чипы кружат по орбитам вокруг телефонов (за ними и перед ними) */
   .orbit { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
   .chip.hid, .card.hid { visibility: hidden; }
+  .screen .poster { position: absolute; left: 0; top: 0; width: 390px; height: 844px; object-fit: cover; transition: opacity .9s ease; pointer-events: none; }
+  .screen .poster.off { opacity: 0; }
+  /* превью форматов — тихий фон: приглушены и чуть обесцвечены, чтобы не спорить с телефонами */
+  .fx .card .fl { filter: saturate(.7) brightness(.85); opacity: .6; }
+  .fx .card.mid .fl { opacity: .48; }
+  .fx .card.far .fl { opacity: .34; filter: blur(1.2px) saturate(.6) brightness(.8); }
+  .chip::after { display: none; }
+  .chip svg .a { filter: none; }
   .copy .sub { text-wrap: balance; }
   .chip { position: absolute; left: 0; top: 0; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 18px; will-change: transform, opacity;
     background: linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.05) 60%); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
@@ -335,8 +343,11 @@
     document.querySelectorAll('.dev').forEach(function (d, i) {
       d.appendChild(tpl.content.cloneNode(true));
       var f = d.querySelector('iframe'); f.title = 'Bible Super App — ' + d.dataset.title;
+      // готовый первый кадр поверх экрана, пока приложение внутри не подготовит клип, — без тёмной заставки
+      var po = document.createElement('img'); po.className = 'poster'; po.alt = ''; po.src = 'img/poster-' + d.dataset.clip + '.webp'; f.after(po); d._f = f; d._po = po;
       setTimeout(function () { f.src = 'reel.html?clip=' + d.dataset.clip; }, d.classList.contains('c') ? 0 : 900 + i * 500);
     });
+    addEventListener('message', function (e) { if (!e.data || !e.data.reelReady) return; document.querySelectorAll('.dev').forEach(function (d) { if (d._f && d._f.contentWindow === e.source) d._po.classList.add('off'); }); });
     var bars = document.querySelector('.a-chr .bars'), h = [.5, .8, .35, .95, .6, .4, .75, .55, .9, .3];
     h.forEach(function (v, i) { var b = document.createElement('i'); b.style.height = v * 100 + '%'; b.style.animationDelay = (-i * .22) + 's'; if (i === 3 || i === 8) b.className = 'on'; bars.appendChild(b); });
     // ---- иллюстрации: плиточная смена стиля ----
@@ -464,7 +475,7 @@
       chips.forEach(function (c, i) {
         var s = +c.dataset.s || .7, ra = 8 + (i % 4) * 4, an = t * (i % 2 ? .21 : -.17) + i * 1.9, f = +c.dataset.f, pk = f ? 6 : 16, x = +c.dataset.x + Math.cos(an) * ra - tx * pk, y = +c.dataset.y + Math.sin(an) * ra * .8 - ty * pk * .75 - sy * (f ? .05 : .12);
         c.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + s.toFixed(3) + ')';
-        c.style.opacity = f ? '.26' : (.55 + (i % 3) * .1).toFixed(2); c.style.filter = f ? 'blur(1.4px)' : '';
+        c.style.opacity = f ? '.18' : (.34 + (i % 3) * .06).toFixed(2); c.style.filter = f ? 'blur(1.4px)' : '';
       });
     }
     (function loop(now) { tx += (mx - tx) * .06; ty += (my - ty) * .06; move(now); requestAnimationFrame(loop); })(performance.now());
