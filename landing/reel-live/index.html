@@ -461,16 +461,55 @@
   .pl .bbo.c1 { top: 88px; } .pl .bbo.c2 { top: 94px; }
   .pl .bbo.dlg { top: 41px; }
   .dim .bbo.ch img { filter: grayscale(.85) brightness(.42) drop-shadow(0 6px 8px rgba(0,0,0,.45)); }
-  /* v12: реальные кадры приложения в мокапе */
+  /* v13: живое приложение в мокапе + глитч-смена экранов */
   .scr2 .brand, .scr2 .sheet { visibility: hidden; }
-  .scr2 .frs { position: absolute; inset: 0; overflow: hidden; background: #10181b; }
-  .scr2 .fr { position: absolute; inset: 0; background: url(img/m-scr.webp) 0 0 / 100% 600% no-repeat; opacity: 0; transform: translateY(5%); transition: opacity .32s ease, transform .42s cubic-bezier(.2,.8,.2,1); }
-  .scr2 .fr.base { opacity: 1; transform: none; transition: none; }
-  .scr2 .fr.on { opacity: 1; transform: none; z-index: 2; }
-  .scr2 .fr.out { z-index: 1; }
-  .scr2 .fr.up { transform: translateY(-100%); opacity: 1; transition: transform .85s cubic-bezier(.65,0,.35,1); z-index: 2; }
-  .scr2 .fr { bottom: auto; top: 44px; height: auto; aspect-ratio: 390 / 844; }
-  .scr2 .frs { background: #141e22; }
+  .scr2 .mfr { position: absolute; inset: 0; width: 390px; height: 844px; border: 0; display: block; pointer-events: none; background: #0b1114; }
+  .scr2 .mpo { position: absolute; left: 0; top: 0; width: 390px; height: 844px; object-fit: cover; transition: opacity .8s ease; pointer-events: none; }
+  .scr2 .mpo.off { opacity: 0; }
+  .scr2 .gl { position: absolute; inset: 0; pointer-events: none; opacity: 0; overflow: hidden; z-index: 3; }
+  .scr2.g-in .gl, .scr2.g-hold .gl, .scr2.g-out .gl, .scr2.g-tick .gl { opacity: 1; }
+  .scr2 .gl i { position: absolute; left: -10%; right: -10%; mix-blend-mode: screen; opacity: 0; }
+  .scr2 .gl i:nth-child(1) { top: 9%; height: 7%; background: rgba(184,224,38,.55); }
+  .scr2 .gl i:nth-child(2) { top: 24%; height: 2.5%; background: rgba(80,220,255,.6); }
+  .scr2 .gl i:nth-child(3) { top: 41%; height: 11%; background: rgba(184,224,38,.35); }
+  .scr2 .gl i:nth-child(4) { top: 58%; height: 1.6%; background: rgba(255,70,140,.55); }
+  .scr2 .gl i:nth-child(5) { top: 70%; height: 6%; background: rgba(80,220,255,.4); }
+  .scr2 .gl i:nth-child(6) { top: 86%; height: 3%; background: rgba(184,224,38,.6); }
+  .scr2.g-in .gl i, .scr2.g-out .gl i { animation: gsl .3s steps(1) both; }
+  .scr2.g-hold .gl i { animation: gsl .55s steps(1) infinite; }
+  .scr2.g-tick .gl i { animation: gsl .5s steps(1) 2; }
+  .scr2 .gl i:nth-child(2n) { animation-delay: -.12s !important; animation-direction: reverse !important; }
+  .scr2 .gl i:nth-child(3n) { animation-delay: -.2s !important; }
+  @keyframes gsl { 0% { opacity: .9; transform: translateX(-7%); } 20% { opacity: 0; } 35% { opacity: 1; transform: translateX(9%) scaleY(1.6); } 55% { opacity: .2; transform: translateX(-3%); } 70% { opacity: .85; transform: translateX(5%) scaleY(.5); } 90% { opacity: 0; } }
+  .scr2 .gl .sl { position: absolute; inset: 0; background: repeating-linear-gradient(180deg, rgba(0,0,0,.5) 0 2px, transparent 2px 4px); opacity: 0; }
+  .scr2 .gl .nz { position: absolute; inset: -40px; opacity: 0; mix-blend-mode: screen;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .72 0 0 0 0 .88 0 0 0 0 .15 0 0 0 2.2 -1'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .scr2 .gl .sw { position: absolute; left: 0; right: 0; top: -12%; height: 12%; opacity: 0; background: linear-gradient(180deg, transparent, rgba(184,224,38,.28) 70%, rgba(234,255,160,.9) 96%, transparent); }
+  .scr2.g-hold .gl .sl, .scr2.g-in .gl .sl, .scr2.g-out .gl .sl { opacity: .55; animation: gsc .25s linear infinite; }
+  .scr2.g-hold .gl .nz { opacity: .5; animation: gnz .3s steps(3) infinite; }
+  .scr2.g-in .gl .nz, .scr2.g-out .gl .nz { opacity: .8; animation: gnz .3s steps(3) infinite; }
+  .scr2.g-hold .gl .sw { opacity: 1; animation: gsw .9s cubic-bezier(.5,0,.5,1) infinite; }
+  @keyframes gsc { to { background-position: 0 4px; } }
+  @keyframes gnz { 0% { transform: translate(0,0); } 33% { transform: translate(-23px,17px); } 66% { transform: translate(19px,-29px); } 100% { transform: translate(-7px,31px); } }
+  @keyframes gsw { to { transform: translateY(950%); } }
+  .scr2.g-in .mfr, .scr2.g-out .mfr { animation: gjit .3s steps(1) both; }
+  .scr2.g-tick .mfr { animation: gjit .5s steps(1) 2; }
+  .scr2.g-hold .mfr { filter: brightness(.3) saturate(.4) blur(1.5px); transform: scale(1.02); transition: filter .2s, transform .2s; }
+  @keyframes gjit {
+    0% { transform: translate(-8px,0) skewX(-4deg); filter: hue-rotate(70deg) saturate(2.4) contrast(1.4); clip-path: inset(0 0 52% 0); }
+    15% { transform: translate(10px,3px); filter: invert(.12) contrast(1.6); clip-path: inset(18% 0 30% 0); }
+    30% { transform: translate(-4px,-2px) skewX(6deg); filter: hue-rotate(-60deg) saturate(3); clip-path: inset(40% 0 0 0); }
+    45% { transform: none; filter: brightness(1.6) contrast(1.3); clip-path: inset(0 0 0 0); }
+    60% { transform: translate(6px,0) scaleY(1.03); filter: hue-rotate(120deg) contrast(1.5); clip-path: inset(62% 0 8% 0); }
+    75% { transform: translate(-12px,1px); filter: saturate(2) brightness(.8); clip-path: inset(6% 0 70% 0); }
+    90% { transform: translate(2px,0); filter: none; clip-path: inset(0 0 0 0); }
+  }
+  /* линии в такт глитчу: импульс бежит быстрее и мерцает, рамка телефона вспыхивает */
+  .ln.zap { animation: lnf .22s linear infinite, zapf .3s steps(2) infinite; }
+  .rb.zap::after { animation: rbf2 .3s linear infinite, zapf .3s steps(2) infinite; }
+  .rb.zap { box-shadow: 0 0 18px rgba(184,224,38,.95); }
+  @keyframes zapf { 0% { filter: brightness(1.9) drop-shadow(0 0 4px #eaffa0); } 50% { filter: brightness(.7); } }
+  .ph3.zap .phone { box-shadow: 0 0 0 2px rgba(234,255,160,.95), 0 0 60px rgba(184,224,38,.55); }
 
   .chip { position: absolute; left: 0; top: 0; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 18px; will-change: transform, opacity;
     background: linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.05) 60%); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
@@ -944,14 +983,26 @@
         '<div class="tiles">' + TL.map(function (t) { return '<div class="wc" data-k="' + t[0] + '"><i>' + t[2] + '</i><span>' + t[1] + '</span></div>'; }).join('') + '</div>' +
         '<div class="wsep">Доп. форматы<i></i><em><b id="mcnt2">0</b> из 12</em></div><div class="soon" id="msoon"></div>' +
         '<div class="prom">Текст Библии неизменен. Форматы работают вокруг него.</div></div>';
-      // v12: внутри мокапа — реальные кадры приложения; спрайт img/m-scr.webp (читалка, карта, игра, путеводитель, персонаж, обложка)
-      var FRI = { reader: 0, map: 1, game: 2, guide: 3, people: 4, ill: 5 }, frs = {};
-      var frw = document.createElement('div'); frw.className = 'frs';
-      Object.keys(FRI).forEach(function (k) { var d = document.createElement('div'); d.className = 'fr' + (k === 'reader' ? ' base' : ''); d.style.backgroundPosition = '0 ' + (FRI[k] * 20) + '%'; frw.appendChild(d); frs[k] = d; });
-      scr.appendChild(frw);
-      var frCur = null;
-      function frShow(k) { var d = frs[k]; if (frCur && frCur !== d) { var o = frCur; o.classList.add('out'); setTimeout(function () { o.classList.remove('on', 'out', 'up'); }, 420); } d.classList.remove('up', 'out'); void d.offsetWidth; d.classList.add('on'); frCur = d; }
-      function frHome(slide) { if (!frCur) return; var o = frCur; frCur = null; o.classList.add(slide ? 'up' : 'out'); setTimeout(function () { o.classList.remove('on', 'out', 'up'); }, slide ? 900 : 420); }
+      // v13: внутри мокапа — живое приложение (reel.html?clip=mission); лендинг присылает шаг, приложение готовит экран
+      var mf = document.createElement('iframe'); mf.className = 'mfr'; mf.tabIndex = -1; mf.setAttribute('aria-hidden', 'true'); mf.title = 'Bible Super App';
+      var mpo = document.createElement('img'); mpo.className = 'mpo'; mpo.alt = ''; mpo.src = 'img/m-scr0.webp';
+      var gl = document.createElement('div'); gl.className = 'gl'; gl.innerHTML = '<i></i><i></i><i></i><i></i><i></i><i></i><b class="sl"></b><b class="nz"></b><b class="sw"></b>';
+      scr.appendChild(mf); scr.appendChild(mpo); scr.appendChild(gl);
+      var mReady = false, mDone = {}, mWait = {};
+      addEventListener('message', function (e) { if (e.source !== mf.contentWindow || !e.data) return;
+        if (e.data.reelReady === 'mission') { mReady = true; mpo.classList.add('off'); }
+        if (e.data.missionDone) { var k = e.data.missionDone; mDone[k] = 1; if (mWait[k]) { mWait[k](); delete mWait[k]; } } });
+      function mStep(k, max) { mDone[k] = 0; return new Promise(function (r) { if (!mReady) return r(false); mWait[k] = r; try { mf.contentWindow.postMessage({ mission: k }, '*'); } catch (e) { r(false); } setTimeout(r, max || 4000); }); }
+      new IntersectionObserver(function (es) { if (es[0].isIntersecting && !mf.src) mf.src = 'reel.html?clip=mission'; }, { rootMargin: '700px 0px' }).observe(document.getElementById('stagewrap') || document.body);
+      function gcls(c) { scr.classList.remove('g-in', 'g-hold', 'g-out', 'g-tick'); if (c) { void scr.offsetWidth; scr.classList.add(c); } }
+      // смена кадра: всплеск глитча → «шум сигнала», пока приложение готовит экран → всплеск → чистый новый экран
+      async function glitchTo(k, p, max) {
+        var zap = (p ? p.rb.concat(p.lns) : []);
+        zap.forEach(function (r) { r.classList.add('zap'); }); ph.classList.add('zap');
+        gcls('g-in'); var pr = mStep(k, max); await wait(300); if (!mDone[k]) gcls('g-hold');
+        await pr; gcls('g-out'); await wait(320); gcls(null);
+        zap.forEach(function (r) { r.classList.remove('zap'); }); ph.classList.remove('zap');
+      }
       ph.querySelector('iframe').replaceWith(scr);
       extrude(ph.querySelector('.phone'), 28, 2, '#6a7378', '#121517');
       var phshd = mk('div', 'phshd');
@@ -1222,6 +1273,7 @@
       function lit(kk, on) { var p = PL[kk]; if (p.el) p.el.classList.toggle('dim', !on); else mcv.classList.toggle('dim', !on); }
       function skOn(p, on) { p.sk.forEach(function (s) { s[0].classList.toggle('on', on); s[1].classList.toggle('on', on); }); }
       async function cycle() {
+        for (var w0 = 0; w0 < 60 && !mReady; w0++) await wait(100);
         for (;;) {
           for (var i = 0; i < ORD.length; i++) {
             var n = ORD[i], p = PL[n];
@@ -1232,16 +1284,23 @@
             for (j = 0; j < p.mn.length; j++) { m = p.mn[j]; m.on = 1; m.sk[0].classList.add('on'); place(n); await wait(60); }
             ORD.forEach(function (q) { tiles[q].classList.remove('hot'); if (PL[q].el) PL[q].el.classList.remove('hot'); });
             p.cel.classList.add('up'); p.tg.classList.add('on'); p.rb.forEach(function (r) { r.classList.add('on'); });
-            tiles[n].classList.add('full', 'hot'); if (p.el) p.el.classList.add('hot'); cnt.textContent = i + 1; frShow(n);
+            tiles[n].classList.add('full', 'hot'); if (p.el) p.el.classList.add('hot'); cnt.textContent = i + 1;
+            // сигнал по линиям доходит до телефона — экран переключается глитчем, а мини-ячейки подтягиваются параллельно
+            var gp = glitchTo(n, p, 7000);
             await wait(90);
             for (j = 0; j < p.mn.length; j++) { m = p.mn[j]; m.near = 1; m.ph.classList.add('on'); mcnt2.textContent = ++mdone; m.e.classList.remove('dim'); m.e.classList.add('on'); m.sk[1].classList.add('on'); place(n); await wait(80); m.c.classList.add('up'); m.r.classList.add('on'); }
-            await wait(300);
+            await gp;
+            // экран живёт: короткий пролёт карты, свайп карточки, шторки, иллюстрация уезжает вверх к тексту
+            if (n === 'map') { mStep('mapFly', 2500); await wait(mReady ? 2000 : 300); }
+            else if (n === 'game') { mStep('gameSwipe', 1500); await wait(mReady ? 1300 : 300); }
+            else if (n === 'ill') { await wait(mReady ? 1100 : 300); var pu = mStep('illUp', 2000); scr.classList.add('g-tick'); await pu; scr.classList.remove('g-tick'); await wait(300); }
+            else await wait(mReady ? 1600 : 300);
           }
-          await wait(700); frHome(true); await wait(1500);
+          await wait(1200);
           ORD.forEach(function (m) { var p = PL[m]; near[m] = 0; lit(m, false); p.lns.forEach(function (l) { l.classList.remove('on'); }); skOn(p, false); p.cel.classList.remove('up'); p.tg.classList.remove('on');
             p.rb.forEach(function (r) { r.classList.remove('on'); }); p.mn.forEach(function (q) { q.on = 0; q.near = 0; q.ph.classList.remove('on'); q.e.classList.add('dim'); q.e.classList.remove('on'); q.c.classList.remove('up'); q.r.classList.remove('on'); q.sk.forEach(function (s) { s.classList.remove('on'); }); }); place(m);
             tiles[m].classList.remove('full', 'hot'); if (p.el) p.el.classList.remove('hot'); });
-          cnt.textContent = 0; mdone = 0; mcnt2.textContent = 0; await wait(600);
+          cnt.textContent = 0; mdone = 0; mcnt2.textContent = 0; mStep('reader', 2000); await wait(600);
         }
       }
 

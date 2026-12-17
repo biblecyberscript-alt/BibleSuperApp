@@ -205,6 +205,65 @@
     }
   };
 
+  /* ---------- мокап сцены «Миссия»: лендинг присылает шаг ({mission:'map'}), приложение готовит экран и отвечает {missionDone:'map'} ---------- */
+  // reader — читалка Ин 4; map — карта с коротким пролётом; game — игровой режим; guide — шторка путеводителя снизу;
+  // people — шторка Иисуса (семья, связи, хроника); ill — иллюстрация на весь экран, потом уезжает вверх к тексту
+  var MS = CLIPS.mission = {
+    f: null,
+    go: function (m) { var f = MS.f; if (f && f.contentWindow) f.contentWindow.postMessage({ bsaMap: m }, '*'); },
+    close: async function () { for (var i = 0; i < 6; i++) { var b = opened(); if (!b) { await wait(60); b = opened(); if (!b) break; } b.click(); await until(function () { return opened() !== b; }, 700); await wait(100); } },
+    tidy: async function () { await MS.close(); await toReader(); },
+    steps: {
+      reader: async function () { await MS.tidy(); jumpVerse('JHN.4.9', 330); },
+      map: async function () {
+        await MS.tidy(); jumpVerse('JHN.4.5', 300);
+        await act('.v[data-vid="JHN.4.5"] [data-act=ent][data-id="place:sychar"]', 1500); await wait(250);
+        await act('[data-act=page][data-id=map]', 1500);
+        MS.f = await until(function () { return $('.app iframe'); }, 2500); if (!MS.f) return;
+        // карта грузится в своём iframe: ждём загрузку и первую область, остальное прикрывает глитч лендинга
+        await new Promise(function (r) { var d = 0, ok = function () { if (!d) { d = 1; r(); } }; try { if (MS.f.contentWindow.BSAMap) ok(); } catch (e) {} MS.f.addEventListener('load', ok, { once: true }); setTimeout(ok, 2500); });
+        await until(function () { try { return MS.f.contentWindow.BSAMap; } catch (e) { return 0; } }, 1500);
+        MS.go({ place: 'region:galilee' }); await wait(700);
+      },
+      mapFly: async function () { MS.go({ place: 'region:samaria' }); await wait(1500); MS.go({ place: 'place:sychar' }); },
+      game: async function () {
+        await MS.close(); BSA.demo.readAll();
+        await act('[data-act=tab][data-id=home]'); await wait(200);
+        await act('[data-act=fmtlib][data-id="bsa.game"]'); await wait(250);
+        await act('[data-act=fmtopen][data-id="bsa.game"]'); await wait(400);
+        await act('[data-act=spmenu][data-id=new]'); await until(swipable, 2500); await wait(300);
+      },
+      gameSwipe: async function () { if (swipable()) await swipe(1); },
+      guide: async function () {
+        await MS.tidy();
+        var q = el('.gm.g[data-id="mount-gerizim"]') || pick('.gm.g[data-id="mount-gerizim"]') || pick('.gm.g[data-g=f]') || pick('.gm.g');
+        if (!q) return; sc().scrollTop = verseTop(q.dataset.v, 250); await wait(120);
+        q = el('.gm.g[data-id="' + q.dataset.id + '"]') || q; q.click(); await until(function () { return el('.gcl:not(.gone)'); }, 1500); await wait(250);
+      },
+      people: async function () {
+        await MS.tidy(); jumpVerse('JHN.4.6', 300); await wait(100);
+        await act('.v[data-vid="JHN.4.6"] [data-act=ent][data-id="person:jesus-christ"]'); await wait(500);
+      },
+      ill: async function () {
+        await MS.tidy(); sc().scrollTop = 0; await wait(120); await act('[data-act=viewer]'); await wait(500);
+      },
+      illUp: async function () {
+        // картинка уезжает вверх, под ней — снова текст главы
+        var v = document.querySelector('.viewer');
+        if (v) { v.style.transition = 'transform .75s cubic-bezier(.65,0,.35,1)'; v.style.transform = 'translateY(-100%)'; await wait(780); }
+        var x = v && v.querySelector('[data-act=vclose]'); if (x) x.click(); await wait(350); await MS.close(); jumpVerse('JHN.4.9', 330);
+      }
+    },
+    busy: Promise.resolve(),
+    run: function (k) {
+      MS.busy = MS.busy.then(async function () {
+        try { if (MS.steps[k]) await MS.steps[k](); } catch (e) { console.warn('mission', k, e); }
+        try { parent.postMessage({ missionDone: k }, '*'); } catch (e) {}
+      });
+    }
+  };
+  addEventListener('message', function (e) { if (e.data && e.data.mission && document.documentElement.classList.contains('clip-mission')) MS.run(e.data.mission); });
+
   // лендинг держит над телефоном готовый первый кадр, пока клип не подготовится, — сообщаем, что можно убрать
   function ready(one) { document.documentElement.dataset.reelReady = one; try { parent.postMessage({ reelReady: one }, '*'); } catch (e) {} }
   async function reel() {
@@ -217,6 +276,7 @@
     var list = CLIPS[one] ? [one] : ORDER;
     if (one === 'idle') { await veilOff(); return; }  // ?clip=idle — приложение без сценария (для отладки)
     if (one) document.documentElement.classList.add('clip-' + one);
+    if (one === 'mission') { await MS.steps.reader(); await veilOff(); ready(one); return; }
     if (one === 'place') { await CLIPS.place.prep(); await veilOff(); ready(one); for (;;) await CLIPS.place.play(); }
     if (CLIPS[one] && CLIPS[one].loop) {  // один экран лендинга: подготовка под шторкой один раз, дальше бесконечно без затемнений
       var c1 = CLIPS[one]; await c1.prep(); await veilOff(); ready(one);
