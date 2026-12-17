@@ -466,50 +466,15 @@
   .scr2 .mfr { position: absolute; inset: 0; width: 390px; height: 844px; border: 0; display: block; pointer-events: none; background: #0b1114; }
   .scr2 .mpo { position: absolute; left: 0; top: 0; width: 390px; height: 844px; object-fit: cover; transition: opacity .8s ease; pointer-events: none; }
   .scr2 .mpo.off { opacity: 0; }
-  .scr2 .gl { position: absolute; inset: 0; pointer-events: none; opacity: 0; overflow: hidden; z-index: 3; }
-  .scr2.g-in .gl, .scr2.g-hold .gl, .scr2.g-out .gl, .scr2.g-tick .gl { opacity: 1; }
-  .scr2 .gl i { position: absolute; left: -10%; right: -10%; mix-blend-mode: screen; opacity: 0; }
-  .scr2 .gl i:nth-child(1) { top: 9%; height: 7%; background: rgba(184,224,38,.55); }
-  .scr2 .gl i:nth-child(2) { top: 24%; height: 2.5%; background: rgba(80,220,255,.6); }
-  .scr2 .gl i:nth-child(3) { top: 41%; height: 11%; background: rgba(184,224,38,.35); }
-  .scr2 .gl i:nth-child(4) { top: 58%; height: 1.6%; background: rgba(255,70,140,.55); }
-  .scr2 .gl i:nth-child(5) { top: 70%; height: 6%; background: rgba(80,220,255,.4); }
-  .scr2 .gl i:nth-child(6) { top: 86%; height: 3%; background: rgba(184,224,38,.6); }
-  .scr2.g-in .gl i, .scr2.g-out .gl i { animation: gsl .3s steps(1) both; }
-  .scr2.g-hold .gl i { animation: gsl .55s steps(1) infinite; }
-  .scr2.g-tick .gl i { animation: gsl .5s steps(1) 2; }
-  .scr2 .gl i:nth-child(2n) { animation-delay: -.12s !important; animation-direction: reverse !important; }
-  .scr2 .gl i:nth-child(3n) { animation-delay: -.2s !important; }
-  @keyframes gsl { 0% { opacity: .9; transform: translateX(-7%); } 20% { opacity: 0; } 35% { opacity: 1; transform: translateX(9%) scaleY(1.6); } 55% { opacity: .2; transform: translateX(-3%); } 70% { opacity: .85; transform: translateX(5%) scaleY(.5); } 90% { opacity: 0; } }
-  .scr2 .gl .sl { position: absolute; inset: 0; background: repeating-linear-gradient(180deg, rgba(0,0,0,.5) 0 2px, transparent 2px 4px); opacity: 0; }
-  .scr2 .gl .nz { position: absolute; inset: -40px; opacity: 0; mix-blend-mode: screen;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .72 0 0 0 0 .88 0 0 0 0 .15 0 0 0 2.2 -1'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
-  .scr2 .gl .sw { position: absolute; left: 0; right: 0; top: -12%; height: 12%; opacity: 0; background: linear-gradient(180deg, transparent, rgba(184,224,38,.28) 70%, rgba(234,255,160,.9) 96%, transparent); }
-  .scr2.g-hold .gl .sl, .scr2.g-in .gl .sl, .scr2.g-out .gl .sl { opacity: .55; animation: gsc .25s linear infinite; }
-  .scr2.g-hold .gl .nz { opacity: .5; animation: gnz .3s steps(3) infinite; }
-  .scr2.g-in .gl .nz, .scr2.g-out .gl .nz { opacity: .8; animation: gnz .3s steps(3) infinite; }
-  .scr2.g-hold .gl .sw { opacity: 1; animation: gsw .9s cubic-bezier(.5,0,.5,1) infinite; }
-  @keyframes gsc { to { background-position: 0 4px; } }
-  @keyframes gnz { 0% { transform: translate(0,0); } 33% { transform: translate(-23px,17px); } 66% { transform: translate(19px,-29px); } 100% { transform: translate(-7px,31px); } }
-  @keyframes gsw { to { transform: translateY(950%); } }
-  .scr2.g-in .mfr, .scr2.g-out .mfr { animation: gjit .3s steps(1) both; }
-  .scr2.g-tick .mfr { animation: gjit .5s steps(1) 2; }
-  .scr2.g-hold .mfr { filter: brightness(.3) saturate(.4) blur(1.5px); transform: scale(1.02); transition: filter .2s, transform .2s; }
-  @keyframes gjit {
-    0% { transform: translate(-8px,0) skewX(-4deg); filter: hue-rotate(70deg) saturate(2.4) contrast(1.4); clip-path: inset(0 0 52% 0); }
-    15% { transform: translate(10px,3px); filter: invert(.12) contrast(1.6); clip-path: inset(18% 0 30% 0); }
-    30% { transform: translate(-4px,-2px) skewX(6deg); filter: hue-rotate(-60deg) saturate(3); clip-path: inset(40% 0 0 0); }
-    45% { transform: none; filter: brightness(1.6) contrast(1.3); clip-path: inset(0 0 0 0); }
-    60% { transform: translate(6px,0) scaleY(1.03); filter: hue-rotate(120deg) contrast(1.5); clip-path: inset(62% 0 8% 0); }
-    75% { transform: translate(-12px,1px); filter: saturate(2) brightness(.8); clip-path: inset(6% 0 70% 0); }
-    90% { transform: translate(2px,0); filter: none; clip-path: inset(0 0 0 0); }
-  }
+  .scr2 .px { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 3; }
+  .scr2 .px i { position: absolute; width: 39px; height: 39px; background: var(--c, #fff); opacity: 0; transform: scale(0); border-radius: 3px;
+    transition: transform .16s cubic-bezier(.5,0,.3,1), opacity .16s, border-radius .16s; transition-delay: calc(var(--e) * .3s); }
+  .scr2.p-in .px i { opacity: 1; transform: scale(1.04); border-radius: 0; transition-delay: calc(var(--d) * .24s); }
   /* линии в такт глитчу: импульс бежит быстрее и мерцает, рамка телефона вспыхивает */
-  .ln.zap { animation: lnf .22s linear infinite, zapf .3s steps(2) infinite; }
-  .rb.zap::after { animation: rbf2 .3s linear infinite, zapf .3s steps(2) infinite; }
-  .rb.zap { box-shadow: 0 0 18px rgba(184,224,38,.95); }
-  @keyframes zapf { 0% { filter: brightness(1.9) drop-shadow(0 0 4px #eaffa0); } 50% { filter: brightness(.7); } }
-  .ph3.zap .phone { box-shadow: 0 0 0 2px rgba(234,255,160,.95), 0 0 60px rgba(184,224,38,.55); }
+  .ln.zap { animation: lnf .25s linear infinite; filter: brightness(1.5); }
+  .rb.zap::after { animation: rbf2 .35s linear infinite; }
+  .rb.zap { box-shadow: 0 0 18px rgba(234,255,160,.9); }
+  .ph3.zap .phone { box-shadow: 0 0 0 2px rgba(255,255,255,.9), 0 0 50px rgba(234,255,160,.45); }
 
   .chip { position: absolute; left: 0; top: 0; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 18px; will-change: transform, opacity;
     background: linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.05) 60%); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
@@ -986,7 +951,11 @@
       // v13: внутри мокапа — живое приложение (reel.html?clip=mission); лендинг присылает шаг, приложение готовит экран
       var mf = document.createElement('iframe'); mf.className = 'mfr'; mf.tabIndex = -1; mf.setAttribute('aria-hidden', 'true'); mf.title = 'Bible Super App';
       var mpo = document.createElement('img'); mpo.className = 'mpo'; mpo.alt = ''; mpo.src = 'img/m-scr0.webp';
-      var gl = document.createElement('div'); gl.className = 'gl'; gl.innerHTML = '<i></i><i></i><i></i><i></i><i></i><i></i><b class="sl"></b><b class="nz"></b><b class="sw"></b>';
+      // переход между экранами: белые квадраты-«пиксели» быстро закрывают экран и так же рассыпаются, открывая новый
+      var gl = document.createElement('div'); gl.className = 'px'; (function () { var C = 10, R = 22, h = '';
+        for (var r = 0; r < R; r++) for (var c = 0; c < C; c++) { var d = (c / C) * .35 + (r / R) * .35 + Math.random() * .3, e = (1 - r / R) * .35 + (c / C) * .25 + Math.random() * .4;
+          h += '<i style="left:' + c * 39 + 'px;top:' + r * 39 + 'px;--d:' + d.toFixed(2) + ';--e:' + e.toFixed(2) + (Math.random() < .22 ? ';--c:#eefad0' : '') + '"></i>'; }
+        gl.innerHTML = h; })();
       scr.appendChild(mf); scr.appendChild(mpo); scr.appendChild(gl);
       var mReady = false, mDone = {}, mWait = {};
       addEventListener('message', function (e) { if (e.source !== mf.contentWindow || !e.data) return;
@@ -999,8 +968,8 @@
       async function glitchTo(k, p, max) {
         var zap = (p ? p.rb.concat(p.lns) : []);
         zap.forEach(function (r) { r.classList.add('zap'); }); ph.classList.add('zap');
-        gcls('g-in'); var pr = mStep(k, max); await wait(300); if (!mDone[k]) gcls('g-hold');
-        await pr; gcls('g-out'); await wait(320); gcls(null);
+        var pr = mStep(k, max); scr.classList.add('p-in'); await wait(340);
+        await pr; await wait(60); scr.classList.remove('p-in'); await wait(380);
         zap.forEach(function (r) { r.classList.remove('zap'); }); ph.classList.remove('zap');
       }
       ph.querySelector('iframe').replaceWith(scr);
@@ -1293,7 +1262,7 @@
             // экран живёт: короткий пролёт карты, свайп карточки, шторки, иллюстрация уезжает вверх к тексту
             if (n === 'map') { mStep('mapFly', 2500); await wait(mReady ? 2000 : 300); }
             else if (n === 'game') { mStep('gameSwipe', 1500); await wait(mReady ? 1300 : 300); }
-            else if (n === 'ill') { await wait(mReady ? 1100 : 300); var pu = mStep('illUp', 2000); scr.classList.add('g-tick'); await pu; scr.classList.remove('g-tick'); await wait(300); }
+            else if (n === 'ill') { await wait(mReady ? 1100 : 300); await mStep('illUp', 2000); await wait(300); }
             else await wait(mReady ? 1600 : 300);
           }
           await wait(1200);
