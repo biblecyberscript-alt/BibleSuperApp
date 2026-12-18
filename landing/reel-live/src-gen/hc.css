@@ -18,9 +18,9 @@
   .hcc.on .hcp { box-shadow: inset 0 0 0 1px rgba(255,255,255,.18), 0 0 0 1px rgba(0,0,0,.6), 0 50px 90px -30px rgba(0,0,0,.85), 0 0 80px -6px rgba(184,224,38,.3); }
   .hcp .hisl { position: absolute; left: 50%; top: calc(var(--bz, 8px) + var(--pw, 260px) * .035); width: 26%; height: calc(var(--pw, 260px) * .07); transform: translateX(-50%); border-radius: 99px; background: #04070a; z-index: 9; }
   .hcsc { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: calc(var(--pw, 260px) * .16 - var(--bz, 8px)); background: #0b1114; transform: translateZ(0); }
-  .hci { position: absolute; top: 0; left: -7%; width: 114%; height: 100%; will-change: transform; }
-  .hcimg { position: absolute; inset: 0 6.14%; overflow: hidden; }
-  .hcimg .hl { position: absolute; inset: 0; z-index: 1; background: url(img/hc/scr.webp) no-repeat; background-size: 600% 500%; transform-origin: 50% 45%; }
+  .hci { position: absolute; inset: 0; will-change: transform; }
+  .hcimg { position: absolute; inset: 0; overflow: hidden; perspective: 900px; }
+  .hcimg .hl { position: absolute; inset: 0; z-index: 1; background: url(img/hc/scr.webp) no-repeat; background-size: 600% 400%; transform-origin: 50% 45%; }
   .hcimg .hl.dead { z-index: 0; }
   .hmk { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
   .hcst { position: absolute; inset: 0; z-index: 1; overflow: hidden; background: #172126; }
@@ -30,12 +30,22 @@
   .hcov.hq-nav { left: 9.74%; top: 91.47%; width: 81.03%; height: 6.64%; background-image: url(img/hc/nav.webp); }
   .hcov.hq-ach { left: 3.08%; top: 77.01%; width: 93.85%; height: 11.61%; background-image: url(img/hc/ach.webp); opacity: 0; transform: translateY(190%); transition: transform .45s cubic-bezier(.2,.85,.25,1), opacity .3s; filter: drop-shadow(0 10px 20px rgba(0,0,0,.5)); }
   .hcov.hq-ach.in { opacity: 1; transform: none; }
-  .hcov.hq-card { left: 17.95%; top: 49.88%; width: 64.1%; height: 29.62%; background-image: url(img/hc/card.webp); opacity: 0; transform: scale(.86); transition: transform .45s cubic-bezier(.2,.85,.25,1), opacity .3s; }
-  .hcov.hq-card.in { opacity: 1; transform: none; }
-  .hcov.hq-card.nx { transition: none; transform: translateY(6%) scale(.9); }
-  .hcov.hq-card.nx.in { transition: transform .45s cubic-bezier(.2,.85,.25,1), opacity .3s; transform: none; }
-  .hcov.hq-card.in.flyr { transform: translate(135%, 12%) rotate(22deg); opacity: 0; transition: transform .5s cubic-bezier(.5,0,.75,.4), opacity .5s; }
-  .hcov.hq-card.in.flyl { transform: translate(-135%, 12%) rotate(-22deg); opacity: 0; transition: transform .5s cubic-bezier(.5,0,.75,.4), opacity .5s; }
+  .hcov.hq-card { left: 17.95%; top: 49.88%; width: 64.1%; height: 29.62%; opacity: 0; transform-style: preserve-3d; }
+  .hcov.hq-card i { position: absolute; inset: 0; background: no-repeat 0 0 / 100% 100%; }
+  .hcov.hq-card .cb { opacity: 0; transition: opacity .25s; }
+  .hcov.hq-card .bk { border-radius: 8.8%; background: repeating-linear-gradient(45deg, rgba(239,230,216,.05) 0 2px, transparent 2px 10px), #3A2E25; box-shadow: inset 0 0 0 1px rgba(239,230,216,.12); opacity: 0; }
+  .hcov.hq-card.deal { animation: hcdeal .7s cubic-bezier(.2,.8,.2,1); }
+  .hcov.hq-card.deal .bk { animation: hcdealback .7s linear; }
+  @keyframes hcdeal { 0% { transform: translateY(4%) scale(.96) rotateY(180deg); } 30% { transform: translateY(-11%) scale(1.03) rotateY(180deg); } 70% { transform: translateY(-11%) scale(1.03) rotateY(0); } 100% { transform: none; } }
+  @keyframes hcdealback { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
+  .hcov.hq-pk { left: 64.1%; top: 49.41%; width: 30.26%; height: 15.64%; background-image: url(img/hc/pk.webp); opacity: 0; }
+  .hcov.hq-pk.in { opacity: 1; }
+  /* 02: настоящие подчёркивания подсвечены, боковые кнопки — неон */
+  .hcu { position: absolute; height: .09%; min-height: 2px; border-radius: 2px; background: rgba(227,183,107,.95); box-shadow: 0 0 5px rgba(227,183,107,.95), 0 0 12px rgba(227,183,107,.55); }
+  .hcu.dt { background: radial-gradient(circle, rgb(110,214,221) 0 1.1px, transparent 1.5px) 0 50% / 4px 100% repeat-x; box-shadow: none; filter: drop-shadow(0 0 2.5px rgba(95,194,201,1)) drop-shadow(0 0 6px rgba(95,194,201,.7)); }
+  .hcg { position: absolute; width: 9.2%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; border: 1.5px solid rgba(184,224,38,.6); box-shadow: 0 0 10px 1px rgba(184,224,38,.5), inset 0 0 8px rgba(184,224,38,.35); }
+  .hcc.on .hcu, .hcc.on .hcg { animation: hcglow 1.8s ease-in-out infinite alternate; }
+  @keyframes hcglow { from { opacity: .6; } to { opacity: 1; } }
   /* касание */
   .htp { position: absolute; z-index: 8; width: 0; height: 0; pointer-events: none; }
   .htp::before, .htp i { content: ""; position: absolute; left: 0; top: 0; border-radius: 50%; transform: translate(-50%, -50%) scale(0); opacity: 0; }
@@ -50,15 +60,14 @@
     box-shadow: 0 0 14px rgba(184,224,38,.55), inset 0 0 10px rgba(184,224,38,.18); opacity: 0; transform: scale(1.1); transition: opacity .4s, transform .5s cubic-bezier(.2,.8,.2,1); }
   .hcm.s { border-width: 1.5px; box-shadow: 0 0 8px rgba(184,224,38,.45); background: rgba(184,224,38,.07); }
   .hcm.pri { box-shadow: 0 0 0 999px rgba(4,8,10,.34), 0 0 18px rgba(184,224,38,.7), inset 0 0 12px rgba(184,224,38,.2); }
-  .hmk.in .hcm, .hcc.on .hcsi .hcm { opacity: 1; transform: none; }
+  .hmk.in .hcm { opacity: 1; transform: none; }
   .hmk.in .hcm.pri::after { content: ""; position: absolute; inset: -2px; border-radius: inherit; border: 2px solid var(--lime); animation: hcpulse 2.2s ease-out .5s infinite; }
   @keyframes hcpulse { 0% { opacity: .9; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.18); } }
   /* значки будущих форматов вокруг экрана 08 */
-  .hcfly { position: absolute; left: 0; top: 0; width: 100%; height: var(--ph); pointer-events: none; opacity: 0; transition: opacity .5s; }
-  @media (max-width: 899px) { .hcfly { --fx: .6; } .hcf[data-n] { z-index: 6 !important; } }
+  .hcfly { position: absolute; left: 0; top: 0; width: 100%; height: 0; pointer-events: none; opacity: 0; transition: opacity .5s; z-index: 1; }
   .hcf { position: absolute; translate: calc(var(--px, 0px) * (var(--z) - .45) * 1.6) 0; animation: hcfl 7s ease-in-out infinite alternate; }
   .hcf b { display: block; width: 100%; height: 100%; border-radius: 26%; background: url(img/hc/ics.webp) no-repeat 0 0 / 1500% 100%; opacity: var(--o); box-shadow: 0 10px 24px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.06); }
-  @keyframes hcfl { 0% { transform: translate(-50%, -50%) translateY(10px) rotate(-7deg); } 100% { transform: translate(-50%, -50%) translateY(-12px) rotate(7deg); } }
+  @keyframes hcfl { 0% { transform: translate(-50%, -50%) translateY(4px) rotate(-6deg); } 100% { transform: translate(-50%, -50%) translateY(-4px) rotate(6deg); } }
   .hccap { position: relative; width: var(--tw, 320px); margin: var(--gap, 22px) auto 0; text-align: center; will-change: transform, opacity; }
   .hccap .hk { display: inline-flex; align-items: center; gap: 10px; font: 600 11.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--acc); }
   .hccap .hk b { font: 800 13px var(--mono); color: var(--lime); letter-spacing: .06em; }
