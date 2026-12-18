@@ -98,6 +98,12 @@
     background: linear-gradient(rgba(242,246,248,.4), rgba(242,246,248,.4)) center / calc(var(--u) * 14) 1.5px no-repeat, linear-gradient(rgba(242,246,248,.4), rgba(242,246,248,.4)) center / 1.5px calc(var(--u) * 14) no-repeat; }
   .hq-cells i.off { opacity: 0; }
   .hcin { position: absolute; left: 0; top: 0; width: 100%; height: 0; z-index: 6; pointer-events: none; }
+  .fq-ics { display: block; width: 100%; height: 100%; border-radius: 24%; background: url(img/hc/ics.webp) no-repeat 0 0 / 1500% 100%; box-shadow: 0 10px 22px rgba(0,0,0,.45); transition: box-shadow .3s, transform .3s; }
+  .hcf.src { transition: opacity .35s; }
+  .hcf.src.glow .fq { opacity: 1; }
+  .hcf.src.glow .fq-ics { transform: scale(1.18); box-shadow: 0 0 0 2px rgba(184,224,38,.9), 0 0 22px 6px rgba(184,224,38,.55); }
+  .hcf.src.gone { opacity: 0; transition: none; }
+  .hcin i.lit { box-shadow: 0 0 0 2px rgba(184,224,38,.9), 0 0 24px 6px rgba(184,224,38,.6), 0 8px 20px rgba(0,0,0,.45); }
   .hcin i { position: absolute; left: 0; top: 0; border-radius: 24%; background: url(img/hc/ics.webp) no-repeat 0 0 / 1500% 100%; box-shadow: 0 8px 20px rgba(0,0,0,.45); will-change: transform; }
   /* 02: настоящие подчёркивания подсвечены, боковые кнопки — неон */
   .hcu { position: absolute; height: .09%; min-height: 2px; border-radius: 2px; background: rgba(227,183,107,.95); box-shadow: 0 0 5px rgba(227,183,107,.95), 0 0 12px rgba(227,183,107,.55); }
