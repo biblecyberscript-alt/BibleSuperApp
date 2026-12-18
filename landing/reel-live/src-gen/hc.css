@@ -1,0 +1,45 @@
+
+  /* ---------- 04Б · как это работает: карусель экранов (фокус + параллакс) ---------- */
+  .hcar { position: relative; z-index: 16; padding: 80px 0 0; margin-bottom: 80px; }
+  .hcar::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(46% 26% at 50% 48%, rgba(184,224,38,.08), transparent 70%), linear-gradient(180deg, rgba(9,14,16,0), rgba(9,14,16,.92) 120px, rgba(9,14,16,.92) calc(100% - 120px), rgba(9,14,16,0)); }
+  .hch { text-align: center; padding: 0 20px; margin: 0 auto; max-width: 1100px; }
+  .hch .tag { margin-bottom: 18px; }
+  .hcar h2 { margin: 0; font: 900 clamp(32px, 3.4vw, 54px)/1.08 var(--f); letter-spacing: -.01em; }
+  .hcar h2 em { font-style: normal; color: var(--lime); text-shadow: 0 0 26px rgba(184,224,38,.4); }
+  .hcl { margin: 14px 0 0; font: 400 clamp(15px, 1.2vw, 18px)/1.5 var(--f); color: rgba(242,246,248,.6); }
+  .hct { position: relative; height: calc(8 * 78vh + 100vh); }
+  .hcs { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  .hcstage { position: absolute; inset: 0 0 64px; perspective: 1400px; perspective-origin: 50% 40%; }
+  .hcc { position: absolute; left: 50%; top: var(--top, 60px); width: var(--cw, 300px); margin-left: calc(var(--cw, 300px) / -2); transform-origin: 50% 40%; will-change: transform, opacity, filter; }
+  .hcp { position: relative; width: var(--pw, 260px); height: var(--ph, 563px); margin: 0 auto; box-sizing: border-box; padding: var(--bz, 8px);
+    border-radius: calc(var(--pw, 260px) * .16); background: linear-gradient(160deg, #56636b, #222b30 45%, #11171a);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), 0 0 0 1px rgba(0,0,0,.6), 0 50px 90px -30px rgba(0,0,0,.85); transition: box-shadow .5s; }
+  .hcc.on .hcp { box-shadow: inset 0 0 0 1px rgba(255,255,255,.18), 0 0 0 1px rgba(0,0,0,.6), 0 50px 90px -30px rgba(0,0,0,.85), 0 0 80px -6px rgba(184,224,38,.3); }
+  .hcp .hisl { position: absolute; left: 50%; top: calc(var(--bz, 8px) + var(--pw, 260px) * .035); width: 26%; height: calc(var(--pw, 260px) * .07); transform: translateX(-50%); border-radius: 99px; background: #04070a; z-index: 5; }
+  .hcsc { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: calc(var(--pw, 260px) * .16 - var(--bz, 8px)); background: #0b1114; }
+  .hci { position: absolute; top: 0; left: -7%; width: 114%; height: 100%; will-change: transform; }
+  .hcimg { position: absolute; inset: 0 6.14%; background: url(img/hw-car.webp) no-repeat; background-size: 400% 200%; }
+  /* выделения: координаты в долях экрана 390×844 */
+  .hcm { position: absolute; box-sizing: border-box; border: 2px solid var(--lime); border-radius: 10px; background: rgba(184,224,38,.08);
+    box-shadow: 0 0 14px rgba(184,224,38,.55), inset 0 0 10px rgba(184,224,38,.18); opacity: .0; transform: scale(1.12); transition: opacity .5s, transform .6s cubic-bezier(.2,.8,.2,1); }
+  .hcm.s { border-width: 1.5px; box-shadow: 0 0 8px rgba(184,224,38,.45); background: rgba(184,224,38,.06); }
+  .hcm.pri { box-shadow: 0 0 0 999px rgba(4,8,10,.36), 0 0 18px rgba(184,224,38,.7), inset 0 0 12px rgba(184,224,38,.2); }
+  .hcc.on .hcm { opacity: 1; transform: none; }
+  .hcc.on .hcm.s { transition-delay: .18s; }
+  .hcc.on .hcm.pri::after { content: ""; position: absolute; inset: -2px; border-radius: inherit; border: 2px solid var(--lime); animation: hcpulse 2.2s ease-out .5s infinite; }
+  @keyframes hcpulse { 0% { opacity: .9; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.18); } }
+  .hccap { position: relative; width: var(--tw, 320px); margin: var(--gap, 22px) auto 0; text-align: center; will-change: transform, opacity; }
+  .hccap .hk { display: inline-flex; align-items: center; gap: 10px; font: 600 11.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--acc); }
+  .hccap .hk b { font: 800 13px var(--mono); color: var(--lime); letter-spacing: .06em; }
+  .hccap h3 { margin: 8px 0 6px; font: 800 clamp(21px, 1.9vw, 28px)/1.15 var(--f); color: #F2F6F8; }
+  .hccap p { margin: 0; font: 400 clamp(14.5px, 1.1vw, 16.5px)/1.5 var(--f); color: rgba(242,246,248,.66); }
+  .hcbar { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; }
+  .hcnum { font: 700 12px var(--mono); letter-spacing: .1em; color: var(--lime); min-width: 20px; }
+  .hcall { color: rgba(242,246,248,.4); }
+  .hcseg { display: flex; gap: 6px; }
+  .hcseg i { position: relative; display: block; width: clamp(18px, 3vw, 34px); height: 3px; border-radius: 3px; background: rgba(242,246,248,.14); overflow: hidden; }
+  .hcseg i::after { content: ""; position: absolute; inset: 0; background: var(--lime); transform-origin: 0 50%; transform: scaleX(var(--f, 0)); box-shadow: 0 0 8px rgba(184,224,38,.6); }
+  .hcseg i.g { margin-left: 10px; }
+  .hcend { display: flex; justify-content: center; margin-top: 10px; }
+  @media (prefers-reduced-motion: reduce) { .hcc.on .hcm.pri::after { animation: none; } }
