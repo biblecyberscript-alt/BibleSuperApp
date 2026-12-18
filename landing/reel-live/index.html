@@ -463,7 +463,7 @@
   .dim .bbo.ch img { filter: grayscale(.85) brightness(.42) drop-shadow(0 6px 8px rgba(0,0,0,.45)); }
   /* v13: живое приложение в мокапе + глитч-смена экранов */
   .scr2 .brand, .scr2 .sheet { visibility: hidden; }
-  .scr2 .fr { position: absolute; left: 0; top: 0; width: 390px; height: 844px; background: url(img/m-scr.webp) 0 0 / 100% 600% no-repeat; }
+  .scr2 .fr { position: absolute; left: 0; top: 0; width: 390px; height: 844px; background: url(img/m-scr.webp) 0 0 / 100% 1200% no-repeat; }
   .scr2 .fr.nx { opacity: 0; will-change: opacity; }
   .scr2.p-in .fr.nx { opacity: 1; transition: opacity .5s ease; }
   .scr2 .sw { position: absolute; left: 0; top: 0; width: 390px; height: 120px; pointer-events: none; opacity: 0; will-change: transform;
@@ -759,6 +759,127 @@
   @media (max-width: 899px) { .mission { padding-top: 64px; } .partner { margin-bottom: 44px; } }
   @media (min-width: 900px) { .pp { min-height: 4.5em; } }
   .ps .lb { font-size: 18px; letter-spacing: .14em; } .ps .lb i { width: 12px; height: 12px; }
+
+  /* ---------- 04 · как это работает: кольцо прогресса + мокап, меняется по прокрутке ---------- */
+  html, body { overflow-x: clip; }
+  .how { position: relative; z-index: 3; padding: 90px 0 0; margin-bottom: 70px; }
+  .how::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(50% 30% at 70% 30%, rgba(184,224,38,.07), transparent 70%), linear-gradient(180deg, rgba(9,14,16,0), rgba(9,14,16,.92) 120px, rgba(9,14,16,.92) calc(100% - 120px), rgba(9,14,16,0)); }
+  .hwh { position: relative; text-align: center; padding: 0 20px; margin: 0 auto 10px; max-width: 1100px; }
+  .hwh .tag { margin-bottom: 18px; }
+  .how h2 { margin: 0; font: 900 clamp(32px, 3.4vw, 54px)/1.08 var(--f); letter-spacing: -.01em; }
+  .how h2 em { font-style: normal; color: var(--lime); text-shadow: 0 0 26px rgba(184,224,38,.4); }
+  .hwl { margin: 14px 0 0; font: 400 clamp(15px, 1.2vw, 18px)/1.5 var(--f); color: rgba(242,246,248,.6); }
+
+  .hwt { position: relative; height: calc(9 * 72vh + 100vh); }
+  .hws { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: clamp(20px, 3vw, 56px);
+    max-width: 1360px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 64px); box-sizing: border-box; }
+
+  /* список пунктов */
+  .hwcol { position: relative; z-index: 2; }
+  .hwg { margin: 0 0 10px; }
+  .hwg[data-g="1"] { margin-top: 26px; }
+  .hwgl { font: 600 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--acc); }
+  .hwli { list-style: none; margin: 0; padding: 0; }
+  .hwi { display: grid; grid-template-columns: 46px minmax(0, 1fr); align-items: start; padding: 9px 0; opacity: .38; transition: opacity .5s ease; cursor: pointer; }
+  .hwi.done { opacity: .62; }
+  .hwi.on { opacity: 1; }
+  .hwi .hn { font: 700 13px/1 var(--mono); letter-spacing: .08em; color: var(--acc); padding-top: 6px; transition: color .4s; }
+  .hwi.on .hn { color: var(--lime); text-shadow: 0 0 14px rgba(184,224,38,.6); }
+  .hwi h3 { margin: 0; font: 800 clamp(18px, 1.45vw, 22px)/1.25 var(--f); color: var(--ink); transition: font-size .45s ease, color .4s; }
+  .hwli.dir .hwi h3 { font-size: clamp(16px, 1.25vw, 19px); }
+  .hwi.on h3, .hwli.dir .hwi.on h3 { font-size: clamp(22px, 1.9vw, 28px); }
+  .hwi .hd { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s ease; }
+  .hwi .hd > p { overflow: hidden; margin: 0; font: 400 clamp(15px, 1.15vw, 17px)/1.5 var(--f); color: rgba(242,246,248,.72); }
+  .hwi.on .hd { grid-template-rows: 1fr; }
+  .hwi.on .hd > p { padding-top: 8px; }
+  .hwcta { margin: 14px 0 0 46px; opacity: .45; transition: opacity .4s, box-shadow .3s; }
+  .hws.cta .hwcta { opacity: 1; box-shadow: 0 0 26px rgba(184,224,38,.35); }
+
+  /* кольцо и телефон */
+  .hwv { position: relative; display: grid; place-items: center; height: 100%; }
+  .hwr { position: relative; width: var(--D, 640px); height: var(--D, 640px); flex: none; }
+  .hwring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .hwring .tk { transform-origin: 300px 300px; }
+  .hwring .tk circle { fill: none; stroke: rgba(130,151,159,.35); stroke-width: 7; stroke-dasharray: 1.4 6.2; }
+  .hwring .sg path { fill: none; stroke-linecap: round; }
+  .hwring .sg .t { stroke: rgba(130,151,159,.2); stroke-width: 10; transition: stroke .5s; }
+  .hwring .sg .t.done { stroke: rgba(242,246,248,.82); }
+  .hwring .sg .f { transition: opacity .4s; stroke: var(--lime); stroke-width: 10; filter: drop-shadow(0 0 8px rgba(184,224,38,.75)); }
+  .hwchip { position: absolute; left: 0; top: 0; z-index: 4; transform: translate(-50%, -50%); transition: left .7s cubic-bezier(.3,.7,.2,1), top .7s cubic-bezier(.3,.7,.2,1); pointer-events: none; }
+  .hwchip span { display: block; white-space: nowrap; padding: 8px 14px; border-radius: 999px; font: 700 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #11191c; background: var(--lime);
+    box-shadow: 0 0 0 5px rgba(13,21,24,.9), 0 0 24px rgba(184,224,38,.55); transition: opacity .25s; }
+  .hwph { position: absolute; left: 50%; top: 50%; z-index: 3; width: var(--pw, 236px); height: var(--ph, 510px); transform: translate(-50%, -50%); box-sizing: border-box; padding: var(--bz, 8px);
+    border-radius: calc(var(--pw, 236px) * .16); background: linear-gradient(160deg, #56636b, #222b30 45%, #11171a);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), 0 0 0 1px rgba(0,0,0,.6), 0 50px 90px -30px rgba(0,0,0,.85), 0 0 70px -10px rgba(184,224,38,.22); }
+  .hwph .hisl { position: absolute; left: 50%; top: calc(var(--bz, 8px) + var(--pw, 236px) * .035); width: 26%; height: calc(var(--pw, 236px) * .07); transform: translateX(-50%); border-radius: 99px; background: #04070a; z-index: 5; }
+  .hwsc { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: calc(var(--pw, 236px) * .125); background: #10181b; isolation: isolate; }
+  .hwsc > * { position: absolute; left: 0; top: 0; width: 390px; height: 844px; transform-origin: 0 0; }
+  .hf, .hsh { background: url(img/m-scr.webp) 0 0 / 100% 1200% no-repeat; will-change: transform, opacity; }
+  .hwsc .hf, .hwsc .hsh, .hwsc .hscrim, .hwsc .hring, .hwsc .htap { scale: var(--k, .6); }
+  .hf.b { opacity: 0; }
+  .hsh { transform: translateY(105%); transition: transform .65s cubic-bezier(.22,.8,.2,1); }
+  .hsh.on { transform: translateY(0); }
+  .hscrim { background: rgba(6,10,12,.55); opacity: 0; transition: opacity .5s; }
+  .hscrim.on { opacity: 1; }
+  .hring, .htap { width: 0; height: 0; pointer-events: none; }
+  .hring::before { content: ""; position: absolute; left: var(--x, 0); top: var(--y, 0); width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; box-shadow: 0 0 0 3px var(--lime), 0 0 22px rgba(184,224,38,.8);
+    opacity: 0; transition: left .45s cubic-bezier(.3,.7,.2,1), top .45s cubic-bezier(.3,.7,.2,1), opacity .3s; }
+  .hring.on::before { opacity: 1; animation: hwpulse 1.1s ease-in-out infinite; }
+  @keyframes hwpulse { 50% { box-shadow: 0 0 0 6px rgba(184,224,38,.55), 0 0 30px rgba(184,224,38,.9); } }
+  .htap i { position: absolute; left: var(--x, 195px); top: var(--y, 600px); width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; background: rgba(242,246,248,.28); box-shadow: 0 0 0 2px rgba(242,246,248,.75), 0 6px 18px rgba(0,0,0,.4);
+    opacity: 0; transform: scale(.7); transition: left .55s cubic-bezier(.3,.7,.2,1), top .55s cubic-bezier(.3,.7,.2,1), opacity .25s, transform .25s; }
+  .htap.on i { opacity: 1; transform: scale(1); }
+  .htap.pr i { transform: scale(.78); background: rgba(184,224,38,.45); box-shadow: 0 0 0 2px var(--lime), 0 0 22px rgba(184,224,38,.7); transition: transform .12s, background .12s, box-shadow .12s, left .55s, top .55s, opacity .25s; }
+  .htap i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 2px var(--lime); opacity: 0; }
+  .htap.pr i::after { animation: hwrip .6s ease-out forwards; }
+  @keyframes hwrip { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(2.2); } }
+
+  /* финал */
+  .hwend { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: center; gap: 40px; max-width: 1180px; margin: 40px auto 0; padding: 48px clamp(22px, 4vw, 56px); box-sizing: border-box;
+    border-radius: 36px; overflow: hidden; background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.025)); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.09), inset 0 1px 0 rgba(255,255,255,.15), 0 40px 80px -40px rgba(0,0,0,.8); }
+  .hwend::before { content: ""; position: absolute; right: -10%; top: -20%; width: 70%; height: 140%; pointer-events: none; background: radial-gradient(closest-side, rgba(184,224,38,.18), transparent); }
+  .hwe-t { position: relative; }
+  .hwn { display: flex; align-items: center; gap: 18px; }
+  .hwn b { font: 900 clamp(84px, 9vw, 132px)/.9 var(--f); color: var(--lime); text-shadow: 0 0 40px rgba(184,224,38,.45); }
+  .hwn span { font: 800 clamp(20px, 1.9vw, 28px)/1.15 var(--f); }
+  .hwe-l { margin: 18px 0 28px; max-width: 520px; font: 400 clamp(16px, 1.3vw, 19px)/1.55 var(--f); color: rgba(242,246,248,.75); }
+  .hwe-l em { font-style: normal; font-weight: 800; color: var(--ink); }
+  .hwe-m { position: relative; display: grid; place-items: center; height: 380px; text-decoration: none; color: var(--ink); }
+  .hwe-ph { position: relative; display: block; width: 190px; height: 411px; box-sizing: border-box; padding: 7px; border-radius: 32px; background: linear-gradient(160deg, #56636b, #222b30 45%, #11171a);
+    transform: rotate(-7deg) translateY(10px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), 0 40px 70px -24px rgba(0,0,0,.85), 0 0 60px -10px rgba(184,224,38,.35); transition: transform .5s cubic-bezier(.3,.7,.2,1); }
+  .hwe-ph .hisl { position: absolute; left: 50%; top: 13px; width: 50px; height: 13px; transform: translateX(-50%); border-radius: 99px; background: #04070a; }
+  .hwe-sc { display: block; width: 100%; height: 100%; border-radius: 25px; background: url(img/m-scr.webp) 0 100% / 100% 1200% no-repeat; }
+  .hwe-play { position: absolute; left: 50%; bottom: 46px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; padding: 12px 18px 12px 12px; border-radius: 999px;
+    font: 700 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; background: rgba(13,21,24,.82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: inset 0 0 0 1px rgba(184,224,38,.5), 0 14px 30px -10px rgba(0,0,0,.7); }
+  .hwe-play svg { width: 30px; height: 30px; padding: 7px; box-sizing: border-box; border-radius: 50%; background: var(--lime); fill: #11191c; }
+  .hwe-m:hover .hwe-ph { transform: rotate(-3deg) translateY(0); }
+
+  @media (max-width: 899px) {
+    .how { padding-top: 64px; }
+    .hwt { height: calc(9 * 62vh + 100vh); }
+    .hws { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; align-items: stretch; gap: 0; padding: 8px 14px 14px; }
+    .hwv { grid-row: 1; height: auto; min-height: 0; }
+    .hwcol { grid-row: 2; height: 214px; padding: 16px 18px; border-radius: 24px; box-sizing: border-box;
+      background: linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,.03)); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.09); }
+    .hwg { display: none; margin: 0 0 6px; }
+    .hwg.on { display: block; }
+    .hwgl { font-size: 10.5px; }
+    .hwi { display: none; opacity: 1; padding: 0; grid-template-columns: 38px minmax(0, 1fr); }
+    .hwi.on { display: grid; animation: hwin .45s ease; }
+    @keyframes hwin { from { opacity: 0; transform: translateY(8px); } }
+    .hwi.on h3, .hwli.dir .hwi.on h3 { font-size: 21px; }
+    .hwi .hd > p { font-size: 14.5px; } .hwi.on .hd > p { padding-top: 6px; }
+    .hwcta { display: none; height: 38px; margin: 10px 0 0 38px; padding: 0 16px; font-size: 11.5px; }
+    .hws.cta .hwcta { display: inline-flex; animation: hwin .45s ease; }
+    .hwchip { display: none; }
+    .hwend { grid-template-columns: 1fr; margin: 24px 12px 0; padding: 30px 22px 10px; gap: 6px; text-align: left; }
+    .hwe-m { height: 340px; }
+    .hwe-ph { width: 160px; height: 346px; border-radius: 28px; }
+    .hwe-sc { border-radius: 22px; }
+  }
+  .hwsc .hscrim { z-index: 3; } .hwsc .hsh.s1 { z-index: 4; } .hwsc .hsh.s2 { z-index: 5; } .hwsc .hring { z-index: 6; } .hwsc .htap { z-index: 7; }
 </style>
 </head>
 <body>
@@ -773,7 +894,7 @@
 <section class="hero" id="top">
   <header>
     <a class="logo" href="#top" aria-label="Bible Super App"><img src="assets/brand/logo.webp" alt="Bible Super App"></a>
-    <nav aria-label="Разделы"><a href="#mission">Миссия</a><a href="#problem">Решения</a><a href="#formats">Форматы</a><a href="#partner">Партнёрам</a></nav>
+    <nav aria-label="Разделы"><a href="#mission">Миссия</a><a href="#problem">Решения</a><a href="#how">Как работает</a><a href="#formats">Форматы</a><a href="#partner">Партнёрам</a></nav>
     <a class="cbtn out" href="#partner">Стать партнёром</a>
   </header>
 
@@ -852,6 +973,62 @@
       <div class="pv"><div class="pm"><img src="img/pr-lock.webp" alt="Читалка: текст Библии в защищённой рамке, вставить что-то между строк нельзя" loading="lazy" width="600" height="953"><b class="isl"></b></div></div>
       <div class="pb"><p>Текст защищён технически: его невозможно изменить или вставить что-то между строк — дополнительные материалы открываются только в отдельных окнах.</p><p>В общий каталог попадают лишь проверенные разработки, а новинки выносятся в отдельный раздел.</p></div>
     </article>
+  </div>
+</section>
+
+<section class="how" id="how" aria-labelledby="how-h">
+  <div class="hwh">
+    <div class="tag"><i></i>04 · Как это работает</div>
+    <h2 id="how-h">Как это <em>работает</em></h2>
+    <p class="hwl">Прокручивайте — экран прототипа покажет каждый шаг</p>
+  </div>
+  <div class="hwt" id="hwt">
+    <div class="hws">
+      <div class="hwcol">
+        <div class="hwg" data-g="0"><span class="hwgl">Путь пользователя</span></div>
+        <ol class="hwli">
+          <li class="hwi" data-s="0"><b class="hn">01</b><div><h3>Выбираете</h3><div class="hd"><p>Устанавливаете нужные инструменты в&nbsp;Мастерской.</p></div></div></li>
+          <li class="hwi" data-s="1"><b class="hn">02</b><div><h3>Открываете Писание</h3><div class="hd"><p>Инструменты появляются рядом со&nbsp;стихами. Сам текст остаётся нетронутым.</p></div></div></li>
+          <li class="hwi" data-s="2"><b class="hn">03</b><div><h3>Взаимодействуете</h3><div class="hd"><p>Выделенные слова и&nbsp;кнопки раскрывают дополнительные окна — например, карточку апостола Петра.</p></div></div></li>
+        </ol>
+        <a class="cbtn out hwcta" href="https://claude.ai/artifact/QdxizmHXtAJhKfRhTHywpe" target="_blank" rel="noopener">Открыть прототип <span aria-hidden="true">↗</span></a>
+        <div class="hwg" data-g="1"><span class="hwgl">В каких направлениях это может развиваться</span></div>
+        <ol class="hwli dir">
+          <li class="hwi" data-s="3"><b class="hn">04</b><div><h3>Наглядность и пространство</h3><div class="hd"><p>Карты, хронология, схемы и&nbsp;реконструкции.</p></div></div></li>
+          <li class="hwi" data-s="4"><b class="hn">05</b><div><h3>Визуальные форматы</h3><div class="hd"><p>Иллюстрации, комиксы и&nbsp;любые художественные стили.</p></div></div></li>
+          <li class="hwi" data-s="5"><b class="hn">06</b><div><h3>Контекст и разбор</h3><div class="hd"><p>Путеводители, комментарии, вопросы, персонажи и&nbsp;помощники.</p></div></div></li>
+          <li class="hwi" data-s="6"><b class="hn">07</b><div><h3>Простые игры</h3><div class="hd"><p>Карточные, пошаговые и&nbsp;сюжетные сценарии по&nbsp;мотивам Библии.</p></div></div></li>
+          <li class="hwi" data-s="7"><b class="hn">08</b><div><h3>И многое другое</h3><div class="hd"><p>Интерактив, аудио, справочники и&nbsp;новые идеи сообщества.</p></div></div></li>
+        </ol>
+      </div>
+      <div class="hwv">
+        <div class="hwr" id="hwr">
+          <svg class="hwring" viewBox="0 0 600 600" aria-hidden="true"><g class="tk"><circle cx="300" cy="300" r="291"/></g><g class="sg"></g></svg>
+          <div class="hwchip" id="hwchip"><span></span></div>
+          <div class="hwph">
+            <div class="hwsc" id="hwsc">
+              <div class="hf a"></div><div class="hf b"></div>
+              <div class="hscrim"></div>
+              <div class="hsh s1"></div><div class="hsh s2"></div>
+              <div class="hring"></div>
+              <div class="htap"><i></i></div>
+            </div>
+            <span class="hisl"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hwend">
+    <div class="hwe-t">
+      <div class="hwn"><b>5</b><span>инструментов<br>уже в прототипе</span></div>
+      <p class="hwe-l">Пока в прототипе существуют 5&nbsp;инструментов. Но&nbsp;в&nbsp;будущем Мастерская сможет объединить <em>сотни</em> других.</p>
+      <a class="cbtn main" href="https://claude.ai/artifact/QdxizmHXtAJhKfRhTHywpe" target="_blank" rel="noopener">Открыть прототип <span aria-hidden="true">↗</span></a>
+    </div>
+    <a class="hwe-m" href="https://claude.ai/artifact/QdxizmHXtAJhKfRhTHywpe" target="_blank" rel="noopener" aria-label="Открыть прототип">
+      <span class="hwe-ph"><span class="hwe-sc"></span><span class="hisl"></span></span>
+      <span class="hwe-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Посмотреть, как это работает</span>
+    </a>
   </div>
 </section>
 
@@ -1074,7 +1251,7 @@
       var FRI = { reader: 0, map: 1, game: 2, guide: 3, people: 4, ill: 5 };
       var fr0 = document.createElement('div'), fr1 = document.createElement('div'); fr0.className = 'fr'; fr1.className = 'fr top';
       scr.appendChild(fr0); scr.appendChild(fr1);
-      function frPos(k) { fr1.style.backgroundPosition = '0 ' + (FRI[k] * 20) + '%'; }
+      function frPos(k) { fr1.style.backgroundPosition = '0 ' + (FRI[k] * 100 / 11) + '%'; }
       // переход между экранами: белые квадраты-«пиксели» быстро закрывают экран и так же рассыпаются, открывая новый
       // переход: новый кадр проявляется поверх старого, по экрану сверху вниз проходит лаймовая полоса (только opacity и transform — дёшево)
       var fr2 = document.createElement('div'); fr2.className = 'fr nx'; var gl = document.createElement('div'); gl.className = 'sw';
@@ -1084,7 +1261,7 @@
         var tok = ++gTok;
         var zap = (p ? p.rb.concat(p.lns) : []);
         zap.forEach(function (r) { r.classList.add('zap'); }); ph.classList.add('zap');
-        scr.classList.remove('p-in'); fr2.style.backgroundPosition = '0 ' + (FRI[k] * 20) + '%'; void fr2.offsetWidth; scr.classList.add('p-in');
+        scr.classList.remove('p-in'); fr2.style.backgroundPosition = '0 ' + (FRI[k] * 100 / 11) + '%'; void fr2.offsetWidth; scr.classList.add('p-in');
         await wait(560); zap.forEach(function (r) { r.classList.remove('zap'); }); ph.classList.remove('zap');
         if (tok !== gTok) return; frPos(k); scr.classList.remove('p-in');
       }
@@ -1523,7 +1700,7 @@
         svg.innerHTML = ''; segs = []; nodes = [];
         var H = document.documentElement.scrollHeight, W = document.documentElement.clientWidth, cx = Math.round(W / 2);
         svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.style.height = H + 'px';
-        var ring = document.querySelector('.down .ring'), pt = document.querySelector('.partner');
+        var ring = document.querySelector('.down .ring'), pt = document.querySelector('.how') || document.querySelector('.partner');
         if (!ring || !pt) return;
         var rg = R(ring), P = R(pt), list = [], y0 = rg.b + 10;
         // одна сплошная линия по центру; на ПК у карточек каждого блока расходится на три ветки и снова сходится
@@ -1565,6 +1742,103 @@
       addEventListener('scroll', q, { passive: true }); addEventListener('resize', rb); addEventListener('load', rb);
       if (window.ResizeObserver) new ResizeObserver(rb).observe(document.body);
       setTimeout(build, 400);
+    })();
+    // ---- 04 · как это работает: прокрутка ведёт по шагам, кольцо показывает прогресс, в мокапе меняются экраны ----
+    (function () {
+      var sec = document.getElementById('how'); if (!sec) return;
+      var trk = document.getElementById('hwt'), hws = sec.querySelector('.hws'), ring = document.getElementById('hwr'), sc = document.getElementById('hwsc'), chip = document.getElementById('hwchip');
+      var ph = sec.querySelector('.hwph'), col = sec.querySelector('.hwcol'), tk = sec.querySelector('.hwring .tk'), sgG = sec.querySelector('.hwring .sg');
+      var items = [].slice.call(sec.querySelectorAll('.hwi')), groups = [].slice.call(sec.querySelectorAll('.hwg'));
+      var A = sc.querySelector('.hf.a'), B = sc.querySelector('.hf.b'), S1 = sc.querySelector('.hsh.s1'), S2 = sc.querySelector('.hsh.s2'), SCR = sc.querySelector('.hscrim'), RG = sc.querySelector('.hring'), TP = sc.querySelector('.htap');
+      // кадры спрайта img/m-scr.webp (12 кадров 390×844)
+      var F = { reader: 0, map: 1, game: 2, people: 4, ill: 5, shop0: 6, shop1: 7, guide0: 8, guide: 9, peter: 10, home: 11 };
+      function pos(i) { return '0 ' + (i * 100 / 11) + '%'; }
+      var NSEG = 8, STG = [0, 1, 2, 2, 3, 4, 5, 6, 7], N = STG.length;
+      var LBL = ['01 · Выбираете', '02 · Открываете', '03 · Взаимодействуете', '04 · Пространство', '05 · Визуал', '06 · Контекст', '07 · Игры', '08 · И другое'];
+      var NS = 'http://www.w3.org/2000/svg', segs = [];
+      function arc(a0, a1, r) { var p0 = [300 + r * Math.cos(a0), 300 + r * Math.sin(a0)], p1 = [300 + r * Math.cos(a1), 300 + r * Math.sin(a1)];
+        return 'M' + p0[0].toFixed(2) + ' ' + p0[1].toFixed(2) + ' A' + r + ' ' + r + ' 0 ' + (a1 - a0 > Math.PI ? 1 : 0) + ' 1 ' + p1[0].toFixed(2) + ' ' + p1[1].toFixed(2); }
+      for (var k = 0; k < NSEG; k++) {
+        var a0 = (-90 + k * 45 + 4) * Math.PI / 180, a1 = a0 + 37 * Math.PI / 180, d = arc(a0, a1, 270);
+        var t = document.createElementNS(NS, 'path'), f = document.createElementNS(NS, 'path'); t.setAttribute('class', 't'); f.setAttribute('class', 'f'); t.setAttribute('d', d); f.setAttribute('d', d);
+        sgG.appendChild(t); sgG.appendChild(f); var L = 270 * 37 * Math.PI / 180; f.style.strokeDasharray = L + ' ' + L; f.style.strokeDashoffset = L;
+        segs.push({ t: t, f: f, L: L, mid: (a0 + a1) / 2 });
+      }
+      // размеры: телефон и кольцо подстраиваются под экран
+      var mob = false;
+      function size() {
+        var vw = document.documentElement.clientWidth, vh = innerHeight; mob = vw < 900;
+        var D, H;
+        if (!mob) { D = Math.min(vw * .46, vh * .86, 760); H = D * .8; }
+        else { var st = vh - col.offsetHeight - 30; H = Math.min(st - 6, vw * .6 * 844 / 390); D = Math.min(vw - 12, st + 30); }
+        var W = H * 390 / 844, bz = Math.max(6, W * .03);
+        ring.style.setProperty('--D', D + 'px'); ph.style.setProperty('--ph', H + 'px'); ph.style.setProperty('--pw', W + 'px'); ph.style.setProperty('--bz', bz + 'px');
+        sc.style.setProperty('--k', ((W - 2 * bz) / 390).toFixed(4));
+        placeChip();
+      }
+      function placeChip() { if (cur < 0) return; var s = segs[STG[cur]], D = ring.offsetWidth, r = D * 270 / 600; chip.style.left = (D / 2 + r * Math.cos(s.mid)) + 'px'; chip.style.top = (D / 2 + r * Math.sin(s.mid)) + 'px'; }
+      // смена кадров: мягкое перетекание
+      var front = A, back = B, tok = 0;
+      function show(i, mode, dur) {
+        if (front.dataset.f == i) return;
+        dur = dur || 600; var n = back;
+        n.style.transition = 'none'; n.style.backgroundPosition = pos(i); n.style.opacity = 0; n.style.zIndex = 2; front.style.zIndex = 1;
+        n.style.transform = mode === 'slide' ? 'translateX(36px)' : mode === 'zoom' ? 'scale(1.07)' : mode === 'quick' ? 'none' : 'scale(1.025)';
+        void n.offsetWidth;
+        n.style.transition = 'opacity ' + dur + 'ms ease, transform ' + (mode === 'zoom' ? 1100 : dur + 150) + 'ms cubic-bezier(.22,.8,.2,1)';
+        n.style.opacity = 1; n.style.transform = 'none'; n.dataset.f = i;
+        back = front; front = n;
+      }
+      function sheet(el, i, clip, on) { if (on) { el.style.backgroundPosition = pos(i); el.style.clipPath = 'inset(' + clip + 'px 0 0 0)'; } el.classList.toggle('on', !!on); }
+      function sheetsOff() { S1.classList.remove('on'); S2.classList.remove('on'); SCR.classList.remove('on'); }
+      function wait(ms, t) { return new Promise(function (r) { setTimeout(function () { r(t === tok); }, ms); }); }
+      function tapHide() { TP.classList.remove('on', 'pr'); }
+      async function tap(x, y, t) { TP.style.setProperty('--x', x + 'px'); TP.style.setProperty('--y', y + 'px'); TP.classList.add('on'); if (!await wait(460, t)) return false;
+        TP.classList.add('pr'); if (!await wait(180, t)) return false; TP.classList.remove('pr'); await wait(260, t); TP.classList.remove('on'); return t === tok; }
+      function hl(x, y) { RG.style.setProperty('--x', x + 'px'); RG.style.setProperty('--y', y + 'px'); RG.classList.add('on'); }
+      var RUN = [
+        async function (t) { sheetsOff(); show(F.shop0, 'slide'); if (!await wait(700, t)) return; if (!await tap(331, 244, t)) return; show(F.shop1, 'quick', 260); },
+        async function (t) { sheetsOff(); show(F.reader, 'slide'); if (!await wait(650, t)) return;
+          var ic = [[367, 119], [367, 197], [367, 306], [367, 352], [367, 396]];
+          for (var j = 0; j < 2; j++) for (var q = 0; q < ic.length; q++) { hl(ic[q][0], ic[q][1]); if (!await wait(640, t)) return; } RG.classList.remove('on'); },
+        async function (t) { S2.classList.remove('on'); SCR.classList.remove('on'); show(F.guide0, 'fade'); if (S1.classList.contains('on')) return; if (!await wait(550, t)) return;
+          if (!await tap(242, 262, t)) return; sheet(S1, F.guide, 404, true); },
+        async function (t) { if (front.dataset.f != F.guide0) show(F.guide0, 'fade', 300); sheet(S1, F.guide, 404, true); if (!await wait(650, t)) return;
+          if (!await tap(150, 640, t)) return; SCR.classList.add('on'); sheet(S2, F.peter, 122, true); },
+        async function (t) { sheetsOff(); show(F.map, 'zoom'); },
+        async function (t) { sheetsOff(); show(F.ill, 'zoom'); },
+        async function (t) { S2.classList.remove('on'); show(F.reader, 'fade'); if (!await wait(650, t)) return; if (!await tap(110, 344, t)) return; SCR.classList.add('on'); sheet(S1, F.people, 126, true); },
+        async function (t) { sheetsOff(); show(F.game, 'fade'); },
+        async function (t) { sheetsOff(); show(F.home, 'slide'); if (!await wait(700, t)) return;
+          var ic = [[42, 387], [116, 387], [191, 387], [266, 387], [342, 387], [42, 494], [116, 494], [191, 494], [266, 494], [342, 494], [42, 566], [116, 566], [191, 566], [266, 566], [342, 566]];
+          for (var q = 0; q < ic.length; q++) { hl(ic[q][0], ic[q][1]); if (!await wait(520, t)) return; } RG.classList.remove('on'); }
+      ];
+      var cur = -1;
+      function enter(i) {
+        if (i === cur) return; cur = i; var t = ++tok; tapHide(); RG.classList.remove('on');
+        var sg = STG[i];
+        items.forEach(function (it) { var s = +it.dataset.s; it.classList.toggle('on', s === sg); it.classList.toggle('done', s < sg); });
+        groups.forEach(function (g) { g.classList.toggle('on', +g.dataset.g === (sg < 3 ? 0 : 1)); });
+        hws.classList.toggle('cta', sg === 2);
+        chip.firstChild.textContent = LBL[sg]; placeChip();
+        RUN[i](t);
+      }
+      var raf = 0;
+      function upd() {
+        raf = 0; var r = trk.getBoundingClientRect(), span = r.height - innerHeight, p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+        var x = p * N, i = Math.min(N - 1, Math.floor(x));
+        // прогресс по сегментам кольца
+        var segP = []; for (var k = 0; k < NSEG; k++) segP[k] = 0;
+        for (var j = 0; j < N; j++) { var fr = Math.max(0, Math.min(1, x - j)), sg = STG[j], w = STG.filter(function (v) { return v === sg; }).length, first = STG.indexOf(sg); segP[sg] += fr / w; }
+        segs.forEach(function (s, k) { var v = Math.min(1, segP[k]); s.f.style.strokeDashoffset = s.L * (1 - v); s.f.style.opacity = v >= .999 ? 0 : 1; s.t.classList.toggle('done', v >= .999); });
+        tk.style.transform = 'rotate(' + (p * 140) + 'deg)';
+        enter(i);
+      }
+      function q() { if (!raf) raf = requestAnimationFrame(upd); }
+      items.forEach(function (it) { it.addEventListener('click', function () { var s = +it.dataset.s, j = STG.indexOf(s), r = trk.getBoundingClientRect(), span = r.height - innerHeight;
+        scrollTo({ top: scrollY + r.top + span * (j + .35) / N, behavior: 'smooth' }); }); });
+      addEventListener('scroll', q, { passive: true }); addEventListener('resize', function () { size(); q(); });
+      size(); upd(); setTimeout(function () { size(); q(); }, 400);
     })();
     addEventListener('resize', fit); fit(); setTimeout(fit, 300);
   })();
