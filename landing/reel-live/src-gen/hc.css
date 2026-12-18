@@ -123,9 +123,65 @@
   /* значки будущих форматов вокруг экрана 08 */
   .hcfly { position: absolute; left: 0; top: 0; width: 100%; height: 0; pointer-events: none; opacity: 0; transition: opacity .5s; z-index: 1; }
   .hcf { position: absolute; translate: calc(var(--px, 0px) * (var(--z) - .45) * 1.6) 0; animation: hcfl 7s ease-in-out infinite alternate; }
-  .hcf b { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: 28%; opacity: var(--o);
+  .hcfly.idle .hcf { animation-play-state: paused; }
+  .hcf > .fq { position: absolute; left: 50%; top: 50%; display: flex; align-items: center; justify-content: center; opacity: var(--o); transform-origin: 50% 50%; font-family: var(--f); }
+  .fq svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .fq-ico { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: 28%; color: rgb(var(--t));
     background: linear-gradient(150deg, rgba(var(--t),.32), rgba(var(--t),.1) 60%), #142026; box-shadow: 0 10px 24px rgba(0,0,0,.45), inset 0 0 0 1px rgba(var(--t),.35), inset 0 1px 0 rgba(255,255,255,.12); }
-  .hcf svg { width: 54%; height: 54%; fill: none; stroke: rgb(var(--t)); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 4px rgba(var(--t),.55)); }
+  .fq-ico svg { width: 54%; height: 54%; filter: drop-shadow(0 0 4px rgba(var(--t),.55)); }
+  /* 01: плашки форматов */
+  .fq-shop { display: flex; align-items: center; gap: 10px; width: 100%; height: 100%; box-sizing: border-box; padding: 8px 10px 8px 9px; border-radius: 16px; background: rgba(27,40,46,.94); box-shadow: inset 0 0 0 1px rgba(242,246,248,.09), 0 14px 30px rgba(0,0,0,.45); }
+  .fq-shop > i { flex: none; display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 12px; color: rgb(var(--t)); background: rgba(var(--t),.14); box-shadow: inset 0 0 0 1px rgba(var(--t),.3); }
+  .fq-shop > i svg { width: 21px; height: 21px; }
+  .fq-shop > span { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+  .fq-shop b { font: 800 13.5px/1.2 var(--f); color: #F2F6F8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fq-shop em { font: 500 11px/1.3 var(--f); font-style: normal; color: rgba(242,246,248,.55); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fq-shop u { flex: none; padding: 7px 10px; border-radius: 99px; background: var(--lime); color: #142026; font: 800 11px/1 var(--f); text-decoration: none; box-shadow: 0 0 14px rgba(184,224,38,.35); }
+  .fq-shop u.on { background: rgba(242,246,248,.1); color: rgba(242,246,248,.7); box-shadow: none; }
+  /* 02: подчёркнутые слова и неоновые кнопки */
+  .fq-word { padding: 0 2px 3px; font: 600 19px/1.1 var(--f); color: #F2F6F8; white-space: nowrap; border-bottom: 2.5px solid rgb(227,183,107); box-shadow: 0 6px 12px -6px rgba(227,183,107,.9); text-shadow: 0 2px 10px rgba(0,0,0,.6); }
+  .fq-word.dt { border-bottom: 3px dotted rgb(110,214,221); box-shadow: 0 6px 12px -6px rgba(95,194,201,.9); }
+  .fq-btn { display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; color: var(--lime); background: rgba(18,30,35,.9); border: 1.5px solid rgba(184,224,38,.7); box-shadow: 0 0 14px 2px rgba(184,224,38,.45), inset 0 0 8px rgba(184,224,38,.3); }
+  .fq-btn svg { width: 20px; height: 20px; }
+  /* 03: круглые портреты */
+  .fq-av, .fq-help, .fq-ill, .fq-card > i { background: url(img/hc/flt.webp) no-repeat 0 0 / 800% 600%; }
+  .fq-av { width: 66px; height: 66px; border-radius: 50%; box-shadow: 0 0 0 2.5px rgba(var(--t),.9), 0 0 18px rgba(var(--t),.45), 0 12px 26px rgba(0,0,0,.5); }
+  /* 04: окна путеводителя и ачивки */
+  .fq-gd { position: relative; display: flex; flex-direction: column; gap: 5px; width: 100%; height: 100%; box-sizing: border-box; padding: 11px 12px; border-radius: 16px; background: #EEF2E6; box-shadow: 0 14px 30px rgba(0,0,0,.5); }
+  .fq-gd small { font: 700 9.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #5f7d12; }
+  .fq-gd b { font: 900 14px/1.15 var(--f); color: #16242a; white-space: nowrap; }
+  .fq-gd u { display: block; height: 6px; border-radius: 4px; background: rgba(22,36,42,.14); }
+  .fq-gd u.s { width: 62%; }
+  .fq-gd i { position: absolute; right: -8px; top: -14px; width: 38px; height: 38px; border-radius: 50%; background: url(img/hc/mhead.webp) center / cover, #26363c; box-shadow: 0 0 0 2px #EEF2E6, 0 6px 14px rgba(0,0,0,.4); }
+  .fq-ach { display: flex; align-items: center; gap: 9px; width: 100%; height: 100%; box-sizing: border-box; padding: 6px 10px 6px 6px; border-radius: 99px; background: rgb(48,66,73); box-shadow: inset 0 0 0 1px rgba(242,246,248,.1), 0 12px 26px rgba(0,0,0,.5); }
+  .fq-ach > i { flex: none; position: relative; width: 42px; height: 42px; border-radius: 50%; background: url(img/hc/mhead.webp) center / 78% no-repeat, #26363c; box-shadow: 0 0 0 2.5px rgba(242,246,248,.12); }
+  .fq-ach > i::before { content: ""; position: absolute; inset: -3px; border-radius: 50%; background: conic-gradient(var(--lime) calc(var(--a) * 1%), transparent 0); -webkit-mask: radial-gradient(circle, transparent 62%, #000 64%); mask: radial-gradient(circle, transparent 62%, #000 64%); }
+  .fq-ach > span { display: flex; flex-direction: column; flex: 1; min-width: 0; gap: 2px; }
+  .fq-ach b { font: 900 13px/1.1 var(--f); color: #F2F6F8; } .fq-ach em { font: 500 10.5px/1.2 var(--f); font-style: normal; color: rgba(242,246,248,.65); white-space: nowrap; }
+  .fq-ach u { display: block; height: 4px; margin-top: 2px; border-radius: 3px; background: rgba(242,246,248,.12); overflow: hidden; } .fq-ach u s { display: block; height: 100%; background: var(--lime); }
+  .fq-ach small { flex: none; padding: 4px 7px; border-radius: 99px; background: rgba(184,224,38,.14); color: var(--lime); font: 800 10.5px/1 var(--f); }
+  /* 05: гекс-островки */
+  .fq > svg { overflow: visible; filter: drop-shadow(0 10px 14px rgba(0,0,0,.45)); }
+  /* 06: иллюстрации разных глав */
+  .fq-ill { width: 92px; height: 92px; border-radius: 16px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), 0 14px 28px rgba(0,0,0,.5); }
+  /* 07: игровые карточки, помощники, шкалы, монеты, инвентарь */
+  .fq-card { display: flex; flex-direction: column; width: 78px; height: 100px; border-radius: 11px; overflow: hidden; background: #3A2E25; box-shadow: inset 0 0 0 1px rgba(239,230,216,.16), 0 14px 26px rgba(0,0,0,.5); }
+  .fq-card > i { display: block; width: 78px; height: 78px; background-size: 800% 600%; }
+  .fq-card b { flex: 1; display: flex; align-items: center; justify-content: center; font: 800 10.5px/1 var(--f); color: #EFE6D8; letter-spacing: .02em; }
+  .fq-help { width: 56px; height: 56px; border-radius: 50%; box-shadow: 0 0 0 2.5px #EFE6D8, 0 10px 22px rgba(0,0,0,.5); background-color: #6b5545; }
+  .fq-scl { display: flex; flex-direction: column; align-items: center; gap: 6px; color: #EFE6D8; }
+  .fq-scl svg { width: 30px; height: 30px; padding: 9px; border-radius: 50%; background: #2c231d; box-shadow: inset 0 0 0 1px rgba(239,230,216,.18), 0 8px 18px rgba(0,0,0,.45); }
+  .fq-scl u { display: block; width: 36px; height: 4px; border-radius: 3px; background: rgba(239,230,216,.18); overflow: hidden; } .fq-scl u s { display: block; height: 100%; background: #8fd16a; }
+  .fq-coin { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe9a3, #e0b44c 55%, #a87a22); box-shadow: inset 0 0 0 3px rgba(120,80,20,.35), 0 8px 18px rgba(0,0,0,.45); font: 900 13px/1 var(--f); color: #5a3d0c; }
+  .fq-inv { display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 12px; background: #EFE6D8; color: #5a4330; box-shadow: inset 0 0 0 1px rgba(90,67,48,.25), 0 10px 20px rgba(0,0,0,.45); }
+  .fq-inv svg { width: 24px; height: 24px; }
+  /* 05: живая карта и кнопка «назад» */
+  .hq-map { position: absolute; inset: 0; z-index: 3; overflow: hidden; background: #0f171b; }
+  .hq-map iframe { position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; transform-origin: 0 0; pointer-events: none; }
+  .hq-back { position: absolute; left: calc(var(--u) * 16); top: calc(var(--u) * 67); width: calc(var(--u) * 40); height: calc(var(--u) * 40); display: flex; align-items: center; justify-content: center; border-radius: 50%; color: #eaf1f2; background: rgba(25,37,42,.92); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), 0 4px 12px rgba(0,0,0,.35); }
+  .hq-back svg { width: 55%; height: 55%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  /* 06: картинка главы для раскрытия иллюстрации */
+  .hcimg .hl.hq-il { bottom: auto; height: 102.73%; background: url(img/hc/ill.webp) no-repeat 0 0 / 100% 100%; z-index: 2; }
   @keyframes hcfl { 0% { transform: translate(-50%, -50%) translate(-3px, 8px) rotate(-7deg); } 100% { transform: translate(-50%, -50%) translate(3px, -8px) rotate(7deg); } }
   .hccap { position: relative; width: var(--tw, 320px); margin: var(--gap, 22px) auto 0; text-align: center; will-change: transform, opacity; }
   .hccap .hk { display: inline-flex; align-items: center; gap: 10px; font: 600 11.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--acc); }
