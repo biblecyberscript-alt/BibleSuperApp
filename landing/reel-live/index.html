@@ -1476,11 +1476,34 @@
           var pulse = (t * .8 + i * .33) % 1; g.strokeStyle = 'rgba(184,224,38,' + (1 - pulse) + ')'; g.lineWidth = 1.6; g.beginPath(); g.ellipse(p[0], p[1], 6 + pulse * 14, (6 + pulse * 14) * cP, 0, 0, 6.28); g.stroke();
           g.font = '700 10px Roboto, sans-serif'; var w = g.measureText(c[0]).width + 14, lx = p[0] - w / 2, ly = p[1] - 32;
           g.fillStyle = 'rgba(12,20,24,.88)'; g.beginPath(); g.roundRect ? g.roundRect(lx, ly, w, 17, 8) : g.rect(lx, ly, w, 17); g.fill(); g.strokeStyle = 'rgba(200,240,60,.6)'; g.lineWidth = 1; g.stroke();
-          g.fillStyle = '#e9f0f2'; g.fillText(c[0], lx + 7, ly + 12); g.fillStyle = '#B8E026'; g.beginPath(); g.arc(p[0], ly + 22, 2.4, 0, 6.28); g.fill(); });
+          g.fillStyle = 'rgba(233,240,242,.62)'; g.beginPath(); g.roundRect ? g.roundRect(lx + 7, ly + 6, w - 14, 5, 2.5) : g.rect(lx + 7, ly + 6, w - 14, 5); g.fill(); g.fillStyle = '#B8E026'; g.beginPath(); g.arc(p[0], ly + 22, 2.4, 0, 6.28); g.fill(); });
       }
       new IntersectionObserver(function (es) { es.forEach(function (e) { inView = e.isIntersecting; if (inView && !cycle.on) { cycle.on = 1; setTimeout(cycle, 250); } }); }, { threshold: .15 }).observe(stage);
       addEventListener('resize', fit); fit(); setTimeout(fit, 400); if (document.fonts) document.fonts.ready.then(fit);
       requestAnimationFrame(mapFrame);
+    })();
+
+    // ---- текст внутри платформ миссии → скруглённые линии (таблички платформ и «Мастерская сообщества» не трогаем) ----
+    (function () {
+      var st = document.querySelector('.mission .stage'); if (!st) return;
+      var css = document.createElement('style');
+      css.textContent = '.mlw{display:inline-block;height:.46em;vertical-align:.22em;overflow:hidden;background:currentColor;border-radius:99px;opacity:.55;line-height:1;-webkit-text-fill-color:currentColor;text-shadow:none;text-decoration:none}.mlw.hi{opacity:.85}';
+      document.head.appendChild(css);
+      var SKIP = '.tg,.engw,.brand,svg,style,script,.mlw';
+      function run() {
+        var w = document.createTreeWalker(st, NodeFilter.SHOW_TEXT, null), ns = [], n;
+        while ((n = w.nextNode())) { var p = n.parentElement; if (p && n.nodeValue.trim() && !p.closest(SKIP)) ns.push(n); }
+        ns.forEach(function (n) {
+          var p = n.parentElement, cs = getComputedStyle(p), hi = +cs.fontWeight >= 650, f = document.createDocumentFragment();
+          n.nodeValue.split(/(\s+)/).forEach(function (t) { if (!t) return;
+            if (/^\s+$/.test(t) || !/[0-9A-Za-zА-Яа-яЁё]/.test(t)) { f.appendChild(document.createTextNode(t)); return; }
+            var s = document.createElement('span'); s.className = 'mlw' + (hi ? ' hi' : ''); s.textContent = t; f.appendChild(s); });
+          n.parentNode.replaceChild(f, n);
+        });
+      }
+      var tm = 0; function q() { clearTimeout(tm); tm = setTimeout(run, 60); }
+      run(); setTimeout(run, 600);
+      new MutationObserver(q).observe(st, { childList: true, subtree: true, characterData: true });
     })();
     // ---- неоновая линия-путеводитель: тянется по центру от блока к блоку и прорисовывается вместе с прокруткой ----
     (function () {
