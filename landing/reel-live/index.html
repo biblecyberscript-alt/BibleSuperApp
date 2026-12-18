@@ -716,7 +716,7 @@
   .lb i { width: 8px; height: 8px; border-radius: 2px; }
   .lb.r { color: var(--red); } .lb.r i { background: var(--red); box-shadow: 0 0 10px var(--red); }
   .lb.g { color: var(--lime); } .lb.g i { background: var(--lime); box-shadow: 0 0 10px var(--lime); }
-  .ps { display: flex; align-items: center; gap: 14px; width: 100%; margin: 24px 0 4px; }
+  .ps { display: flex; align-items: center; gap: 14px; width: 100%; margin: 24px 0 0; }
   .ps::before, .ps::after { content: ""; flex: 1; height: 1px; }
   .ps::before { background: linear-gradient(90deg, rgba(255,90,95,0), rgba(255,90,95,.55)); }
   .ps::after { background: linear-gradient(90deg, rgba(184,224,38,.6), rgba(184,224,38,0)); }
@@ -730,7 +730,7 @@
   .pm img { display: block; width: 100%; height: auto; border-radius: 39px 39px 0 0; }
   .pm .isl { position: absolute; left: 50%; top: 21px; width: 84px; height: 24px; margin-left: -42px; border-radius: 14px; background: #05080a; }
   .pb { width: 300px; max-width: 100%; margin-top: 22px; }
-  .pb h4 { margin: 0 0 10px; font: 900 24px/1.15 var(--f); color: var(--lime); text-shadow: 0 0 22px rgba(184,224,38,.3); }
+  .prc h4.sh { margin: 10px 0 0; font: 900 25px/1.15 var(--f); color: var(--lime); text-shadow: 0 0 22px rgba(184,224,38,.3); }
   .pb p { margin: 0; color: rgba(242,246,248,.8); font-size: 15.5px; line-height: 1.55; }
   .pb p + p { margin-top: 10px; }
   @media (max-width: 1180px) and (min-width: 900px) { .pcs { gap: 18px; } .prc { padding: 26px 18px; } .pv { width: calc(100% + 36px); margin: 0 -18px; height: 440px; } .pm, .pb { width: 255px; } .pm { border-radius: 42px 42px 0 0; } .pm img { border-radius: 34px 34px 0 0; } }
@@ -825,8 +825,9 @@
       <h3 class="pq">Инструменты разбросаны</h3>
       <p class="pp">Полезные ресурсы раскиданы по десяткам сайтов и приложений — переключаться между ними неудобно.</p>
       <div class="ps"><span class="lb g"><i></i>Решение</span></div>
+      <h4 class="sh">Объединение</h4>
       <div class="pv"><div class="pm"><img src="img/pr-tools.webp" alt="Главная: десятки форматов подключаются к тексту главы" loading="lazy" width="600" height="953"><b class="isl"></b></div></div>
-      <div class="pb"><h4>Объединение</h4><p>Мини-приложения подключаются прямо к библейскому тексту. Вы сами выбираете, какие инструменты задействовать и как сочетать их между собой.</p></div>
+      <div class="pb"><p>Мини-приложения подключаются прямо к библейскому тексту. Вы сами выбираете, какие инструменты задействовать и как сочетать их между собой.</p></div>
     </article>
     <article class="prc">
       <div class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/><path d="M12 7.5v3M12 13v.1"/></svg></div>
@@ -834,8 +835,9 @@
       <h3 class="pq">Новым идеям негде жить</h3>
       <p class="pp">Авторам и разработчикам негде удобно разместить свои материалы, чтобы их нашли читатели.</p>
       <div class="ps"><span class="lb g"><i></i>Решение</span></div>
+      <h4 class="sh">Мастерская сообщества</h4>
       <div class="pv"><div class="pm"><img src="img/pr-shop.webp" alt="Мастерская: каталог инструментов с кнопками «Добавить» и «Установлен»" loading="lazy" width="600" height="953"><b class="isl"></b></div></div>
-      <div class="pb"><h4>Мастерская сообщества</h4><p>Открытая Мастерская, где авторы публикуют инструменты, а пользователи подключают их в один клик.</p></div>
+      <div class="pb"><p>Открытая Мастерская, где авторы публикуют инструменты, а пользователи подключают их в один клик.</p></div>
     </article>
     <article class="prc">
       <div class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6z"/><path d="M10 9.6a2 2 0 1 1 2.8 1.8c-.5.3-.8.7-.8 1.2v.6M12 16v.1"/></svg></div>
@@ -843,8 +845,9 @@
       <h3 class="pq">Недоверие к авторам</h3>
       <p class="pp">Когда материалы создают разные люди, непонятно, можно ли им доверять и не повредят ли они тексту Библии.</p>
       <div class="ps"><span class="lb g"><i></i>Решение</span></div>
-      <div class="pv"><div class="pm"><img src="img/pr-lock.webp" alt="Читалка: строки текста закрыты замками — изменить текст Библии нельзя" loading="lazy" width="600" height="953"><b class="isl"></b></div></div>
-      <div class="pb"><h4>Защита и модерация</h4><p>Текст защищён технически: его невозможно изменить или вставить что-то между строк — дополнительные материалы открываются только в отдельных окнах.</p><p>В общий каталог попадают лишь проверенные разработки, а новинки выносятся в отдельный раздел.</p></div>
+      <h4 class="sh">Защита и модерация</h4>
+      <div class="pv"><div class="pm"><img src="img/pr-lock.webp" alt="Читалка: текст Библии в защищённой рамке, вставить что-то между строк нельзя" loading="lazy" width="600" height="953"><b class="isl"></b></div></div>
+      <div class="pb"><p>Текст защищён технически: его невозможно изменить или вставить что-то между строк — дополнительные материалы открываются только в отдельных окнах.</p><p>В общий каталог попадают лишь проверенные разработки, а новинки выносятся в отдельный раздел.</p></div>
     </article>
   </div>
 </section>
