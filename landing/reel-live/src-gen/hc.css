@@ -100,6 +100,8 @@
   .hcin { position: absolute; left: 0; top: 0; width: 100%; height: 0; z-index: 6; pointer-events: none; }
   .fq-ics { display: block; width: 100%; height: 100%; border-radius: 24%; background: url(img/hc/ics.webp) no-repeat 0 0 / 1500% 100%; box-shadow: 0 10px 22px rgba(0,0,0,.45); transition: box-shadow .3s, transform .3s; }
   .hcf.src { transition: opacity .35s; }
+  .hcf.spark .fq { animation: hcspark 1s ease-out; }
+  @keyframes hcspark { 0% { opacity: var(--o); filter: none; } 30% { opacity: 1; filter: brightness(1.8) drop-shadow(0 0 10px rgba(184,224,38,.9)); scale: 1.18; } 100% { opacity: var(--o); filter: none; } }
   .hcf.src.glow .fq { opacity: 1; }
   .hcf.src.glow .fq-ics { transform: scale(1.18); box-shadow: 0 0 0 2px rgba(184,224,38,.9), 0 0 22px 6px rgba(184,224,38,.55); }
   .hcf.src.gone { opacity: 0; transition: none; }

@@ -509,7 +509,7 @@ const FOV = 26 * RAD, TAN = Math.tan(FOV / 2);
 const NB = [[[1, 0], [0, -1], [-1, -1], [-1, 0], [-1, 1], [0, 1]], [[1, 0], [1, -1], [0, -1], [-1, 0], [0, 1], [1, 1]]];
 const DX = [], DZ = []; for (let d = 0; d < 6; d++) { DX.push(Math.cos(d * 60 * RAD)); DZ.push(-Math.sin(d * 60 * RAD)); }
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const qs = new URLSearchParams(location.search);
+const qs = new URLSearchParams(location.search), SOLO = qs.get('solo') === '1';   // solo=1 — на тёмном слое подсвечивать только выбранную область (лендинг)
 const lerp = (a, b, t) => a + (b - a) * t, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const ss = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 
@@ -1417,31 +1417,32 @@ function drawContours() {
   if (!flatMap) { c.fillStyle = rgba(FL.sea); c.fillRect(0, 0, W, Hh); }   // в превью море прозрачное — виден фон шапки
   drawGrid(c);
   const mask = selAmt > 0.02 ? sel.mask || 0 : 0, hov = sel.mask ? 0 : hoverMask, ids = Object.keys(CTD.regions);
-  const selR = new Set(ids.filter(id => mask >> id & 1)), selS = new Set([...selR].map(id => CT.stateOf[id]));
-  const fullS = st => ids.every(id => CT.stateOf[id] !== st || selR.has(id));
+  const stOf = id => SOLO && (mask >> id & 1) ? '§' + id : CT.stateOf[id], pas = st => pastel(String(st)[0] === '§' ? CT.stateOf[String(st).slice(1)] : st);   // solo=1: выбранная область подсвечивается одна, без остального государства
+  const selR = new Set(ids.filter(id => mask >> id & 1)), selS = new Set([...selR].map(stOf));
+  const fullS = st => ids.every(id => stOf(id) !== st || selR.has(id));
   const rp = {}; for (const id of ids) rp[id] = ringPath(CTD.regions[id]);
-  const sp = {}; for (const st in CTD.states) sp[st] = ringPath(CTD.states[st]);
+  const sp = {}; for (const st in CTD.states) sp[st] = ringPath(CTD.states[st]); if (SOLO) for (const id of selR) sp['§' + id] = rp[id];
   const lakeP = ringPath(CTD.lakes);
   if (flatMap) { c.fillStyle = rgba(FL.lake, 0.92); c.fill(lakeP, 'evenodd'); }
   else { c.fillStyle = rgba(FL.sea); c.fill(lakeP, 'evenodd'); c.save(); c.clip(lakeP, 'evenodd'); drawGrid(c); c.restore(); }   // на карте озёра тёмные, как море, с той же сеткой
   for (const [k, a] of waterOn()) if (SEAS[k]) { c.save(); c.clip(seaClip(k), 'evenodd'); c.fillStyle = rgba(wselF(), 0.36 * a); c.fillRect(0, 0, W, Hh); drawGrid(c); c.restore(); }   // выбранное море — заливка до берега (суша ниже перекрывает)
-  for (const id of ids) { const st = CT.stateOf[id]; if (selS.has(st)) continue; c.fillStyle = rgba(mixc(FL.land, pastel(st), TH.mix[hov >> id & 1 ? 1 : 0]), 0.96); c.fill(rp[id], 'evenodd'); }
+  for (const id of ids) { const st = stOf(id); if (selS.has(st)) continue; c.fillStyle = rgba(mixc(FL.land, pas(st), TH.mix[hov >> id & 1 ? 1 : 0]), 0.96); c.fill(rp[id], 'evenodd'); }
   for (const st of selS) { c.save(); c.shadowColor = TH.shade; c.shadowBlur = 16 * DPR; c.shadowOffsetY = 5 * DPR; c.fillStyle = rgba(FL.land); c.fill(sp[st], 'evenodd'); c.restore(); }   // выбранное приподнято тенью
-  for (const id of ids) { const st = CT.stateOf[id]; if (!selS.has(st)) continue; c.fillStyle = rgba(mixc(FL.land, pastel(st), TH.mix[selR.has(id) && !fullS(st) ? 3 : 2])); c.fill(rp[id], 'evenodd'); }
+  for (const id of ids) { const st = stOf(id); if (!selS.has(st)) continue; c.fillStyle = rgba(mixc(FL.land, pas(st), TH.mix[selR.has(id) && !fullS(st) ? 3 : 2])); c.fill(rp[id], 'evenodd'); }
   {   // дороги: в превью карточек — едва заметные; на карте — только на последних шагах перед переходом в рельеф
     const ra = flatMap ? 0.2 : 0.5 * ss(1.28, 1.45, levelF(cam.dist));
     if (ra > 0.01) { c.strokeStyle = rgba(TH.road, ra); c.lineWidth = flatMap ? 0.8 : 1; for (const r of roadLines()) c.stroke(curvePath(r)); }
   }
   // границы невыбранных: области — едва, государства — заметнее, берег — ярче
-  c.lineWidth = 0.8; c.strokeStyle = rgba(FL.line, 0.13); for (const id of ids) if (!selS.has(CT.stateOf[id])) c.stroke(rp[id]);
+  c.lineWidth = 0.8; c.strokeStyle = rgba(FL.line, 0.13); for (const id of ids) if (!selS.has(stOf(id))) c.stroke(rp[id]);
   c.lineWidth = 1; c.strokeStyle = rgba(FL.line, 0.3); for (const st in sp) if (!selS.has(st)) c.stroke(sp[st]);
   c.strokeStyle = rgba(FL.line, 0.4); c.stroke(ringPath(CTD.coast));
   for (const st of selS) {   // внутри выбранного — светлые пунктирные границы областей (не путать с тёмными реками)
-    c.save(); c.clip(sp[st], 'evenodd'); c.setLineDash([5, 3]); c.strokeStyle = rgba(mixc(pastel(st), TH.glow, TH.glowT + 0.08), 0.9); c.lineWidth = 1.4; for (const id of ids) if (CT.stateOf[id] === st) c.stroke(rp[id]); c.restore();
+    c.save(); c.clip(sp[st], 'evenodd'); c.setLineDash([5, 3]); c.strokeStyle = rgba(mixc(pas(st), TH.glow, TH.glowT + 0.08), 0.9); c.lineWidth = 1.4; for (const id of ids) if (stOf(id) === st) c.stroke(rp[id]); c.restore();
   }
   // реки поверх границ: Иордан и другие пограничные реки не теряются
   for (const r of riverLines()) { if (flatMap) { c.strokeStyle = rgba(FL.river, r.cls ? 0.5 : 0.72); c.lineWidth = r.cls ? 0.9 : 1.4; } else { c.strokeStyle = rgba(FL.sea, r.cls ? 0.85 : 1); c.lineWidth = r.cls ? 1.2 : 2.2; } c.stroke(curvePath(r.pts)); }
-  for (const st of selS) insetOutline(c, sp[st], mixc(pastel(st), TH.glow, TH.glowT), Math.min(1, selAmt * 1.2));   // свой светящийся контур внутрь от границы — река на границе остаётся видна
+  for (const st of selS) insetOutline(c, sp[st], mixc(pas(st), TH.glow, TH.glowT), Math.min(1, selAmt * 1.2));   // свой светящийся контур внутрь от границы — река на границе остаётся видна
   for (const [k, a] of waterOn()) {   // озеро или река в фокусе / под курсором
     if (k === 'jordan' || k === 'nile') { const nm = k === 'jordan' ? 'Иордан' : 'Нил'; c.strokeStyle = rgba(wselF(), a); c.lineWidth = 3.2; for (const r of riverLines()) if (r.name === nm) c.stroke(curvePath(r.pts)); continue; }
     const ar = D.areas.find(x => x.key === k); if (!ar || SEAS[k]) continue; let best = null, bd = 1e9;

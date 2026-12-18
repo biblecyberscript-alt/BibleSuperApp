@@ -16,13 +16,13 @@ await p.addStyleTag({content:`.scroll[data-key=workshop] .wfeat{display:none!imp
 .wlist .wit:nth-child(3n) .li{color:#AE9CF5!important;background:rgba(174,156,245,.12)!important;box-shadow:inset 0 0 0 1px rgba(174,156,245,.28)!important}`});
 await p.evaluate(()=>{const it=document.querySelector('.wit[data-id="bsa.keyverses"]');
  it.querySelector('.li svg').innerHTML='<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>';
- const bb=it.querySelector('.t b');const sh=bb.querySelector('.shield').outerHTML;bb.innerHTML='Путь в <span class="nw">силуэтах'+sh+'</span>';
+ const bb=it.querySelector('.t b');const sh=bb.querySelector('.shield').outerHTML;bb.innerHTML='Визуальный <span class="nw">путь'+sh+'</span>';
  it.querySelector('.t .d').textContent='Параллакс-путешествие по событиям главы';
  const s=document.querySelector('.scroll[data-key=workshop]');if(s)s.scrollTop=0;});
 await p.waitForTimeout(600);
 R.add=await p.evaluate(()=>{const e=document.querySelector('.wit[data-id="bsa.keyverses"] .add');const q=e.getBoundingClientRect();return [Math.round(q.x),Math.round(q.y),Math.round(q.width),Math.round(q.height)]});
 await p.screenshot({path:OUT+'shop.png'});console.log('add',R.add);
-await p.close();
+await p.close();if(process.env.ONLY){await b.close();return;}
 // 2) Пётр: блок «Семья»
 p=await open(b);
 await p.evaluate(()=>BSA_UI.goRead(5,'JHN.5.6'));await p.waitForTimeout(1800);
