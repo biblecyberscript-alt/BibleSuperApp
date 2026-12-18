@@ -81,6 +81,11 @@
   .hctz.go i { animation: hctile .23s ease-in forwards; }
   @keyframes hctile { to { transform: scale(.3); opacity: 0; } }
   /* 07: шкалы игры */
+  .hcov.hq-dp { left: 11.67%; top: 49.48%; width: 75.83%; height: 32.35%; background-image: url(img/hc/dpatch.webp); opacity: 0; transition: opacity .3s; }
+  .hcov.hq-dp.in { opacity: 1; }
+  .hcov.hq-dk { inset: 0; opacity: 0; transition: opacity .3s; }
+  .hcov.hq-dk.in { opacity: 1; transition: none; }
+  .hq-dk i { position: absolute; left: 17.95%; top: 49.88%; width: 64.1%; height: 29.62%; border-radius: 8.8%; opacity: 0; background: repeating-linear-gradient(45deg, rgba(239,230,216,.05) 0 2px, transparent 2px 10px), #3A2E25; box-shadow: inset 0 0 0 1px rgba(239,230,216,.14), 0 6px 14px rgba(0,0,0,.35); }
   .hcov.hq-tb { left: 0; top: 6.161%; width: 100%; height: 11.848%; opacity: 0; transition: opacity .25s; }
   .hcov.hq-tb.in { opacity: 1; }
   .hcov.hq-dt { left: 0; top: 12.44%; width: 100%; height: 0; z-index: 6; }
@@ -177,7 +182,9 @@
   .fq-inv { display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 12px; background: #EFE6D8; color: #5a4330; box-shadow: inset 0 0 0 1px rgba(90,67,48,.25), 0 10px 20px rgba(0,0,0,.45); }
   .fq-inv svg { width: 24px; height: 24px; }
   /* 05: живая карта и кнопка «назад» */
-  .hq-map { position: absolute; inset: 0; z-index: 3; overflow: hidden; background: #0f171b; }
+  .hq-map { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: #0f171b; }
+  .hq-map.show { z-index: 3; opacity: 0; filter: blur(12px); transform: scale(1.04); }
+  .hq-map.show.in { opacity: 1; filter: none; transform: none; transition: opacity .42s, filter .45s, transform .5s cubic-bezier(.2,.8,.2,1); }
   .hq-map iframe { position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; transform-origin: 0 0; pointer-events: none; }
   .hq-back { position: absolute; left: calc(var(--u) * 16); top: calc(var(--u) * 67); width: calc(var(--u) * 40); height: calc(var(--u) * 40); display: flex; align-items: center; justify-content: center; border-radius: 50%; color: #eaf1f2; background: rgba(25,37,42,.92); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), 0 4px 12px rgba(0,0,0,.35); }
   .hq-back svg { width: 55%; height: 55%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
