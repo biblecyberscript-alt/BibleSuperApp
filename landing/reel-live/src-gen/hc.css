@@ -1,5 +1,5 @@
 
-  /* ---------- 04Б · как это работает: карусель экранов (фокус + параллакс) ---------- */
+  /* ---------- 04Б · как это работает: карусель экранов (фокус + параллакс + мини-анимации) ---------- */
   .hcar { position: relative; z-index: 16; padding: 80px 0 0; margin-bottom: 80px; }
   .hcar::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background: radial-gradient(46% 26% at 50% 48%, rgba(184,224,38,.08), transparent 70%), linear-gradient(180deg, rgba(9,14,16,0), rgba(9,14,16,.92) 120px, rgba(9,14,16,.92) calc(100% - 120px), rgba(9,14,16,0)); }
@@ -8,33 +8,63 @@
   .hcar h2 { margin: 0; font: 900 clamp(32px, 3.4vw, 54px)/1.08 var(--f); letter-spacing: -.01em; }
   .hcar h2 em { font-style: normal; color: var(--lime); text-shadow: 0 0 26px rgba(184,224,38,.4); }
   .hcl { margin: 14px 0 0; font: 400 clamp(15px, 1.2vw, 18px)/1.5 var(--f); color: rgba(242,246,248,.6); }
-  .hct { position: relative; height: calc(8 * 78vh + 100vh); }
+  .hct { position: relative; height: calc(8 * 90vh + 100vh); }
   .hcs { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-  .hcstage { position: absolute; inset: 0 0 64px; perspective: 1400px; perspective-origin: 50% 40%; }
+  .hcstage { position: absolute; inset: 0 0 52px; perspective: 1400px; perspective-origin: 50% 40%; }
   .hcc { position: absolute; left: 50%; top: var(--top, 60px); width: var(--cw, 300px); margin-left: calc(var(--cw, 300px) / -2); transform-origin: 50% 40%; will-change: transform, opacity, filter; }
-  .hcp { position: relative; width: var(--pw, 260px); height: var(--ph, 563px); margin: 0 auto; box-sizing: border-box; padding: var(--bz, 8px);
+  .hcp { position: relative; z-index: 3; width: var(--pw, 260px); height: var(--ph, 563px); margin: 0 auto; box-sizing: border-box; padding: var(--bz, 8px);
     border-radius: calc(var(--pw, 260px) * .16); background: linear-gradient(160deg, #56636b, #222b30 45%, #11171a);
     box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), 0 0 0 1px rgba(0,0,0,.6), 0 50px 90px -30px rgba(0,0,0,.85); transition: box-shadow .5s; }
   .hcc.on .hcp { box-shadow: inset 0 0 0 1px rgba(255,255,255,.18), 0 0 0 1px rgba(0,0,0,.6), 0 50px 90px -30px rgba(0,0,0,.85), 0 0 80px -6px rgba(184,224,38,.3); }
-  .hcp .hisl { position: absolute; left: 50%; top: calc(var(--bz, 8px) + var(--pw, 260px) * .035); width: 26%; height: calc(var(--pw, 260px) * .07); transform: translateX(-50%); border-radius: 99px; background: #04070a; z-index: 5; }
-  .hcsc { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: calc(var(--pw, 260px) * .16 - var(--bz, 8px)); background: #0b1114; }
+  .hcp .hisl { position: absolute; left: 50%; top: calc(var(--bz, 8px) + var(--pw, 260px) * .035); width: 26%; height: calc(var(--pw, 260px) * .07); transform: translateX(-50%); border-radius: 99px; background: #04070a; z-index: 9; }
+  .hcsc { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: calc(var(--pw, 260px) * .16 - var(--bz, 8px)); background: #0b1114; transform: translateZ(0); }
   .hci { position: absolute; top: 0; left: -7%; width: 114%; height: 100%; will-change: transform; }
-  .hcimg { position: absolute; inset: 0 6.14%; background: url(img/hw-car.webp) no-repeat; background-size: 400% 200%; }
+  .hcimg { position: absolute; inset: 0 6.14%; overflow: hidden; }
+  .hcimg .hl { position: absolute; inset: 0; z-index: 1; background: url(img/hc/scr.webp) no-repeat; background-size: 600% 500%; transform-origin: 50% 45%; }
+  .hcimg .hl.dead { z-index: 0; }
+  .hmk { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+  .hcst { position: absolute; inset: 0; z-index: 1; overflow: hidden; background: #172126; }
+  .hcsi { position: absolute; left: 0; top: 0; width: 100%; height: 290.284%; background: url(img/hc/strip.webp) no-repeat 0 0 / 100% 100%; will-change: transform; }
+  .hcov { position: absolute; z-index: 5; pointer-events: none; background: no-repeat 0 0 / 100% 100%; }
+  .hcov.hq-top { left: 0; top: 0; width: 100%; height: 13.27%; background-image: url(img/hc/top.webp); }
+  .hcov.hq-nav { left: 9.74%; top: 91.47%; width: 81.03%; height: 6.64%; background-image: url(img/hc/nav.webp); }
+  .hcov.hq-ach { left: 3.08%; top: 77.01%; width: 93.85%; height: 11.61%; background-image: url(img/hc/ach.webp); opacity: 0; transform: translateY(190%); transition: transform .45s cubic-bezier(.2,.85,.25,1), opacity .3s; filter: drop-shadow(0 10px 20px rgba(0,0,0,.5)); }
+  .hcov.hq-ach.in { opacity: 1; transform: none; }
+  .hcov.hq-card { left: 17.95%; top: 49.88%; width: 64.1%; height: 29.62%; background-image: url(img/hc/card.webp); opacity: 0; transform: scale(.86); transition: transform .45s cubic-bezier(.2,.85,.25,1), opacity .3s; }
+  .hcov.hq-card.in { opacity: 1; transform: none; }
+  .hcov.hq-card.nx { transition: none; transform: translateY(6%) scale(.9); }
+  .hcov.hq-card.nx.in { transition: transform .45s cubic-bezier(.2,.85,.25,1), opacity .3s; transform: none; }
+  .hcov.hq-card.in.flyr { transform: translate(135%, 12%) rotate(22deg); opacity: 0; transition: transform .5s cubic-bezier(.5,0,.75,.4), opacity .5s; }
+  .hcov.hq-card.in.flyl { transform: translate(-135%, 12%) rotate(-22deg); opacity: 0; transition: transform .5s cubic-bezier(.5,0,.75,.4), opacity .5s; }
+  /* касание */
+  .htp { position: absolute; z-index: 8; width: 0; height: 0; pointer-events: none; }
+  .htp::before, .htp i { content: ""; position: absolute; left: 0; top: 0; border-radius: 50%; transform: translate(-50%, -50%) scale(0); opacity: 0; }
+  .htp::before { width: 46px; height: 46px; border: 2px solid rgba(255,255,255,.9); box-shadow: 0 0 14px rgba(184,224,38,.7); }
+  .htp i { display: block; width: 24px; height: 24px; background: rgba(255,255,255,.55); }
+  .htp.go::before { animation: hctap .6s ease-out; }
+  .htp.go i { animation: hctapi .5s ease-out; }
+  @keyframes hctap { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.3); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.25); } }
+  @keyframes hctapi { 0% { opacity: 0; transform: translate(-50%, -50%) scale(1.4); } 30% { opacity: 1; transform: translate(-50%, -50%) scale(.9); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(.7); } }
   /* выделения: координаты в долях экрана 390×844 */
   .hcm { position: absolute; box-sizing: border-box; border: 2px solid var(--lime); border-radius: 10px; background: rgba(184,224,38,.08);
-    box-shadow: 0 0 14px rgba(184,224,38,.55), inset 0 0 10px rgba(184,224,38,.18); opacity: .0; transform: scale(1.12); transition: opacity .5s, transform .6s cubic-bezier(.2,.8,.2,1); }
-  .hcm.s { border-width: 1.5px; box-shadow: 0 0 8px rgba(184,224,38,.45); background: rgba(184,224,38,.06); }
-  .hcm.pri { box-shadow: 0 0 0 999px rgba(4,8,10,.36), 0 0 18px rgba(184,224,38,.7), inset 0 0 12px rgba(184,224,38,.2); }
-  .hcc.on .hcm { opacity: 1; transform: none; }
-  .hcc.on .hcm.s { transition-delay: .18s; }
-  .hcc.on .hcm.pri::after { content: ""; position: absolute; inset: -2px; border-radius: inherit; border: 2px solid var(--lime); animation: hcpulse 2.2s ease-out .5s infinite; }
+    box-shadow: 0 0 14px rgba(184,224,38,.55), inset 0 0 10px rgba(184,224,38,.18); opacity: 0; transform: scale(1.1); transition: opacity .4s, transform .5s cubic-bezier(.2,.8,.2,1); }
+  .hcm.s { border-width: 1.5px; box-shadow: 0 0 8px rgba(184,224,38,.45); background: rgba(184,224,38,.07); }
+  .hcm.pri { box-shadow: 0 0 0 999px rgba(4,8,10,.34), 0 0 18px rgba(184,224,38,.7), inset 0 0 12px rgba(184,224,38,.2); }
+  .hmk.in .hcm, .hcc.on .hcsi .hcm { opacity: 1; transform: none; }
+  .hmk.in .hcm.pri::after { content: ""; position: absolute; inset: -2px; border-radius: inherit; border: 2px solid var(--lime); animation: hcpulse 2.2s ease-out .5s infinite; }
   @keyframes hcpulse { 0% { opacity: .9; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.18); } }
+  /* значки будущих форматов вокруг экрана 08 */
+  .hcfly { position: absolute; left: 0; top: 0; width: 100%; height: var(--ph); pointer-events: none; opacity: 0; transition: opacity .5s; }
+  @media (max-width: 899px) { .hcfly { --fx: .6; } .hcf[data-n] { z-index: 6 !important; } }
+  .hcf { position: absolute; translate: calc(var(--px, 0px) * (var(--z) - .45) * 1.6) 0; animation: hcfl 7s ease-in-out infinite alternate; }
+  .hcf b { display: block; width: 100%; height: 100%; border-radius: 26%; background: url(img/hc/ics.webp) no-repeat 0 0 / 1500% 100%; opacity: var(--o); box-shadow: 0 10px 24px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.06); }
+  @keyframes hcfl { 0% { transform: translate(-50%, -50%) translateY(10px) rotate(-7deg); } 100% { transform: translate(-50%, -50%) translateY(-12px) rotate(7deg); } }
   .hccap { position: relative; width: var(--tw, 320px); margin: var(--gap, 22px) auto 0; text-align: center; will-change: transform, opacity; }
   .hccap .hk { display: inline-flex; align-items: center; gap: 10px; font: 600 11.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--acc); }
   .hccap .hk b { font: 800 13px var(--mono); color: var(--lime); letter-spacing: .06em; }
   .hccap h3 { margin: 8px 0 6px; font: 800 clamp(21px, 1.9vw, 28px)/1.15 var(--f); color: #F2F6F8; }
   .hccap p { margin: 0; font: 400 clamp(14.5px, 1.1vw, 16.5px)/1.5 var(--f); color: rgba(242,246,248,.66); }
-  .hcbar { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; }
+  .hcbar { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; }
   .hcnum { font: 700 12px var(--mono); letter-spacing: .1em; color: var(--lime); min-width: 20px; }
   .hcall { color: rgba(242,246,248,.4); }
   .hcseg { display: flex; gap: 6px; }
@@ -42,4 +72,4 @@
   .hcseg i::after { content: ""; position: absolute; inset: 0; background: var(--lime); transform-origin: 0 50%; transform: scaleX(var(--f, 0)); box-shadow: 0 0 8px rgba(184,224,38,.6); }
   .hcseg i.g { margin-left: 10px; }
   .hcend { display: flex; justify-content: center; margin-top: 10px; }
-  @media (prefers-reduced-motion: reduce) { .hcc.on .hcm.pri::after { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .hmk.in .hcm.pri::after, .hcf { animation: none; } }

@@ -1,0 +1,20 @@
+const {chromium}=require('playwright');const fs=require('fs');const OUT='/tmp/car2/';
+(async()=>{const b=await chromium.launch();
+let p=await b.newPage({viewport:{width:390,height:844},deviceScaleFactor:2});
+await p.goto('http://localhost:8765/reel.html?clip=mission');
+await p.waitForFunction(()=>document.documentElement.dataset.reelReady,null,{timeout:20000});await p.waitForTimeout(1500);
+await p.evaluate(()=>{const e=[...document.querySelectorAll('#rscroll [data-act=ent]')].find(x=>x.dataset.id==='place:mt-gerizim'&&x.getBoundingClientRect().top>100);e.click();});
+await p.waitForTimeout(1600);await p.getByText('На карте').first().click({force:true});await p.waitForTimeout(3500);
+await p.mouse.click(357,516);await p.waitForTimeout(2500);await p.screenshot({path:OUT+'mapZ.png'});console.log('mapZ');
+await p.close();
+p=await b.newPage({viewport:{width:390,height:2600},deviceScaleFactor:2});
+await p.goto('http://localhost:8765/reel.html?clip=mission');
+await p.waitForFunction(()=>document.documentElement.dataset.reelReady,null,{timeout:20000});await p.waitForTimeout(2500);
+await p.evaluate(()=>{const s=document.getElementById('rscroll');s.scrollTop=Math.max(0,s.scrollTop-200);});await p.waitForTimeout(800);
+const hid=await p.evaluate(()=>{const out=[];for(const y of [80,2550]){let e=document.elementFromPoint(195,y);let best=null;while(e&&e!==document.body){const q=e.getBoundingClientRect();if(q.height<200&&q.width>=300)best=e;e=e.parentElement;}if(best){best.style.visibility='hidden';out.push(best.className)}}
+ document.querySelectorAll('.glow,.gpill,.shint').forEach(x=>x.style.visibility='hidden');return out});console.log('hid',hid);
+await p.waitForTimeout(300);
+const R=JSON.parse(fs.readFileSync(OUT+'rects.json'));
+R.tall={ent:await p.evaluate(()=>[].concat(...[...document.querySelectorAll('#rscroll [data-act=ent]')].map(e=>[...e.getClientRects()].map(q=>[Math.round(q.x),Math.round(q.y),Math.round(q.width),Math.round(q.height)]))).filter(a=>a[1]>0&&a[1]<2600))};
+await p.screenshot({path:OUT+'tall2.png'});fs.writeFileSync(OUT+'rects.json',JSON.stringify(R));
+await b.close()})();
