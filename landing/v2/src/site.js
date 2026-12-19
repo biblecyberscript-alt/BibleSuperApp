@@ -49,6 +49,34 @@
   // ---- заглушка партнёрского контакта (см. TODO.md) ----
   $$('[data-todo="partner-contact"]').forEach(function (a) { a.addEventListener('click', function () { var n = $('#partner-note'); if (n) n.hidden = false; }); });
 
+  // ---- первый экран: 3D-сцена (масштаб под место, вход окон, наклон за курсором, пауза вне экрана) ----
+  (function () {
+    var st = $('#st'); if (!st) return;
+    var k = $('.st-k', st), ptr = $('.st-ptr', st);
+    function fit() {
+      var DW = innerWidth < 700 ? 600 : 860, DH = innerWidth < 700 ? 900 : 960;
+      // на телефоне окна при повороте выходят за край — берём запас по ширине
+      var s = Math.min(st.clientWidth / (innerWidth < 700 ? 680 : DW), st.clientHeight / DH);
+      k.style.setProperty('--DW', DW + 'px'); k.style.setProperty('--DH', DH + 'px');
+      k.style.setProperty('--k', Math.max(.3, Math.min(1.12, s)).toFixed(4));
+    }
+    fit(); addEventListener('resize', fit);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { st.classList.add('go'); }); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { st.classList.toggle('off', !es[0].isIntersecting); }).observe(st);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(pointer: fine)').matches) return;
+    var tx = 0, ty = 0, cx = 0, cy = 0, run = 0;
+    function loop() {
+      cx += (tx - cx) * .06; cy += (ty - cy) * .06;
+      ptr.style.transform = 'rotateY(' + (cx * 7).toFixed(3) + 'deg) rotateX(' + (-cy * 5).toFixed(3) + 'deg)';
+      run = Math.abs(tx - cx) + Math.abs(ty - cy) > .001 ? requestAnimationFrame(loop) : 0;
+    }
+    addEventListener('pointermove', function (e) {
+      if (st.classList.contains('off')) return;
+      tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1;
+      if (!run) run = requestAnimationFrame(loop);
+    }, { passive: true });
+  })();
+
   // ---- неоновая линия: выходит из телефона, обнимает блок проблем, заканчивается у кнопки в финале ----
   var NS = 'http://www.w3.org/2000/svg', G = $('#guide'), segs = [];
   function el(t, c) { var e = d.createElementNS(NS, t); if (c) e.setAttribute('class', c); return e; }
@@ -111,7 +139,7 @@
   if (window.ResizeObserver) new ResizeObserver(rebuild).observe(d.body);
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(rebuild);
   addEventListener('load', rebuild);
-  build();
+  build(); setTimeout(rebuild, 2200);
 
   // ---- ленивый запуск тяжёлых блоков ----
   window.BSA_START = function () {

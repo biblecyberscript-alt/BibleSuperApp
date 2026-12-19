@@ -44,7 +44,12 @@ img/hc/tbRS.webp
 img/hc/tbSA.webp
 img/hc/tbSS.webp
 img/hc/top.webp
-img/land.webp
+img/hero/h-dino.webp
+img/hero/h-map.webp
+img/hero/h-question.webp
+img/hero/h-reader.webp
+img/hero/h-samaria.webp
+img/hero/h-woman.webp
 img/m-gc0.webp
 img/m-gc2.webp
 img/m-gc3.webp

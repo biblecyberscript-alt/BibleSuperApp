@@ -47,6 +47,8 @@ def main():
     for f in (DIST / 'formats' / 'game').iterdir():
         if f.name != 'assets':
             shutil.rmtree(f) if f.is_dir() else f.unlink()
+    # кадры первого экрана (3D-сцена): снятые из приложения окна — src/img-hero/ → dist/img/hero/
+    shutil.copytree(SRC / 'img-hero', DIST / 'img' / 'hero')
     subprocess.run([sys.executable, str(SRC / 'schemes.py')], check=True)
     sch = json.loads((SRC / 'gen' / 'schemes.json').read_text())
     ico = icons()
