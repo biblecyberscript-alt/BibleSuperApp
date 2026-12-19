@@ -679,124 +679,54 @@
     .partner .cbtn { margin-left: 0; }
     footer { flex-direction: column; gap: 8px; }
   }
-  /* ---------- 03 · проблема → решение ---------- */
+  /* ---------- 03 · было → стало: типографика, проблема зачёркивается, под ней решение ---------- */
   :root { --red: #FF5A5F; }
-  .prob { position: relative; padding: 96px clamp(16px, 3vw, 48px) 90px; }
-  .prob > .prh, .prob > .pcs { position: relative; z-index: 3; }
+  .prob { position: relative; padding: 120px clamp(20px, 4vw, 64px) 140px; }
   .prob::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-    background: radial-gradient(60% 40% at 15% 18%, rgba(255,90,95,.09), transparent 70%), radial-gradient(60% 45% at 85% 88%, rgba(184,224,38,.09), transparent 70%),
-      linear-gradient(180deg, rgba(9,14,16,0) 0, rgba(9,14,16,.9) 110px, rgba(9,14,16,.92) calc(100% - 110px), rgba(9,14,16,0) 100%); }
-  .prob::after { content: ""; position: absolute; left: 0; right: 0; top: 110px; bottom: 110px; z-index: 1; pointer-events: none; opacity: .35;
-    background-image: linear-gradient(rgba(130,151,159,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(130,151,159,.09) 1px, transparent 1px); background-size: 48px 48px;
-    -webkit-mask-image: linear-gradient(180deg, transparent, #000 20%, #000 80%, transparent); mask-image: linear-gradient(180deg, transparent, #000 20%, #000 80%, transparent); }
-  .prh { position: relative; text-align: center; max-width: 1240px; margin: 0 auto 60px; }
-  .prh::before, .mhead::before { content: ""; position: absolute; inset: -40px -60px; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(9,14,16,.92) 55%, rgba(9,14,16,0)); }
+    background: linear-gradient(180deg, rgba(9,14,16,0) 0, rgba(9,14,16,.88) 140px, rgba(9,14,16,.9) calc(100% - 140px), rgba(9,14,16,0) 100%); }
   .mhead { position: relative; z-index: 0; }
-  .prh .tag { margin-bottom: 20px; }
-  .prob h2 { margin: 0; font: 900 clamp(32px, 3.6vw, 56px)/1 var(--f); text-transform: uppercase; letter-spacing: -.01em; }
-  .prob h2 em { font-style: normal; color: var(--lime); text-shadow: 0 0 26px rgba(184,224,38,.4); } .prob h2 em.r { color: #FF5A5F; text-shadow: 0 0 26px rgba(255,90,95,.45); }
-  .prl { margin: 16px auto 0; max-width: 680px; font: 400 clamp(16px, 1.3vw, 19px)/1.5 var(--f); color: rgba(242,246,248,.66); text-wrap: balance; }
-  .prl b { color: var(--lime); font-weight: 700; text-shadow: 0 0 20px rgba(184,224,38,.4); }
-  /* три больших экрана «Было → Стало»; на ПК они наезжают друг на друга при прокрутке */
-  .pscs { position: relative; z-index: 16; max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
-  .pscr { position: relative; border-radius: 30px; overflow: hidden; background: #0e1518; transform-origin: 50% 0;
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,.09), 0 -20px 60px -30px rgba(0,0,0,.9), 0 40px 80px -40px rgba(0,0,0,.9); }
-  @media (min-width: 900px) and (min-height: 820px) { .pscr { position: sticky; top: calc(70px + var(--k) * 18px); } }
-  .psh { display: flex; align-items: center; gap: 16px; padding: 16px 28px; border-bottom: 1px solid rgba(255,255,255,.07); background: rgba(255,255,255,.025);
-    font: 700 13px var(--mono); letter-spacing: .18em; text-transform: uppercase; }
-  .pnum { display: grid; place-items: center; min-width: 40px; height: 28px; padding: 0 8px; border-radius: 8px; color: #0f1a0c; background: var(--lime); box-shadow: 0 0 16px rgba(184,224,38,.45); letter-spacing: .06em; }
-  .pthm { color: var(--ink); } .pcnt { margin-left: auto; color: rgba(130,151,159,.8); font-weight: 500; }
-  .pba { display: grid; grid-template-columns: minmax(0, 1fr) 76px minmax(0, 1fr); }
-  .pside { position: relative; padding: 30px 44px 44px; overflow: hidden; }
-  .pside > * { position: relative; }
-  .pside.was { background: linear-gradient(160deg, rgba(96,26,36,.55), rgba(28,16,20,.45) 65%); }
-  .pside.now { background: linear-gradient(200deg, rgba(64,92,16,.5), rgba(14,24,18,.4) 60%); }
-  .pside.now::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(70% 55% at 60% 0, rgba(184,224,38,.16), transparent 70%); }
-  .pmid { position: relative; background: linear-gradient(90deg, rgba(30,18,22,.5), rgba(18,30,20,.5)); }
-  .pmid::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: linear-gradient(180deg, transparent, rgba(184,224,38,.75) 25%, rgba(184,224,38,.75) 75%, transparent); box-shadow: 0 0 12px rgba(184,224,38,.6); }
-  .pmid .pnd { position: absolute; left: 50%; top: 214px; margin: -27px 0 0 -27px; width: 54px; height: 54px; }
-  .wm { position: absolute !important; right: -24px; bottom: -30px; width: 210px; height: 210px; pointer-events: none; opacity: .04; }
-  .wm svg { width: 100%; height: 100%; fill: none; stroke: #fff; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
-  .now .wm { opacity: .07; } .now .wm svg { stroke: var(--lime); }
-  .plab { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px 9px 14px; border-radius: 999px; font: 800 15px var(--mono); letter-spacing: .24em; text-transform: uppercase; }
-  .plab i { width: 10px; height: 10px; border-radius: 3px; background: currentColor; }
-  .was .plab { color: #FF7A7E; background: rgba(255,90,95,.12); box-shadow: inset 0 0 0 1.5px rgba(255,90,95,.55), 0 0 22px rgba(255,90,95,.18); } .was .plab i { box-shadow: 0 0 10px #FF5A5F; }
-  .now .plab { color: #0f1a0c; background: var(--lime); box-shadow: 0 0 26px rgba(184,224,38,.55); }
-  .pside .psc { height: 250px; margin: 22px 0 26px; }
-  .pside .stg { transform: scale(1.62); }
-  .pq { margin: 0 0 12px; font: 800 clamp(28px, 2.7vw, 40px)/1.1 var(--f); letter-spacing: -.01em; text-wrap: balance; color: #fff; }
-  .now .pq { color: var(--lime2); text-shadow: 0 0 24px rgba(184,224,38,.3); }
-  .pp { margin: 0; max-width: 500px; font-size: 19px; line-height: 1.55; }
-  .was .pp { color: rgba(242,226,228,.7); } .now .pp { color: rgba(242,246,248,.88); }
-  /* мини-сцена */
-  .psc { position: relative; height: 140px; margin: 16px 0 20px; border-radius: 14px; overflow: hidden; display: flex; align-items: center; justify-content: center;
-    background-color: #0a1013; background-image: linear-gradient(rgba(130,151,159,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(130,151,159,.07) 1px, transparent 1px); background-size: 14px 14px; background-position: center; }
-  .psc::before { content: ""; position: absolute; inset: 0; pointer-events: none; }
-  .psc-p { box-shadow: inset 0 0 0 1px rgba(255,90,95,.16); } .psc-p::before { background: radial-gradient(60% 80% at 50% 50%, rgba(255,90,95,.08), transparent 70%); }
-  .psc-s { box-shadow: inset 0 0 0 1px rgba(184,224,38,.28); } .psc-s::before { background: radial-gradient(60% 80% at 50% 50%, rgba(184,224,38,.12), transparent 70%); }
-  .stg { position: relative; width: 260px; height: 128px; flex: none; }
-  .stg .pln { position: absolute; inset: 0; width: 260px; height: 128px; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-  .psc-p .pln { stroke: rgba(255,110,114,.75); stroke-width: 1.6; stroke-dasharray: 3 4; }
-  .psc-s .pln { stroke: var(--lime); stroke-width: 1.8; filter: drop-shadow(0 0 3px rgba(184,224,38,.8)); } .psc-s .pln .dt { fill: #D6FF3A; stroke: none; }
-  .psc-s .pln .ds { stroke-dasharray: 3 4; }
-  .pt { position: absolute; display: grid; place-items: center; border-radius: 28%; transform: rotate(var(--r, 0deg));
-    background: linear-gradient(160deg, #2b393f, #162024); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1), inset 0 1px 0 rgba(255,255,255,.12), 0 8px 16px -4px rgba(0,0,0,.6); }
-  .pt svg { width: 48%; height: 48%; fill: none; stroke: #9CB0B8; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-  .pt.t-g { opacity: .72; filter: saturate(.4); }
-  .pt.t-mid { opacity: .9; } .pt.t-mid svg { stroke: #c3cfd4; }
-  .pt.t-r { background: linear-gradient(160deg, #3a2226, #1f1316); box-shadow: inset 0 0 0 1.5px rgba(255,90,95,.6), 0 0 22px rgba(255,90,95,.3), 0 8px 16px -4px rgba(0,0,0,.6); } .pt.t-r svg { stroke: #FF7A7E; }
-  .pt.t-l { box-shadow: inset 0 0 0 1px rgba(184,224,38,.55), 0 0 14px rgba(184,224,38,.18), 0 8px 16px -4px rgba(0,0,0,.6); } .pt.t-l svg { stroke: #D6FF3A; }
-  .pt.t-hub { background: linear-gradient(160deg, #DDFF4F, #A9D21F); box-shadow: 0 0 0 4px rgba(184,224,38,.16), 0 0 30px rgba(184,224,38,.6); } .pt.t-hub svg { stroke: #0f1a0c; stroke-width: 2.1; }
-  .xx { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: #1d1114; box-shadow: inset 0 0 0 1.3px #FF5A5F, 0 0 8px rgba(255,90,95,.5); }
-  .xx::before, .xx::after { content: ""; position: absolute; left: 3.5px; top: 6.3px; width: 7px; height: 1.4px; background: #FF7A7E; transform: rotate(45deg); }
-  .xx::after { transform: rotate(-45deg); }
-  .slot { position: absolute; border-radius: 16px; border: 1.5px dashed rgba(255,110,114,.55); background: rgba(255,90,95,.04); }
-  .pchip { position: absolute; left: 50%; bottom: 2px; transform: translateX(-50%); padding: 3px 9px; border-radius: 999px; white-space: nowrap;
-    font: 700 9.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #FF7A7E; background: #1d1114; box-shadow: inset 0 0 0 1px rgba(255,90,95,.5); }
-  .row { position: absolute; left: 8px; right: 8px; height: 30px; display: flex; align-items: center; gap: 10px; padding: 0 8px 0 2px; border-radius: 10px; }
-  .row.hot { background: rgba(184,224,38,.08); box-shadow: inset 0 0 0 1px rgba(184,224,38,.4); }
-  .row .pt { position: relative; }
-  .row .br { flex: 1; display: flex; flex-direction: column; gap: 5px; } .row .br b { display: block; height: 4px; border-radius: 2px; background: rgba(242,246,248,.34); } .row .br b + b { background: rgba(242,246,248,.16); }
-  .row .add, .row .ok { display: grid; place-items: center; width: 34px; height: 20px; border-radius: 999px; }
-  .row .add { background: var(--lime); box-shadow: 0 0 12px rgba(184,224,38,.6); } .row .add svg { width: 13px; stroke: #0f1a0c; }
-  .row .ok svg { width: 15px; stroke: var(--lime); }
-  .row svg { fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-  .pg { position: absolute; display: flex; flex-direction: column; gap: 9px; padding: 14px 14px; border-radius: 10px; background: rgba(242,246,248,.05); box-shadow: inset 0 0 0 1px rgba(242,246,248,.1); }
-  .pg > b { display: block; height: 5px; border-radius: 3px; background: rgba(242,246,248,.3); }
-  .pg .psq { width: 74%; height: 8px; overflow: visible; fill: none; stroke: #FF5A5F; stroke-width: 2; stroke-linecap: round; filter: drop-shadow(0 0 4px rgba(255,90,95,.7)); }
-  .pg.lk { box-shadow: inset 0 0 0 1.5px rgba(184,224,38,.55), 0 0 18px rgba(184,224,38,.16); background: rgba(184,224,38,.05); }
-  .pg.lk > b { background: rgba(242,246,248,.4); }
-  .win { position: absolute; width: 58px; padding: 16px 8px 9px; display: flex; flex-direction: column; gap: 6px; border-radius: 9px; background: #121b1d; box-shadow: inset 0 0 0 1px rgba(184,224,38,.5), 0 8px 18px rgba(0,0,0,.5); }
-  .win i { position: absolute; left: 8px; top: 7px; width: 16px; height: 3px; border-radius: 2px; background: var(--lime); }
-  .win b { display: block; height: 3.5px; border-radius: 2px; background: rgba(242,246,248,.3); }
-  /* узел-стрелка */
-  .pnd { display: grid; place-items: center; border-radius: 50%; background: #0d1518;
-    box-shadow: 0 0 0 1.5px rgba(184,224,38,.9), 0 0 0 8px rgba(13,21,24,.92), 0 0 0 9px rgba(184,224,38,.24), 0 0 34px rgba(184,224,38,.45); }
-  .pnd svg { width: 24px; height: 24px; fill: none; stroke: #D6FF3A; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 4px rgba(184,224,38,.8)); }
-  /* появление: сначала «Было», затем стрелка и «Стало» */
-  .prob.rv .pside, .prob.rv .pnd { transition: opacity .7s ease, transform .8s cubic-bezier(.2,.8,.2,1), filter .7s; }
-  .prob.rv .pscr:not(.in) .was { opacity: 0; transform: translateX(-26px); }
-  .prob.rv .pscr:not(.in) .pnd { opacity: 0; transform: scale(.4); }
-  .prob.rv .pscr:not(.in) .now { opacity: 0; transform: translateX(26px); filter: brightness(1.6); }
-  .prob.rv .pscr.in .pnd { transition-delay: .35s; } .prob.rv .pscr.in .now { transition-delay: .5s; }
-  @media (max-width: 1180px) and (min-width: 900px) { .pside { padding: 26px 30px 36px; } .pside .stg { transform: scale(1.36); } .pside .psc { height: 210px; } .pmid .pnd { top: 190px; } .pba { grid-template-columns: minmax(0, 1fr) 60px minmax(0, 1fr); } }
+  .mhead::before { content: ""; position: absolute; inset: -40px -60px; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(9,14,16,.92) 55%, rgba(9,14,16,0)); }
+  .pbody { position: relative; z-index: 16; max-width: 1120px; margin: 0 auto; padding-left: 200px; }
+  .pspine { position: absolute; left: 22px; top: 0; bottom: 0; width: 1px; }
+  .prh { margin: 0 0 150px; }
+  .prh .tag { margin-bottom: 22px; }
+  .prob h2 { margin: 0; font: 900 clamp(44px, 5.2vw, 84px)/.98 var(--f); text-transform: uppercase; letter-spacing: -.012em; color: var(--ink); }
+  .prob h2 em { font-style: normal; color: var(--lime); }
+  .prl { margin: 28px 0 0; max-width: 560px; font: 400 20px/1.5 var(--f); color: rgba(242,246,248,.62); }
+  .pair { position: relative; display: grid; grid-template-columns: 1fr; }
+  .pair + .pair { margin-top: 170px; }
+  .plab { position: absolute; left: -146px; margin: 0; font: 600 18px/1 var(--f); }
+  .pwas, .pnow { position: relative; } .pnow { margin-top: 56px; }
+  .plab.was { top: clamp(8px, 1vw, 15px); color: rgba(242,246,248,.42); }
+  .plab.now { top: clamp(12px, 1.5vw, 23px); color: var(--lime); }
+  .pline { margin: 0; max-width: 860px; font: 600 clamp(26px, 2.6vw, 40px)/1.22 var(--f); letter-spacing: -.005em; color: rgba(242,246,248,.4); }
+  .pline s { text-decoration: none; background: linear-gradient(var(--red), var(--red)) no-repeat 0 56% / 100% 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .psol { margin: 0; max-width: 900px; font: 800 clamp(34px, 3.9vw, 60px)/1.06 var(--f); letter-spacing: -.015em; color: var(--ink); text-wrap: balance; }
+  .psol em { font-style: normal; color: var(--lime); }
+  .pdet { margin: 26px 0 0; max-width: 560px; font: 400 20px/1.55 var(--f); color: rgba(242,246,248,.72); }
+  /* появление: красная черта проходит по проблеме, затем поднимается решение */
+  .prob.rv .pline s { transition: background-size 1s cubic-bezier(.6,0,.2,1) .15s, color .8s; }
+  .prob.rv .pline { transition: color .8s ease .2s; }
+  .prob.rv .pair:not(.in) .pline { color: rgba(242,246,248,.82); }
+  .prob.rv .pair:not(.in) .pline s { background-size: 0 3px; }
+  .prob.rv .psol, .prob.rv .pdet, .prob.rv .plab.now { transition: opacity .8s ease, transform 1s cubic-bezier(.2,.8,.2,1); }
+  .prob.rv .pair.in .psol, .prob.rv .pair.in .plab.now { transition-delay: .9s; } .prob.rv .pair.in .pdet { transition-delay: 1.05s; }
+  .prob.rv .pair:not(.in) .psol, .prob.rv .pair:not(.in) .pdet, .prob.rv .pair:not(.in) .plab.now { opacity: 0; transform: translateY(22px); }
+  @media (prefers-reduced-motion: reduce) { .prob.rv .pair:not(.in) .pline s { background-size: 100% 3px; } .prob.rv .pair:not(.in) .psol, .prob.rv .pair:not(.in) .pdet, .prob.rv .pair:not(.in) .plab.now { opacity: 1; transform: none; } }
+  @media (max-width: 1100px) and (min-width: 900px) { .pbody { padding-left: 160px; } .pspine { left: 14px; } .plab { left: -124px; } }
   @media (max-width: 899px) {
-    .prob { padding: 60px 12px 52px; }
-    .prh { margin-bottom: 30px; padding: 0 6px; }
-    .prob h2 { font-size: 34px; }
-    .prl { font-size: 16px; }
-    .pscs { gap: 28px; }
-    .pscr { border-radius: 24px; }
-    .psh { padding: 13px 16px; font-size: 11.5px; gap: 12px; }
-    .pba { grid-template-columns: 1fr; }
-    .pside { padding: 22px 18px 28px; }
-    .pmid { height: 54px; background: linear-gradient(180deg, rgba(30,18,22,.5), rgba(18,30,20,.5)); }
-    .pmid .pnd { top: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; } .pmid .pnd svg { transform: rotate(90deg); }
-    .pside .psc { height: 180px; margin: 16px 0 20px; }
-    .pside .stg { transform: scale(1.12); }
-    .plab { font-size: 13px; padding: 8px 15px 8px 12px; }
-    .pq { font-size: 27px; } .pp { font-size: 17px; }
-    .wm { width: 160px; height: 160px; }
+    .prob { padding: 72px 20px 96px; }
+    .pbody { padding-left: 26px; }
+    .pspine { left: 0; }
+    .prh { margin-bottom: 84px; }
+    .prob h2 { font-size: 42px; }
+    .prl { font-size: 17px; margin-top: 20px; }
+    .pair + .pair { margin-top: 104px; }
+    .plab { position: static; margin: 0 0 12px; font-size: 15px; }
+    .pnow { margin-top: 36px; }
+    .pline { font-size: 23px; }
+    .psol { margin-top: 0; font-size: 31px; }
+    .pdet { font-size: 17px; margin-top: 18px; }
   }
   /* ---------- неоновая линия-путеводитель по лендингу ---------- */
   .guide { position: absolute; left: 0; top: 0; width: 100%; z-index: 2; pointer-events: none; overflow: visible; }
@@ -1225,65 +1155,33 @@
 </section>
 
 <section class="prob" id="problem" aria-labelledby="prob-h">
-  <div class="prh">
-    <div class="tag"><i></i>03 · Проблема → решение</div>
-    <h2 id="prob-h">Было <em class="r">сложно</em>. Стало <em>просто</em></h2>
-    <p class="prl">Три барьера на&nbsp;пути к&nbsp;изучению Библии с&nbsp;современными инструментами&nbsp;— и&nbsp;как BSA их снимает</p>
-  </div>
-  <div class="pscs">
-    <article class="pscr" style="--k:0">
-      <div class="psh"><span class="pnum">01</span><span class="pthm">Инструменты</span><span class="pcnt">01&nbsp;/&nbsp;03</span></div>
-      <div class="pba">
-        <div class="pside was"><span class="wm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 5 3-3"/><path d="m2 22 3-3"/><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z"/><path d="M7.5 13.5 10 11"/><path d="M10.5 16.5 13 14"/><path d="m12 6 6 6 2.3-2.3a2.4 2.4 0 0 0 0-3.4l-2.6-2.6a2.4 2.4 0 0 0-3.4 0Z"/></svg></span>
-          <span class="plab"><i></i>Было</span>
-          <div class="psc psc-p"><div class="stg"><svg class="pln" viewBox="0 0 260 128"><path d="M52 46 102 70M134 66 172 40M138 82 206 86M72 94 100 86"/></svg><i class="pt t-g" style="left:16px;top:18px;width:38px;height:38px;--r:-12deg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></i><i class="pt t-g" style="left:100px;top:60px;width:38px;height:38px;--r:7deg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg></i><i class="pt t-g" style="left:168px;top:10px;width:38px;height:38px;--r:-6deg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19"/><circle cx="18" cy="16" r="3"/><circle cx="6" cy="19" r="3"/></svg></i><i class="pt t-g" style="left:206px;top:68px;width:38px;height:38px;--r:14deg"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></i><i class="pt t-g" style="left:34px;top:78px;width:38px;height:38px;--r:9deg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg></i><b class="xx" style="left:70px;top:51px"></b><b class="xx" style="left:146px;top:46px"></b><b class="xx" style="left:165px;top:77px"></b><b class="xx" style="left:79px;top:83px"></b></div></div>
-          <h3 class="pq">Инструменты разбросаны</h3>
-          <p class="pp">Полезные ресурсы раскиданы по&nbsp;десяткам сайтов и&nbsp;приложений. Приходится постоянно переключаться между ними.</p>
-        </div>
-        <div class="pmid" aria-hidden="true"><span class="pnd"><svg viewBox="0 0 24 24"><path d="M5 12h13M12.5 6.5 18 12l-5.5 5.5"/></svg></span></div>
-        <div class="pside now"><span class="wm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z"/><path d="m2 22 3-3"/><path d="M7.5 13.5 10 11"/><path d="M10.5 16.5 13 14"/><path d="m18 3-4 4h6l-4 4"/></svg></span>
-          <span class="plab"><i></i>Стало</span>
-          <div class="psc psc-s"><div class="stg"><svg class="pln" viewBox="0 0 260 128"><path d="M52 33H80V52H104M52 97H80V78H104M208 33H180V52H156M208 97H180V78H156"/><g class="dt"><circle cx="80" cy="33" r="2.4"/><circle cx="80" cy="97" r="2.4"/><circle cx="180" cy="33" r="2.4"/><circle cx="180" cy="97" r="2.4"/></g></svg><i class="pt t-l" style="left:18px;top:16px;width:34px;height:34px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></i><i class="pt t-l" style="left:18px;top:80px;width:34px;height:34px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19"/><circle cx="18" cy="16" r="3"/><circle cx="6" cy="19" r="3"/></svg></i><i class="pt t-l" style="left:208px;top:16px;width:34px;height:34px"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></i><i class="pt t-l" style="left:208px;top:80px;width:34px;height:34px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg></i><i class="pt t-hub" style="left:104px;top:38px;width:52px;height:52px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg></i></div></div>
-          <h3 class="pq">Всё в&nbsp;одном месте</h3>
-          <p class="pp">Мини-приложения подключаются прямо к&nbsp;тексту Библии. Вы&nbsp;сами выбираете, какие инструменты использовать и&nbsp;как их сочетать.</p>
-        </div>
-      </div>
+  <div class="pbody">
+    <i class="pspine" aria-hidden="true"></i>
+    <div class="prh">
+      <div class="tag"><i></i>03 · Проблема → решение</div>
+      <h2 id="prob-h">Было сложно.<br>Стало <em>просто</em></h2>
+      <p class="prl">Три вещи, которые мешают изучать Библию с&nbsp;современными инструментами, и&nbsp;что с&nbsp;ними делает BSA.</p>
+    </div>
+    <article class="pair">
+      <div class="pwas"><p class="plab was">Было</p>
+      <p class="pline"><s>Нужные инструменты разбросаны по&nbsp;десяткам сайтов и&nbsp;приложений.</s></p></div>
+      <div class="pnow"><p class="plab now">Стало</p>
+      <h3 class="psol">Всё нужное подключается прямо к&nbsp;<em>тексту главы</em>.</h3>
+      <p class="pdet">Карты, персонажи, иллюстрации и&nbsp;игры открываются рядом с&nbsp;текстом. Вы&nbsp;сами выбираете, какие из&nbsp;них включить и&nbsp;как сочетать.</p></div>
     </article>
-    <article class="pscr" style="--k:1">
-      <div class="psh"><span class="pnum">02</span><span class="pthm">Авторы</span><span class="pcnt">02&nbsp;/&nbsp;03</span></div>
-      <div class="pba">
-        <div class="pside was"><span class="wm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.8 11.2c.8-.9 1.2-2 1.2-3.2a6 6 0 0 0-9.3-5"/><path d="m2 2 20 20"/><path d="M6.3 6.3a4.67 4.67 0 0 0 1.2 5.2c.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></span>
-          <span class="plab"><i></i>Было</span>
-          <div class="psc psc-p"><div class="stg"><div class="slot" style="left:78px;top:14px;width:104px;height:86px"></div><svg class="pln" viewBox="0 0 260 128"><path d="M52 44C62 40 66 42 72 46M208 86C200 92 194 92 188 88"/></svg><i class="pt t-g t-mid" style="left:108px;top:32px;width:44px;height:44px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.8 11.2c.8-.9 1.2-2 1.2-3.2a6 6 0 0 0-9.3-5"/><path d="m2 2 20 20"/><path d="M6.3 6.3a4.67 4.67 0 0 0 1.2 5.2c.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></i><i class="pt t-g" style="left:14px;top:30px;width:34px;height:34px;--r:-10deg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></i><i class="pt t-g" style="left:212px;top:64px;width:34px;height:34px;--r:12deg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 21h8"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></svg></i><span class="pchip">нет площадки</span></div></div>
-          <h3 class="pq">Новым идеям негде жить</h3>
-          <p class="pp">Авторам и&nbsp;разработчикам негде разместить свои материалы так, чтобы их нашли читатели.</p>
-        </div>
-        <div class="pmid" aria-hidden="true"><span class="pnd"><svg viewBox="0 0 24 24"><path d="M5 12h13M12.5 6.5 18 12l-5.5 5.5"/></svg></span></div>
-        <div class="pside now"><span class="wm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"/><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"/><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"/></svg></span>
-          <span class="plab"><i></i>Стало</span>
-          <div class="psc psc-s"><div class="stg"><div class="row hot" style="top:10px"><i class="pt t-l" style="width:26px;height:26px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></i><i class="br"><b style="width:78px"></b><b style="width:104px"></b></i><span class="add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></div><div class="row" style="top:47px"><i class="pt t-l" style="width:26px;height:26px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg></i><i class="br"><b style="width:92px"></b><b style="width:70px"></b></i><span class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></div><div class="row" style="top:84px"><i class="pt t-l" style="width:26px;height:26px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></svg></i><i class="br"><b style="width:70px"></b><b style="width:96px"></b></i><span class="add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></div></div></div>
-          <h3 class="pq">Мастерская сообщества</h3>
-          <p class="pp">Открытый каталог: авторы публикуют инструменты, а&nbsp;пользователи подключают их в&nbsp;один клик.</p>
-        </div>
-      </div>
+    <article class="pair">
+      <div class="pwas"><p class="plab was">Было</p>
+      <p class="pline"><s>Авторам негде показать свои материалы, а&nbsp;читателям&nbsp;— найти&nbsp;их.</s></p></div>
+      <div class="pnow"><p class="plab now">Стало</p>
+      <h3 class="psol">В&nbsp;<em>Мастерской</em> авторы публикуют, а&nbsp;читатели подключают в&nbsp;один клик.</h3>
+      <p class="pdet">Открытый каталог инструментов от&nbsp;сообщества: от&nbsp;стилей иллюстраций до&nbsp;карт и&nbsp;игр.</p></div>
     </article>
-    <article class="pscr" style="--k:2">
-      <div class="psh"><span class="pnum">03</span><span class="pthm">Доверие</span><span class="pcnt">03&nbsp;/&nbsp;03</span></div>
-      <div class="pba">
-        <div class="pside was"><span class="wm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/></svg></span>
-          <span class="plab"><i></i>Было</span>
-          <div class="psc psc-p"><div class="stg"><div class="pg" style="left:36px;top:14px;width:168px"><b style="width:92%"></b><b style="width:78%"></b><svg class="psq" viewBox="0 0 120 8"><path d="M2 4c6-5 10 5 16 0s10 5 16 0 10 5 16 0 10 5 16 0 10 5 16 0 10 5 16 0 8 4 12 0"/></svg><b style="width:86%"></b><b style="width:64%"></b></div><i class="pt t-r" style="left:186px;top:66px;width:42px;height:42px;--r:8deg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/></svg></i></div></div>
-          <h3 class="pq">Недоверие к&nbsp;авторам</h3>
-          <p class="pp">Материалы создают разные люди. Непонятно, можно ли им доверять и&nbsp;не&nbsp;исказят ли они текст Библии.</p>
-        </div>
-        <div class="pmid" aria-hidden="true"><span class="pnd"><svg viewBox="0 0 24 24"><path d="M5 12h13M12.5 6.5 18 12l-5.5 5.5"/></svg></span></div>
-        <div class="pside now"><span class="wm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
-          <span class="plab"><i></i>Стало</span>
-          <div class="psc psc-s"><div class="stg"><div class="pg lk" style="left:18px;top:14px;width:140px"><b style="width:92%"></b><b style="width:80%"></b><b style="width:88%"></b><b style="width:70%"></b><b style="width:84%"></b></div><i class="pt t-hub" style="left:136px;top:2px;width:36px;height:36px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></i><svg class="pln" viewBox="0 0 260 128"><path class="ds" d="M160 70H186"/></svg><div class="win" style="left:188px;top:34px"><i></i><b style="width:80%"></b><b style="width:60%"></b><b style="width:70%"></b></div></div></div>
-          <h3 class="pq">Защита и&nbsp;модерация</h3>
-          <p class="pp">Текст Библии изменить нельзя: материалы открываются в&nbsp;отдельных окнах. В&nbsp;каталог попадают только проверенные разработки.</p>
-        </div>
-      </div>
+    <article class="pair">
+      <div class="pwas"><p class="plab was">Было</p>
+      <p class="pline"><s>Непонятно, можно ли доверять чужим материалам и&nbsp;не&nbsp;исказят ли они текст.</s></p></div>
+      <div class="pnow"><p class="plab now">Стало</p>
+      <h3 class="psol">Текст Библии <em>защищён</em>, а&nbsp;каталог проходит проверку.</h3>
+      <p class="pdet">Изменить текст или вставить что-то между строк нельзя: материалы открываются в&nbsp;отдельных окнах. В&nbsp;общий каталог попадают только проверенные разработки, новинки&nbsp;— в&nbsp;отдельный раздел.</p></div>
     </article>
   </div>
 </section>
@@ -2032,16 +1930,11 @@
         if (!ring || !pt) return;
         var rg = R(ring), P = R(pt), list = [], y0 = rg.b + 10;
         // одна сплошная линия по центру; на ПК у карточек каждого блока расходится на три ветки и снова сходится
-        list.push([[cx, y0], [cx, P.t + 2]]);
-        [].slice.call(document.querySelectorAll('.prob')).forEach(function (sec, k, all) {
-          var prh = sec.querySelector('.prh'), cs = [].slice.call(sec.querySelectorAll('.prc'));
-          if (!prh || cs.length < 3) return;
-          var h = R(prh), c = cs.map(R), nx = all[k + 1] ? R(all[k + 1].querySelector('.prh')).t : P.t;
-          if (Math.abs(c[0].t - c[2].t) >= 40) return;
-          var ys = (h.b + c[0].t) / 2, ym = (Math.max(c[0].b, c[1].b, c[2].b) + nx) / 2;
-          list.push([[cx, ys], [c[0].cx, ys], [c[0].cx, ym], [cx, ym]]);
-          list.push([[cx, ys], [c[2].cx, ys], [c[2].cx, ym], [cx, ym]]);
-        });
+        // в блоке 03 линия уходит влево и становится «хребтом» пар «было → стало», потом возвращается в центр
+        var sp = document.querySelector('#problem .pspine');
+        if (sp && sp.offsetParent) { var S = R(sp), sx = Math.round(S.l) + .5, ya = S.t - 50, yb = S.b + 50;
+          list.push([[cx, y0], [cx, ya], [sx, ya], [sx, yb], [cx, yb], [cx, P.t + 2]]); }
+        else list.push([[cx, y0], [cx, P.t + 2]]);
         list.forEach(function (pts) {
           var dd = d(pts), tr = el('path', 'gt'), gw = el('path', 'gw'), gl = el('path', 'gl'); tr.setAttribute('d', dd); gw.setAttribute('d', dd); gl.setAttribute('d', dd);
           var L = gl.getTotalLength(), pl = 0, seg = [0]; for (var j = 1; j < pts.length; j++) { pl += Math.hypot(pts[j][0] - pts[j - 1][0], pts[j][1] - pts[j - 1][1]); seg.push(pl); }
@@ -2071,21 +1964,12 @@
       if (window.ResizeObserver) new ResizeObserver(rb).observe(document.body);
       setTimeout(build, 400);
     })();
-    // ---- 03 · экраны «Было → Стало»: проявляются при прокрутке, на ПК накрывают друг друга ----
+    // ---- 03 · было → стало: каждая пара проигрывается, когда доходит до середины экрана ----
     (function () {
-      var sec = document.getElementById('problem'); if (!sec) return;
-      var scr = [].slice.call(sec.querySelectorAll('.pscr'));
-      if (window.IntersectionObserver) {
-        sec.classList.add('rv');
-        var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .3 });
-        scr.forEach(function (c) { io.observe(c); });
-      }
-      var mq = matchMedia('(min-width: 900px) and (min-height: 820px)'), rq = 0;
-      function stack() { rq = 0;
-        for (var i = 0; i < scr.length; i++) { var c = scr[i], n = scr[i + 1], p = 0;
-          if (mq.matches && n) { var a = c.getBoundingClientRect(), b = n.getBoundingClientRect(); p = Math.max(0, Math.min(1, (a.bottom - b.top) / a.height)); }
-          c.style.transform = p ? 'scale(' + (1 - p * .05).toFixed(4) + ')' : ''; c.style.filter = p ? 'brightness(' + (1 - p * .55).toFixed(3) + ')' : ''; } }
-      addEventListener('scroll', function () { if (!rq) rq = requestAnimationFrame(stack); }, { passive: true }); addEventListener('resize', stack); stack();
+      var sec = document.getElementById('problem'); if (!sec || !window.IntersectionObserver) return;
+      sec.classList.add('rv');
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -38% 0px' });
+      [].slice.call(sec.querySelectorAll('.pair')).forEach(function (c) { io.observe(c); });
     })();
     // ---- 04 · как это работает: прокрутка ведёт по шагам, кольцо показывает прогресс, в мокапе — сквозной сценарий прототипа ----
     (function () {

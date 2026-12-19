@@ -1,121 +1,51 @@
-  /* ---------- 03 · проблема → решение ---------- */
+  /* ---------- 03 · было → стало: типографика, проблема зачёркивается, под ней решение ---------- */
   :root { --red: #FF5A5F; }
-  .prob { position: relative; padding: 96px clamp(16px, 3vw, 48px) 90px; }
-  .prob > .prh, .prob > .pcs { position: relative; z-index: 3; }
+  .prob { position: relative; padding: 120px clamp(20px, 4vw, 64px) 140px; }
   .prob::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-    background: radial-gradient(60% 40% at 15% 18%, rgba(255,90,95,.09), transparent 70%), radial-gradient(60% 45% at 85% 88%, rgba(184,224,38,.09), transparent 70%),
-      linear-gradient(180deg, rgba(9,14,16,0) 0, rgba(9,14,16,.9) 110px, rgba(9,14,16,.92) calc(100% - 110px), rgba(9,14,16,0) 100%); }
-  .prob::after { content: ""; position: absolute; left: 0; right: 0; top: 110px; bottom: 110px; z-index: 1; pointer-events: none; opacity: .35;
-    background-image: linear-gradient(rgba(130,151,159,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(130,151,159,.09) 1px, transparent 1px); background-size: 48px 48px;
-    -webkit-mask-image: linear-gradient(180deg, transparent, #000 20%, #000 80%, transparent); mask-image: linear-gradient(180deg, transparent, #000 20%, #000 80%, transparent); }
-  .prh { position: relative; text-align: center; max-width: 1240px; margin: 0 auto 60px; }
-  .prh::before, .mhead::before { content: ""; position: absolute; inset: -40px -60px; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(9,14,16,.92) 55%, rgba(9,14,16,0)); }
+    background: linear-gradient(180deg, rgba(9,14,16,0) 0, rgba(9,14,16,.88) 140px, rgba(9,14,16,.9) calc(100% - 140px), rgba(9,14,16,0) 100%); }
   .mhead { position: relative; z-index: 0; }
-  .prh .tag { margin-bottom: 20px; }
-  .prob h2 { margin: 0; font: 900 clamp(32px, 3.6vw, 56px)/1 var(--f); text-transform: uppercase; letter-spacing: -.01em; }
-  .prob h2 em { font-style: normal; color: var(--lime); text-shadow: 0 0 26px rgba(184,224,38,.4); } .prob h2 em.r { color: #FF5A5F; text-shadow: 0 0 26px rgba(255,90,95,.45); }
-  .prl { margin: 16px auto 0; max-width: 680px; font: 400 clamp(16px, 1.3vw, 19px)/1.5 var(--f); color: rgba(242,246,248,.66); text-wrap: balance; }
-  .prl b { color: var(--lime); font-weight: 700; text-shadow: 0 0 20px rgba(184,224,38,.4); }
-  /* три больших экрана «Было → Стало»; на ПК они наезжают друг на друга при прокрутке */
-  .pscs { position: relative; z-index: 16; max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
-  .pscr { position: relative; border-radius: 30px; overflow: hidden; background: #0e1518; transform-origin: 50% 0;
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,.09), 0 -20px 60px -30px rgba(0,0,0,.9), 0 40px 80px -40px rgba(0,0,0,.9); }
-  @media (min-width: 900px) and (min-height: 820px) { .pscr { position: sticky; top: calc(70px + var(--k) * 18px); } }
-  .psh { display: flex; align-items: center; gap: 16px; padding: 16px 28px; border-bottom: 1px solid rgba(255,255,255,.07); background: rgba(255,255,255,.025);
-    font: 700 13px var(--mono); letter-spacing: .18em; text-transform: uppercase; }
-  .pnum { display: grid; place-items: center; min-width: 40px; height: 28px; padding: 0 8px; border-radius: 8px; color: #0f1a0c; background: var(--lime); box-shadow: 0 0 16px rgba(184,224,38,.45); letter-spacing: .06em; }
-  .pthm { color: var(--ink); } .pcnt { margin-left: auto; color: rgba(130,151,159,.8); font-weight: 500; }
-  .pba { display: grid; grid-template-columns: minmax(0, 1fr) 76px minmax(0, 1fr); }
-  .pside { position: relative; padding: 30px 44px 44px; overflow: hidden; }
-  .pside > * { position: relative; }
-  .pside.was { background: linear-gradient(160deg, rgba(96,26,36,.55), rgba(28,16,20,.45) 65%); }
-  .pside.now { background: linear-gradient(200deg, rgba(64,92,16,.5), rgba(14,24,18,.4) 60%); }
-  .pside.now::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(70% 55% at 60% 0, rgba(184,224,38,.16), transparent 70%); }
-  .pmid { position: relative; background: linear-gradient(90deg, rgba(30,18,22,.5), rgba(18,30,20,.5)); }
-  .pmid::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: linear-gradient(180deg, transparent, rgba(184,224,38,.75) 25%, rgba(184,224,38,.75) 75%, transparent); box-shadow: 0 0 12px rgba(184,224,38,.6); }
-  .pmid .pnd { position: absolute; left: 50%; top: 214px; margin: -27px 0 0 -27px; width: 54px; height: 54px; }
-  .wm { position: absolute !important; right: -24px; bottom: -30px; width: 210px; height: 210px; pointer-events: none; opacity: .04; }
-  .wm svg { width: 100%; height: 100%; fill: none; stroke: #fff; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
-  .now .wm { opacity: .07; } .now .wm svg { stroke: var(--lime); }
-  .plab { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px 9px 14px; border-radius: 999px; font: 800 15px var(--mono); letter-spacing: .24em; text-transform: uppercase; }
-  .plab i { width: 10px; height: 10px; border-radius: 3px; background: currentColor; }
-  .was .plab { color: #FF7A7E; background: rgba(255,90,95,.12); box-shadow: inset 0 0 0 1.5px rgba(255,90,95,.55), 0 0 22px rgba(255,90,95,.18); } .was .plab i { box-shadow: 0 0 10px #FF5A5F; }
-  .now .plab { color: #0f1a0c; background: var(--lime); box-shadow: 0 0 26px rgba(184,224,38,.55); }
-  .pside .psc { height: 250px; margin: 22px 0 26px; }
-  .pside .stg { transform: scale(1.62); }
-  .pq { margin: 0 0 12px; font: 800 clamp(28px, 2.7vw, 40px)/1.1 var(--f); letter-spacing: -.01em; text-wrap: balance; color: #fff; }
-  .now .pq { color: var(--lime2); text-shadow: 0 0 24px rgba(184,224,38,.3); }
-  .pp { margin: 0; max-width: 500px; font-size: 19px; line-height: 1.55; }
-  .was .pp { color: rgba(242,226,228,.7); } .now .pp { color: rgba(242,246,248,.88); }
-  /* мини-сцена */
-  .psc { position: relative; height: 140px; margin: 16px 0 20px; border-radius: 14px; overflow: hidden; display: flex; align-items: center; justify-content: center;
-    background-color: #0a1013; background-image: linear-gradient(rgba(130,151,159,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(130,151,159,.07) 1px, transparent 1px); background-size: 14px 14px; background-position: center; }
-  .psc::before { content: ""; position: absolute; inset: 0; pointer-events: none; }
-  .psc-p { box-shadow: inset 0 0 0 1px rgba(255,90,95,.16); } .psc-p::before { background: radial-gradient(60% 80% at 50% 50%, rgba(255,90,95,.08), transparent 70%); }
-  .psc-s { box-shadow: inset 0 0 0 1px rgba(184,224,38,.28); } .psc-s::before { background: radial-gradient(60% 80% at 50% 50%, rgba(184,224,38,.12), transparent 70%); }
-  .stg { position: relative; width: 260px; height: 128px; flex: none; }
-  .stg .pln { position: absolute; inset: 0; width: 260px; height: 128px; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-  .psc-p .pln { stroke: rgba(255,110,114,.75); stroke-width: 1.6; stroke-dasharray: 3 4; }
-  .psc-s .pln { stroke: var(--lime); stroke-width: 1.8; filter: drop-shadow(0 0 3px rgba(184,224,38,.8)); } .psc-s .pln .dt { fill: #D6FF3A; stroke: none; }
-  .psc-s .pln .ds { stroke-dasharray: 3 4; }
-  .pt { position: absolute; display: grid; place-items: center; border-radius: 28%; transform: rotate(var(--r, 0deg));
-    background: linear-gradient(160deg, #2b393f, #162024); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1), inset 0 1px 0 rgba(255,255,255,.12), 0 8px 16px -4px rgba(0,0,0,.6); }
-  .pt svg { width: 48%; height: 48%; fill: none; stroke: #9CB0B8; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-  .pt.t-g { opacity: .72; filter: saturate(.4); }
-  .pt.t-mid { opacity: .9; } .pt.t-mid svg { stroke: #c3cfd4; }
-  .pt.t-r { background: linear-gradient(160deg, #3a2226, #1f1316); box-shadow: inset 0 0 0 1.5px rgba(255,90,95,.6), 0 0 22px rgba(255,90,95,.3), 0 8px 16px -4px rgba(0,0,0,.6); } .pt.t-r svg { stroke: #FF7A7E; }
-  .pt.t-l { box-shadow: inset 0 0 0 1px rgba(184,224,38,.55), 0 0 14px rgba(184,224,38,.18), 0 8px 16px -4px rgba(0,0,0,.6); } .pt.t-l svg { stroke: #D6FF3A; }
-  .pt.t-hub { background: linear-gradient(160deg, #DDFF4F, #A9D21F); box-shadow: 0 0 0 4px rgba(184,224,38,.16), 0 0 30px rgba(184,224,38,.6); } .pt.t-hub svg { stroke: #0f1a0c; stroke-width: 2.1; }
-  .xx { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: #1d1114; box-shadow: inset 0 0 0 1.3px #FF5A5F, 0 0 8px rgba(255,90,95,.5); }
-  .xx::before, .xx::after { content: ""; position: absolute; left: 3.5px; top: 6.3px; width: 7px; height: 1.4px; background: #FF7A7E; transform: rotate(45deg); }
-  .xx::after { transform: rotate(-45deg); }
-  .slot { position: absolute; border-radius: 16px; border: 1.5px dashed rgba(255,110,114,.55); background: rgba(255,90,95,.04); }
-  .pchip { position: absolute; left: 50%; bottom: 2px; transform: translateX(-50%); padding: 3px 9px; border-radius: 999px; white-space: nowrap;
-    font: 700 9.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #FF7A7E; background: #1d1114; box-shadow: inset 0 0 0 1px rgba(255,90,95,.5); }
-  .row { position: absolute; left: 8px; right: 8px; height: 30px; display: flex; align-items: center; gap: 10px; padding: 0 8px 0 2px; border-radius: 10px; }
-  .row.hot { background: rgba(184,224,38,.08); box-shadow: inset 0 0 0 1px rgba(184,224,38,.4); }
-  .row .pt { position: relative; }
-  .row .br { flex: 1; display: flex; flex-direction: column; gap: 5px; } .row .br b { display: block; height: 4px; border-radius: 2px; background: rgba(242,246,248,.34); } .row .br b + b { background: rgba(242,246,248,.16); }
-  .row .add, .row .ok { display: grid; place-items: center; width: 34px; height: 20px; border-radius: 999px; }
-  .row .add { background: var(--lime); box-shadow: 0 0 12px rgba(184,224,38,.6); } .row .add svg { width: 13px; stroke: #0f1a0c; }
-  .row .ok svg { width: 15px; stroke: var(--lime); }
-  .row svg { fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-  .pg { position: absolute; display: flex; flex-direction: column; gap: 9px; padding: 14px 14px; border-radius: 10px; background: rgba(242,246,248,.05); box-shadow: inset 0 0 0 1px rgba(242,246,248,.1); }
-  .pg > b { display: block; height: 5px; border-radius: 3px; background: rgba(242,246,248,.3); }
-  .pg .psq { width: 74%; height: 8px; overflow: visible; fill: none; stroke: #FF5A5F; stroke-width: 2; stroke-linecap: round; filter: drop-shadow(0 0 4px rgba(255,90,95,.7)); }
-  .pg.lk { box-shadow: inset 0 0 0 1.5px rgba(184,224,38,.55), 0 0 18px rgba(184,224,38,.16); background: rgba(184,224,38,.05); }
-  .pg.lk > b { background: rgba(242,246,248,.4); }
-  .win { position: absolute; width: 58px; padding: 16px 8px 9px; display: flex; flex-direction: column; gap: 6px; border-radius: 9px; background: #121b1d; box-shadow: inset 0 0 0 1px rgba(184,224,38,.5), 0 8px 18px rgba(0,0,0,.5); }
-  .win i { position: absolute; left: 8px; top: 7px; width: 16px; height: 3px; border-radius: 2px; background: var(--lime); }
-  .win b { display: block; height: 3.5px; border-radius: 2px; background: rgba(242,246,248,.3); }
-  /* узел-стрелка */
-  .pnd { display: grid; place-items: center; border-radius: 50%; background: #0d1518;
-    box-shadow: 0 0 0 1.5px rgba(184,224,38,.9), 0 0 0 8px rgba(13,21,24,.92), 0 0 0 9px rgba(184,224,38,.24), 0 0 34px rgba(184,224,38,.45); }
-  .pnd svg { width: 24px; height: 24px; fill: none; stroke: #D6FF3A; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 4px rgba(184,224,38,.8)); }
-  /* появление: сначала «Было», затем стрелка и «Стало» */
-  .prob.rv .pside, .prob.rv .pnd { transition: opacity .7s ease, transform .8s cubic-bezier(.2,.8,.2,1), filter .7s; }
-  .prob.rv .pscr:not(.in) .was { opacity: 0; transform: translateX(-26px); }
-  .prob.rv .pscr:not(.in) .pnd { opacity: 0; transform: scale(.4); }
-  .prob.rv .pscr:not(.in) .now { opacity: 0; transform: translateX(26px); filter: brightness(1.6); }
-  .prob.rv .pscr.in .pnd { transition-delay: .35s; } .prob.rv .pscr.in .now { transition-delay: .5s; }
-  @media (max-width: 1180px) and (min-width: 900px) { .pside { padding: 26px 30px 36px; } .pside .stg { transform: scale(1.36); } .pside .psc { height: 210px; } .pmid .pnd { top: 190px; } .pba { grid-template-columns: minmax(0, 1fr) 60px minmax(0, 1fr); } }
+  .mhead::before { content: ""; position: absolute; inset: -40px -60px; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(9,14,16,.92) 55%, rgba(9,14,16,0)); }
+  .pbody { position: relative; z-index: 16; max-width: 1120px; margin: 0 auto; padding-left: 200px; }
+  .pspine { position: absolute; left: 22px; top: 0; bottom: 0; width: 1px; }
+  .prh { margin: 0 0 150px; }
+  .prh .tag { margin-bottom: 22px; }
+  .prob h2 { margin: 0; font: 900 clamp(44px, 5.2vw, 84px)/.98 var(--f); text-transform: uppercase; letter-spacing: -.012em; color: var(--ink); }
+  .prob h2 em { font-style: normal; color: var(--lime); }
+  .prl { margin: 28px 0 0; max-width: 560px; font: 400 20px/1.5 var(--f); color: rgba(242,246,248,.62); }
+  .pair { position: relative; display: grid; grid-template-columns: 1fr; }
+  .pair + .pair { margin-top: 170px; }
+  .plab { position: absolute; left: -146px; margin: 0; font: 600 18px/1 var(--f); }
+  .pwas, .pnow { position: relative; } .pnow { margin-top: 56px; }
+  .plab.was { top: clamp(8px, 1vw, 15px); color: rgba(242,246,248,.42); }
+  .plab.now { top: clamp(12px, 1.5vw, 23px); color: var(--lime); }
+  .pline { margin: 0; max-width: 860px; font: 600 clamp(26px, 2.6vw, 40px)/1.22 var(--f); letter-spacing: -.005em; color: rgba(242,246,248,.4); }
+  .pline s { text-decoration: none; background: linear-gradient(var(--red), var(--red)) no-repeat 0 56% / 100% 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .psol { margin: 0; max-width: 900px; font: 800 clamp(34px, 3.9vw, 60px)/1.06 var(--f); letter-spacing: -.015em; color: var(--ink); text-wrap: balance; }
+  .psol em { font-style: normal; color: var(--lime); }
+  .pdet { margin: 26px 0 0; max-width: 560px; font: 400 20px/1.55 var(--f); color: rgba(242,246,248,.72); }
+  /* появление: красная черта проходит по проблеме, затем поднимается решение */
+  .prob.rv .pline s { transition: background-size 1s cubic-bezier(.6,0,.2,1) .15s, color .8s; }
+  .prob.rv .pline { transition: color .8s ease .2s; }
+  .prob.rv .pair:not(.in) .pline { color: rgba(242,246,248,.82); }
+  .prob.rv .pair:not(.in) .pline s { background-size: 0 3px; }
+  .prob.rv .psol, .prob.rv .pdet, .prob.rv .plab.now { transition: opacity .8s ease, transform 1s cubic-bezier(.2,.8,.2,1); }
+  .prob.rv .pair.in .psol, .prob.rv .pair.in .plab.now { transition-delay: .9s; } .prob.rv .pair.in .pdet { transition-delay: 1.05s; }
+  .prob.rv .pair:not(.in) .psol, .prob.rv .pair:not(.in) .pdet, .prob.rv .pair:not(.in) .plab.now { opacity: 0; transform: translateY(22px); }
+  @media (prefers-reduced-motion: reduce) { .prob.rv .pair:not(.in) .pline s { background-size: 100% 3px; } .prob.rv .pair:not(.in) .psol, .prob.rv .pair:not(.in) .pdet, .prob.rv .pair:not(.in) .plab.now { opacity: 1; transform: none; } }
+  @media (max-width: 1100px) and (min-width: 900px) { .pbody { padding-left: 160px; } .pspine { left: 14px; } .plab { left: -124px; } }
   @media (max-width: 899px) {
-    .prob { padding: 60px 12px 52px; }
-    .prh { margin-bottom: 30px; padding: 0 6px; }
-    .prob h2 { font-size: 34px; }
-    .prl { font-size: 16px; }
-    .pscs { gap: 28px; }
-    .pscr { border-radius: 24px; }
-    .psh { padding: 13px 16px; font-size: 11.5px; gap: 12px; }
-    .pba { grid-template-columns: 1fr; }
-    .pside { padding: 22px 18px 28px; }
-    .pmid { height: 54px; background: linear-gradient(180deg, rgba(30,18,22,.5), rgba(18,30,20,.5)); }
-    .pmid .pnd { top: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; } .pmid .pnd svg { transform: rotate(90deg); }
-    .pside .psc { height: 180px; margin: 16px 0 20px; }
-    .pside .stg { transform: scale(1.12); }
-    .plab { font-size: 13px; padding: 8px 15px 8px 12px; }
-    .pq { font-size: 27px; } .pp { font-size: 17px; }
-    .wm { width: 160px; height: 160px; }
+    .prob { padding: 72px 20px 96px; }
+    .pbody { padding-left: 26px; }
+    .pspine { left: 0; }
+    .prh { margin-bottom: 84px; }
+    .prob h2 { font-size: 42px; }
+    .prl { font-size: 17px; margin-top: 20px; }
+    .pair + .pair { margin-top: 104px; }
+    .plab { position: static; margin: 0 0 12px; font-size: 15px; }
+    .pnow { margin-top: 36px; }
+    .pline { font-size: 23px; }
+    .psol { margin-top: 0; font-size: 31px; }
+    .pdet { font-size: 17px; margin-top: 18px; }
   }
   /* ---------- неоновая линия-путеводитель по лендингу ---------- */
   .guide { position: absolute; left: 0; top: 0; width: 100%; z-index: 2; pointer-events: none; overflow: visible; }
