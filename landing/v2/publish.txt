@@ -22,6 +22,8 @@ assets/thumbs/game.webp
 assets/thumbs/ill.webp
 assets/thumbs/map-cover.webp
 assets/thumbs/map.svg
+fonts/unbounded-cyr.woff2
+fonts/unbounded-lat.woff2
 formats/game/assets/ag_fabius.webp
 formats/game/assets/jonah.webp
 img/hc/cardR1.webp
