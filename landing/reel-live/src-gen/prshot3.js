@@ -11,7 +11,7 @@ const { chromium } = require('playwright');
     await p.waitForTimeout(2200);
     for (let k = 0, y = top - 40; y < top + H; y += h, k++) { await p.evaluate(v => scrollTo(0, v), y); await p.waitForTimeout(500); await p.screenshot({ path: `/tmp/shots/pt-${n}${k}.jpg`, quality: 75 }); }
     // момент анимации: третья пара в процессе
-    if (n === 'd') { await p.evaluate(() => { const c = document.querySelectorAll('#problem .pair')[1]; c.classList.remove('in'); c.scrollIntoView({block:'center'}); void c.offsetWidth; c.classList.add('in'); }); await p.waitForTimeout(700); await p.screenshot({ path: '/tmp/shots/pt-anim.jpg', quality: 75 }); }
+    if (n === 'd') { await p.evaluate(() => { const c = document.querySelectorAll('#problem .pch')[1]; c.classList.remove('in'); c.scrollIntoView({block:'center'}); void c.offsetWidth; c.classList.add('in'); }); await p.waitForTimeout(700); await p.screenshot({ path: '/tmp/shots/pt-anim.jpg', quality: 75 }); }
   }
   await b.close();
 })();

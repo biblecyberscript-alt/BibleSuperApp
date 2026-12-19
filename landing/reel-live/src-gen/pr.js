@@ -58,6 +58,6 @@
     (function () {
       var sec = document.getElementById('problem'); if (!sec || !window.IntersectionObserver) return;
       sec.classList.add('rv');
-      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -38% 0px' });
-      [].slice.call(sec.querySelectorAll('.pair')).forEach(function (c) { io.observe(c); });
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -30% 0px' });
+      [].slice.call(sec.querySelectorAll('.pch')).forEach(function (c) { io.observe(c); });
     })();
