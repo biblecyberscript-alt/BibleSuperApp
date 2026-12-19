@@ -96,77 +96,114 @@
   .it .in { transform-style: preserve-3d; transform: translate(-50%, -50%); }
   .js .st .in { opacity: 0; transform: translate(-50%, -50%) translateZ(-560px) scale(.9); }
   .js .st.go .in { opacity: 1; transform: translate(-50%, -50%); transition: transform 1.7s var(--ease) var(--d, 0s), opacity .9s ease var(--d, 0s); }
-  .bob { animation: bob var(--bt, 6s) cubic-bezier(.37,0,.63,1) var(--bd, 0s) infinite alternate; }
-  @keyframes bob { from { transform: translateY(calc(var(--ba, 9px) * -1)); } to { transform: translateY(var(--ba, 9px)); } }
+  .bob { position: relative; transform-style: preserve-3d; animation: bob var(--bt, 6s) cubic-bezier(.37,0,.63,1) var(--bd, 0s) infinite alternate; }
+  @keyframes bob { from { transform: translateY(calc(var(--ba, 8px) * -1)); } to { transform: translateY(var(--ba, 8px)); } }
   .st img { display: block; width: 100%; height: auto; }
-  .win { border-radius: 16px; box-shadow: 0 0 0 1px rgba(255,255,255,.07), 0 34px 60px -22px rgba(0,0,0,.75), 0 12px 24px -12px rgba(0,0,0,.5); }
-  .win.lt { box-shadow: 0 34px 60px -22px rgba(0,0,0,.7), 0 12px 24px -12px rgba(0,0,0,.45); }
-  .sh { position: relative; }
-  .sh::after { content: ""; position: absolute; inset: 0; border-radius: 16px; pointer-events: none;
-    background: linear-gradient(112deg, rgba(255,255,255,0) 36%, rgba(255,255,255,.09) 46%, rgba(255,255,255,0) 58%); background-size: 300% 100%;
+
+  /* окно с толщиной: лицевая сторона — снимок из приложения, за ней два слоя «торца», под ними тень */
+  .pane { position: relative; transform-style: preserve-3d; border-radius: var(--rr, 14px); --edge: #33434a; --back: #0b1114; }
+  .pane::before, .pane::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  .pane::before { background: var(--edge); transform: translateZ(-2.5px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+  .pane::after { background: var(--back); transform: translateZ(-5px); box-shadow: 0 36px 56px -22px rgba(0,0,0,.8), 0 12px 22px -12px rgba(0,0,0,.55); }
+  .pane > img { position: relative; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+  .pane::before, .pane > img { backface-visibility: hidden; }
+  .gl { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; transform: translateZ(.5px);
+    background: linear-gradient(112deg, rgba(255,255,255,0) 34%, rgba(255,255,255,.1) 45%, rgba(255,255,255,.02) 52%, rgba(255,255,255,0) 60%),
+      linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,0) 18%);
+    background-size: 300% 100%, 100% 100%; box-shadow: inset 0 1px 0 rgba(255,255,255,.16);
     animation: glare 7s cubic-bezier(.37,0,.63,1) -3.5s infinite alternate; }
-  .gc { filter: drop-shadow(0 26px 26px rgba(0,0,0,.5)); }
-  .ic { --w: 58px; }
-  .ic i { display: block; width: 58px; height: 58px; border-radius: 16px; background: #1d2a2f url(img/hc/ics.webp) no-repeat;
-    background-size: 994.3px auto; background-position: calc((var(--i) * 96px + 6px) * -.6905) -4.14px;
-    box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 20px 30px -14px rgba(0,0,0,.7); }
-  .far .bob { filter: blur(1.6px) brightness(.68) saturate(.85); }
-  .mid .bob { filter: blur(.6px) brightness(.84); }
-  /* телефон с толщиной: несколько слоёв корпуса позади экрана */
+  .t-quest .pane { --edge: #aeb9be; --back: #59666c; }
+  .pane.card { --rr: 7.5%; --edge: #5a221d; --back: #1e0b09; }
+  .t-cube .pane { --rr: 12px; }
+  .masc { position: absolute; width: 44% !important; right: 5%; bottom: calc(100% - 26px); transform: translateZ(-1.2px); }
+
+  /* иконки форматов: плитки из приложения (img/hc/ics.webp), тоже с толщиной */
+  .ic { --w: 50px; }
+  .ic .pane { --rr: 14px; --edge: #2d3c42; }
+  .ict { position: relative; display: block; width: 50px; height: 50px; border-radius: inherit; background: #1d2a2f url(img/hc/ics.webp) no-repeat;
+    background-size: 857.1px auto; background-position: calc((var(--i) * 96px + 6px) * -.5952) -3.57px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+  .far .pane > img, .far .ict { filter: blur(1.5px) brightness(.68) saturate(.85); }
+  .mid .pane > img, .mid .ict { filter: blur(.5px) brightness(.85); }
+
+  /* телефон: титановая рамка, чёрная окантовка экрана, корпус толщиной ~30px из слоёв, боковые кнопки */
   .hp { position: relative; width: 310px; height: 671px; transform-style: preserve-3d; }
-  .hp-e { position: absolute; inset: 0; border-radius: 50px; background: linear-gradient(90deg, #3e4a50, #11181b 20%, #11181b 80%, #3e4a50); transform: translateZ(calc(var(--e) * -1.7px)); }
-  .hp-e:last-of-type { box-shadow: 0 70px 90px -40px rgba(0,0,0,.9); }
-  .hp-f { position: absolute; inset: 0; padding: 9px; border-radius: 50px; background: linear-gradient(150deg, #66727a, #283236 34%, #151b1e 70%, #47525a);
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,.16), inset 0 0 0 3px rgba(0,0,0,.5); }
-  .hp-s { position: relative; height: 100%; overflow: hidden; border-radius: 41px; background: #0b1114; }
+  .hp-e { position: absolute; inset: 0; border-radius: 52px; transform: translateZ(calc(var(--e) * -2.2px));
+    background: linear-gradient(90deg, #c9cdd0, #7b8287 6%, #3a4045 14%, #2a2f33 50%, #3a4045 86%, #7b8287 94%, #c9cdd0); }
+  .hp-e[style*="--e:7"] { background: linear-gradient(90deg, #eef0f1, #9aa1a6 6%, #3a4045 14%, #2a2f33 50%, #3a4045 86%, #9aa1a6 94%, #eef0f1); }
+  .hp-e[style*="--e:14"] { background: #22272b; box-shadow: 0 80px 90px -40px rgba(0,0,0,.9), 0 30px 40px -24px rgba(0,0,0,.7); }
+  .hp-b { position: absolute; width: 6px; border-radius: 3px; transform: translateZ(-15px);
+    background: linear-gradient(90deg, #5c6368, #d5d9db 45%, #7d8489); }
+  .hp-act { left: -3.5px; top: 116px; height: 28px; }
+  .hp-vu { left: -3.5px; top: 168px; height: 52px; }
+  .hp-vd { left: -3.5px; top: 232px; height: 52px; }
+  .hp-pw { right: -3.5px; top: 196px; height: 82px; }
+  .hp-f { position: absolute; inset: 0; padding: 8px; border-radius: 52px; border: 3.5px solid transparent;
+    background: linear-gradient(#030506, #030506) padding-box,
+      linear-gradient(140deg, #f2f4f5 0%, #9ba2a7 16%, #5d6469 32%, #d9dddf 50%, #6a7176 68%, #a9b0b4 84%, #eef0f1 100%) border-box;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.06), 0 0 0 .5px rgba(0,0,0,.6); }
+  .hp-s { position: relative; height: 100%; overflow: hidden; border-radius: 40px; background: #0b1114; box-shadow: inset 0 0 0 1px rgba(255,255,255,.05); }
   .hp-s img { height: 100%; object-fit: cover; }
-  .hp-g { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(112deg, rgba(255,255,255,0) 38%, rgba(255,255,255,.14) 47%, rgba(255,255,255,.04) 55%, rgba(255,255,255,0) 63%);
-    background-size: 280% 100%; animation: glare 7s cubic-bezier(.37,0,.63,1) -3.5s infinite alternate; }
-  @keyframes glare { from { background-position: 100% 0; } to { background-position: 0 0; } }
-  .hp-isl { position: absolute; left: 50%; top: 20px; width: 92px; height: 27px; translate: -50% 0; border-radius: 99px; background: #04070a; }
-  /* раскладка: x, y — центр окна от центра телефона; z — глубина */
-  .t-dino { --x: -300px; --y: -150px; --z: -210px; --w: 168px; }
-  .t-arist { --x: -125px; --y: -392px; --z: -95px; --w: 118px; --r: -9deg; }
-  .t-map { --x: 288px; --y: -178px; --z: -165px; --w: 200px; }
-  .t-samaria { --x: -262px; --y: 52px; --z: 110px; --w: 232px; }
-  .t-quest { --x: -196px; --y: 286px; --z: 180px; --w: 264px; }
-  .t-mascot { --x: -96px; --y: 178px; --z: 150px; --w: 118px; }
-  .t-woman { --x: 272px; --y: 48px; --z: 135px; --w: 250px; }
-  .t-elder { --x: 226px; --y: 292px; --z: 230px; --w: 140px; --r: 7deg; }
+  .hp-g { position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(112deg, rgba(255,255,255,0) 38%, rgba(255,255,255,.15) 47%, rgba(255,255,255,.04) 55%, rgba(255,255,255,0) 63%),
+      radial-gradient(120% 60% at 0% 0%, rgba(255,255,255,.08), rgba(255,255,255,0) 60%);
+    background-size: 280% 100%, 100% 100%; animation: glare 7s cubic-bezier(.37,0,.63,1) -3.5s infinite alternate; }
+  @keyframes glare { from { background-position: 100% 0, 0 0; } to { background-position: 0 0, 0 0; } }
+  .hp-isl { position: absolute; left: 50%; top: 22px; width: 90px; height: 26px; translate: -50% 0; border-radius: 99px; background: #000;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.04); }
+  .hp-isl::after { content: ""; position: absolute; right: 14px; top: 8px; width: 10px; height: 10px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #2b3a55, #0a0e16 60%); }
+
+  /* раскладка: x, y — центр окна от центра телефона; z — глубина (плюс — ближе к зрителю) */
   .t-phone { --w: 310px; }
-  .i-a { --x: -402px; --y: -18px; --z: -255px; }
-  .i-c { --x: 190px; --y: -410px; --z: -240px; }
-  .i-f { --x: -400px; --y: 205px; --z: -130px; }
-  .i-h { --x: 405px; --y: 185px; --z: -60px; }
-  .i-b { --x: -180px; --y: -300px; --z: 210px; }
-  .i-d { --x: 420px; --y: -10px; --z: 40px; }
-  .i-e { --x: 120px; --y: 432px; --z: 250px; }
-  .i-g { --x: -345px; --y: 415px; --z: 90px; }
-  .st.off .st-rig, .st.off .st-tilt, .st.off .bob, .st.off .sh::after, .st.off .hp-g, .st.off .st-floor { animation-play-state: paused; }
+  .t-prophet { --x: -150px; --y: -394px; --z: -90px; --w: 172px; --r: -4deg; }
+  .t-links { --x: -332px; --y: -282px; --z: -150px; --w: 186px; }
+  .t-cube { --x: -352px; --y: -40px; --z: -230px; --w: 138px; }
+  .t-chron { --x: 300px; --y: -300px; --z: -175px; --w: 182px; }
+  .t-map { --x: 330px; --y: -58px; --z: -40px; --w: 150px; }
+  .t-samaria { --x: -262px; --y: 74px; --z: 110px; --w: 186px; }
+  .t-mark { --x: -392px; --y: 238px; --z: 40px; --w: 108px; --r: -8deg; }
+  .t-quest { --x: -205px; --y: 312px; --z: 180px; --w: 214px; }
+  .t-jesus { --x: 268px; --y: 122px; --z: 150px; --w: 212px; }
+  .t-formats { --x: 205px; --y: 342px; --z: 230px; --w: 178px; --r: 3deg; }
+  .i0 { --x: -178px; --y: -262px; --z: 205px; }
+  .i1 { --x: 150px; --y: -432px; --z: -130px; }
+  .i3 { --x: -446px; --y: -146px; --z: -260px; }
+  .i4 { --x: 448px; --y: -196px; --z: -60px; }
+  .i5 { --x: -40px; --y: -458px; --z: -220px; }
+  .i10 { --x: -456px; --y: 96px; --z: -170px; }
+  .i11 { --x: -470px; --y: 336px; --z: -230px; }
+  .i6 { --x: 166px; --y: -336px; --z: 170px; }
+  .i8 { --x: 50px; --y: 446px; --z: 250px; }
+  .i9 { --x: 372px; --y: 470px; --z: -40px; }
+  .i13 { --x: -310px; --y: 452px; --z: 90px; }
+  .i14 { --x: 448px; --y: 222px; --z: 20px; }
+  .st.off .st-rig, .st.off .st-tilt, .st.off .bob, .st.off .gl, .st.off .hp-g, .st.off .st-floor { animation-play-state: paused; }
   @media (max-width: 1179px) {
     .hero-in { grid-template-columns: 1fr; gap: 8px; }
     .hero-fig { margin: 0 calc(-1 * var(--pad)); min-height: min(95vw, 820px); }
     .st { inset: 0; }
   }
   @media (max-width: 699px) {
-    .hero-fig { min-height: 138vw; }
-    .t-dino { --x: -188px; --y: -205px; --w: 120px; }
-    .t-map { --x: 190px; --y: -212px; --w: 140px; }
-    .t-samaria { --x: -188px; --y: 62px; --w: 172px; }
-    .t-quest { --x: -118px; --y: 284px; --w: 226px; }
-    .t-mascot { --x: -36px; --y: 186px; --w: 100px; }
-    .t-woman { --x: 190px; --y: 66px; --w: 180px; }
-    .t-elder { --x: 164px; --y: 292px; --w: 114px; }
-    .i-a { --x: -246px; --y: -60px; }
-    .i-h { --x: 250px; --y: 190px; }
-    .i-e { --x: 40px; --y: 400px; }
-    .i-c { --x: 110px; --y: -415px; }
-    .t-arist, .i-b, .i-d, .i-g, .i-f { display: none; }
+    .hero-fig { min-height: 140vw; }
+    .t-links { --x: -186px; --y: -334px; --w: 150px; }
+    .t-chron { --x: 192px; --y: -330px; --w: 150px; }
+    .t-cube { --x: -220px; --y: -92px; --w: 104px; }
+    .t-map { --x: 218px; --y: -98px; --w: 116px; }
+    .t-samaria { --x: -186px; --y: 80px; --w: 160px; }
+    .t-jesus { --x: 186px; --y: 112px; --w: 172px; }
+    .t-quest { --x: -126px; --y: 306px; --w: 190px; }
+    .t-formats { --x: 160px; --y: 334px; --w: 150px; }
+    .t-mark { --x: -250px; --y: 214px; --w: 84px; }
+    .i3 { --x: -262px; --y: -214px; }
+    .i4 { --x: 266px; --y: -206px; }
+    .i8 { --x: 30px; --y: 446px; }
+    .i14 { --x: 266px; --y: 228px; }
+    .t-prophet, .i0, .i1, .i5, .i6, .i9, .i10, .i11, .i13 { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     .st-rig { animation: none; transform: rotateY(-14deg); }
     .st-tilt { animation: none; transform: rotateX(5deg); }
-    .bob, .hp-g, .sh::after, .hero-bg .beam, .st-floor { animation: none !important; }
+    .bob, .hp-g, .gl, .hero-bg .beam, .st-floor { animation: none !important; }
     .js .st .in { opacity: 1; transform: translate(-50%, -50%); transition: none; }
   }
 
