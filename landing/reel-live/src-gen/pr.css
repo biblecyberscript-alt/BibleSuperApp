@@ -13,39 +13,40 @@
   .mhead { position: relative; z-index: 0; }
   .prh .tag { margin-bottom: 20px; }
   .prob h2 { margin: 0; font: 900 clamp(32px, 3.6vw, 56px)/1 var(--f); text-transform: uppercase; letter-spacing: -.01em; }
-  .prob h2 em { font-style: normal; color: #FF5A5F; text-shadow: 0 0 26px rgba(255,90,95,.45); }
+  .prob h2 em { font-style: normal; color: var(--lime); text-shadow: 0 0 26px rgba(184,224,38,.4); } .prob h2 em.r { color: #FF5A5F; text-shadow: 0 0 26px rgba(255,90,95,.45); }
   .prl { margin: 16px auto 0; max-width: 680px; font: 400 clamp(16px, 1.3vw, 19px)/1.5 var(--f); color: rgba(242,246,248,.66); text-wrap: balance; }
   .prl b { color: var(--lime); font-weight: 700; text-shadow: 0 0 20px rgba(184,224,38,.4); }
-  .prob > .pcs { z-index: 16; }
-  /* три колонки; в каждой: проблема → узел → решение (строки выровнены между колонками) */
-  .pcs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto auto; column-gap: 24px; max-width: 1200px; margin: 0 auto; }
-  .prc { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; position: relative; }
-  .pz { position: relative; padding: 22px 24px 28px; border-radius: 22px; overflow: hidden; text-align: left;
-    -webkit-backdrop-filter: blur(16px) saturate(130%); backdrop-filter: blur(16px) saturate(130%); }
-  .pz > * { position: relative; }
-  /* HUD-уголки */
-  .pz::after { content: ""; position: absolute; inset: 9px; pointer-events: none; opacity: .9; --c: rgba(255,255,255,.3);
-    background: linear-gradient(var(--c), var(--c)) 0 0 / 14px 1.5px, linear-gradient(var(--c), var(--c)) 0 0 / 1.5px 14px,
-      linear-gradient(var(--c), var(--c)) 100% 0 / 14px 1.5px, linear-gradient(var(--c), var(--c)) 100% 0 / 1.5px 14px,
-      linear-gradient(var(--c), var(--c)) 0 100% / 14px 1.5px, linear-gradient(var(--c), var(--c)) 0 100% / 1.5px 14px,
-      linear-gradient(var(--c), var(--c)) 100% 100% / 14px 1.5px, linear-gradient(var(--c), var(--c)) 100% 100% / 1.5px 14px; background-repeat: no-repeat; }
-  .pz-p { background: linear-gradient(180deg, rgba(36,22,26,.86), rgba(17,21,24,.9)); box-shadow: inset 0 0 0 1px rgba(255,90,95,.2), inset 0 1px 0 rgba(255,140,140,.12), 0 30px 60px -36px rgba(0,0,0,.8); }
-  .pz-p::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1.5px; background: linear-gradient(90deg, transparent, rgba(255,90,95,.8), transparent); }
-  .pz-p::after { --c: rgba(255,110,114,.55); }
-  .pz-s { background: linear-gradient(180deg, rgba(36,52,24,.9), rgba(16,24,22,.92) 60%); box-shadow: inset 0 0 0 1px rgba(184,224,38,.45), inset 0 1px 0 rgba(214,255,58,.3), 0 0 46px -12px rgba(184,224,38,.4), 0 30px 60px -36px rgba(0,0,0,.8); }
-  .pz-s::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 160px; pointer-events: none; background: radial-gradient(70% 100% at 50% 0, rgba(184,224,38,.2), transparent 70%); }
-  .pz-s::after { --c: rgba(214,255,58,.85); }
-  /* водяной знак — крупная иконка в углу */
-  .wm { position: absolute !important; right: -14px; bottom: -18px; width: 124px; height: 124px; pointer-events: none; opacity: .035; }
-  .wm svg { width: 100%; height: 100%; fill: none; stroke: #fff; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
-  .pz-s .wm { opacity: .06; } .pz-s .wm svg { stroke: var(--lime); }
-  .pk { display: flex; align-items: center; justify-content: space-between; font: 700 12.5px var(--mono); letter-spacing: .18em; text-transform: uppercase; }
-  .pk span { display: inline-flex; align-items: center; gap: 9px; } .pk span::before { content: ""; width: 9px; height: 9px; border-radius: 2px; background: currentColor; box-shadow: 0 0 10px currentColor; }
-  .pk b { font-weight: 500; opacity: .55; }
-  .pz-p .pk { color: #FF7A7E; } .pz-s .pk { color: var(--lime); }
-  .pq, .prc h4.sh { margin: 0 0 10px; font: 800 26px/1.15 var(--f); letter-spacing: -.005em; color: #fff; text-wrap: balance; }
-  .pp, .sp { margin: 0; font-size: 17.5px; line-height: 1.5; }
-  .pp { color: rgba(242,226,228,.68); } .sp { color: rgba(242,246,248,.84); }
+  /* три больших экрана «Было → Стало»; на ПК они наезжают друг на друга при прокрутке */
+  .pscs { position: relative; z-index: 16; max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+  .pscr { position: relative; border-radius: 30px; overflow: hidden; background: #0e1518; transform-origin: 50% 0;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.09), 0 -20px 60px -30px rgba(0,0,0,.9), 0 40px 80px -40px rgba(0,0,0,.9); }
+  @media (min-width: 900px) and (min-height: 820px) { .pscr { position: sticky; top: calc(70px + var(--k) * 18px); } }
+  .psh { display: flex; align-items: center; gap: 16px; padding: 16px 28px; border-bottom: 1px solid rgba(255,255,255,.07); background: rgba(255,255,255,.025);
+    font: 700 13px var(--mono); letter-spacing: .18em; text-transform: uppercase; }
+  .pnum { display: grid; place-items: center; min-width: 40px; height: 28px; padding: 0 8px; border-radius: 8px; color: #0f1a0c; background: var(--lime); box-shadow: 0 0 16px rgba(184,224,38,.45); letter-spacing: .06em; }
+  .pthm { color: var(--ink); } .pcnt { margin-left: auto; color: rgba(130,151,159,.8); font-weight: 500; }
+  .pba { display: grid; grid-template-columns: minmax(0, 1fr) 76px minmax(0, 1fr); }
+  .pside { position: relative; padding: 30px 44px 44px; overflow: hidden; }
+  .pside > * { position: relative; }
+  .pside.was { background: linear-gradient(160deg, rgba(96,26,36,.55), rgba(28,16,20,.45) 65%); }
+  .pside.now { background: linear-gradient(200deg, rgba(64,92,16,.5), rgba(14,24,18,.4) 60%); }
+  .pside.now::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(70% 55% at 60% 0, rgba(184,224,38,.16), transparent 70%); }
+  .pmid { position: relative; background: linear-gradient(90deg, rgba(30,18,22,.5), rgba(18,30,20,.5)); }
+  .pmid::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: linear-gradient(180deg, transparent, rgba(184,224,38,.75) 25%, rgba(184,224,38,.75) 75%, transparent); box-shadow: 0 0 12px rgba(184,224,38,.6); }
+  .pmid .pnd { position: absolute; left: 50%; top: 214px; margin: -27px 0 0 -27px; width: 54px; height: 54px; }
+  .wm { position: absolute !important; right: -24px; bottom: -30px; width: 210px; height: 210px; pointer-events: none; opacity: .04; }
+  .wm svg { width: 100%; height: 100%; fill: none; stroke: #fff; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+  .now .wm { opacity: .07; } .now .wm svg { stroke: var(--lime); }
+  .plab { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px 9px 14px; border-radius: 999px; font: 800 15px var(--mono); letter-spacing: .24em; text-transform: uppercase; }
+  .plab i { width: 10px; height: 10px; border-radius: 3px; background: currentColor; }
+  .was .plab { color: #FF7A7E; background: rgba(255,90,95,.12); box-shadow: inset 0 0 0 1.5px rgba(255,90,95,.55), 0 0 22px rgba(255,90,95,.18); } .was .plab i { box-shadow: 0 0 10px #FF5A5F; }
+  .now .plab { color: #0f1a0c; background: var(--lime); box-shadow: 0 0 26px rgba(184,224,38,.55); }
+  .pside .psc { height: 250px; margin: 22px 0 26px; }
+  .pside .stg { transform: scale(1.62); }
+  .pq { margin: 0 0 12px; font: 800 clamp(28px, 2.7vw, 40px)/1.1 var(--f); letter-spacing: -.01em; text-wrap: balance; color: #fff; }
+  .now .pq { color: var(--lime2); text-shadow: 0 0 24px rgba(184,224,38,.3); }
+  .pp { margin: 0; max-width: 500px; font-size: 19px; line-height: 1.55; }
+  .was .pp { color: rgba(242,226,228,.7); } .now .pp { color: rgba(242,246,248,.88); }
   /* мини-сцена */
   .psc { position: relative; height: 140px; margin: 16px 0 20px; border-radius: 14px; overflow: hidden; display: flex; align-items: center; justify-content: center;
     background-color: #0a1013; background-image: linear-gradient(rgba(130,151,159,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(130,151,159,.07) 1px, transparent 1px); background-size: 14px 14px; background-position: center; }
@@ -87,29 +88,34 @@
   .win { position: absolute; width: 58px; padding: 16px 8px 9px; display: flex; flex-direction: column; gap: 6px; border-radius: 9px; background: #121b1d; box-shadow: inset 0 0 0 1px rgba(184,224,38,.5), 0 8px 18px rgba(0,0,0,.5); }
   .win i { position: absolute; left: 8px; top: 7px; width: 16px; height: 3px; border-radius: 2px; background: var(--lime); }
   .win b { display: block; height: 3.5px; border-radius: 2px; background: rgba(242,246,248,.3); }
-  /* узел-переход между проблемой и решением; неоновая линия-путеводитель проходит прямо через него */
-  .pa { position: relative; height: 76px; display: grid; place-items: center; }
-  .pa::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: linear-gradient(180deg, rgba(255,90,95,.55), rgba(184,224,38,.7)); }
-  .pnd { position: relative; width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; background: #0d1518;
-    box-shadow: 0 0 0 1.5px rgba(184,224,38,.85), 0 0 0 7px rgba(13,21,24,.9), 0 0 0 8px rgba(184,224,38,.22), 0 0 30px rgba(184,224,38,.4); }
-  .pnd svg { width: 22px; height: 22px; fill: none; stroke: #D6FF3A; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 4px rgba(184,224,38,.8)); }
-  /* появление при прокрутке */
-  .prob.rv .pz, .prob.rv .pnd { transition: opacity .6s ease, transform .7s cubic-bezier(.2,.8,.2,1), filter .6s; }
-  .prob.rv .prc:not(.in) .pz-p { opacity: 0; transform: translateY(18px); }
-  .prob.rv .prc:not(.in) .pnd { opacity: 0; transform: scale(.5); }
-  .prob.rv .prc:not(.in) .pz-s { opacity: 0; transform: translateY(18px); filter: brightness(1.6); }
-  .prob.rv .prc.in .pnd { transition-delay: .3s; } .prob.rv .prc.in .pz-s { transition-delay: .45s; }
-  @media (max-width: 1140px) and (min-width: 900px) { .pcs { column-gap: 14px; } .pz { padding: 20px 18px 24px; } .pq, .prc h4.sh { font-size: 22px; } .pp, .sp { font-size: 16px; } .stg { transform: scale(.88); } .psc { height: 124px; } }
+  /* узел-стрелка */
+  .pnd { display: grid; place-items: center; border-radius: 50%; background: #0d1518;
+    box-shadow: 0 0 0 1.5px rgba(184,224,38,.9), 0 0 0 8px rgba(13,21,24,.92), 0 0 0 9px rgba(184,224,38,.24), 0 0 34px rgba(184,224,38,.45); }
+  .pnd svg { width: 24px; height: 24px; fill: none; stroke: #D6FF3A; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 4px rgba(184,224,38,.8)); }
+  /* появление: сначала «Было», затем стрелка и «Стало» */
+  .prob.rv .pside, .prob.rv .pnd { transition: opacity .7s ease, transform .8s cubic-bezier(.2,.8,.2,1), filter .7s; }
+  .prob.rv .pscr:not(.in) .was { opacity: 0; transform: translateX(-26px); }
+  .prob.rv .pscr:not(.in) .pnd { opacity: 0; transform: scale(.4); }
+  .prob.rv .pscr:not(.in) .now { opacity: 0; transform: translateX(26px); filter: brightness(1.6); }
+  .prob.rv .pscr.in .pnd { transition-delay: .35s; } .prob.rv .pscr.in .now { transition-delay: .5s; }
+  @media (max-width: 1180px) and (min-width: 900px) { .pside { padding: 26px 30px 36px; } .pside .stg { transform: scale(1.36); } .pside .psc { height: 210px; } .pmid .pnd { top: 190px; } .pba { grid-template-columns: minmax(0, 1fr) 60px minmax(0, 1fr); } }
   @media (max-width: 899px) {
-    .prob { padding: 60px 14px 52px; }
+    .prob { padding: 60px 12px 52px; }
     .prh { margin-bottom: 30px; padding: 0 6px; }
     .prob h2 { font-size: 34px; }
     .prl { font-size: 16px; }
-    .pcs { grid-template-columns: 1fr; grid-template-rows: none; row-gap: 34px; }
-    .prc { display: flex; flex-direction: column; }
-    .pz { padding: 20px 18px 24px; }
-    .pa { height: 60px; }
-    .pq, .prc h4.sh { font-size: 23px; } .pp, .sp { font-size: 16.5px; }
+    .pscs { gap: 28px; }
+    .pscr { border-radius: 24px; }
+    .psh { padding: 13px 16px; font-size: 11.5px; gap: 12px; }
+    .pba { grid-template-columns: 1fr; }
+    .pside { padding: 22px 18px 28px; }
+    .pmid { height: 54px; background: linear-gradient(180deg, rgba(30,18,22,.5), rgba(18,30,20,.5)); }
+    .pmid .pnd { top: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; } .pmid .pnd svg { transform: rotate(90deg); }
+    .pside .psc { height: 180px; margin: 16px 0 20px; }
+    .pside .stg { transform: scale(1.12); }
+    .plab { font-size: 13px; padding: 8px 15px 8px 12px; }
+    .pq { font-size: 27px; } .pp { font-size: 17px; }
+    .wm { width: 160px; height: 160px; }
   }
   /* ---------- неоновая линия-путеводитель по лендингу ---------- */
   .guide { position: absolute; left: 0; top: 0; width: 100%; z-index: 2; pointer-events: none; overflow: visible; }

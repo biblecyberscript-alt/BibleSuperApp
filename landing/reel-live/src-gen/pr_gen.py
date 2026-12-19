@@ -41,37 +41,41 @@ s3 = scene('s', pl(18, 14, 140, '', [92, 80, 88, 70, 84]).replace('class="pg"', 
     + '<svg class="pln" viewBox="0 0 260 128"><path class="ds" d="M160 70H186"/></svg>'
     + '<div class="win" style="left:188px;top:34px"><i></i><b style="width:80%"></b><b style="width:60%"></b><b style="width:70%"></b></div>')
 
-AR = '<div class="pa" aria-hidden="true"><span class="pnd"><svg viewBox="0 0 24 24"><path d="M12 5v13M6.5 12.5 12 18l5.5-5.5"/></svg></span></div>'
-def card(n, pq, pp, psc, sh, sp, ssc, wp, ws):
-    return '''    <article class="prc">
-      <div class="pz pz-p"><span class="wm">%s</span>
-        <div class="pk"><span>Проблема</span><b>%s</b></div>
-        %s
-        <h3 class="pq">%s</h3>
-        <p class="pp">%s</p>
-      </div>
-      %s
-      <div class="pz pz-s"><span class="wm">%s</span>
-        <div class="pk"><span>Решение</span><b>%s</b></div>
-        %s
-        <h4 class="sh">%s</h4>
-        <p class="sp">%s</p>
+# ---------- три больших экрана «Было → Стало» ----------
+ARR = '<svg viewBox="0 0 24 24"><path d="M5 12h13M12.5 6.5 18 12l-5.5 5.5"/></svg>'
+def screen(n, theme, pq, pp, psc, sh, sp, ssc, wp, ws):
+    return '''    <article class="pscr" style="--k:%s">
+      <div class="psh"><span class="pnum">%s</span><span class="pthm">%s</span><span class="pcnt">%s&nbsp;/&nbsp;03</span></div>
+      <div class="pba">
+        <div class="pside was"><span class="wm">%s</span>
+          <span class="plab"><i></i>Было</span>
+          %s
+          <h3 class="pq">%s</h3>
+          <p class="pp">%s</p>
+        </div>
+        <div class="pmid" aria-hidden="true"><span class="pnd">%s</span></div>
+        <div class="pside now"><span class="wm">%s</span>
+          <span class="plab"><i></i>Стало</span>
+          %s
+          <h3 class="pq">%s</h3>
+          <p class="pp">%s</p>
+        </div>
       </div>
     </article>
-''' % (ic(wp), n, psc, pq, pp, AR, ic(ws), n, ssc, sh, sp)
+''' % (int(n)-1, n, theme, n, ic(wp), psc, pq, pp, ARR, ic(ws), ssc, sh, sp)
 
 html = '''<section class="prob" id="problem" aria-labelledby="prob-h">
   <div class="prh">
     <div class="tag"><i></i>03 · Проблема → решение</div>
-    <h2 id="prob-h">Почему это всё ещё <em>сложно</em></h2>
-    <p class="prl">Три барьера на&nbsp;пути к&nbsp;изучению Библии с&nbsp;современными инструментами&nbsp;— и&nbsp;как BSA их <b>снимает</b></p>
+    <h2 id="prob-h">Было <em class="r">сложно</em>. Стало <em>просто</em></h2>
+    <p class="prl">Три барьера на&nbsp;пути к&nbsp;изучению Библии с&nbsp;современными инструментами&nbsp;— и&nbsp;как BSA их снимает</p>
   </div>
-  <div class="pcs">
-''' + card('01', 'Инструменты разбросаны', 'Полезные ресурсы раскиданы по&nbsp;десяткам сайтов и&nbsp;приложений. Переключаться между ними неудобно.', p1,
+  <div class="pscs">
+''' + screen('01', 'Инструменты', 'Инструменты разбросаны', 'Полезные ресурсы раскиданы по&nbsp;десяткам сайтов и&nbsp;приложений. Приходится постоянно переключаться между ними.', p1,
            'Всё в&nbsp;одном месте', 'Мини-приложения подключаются прямо к&nbsp;тексту Библии. Вы&nbsp;сами выбираете, какие инструменты использовать и&nbsp;как их сочетать.', s1, 'unplug', 'plug-zap') \
-    + card('02', 'Новым идеям негде жить', 'Авторам и&nbsp;разработчикам негде разместить свои материалы так, чтобы их нашли читатели.', p2,
+    + screen('02', 'Авторы', 'Новым идеям негде жить', 'Авторам и&nbsp;разработчикам негде разместить свои материалы так, чтобы их нашли читатели.', p2,
            'Мастерская сообщества', 'Открытый каталог: авторы публикуют инструменты, а&nbsp;пользователи подключают их в&nbsp;один клик.', s2, 'lightbulb-off', 'store') \
-    + card('03', 'Недоверие к&nbsp;авторам', 'Материалы создают разные люди. Непонятно, можно ли им доверять и&nbsp;не&nbsp;исказят ли они текст Библии.', p3,
+    + screen('03', 'Доверие', 'Недоверие к&nbsp;авторам', 'Материалы создают разные люди. Непонятно, можно ли им доверять и&nbsp;не&nbsp;исказят ли они текст Библии.', p3,
            'Защита и&nbsp;модерация', 'Текст Библии изменить нельзя: материалы открываются в&nbsp;отдельных окнах. В&nbsp;каталог попадают только проверенные разработки.', s3, 'shield-question-mark', 'shield-check') \
     + '''  </div>
 </section>

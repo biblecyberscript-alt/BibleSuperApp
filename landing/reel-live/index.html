@@ -694,39 +694,40 @@
   .mhead { position: relative; z-index: 0; }
   .prh .tag { margin-bottom: 20px; }
   .prob h2 { margin: 0; font: 900 clamp(32px, 3.6vw, 56px)/1 var(--f); text-transform: uppercase; letter-spacing: -.01em; }
-  .prob h2 em { font-style: normal; color: #FF5A5F; text-shadow: 0 0 26px rgba(255,90,95,.45); }
+  .prob h2 em { font-style: normal; color: var(--lime); text-shadow: 0 0 26px rgba(184,224,38,.4); } .prob h2 em.r { color: #FF5A5F; text-shadow: 0 0 26px rgba(255,90,95,.45); }
   .prl { margin: 16px auto 0; max-width: 680px; font: 400 clamp(16px, 1.3vw, 19px)/1.5 var(--f); color: rgba(242,246,248,.66); text-wrap: balance; }
   .prl b { color: var(--lime); font-weight: 700; text-shadow: 0 0 20px rgba(184,224,38,.4); }
-  .prob > .pcs { z-index: 16; }
-  /* три колонки; в каждой: проблема → узел → решение (строки выровнены между колонками) */
-  .pcs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto auto; column-gap: 24px; max-width: 1200px; margin: 0 auto; }
-  .prc { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; position: relative; }
-  .pz { position: relative; padding: 22px 24px 28px; border-radius: 22px; overflow: hidden; text-align: left;
-    -webkit-backdrop-filter: blur(16px) saturate(130%); backdrop-filter: blur(16px) saturate(130%); }
-  .pz > * { position: relative; }
-  /* HUD-уголки */
-  .pz::after { content: ""; position: absolute; inset: 9px; pointer-events: none; opacity: .9; --c: rgba(255,255,255,.3);
-    background: linear-gradient(var(--c), var(--c)) 0 0 / 14px 1.5px, linear-gradient(var(--c), var(--c)) 0 0 / 1.5px 14px,
-      linear-gradient(var(--c), var(--c)) 100% 0 / 14px 1.5px, linear-gradient(var(--c), var(--c)) 100% 0 / 1.5px 14px,
-      linear-gradient(var(--c), var(--c)) 0 100% / 14px 1.5px, linear-gradient(var(--c), var(--c)) 0 100% / 1.5px 14px,
-      linear-gradient(var(--c), var(--c)) 100% 100% / 14px 1.5px, linear-gradient(var(--c), var(--c)) 100% 100% / 1.5px 14px; background-repeat: no-repeat; }
-  .pz-p { background: linear-gradient(180deg, rgba(36,22,26,.86), rgba(17,21,24,.9)); box-shadow: inset 0 0 0 1px rgba(255,90,95,.2), inset 0 1px 0 rgba(255,140,140,.12), 0 30px 60px -36px rgba(0,0,0,.8); }
-  .pz-p::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1.5px; background: linear-gradient(90deg, transparent, rgba(255,90,95,.8), transparent); }
-  .pz-p::after { --c: rgba(255,110,114,.55); }
-  .pz-s { background: linear-gradient(180deg, rgba(36,52,24,.9), rgba(16,24,22,.92) 60%); box-shadow: inset 0 0 0 1px rgba(184,224,38,.45), inset 0 1px 0 rgba(214,255,58,.3), 0 0 46px -12px rgba(184,224,38,.4), 0 30px 60px -36px rgba(0,0,0,.8); }
-  .pz-s::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 160px; pointer-events: none; background: radial-gradient(70% 100% at 50% 0, rgba(184,224,38,.2), transparent 70%); }
-  .pz-s::after { --c: rgba(214,255,58,.85); }
-  /* водяной знак — крупная иконка в углу */
-  .wm { position: absolute !important; right: -14px; bottom: -18px; width: 124px; height: 124px; pointer-events: none; opacity: .035; }
-  .wm svg { width: 100%; height: 100%; fill: none; stroke: #fff; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
-  .pz-s .wm { opacity: .06; } .pz-s .wm svg { stroke: var(--lime); }
-  .pk { display: flex; align-items: center; justify-content: space-between; font: 700 12.5px var(--mono); letter-spacing: .18em; text-transform: uppercase; }
-  .pk span { display: inline-flex; align-items: center; gap: 9px; } .pk span::before { content: ""; width: 9px; height: 9px; border-radius: 2px; background: currentColor; box-shadow: 0 0 10px currentColor; }
-  .pk b { font-weight: 500; opacity: .55; }
-  .pz-p .pk { color: #FF7A7E; } .pz-s .pk { color: var(--lime); }
-  .pq, .prc h4.sh { margin: 0 0 10px; font: 800 26px/1.15 var(--f); letter-spacing: -.005em; color: #fff; text-wrap: balance; }
-  .pp, .sp { margin: 0; font-size: 17.5px; line-height: 1.5; }
-  .pp { color: rgba(242,226,228,.68); } .sp { color: rgba(242,246,248,.84); }
+  /* три больших экрана «Было → Стало»; на ПК они наезжают друг на друга при прокрутке */
+  .pscs { position: relative; z-index: 16; max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+  .pscr { position: relative; border-radius: 30px; overflow: hidden; background: #0e1518; transform-origin: 50% 0;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.09), 0 -20px 60px -30px rgba(0,0,0,.9), 0 40px 80px -40px rgba(0,0,0,.9); }
+  @media (min-width: 900px) and (min-height: 820px) { .pscr { position: sticky; top: calc(70px + var(--k) * 18px); } }
+  .psh { display: flex; align-items: center; gap: 16px; padding: 16px 28px; border-bottom: 1px solid rgba(255,255,255,.07); background: rgba(255,255,255,.025);
+    font: 700 13px var(--mono); letter-spacing: .18em; text-transform: uppercase; }
+  .pnum { display: grid; place-items: center; min-width: 40px; height: 28px; padding: 0 8px; border-radius: 8px; color: #0f1a0c; background: var(--lime); box-shadow: 0 0 16px rgba(184,224,38,.45); letter-spacing: .06em; }
+  .pthm { color: var(--ink); } .pcnt { margin-left: auto; color: rgba(130,151,159,.8); font-weight: 500; }
+  .pba { display: grid; grid-template-columns: minmax(0, 1fr) 76px minmax(0, 1fr); }
+  .pside { position: relative; padding: 30px 44px 44px; overflow: hidden; }
+  .pside > * { position: relative; }
+  .pside.was { background: linear-gradient(160deg, rgba(96,26,36,.55), rgba(28,16,20,.45) 65%); }
+  .pside.now { background: linear-gradient(200deg, rgba(64,92,16,.5), rgba(14,24,18,.4) 60%); }
+  .pside.now::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(70% 55% at 60% 0, rgba(184,224,38,.16), transparent 70%); }
+  .pmid { position: relative; background: linear-gradient(90deg, rgba(30,18,22,.5), rgba(18,30,20,.5)); }
+  .pmid::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: linear-gradient(180deg, transparent, rgba(184,224,38,.75) 25%, rgba(184,224,38,.75) 75%, transparent); box-shadow: 0 0 12px rgba(184,224,38,.6); }
+  .pmid .pnd { position: absolute; left: 50%; top: 214px; margin: -27px 0 0 -27px; width: 54px; height: 54px; }
+  .wm { position: absolute !important; right: -24px; bottom: -30px; width: 210px; height: 210px; pointer-events: none; opacity: .04; }
+  .wm svg { width: 100%; height: 100%; fill: none; stroke: #fff; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+  .now .wm { opacity: .07; } .now .wm svg { stroke: var(--lime); }
+  .plab { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px 9px 14px; border-radius: 999px; font: 800 15px var(--mono); letter-spacing: .24em; text-transform: uppercase; }
+  .plab i { width: 10px; height: 10px; border-radius: 3px; background: currentColor; }
+  .was .plab { color: #FF7A7E; background: rgba(255,90,95,.12); box-shadow: inset 0 0 0 1.5px rgba(255,90,95,.55), 0 0 22px rgba(255,90,95,.18); } .was .plab i { box-shadow: 0 0 10px #FF5A5F; }
+  .now .plab { color: #0f1a0c; background: var(--lime); box-shadow: 0 0 26px rgba(184,224,38,.55); }
+  .pside .psc { height: 250px; margin: 22px 0 26px; }
+  .pside .stg { transform: scale(1.62); }
+  .pq { margin: 0 0 12px; font: 800 clamp(28px, 2.7vw, 40px)/1.1 var(--f); letter-spacing: -.01em; text-wrap: balance; color: #fff; }
+  .now .pq { color: var(--lime2); text-shadow: 0 0 24px rgba(184,224,38,.3); }
+  .pp { margin: 0; max-width: 500px; font-size: 19px; line-height: 1.55; }
+  .was .pp { color: rgba(242,226,228,.7); } .now .pp { color: rgba(242,246,248,.88); }
   /* мини-сцена */
   .psc { position: relative; height: 140px; margin: 16px 0 20px; border-radius: 14px; overflow: hidden; display: flex; align-items: center; justify-content: center;
     background-color: #0a1013; background-image: linear-gradient(rgba(130,151,159,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(130,151,159,.07) 1px, transparent 1px); background-size: 14px 14px; background-position: center; }
@@ -768,29 +769,34 @@
   .win { position: absolute; width: 58px; padding: 16px 8px 9px; display: flex; flex-direction: column; gap: 6px; border-radius: 9px; background: #121b1d; box-shadow: inset 0 0 0 1px rgba(184,224,38,.5), 0 8px 18px rgba(0,0,0,.5); }
   .win i { position: absolute; left: 8px; top: 7px; width: 16px; height: 3px; border-radius: 2px; background: var(--lime); }
   .win b { display: block; height: 3.5px; border-radius: 2px; background: rgba(242,246,248,.3); }
-  /* узел-переход между проблемой и решением; неоновая линия-путеводитель проходит прямо через него */
-  .pa { position: relative; height: 76px; display: grid; place-items: center; }
-  .pa::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: linear-gradient(180deg, rgba(255,90,95,.55), rgba(184,224,38,.7)); }
-  .pnd { position: relative; width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; background: #0d1518;
-    box-shadow: 0 0 0 1.5px rgba(184,224,38,.85), 0 0 0 7px rgba(13,21,24,.9), 0 0 0 8px rgba(184,224,38,.22), 0 0 30px rgba(184,224,38,.4); }
-  .pnd svg { width: 22px; height: 22px; fill: none; stroke: #D6FF3A; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 4px rgba(184,224,38,.8)); }
-  /* появление при прокрутке */
-  .prob.rv .pz, .prob.rv .pnd { transition: opacity .6s ease, transform .7s cubic-bezier(.2,.8,.2,1), filter .6s; }
-  .prob.rv .prc:not(.in) .pz-p { opacity: 0; transform: translateY(18px); }
-  .prob.rv .prc:not(.in) .pnd { opacity: 0; transform: scale(.5); }
-  .prob.rv .prc:not(.in) .pz-s { opacity: 0; transform: translateY(18px); filter: brightness(1.6); }
-  .prob.rv .prc.in .pnd { transition-delay: .3s; } .prob.rv .prc.in .pz-s { transition-delay: .45s; }
-  @media (max-width: 1140px) and (min-width: 900px) { .pcs { column-gap: 14px; } .pz { padding: 20px 18px 24px; } .pq, .prc h4.sh { font-size: 22px; } .pp, .sp { font-size: 16px; } .stg { transform: scale(.88); } .psc { height: 124px; } }
+  /* узел-стрелка */
+  .pnd { display: grid; place-items: center; border-radius: 50%; background: #0d1518;
+    box-shadow: 0 0 0 1.5px rgba(184,224,38,.9), 0 0 0 8px rgba(13,21,24,.92), 0 0 0 9px rgba(184,224,38,.24), 0 0 34px rgba(184,224,38,.45); }
+  .pnd svg { width: 24px; height: 24px; fill: none; stroke: #D6FF3A; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 4px rgba(184,224,38,.8)); }
+  /* появление: сначала «Было», затем стрелка и «Стало» */
+  .prob.rv .pside, .prob.rv .pnd { transition: opacity .7s ease, transform .8s cubic-bezier(.2,.8,.2,1), filter .7s; }
+  .prob.rv .pscr:not(.in) .was { opacity: 0; transform: translateX(-26px); }
+  .prob.rv .pscr:not(.in) .pnd { opacity: 0; transform: scale(.4); }
+  .prob.rv .pscr:not(.in) .now { opacity: 0; transform: translateX(26px); filter: brightness(1.6); }
+  .prob.rv .pscr.in .pnd { transition-delay: .35s; } .prob.rv .pscr.in .now { transition-delay: .5s; }
+  @media (max-width: 1180px) and (min-width: 900px) { .pside { padding: 26px 30px 36px; } .pside .stg { transform: scale(1.36); } .pside .psc { height: 210px; } .pmid .pnd { top: 190px; } .pba { grid-template-columns: minmax(0, 1fr) 60px minmax(0, 1fr); } }
   @media (max-width: 899px) {
-    .prob { padding: 60px 14px 52px; }
+    .prob { padding: 60px 12px 52px; }
     .prh { margin-bottom: 30px; padding: 0 6px; }
     .prob h2 { font-size: 34px; }
     .prl { font-size: 16px; }
-    .pcs { grid-template-columns: 1fr; grid-template-rows: none; row-gap: 34px; }
-    .prc { display: flex; flex-direction: column; }
-    .pz { padding: 20px 18px 24px; }
-    .pa { height: 60px; }
-    .pq, .prc h4.sh { font-size: 23px; } .pp, .sp { font-size: 16.5px; }
+    .pscs { gap: 28px; }
+    .pscr { border-radius: 24px; }
+    .psh { padding: 13px 16px; font-size: 11.5px; gap: 12px; }
+    .pba { grid-template-columns: 1fr; }
+    .pside { padding: 22px 18px 28px; }
+    .pmid { height: 54px; background: linear-gradient(180deg, rgba(30,18,22,.5), rgba(18,30,20,.5)); }
+    .pmid .pnd { top: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; } .pmid .pnd svg { transform: rotate(90deg); }
+    .pside .psc { height: 180px; margin: 16px 0 20px; }
+    .pside .stg { transform: scale(1.12); }
+    .plab { font-size: 13px; padding: 8px 15px 8px 12px; }
+    .pq { font-size: 27px; } .pp { font-size: 17px; }
+    .wm { width: 160px; height: 160px; }
   }
   /* ---------- неоновая линия-путеводитель по лендингу ---------- */
   .guide { position: absolute; left: 0; top: 0; width: 100%; z-index: 2; pointer-events: none; overflow: visible; }
@@ -1221,53 +1227,62 @@
 <section class="prob" id="problem" aria-labelledby="prob-h">
   <div class="prh">
     <div class="tag"><i></i>03 · Проблема → решение</div>
-    <h2 id="prob-h">Почему это всё ещё <em>сложно</em></h2>
-    <p class="prl">Три барьера на&nbsp;пути к&nbsp;изучению Библии с&nbsp;современными инструментами&nbsp;— и&nbsp;как BSA их <b>снимает</b></p>
+    <h2 id="prob-h">Было <em class="r">сложно</em>. Стало <em>просто</em></h2>
+    <p class="prl">Три барьера на&nbsp;пути к&nbsp;изучению Библии с&nbsp;современными инструментами&nbsp;— и&nbsp;как BSA их снимает</p>
   </div>
-  <div class="pcs">
-    <article class="prc">
-      <div class="pz pz-p"><span class="wm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 5 3-3"/><path d="m2 22 3-3"/><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z"/><path d="M7.5 13.5 10 11"/><path d="M10.5 16.5 13 14"/><path d="m12 6 6 6 2.3-2.3a2.4 2.4 0 0 0 0-3.4l-2.6-2.6a2.4 2.4 0 0 0-3.4 0Z"/></svg></span>
-        <div class="pk"><span>Проблема</span><b>01</b></div>
-        <div class="psc psc-p"><div class="stg"><svg class="pln" viewBox="0 0 260 128"><path d="M52 46 102 70M134 66 172 40M138 82 206 86M72 94 100 86"/></svg><i class="pt t-g" style="left:16px;top:18px;width:38px;height:38px;--r:-12deg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></i><i class="pt t-g" style="left:100px;top:60px;width:38px;height:38px;--r:7deg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg></i><i class="pt t-g" style="left:168px;top:10px;width:38px;height:38px;--r:-6deg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19"/><circle cx="18" cy="16" r="3"/><circle cx="6" cy="19" r="3"/></svg></i><i class="pt t-g" style="left:206px;top:68px;width:38px;height:38px;--r:14deg"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></i><i class="pt t-g" style="left:34px;top:78px;width:38px;height:38px;--r:9deg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg></i><b class="xx" style="left:70px;top:51px"></b><b class="xx" style="left:146px;top:46px"></b><b class="xx" style="left:165px;top:77px"></b><b class="xx" style="left:79px;top:83px"></b></div></div>
-        <h3 class="pq">Инструменты разбросаны</h3>
-        <p class="pp">Полезные ресурсы раскиданы по&nbsp;десяткам сайтов и&nbsp;приложений. Переключаться между ними неудобно.</p>
-      </div>
-      <div class="pa" aria-hidden="true"><span class="pnd"><svg viewBox="0 0 24 24"><path d="M12 5v13M6.5 12.5 12 18l5.5-5.5"/></svg></span></div>
-      <div class="pz pz-s"><span class="wm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z"/><path d="m2 22 3-3"/><path d="M7.5 13.5 10 11"/><path d="M10.5 16.5 13 14"/><path d="m18 3-4 4h6l-4 4"/></svg></span>
-        <div class="pk"><span>Решение</span><b>01</b></div>
-        <div class="psc psc-s"><div class="stg"><svg class="pln" viewBox="0 0 260 128"><path d="M52 33H80V52H104M52 97H80V78H104M208 33H180V52H156M208 97H180V78H156"/><g class="dt"><circle cx="80" cy="33" r="2.4"/><circle cx="80" cy="97" r="2.4"/><circle cx="180" cy="33" r="2.4"/><circle cx="180" cy="97" r="2.4"/></g></svg><i class="pt t-l" style="left:18px;top:16px;width:34px;height:34px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></i><i class="pt t-l" style="left:18px;top:80px;width:34px;height:34px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19"/><circle cx="18" cy="16" r="3"/><circle cx="6" cy="19" r="3"/></svg></i><i class="pt t-l" style="left:208px;top:16px;width:34px;height:34px"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></i><i class="pt t-l" style="left:208px;top:80px;width:34px;height:34px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg></i><i class="pt t-hub" style="left:104px;top:38px;width:52px;height:52px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg></i></div></div>
-        <h4 class="sh">Всё в&nbsp;одном месте</h4>
-        <p class="sp">Мини-приложения подключаются прямо к&nbsp;тексту Библии. Вы&nbsp;сами выбираете, какие инструменты использовать и&nbsp;как их сочетать.</p>
-      </div>
-    </article>
-    <article class="prc">
-      <div class="pz pz-p"><span class="wm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.8 11.2c.8-.9 1.2-2 1.2-3.2a6 6 0 0 0-9.3-5"/><path d="m2 2 20 20"/><path d="M6.3 6.3a4.67 4.67 0 0 0 1.2 5.2c.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></span>
-        <div class="pk"><span>Проблема</span><b>02</b></div>
-        <div class="psc psc-p"><div class="stg"><div class="slot" style="left:78px;top:14px;width:104px;height:86px"></div><svg class="pln" viewBox="0 0 260 128"><path d="M52 44C62 40 66 42 72 46M208 86C200 92 194 92 188 88"/></svg><i class="pt t-g t-mid" style="left:108px;top:32px;width:44px;height:44px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.8 11.2c.8-.9 1.2-2 1.2-3.2a6 6 0 0 0-9.3-5"/><path d="m2 2 20 20"/><path d="M6.3 6.3a4.67 4.67 0 0 0 1.2 5.2c.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></i><i class="pt t-g" style="left:14px;top:30px;width:34px;height:34px;--r:-10deg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></i><i class="pt t-g" style="left:212px;top:64px;width:34px;height:34px;--r:12deg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 21h8"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></svg></i><span class="pchip">нет площадки</span></div></div>
-        <h3 class="pq">Новым идеям негде жить</h3>
-        <p class="pp">Авторам и&nbsp;разработчикам негде разместить свои материалы так, чтобы их нашли читатели.</p>
-      </div>
-      <div class="pa" aria-hidden="true"><span class="pnd"><svg viewBox="0 0 24 24"><path d="M12 5v13M6.5 12.5 12 18l5.5-5.5"/></svg></span></div>
-      <div class="pz pz-s"><span class="wm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"/><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"/><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"/></svg></span>
-        <div class="pk"><span>Решение</span><b>02</b></div>
-        <div class="psc psc-s"><div class="stg"><div class="row hot" style="top:10px"><i class="pt t-l" style="width:26px;height:26px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></i><i class="br"><b style="width:78px"></b><b style="width:104px"></b></i><span class="add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></div><div class="row" style="top:47px"><i class="pt t-l" style="width:26px;height:26px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg></i><i class="br"><b style="width:92px"></b><b style="width:70px"></b></i><span class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></div><div class="row" style="top:84px"><i class="pt t-l" style="width:26px;height:26px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></svg></i><i class="br"><b style="width:70px"></b><b style="width:96px"></b></i><span class="add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></div></div></div>
-        <h4 class="sh">Мастерская сообщества</h4>
-        <p class="sp">Открытый каталог: авторы публикуют инструменты, а&nbsp;пользователи подключают их в&nbsp;один клик.</p>
+  <div class="pscs">
+    <article class="pscr" style="--k:0">
+      <div class="psh"><span class="pnum">01</span><span class="pthm">Инструменты</span><span class="pcnt">01&nbsp;/&nbsp;03</span></div>
+      <div class="pba">
+        <div class="pside was"><span class="wm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 5 3-3"/><path d="m2 22 3-3"/><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z"/><path d="M7.5 13.5 10 11"/><path d="M10.5 16.5 13 14"/><path d="m12 6 6 6 2.3-2.3a2.4 2.4 0 0 0 0-3.4l-2.6-2.6a2.4 2.4 0 0 0-3.4 0Z"/></svg></span>
+          <span class="plab"><i></i>Было</span>
+          <div class="psc psc-p"><div class="stg"><svg class="pln" viewBox="0 0 260 128"><path d="M52 46 102 70M134 66 172 40M138 82 206 86M72 94 100 86"/></svg><i class="pt t-g" style="left:16px;top:18px;width:38px;height:38px;--r:-12deg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></i><i class="pt t-g" style="left:100px;top:60px;width:38px;height:38px;--r:7deg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg></i><i class="pt t-g" style="left:168px;top:10px;width:38px;height:38px;--r:-6deg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19"/><circle cx="18" cy="16" r="3"/><circle cx="6" cy="19" r="3"/></svg></i><i class="pt t-g" style="left:206px;top:68px;width:38px;height:38px;--r:14deg"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></i><i class="pt t-g" style="left:34px;top:78px;width:38px;height:38px;--r:9deg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg></i><b class="xx" style="left:70px;top:51px"></b><b class="xx" style="left:146px;top:46px"></b><b class="xx" style="left:165px;top:77px"></b><b class="xx" style="left:79px;top:83px"></b></div></div>
+          <h3 class="pq">Инструменты разбросаны</h3>
+          <p class="pp">Полезные ресурсы раскиданы по&nbsp;десяткам сайтов и&nbsp;приложений. Приходится постоянно переключаться между ними.</p>
+        </div>
+        <div class="pmid" aria-hidden="true"><span class="pnd"><svg viewBox="0 0 24 24"><path d="M5 12h13M12.5 6.5 18 12l-5.5 5.5"/></svg></span></div>
+        <div class="pside now"><span class="wm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z"/><path d="m2 22 3-3"/><path d="M7.5 13.5 10 11"/><path d="M10.5 16.5 13 14"/><path d="m18 3-4 4h6l-4 4"/></svg></span>
+          <span class="plab"><i></i>Стало</span>
+          <div class="psc psc-s"><div class="stg"><svg class="pln" viewBox="0 0 260 128"><path d="M52 33H80V52H104M52 97H80V78H104M208 33H180V52H156M208 97H180V78H156"/><g class="dt"><circle cx="80" cy="33" r="2.4"/><circle cx="80" cy="97" r="2.4"/><circle cx="180" cy="33" r="2.4"/><circle cx="180" cy="97" r="2.4"/></g></svg><i class="pt t-l" style="left:18px;top:16px;width:34px;height:34px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></i><i class="pt t-l" style="left:18px;top:80px;width:34px;height:34px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19"/><circle cx="18" cy="16" r="3"/><circle cx="6" cy="19" r="3"/></svg></i><i class="pt t-l" style="left:208px;top:16px;width:34px;height:34px"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></i><i class="pt t-l" style="left:208px;top:80px;width:34px;height:34px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg></i><i class="pt t-hub" style="left:104px;top:38px;width:52px;height:52px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg></i></div></div>
+          <h3 class="pq">Всё в&nbsp;одном месте</h3>
+          <p class="pp">Мини-приложения подключаются прямо к&nbsp;тексту Библии. Вы&nbsp;сами выбираете, какие инструменты использовать и&nbsp;как их сочетать.</p>
+        </div>
       </div>
     </article>
-    <article class="prc">
-      <div class="pz pz-p"><span class="wm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/></svg></span>
-        <div class="pk"><span>Проблема</span><b>03</b></div>
-        <div class="psc psc-p"><div class="stg"><div class="pg" style="left:36px;top:14px;width:168px"><b style="width:92%"></b><b style="width:78%"></b><svg class="psq" viewBox="0 0 120 8"><path d="M2 4c6-5 10 5 16 0s10 5 16 0 10 5 16 0 10 5 16 0 10 5 16 0 10 5 16 0 8 4 12 0"/></svg><b style="width:86%"></b><b style="width:64%"></b></div><i class="pt t-r" style="left:186px;top:66px;width:42px;height:42px;--r:8deg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/></svg></i></div></div>
-        <h3 class="pq">Недоверие к&nbsp;авторам</h3>
-        <p class="pp">Материалы создают разные люди. Непонятно, можно ли им доверять и&nbsp;не&nbsp;исказят ли они текст Библии.</p>
+    <article class="pscr" style="--k:1">
+      <div class="psh"><span class="pnum">02</span><span class="pthm">Авторы</span><span class="pcnt">02&nbsp;/&nbsp;03</span></div>
+      <div class="pba">
+        <div class="pside was"><span class="wm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.8 11.2c.8-.9 1.2-2 1.2-3.2a6 6 0 0 0-9.3-5"/><path d="m2 2 20 20"/><path d="M6.3 6.3a4.67 4.67 0 0 0 1.2 5.2c.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></span>
+          <span class="plab"><i></i>Было</span>
+          <div class="psc psc-p"><div class="stg"><div class="slot" style="left:78px;top:14px;width:104px;height:86px"></div><svg class="pln" viewBox="0 0 260 128"><path d="M52 44C62 40 66 42 72 46M208 86C200 92 194 92 188 88"/></svg><i class="pt t-g t-mid" style="left:108px;top:32px;width:44px;height:44px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.8 11.2c.8-.9 1.2-2 1.2-3.2a6 6 0 0 0-9.3-5"/><path d="m2 2 20 20"/><path d="M6.3 6.3a4.67 4.67 0 0 0 1.2 5.2c.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></i><i class="pt t-g" style="left:14px;top:30px;width:34px;height:34px;--r:-10deg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></i><i class="pt t-g" style="left:212px;top:64px;width:34px;height:34px;--r:12deg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 21h8"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></svg></i><span class="pchip">нет площадки</span></div></div>
+          <h3 class="pq">Новым идеям негде жить</h3>
+          <p class="pp">Авторам и&nbsp;разработчикам негде разместить свои материалы так, чтобы их нашли читатели.</p>
+        </div>
+        <div class="pmid" aria-hidden="true"><span class="pnd"><svg viewBox="0 0 24 24"><path d="M5 12h13M12.5 6.5 18 12l-5.5 5.5"/></svg></span></div>
+        <div class="pside now"><span class="wm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"/><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"/><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"/></svg></span>
+          <span class="plab"><i></i>Стало</span>
+          <div class="psc psc-s"><div class="stg"><div class="row hot" style="top:10px"><i class="pt t-l" style="width:26px;height:26px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></i><i class="br"><b style="width:78px"></b><b style="width:104px"></b></i><span class="add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></div><div class="row" style="top:47px"><i class="pt t-l" style="width:26px;height:26px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg></i><i class="br"><b style="width:92px"></b><b style="width:70px"></b></i><span class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></div><div class="row" style="top:84px"><i class="pt t-l" style="width:26px;height:26px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></svg></i><i class="br"><b style="width:70px"></b><b style="width:96px"></b></i><span class="add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></div></div></div>
+          <h3 class="pq">Мастерская сообщества</h3>
+          <p class="pp">Открытый каталог: авторы публикуют инструменты, а&nbsp;пользователи подключают их в&nbsp;один клик.</p>
+        </div>
       </div>
-      <div class="pa" aria-hidden="true"><span class="pnd"><svg viewBox="0 0 24 24"><path d="M12 5v13M6.5 12.5 12 18l5.5-5.5"/></svg></span></div>
-      <div class="pz pz-s"><span class="wm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
-        <div class="pk"><span>Решение</span><b>03</b></div>
-        <div class="psc psc-s"><div class="stg"><div class="pg lk" style="left:18px;top:14px;width:140px"><b style="width:92%"></b><b style="width:80%"></b><b style="width:88%"></b><b style="width:70%"></b><b style="width:84%"></b></div><i class="pt t-hub" style="left:136px;top:2px;width:36px;height:36px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></i><svg class="pln" viewBox="0 0 260 128"><path class="ds" d="M160 70H186"/></svg><div class="win" style="left:188px;top:34px"><i></i><b style="width:80%"></b><b style="width:60%"></b><b style="width:70%"></b></div></div></div>
-        <h4 class="sh">Защита и&nbsp;модерация</h4>
-        <p class="sp">Текст Библии изменить нельзя: материалы открываются в&nbsp;отдельных окнах. В&nbsp;каталог попадают только проверенные разработки.</p>
+    </article>
+    <article class="pscr" style="--k:2">
+      <div class="psh"><span class="pnum">03</span><span class="pthm">Доверие</span><span class="pcnt">03&nbsp;/&nbsp;03</span></div>
+      <div class="pba">
+        <div class="pside was"><span class="wm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/></svg></span>
+          <span class="plab"><i></i>Было</span>
+          <div class="psc psc-p"><div class="stg"><div class="pg" style="left:36px;top:14px;width:168px"><b style="width:92%"></b><b style="width:78%"></b><svg class="psq" viewBox="0 0 120 8"><path d="M2 4c6-5 10 5 16 0s10 5 16 0 10 5 16 0 10 5 16 0 10 5 16 0 10 5 16 0 8 4 12 0"/></svg><b style="width:86%"></b><b style="width:64%"></b></div><i class="pt t-r" style="left:186px;top:66px;width:42px;height:42px;--r:8deg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/></svg></i></div></div>
+          <h3 class="pq">Недоверие к&nbsp;авторам</h3>
+          <p class="pp">Материалы создают разные люди. Непонятно, можно ли им доверять и&nbsp;не&nbsp;исказят ли они текст Библии.</p>
+        </div>
+        <div class="pmid" aria-hidden="true"><span class="pnd"><svg viewBox="0 0 24 24"><path d="M5 12h13M12.5 6.5 18 12l-5.5 5.5"/></svg></span></div>
+        <div class="pside now"><span class="wm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <span class="plab"><i></i>Стало</span>
+          <div class="psc psc-s"><div class="stg"><div class="pg lk" style="left:18px;top:14px;width:140px"><b style="width:92%"></b><b style="width:80%"></b><b style="width:88%"></b><b style="width:70%"></b><b style="width:84%"></b></div><i class="pt t-hub" style="left:136px;top:2px;width:36px;height:36px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></i><svg class="pln" viewBox="0 0 260 128"><path class="ds" d="M160 70H186"/></svg><div class="win" style="left:188px;top:34px"><i></i><b style="width:80%"></b><b style="width:60%"></b><b style="width:70%"></b></div></div></div>
+          <h3 class="pq">Защита и&nbsp;модерация</h3>
+          <p class="pp">Текст Библии изменить нельзя: материалы открываются в&nbsp;отдельных окнах. В&nbsp;каталог попадают только проверенные разработки.</p>
+        </div>
       </div>
     </article>
   </div>
@@ -2056,12 +2071,21 @@
       if (window.ResizeObserver) new ResizeObserver(rb).observe(document.body);
       setTimeout(build, 400);
     })();
-    // ---- 03 · пары «проблема → решение» проявляются при прокрутке ----
+    // ---- 03 · экраны «Было → Стало»: проявляются при прокрутке, на ПК накрывают друг друга ----
     (function () {
-      var sec = document.getElementById('problem'); if (!sec || !window.IntersectionObserver) return;
-      sec.classList.add('rv');
-      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .2 });
-      [].slice.call(sec.querySelectorAll('.prc')).forEach(function (c, i) { c.style.transitionDelay = ''; c.querySelectorAll('.pz-p').forEach(function (p) { p.style.transitionDelay = (i * .12) + 's'; }); io.observe(c); });
+      var sec = document.getElementById('problem'); if (!sec) return;
+      var scr = [].slice.call(sec.querySelectorAll('.pscr'));
+      if (window.IntersectionObserver) {
+        sec.classList.add('rv');
+        var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .3 });
+        scr.forEach(function (c) { io.observe(c); });
+      }
+      var mq = matchMedia('(min-width: 900px) and (min-height: 820px)'), rq = 0;
+      function stack() { rq = 0;
+        for (var i = 0; i < scr.length; i++) { var c = scr[i], n = scr[i + 1], p = 0;
+          if (mq.matches && n) { var a = c.getBoundingClientRect(), b = n.getBoundingClientRect(); p = Math.max(0, Math.min(1, (a.bottom - b.top) / a.height)); }
+          c.style.transform = p ? 'scale(' + (1 - p * .05).toFixed(4) + ')' : ''; c.style.filter = p ? 'brightness(' + (1 - p * .55).toFixed(3) + ')' : ''; } }
+      addEventListener('scroll', function () { if (!rq) rq = requestAnimationFrame(stack); }, { passive: true }); addEventListener('resize', stack); stack();
     })();
     // ---- 04 · как это работает: прокрутка ведёт по шагам, кольцо показывает прогресс, в мокапе — сквозной сценарий прототипа ----
     (function () {
