@@ -54,11 +54,11 @@
     var st = $('#st'); if (!st) return;
     var k = $('.st-k', st), ptr = $('.st-ptr', st);
     function fit() {
-      var DW = innerWidth < 700 ? 600 : 860, DH = innerWidth < 700 ? 900 : 960;
-      // на телефоне окна при повороте выходят за край — берём запас по ширине
-      var s = Math.min(st.clientWidth / (innerWidth < 700 ? 680 : DW), st.clientHeight / DH);
+      // размер «холста» сцены (в px до масштаба); на телефоне окна сжаты, а при повороте выходят за край — берём запас по ширине
+      var m = innerWidth < 700, DW = m ? 720 : 860, DH = m ? 840 : 920;
+      var s = Math.min(st.clientWidth / DW, st.clientHeight / DH);
       k.style.setProperty('--DW', DW + 'px'); k.style.setProperty('--DH', DH + 'px');
-      k.style.setProperty('--k', Math.max(.3, Math.min(1.12, s)).toFixed(4));
+      k.style.setProperty('--k', Math.max(.3, Math.min(1, s)).toFixed(4));
     }
     fit(); addEventListener('resize', fit);
     requestAnimationFrame(function () { requestAnimationFrame(function () { st.classList.add('go'); }); });

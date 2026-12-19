@@ -63,9 +63,9 @@
   .hero-bg::before { content: ""; position: absolute; inset: 0; z-index: 1;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='121.44' height='129.6'%3E%3Cpath d='M.5 0V129.6M0 .5H121.44' fill='none' stroke='%2391A8B3' stroke-opacity='.13' stroke-width='1'/%3E%3C/svg%3E");
     -webkit-mask-image: linear-gradient(180deg, #000 0, rgba(0,0,0,.6) 55%, transparent 92%); mask-image: linear-gradient(180deg, #000 0, rgba(0,0,0,.6) 55%, transparent 92%); }
-  .hero-in { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); align-items: center; gap: 12px; width: 100%; }
+  .hero-in { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); align-items: center; gap: 12px; width: 100%; }
   .hero-copy { position: relative; z-index: 3; }
-  .hero h1 { margin: 0 0 28px; font: 900 clamp(40px, 4.95vw, 74px)/.96 var(--f); letter-spacing: -.04em; max-width: 9.5em; }
+  .hero h1 { margin: 0 0 28px; font: 900 clamp(40px, 4.6vw, 66px)/.96 var(--f); letter-spacing: -.04em; max-width: 9.5em; }
   .hero-lead { margin: 0 0 14px; font: 500 clamp(20px, 1.75vw, 26px)/1.35 var(--f); color: var(--ink); max-width: 26em; }
   .hero-desc { margin: 0 0 36px; font: 400 clamp(17px, 1.25vw, 19px)/1.6 var(--f); color: var(--ink3); max-width: 32em; }
   /* ---- сцена-шоурил: читалка в центре, вокруг окна приложения на разной глубине; композиция покачивается ---- */
@@ -76,8 +76,8 @@
   .hero-bg .b2 { left: 60%; width: 7vw; animation-delay: -6s; background: linear-gradient(90deg, rgba(214,255,58,0), rgba(214,255,58,.05) 50%, rgba(214,255,58,0)); }
   .hero-bg .b3 { left: 74%; width: 20vw; animation-delay: -11s; opacity: .8; }
   @keyframes beam { from { translate: -3vw 0; } to { translate: 3vw 0; } }
-  .hero-fig { position: relative; margin: 0 calc(-1 * var(--pad)) 0 0; align-self: stretch; min-height: min(calc(100svh - 136px), 960px); }
-  .st { position: absolute; inset: -56px -40px -24px 30px; }
+  .hero-fig { position: relative; margin: 0 calc(-1 * var(--pad) - max(0px, (100vw - 1320px) / 2)) 0 0; align-self: stretch; min-height: min(calc(100svh - 136px), 960px); }
+  .st { position: absolute; inset: -56px 0 -24px 0; }
   .st::before { content: ""; position: absolute; left: 50%; top: 46%; width: 70%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
     background: radial-gradient(closest-side, rgba(120,170,180,.16), rgba(120,170,180,.05) 55%, transparent); pointer-events: none; }
   .st-floor { position: absolute; left: 50%; bottom: 3%; width: 46%; height: 70px; translate: -50% 0; border-radius: 50%;
@@ -89,7 +89,7 @@
   .st-ptr, .st-tilt, .st-rig { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
   .st-tilt { animation: tilt 9.5s cubic-bezier(.37,0,.63,1) -2s infinite alternate; }
   .st-rig { animation: sway 7s cubic-bezier(.37,0,.63,1) -3.5s infinite alternate; }
-  @keyframes sway { from { transform: rotateY(-22deg); } to { transform: rotateY(22deg); } }
+  @keyframes sway { from { transform: rotateY(-18deg); } to { transform: rotateY(18deg); } }
   @keyframes tilt { from { transform: translateY(-8px) rotateX(8deg) rotateZ(-.6deg); } to { transform: translateY(8px) rotateX(2.5deg) rotateZ(.6deg); } }
   .it { position: absolute; left: 0; top: 0; width: var(--w, 200px); transform-style: preserve-3d;
     transform: translate3d(var(--x, 0px), var(--y, 0px), var(--z, 0px)) rotateZ(var(--r, 0deg)); }
@@ -119,9 +119,9 @@
 
   /* иконки форматов: плитки из приложения (img/hc/ics.webp), тоже с толщиной */
   .ic { --w: 50px; }
+  .ic .pane { width: max-content; }
   .ic .pane { --rr: 14px; --edge: #2d3c42; }
-  .ict { position: relative; display: block; width: 50px; height: 50px; border-radius: inherit; background: #1d2a2f url(img/hc/ics.webp) no-repeat;
-    background-size: 857.1px auto; background-position: calc((var(--i) * 96px + 6px) * -.5952) -3.57px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+  .ict { position: relative; display: block; border-radius: inherit; background: #1d2a2f url(img/hc/ics.webp) no-repeat; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
   .far .pane > img, .far .ict { filter: blur(1.5px) brightness(.68) saturate(.85); }
   .mid .pane > img, .mid .ict { filter: blur(.5px) brightness(.85); }
 
@@ -142,7 +142,7 @@
       linear-gradient(140deg, #f2f4f5 0%, #9ba2a7 16%, #5d6469 32%, #d9dddf 50%, #6a7176 68%, #a9b0b4 84%, #eef0f1 100%) border-box;
     box-shadow: inset 0 0 0 1px rgba(255,255,255,.06), 0 0 0 .5px rgba(0,0,0,.6); }
   .hp-s { position: relative; height: 100%; overflow: hidden; border-radius: 40px; background: #0b1114; box-shadow: inset 0 0 0 1px rgba(255,255,255,.05); }
-  .hp-s img { height: 100%; object-fit: cover; }
+  .hp-scr img { width: 100%; height: auto; }
   .hp-g { position: absolute; inset: 0; pointer-events: none;
     background: linear-gradient(112deg, rgba(255,255,255,0) 38%, rgba(255,255,255,.15) 47%, rgba(255,255,255,.04) 55%, rgba(255,255,255,0) 63%),
       radial-gradient(120% 60% at 0% 0%, rgba(255,255,255,.08), rgba(255,255,255,0) 60%);
@@ -153,57 +153,64 @@
   .hp-isl::after { content: ""; position: absolute; right: 14px; top: 8px; width: 10px; height: 10px; border-radius: 50%;
     background: radial-gradient(circle at 35% 35%, #2b3a55, #0a0e16 60%); }
 
-  /* раскладка: x, y — центр окна от центра телефона; z — глубина (плюс — ближе к зрителю) */
-  .t-phone { --w: 310px; }
-  .t-prophet { --x: -150px; --y: -394px; --z: -90px; --w: 172px; --r: -4deg; }
-  .t-links { --x: -332px; --y: -282px; --z: -150px; --w: 186px; }
-  .t-cube { --x: -352px; --y: -40px; --z: -230px; --w: 138px; }
-  .t-chron { --x: 300px; --y: -300px; --z: -175px; --w: 182px; }
-  .t-map { --x: 330px; --y: -58px; --z: -40px; --w: 150px; }
-  .t-samaria { --x: -262px; --y: 74px; --z: 110px; --w: 186px; }
-  .t-mark { --x: -392px; --y: 238px; --z: 40px; --w: 108px; --r: -8deg; }
-  .t-quest { --x: -205px; --y: 312px; --z: 180px; --w: 214px; }
-  .t-jesus { --x: 268px; --y: 122px; --z: 150px; --w: 212px; }
-  .t-formats { --x: 205px; --y: 342px; --z: 230px; --w: 178px; --r: 3deg; }
-  .i0 { --x: -178px; --y: -262px; --z: 205px; }
-  .i1 { --x: 150px; --y: -432px; --z: -130px; }
-  .i3 { --x: -446px; --y: -146px; --z: -260px; }
-  .i4 { --x: 448px; --y: -196px; --z: -60px; }
-  .i5 { --x: -40px; --y: -458px; --z: -220px; }
-  .i10 { --x: -456px; --y: 96px; --z: -170px; }
-  .i11 { --x: -470px; --y: 336px; --z: -230px; }
-  .i6 { --x: 166px; --y: -336px; --z: 170px; }
-  .i8 { --x: 50px; --y: 446px; --z: 250px; }
-  .i9 { --x: 372px; --y: 470px; --z: -40px; }
-  .i13 { --x: -310px; --y: 452px; --z: 90px; }
-  .i14 { --x: 448px; --y: 222px; --z: 20px; }
-  .st.off .st-rig, .st.off .st-tilt, .st.off .bob, .st.off .gl, .st.off .hp-g, .st.off .st-floor { animation-play-state: paused; }
+  /* экран телефона: длинный снимок читалки медленно уезжает вниз (видны кнопки у стихов справа) и возвращается; меню приложения поверх */
+  .hp-scr { animation: scr 11s infinite; }
+  .hp-nav { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: auto; pointer-events: none; }
+  @keyframes scr {
+    0%, 26% { transform: translateY(0); animation-timing-function: cubic-bezier(.65,0,.35,1); }
+    44%, 70% { transform: translateY(-38.12%); animation-timing-function: cubic-bezier(.65,0,.35,1); }
+    88%, 100% { transform: translateY(0); }
+  }
+  /* колода из трёх игровых карт: карты чуть выглядывают одна из-за другой */
+  .t-deck .bob { transform-style: preserve-3d; }
+  .t-deck .pane + .pane { position: absolute; left: 0; top: 0; width: 100%; }
+  .dk1 { transform: translate3d(-16%, -9%, -14px) rotate(-13deg); }
+  .dk2 { transform: translate3d(-7%, -4%, -7px) rotate(-5deg); }
+  .dk3 { transform: rotate(4deg); }
+  /* игровые плитки: иконка lucide в той же плитке, что и форматы */
+  .ict.gm { display: grid; place-items: center; background: #24363b; }
+  .ict.gm svg { width: 26px; height: 26px; fill: none; stroke: var(--c); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* раскладка: x, y — центр окна от центра телефона; z — глубина (плюс — ближе к зрителю). На телефоне всё сжимается через --sx/--sw */
+  .it { width: calc(var(--w, 200px) * var(--sw, 1)); transform: translate3d(calc(var(--x, 0px) * var(--sx, 1)), calc(var(--y, 0px) * var(--sy, 1)), var(--z, 0px)) rotateZ(var(--r, 0deg)); }
+  .ic .ict { width: calc(50px * var(--sw, 1)); height: calc(50px * var(--sw, 1)); background-size: calc(857.1px * var(--sw, 1)) auto;
+    background-position: calc((var(--i) * 96px + 6px) * -.5952 * var(--sw, 1)) calc(-3.57px * var(--sw, 1)); }
+  .t-phone { --w: 310px; --sw: 1; }
+  .t-prophet { --x: -215px; --y: -372px; --z: -150px; --w: 140px; --r: -3deg; }
+  .t-links { --x: -282px; --y: -228px; --z: -110px; --w: 160px; }
+  .t-cube { --x: -340px; --y: -30px; --z: -230px; --w: 100px; }
+  .t-tree { --x: -262px; --y: 70px; --z: 60px; --w: 158px; }
+  .t-quest { --x: -262px; --y: 285px; --z: 100px; --w: 180px; }
+  .t-samaria { --x: 215px; --y: -360px; --z: -170px; --w: 140px; --r: 2deg; }
+  .t-chron { --x: 290px; --y: -205px; --z: -120px; --w: 150px; }
+  .t-map { --x: 352px; --y: -26px; --z: -50px; --w: 104px; }
+  .t-jesus { --x: 262px; --y: 92px; --z: 70px; --w: 168px; }
+  .t-deck { --x: 362px; --y: 196px; --z: -10px; --w: 92px; }
+  .t-formats { --x: 266px; --y: 292px; --z: 110px; --w: 140px; --r: 2deg; }
+  .i3 { --x: -340px; --y: -400px; --z: -250px; }
+  .i4 { --x: 380px; --y: -330px; --z: -60px; }
+  .i5 { --x: 90px; --y: -410px; --z: -220px; }
+  .i10 { --x: -80px; --y: -405px; --z: -180px; }
+  .g1 { --x: -378px; --y: 205px; --z: -80px; }
+  .i0 { --x: -372px; --y: -330px; --z: 60px; }
+  .i8 { --x: 60px; --y: 398px; --z: 150px; }
+  .i14 { --x: 382px; --y: 330px; --z: 40px; }
+  .g2 { --x: -120px; --y: 395px; --z: 170px; }
+  .st.off .st-rig, .st.off .st-tilt, .st.off .bob, .st.off .gl, .st.off .hp-g, .st.off .hp-scr, .st.off .st-floor { animation-play-state: paused; }
   @media (max-width: 1179px) {
     .hero-in { grid-template-columns: 1fr; gap: 8px; }
-    .hero-fig { margin: 0 calc(-1 * var(--pad)); min-height: min(95vw, 820px); }
+    .hero-fig { margin: 0 calc(-1 * var(--pad)); min-height: min(92vw, 780px); }
     .st { inset: 0; }
   }
   @media (max-width: 699px) {
-    .hero-fig { min-height: 140vw; }
-    .t-links { --x: -186px; --y: -334px; --w: 150px; }
-    .t-chron { --x: 192px; --y: -330px; --w: 150px; }
-    .t-cube { --x: -220px; --y: -92px; --w: 104px; }
-    .t-map { --x: 218px; --y: -98px; --w: 116px; }
-    .t-samaria { --x: -186px; --y: 80px; --w: 160px; }
-    .t-jesus { --x: 186px; --y: 112px; --w: 172px; }
-    .t-quest { --x: -126px; --y: 306px; --w: 190px; }
-    .t-formats { --x: 160px; --y: 334px; --w: 150px; }
-    .t-mark { --x: -250px; --y: 214px; --w: 84px; }
-    .i3 { --x: -262px; --y: -214px; }
-    .i4 { --x: 266px; --y: -206px; }
-    .i8 { --x: 30px; --y: 446px; }
-    .i14 { --x: 266px; --y: 228px; }
-    .t-prophet, .i0, .i1, .i5, .i6, .i9, .i10, .i11, .i13 { display: none; }
+    .hero-fig { min-height: 128vw; }
+    .st-rig { --sx: .8; --sy: .9; --sw: .76; }
+    .i0, .i4, .i5, .i10, .i14, .g1, .t-prophet { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     .st-rig { animation: none; transform: rotateY(-14deg); }
     .st-tilt { animation: none; transform: rotateX(5deg); }
-    .bob, .hp-g, .gl, .hero-bg .beam, .st-floor { animation: none !important; }
+    .bob, .hp-g, .gl, .hp-scr, .hero-bg .beam, .st-floor { animation: none !important; }
     .js .st .in { opacity: 1; transform: translate(-50%, -50%); transition: none; }
   }
 
