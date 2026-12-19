@@ -1,11 +1,11 @@
 /* ---------- UX-волна 5 (ux13): нажатие на обложку, зоны 44 px, планшет ---------- */
 .cover.rc .shade{pointer-events:none}
 .cover.rc img.ill{cursor:zoom-in}
-.vexp{position:absolute;top:100px;right:14px;z-index:1;width:30px;height:30px;border-radius:15px;background:rgba(15,23,26,.5);color:#F2F6F8;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:.85}
+.vexp{position:absolute;top:100px;right:14px;z-index:1;width:30px;height:30px;border-radius:999px;background:rgba(15,23,26,.5);color:#F2F6F8;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:.85}
 .sticky .capsule,.sticky .capsule button,.sticky .glass{height:44px}
 .sticky .glass{width:44px}
 .nav{height:60px}
-.nav button{height:44px;border-radius:22px}
+.nav button{height:44px;border-radius:999px}
 .seg{height:52px}
 .qwin .divider,[data-act=srctoggle]{min-height:44px}
 .bl-g .ct .ci{width:44px;height:44px}
@@ -32,3 +32,15 @@
 .mtq{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font:400 15px/1.45 var(--f);color:var(--ink)}
 .mtv .t{gap:4px}.mtv .s{display:block;font-size:14px;line-height:1.4}
 .mtbar{display:flex;gap:10px;position:sticky;bottom:0;padding:10px 0 4px;background:var(--sheet)}.mtbar .btn{flex:1}
+
+/* Дизайн-система, этап 1 (аудит impeccable, 2026-12-19): шкала шрифтов 9·10·11·12·13·14·15·17·20·22·24·28 + крупные цифры;
+   скругления 4 · 8 · 14 · 20 · 28 и 999 у круглых/пилюль. Новые правила брать отсюда, а не придумывать новые значения. */
+:root{--t-2xs:10px;--t-xs:11px;--t-sm:12px;--t-md:13px;--t-read:14px;--t-base:15px;--t-lg:17px;--t-xl:20px;--t-2xl:24px;--t-3xl:28px;
+  --r-xs:4px;--r-s:8px;--r-m:14px;--r-l:20px;--r-xl:28px;--r-pill:999px}
+/* Лаунчер форматов: 4 в ряд, как на телефоне, — подписи «Путеводитель», «Иллюстрации» помещаются целиком */
+.flow3 .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 6px}
+.flow3 .ap>span{font-size:var(--t-xs);letter-spacing:-.005em}
+/* Браузерные мелочи в цветах палитры */
+::selection{background:rgba(184,224,38,.32);color:inherit}
+input,textarea{caret-color:var(--lime)}
+.reader ::selection,.v ::selection{background:rgba(184,224,38,.26)}
