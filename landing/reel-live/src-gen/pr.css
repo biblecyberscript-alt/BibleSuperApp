@@ -1,0 +1,80 @@
+  /* ---------- 03 · проблема → решение ---------- */
+  :root { --red: #FF5A5F; }
+  .prob { position: relative; padding: 96px clamp(16px, 3vw, 48px) 90px; }
+  .prob > .prh, .prob > .pcs { position: relative; z-index: 3; }
+  .prob::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: radial-gradient(60% 40% at 15% 18%, rgba(255,90,95,.09), transparent 70%), radial-gradient(60% 45% at 85% 88%, rgba(184,224,38,.09), transparent 70%),
+      linear-gradient(180deg, rgba(9,14,16,0) 0, rgba(9,14,16,.9) 110px, rgba(9,14,16,.92) calc(100% - 110px), rgba(9,14,16,0) 100%); }
+  .prob::after { content: ""; position: absolute; left: 0; right: 0; top: 110px; bottom: 110px; z-index: 1; pointer-events: none; opacity: .35;
+    background-image: linear-gradient(rgba(130,151,159,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(130,151,159,.09) 1px, transparent 1px); background-size: 48px 48px;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 20%, #000 80%, transparent); mask-image: linear-gradient(180deg, transparent, #000 20%, #000 80%, transparent); }
+  .prh { position: relative; text-align: center; max-width: 1240px; margin: 0 auto 60px; }
+  .prh::before, .mhead::before { content: ""; position: absolute; inset: -40px -60px; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(9,14,16,.92) 55%, rgba(9,14,16,0)); }
+  .mhead { position: relative; z-index: 0; }
+  .prh .tag { margin-bottom: 20px; }
+  .prob h2 { margin: 0 auto; max-width: 1180px; font: 900 clamp(30px, 2.9vw, 46px)/1.1 var(--f); letter-spacing: -.01em; text-wrap: balance; }
+  .prob h2 em { font-style: normal; color: var(--red); text-shadow: 0 0 24px rgba(255,90,95,.35); }
+  .prl { margin: 14px 0 0; font: 800 clamp(22px, 2.2vw, 32px)/1.2 var(--f); color: rgba(242,246,248,.85); }
+  .prl b { color: var(--lime); text-shadow: 0 0 24px rgba(184,224,38,.45); }
+  .prk { display: inline-flex; align-items: center; gap: 14px; margin-top: 26px; padding: 10px 18px; border-radius: 999px; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+  .prk svg { width: 40px; height: 12px; fill: none; stroke: rgba(242,246,248,.5); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .prh h2 b { color: var(--lime); text-shadow: 0 0 24px rgba(184,224,38,.4); font-weight: inherit; }
+  .prob > .pcs { z-index: 16; }
+  .lb { display: inline-flex; align-items: center; gap: 8px; font: 700 13px var(--mono); letter-spacing: .16em; text-transform: uppercase; }
+  .lb i { width: 9px; height: 9px; border-radius: 2px; }
+  .lb.r { color: #FF7A7E; } .lb.r i { background: var(--red); box-shadow: 0 0 10px var(--red); }
+  .lb.g { color: var(--lime); } .lb.g i { background: var(--lime); box-shadow: 0 0 10px var(--lime); }
+  /* три пары: сверху проблема (тёмно-красная), снизу решение (лаймовая) */
+  .pcs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto auto; column-gap: 26px; max-width: 1200px; margin: 0 auto; }
+  .prc { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; position: relative; }
+  .pz { position: relative; padding: 26px 28px 30px; text-align: left; }
+  .pz-p { border-radius: 26px 26px 10px 10px; background: linear-gradient(180deg, #2b1619, #1d1214 90%); box-shadow: inset 0 0 0 1.5px rgba(255,90,95,.34), 0 30px 60px -36px rgba(0,0,0,.8); }
+  .pz-p::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(80% 60% at 0 0, rgba(255,90,95,.16), transparent 70%); }
+  .pz-s { border-radius: 10px 10px 26px 26px; background: linear-gradient(165deg, #DDFF4F, #B8E026 70%, #A6CF1B); color: #0f1a0c; padding-top: 34px;
+    box-shadow: 0 0 0 1px rgba(214,255,58,.5), 0 24px 60px -22px rgba(184,224,38,.5); }
+  .pz > * { position: relative; }
+  .pk { display: flex; align-items: center; justify-content: space-between; font: 700 13px var(--mono); letter-spacing: .18em; text-transform: uppercase; }
+  .pz-p .pk { color: #FF7A7E; } .pz-p .pk b { font-weight: 700; color: rgba(255,122,126,.55); }
+  .pz-s .pk { color: rgba(15,26,12,.62); }
+  .pk span { display: inline-flex; align-items: center; gap: 9px; } .pk span::before { content: ""; width: 9px; height: 9px; border-radius: 2px; background: currentColor; }
+  .pz-p .pk span::before { box-shadow: 0 0 10px #FF5A5F; }
+  .ill { display: block; width: 190px; height: auto; margin: 18px 0 16px -4px; fill: none; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+  .pz-p .ill { stroke: #FF7A7E; }
+  .pz-p .ill .dsh { stroke-dasharray: 2 6; opacity: .75; } .pz-p .ill .thin { opacity: .5; } .pz-p .ill .x { stroke-width: 2.8; } .pz-p .ill .scr { stroke-width: 3; }
+  .pz-s .ill { stroke: #0f1a0c; } .pz-s .ill .f { fill: #0f1a0c; } .pz-s .ill .w { stroke: #D6FF3A; stroke-width: 2.6; }
+  .pq { margin: 0 0 10px; font: 800 28px/1.15 var(--f); color: #fff; letter-spacing: -.005em; }
+  .pp { margin: 0; font-size: 18px; line-height: 1.5; color: rgba(255,232,232,.78); }
+  .prc h4.sh { margin: 0 0 10px; font: 900 28px/1.15 var(--f); color: #0f1a0c; letter-spacing: -.005em; }
+  .sp { margin: 0; font-size: 18px; line-height: 1.5; font-weight: 500; color: rgba(15,26,12,.84); }
+  /* стрелка на стыке */
+  .pa { position: relative; height: 8px; z-index: 2; }
+  .pa svg { position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; padding: 11px; box-sizing: border-box; border-radius: 50%;
+    background: #0d1518; box-shadow: 0 0 0 2px #B8E026, 0 0 22px rgba(184,224,38,.55); fill: none; stroke: #D6FF3A; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  /* появление при прокрутке */
+  .prob.rv .pz, .prob.rv .pa svg { transition: opacity .6s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+  .prob.rv .prc:not(.in) .pz-p { opacity: 0; transform: translateY(18px); }
+  .prob.rv .prc:not(.in) .pa svg { opacity: 0; transform: scale(.6); }
+  .prob.rv .prc:not(.in) .pz-s { opacity: 0; transform: translateY(-14px); }
+  .prob.rv .prc.in .pa svg { transition-delay: .35s; } .prob.rv .prc.in .pz-s { transition-delay: .5s; }
+  @media (max-width: 1100px) and (min-width: 900px) { .pcs { column-gap: 16px; } .pz { padding: 22px 20px 26px; } .pz-s { padding-top: 32px; } .pq, .prc h4.sh { font-size: 24px; } .pp, .sp { font-size: 16.5px; } .ill { width: 160px; } }
+  @media (max-width: 899px) {
+    .prob { padding: 60px 14px 52px; }
+    .prh { margin-bottom: 30px; padding: 0 6px; }
+    .prob h2 { font-size: 28px; line-height: 1.14; }
+    .prk { margin-top: 20px; gap: 10px; padding: 9px 14px; } .prk .lb { font-size: 11.5px; letter-spacing: .12em; } .prk svg { width: 28px; }
+    .pcs { grid-template-columns: 1fr; grid-template-rows: none; row-gap: 26px; }
+    .prc { display: flex; flex-direction: column; }
+    .pz { padding: 22px 20px 26px; } .pz-s { padding-top: 32px; }
+    .ill { width: 150px; margin: 14px 0 12px -4px; }
+    .pq, .prc h4.sh { font-size: 24px; } .pp, .sp { font-size: 17px; }
+  }
+  /* ---------- неоновая линия-путеводитель по лендингу ---------- */
+  .guide { position: absolute; left: 0; top: 0; width: 100%; z-index: 2; pointer-events: none; overflow: visible; }
+  .guide path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .guide .gt { stroke: rgba(130,151,159,.16); stroke-width: 1.5; stroke-dasharray: 2 7; }
+  .guide .gw { stroke: rgba(184,224,38,.22); stroke-width: 7; }
+  .guide .gl { stroke: #D6FF3A; stroke-width: 2; }
+  /* ---------- плотнее отступы ---------- */
+  .mission { padding-top: 92px; }
+  .partner { margin-bottom: 64px; }
+  @media (max-width: 899px) { .mission { padding-top: 64px; } .partner { margin-bottom: 44px; } }

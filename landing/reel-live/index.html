@@ -699,53 +699,55 @@
   .prl b { color: var(--lime); text-shadow: 0 0 24px rgba(184,224,38,.45); }
   .prk { display: inline-flex; align-items: center; gap: 14px; margin-top: 26px; padding: 10px 18px; border-radius: 999px; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
   .prk svg { width: 40px; height: 12px; fill: none; stroke: rgba(242,246,248,.5); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  .pcs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; max-width: 1440px; margin: 0 auto; align-items: stretch; }
-  .prc { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; border-radius: 30px; padding: 28px 22px 28px; overflow: hidden;
-    background: linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,.025) 45%, rgba(255,255,255,.045));
-    -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,.09), inset 0 1px 0 rgba(255,255,255,.16), 0 40px 70px -40px rgba(0,0,0,.75); }
-  .prc::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 220px; pointer-events: none; background: radial-gradient(70% 100% at 50% 0, rgba(255,90,95,.16), transparent 70%); }
-  .prc > * { position: relative; }
-  .pi { width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center; margin-bottom: 16px;
-    background: linear-gradient(180deg, rgba(255,90,95,.2), rgba(255,90,95,.06)); box-shadow: inset 0 0 0 1.5px rgba(255,90,95,.55), 0 0 26px rgba(255,90,95,.25); }
-  .pi svg { width: 28px; height: 28px; fill: none; stroke: #FF7a7e; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .pn { font: 700 18px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
-  .pq { margin: 8px 0 10px; font: 800 23px/1.2 var(--f); color: var(--ink); }
-  .pp { margin: 0; max-width: 400px; color: rgba(242,246,248,.72); font-size: 15.5px; line-height: 1.5; }
-  .lb { display: inline-flex; align-items: center; gap: 8px; font: 700 11.5px var(--mono); letter-spacing: .16em; text-transform: uppercase; }
-  .lb i { width: 8px; height: 8px; border-radius: 2px; }
-  .lb.r { color: var(--red); } .lb.r i { background: var(--red); box-shadow: 0 0 10px var(--red); }
+  .prh h2 b { color: var(--lime); text-shadow: 0 0 24px rgba(184,224,38,.4); font-weight: inherit; }
+  .prob > .pcs { z-index: 16; }
+  .lb { display: inline-flex; align-items: center; gap: 8px; font: 700 13px var(--mono); letter-spacing: .16em; text-transform: uppercase; }
+  .lb i { width: 9px; height: 9px; border-radius: 2px; }
+  .lb.r { color: #FF7A7E; } .lb.r i { background: var(--red); box-shadow: 0 0 10px var(--red); }
   .lb.g { color: var(--lime); } .lb.g i { background: var(--lime); box-shadow: 0 0 10px var(--lime); }
-  .ps { display: flex; align-items: center; gap: 14px; width: 100%; margin: 24px 0 0; }
-  .ps::before, .ps::after { content: ""; flex: 1; height: 1px; }
-  .ps::before { background: linear-gradient(90deg, rgba(255,90,95,0), rgba(255,90,95,.55)); }
-  .ps::after { background: linear-gradient(90deg, rgba(184,224,38,.6), rgba(184,224,38,0)); }
-  /* мокап: верх телефона поднимается из светящейся прорези */
-  .pv { position: relative; width: calc(100% + 44px); margin: 0 -22px; display: flex; justify-content: center; padding-top: 34px; height: 458px; overflow: hidden; }
-  .pv::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 70%; pointer-events: none; background: radial-gradient(50% 100% at 50% 100%, rgba(184,224,38,.22), transparent 75%); }
-  .pv::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: 0; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--lime) 18%, #eaffb0 50%, var(--lime) 82%, transparent);
-    box-shadow: 0 0 14px 2px rgba(184,224,38,.75), 0 0 40px 6px rgba(184,224,38,.3); }
-  .pm { position: relative; width: 360px; flex: none; height: max-content; border-radius: 48px 48px 0 0; padding: 9px 9px 0; background: linear-gradient(180deg, #46525a, #222b30 60%);
-    box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.16), 0 0 0 1px rgba(0,0,0,.45), 0 -10px 34px -6px rgba(184,224,38,.35); }
-  .pm img { display: block; width: 100%; height: auto; border-radius: 39px 39px 0 0; }
-  .pm .isl { position: absolute; left: 50%; top: 21px; width: 84px; height: 24px; margin-left: -42px; border-radius: 14px; background: #05080a; }
-  .pb { width: 360px; max-width: 100%; margin-top: 22px; }
-  .prc h4.sh { margin: 10px 0 0; font: 900 25px/1.15 var(--f); color: var(--lime); text-shadow: 0 0 22px rgba(184,224,38,.3); }
-  .pb p { margin: 0; color: rgba(242,246,248,.8); font-size: 15.5px; line-height: 1.55; }
-  .pb p + p { margin-top: 10px; }
-  @media (max-width: 1180px) and (min-width: 900px) { .pcs { gap: 18px; } .prc { padding: 26px 18px; } .pv { width: calc(100% + 36px); margin: 0 -18px; height: 380px; } .pm, .pb { width: 270px; } .pm { border-radius: 42px 42px 0 0; } .pm img { border-radius: 34px 34px 0 0; } }
+  /* три пары: сверху проблема (тёмно-красная), снизу решение (лаймовая) */
+  .pcs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto auto; column-gap: 26px; max-width: 1200px; margin: 0 auto; }
+  .prc { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; position: relative; }
+  .pz { position: relative; padding: 26px 28px 30px; text-align: left; }
+  .pz-p { border-radius: 26px 26px 10px 10px; background: linear-gradient(180deg, #2b1619, #1d1214 90%); box-shadow: inset 0 0 0 1.5px rgba(255,90,95,.34), 0 30px 60px -36px rgba(0,0,0,.8); }
+  .pz-p::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(80% 60% at 0 0, rgba(255,90,95,.16), transparent 70%); }
+  .pz-s { border-radius: 10px 10px 26px 26px; background: linear-gradient(165deg, #DDFF4F, #B8E026 70%, #A6CF1B); color: #0f1a0c; padding-top: 34px;
+    box-shadow: 0 0 0 1px rgba(214,255,58,.5), 0 24px 60px -22px rgba(184,224,38,.5); }
+  .pz > * { position: relative; }
+  .pk { display: flex; align-items: center; justify-content: space-between; font: 700 13px var(--mono); letter-spacing: .18em; text-transform: uppercase; }
+  .pz-p .pk { color: #FF7A7E; } .pz-p .pk b { font-weight: 700; color: rgba(255,122,126,.55); }
+  .pz-s .pk { color: rgba(15,26,12,.62); }
+  .pk span { display: inline-flex; align-items: center; gap: 9px; } .pk span::before { content: ""; width: 9px; height: 9px; border-radius: 2px; background: currentColor; }
+  .pz-p .pk span::before { box-shadow: 0 0 10px #FF5A5F; }
+  .ill { display: block; width: 190px; height: auto; margin: 18px 0 16px -4px; fill: none; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+  .pz-p .ill { stroke: #FF7A7E; }
+  .pz-p .ill .dsh { stroke-dasharray: 2 6; opacity: .75; } .pz-p .ill .thin { opacity: .5; } .pz-p .ill .x { stroke-width: 2.8; } .pz-p .ill .scr { stroke-width: 3; }
+  .pz-s .ill { stroke: #0f1a0c; } .pz-s .ill .f { fill: #0f1a0c; } .pz-s .ill .w { stroke: #D6FF3A; stroke-width: 2.6; }
+  .pq { margin: 0 0 10px; font: 800 28px/1.15 var(--f); color: #fff; letter-spacing: -.005em; }
+  .pp { margin: 0; font-size: 18px; line-height: 1.5; color: rgba(255,232,232,.78); }
+  .prc h4.sh { margin: 0 0 10px; font: 900 28px/1.15 var(--f); color: #0f1a0c; letter-spacing: -.005em; }
+  .sp { margin: 0; font-size: 18px; line-height: 1.5; font-weight: 500; color: rgba(15,26,12,.84); }
+  /* стрелка на стыке */
+  .pa { position: relative; height: 8px; z-index: 2; }
+  .pa svg { position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; padding: 11px; box-sizing: border-box; border-radius: 50%;
+    background: #0d1518; box-shadow: 0 0 0 2px #B8E026, 0 0 22px rgba(184,224,38,.55); fill: none; stroke: #D6FF3A; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  /* появление при прокрутке */
+  .prob.rv .pz, .prob.rv .pa svg { transition: opacity .6s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+  .prob.rv .prc:not(.in) .pz-p { opacity: 0; transform: translateY(18px); }
+  .prob.rv .prc:not(.in) .pa svg { opacity: 0; transform: scale(.6); }
+  .prob.rv .prc:not(.in) .pz-s { opacity: 0; transform: translateY(-14px); }
+  .prob.rv .prc.in .pa svg { transition-delay: .35s; } .prob.rv .prc.in .pz-s { transition-delay: .5s; }
+  @media (max-width: 1100px) and (min-width: 900px) { .pcs { column-gap: 16px; } .pz { padding: 22px 20px 26px; } .pz-s { padding-top: 32px; } .pq, .prc h4.sh { font-size: 24px; } .pp, .sp { font-size: 16.5px; } .ill { width: 160px; } }
   @media (max-width: 899px) {
-    .prob { padding: 60px 10px 52px; }
-    .prh { margin-bottom: 34px; padding: 0 8px; }
-    .prob h2 { font-size: 28px; line-height: 1.12; }
-    .prl { font-size: 21px; }
-    .prk { margin-top: 20px; gap: 10px; padding: 9px 14px; } .prk .lb { font-size: 10.5px; letter-spacing: .12em; } .prk svg { width: 28px; }
-    .pcs { grid-template-columns: 1fr; gap: 36px; }
-    .prc { padding: 26px 16px 26px; border-radius: 26px; }
-    .pp { max-width: none; }
-    .pv { width: calc(100% + 32px); margin: 0 -16px; height: 446px; }
-    .pm, .pb { width: min(360px, 100%); }
-    .pq { font-size: 22px; }
+    .prob { padding: 60px 14px 52px; }
+    .prh { margin-bottom: 30px; padding: 0 6px; }
+    .prob h2 { font-size: 28px; line-height: 1.14; }
+    .prk { margin-top: 20px; gap: 10px; padding: 9px 14px; } .prk .lb { font-size: 11.5px; letter-spacing: .12em; } .prk svg { width: 28px; }
+    .pcs { grid-template-columns: 1fr; grid-template-rows: none; row-gap: 26px; }
+    .prc { display: flex; flex-direction: column; }
+    .pz { padding: 22px 20px 26px; } .pz-s { padding-top: 32px; }
+    .ill { width: 150px; margin: 14px 0 12px -4px; }
+    .pq, .prc h4.sh { font-size: 24px; } .pp, .sp { font-size: 17px; }
   }
   /* ---------- неоновая линия-путеводитель по лендингу ---------- */
   .guide { position: absolute; left: 0; top: 0; width: 100%; z-index: 2; pointer-events: none; overflow: visible; }
@@ -757,8 +759,6 @@
   .mission { padding-top: 92px; }
   .partner { margin-bottom: 64px; }
   @media (max-width: 899px) { .mission { padding-top: 64px; } .partner { margin-bottom: 44px; } }
-  @media (min-width: 900px) { .pp { min-height: 4.5em; } }
-  .ps .lb { font-size: 18px; letter-spacing: .14em; } .ps .lb i { width: 12px; height: 12px; }
 
   /* ---------- 04 · как это работает: кольцо прогресса + мокап, меняется по прокрутке ---------- */
   html, body { overflow-x: clip; }
@@ -1176,42 +1176,81 @@
 </section>
 
 <section class="prob" id="problem" aria-labelledby="prob-h">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pr-rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></svg>
   <div class="prh">
     <div class="tag"><i></i>03 · Проблема → решение</div>
-    <h2 id="prob-h">Почему изучать Библию с&nbsp;современными инструментами всё ещё <em>сложно</em></h2>
-    <p class="prl">— и как мы это <b>меняем</b></p>
-    <div class="prk"><span class="lb r"><i></i>3 проблемы</span><svg viewBox="0 0 40 12" aria-hidden="true"><path d="M1 6h36M32 1.5 37.5 6 32 10.5"/></svg><span class="lb g"><i></i>3 решения</span></div>
+    <h2 id="prob-h">Почему изучать Библию с&nbsp;современными инструментами всё ещё <em>сложно</em> — и&nbsp;как мы это <b>меняем</b></h2>
+    <div class="prk"><span class="lb r"><i></i>Проблема</span><svg viewBox="0 0 40 12" aria-hidden="true"><path d="M1 6h36M32 1.5 37.5 6 32 10.5"/></svg><span class="lb g"><i></i>Решение</span></div>
   </div>
   <div class="pcs">
     <article class="prc">
-      <div class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="2.5" width="6.5" height="6.5" rx="1.5" transform="rotate(-22 4.75 5.75)"/><rect x="15.5" y="1" width="6" height="6" rx="1.5" transform="rotate(18 18.5 4)"/><rect x="9" y="9.5" width="6" height="6" rx="1.5" transform="rotate(-8 12 12.5)"/><rect x="2" y="16" width="5.5" height="5.5" rx="1.4" transform="rotate(14 4.75 18.75)"/><rect x="16.5" y="15.5" width="6" height="6" rx="1.5" transform="rotate(-30 19.5 18.5)"/></svg></div>
-      <div class="pn">01 · Проблема</div>
-      <h3 class="pq">Инструменты разбросаны</h3>
-      <p class="pp">Полезные ресурсы раскиданы по десяткам сайтов и приложений — переключаться между ними неудобно.</p>
-      <div class="ps"><span class="lb g"><i></i>Решение</span></div>
-      <h4 class="sh">Объединение</h4>
-      <div class="pv"><div class="pm"><img src="img/pr-tools.webp" alt="Главная: десятки форматов подключаются к тексту главы" loading="lazy" width="600" height="953"><b class="isl"></b></div></div>
-      <div class="pb"><p>Мини-приложения подключаются прямо к библейскому тексту. Вы сами выбираете, какие инструменты задействовать и как сочетать их между собой.</p></div>
+      <div class="pz pz-p">
+        <div class="pk"><span>Проблема</span><b>01</b></div>
+        <svg class="ill" viewBox="0 0 160 84" aria-hidden="true"><g filter="url(#pr-rough)">
+          <rect x="10" y="16" width="34" height="26" rx="5" transform="rotate(-14 27 29)"/><path d="M16 22h14" transform="rotate(-14 27 29)"/>
+          <rect x="112" y="8" width="36" height="28" rx="5" transform="rotate(11 130 22)"/><path d="M118 14h14" transform="rotate(11 130 22)"/>
+          <rect x="62" y="44" width="34" height="28" rx="5" transform="rotate(-5 79 58)"/><path d="M68 50h14" transform="rotate(-5 79 58)"/>
+          <rect x="120" y="52" width="28" height="22" rx="5" transform="rotate(-22 134 63)"/>
+          <path class="dsh" d="M46 34c8 6 10 10 14 14M98 52c6-6 10-14 14-22M30 48c-2 10 2 20 8 24"/>
+          <path class="x" d="M54 36l6 6M60 36l-6 6M104 34l6 6M110 34l-6 6"/></g></svg>
+        <h3 class="pq">Инструменты разбросаны</h3>
+        <p class="pp">Полезные ресурсы раскиданы по&nbsp;десяткам сайтов и&nbsp;приложений. Переключаться между ними неудобно.</p>
+      </div>
+      <div class="pa" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></svg></div>
+      <div class="pz pz-s">
+        <div class="pk"><span>Решение</span></div>
+        <svg class="ill" viewBox="0 0 160 84" aria-hidden="true">
+          <path d="M56 26c8-4 16-4 24 1 8-5 16-5 24-1v40c-8-4-16-4-24 1-8-5-16-5-24-1z"/><path d="M80 27v40"/>
+          <rect class="f" x="16" y="18" width="22" height="18" rx="4"/><rect class="f" x="16" y="48" width="22" height="18" rx="4"/>
+          <rect class="f" x="122" y="18" width="22" height="18" rx="4"/><rect class="f" x="122" y="48" width="22" height="18" rx="4"/>
+          <path d="M38 27h14M38 57h14M108 27h14M108 57h14"/><circle class="f" cx="53" cy="27" r="2.6"/><circle class="f" cx="53" cy="57" r="2.6"/><circle class="f" cx="107" cy="27" r="2.6"/><circle class="f" cx="107" cy="57" r="2.6"/></svg>
+        <h4 class="sh">Всё в одном месте</h4>
+        <p class="sp">Мини-приложения подключаются прямо к&nbsp;тексту Библии. Вы сами выбираете, какие инструменты использовать и&nbsp;как их сочетать.</p>
+      </div>
     </article>
     <article class="prc">
-      <div class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/><path d="M12 7.5v3M12 13v.1"/></svg></div>
-      <div class="pn">02 · Проблема</div>
-      <h3 class="pq">Новым идеям негде жить</h3>
-      <p class="pp">Авторам и разработчикам негде удобно разместить свои материалы, чтобы их нашли читатели.</p>
-      <div class="ps"><span class="lb g"><i></i>Решение</span></div>
-      <h4 class="sh">Мастерская сообщества</h4>
-      <div class="pv"><div class="pm"><img src="img/pr-shop.webp" alt="Мастерская: каталог инструментов с кнопками «Добавить» и «Установлен»" loading="lazy" width="600" height="953"><b class="isl"></b></div></div>
-      <div class="pb"><p>Открытая Мастерская, где авторы публикуют инструменты, а пользователи подключают их в один клик.</p></div>
+      <div class="pz pz-p">
+        <div class="pk"><span>Проблема</span><b>02</b></div>
+        <svg class="ill" viewBox="0 0 160 84" aria-hidden="true"><g filter="url(#pr-rough)">
+          <path d="M72 58h16M74 64h12"/><path d="M80 14a17 17 0 0 0-10 30.6c2 1.7 3 3.6 3 6.4h14c0-2.8 1-4.7 3-6.4A17 17 0 0 0 80 14z"/>
+          <path class="dsh" d="M30 74V40h22M108 40h22v34"/>
+          <path d="M118 12c2-6 12-6 12 1 0 5-6 5-6 10M124 29v.5"/><path d="M36 18c2-6 12-6 12 1 0 5-6 5-6 10M42 35v.5"/>
+          <path class="dsh" d="M30 74h28M102 74h28"/></g></svg>
+        <h3 class="pq">Новым идеям негде жить</h3>
+        <p class="pp">Авторам и&nbsp;разработчикам негде разместить свои материалы так, чтобы их нашли читатели.</p>
+      </div>
+      <div class="pa" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></svg></div>
+      <div class="pz pz-s">
+        <div class="pk"><span>Решение</span></div>
+        <svg class="ill" viewBox="0 0 160 84" aria-hidden="true">
+          <path d="M42 30l6-16h64l6 16"/><path d="M42 30c0 6 6 9 12.7 9s12.6-3 12.6-9c0 6 6 9 12.7 9s12.7-3 12.7-9c0 6 6 9 12.6 9S118 36 118 30z"/>
+          <path d="M48 39v32h64V39"/><rect class="f" x="58" y="48" width="16" height="16" rx="3"/><rect x="86" y="48" width="16" height="16" rx="3"/>
+          <circle class="f" cx="128" cy="62" r="11"/><path class="w" d="M128 56.5v11M122.5 62h11"/></svg>
+        <h4 class="sh">Мастерская сообщества</h4>
+        <p class="sp">Открытый каталог: авторы публикуют инструменты, а&nbsp;пользователи подключают их в&nbsp;один клик.</p>
+      </div>
     </article>
     <article class="prc">
-      <div class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6z"/><path d="M10 9.6a2 2 0 1 1 2.8 1.8c-.5.3-.8.7-.8 1.2v.6M12 16v.1"/></svg></div>
-      <div class="pn">03 · Проблема</div>
-      <h3 class="pq">Недоверие к авторам</h3>
-      <p class="pp">Когда материалы создают разные люди, непонятно, можно ли им доверять и не повредят ли они тексту Библии.</p>
-      <div class="ps"><span class="lb g"><i></i>Решение</span></div>
-      <h4 class="sh">Защита и модерация</h4>
-      <div class="pv"><div class="pm"><img src="img/pr-lock.webp" alt="Читалка: текст Библии в защищённой рамке, вставить что-то между строк нельзя" loading="lazy" width="600" height="953"><b class="isl"></b></div></div>
-      <div class="pb"><p>Текст защищён технически: его невозможно изменить или вставить что-то между строк — дополнительные материалы открываются только в отдельных окнах.</p><p>В общий каталог попадают лишь проверенные разработки, а новинки выносятся в отдельный раздел.</p></div>
+      <div class="pz pz-p">
+        <div class="pk"><span>Проблема</span><b>03</b></div>
+        <svg class="ill" viewBox="0 0 160 84" aria-hidden="true"><g filter="url(#pr-rough)">
+          <path d="M44 22c10-5 22-5 36 2 14-7 26-7 36-2v46c-10-5-22-5-36 2-14-7-26-7-36-2z"/><path d="M80 24v46"/>
+          <path class="thin" d="M52 34h20M52 42h20M52 50h14M88 34h20M88 58h20"/>
+          <path class="scr" d="M86 44c4-3 6 3 10 0s6 3 10 0 5 2 8 0"/>
+          <path d="M132 22c2-7 14-7 14 1 0 6-7 6-7 12M139 41v.5"/></g></svg>
+        <h3 class="pq">Недоверие к&nbsp;авторам</h3>
+        <p class="pp">Материалы создают разные люди. Непонятно, можно ли им доверять и&nbsp;не&nbsp;исказят ли они текст Библии.</p>
+      </div>
+      <div class="pa" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></svg></div>
+      <div class="pz pz-s">
+        <div class="pk"><span>Решение</span></div>
+        <svg class="ill" viewBox="0 0 160 84" aria-hidden="true">
+          <path d="M80 8l28 10v22c0 18-12 30-28 36-16-6-28-18-28-36V18z"/><path class="f" d="M80 16l21 7.5V40c0 13.5-9 22.5-21 27-12-4.5-21-13.5-21-27V23.5z"/>
+          <path class="w" d="M69 41l8 8 15-16"/>
+          <rect x="16" y="30" width="22" height="26" rx="4"/><path d="M21 38h12M21 44h12M21 50h8"/><rect x="122" y="30" width="22" height="26" rx="4"/><path d="M127 38h12M127 44h12M127 50h8"/></svg>
+        <h4 class="sh">Защита и&nbsp;модерация</h4>
+        <p class="sp">Текст Библии изменить нельзя: материалы открываются в&nbsp;отдельных окнах. В&nbsp;каталог попадают только проверенные разработки.</p>
+      </div>
     </article>
   </div>
 </section>
@@ -1998,6 +2037,13 @@
       addEventListener('scroll', q, { passive: true }); addEventListener('resize', rb); addEventListener('load', rb);
       if (window.ResizeObserver) new ResizeObserver(rb).observe(document.body);
       setTimeout(build, 400);
+    })();
+    // ---- 03 · пары «проблема → решение» проявляются при прокрутке ----
+    (function () {
+      var sec = document.getElementById('problem'); if (!sec || !window.IntersectionObserver) return;
+      sec.classList.add('rv');
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .2 });
+      [].slice.call(sec.querySelectorAll('.prc')).forEach(function (c, i) { c.style.transitionDelay = ''; c.querySelectorAll('.pz-p').forEach(function (p) { p.style.transitionDelay = (i * .12) + 's'; }); io.observe(c); });
     })();
     // ---- 04 · как это работает: прокрутка ведёт по шагам, кольцо показывает прогресс, в мокапе — сквозной сценарий прототипа ----
     (function () {
