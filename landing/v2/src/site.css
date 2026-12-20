@@ -111,8 +111,8 @@
   .st-cam { position: absolute; inset: 0; perspective: 1700px; perspective-origin: 50% 44%; }
   .st-ptr, .st-tilt, .st-rig { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
   .st-tilt { animation: tilt 9.5s cubic-bezier(.37,0,.63,1) -2s infinite alternate; }
-  .st-rig { animation: sway 7s cubic-bezier(.37,0,.63,1) -3.5s infinite alternate; }
-  @keyframes sway { from { transform: rotateY(-18deg); } to { transform: rotateY(18deg); } }
+  .st-rig { animation: sway 7s cubic-bezier(.37,0,.63,1) infinite alternate; }
+  @keyframes sway { from { transform: rotateY(-20deg); } to { transform: rotateY(6deg); } }
   @keyframes tilt { from { transform: translateY(-8px) rotateX(8deg) rotateZ(-.6deg); } to { transform: translateY(8px) rotateX(2.5deg) rotateZ(.6deg); } }
   .it { position: absolute; left: 0; top: 0; width: var(--w, 200px); transform-style: preserve-3d;
     transform: translate3d(var(--x, 0px), var(--y, 0px), var(--z, 0px)) rotateZ(var(--r, 0deg)); }
@@ -202,8 +202,8 @@
   .t-prophet { --x: -215px; --y: -372px; --z: -150px; --w: 140px; --r: -3deg; }
   .t-links { --x: -282px; --y: -228px; --z: -110px; --w: 160px; }
   .t-cube { --x: -340px; --y: -30px; --z: -230px; --w: 100px; }
-  .t-tree { --x: -262px; --y: 70px; --z: 60px; --w: 158px; }
-  .t-quest { --x: -262px; --y: 285px; --z: 100px; --w: 180px; }
+  .t-tree { --x: -262px; --y: 48px; --z: 60px; --w: 158px; }
+  .t-quest { --x: -262px; --y: 305px; --z: 100px; --w: 180px; }
   .t-samaria { --x: 215px; --y: -360px; --z: -170px; --w: 140px; --r: 2deg; }
   .t-chron { --x: 290px; --y: -205px; --z: -120px; --w: 150px; }
   .t-map { --x: 352px; --y: -26px; --z: -50px; --w: 104px; }
@@ -231,7 +231,7 @@
     .i0, .i4, .i5, .i10, .i14, .g1, .t-prophet { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .st-rig { animation: none; transform: rotateY(-14deg); }
+    .st-rig { animation: none; transform: rotateY(-20deg); }
     .st-tilt { animation: none; transform: rotateX(5deg); }
     .bob, .hp-g, .gl, .hp-scr, .hero-bg .beam, .st-floor { animation: none !important; }
     .js .st .in { opacity: 1; transform: translate(-50%, -50%); transition: none; }
