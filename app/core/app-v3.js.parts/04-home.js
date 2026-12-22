@@ -247,8 +247,8 @@
       return tlRow('ev', 'goverse', e.ref.split('-')[0], e.title, rangeRef(e.ref), placeChip(e.place) + whoRow(e.participants, 5));
     }).join('') + '</div>';
   }
-  // План главы: события, истины и новые персонажи по порядку стихов
-  var TRUTH_AT = { 'truth:love': 'JHN.3.16', 'truth:sin': 'JHN.8.34', 'truth:cross': 'JHN.19.30', 'truth:choice': 'JHN.20.31' }, FIRSTCH = null;
+  // План главы: события, образы и новые персонажи по порядку стихов
+  var FIRSTCH = null;
   function firstCh(id) {
     if (!FIRSTCH) { FIRSTCH = {}; Object.keys(MENT).forEach(function (v) { var c = chOf(v); MENT[v].forEach(function (m) { if (!(FIRSTCH[m.e] <= c)) FIRSTCH[m.e] = c; }); }); }
     return FIRSTCH[id] || 99;
@@ -257,9 +257,9 @@
     var p = gPlan(), c = p && p.chapters[n - 1], pts = [], seen = {};
     function vn(v) { return vOf(v); }
     ((c && c.events) || []).forEach(function (e) { var v = String(e.ref).split('-')[0]; pts.push({ n: vn(v), h: tlRow('ev' + (e.state === 'done' ? ' done' : e.state === 'current' ? ' now' : ''), 'goverse', v, e.title, rangeRef(e.ref) + (e.state === 'done' ? ' · прочитано' : '')) }); });
-    ((p && p.truths && p.truths.items) || []).forEach(function (t) {
-      var tv = TRUTH_AT[t.id]; if (!tv || chOf(tv) !== n) return;
-      pts.push({ n: vn(tv) + 0.5, h: tlRow('tr' + (t.open ? ' done' : ''), 'goverse', tv, t.open ? (t.line || 'Истина ' + t.n) : 'Истина ' + t.n + ' · откроется в тексте', rangeRef(tv)) });
+    ((p && p.images && p.images.items) || []).forEach(function (t) {
+      var tv = t.verseId; if (!tv || chOf(tv) !== n) return;
+      pts.push({ n: vn(tv) + 0.5, h: tlRow('tr' + (t.open ? ' done' : ''), 'goverse', tv, t.open ? 'Образ: ' + t.line : 'Образ ' + t.n + ' · откроется в тексте', rangeRef(tv)) });
     });
     chapterTabs(n).filter(function (t) { return t.id === 'people'; }).forEach(function (t) { t.items.forEach(function (it) {
       var first = it.verses.slice().sort(function (a, b) { return vn(a) - vn(b); })[0], e = ent(it.entityId), pb = personBlock(it.entityId);

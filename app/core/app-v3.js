@@ -976,8 +976,8 @@
       return tlRow('ev', 'goverse', e.ref.split('-')[0], e.title, rangeRef(e.ref), placeChip(e.place) + whoRow(e.participants, 5));
     }).join('') + '</div>';
   }
-  // План главы: события, истины и новые персонажи по порядку стихов
-  var TRUTH_AT = { 'truth:love': 'JHN.3.16', 'truth:sin': 'JHN.8.34', 'truth:cross': 'JHN.19.30', 'truth:choice': 'JHN.20.31' }, FIRSTCH = null;
+  // План главы: события, образы и новые персонажи по порядку стихов
+  var FIRSTCH = null;
   function firstCh(id) {
     if (!FIRSTCH) { FIRSTCH = {}; Object.keys(MENT).forEach(function (v) { var c = chOf(v); MENT[v].forEach(function (m) { if (!(FIRSTCH[m.e] <= c)) FIRSTCH[m.e] = c; }); }); }
     return FIRSTCH[id] || 99;
@@ -986,9 +986,9 @@
     var p = gPlan(), c = p && p.chapters[n - 1], pts = [], seen = {};
     function vn(v) { return vOf(v); }
     ((c && c.events) || []).forEach(function (e) { var v = String(e.ref).split('-')[0]; pts.push({ n: vn(v), h: tlRow('ev' + (e.state === 'done' ? ' done' : e.state === 'current' ? ' now' : ''), 'goverse', v, e.title, rangeRef(e.ref) + (e.state === 'done' ? ' · прочитано' : '')) }); });
-    ((p && p.truths && p.truths.items) || []).forEach(function (t) {
-      var tv = TRUTH_AT[t.id]; if (!tv || chOf(tv) !== n) return;
-      pts.push({ n: vn(tv) + 0.5, h: tlRow('tr' + (t.open ? ' done' : ''), 'goverse', tv, t.open ? (t.line || 'Истина ' + t.n) : 'Истина ' + t.n + ' · откроется в тексте', rangeRef(tv)) });
+    ((p && p.images && p.images.items) || []).forEach(function (t) {
+      var tv = t.verseId; if (!tv || chOf(tv) !== n) return;
+      pts.push({ n: vn(tv) + 0.5, h: tlRow('tr' + (t.open ? ' done' : ''), 'goverse', tv, t.open ? 'Образ: ' + t.line : 'Образ ' + t.n + ' · откроется в тексте', rangeRef(tv)) });
     });
     chapterTabs(n).filter(function (t) { return t.id === 'people'; }).forEach(function (t) { t.items.forEach(function (it) {
       var first = it.verses.slice().sort(function (a, b) { return vn(a) - vn(b); })[0], e = ent(it.entityId), pb = personBlock(it.entityId);
@@ -2179,8 +2179,15 @@
   function MASCOT(s) { return '<span class="mascot mhead" style="width:' + s + 'px;height:' + s + 'px"><img src="' + GMA + 'icon-head.webp" alt="" decoding="async"></span>'; }
   function MPEEK(face, cls) { return '<img class="gpk' + (cls ? ' ' + cls : '') + '" src="' + GMA + (MPOSE[face] || MPOSE.calm) + '.webp" alt="" aria-hidden="true" decoding="async">'; }
   function MFIG(name) { return '<img class="gfig" src="' + GMA + name + '.webp" alt="" aria-hidden="true" decoding="async">'; }
-  // Знак истины: оригами-сердце (знаки истин 2–4 — TODO, пока тоже сердце)
-  function TRUTH(s, c) { return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 104 L16 58 L28 24 L60 40 L92 24 L104 58 Z" fill="' + (c || '#19252A') + '"/><path d="M60 40 L60 104 L16 58 Z" fill="' + (c || '#19252A') + '" opacity=".72"/></svg>'; }
+  // Значки образов: плоское «оригами» — тёмная фигура и тень на половине
+  var GIMG = {
+    drop: ['M60 12 L94 70 C100 92 82 108 60 108 C38 108 20 92 26 70 Z', 'M60 12 L60 108 C38 108 20 92 26 70 Z'],
+    bread: ['M14 66 C16 40 38 30 60 30 C82 30 104 40 106 66 L96 92 L24 92 Z', 'M60 30 C38 30 16 40 14 66 L24 92 L60 92 Z'],
+    lamp: ['M16 72 L38 60 L80 60 L106 70 L84 94 L40 94 Z M88 58 C104 46 100 32 90 18 C80 34 76 48 88 58 Z', 'M16 72 L38 60 L60 60 L60 94 L40 94 Z'],
+    gate: ['M22 106 L22 52 C22 30 39 14 60 14 C81 14 98 30 98 52 L98 106 L76 106 L76 56 C76 46 69 38 60 38 C51 38 44 46 44 56 L44 106 Z', 'M22 106 L22 52 C22 30 39 14 60 14 L60 38 C51 38 44 46 44 56 L44 106 Z'],
+    vine: ['M60 12 L84 18 L76 38 L60 32 L44 38 L36 18 Z M45 44 a13 13 0 1 0 .1 0 Z M75 44 a13 13 0 1 0 .1 0 Z M60 64 a13 13 0 1 0 .1 0 Z M60 86 a11 11 0 1 0 .1 0 Z', 'M60 12 L60 32 L44 38 L36 18 Z M45 44 a13 13 0 1 0 .1 0 Z']};
+  function GIMGS(form, s, c) { var d = GIMG[form] || GIMG.drop; c = c || '#19252A'; return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 120 120" aria-hidden="true"><path d="' + d[0] + '" fill="' + c + '" opacity=".78"/><path d="' + d[1] + '" fill="' + c + '"/></svg>'; }
+  function gCells(items) { return items.map(function (c) { return '<span class="' + (c.open ? 'on' : '') + '">' + (c.open ? GIMGS(c.form, 22) : LOCK) + '</span>'; }).join(''); }
   var LOCK = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" fill="#B5C3C9"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#B5C3C9" stroke-width="2"/></svg>';
   function gref(id) { var p = String(id).split('.'); return p[1] + ':' + p[2]; }
   // Текст реплики: ссылки «4:10» нажимаемы (ui-rules §1)
@@ -2253,7 +2260,6 @@
     h += '<div class="gopts">' + m.options.map(function (o) { return '<button class="gopt' + (ao === o.id ? ' on' : '') + '" data-act="g" data-g="ans" data-id="' + esc(m.id) + '" data-o="' + o.id + '" aria-pressed="' + (ao === o.id) + '">' + esc(o.label) + '</button>'; }).join('') + (m.own ? '<button class="gopt own' + (ao === 'own' ? ' on' : '') + '" data-act="g" data-g="own"' + (ao === 'own' ? ' hidden' : '') + '>Свои мысли</button><div class="gown"' + (ao === 'own' ? '' : ' hidden') + '><textarea rows="3" placeholder="Твои мысли — видны только тебе" aria-label="Свои мысли">' + esc(ao === 'own' ? a.text || '' : '') + '</textarea><button class="btn sm" data-act="g" data-g="ans" data-id="' + esc(m.id) + '" data-o="own">Сохранить</button></div>' : '') + '</div>';
     if (a) {
       if (m.reply) h += '<p class="grep">' + gText(m.reply) + '</p>';
-      if (m.truth) h += '<span class="gtr">' + TRUTH(16, '#4A5A61') + 'Истина ' + m.truth.n + (m.truth.line ? ' · ' + esc(m.truth.line) : ' · скоро') + '</span>';
     }
     return h + '<button class="gcx" data-act="g" data-g="close" aria-label="Закрыть">×</button><button class="sr" data-act="g" data-g="close">Закрыть</button>';
   }
@@ -2286,20 +2292,21 @@
     setTimeout(function () { if (c.isConnected && c.classList.contains('hint')) { c.classList.remove('hint'); c.innerHTML = old; } }, 9000);
   }
 
-  /* --- итог шага и истина: «карта момента» поверх затемнения --- */
+  /* --- итог шага и образ: «карта момента» поверх затемнения --- */
   function gMoment(html) { var o = app.querySelector('.gmo'); if (o) o.remove(); var d = document.createElement('div'); d.className = 'gmo'; d.setAttribute('role', 'dialog'); d.innerHTML = html; (app.querySelector('.screen') || app).appendChild(d); return d; }
   function gEvList(evs) { return '<div class="gevs">' + evs.map(function (e) { return '<div class="gerow ' + e.state + '"><span class="gdot">' + (e.state === 'done' ? I('check', 11, 'currentColor', 3.6) : '') + '</span><span class="t">' + esc(e.title) + '</span>' + (e.ref ? '<span class="r">' + esc(rangeRef(e.ref).replace('Ин ', '')) + '</span>' : '') + '</div>'; }).join('') + '</div>'; }
   function gSummary(b) {
     var nx = b.next, h = '<div class="gmc pk">' + MPEEK('joy', 'top') + '<span class="glab">Иоанн ' + b.chapter.n + '</span><b class="gtt">' + esc(b.chapter.title) + '</b>' + gEvList(b.chapter.events.map(function (e) { return Object.assign({}, e, { state: e.state === 'current' ? 'done' : e.state }); })) + '<i class="gsep"></i>' +
       (b.thought ? '<p class="gth">' + gTextPlain(b.thought) + '</p>' : '') +
       ((b.opened || []).length ? '<div class="gop"><span class="glab">Открыто · факты</span><div>' + b.opened.map(function (f) { return '<button class="gfc" data-act="g" data-g="factsheet" data-id="' + esc(f.factId) + '"><i></i>' + esc(f.title) + '</button>'; }).join('') + '</div></div>' : '') + '</div>';
-    h += '<div class="gbtm">' + (b.finale ? '<button class="btn w" data-act="g" data-g="scene" data-id="finale">К финалу</button>' : nx ? '<button class="btn w" data-act="open" data-open="' + esc(nx.open) + '" data-params="' + esc(JSON.stringify(nx.params || {})) + '">Дальше: ' + esc(nx.label) + ' · ~' + nx.minutes + ' мин</button>' : '') + '<button class="glink" data-act="g" data-g="plan">' + esc(b.toPathLabel || 'К плану') + '</button></div>';
+    h += '<div class="gbtm">' + (b.finale ? '<button class="btn w" data-act="g" data-g="scene" data-id="finale">Оглянуться на книгу</button>' : nx ? '<button class="btn w" data-act="open" data-open="' + esc(nx.open) + '" data-params="' + esc(JSON.stringify(nx.params || {})) + '">Дальше: ' + esc(nx.label) + ' · ~' + nx.minutes + ' мин</button>' : '') + '<button class="glink" data-act="g" data-g="plan">' + esc(b.toPathLabel || 'К плану') + '</button></div>';
     return h;
   }
-  function gTruthHtml(t, cells, mode) {
-    var h = '<div class="gmc truth"><span class="glab">Истина ' + t.n + ' из 4</span><span class="gorig">' + TRUTH(96, '#19252A') + '</span><b class="gtt">' + esc(t.title || t.line) + '</b>' + (t.verse ? '<p class="gverse">«' + esc(t.verse.text) + '»<span>' + esc(ref(t.verse.id)) + '</span></p>' : '') + (t.text ? '<p class="gth">' + gTextPlain(t.text) + '</p>' : '') +
-      (cells ? '<div class="gcells">' + cells.map(function (c) { return '<span class="' + (c.open ? 'on' : '') + '">' + (c.open ? TRUTH(22, '#19252A') : LOCK) + '</span>'; }).join('') + '</div>' : '') + (mode === 'read' ? '<span class="glab" style="text-align:center">Открылась, пока ты читал(а)</span>' : '') + '</div>';
-    return h + '<div class="gbtm">' + (mode === 'step' ? '<button class="btn w" data-act="g" data-g="plan">К плану</button><button class="glink" data-act="g" data-g="truthnext">Читать дальше</button>' : '<button class="btn w" data-act="g" data-g="mclose">Продолжить</button>') + '</div>';
+  function gImageHtml(t, cells, note) {
+    var h = '<div class="gmc truth"><span class="glab">Образ ' + t.n + ' из ' + (cells ? cells.length : 5) + '</span><span class="gorig">' + GIMGS(t.form, 84) + '</span><b class="gtt">' + esc(t.title || t.line) + '</b>' + (t.verse ? '<p class="gverse">«' + esc(t.verse.text) + '»<span>' + esc(ref(t.verse.id)) + '</span></p>' : '') + (t.text ? '<p class="gth">' + gTextPlain(t.text) + '</p>' : '') +
+      (t.question ? '<p class="gth gimq">' + esc(t.question) + '</p>' : '') +
+      (cells ? '<div class="gcells">' + gCells(cells) + '</div>' : '') + (note ? '<span class="glab" style="text-align:center">' + esc(note) + '</span>' : '') + '</div>';
+    return h + '<div class="gbtm"><button class="btn w" data-act="g" data-g="mclose">Продолжить</button></div>';
   }
   var gSum = null;
   function gStepEnd(n) {
@@ -2314,8 +2321,8 @@
     var o = app.querySelector('.gpq'); if (o) o.remove(); var c = document.getElementById('gchip'); if (c) c.remove(); var bb = document.getElementById('gbub'); if (bb) bb.remove();
     var nx = b.next, d = document.createElement('div'); d.className = 'gpq'; d.setAttribute('role', 'status');
     var cur = ((b.chapter || {}).events || []).filter(function (e) { return e.state === 'current'; })[0], left = LAST - H.readCount();
-    d.innerHTML = '<span class="t"><b>' + (b.finale ? 'План пройден' : 'Пройдено' + (cur ? ': ' + esc(cur.title) : '')) + '</b><span>' + (b.truth ? 'Открылась истина · ' : '') + (nx ? 'Дальше: ' + esc(nx.title || nx.label) + ' · осталось ' + left : gCnt()) + '</span></span>' +
-      (b.finale ? '<button class="gl" data-act="g" data-g="scene" data-id="finale">К финалу</button>' : nx ? '<button class="gl" data-act="open" data-open="' + esc(nx.open) + '" data-params="' + esc(JSON.stringify(nx.params || {})) + '">Дальше</button>' : '') +
+    d.innerHTML = '<span class="t"><b>' + (b.finale ? 'Книга прочитана до конца' : 'Пройдено' + (cur ? ': ' + esc(cur.title) : '')) + '</b><span>' + (b.image ? 'Открылся образ · ' : '') + (nx ? 'Дальше: ' + esc(nx.title || nx.label) + ' · осталось ' + left : gCnt()) + '</span></span>' +
+      (b.finale ? '<button class="gl" data-act="g" data-g="scene" data-id="finale">Оглянуться</button>' : nx ? '<button class="gl" data-act="open" data-open="' + esc(nx.open) + '" data-params="' + esc(JSON.stringify(nx.params || {})) + '">Дальше</button>' : '') +
       '<button class="gx" data-act="g" data-g="pqclose" aria-label="Закрыть">' + I('close', 18, 'currentColor', 2.4) + '</button>';
     var y0 = 0; d.addEventListener('touchstart', function (e) { y0 = e.touches[0].clientY; }, { passive: true });
     d.addEventListener('touchend', function (e) { if (e.changedTouches[0].clientY - y0 > 36) d.remove(); }, { passive: true });
@@ -2368,7 +2375,7 @@
       var ppl = H.on('bsa.dossier') ? (e.people || []).filter(function (p) { return ent(p).type === 'person'; }) : [];
       return '<div class="gnode ' + (read || e.state === 'done' ? 'done' : '') + '"><span class="gdot">' + (read || e.state === 'done' ? I('check', 11, 'currentColor', 3.4) : '') + '</span><span class="x"><b>' + esc(e.title) + '</b>' + (e.key ? '<button class="gkey" data-act="goverse" data-id="' + e.key.ref + '"><i>«' + esc(e.key.text) + '»</i> ' + esc(gref(e.key.ref)) + '</button>' : '') + '</span>' + (ppl.length ? '<span class="stack sm">' + ppl.slice(0, 3).map(function (p) { return avatarOf(p, 's28'); }).join('') + '</span>' : '') + '</div>';
     }).join('') + '</div>';
-    if (b.truth) h += '<p class="gtline">' + TRUTH(16, '#B8E026') + 'Открылась истина ' + (b.truth.n || '') + (b.truth.line ? ' · ' + esc(b.truth.line) : '') + '</p>';
+    if (b.image) h += '<p class="gtline">' + GIMGS(b.image.form, 16, '#B8E026') + 'Открылся образ «' + esc(b.image.line || '') + '»</p>';
     return h + '<button class="gto" data-act="g" data-g="plan">' + esc(b.label || 'К плану') + ' ›</button></section>';
   }
 
@@ -2378,7 +2385,6 @@
   function pageGuide(prm) {
     prm = prm || {};
     if (prm.page === 'chronicle') return pageGChron();
-    if (prm.page === 'churches') return pageGChurches();
     if (prm.page === 'scene') return pageGScene(prm.scene || 'onboard');
     gReset(); var p = gPlan(); if (!p) return titled('Путеводитель', '<div class="empty">Включите формат «Путеводитель» в Мастерской</div>');
     if (!p.onboarded && !p.started) return pageGScene('onboard');  // анкета — только пока Путеводитель не начат
@@ -2394,14 +2400,14 @@
       ((c.events || []).length ? gEvList(c.events.map(function (e) { return Object.assign({}, e, { state: e.state === 'current' ? 'current' : e.state }); })) : '<p class="meta" style="color:#4A5A61;margin:0">События этой главы появятся позже</p>') + '<span style="margin-top:auto"></span>' +
       (cur && nx ? '<button class="gcta" data-act="open" data-open="' + esc(nx.open) + '" data-params="' + esc(JSON.stringify(nx.params || {})) + '">' + esc(nx.cta || 'Продолжить') + ': ' + esc(nx.title) + ' <span>· ~' + nx.minutes + ' мин</span></button>' : '<button class="gcta ghost" data-act="read" data-ch="' + cn + '">' + (c.state === 'done' ? 'Перечитать Ин ' + cn : 'Читать Ин ' + cn) + '</button>') + '</div>' +
       (c.thought ? '<button class="gmasb" data-act="g" data-g="thought" data-id="' + cn + '" aria-label="Мысль маскота о главе">' + MASCOT(72, 'joy') + (cur ? '<i></i>' : '') + '</button>' : '') + '</div>'; }).join('') + '</div><div class="hdots gdots" id="gdots" aria-hidden="true">' + p.chapters.map(function (x, i) { return '<i class="' + (i === cn - 1 ? 'on' : '') + '"></i>'; }).join('') + '</div>';
-    var t = p.truths;
-    body += '<div class="gtruths"><span class="cells">' + t.items.map(function (x) { return '<span class="' + (x.open ? 'on' : '') + '">' + (x.open ? TRUTH(22, '#19252A') : LOCK) + '</span>'; }).join('') + '</span><span class="t"><b>Истины · ' + t.open + ' из ' + t.total + '</b><span>Откроются сами по ходу чтения — где именно, секрет.</span></span></div>';
+    var t = p.images;
+    body += '<div class="gtruths"><span class="cells">' + gCells(t.items) + '</span><span class="t"><b>Образы · ' + t.open + ' из ' + t.total + '</b><span>Открываются по ходу чтения.</span></span></div>';
     if (p.draft) body += '<p class="gdraft">Тексты — черновик</p>';
     return '<div class="screen">' + body + '</div></div>';
   }
   function gAfterPlan() {
     var p = gPlan(); if (!p) return;
-    var pt = (p.pendingTruths || [])[0]; if (pt && !ui.gTruthSeen[pt.id]) { ui.gTruthSeen[pt.id] = 1; gMoment(gTruthHtml(pt, p.truths.items, 'read')); gcmd('seen', { kind: 'scene', id: pt.id }); gReset(); }
+    var pt = (p.pendingImages || [])[0]; if (pt && !ui.gImageSeen[pt.id]) { ui.gImageSeen[pt.id] = 1; gMoment(gImageHtml(pt, p.images.items, 'Открылся по ходу чтения')); gcmd('seen', { kind: 'scene', id: pt.id }); gReset(); }
     else if (p.mascot && p.mascot.text && !ui.gWelcome) { ui.gWelcome = 1; gThought({ text: p.mascot.text, refs: p.mascot.refs }, 'О плане'); }
   }
   function gThought(t, label) {
@@ -2412,8 +2418,9 @@
   /* --- Хроника (H1): ответы скрыты, только найденные факты --- */
   function pageGChron() {
     var c = gpage({ page: 'chronicle' }); if (!c) return titled('Хроника', '');
-    var body = gTop('Хроника', gMenuBtn()), t = c.truths;
-    body += '<div class="gtruths top"><span class="cells">' + t.items.map(function (x) { return '<span class="' + (x.open ? 'on' : '') + '">' + (x.open ? TRUTH(22, '#19252A') : LOCK) + '</span>'; }).join('') + '</span><span class="t"><b>Истины · ' + t.open + ' из ' + t.total + '</b><span>' + esc(t.items.filter(function (x) { return x.open; }).map(function (x) { return x.line; }).join(' · ') || 'Пока закрыты') + '</span></span></div>';
+    var body = gTop('Хроника', gMenuBtn()), t = c.images;
+    var got = t.items.filter(function (x) { return x.open; });
+    body += '<div class="gtruths top"><span class="cells">' + gCells(t.items) + '</span><span class="t"><b>Образы · ' + t.open + ' из ' + t.total + '</b><span class="gimgs">' + (got.length ? got.map(function (x) { return '<button class="glink" data-act="g" data-g="image" data-id="' + esc(x.id) + '">' + esc(x.line) + '</button>'; }).join('') : 'Пока не открыты') + '</span></span></div>';
     var chs = c.chapters || [];
     if (!chs.length) body += '<div class="empty">Здесь появятся события, когда пройдёшь первый шаг</div>';
     body += '<div class="grail chron">' + chs.map(function (ch) {
@@ -2435,7 +2442,7 @@
     openSheet('<div class="pad"><span class="mono">Факт · ' + esc(ref(f.verseId)) + '</span><h2 style="font-size:22px">' + esc(f.mark.title) + '</h2>' + (f.mark.body || []).map(function (p) { return '<p class="desc">' + esc(p) + '</p>'; }).join('') + (srcRefs(f.mark.sources) ? '<p class="meta">Источники: ' + esc(srcRefs(f.mark.sources)) + '</p>' : '') + '<button class="btn w" data-act="goverse" data-id="' + f.verseId + '">Читать ' + esc(ref(f.verseId)) + '</button></div>', { label: f.mark.title });
   }
 
-  /* --- Вход (Q6/Q7), финал (F4), после выбора (G13), церкви (G14): «выбор картами» --- */
+  /* --- Вход (Q6/Q7) и финал «Оглянуться на книгу»: «выбор картами» --- */
   function pageGScene(scene) {
     var s = gpage({ page: 'scene', scene: scene }); if (!s) return titled('Путеводитель', '');
     if (scene === 'onboard') {
@@ -2445,28 +2452,15 @@
         '<div class="gcards">' + q.cards.map(function (c) { var on = q.multi ? pk && pk.indexOf(c.id) >= 0 : pick === c.id; return '<button class="gcardo' + (on ? ' on' : '') + '" data-act="g" data-g="onbpick" data-id="' + esc(c.id) + '" aria-pressed="' + !!on + '">' + esc(c.label) + '</button>'; }).join('') + '</div></div>' +
         '<div class="gbtm fixed"><button class="btn w"' + (pick ? '' : ' disabled') + ' data-act="g" data-g="onbnext">' + (o.i < s.questions.length - 1 ? 'Далее' : 'Начнём') + '</button></div>' + (s.draft ? '<p class="gdraft abs">Тексты — черновик</p>' : '') + '</div>';
     }
-    if (scene === 'finale') {
-      var ch = s.chosen;
+    if (scene === 'finale' || scene === 'after') {
+      var sq = s.questions[0], aq = s.questions[1];
       return '<div class="screen gscene">' + '<div class="gtop"><button class="glass" data-act="back" aria-label="Назад">' + I('left', 20, 'currentColor', 2) + '</button><span></span></div>' +
-        '<div class="gsc">' + MPEEK('read', 'big') + '<div class="gsay"><span class="gverse">«' + esc(s.verse.text) + '»<i>' + esc(ref(s.verse.id)) + '</i></span><b>' + gTextPlain(s.text) + '</b></div>' +
-        '<div class="gmcs">' + s.options.map(function (c) { return '<button class="gmco' + (ch === c.id ? ' on' : '') + '" data-act="g" data-g="finpick" data-id="' + esc(c.id) + '">' + esc(c.label) + '</button>'; }).join('') + '</div></div>' + (s.draft ? '<p class="gdraft abs">Тексты — черновик</p>' : '') + '</div>';
-    }
-    if (scene === 'after') {
-      var c2 = s.content || {};
-      return '<div class="screen gscene">' + '<div class="gtop"><button class="glass" data-act="back" aria-label="Назад">' + I('left', 20, 'currentColor', 2) + '</button><span></span></div>' +
-        '<div class="gsc">' + MPEEK('joy', 'big') + '<div class="gsay"><b>' + esc(c2.title || '') + '</b><span>' + esc(c2.line || '') + '</span>' + (c2.prayer ? '<p class="gprayer">' + esc(c2.prayer) + '</p>' : '') + '</div>' +
-        '<div class="gmcs">' + (s.actions || []).map(function (a, i) { return '<button class="gmco' + (i ? '' : ' main') + '" data-act="open" data-open="' + esc(a.open) + '" data-params="' + esc(JSON.stringify(a.params || {})) + '">' + esc(a.label) + '</button>'; }).join('') + '</div></div>' + (s.draft ? '<p class="gdraft abs">Тексты — черновик</p>' : '') + '</div>';
+        '<div class="gsc gfin">' + MPEEK('read', 'big') + '<div class="gsay"><b>' + esc(s.title) + '</b><span>' + gTextPlain(s.text) + '</span></div>' +
+        (sq.options.length ? '<p class="gfq">' + esc(sq.question) + '</p><div class="gmcs gfsc">' + sq.options.map(function (o) { var on = sq.chosen === o.id; return '<button class="gmco' + (on ? ' on' : '') + '" data-act="g" data-g="finscene" data-id="' + esc(o.id) + '" aria-pressed="' + on + '">' + esc(o.title) + '<span>' + esc(o.label) + '</span></button>'; }).join('') + '</div>' : '') +
+        '<p class="gfq">' + esc(aq.question) + '</p><div class="gown gfown"><textarea id="gfinq" rows="3" placeholder="Можно записать здесь — видно только тебе" aria-label="' + esc(aq.question) + '">' + esc(aq.value) + '</textarea><button class="btn sm" data-act="g" data-g="finsave">Сохранить</button></div>' +
+        '<div class="gmcs">' + s.actions.map(function (a, i) { return '<button class="gmco' + (i ? '' : ' main') + '" data-act="open" data-open="' + esc(a.open) + '" data-params="' + esc(JSON.stringify(a.params || {})) + '">' + esc(a.label) + '</button>'; }).join('') + '</div>' + (s.draft ? '<p class="gdraft">Тексты — черновик</p>' : '') + '</div></div>';
     }
     return titled('Путеводитель', '');
-  }
-  function pageGChurches() {
-    var q = ui.gCity || '', s = gpage({ page: 'churches', query: q }) || {};
-    var body = gTop('Церкви рядом') + '<div class="search" style="padding-top:8px"><label>' + I('search', 20, 'currentColor', 2) + '<input id="gcity" type="search" placeholder="Город" value="' + esc(q) + '" aria-label="Город"></label></div>';
-    if (q && (s.results || []).length) body += '<div class="elist">' + s.results.map(function (r) { return '<div class="erow" style="align-items:flex-start"><span class="av s40" style="background:var(--surface-2)">' + I('pin', 18, 'var(--m-place)') + '</span><span class="t"><b>' + esc(r.name) + '</b><span>' + esc(r.address) + '</span>' + (r.contacts || []).map(function (c) { return '<span>' + esc(c.value) + '</span>'; }).join('') + '</span></div>'; }).join('') + '</div>';
-    else if (q) body += '<div class="empty">' + esc((s.empty && s.empty.line) || 'Пока не нашли церковь в этом городе') + '<button class="btn sm" data-act="toast" data-msg="Напишите нам — поможем найти">Напиши нам</button></div>';
-    else body += '<div class="chips" style="margin:16px">' + (s.cities || []).map(function (c) { return '<button class="tag" data-act="g" data-g="city" data-id="' + esc(c.split(',')[0]) + '">' + esc(c) + '</button>'; }).join('') + '</div>';
-    if (s.stub) body += '<p class="gdraft">Список — пример, не настоящие адреса</p>';
-    return shell('<div style="padding-top:44px">' + body + '</div>');
   }
   function gMenu() {
     var p = gPlan() || {}, th = p.themes || {};
@@ -2489,7 +2483,7 @@
       case 'back': var pp = gPill; gPillOff(); gPill = null; if (pp) { scrollToVerse(pp.vid, true); setTimeout(function () { gOpenCloud(pp.kind, pp.id, pp.vid, true); }, 380); } break;
       case 'hint': var c = document.getElementById('gchip'), h = c && c._hint; if (h) openTarget(h.open, h.params); break;
       case 'plan': closeSheet(true); var mo = app.querySelector('.gmo'); if (mo) mo.remove(); gReset(); ui.planCh = 0; if (gTopItem() && gTopItem().id === 'research' && !(gTopItem().params || {}).page) render(); else { ui.stack.push({ id: 'research', params: {} }); render(); } break;
-      case 'truthnext': if (gSum) gMoment(gSummary(gSum)); else { var mo2 = app.querySelector('.gmo'); if (mo2) mo2.remove(); } break;
+      case 'image': var iv = gpage({ page: 'scene', scene: 'image', imageId: id }); if (iv && iv.image.open) gMoment(gImageHtml(iv.image, iv.cells)); break;
       case 'pqclose': var pq = app.querySelector('.gpq'); if (pq) pq.remove(); break;
       case 'mclose': var mo3= app.querySelector('.gmo'); if (mo3) mo3.remove(); break;
       case 'chron': gCloseCloud(); closeSheet(true); ui.stack.push({ id: 'research', params: { page: 'chronicle' } }); render(); break;
@@ -2507,8 +2501,9 @@
       case 'onbnext': var sq2 = gpage({ page: 'scene', scene: 'onboard' }); if (ui.gOnb.i < sq2.questions.length - 1) { ui.gOnb.i++; render(); } else { var oan = ui.gOnb.a; gcmd('onboard', { answers: { like: (oan.like || [])[0], likes: oan.like || [] } }); ui.gOnb = null; gReset(); ui.stack[ui.stack.length - 1] = { id: 'research', params: {} }; render(); } break;
       case 'onbback': if (ui.gOnb && ui.gOnb.i > 0) { ui.gOnb.i--; render(); } else { ui.gOnb = null; ui.stack.pop(); render(); } break;
       case 'onbskip': gcmd('skipOnboard'); ui.gOnb = null; gReset(); ui.stack[ui.stack.length - 1] = { id: 'research', params: {} }; render(); break;
-      case 'finpick': gcmd('choose', { choice: id }); ui.stack[ui.stack.length - 1] = { id: 'research', params: { page: 'scene', scene: 'after' } }; render(); break;
-      case 'city': ui.gCity = id; render(); break;
+      // выбор сцены и заметка — без перерисовки, чтобы не сбивать прокрутку и набранный текст
+      case 'finscene': gcmd('reflect', { scene: id }); var fs = gpage({ page: 'scene', scene: 'finale' }), rr = fs.actions[0], rb = app.querySelector('.gfin .gmco.main'); app.querySelectorAll('.gfsc .gmco').forEach(function (x) { var on = x.dataset.id === id; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); }); if (rb) { rb.textContent = rr.label; rb.dataset.open = rr.open; rb.dataset.params = JSON.stringify(rr.params); } break;
+      case 'finsave': var ta = document.getElementById('gfinq'); if (ta) { gcmd('reflect', { question: ta.value.trim() }); toast('Сохранено на этом устройстве'); } break;
       case 'plbook': ui.plBook = !ui.plBook; render(); break;
       case 'plsrc': plSrcSheet(); break;
       case 'plsrcset': ui.plSrc = id; ui.plFi = 0; closeSheet(); render(); break;
@@ -2517,7 +2512,7 @@
     }
   }
   function gTopItem() { return ui.stack[ui.stack.length - 1]; }
-  ui.gHookOff = {}; ui.gShown = {}; ui.gTruthSeen = {};
+  ui.gHookOff = {}; ui.gShown = {}; ui.gImageSeen = {};
 
   /* ---------- Путеводитель ---------- */
   var TOUR = [
