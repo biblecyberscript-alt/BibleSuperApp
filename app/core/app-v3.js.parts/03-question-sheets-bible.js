@@ -141,7 +141,7 @@
     var e = ent(id);
     if (e.type === 'person') return openPerson(id, verse);
     if (e.type === 'place') return openPlace(id, verse);
-    openSheet('<div class="pad"><span class="mono">Группа</span><h2>' + esc(e.name) + '</h2><p class="desc">' + esc(e.short || '') + '</p>' + firstLine(e, id) + '</div>');
+    openSheet('<div class="pad"><span class="mono">Группа</span><h2>' + esc(e.name) + '</h2><p class="desc">' + esc(e.desc || e.short || '') + '</p>' + firstLine(e, id) + '</div>');
   }
   function tagsHtml(tags, id, max) { if (!tags.length) return ''; var vis = tags.slice(0, max || 3), more = tags.length - vis.length; return '<div class="tags">' + vis.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + (more > 0 ? '<button class="tag" data-act="alltags" data-id="' + esc(id) + '">+' + more + '</button>' : '') + '</div>'; }
   // Шапка превью места/маршрута: картинка формата; если формат даёт живую карту (embed) — она проявляется поверх, когда отрисуется
