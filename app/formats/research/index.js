@@ -395,6 +395,25 @@
     {"factId": "mary-johns-way-of-naming", "about": "person:mary-mother-jesus", "cat": "legacy", "certainty": "sure", "verseId": "JHN.2.1", "phrase": "Матерь Иисуса была там", "title": "Как Иоанн называет Его мать", "body": ["Иоанн не называет мать Иисуса по имени ни на свадьбе, ни у креста.", "Рядом, в том же стихе у креста, по имени названы Мария Клеопова и Мария Магдалина."], "sources": [{"ref": "Ин 2:1", "title": "Мария в Кане", "john": "JHN.2.1"}, {"ref": "Ин 19:25", "title": "Женщины у креста", "john": "JHN.19.25"}]}];
   /* DOSSIER_FACTS:END */
   // Факты о местах для карточки места: всегда открыты, 4 категории, src 'scripture' (ref) или 'history' (source).
+  // Направления фактов — одни на всё приложение: путеводитель, люди, места, карта. У каждого свой знак, тон и сцена.
+  const DIRS = [
+    {id: 'power', title: 'Власть и закон'}, {id: 'life', title: 'Быт и ремёсла'}, {id: 'faith', title: 'Вера и обычаи'},
+    {id: 'nature', title: 'Земля и природа'}, {id: 'word', title: 'Слова и рукописи'}, {id: 'people', title: 'Люди и судьбы'}];
+  // Наполнение глав 5–12. facts — «остановки» в тексте, dossierFacts — о людях, questions — вопросы читателю.
+  const MORE_A = {
+    facts: [],
+    dossierFacts: [],
+    questions: {}
+  };
+
+  // Наполнение глав 13–21.
+  const MORE_B = {
+    facts: [],
+    dossierFacts: [],
+    questions: {}
+  };
+  [MORE_A, MORE_B].forEach(m => { facts.push(...m.facts); dossierFacts.push(...m.dossierFacts); Object.assign(QUESTIONS, m.questions); });
+
   /* PLACE_FACTS:BEGIN — генерирует work/build_place_facts.py из guide/place_facts/out/reviewed.json (Codex gpt-6.2-sol + проверка), не править руками */
   const placeFacts = [
     {"factId": "jerusalem-roman-standards", "about": "place:jerusalem", "cat": "power", "src": "history", "title": "Спор о римских знаменах", "short": "По Иосифу Флавию, Пилат ввез в Иерусалим знамена с изображением императора. Противники изображений отправились к префекту в Кесарию и добились их вывоза из города.", "source": "Иосиф Флавий, Иудейская война 2.9.2–3 (§§ 169–174)"},
