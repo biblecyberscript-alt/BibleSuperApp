@@ -2142,3 +2142,4 @@ section.flow3{padding-bottom:12px}
 .screen:has(~.nav)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:104px;z-index:33;pointer-events:none;background:linear-gradient(180deg,rgba(var(--ground-rgb),0),rgba(var(--ground-rgb),.86) 56%,var(--ground));transition:opacity .25s linear}
 .screen:has(~.nav.hide)::after,.screen[inert]::after{opacity:0}
 .app:has(>.viewer) .screen::after{opacity:0}
+.vback.still .vtshade,.vback.still .vbshade{display:none}
