@@ -447,7 +447,7 @@ window.BSA_ENTITIES={
     "person:high-priest-acquaintance": {
       "type": "person",
       "name": "Ученик, знакомый первосвященнику",
-      "short": "Ученик, знакомый первосвященнику",
+      "short": "Провёл Петра во двор первосвященника",
       "aka": [],
       "firstRef": "JHN.18.15",
       "chapters": [
@@ -511,7 +511,7 @@ window.BSA_ENTITIES={
     "person:caesar": {
       "type": "person",
       "name": "Кесарь",
-      "short": "Римский император",
+      "short": "Римский император (тогда — Тиберий)",
       "aka": [],
       "firstRef": "JHN.19.12",
       "chapters": [
