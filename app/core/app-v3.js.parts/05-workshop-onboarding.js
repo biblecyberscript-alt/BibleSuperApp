@@ -84,7 +84,7 @@
     if (onb === 3) h += '<p class="verse" style="margin:0;top:120px"><span><sup class="mono" style="letter-spacing:0;margin-right:6px">4:5</sup>' + esc(VERSE['JHN.4.5'].t).replace('Сихарь', '<span class="e place">Сихарь</span>') + '</span></p><div class="orows">' + [['fmap', 'Карта', 'где это'], ['fperson', 'Персонажи', 'кто там был'], ['fguide', 'Путеводитель', 'что важно знать']].map(function (x) { return '<div><i>' + I(x[0], 22) + '</i><span><b>' + x[1] + '</b> — ' + x[2] + '</span></div>'; }).join('') + '</div>';
     if (onb === 4) h += onbPick();
     if (onb === 5) h += '<div class="osz"><p style="font-size:' + (ui.fs >= 18 ? 18 : 14) + 'px"><sup class="mono">1:1</sup>' + esc(VERSE['JHN.1.1'] ? VERSE['JHN.1.1'].t : 'В начале было Слово, и Слово было у Бога, и Слово было Бог.') + '</p><div>' + [[14, 'Обычный', 14], [22, 'Крупный', 20]].map(function (o) { var on = (o[0] === 22) === (ui.fs >= 18); return '<button class="' + (on ? 'on' : '') + '" data-act="onbfs" data-id="' + o[0] + '" aria-pressed="' + on + '"><b style="font-size:' + o[2] + 'px">Аа</b><span>' + o[1] + '</span></button>'; }).join('') + '</div></div>';
-    h += '<div class="foot"><span class="mono">0' + (onb + 1) + ' / 06</span><h1>' + foot[0] + '</h1><p>' + foot[1] + '</p><button class="btn w" style="height:56px;border-radius:28px;font-size:17px" data-act="onb" data-id="' + (onb === 5 ? 'done' : 'next') + '">' + foot[2] + '</button></div>';
+    h += '<div class="foot"><span class="mono num">0' + (onb + 1) + ' / 06</span><h1>' + foot[0] + '</h1><p>' + foot[1] + '</p><button class="btn w" style="height:56px;border-radius:28px;font-size:16px" data-act="onb" data-id="' + (onb === 5 ? 'done' : 'next') + '">' + foot[2] + '</button></div>';
     d.innerHTML = h;
   }
 

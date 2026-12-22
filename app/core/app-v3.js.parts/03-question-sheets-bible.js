@@ -15,16 +15,16 @@
     var row = sc.querySelector('.v[data-vid="' + ask.vid + '"]'), scr = document.getElementById('scr');
     var y = scr.offsetTop + row.offsetTop + row.offsetHeight;
     var m = ask.g.mark, a = m.answer || {}, h = '';
-    if (ask.stage === 'q') h = '<span class="lbl">ВОПРОС · ' + ref(ask.vid).toUpperCase() + '</span><span class="q">' + esc(m.question) + '</span><div class="row"><button class="btn dark sm" data-act="askgo">Узнать</button><button class="later" data-act="askclose">Позже</button></div>';
+    if (ask.stage === 'q') h = '<span class="lbl">Вопрос · ' + ref(ask.vid) + '</span><span class="q">' + esc(m.question) + '</span><div class="row"><button class="btn dark sm" data-act="askgo">Узнать</button><button class="later" data-act="askclose">Позже</button></div>';
     else if (ask.stage === 'a' || ask.stage === 's') {
-      h = '<span class="lbl">ОТВЕТ · ' + ref(ask.vid).toUpperCase() + '</span><h3>' + esc(a.title) + '</h3>' + (a.body || []).map(function (p) { return '<p>' + lr(esc(p)) + '</p>'; }).join('');
+      h = '<span class="lbl">Ответ · ' + ref(ask.vid) + '</span><h3>' + esc(a.title) + '</h3>' + (a.body || []).map(function (p) { return '<p>' + lr(esc(p)) + '</p>'; }).join('');
       var src = a.sources || [];
       if (src.length) h += '<button class="divider" data-act="srctoggle" aria-expanded="' + (ask.stage === 's') + '">Источники' + (ask.stage === 's' ? '' : ' · ' + src.length) + I(ask.stage === 's' ? 'up' : 'down', 16, 'currentColor', 2.2) + '</button>';
       if (ask.stage === 's') h += src.map(function (s, i) { return '<button class="src" data-act="src" data-id="' + i + '">' + I(s.external ? 'doc' : 'book', 20, '#19252A') + '<span class="t"><b>' + esc(s.ref) + '</b><span>' + esc(s.title) + '</span></span>' + I('right', 16, '#3A4448', 2) + '</button>'; }).join('');
       h += '<div class="row"><button class="btn dark sm" data-act="askdone">Понятно</button></div>';
     } else if (ask.stage === 'x') {
       var s = (a.sources || [])[ask.src] || {};
-      h = '<div class="top"><button data-act="srcback">' + I('left', 18, 'currentColor', 2) + 'К ответу</button><button class="x" data-act="askdone" aria-label="Закрыть">' + I('close', 16, 'currentColor', 2.2) + '</button></div><span class="lbl">ИСТОЧНИК' + (s.external ? '' : ' · СИНОДАЛЬНЫЙ ПЕРЕВОД') + '</span><h3>' + esc(s.ref) + '</h3>';
+      h = '<div class="top"><button data-act="srcback">' + I('left', 18, 'currentColor', 2) + 'К ответу</button><button class="x" data-act="askdone" aria-label="Закрыть">' + I('close', 16, 'currentColor', 2.2) + '</button></div><span class="lbl">Источник' + (s.external ? '' : ' · Синодальный перевод') + '</span><h3>' + esc(s.ref) + '</h3>';
       if (s.john) h += '<p><sup>' + vOf(s.john) + '</sup>' + esc(VERSE[s.john].t) + '</p><button class="btn dark sm" data-act="srcgo" data-id="' + s.john + '">Открыть ' + esc(ref(s.john)) + I('arrow', 16, 'currentColor', 2.2) + '</button>';
       else h += (s.text || []).map(function (t) { return '<p>' + (t[0] ? '<sup>' + esc(t[0]) + '</sup>' : '') + esc(t[1]) + '</p>'; }).join('') + (s.external ? '' : '<p style="font-size:13px;color:#4F6673">Книга появится в приложении вместе со всей Библией.</p>');
     }
@@ -94,7 +94,7 @@
     sh.classList.remove('in'); sc.classList.remove('in');
     setTimeout(function () { if (layer.contains(sh)) layer.innerHTML = ''; if (cb) cb(); }, 360);
   }
-  function nameSize(name) { var t = String(name), w = t.split(/\s+/).reduce(function (m, x) { return Math.max(m, x.length); }, 0); return t.length > 26 ? 19 : t.length > 16 ? 22 : w <= 9 ? 30 : w <= 12 ? 24 : 20; }
+  function nameSize(name) { var t = String(name), w = t.split(/\s+/).reduce(function (m, x) { return Math.max(m, x.length); }, 0); return t.length > 26 ? 18 : t.length > 16 ? 20 : w <= 9 ? 28 : w <= 12 ? 24 : 20; }
   function eventsHere(id) { return (ENT.events || []).filter(function (e) { return (e.participants || []).indexOf(id) >= 0 && e.ref.indexOf('JHN.' + ui.ch + '.') === 0; }); }
   function factsLine(id) { var f = H.on('bsa.research') ? (H.zone('entity.facts', { entityId: id })[0] || {}).block : null; return f && f.counter && f.counter.total ? 'факты ' + f.counter.open + ' из ' + f.counter.total : ''; }
 
@@ -102,7 +102,7 @@
     var e = ent(id);
     if (e.type === 'person') return openPerson(id, verse);
     if (e.type === 'place') return openPlace(id, verse);
-    openSheet('<div class="pad"><span class="mono">ГРУППА</span><h2>' + esc(e.name) + '</h2><p class="desc">' + esc(e.short || '') + '</p>' + firstLine(e, id) + '</div>');
+    openSheet('<div class="pad"><span class="mono">Группа</span><h2>' + esc(e.name) + '</h2><p class="desc">' + esc(e.short || '') + '</p>' + firstLine(e, id) + '</div>');
   }
   function tagsHtml(tags, id, max) { if (!tags.length) return ''; var vis = tags.slice(0, max || 3), more = tags.length - vis.length; return '<div class="tags">' + vis.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + (more > 0 ? '<button class="tag" data-act="alltags" data-id="' + esc(id) + '">+' + more + '</button>' : '') + '</div>'; }
   // Шапка превью места/маршрута: картинка формата; если формат даёт живую карту (embed) — она проявляется поверх, когда отрисуется
@@ -162,9 +162,9 @@
   function openVerse(vid) {
     var row = app.querySelector('.v[data-vid="' + vid + '"]'); if (row) row.classList.add('sel');
     var sp = SPEAK[vid], acts = H.zone('verse.actions', { verseId: vid });
-    function who(label, ids) { return '<button class="link-card" data-act="ent" data-id="' + esc(ids[0]) + '"><span class="stack">' + ids.map(function (x) { return avatarOf(x, 's40'); }).join('') + '</span><span class="t"><span class="mono" style="font-size:10px">' + label + '</span><b>' + ids.map(function (x) { return esc(ent(x).name); }).join(', ') + '</b></span>' + I('right', 18, 'var(--accent)', 2) + '</button>'; }
-    var h = '<div class="pad"><span class="mono">' + esc(ref(vid)).toUpperCase() + '</span><p class="vtxt">' + esc(verseQuote(vid, 1)) + '</p><div class="acts">' + [['copy', 'Копировать'], ['share', 'Поделиться'], ['mark', 'Закладка']].map(function (x) { return x[0] === 'mark' ? '<button data-act="toast" data-msg="В полной версии: закладки на стихи."><span class="c">' + I(x[0], 22) + '</span>' + x[1] + '</button>' : '<button data-act="v' + x[0] + '" data-vid="' + vid + '"><span class="c">' + I(x[0], 22) + '</span>' + x[1] + '</button>'; }).join('') + '</div>';
-    if (sp) h += '<div style="display:flex;flex-direction:column;gap:8px">' + who('КЕМ СКАЗАНО', sp.from) + who('КОМУ СКАЗАНО', sp.to) + '</div>';
+    function who(label, ids) { return '<button class="link-card" data-act="ent" data-id="' + esc(ids[0]) + '"><span class="stack">' + ids.map(function (x) { return avatarOf(x, 's40'); }).join('') + '</span><span class="t"><span class="mono">' + label + '</span><b>' + ids.map(function (x) { return esc(ent(x).name); }).join(', ') + '</b></span>' + I('right', 18, 'var(--accent)', 2) + '</button>'; }
+    var h = '<div class="pad"><span class="mono num">' + esc(ref(vid)) + '</span><p class="vtxt">' + esc(verseQuote(vid, 1)) + '</p><div class="acts">' + [['copy', 'Копировать'], ['share', 'Поделиться'], ['mark', 'Закладка']].map(function (x) { return x[0] === 'mark' ? '<button data-act="toast" data-msg="В полной версии: закладки на стихи."><span class="c">' + I(x[0], 22) + '</span>' + x[1] + '</button>' : '<button data-act="v' + x[0] + '" data-vid="' + vid + '"><span class="c">' + I(x[0], 22) + '</span>' + x[1] + '</button>'; }).join('') + '</div>';
+    if (sp) h += '<div style="display:flex;flex-direction:column;gap:8px">' + who('Кем сказано', sp.from) + who('Кому сказано', sp.to) + '</div>';
     acts.forEach(function (a) { var x = a.block || a; if (a.formatId === 'bsa.dossier' && sp) return; h += '<button class="link-card" data-act="open" data-open="' + esc(x.open || '') + '" data-params="' + esc(JSON.stringify(x.params || {})) + '"><span class="av s40" style="background:var(--surface-2)">' + I(x.icon === 'map' ? 'map' : 'person', 20, x.icon === 'map' ? 'var(--m-place)' : 'var(--m-person)') + '</span><span class="t"><b>' + esc(x.title) + '</b></span>' + I('right', 18, 'var(--accent)', 2) + '</button>'; });
     openSheet(h + '</div>', { label: 'Действия со стихом' });
   }
@@ -198,7 +198,7 @@
     var f = H.on('bsa.research') ? (H.zone('chapter.footer', { chapterId: 'JHN.' + n }).filter(function (x) { return (x.block || {}).type === 'factsSummary'; })[0] || {}).block : null;
     var st = [[pl, 'мест'], [pe, 'персонажей'], [chEvents(n).length, 'событий'], [f && f.total, 'фактов']].filter(function (x) { return x[0]; });
     var cells = CH[n].verses.map(function (v) { return '<button data-act="goverse" data-id="' + v.id + '" aria-label="Стих ' + vOf(v.id) + '">' + vOf(v.id) + '</button>'; }).join('');
-    openSheet('<div class="bpv"><div class="bpi' + (img ? '' : ' typo') + '">' + (img ? '<img src="' + img + '" alt="Иллюстрация к главе ' + n + '" data-focus="' + (b.focus || 0.5) + '" data-t="0.43">' : '<span class="bn">' + n + '</span>') + '<span class="shade"></span>' + (H.isRead(n) ? '<span class="chip rd">' + I('check', 14, 'currentColor', 2.6) + 'Прочитано</span>' : '') + '</div><div class="pad" style="padding-top:14px"><div><span class="mono">ЕВАНГЕЛИЕ ОТ ИОАННА · ГЛАВА ' + n + '</span><h2 style="margin-top:6px">' + esc((gc && gc.title) || 'Глава ' + n) + '</h2><span class="meta">' + chMeta(n) + '</span></div>' +
+    openSheet('<div class="bpv"><div class="bpi' + (img ? '' : ' typo') + '">' + (img ? '<img src="' + img + '" alt="Иллюстрация к главе ' + n + '" data-focus="' + (b.focus || 0.5) + '" data-t="0.43">' : '<span class="bn">' + n + '</span>') + '<span class="shade"></span>' + (H.isRead(n) ? '<span class="chip rd">' + I('check', 14, 'currentColor', 2.6) + 'Прочитано</span>' : '') + '</div><div class="pad" style="padding-top:14px"><div><span class="mono">Евангелие от Иоанна · глава ' + n + '</span><h2 style="margin-top:6px">' + esc((gc && gc.title) || 'Глава ' + n) + '</h2><span class="meta">' + chMeta(n) + '</span></div>' +
       (st.length ? '<div class="bst">' + st.map(function (x) { return '<span><b>' + x[0] + '</b>' + x[1] + '</span>'; }).join('') + '</div>' : '') +
       '<button class="btn w" data-act="read" data-ch="' + n + '">Читать' + I('arrow', 18, 'currentColor', 2.4) + '</button><div><span class="meta">Перейти к стиху</span><div class="chgrid vgrid">' + cells + '</div></div></div></div>', { label: 'Глава ' + n, x: true });
     document.querySelectorAll('#layer img[data-focus]').forEach(function (im) { if (im.complete) frame(im); else im.onload = function () { frame(im); }; });

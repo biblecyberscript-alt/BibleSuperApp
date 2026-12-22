@@ -20,7 +20,7 @@
 .plbooks button.on{background:rgba(242,246,248,.08)}.plbooks .off{color:var(--muted)}
 .plbooks b{font:700 15px var(--f)}.plbooks span span,.plbooks button span{font:500 12px var(--mono);color:var(--muted)}
 .plahead{margin:4px 16px 16px;padding:14px 16px;border-radius:20px;border:1.5px dashed rgba(242,246,248,.16);display:flex;align-items:center;gap:12px}
-.plahead>b{font:900 22px var(--f);color:var(--muted)}.plahead span{display:flex;flex-direction:column;gap:2px}.plahead span b{font:700 15px var(--f)}.plahead span span{font:400 11px var(--mono);color:var(--muted)}
+.plahead>b{font:900 24px var(--f);color:var(--muted)}.plahead span{display:flex;flex-direction:column;gap:2px}.plahead span b{font:700 15px var(--f)}.plahead span span{font:500 12px var(--f);color:var(--muted)}
 .plsrc{margin:0 16px 12px;height:40px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(242,246,248,.14);display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
 .plsrc b{font:700 13px var(--f)}.plsrc span{font:500 12px var(--f);color:var(--muted)}
 .pltabs{display:flex;gap:6px;overflow-x:auto;padding:0 16px 12px;scrollbar-width:none}

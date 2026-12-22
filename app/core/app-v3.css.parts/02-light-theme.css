@@ -44,7 +44,7 @@
 /* факты в карточке места */
 .facts{display:flex;flex-direction:column;gap:8px}
 .fact{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:20px;background:var(--surface-2);text-align:left;color:var(--ink)}
-.fact b{font:700 15px/1.3 var(--f)}.fact p{margin:0;font:400 14px/1.5 var(--f);color:var(--text)}.fact .mono{font-size:10px}
+.fact b{font:700 15px/1.3 var(--f)}.fact p{margin:0;font:400 14px/1.5 var(--f);color:var(--text)}.fact .mono{font-size:11px}
 .fact.lock{flex-direction:row;align-items:center;gap:12px;background:none;border:1px dashed var(--line-2)}
 .fact.lock .t{flex:1;display:flex;flex-direction:column;gap:4px}.fact.lock b{font-weight:500;font-size:15px}
 .fact .q{flex:none;width:40px;height:40px;border-radius:999px;background:var(--surface-2);display:flex;align-items:center;justify-content:center}

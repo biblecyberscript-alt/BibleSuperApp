@@ -3,7 +3,7 @@
 /* Шкала текста: заголовок экрана 28/32, раздел 18/24, карточка 16/21, вторичный 13/18 */
 .ptitle{margin:54px 16px 0;font:900 28px/32px var(--f);letter-spacing:-.01em}
 .sh3{margin:28px 16px 12px}.sh3 b,.flow3 .bh b{font:700 18px/24px var(--f);text-transform:none;letter-spacing:0}
-.sh3 span{font:500 11px var(--mono);letter-spacing:.04em;text-transform:none;color:var(--muted)}
+.sh3 span{font:500 12px var(--f);letter-spacing:.02em;text-transform:none;color:var(--muted)}
 .flow3 .bh button{text-transform:none;font:500 13px var(--f);letter-spacing:0;color:var(--muted)}
 /* Главная: единый отступ 16 px, чистая обложка */
 .hhd{padding:50px 16px 12px}
@@ -13,13 +13,13 @@
 .hplus{width:52px;height:52px;border-radius:26px;margin-left:-26px;top:-26px;border-width:6px}
 .bn .stn{cursor:pointer}
 .bn.hero .idt>span{font:700 15px/1.2 var(--f);text-transform:none;letter-spacing:0}
-.bn.hero .idt em{font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;font-style:normal;color:var(--meta)}
+.bn.hero .idt em{font:500 12px var(--f);letter-spacing:.02em;font-style:normal;color:var(--meta)}
 /* Лаунчер: подписи в две строки, «скоро» отдельно */
 .flow3 .grid{gap:14px 4px}
 .ap{min-height:80px}
 .ap>span{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:13px;min-height:26px;font-size:11px}
 .ap i{border-radius:15px;box-shadow:var(--hi)}
-.flow3 .lsep{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:6px 6px 0;font:500 11px var(--mono);letter-spacing:.04em;color:var(--muted)}
+.flow3 .lsep{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:6px 6px 0;font:500 12px var(--f);letter-spacing:.02em;color:var(--muted)}
 .flow3 .lsep::after{content:"";flex:1;height:1px;background:var(--line)}
 .ap.soon{min-height:72px}.ap.soon i{width:44px;height:44px;border-radius:14px}.ap.soon>span{color:var(--muted)}
 /* Переключатель 48×28, лайм во включённом состоянии, без дублирующей подписи */
@@ -40,7 +40,7 @@
 .wfeat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
 .wfeat .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,12,10,0) 30%,rgba(15,12,10,.86) 100%)}
 .wfeat .t{position:absolute;left:20px;right:120px;bottom:18px;display:flex;flex-direction:column;gap:4px}
-.wfeat .k{font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#E8D9B5}
+.wfeat .k{font:500 12px var(--f);letter-spacing:.02em;color:#E8D9B5}
 .wfeat b{font:900 24px/28px var(--f);letter-spacing:-.01em}
 .wfeat .s{font:400 13px/18px var(--f);color:rgba(242,246,248,.82)}
 .wfeat .cta{position:absolute;right:16px;bottom:18px;height:40px;padding:0 14px 0 18px;border-radius:20px;background:#F4E6C6;color:#0D171B;display:flex;align-items:center;gap:4px;font:700 14px var(--f)}
@@ -52,7 +52,7 @@
 .pack3 .psh{position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--pbg) 30%,transparent) 0%,color-mix(in srgb,var(--pbg) 92%,#000) 100%)}
 .pack3>*:not(.pim):not(.psh){position:relative}
 .pack3 .ics i{background:rgba(13,23,27,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.1)}
-.pack3 b{font:700 18px/22px var(--f);text-transform:none}
+.pack3 b{font:700 18px/24px var(--f);text-transform:none}
 .pack3>span{font:400 13px var(--f);opacity:.85}
 .wlist{gap:8px}
 .wit{min-height:66px;padding:12px 12px 12px 14px;border-radius:16px}
@@ -74,7 +74,7 @@
 .nav button{flex:none}.nav button.on{flex:1}
 .flow3 .lsep{display:block;margin:4px 6px 0;padding-top:14px;border-top:1px solid var(--line);height:auto;background:none}
 .flow3 .lsep::after{content:none}
-.ap>span{font-size:10.5px;letter-spacing:-.01em;-webkit-hyphens:auto;hyphens:auto;text-overflow:clip}
+.ap>span{font-size:11px;letter-spacing:-.01em;-webkit-hyphens:auto;hyphens:auto;text-overflow:clip}
 .wfeat .sh{background:linear-gradient(180deg,rgba(15,12,10,.2) 0%,rgba(15,12,10,.38) 38%,rgba(15,12,10,.9) 100%)}
 .wfeat .k{color:#F4E6C6;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 /* ---- раунд 2 ---- */
@@ -134,8 +134,8 @@
 .flow3 .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 2px}
 .ap>span{font:500 11px/14px var(--f);letter-spacing:-.02em;text-overflow:clip}
 .ap i{width:54px;height:54px}
-.ap>span{font-size:10.5px}.flow3 .grid{gap:16px 0}
-.ap>span{font-size:10px;letter-spacing:-.01em}
+.ap>span{font-size:11px}.flow3 .grid{gap:16px 0}
+.ap>span{font-size:11px;letter-spacing:-.01em}
 /* ---- раунд 3 ---- */
 /* главная: обложка ниже на 36 px, лаунчер — две ленты с видимым продолжением, плюс в заголовке */
 .htr .bn.hero{height:344px}
@@ -152,7 +152,7 @@ section.flow3 .addf{display:inline-flex;align-items:center;gap:4px;height:32px;p
 .lrib .ap>span{font:500 12px/15px var(--f);letter-spacing:0;white-space:nowrap;overflow:visible;text-overflow:clip;max-width:none}
 .lrib .ap i{width:60px;height:60px;border-radius:18px}
 .lrib.soonr .ap{width:68px}.lrib.soonr .ap i{width:52px;height:52px;border-radius:16px}
-.lrib.soonr .ap>span{font-size:11.5px;color:var(--muted)}
+.lrib.soonr .ap>span{font-size:12px;color:var(--muted)}
 /* плитки форматов: одинаковый фон и кадрирование */
 .ap i.th,.frow .thumb{background:var(--surface-2)}
 .ap i.th img,.frow .thumb img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
@@ -160,7 +160,7 @@ section.flow3 .addf{display:inline-flex;align-items:center;gap:4px;height:32px;p
 .wfeat img{width:62%;mix-blend-mode:multiply;filter:contrast(1.08) saturate(1.05);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
 .wfeat{background:linear-gradient(100deg,#1E1510 0%,#3A2618 46%,#6A4628 100%)}
 .wfeat .t{right:46%}
-.wfeat b{font-size:22px;line-height:26px}
+.wfeat b{font-size:20px;line-height:24px}
 /* страница формата: заголовки преимуществ основным цветом */
 .adds b{font:600 15px/20px var(--f);color:var(--ink)}.adds span{font:400 14px/20px var(--f);color:var(--muted)}
 .app[data-theme=light] .fcov .grad{background:linear-gradient(180deg,rgba(var(--ground-rgb),.4) 0%,rgba(var(--ground-rgb),0) 25%,rgba(245,247,248,0) 78%,var(--ground) 100%)}
@@ -173,7 +173,7 @@ section.flow3 .addf{display:inline-flex;align-items:center;gap:4px;height:32px;p
 .lrib .ap{width:auto;min-width:64px;padding:0 2px}
 .soonln{display:flex;align-items:center;gap:12px;width:calc(100% - 32px);margin:16px 16px 0;padding:14px 0 0;border-top:1px solid var(--line);text-align:left;color:var(--ink)}
 .soonln .ics{display:flex}.soonln .ics i{width:30px;height:30px;border-radius:10px;margin-right:-8px;background:var(--surface-2);border:2px solid var(--surface);display:flex;align-items:center;justify-content:center;color:var(--muted)}
-.soonln .t{flex:1;display:flex;flex-direction:column;gap:1px;margin-left:10px}.soonln b{font:600 14px var(--f)}.soonln .t span{font:400 12.5px var(--f);color:var(--muted)}
+.soonln .t{flex:1;display:flex;flex-direction:column;gap:1px;margin-left:10px}.soonln b{font:600 14px var(--f)}.soonln .t span{font:400 12px var(--f);color:var(--muted)}
 section.flow3{padding-bottom:16px}
 .wfeat .t{top:20px;right:44%}.wfeat .s{max-width:170px}
 .wfeat .cta{bottom:18px}
@@ -279,10 +279,10 @@ section.flow3{padding-bottom:12px}
 .home-wow .bn.typo .pic{background:radial-gradient(ellipse 80% 70% at 70% 20%,#2A4A45 0%,#17272E 45%,#0D171B 100%)}
 .home-wow .bn.typo .pic::before{content:"Ин";position:absolute;right:-8px;top:62px;font:900 210px/1 var(--f);letter-spacing:-.06em;color:color-mix(in srgb,var(--lime) 7%,transparent)}
 .home-wow .bn.hero .go3{padding:0 16px 34px 18px;gap:14px}
-.home-wow .bn.hero .go3 .m{font:500 10.5px/1 var(--mono);letter-spacing:.12em;color:var(--lime)}
+.home-wow .bn.hero .go3 .m{font:500 12px/16px var(--f);letter-spacing:.02em;color:var(--lime)}
 .home-wow .bn.hero .idt{gap:12px}
 .home-wow .bn.hero .idt b{font:900 56px/56px var(--f);letter-spacing:-.03em;color:#F6F8F7;margin:-6px 0 -8px}
-.home-wow .bn.hero .idt>span{font:700 17px/21px var(--f);color:#F6F8F7}
+.home-wow .bn.hero .idt>span{font:700 18px/21px var(--f);color:#F6F8F7}
 .home-wow .bn.hero .go3 .s{color:#B9C7CE}
 .home-wow .bn.hero .go3 .bar i{background:var(--lime)}
 .home-wow .bn .go{width:54px;height:54px;border-radius:27px;background:var(--lime);color:#101D21;box-shadow:0 10px 28px -8px color-mix(in srgb,var(--lime) 55%,transparent)}
@@ -300,7 +300,7 @@ section.flow3{padding-bottom:12px}
 .lit .wglow{opacity:1}
 .app[data-theme=light] .wglow{display:none}
 .wh{display:flex;align-items:center;gap:10px;padding:8px 16px 14px 18px}
-.wh b{font:700 21px/26px var(--f);color:var(--ink)}
+.wh b{font:700 20px/26px var(--f);color:var(--ink)}
 .wh .cnt{font:500 12px/1 var(--mono);color:var(--meta);letter-spacing:.04em;margin-top:3px}
 .wh .cnt em{font-style:normal;color:var(--lime);font-weight:700}
 .app[data-theme=light] .wh .cnt em{color:#5F7F08}
@@ -318,16 +318,16 @@ section.flow3{padding-bottom:12px}
 .wc.live.off i{filter:grayscale(.8);opacity:.55}
 .wc.live.off span{color:var(--meta)}
 .wsep{display:flex;align-items:center;gap:10px;margin:20px 18px 14px}
-.wsep span{font:500 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--meta)}
+.wsep span{font:500 12px/16px var(--f);letter-spacing:.02em;color:var(--meta)}
 .wsep i{flex:1;height:1px;background:linear-gradient(90deg,var(--hair),color-mix(in srgb,var(--ink) 14%,transparent),var(--hair))}
 .wsep em{font:500 12px/1 var(--mono);font-style:normal;color:var(--meta)}
 .wgrid.soon{gap:12px 2px}
 .wc.soon{--tone:var(--cool)}.wc.soon.t-w{--tone:var(--warm)}.wc.soon.t-v{--tone:var(--lilac)}
 .wc.soon i{width:42px;height:42px;border-radius:13px;color:var(--tone);background:color-mix(in srgb,var(--tone) 10%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tone) 16%,transparent)}
 .wc.soon i svg{stroke:currentColor}
-.wc.soon span{color:var(--meta);font-size:11.5px}
+.wc.soon span{color:var(--meta);font-size:12px}
 .wc:active i{transform:translateY(2px) scale(.94)}
-.home-wow .hpromise{margin:22px 40px 0;font:400 12px/17px var(--f);color:var(--meta);opacity:.75}
+.home-wow .hpromise{margin:22px 40px 0;font:400 12px/16px var(--f);color:var(--meta);opacity:.75}
 /* открытие: медленный свет героя и волна по иконкам — только при первом показе */
 @keyframes wReveal{from{transform:scale(1.045);opacity:.6}to{transform:none;opacity:1}}
 @keyframes wUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -386,7 +386,7 @@ section.flow3{padding-bottom:12px}
 .wc.live[data-id="bsa.game"] i img{transform:scale(1.12);transform-origin:50% 30%}
 /* 05 спокойная типографика сетки */
 .wc{gap:6px}
-.wc span{font:500 11.5px/14px var(--f);letter-spacing:-.02em}
+.wc span{font:500 12px/14px var(--f);letter-spacing:-.02em}
 .wc.soon span{font-size:11px;line-height:14px}
 .wsep span{letter-spacing:.09em}
 @media (max-width:370px){.wc span,.wc.soon span{font-size:11px;line-height:14px}}
