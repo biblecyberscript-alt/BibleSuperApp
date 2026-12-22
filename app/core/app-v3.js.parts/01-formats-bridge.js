@@ -250,8 +250,8 @@
     else if (trans) { if (trans.gh) { putGhost(trans.gh); app.appendChild(trans.dim); } playTrans(trans, performance.now() - trans.t0); }
   }
   // Сюжет иллюстрации (data-focus — доля высоты картинки) ставится на долю data-t высоты кадра
-  function frame(im) {
-    var hs = im.naturalHeight * im.clientWidth / Math.max(1, im.naturalWidth), hc = im.clientHeight, room = hs - hc;
+  function frame(im, sample) {   // sample — уже загруженная картинка того же стиля, чтобы не ждать загрузки самой im
+    var sz = sample || im, hs = sz.naturalHeight * im.clientWidth / Math.max(1, sz.naturalWidth), hc = im.clientHeight, room = hs - hc;
     if (room <= 0) return;
     var sf = im.dataset.safe && im.dataset.safe.split(','), off;
     if (sf) { var lo = sf[1] * hs - 0.62 * hc, hi = sf[0] * hs - 0.1 * hc; off = lo <= hi ? (lo + hi) / 2 : hi; }  // safe-зона целиком над подписью, а при нехватке места — макушки видны

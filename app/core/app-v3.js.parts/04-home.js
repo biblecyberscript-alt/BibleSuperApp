@@ -130,7 +130,7 @@
     bt.animate([{ width: w0 + 'px' }, { width: w1 + 'px' }], { duration: 250, easing: 'cubic-bezier(.2,.7,.2,1)' });
     nm.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250, easing: 'ease-out' });
   }
-  function nextStyle(n, pick, dir) {
+  function nextStyle(n, pick, dir, ready) {   // ready — картинка уже на экране (смена из полной иллюстрации)
     var s = styleSet(n); if (!s || !s.list.length) return;
     if (!ui.styleHint) { ui.styleHint = true; saveUi(); }
     pick = pick || s.list[(s.k + (dir || 1) + s.list.length) % s.list.length].id;
@@ -139,8 +139,9 @@
       app.querySelectorAll('.sty').forEach(function (r) { var on = r.dataset.id === pick; r.classList.toggle('on', on); r.setAttribute('aria-pressed', on); r.querySelector('.ck').innerHTML = on ? I('check', 16, 'currentColor', 2.6) : ''; r.querySelector('.t span').textContent = on ? 'Сейчас на обложке' : 'Показать на обложке'; });
       var c = app.querySelector('.cover.rc'), b = ill(n), im = c && c.querySelector('img.ill'), bt = c && c.querySelector('.sbtn3');
       if (im && b) {
+        if (ready) { im.src = b.image; im.dataset.focus = b.focus || 0.5; frame(im, ready); } else {
         var pre = new Image(), swap = function () { im.src = b.image; im.dataset.focus = b.focus || 0.5; im.onload = function () { frame(im); }; };
-        pre.onload = pre.onerror = function () { tileSwap(c, im, swap); }; pre.src = b.image;
+        pre.onload = pre.onerror = function () { tileSwap(c, im, swap); }; pre.src = b.image; }
       }
       if (bt) styleBtnSwap(bt, n, b, styleSet(n));
       return;
@@ -190,7 +191,7 @@
     if (ui.styleHint || !app.querySelector('.cover.rc .sbtn3')) return;
     hintAdd(function () {
       var sc = document.getElementById('rscroll'); if (!sc || ui.styleHint || !app.querySelector('.cover.rc .sbtn3')) return true;
-      if (sc.scrollTop > 120 || sheetOn || app.querySelector('#layer .sheet,.gmo,.qwin')) return false;  // не время (текст, лист, оверлей) — отложить
+      if (sc.scrollTop > 120 || sheetOn || app.querySelector('#layer .sheet,.gmo,.qwin,.viewer')) return false;  // не время (текст, лист, оверлей) — отложить
       ui.styleHint = true; saveUi();
       var d = document.createElement('div'); d.className = 'toast shint'; d.setAttribute('role', 'status'); d.setAttribute('aria-live', 'polite'); d.textContent = 'Листайте картинку, чтобы сменить стиль'; app.appendChild(d);
       setTimeout(function () { d.style.transition = 'opacity .3s'; d.style.opacity = 0; setTimeout(function () { d.remove(); }, 320); }, 3000);
