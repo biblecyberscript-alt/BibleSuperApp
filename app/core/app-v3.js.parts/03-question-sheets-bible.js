@@ -69,15 +69,54 @@
     var sh = layer.querySelector('.sheet'), sc = layer.querySelector('.scrim');
     revealImgs(layer);
     requestAnimationFrame(function () { requestAnimationFrame(function () { sh.classList.add('in'); sc.classList.add('in'); }); });
-    var y0 = null, dy = 0, body = sh.querySelector('.body');
-    sh.addEventListener('pointerdown', function (e) { if (body.scrollTop <= 0 && e.clientY - sh.getBoundingClientRect().top < 140 && !e.target.closest('button,a')) { y0 = e.clientY; dy = 0; sh.classList.add('drag'); sh.setPointerCapture(e.pointerId); } });
-    sh.addEventListener('pointermove', function (e) { if (y0 == null) return; dy = Math.max(0, e.clientY - y0); sh.style.transform = 'translateY(' + dy + 'px)'; });
-    sh.addEventListener('pointerup', function () {
-      if (y0 == null) return; sh.classList.remove('drag'); sh.style.transform = ''; y0 = null;
-      if (dy > 8) swallowClick();  // отпускание после свайпа не должно нажать то, что под пальцем
-      if (dy > 90) closeSheet();
+    dragSheet(sh, sc);
+  }
+  // Тянуть шторку вниз: идёт за пальцем 1:1, вверх — с сопротивлением; закрывает расстояние или быстрый взмах.
+  // Прокрутка содержимого жест не начинает: тянется только за верх шторки или когда всё внутри прокручено до начала.
+  function dragSheet(sh, sc) {
+    var g = null;
+    function scrolled(el) { for (; el && el !== sh; el = el.parentNode) if (el.scrollTop > 0) return true; return false; }
+    function start(x, y, t, time) {
+      if (sh.classList.contains('out')) return;
+      var top = y - sh.getBoundingClientRect().top < 64;
+      if (t.closest('input,textarea,select,[contenteditable]') || (!top && scrolled(t))) return;
+      g = { x: x, y: y, t: t, top: top, on: false, dy: 0, vy: 0, py: y, pt: time };
+    }
+    function move(x, y, time, e) {
+      if (!g) return;
+      var dx = x - g.x, dy = y - g.y;
+      if (!g.on) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 7) { if (dy > 0 && e.cancelable && !scrolled(g.t)) e.preventDefault(); return; }
+        if (Math.abs(dx) > Math.abs(dy) || (dy < 0 && !g.top) || (!g.top && scrolled(g.t))) { g = null; return; }
+        g.on = true; g.y = y; g.h = sh.offsetHeight; sh.classList.add('drag'); sc.classList.add('drag'); dy = 0;
+      }
+      if (e.cancelable) e.preventDefault();
+      if (time > g.pt) { g.vy = (y - g.py) / (time - g.pt); g.py = y; g.pt = time; }
+      g.dy = dy;
+      sh.style.transform = 'translateY(' + (dy > 0 ? dy : -Math.pow(-dy, 0.7)) + 'px)';
+      sc.style.opacity = Math.max(0, 1 - Math.max(0, dy) / g.h);
+    }
+    function end(time, cancel) {
+      var s = g; g = null; if (!s || !s.on) return;
+      var vy = time - s.pt > 90 ? 0 : s.vy, close = !cancel && s.dy > 8 && (vy > 0.5 || (s.dy > Math.min(140, s.h * 0.33) && vy > -0.2));
+      sh.classList.remove('drag'); sc.classList.remove('drag');
+      if (close) sh.classList.add('fling');
+      sh.style.transform = ''; sc.style.opacity = '';
+      swallowClick();  // отпускание после свайпа не должно нажать то, что под пальцем
+      if (close) closeSheet();
+    }
+    sh.addEventListener('touchstart', function (e) { if (e.touches.length === 1) start(e.touches[0].clientX, e.touches[0].clientY, e.target, e.timeStamp); else end(e.timeStamp, true); }, { passive: true });
+    sh.addEventListener('touchmove', function (e) { move(e.touches[0].clientX, e.touches[0].clientY, e.timeStamp, e); }, { passive: false });
+    sh.addEventListener('touchend', function (e) { end(e.timeStamp); });
+    sh.addEventListener('touchcancel', function (e) { end(e.timeStamp, true); });
+    sh.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'touch' || e.button) return;
+      start(e.clientX, e.clientY, e.target, e.timeStamp);
     });
-    sh.addEventListener('pointercancel', function () { if (y0 == null) return; sh.classList.remove('drag'); sh.style.transform = ''; y0 = null; });
+    sh.addEventListener('pointermove', function (e) { if (e.pointerType === 'touch' || !g) return; var was = g.on; move(e.clientX, e.clientY, e.timeStamp, e); if (g && g.on && !was) try { sh.setPointerCapture(e.pointerId); } catch (x) {} });
+    sh.addEventListener('pointerup', function (e) { if (e.pointerType !== 'touch') end(e.timeStamp); });
+    sh.addEventListener('pointercancel', function (e) { if (e.pointerType !== 'touch') end(e.timeStamp, true); });
+    sh.addEventListener('dragstart', function (e) { e.preventDefault(); });
   }
   function swallowClick() {
     function stop(e) { e.stopPropagation(); e.preventDefault(); }
@@ -86,13 +125,13 @@
   }
   function closeSheet(instant) {
     var layer = document.getElementById('layer'); if (!layer) return;
-    var sh = layer.querySelector('.sheet'), sc = layer.querySelector('.scrim'); if (!sh) return;
+    var sh = layer.querySelector('.sheet'), sc = layer.querySelector('.scrim'); if (!sh || (!instant && sh.classList.contains('out'))) return;
     sheetOn = false; hSync();
     var cb = sheetOnClose; sheetOnClose = null;
     app.querySelectorAll('.e.on, .v.sel').forEach(function (x) { x.classList.remove('on'); x.classList.remove('sel'); });
     if (instant) { goneSheet = [].slice.call(layer.children); setTimeout(function () { goneSheet = null; }, 0); layer.innerHTML = ''; if (cb) cb(); return; }
-    sh.classList.remove('in'); sc.classList.remove('in');
-    setTimeout(function () { if (layer.contains(sh)) layer.innerHTML = ''; if (cb) cb(); }, 360);
+    sh.classList.remove('in'); sc.classList.remove('in'); sh.classList.add('out'); sc.classList.add('out');
+    setTimeout(function () { if (layer.contains(sh)) layer.innerHTML = ''; if (cb) cb(); }, 260);
   }
   function nameSize(name) { var t = String(name), w = t.split(/\s+/).reduce(function (m, x) { return Math.max(m, x.length); }, 0); return t.length > 26 ? 18 : t.length > 16 ? 20 : w <= 9 ? 28 : w <= 12 ? 24 : 20; }
   function eventsHere(id) { return (ENT.events || []).filter(function (e) { return (e.participants || []).indexOf(id) >= 0 && e.ref.indexOf('JHN.' + ui.ch + '.') === 0; }); }
