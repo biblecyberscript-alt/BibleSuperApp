@@ -22,5 +22,6 @@
     draw(false); app.appendChild(d); viewer = d;
   }
   var viewer = null;
+  function dropViewer() { viewer.remove(); viewer = null; }
   function closeViewer() { if (viewer) { viewer.remove(); viewer = null; render(); } }
 

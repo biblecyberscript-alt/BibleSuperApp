@@ -1,1 +1,12 @@
 /* ---------- Движение: переходы экранов, «расступание» иллюстрации (2026-12-22) ---------- */
+
+/* Переходы экранов (JS: 01-formats-bridge.js). Призрак — старый экран на время перехода: не нажимается, свои анимации доиграны и стоят */
+.ghost,.tdim{position:absolute;inset:0;pointer-events:none}
+.ghost{overflow:hidden;background:var(--ground);z-index:0;contain:strict}
+.ghost *,.ghost *::before,.ghost *::after{pointer-events:none!important;transition:none!important;animation-delay:-60s!important;animation-play-state:paused!important}
+.tdim{background:#000;opacity:0;z-index:1}
+.screen.tin{background-color:var(--ground)}
+/* подсветка активной вкладки — отдельный слой, чтобы переезжать между вкладками */
+.nav button{position:relative;z-index:1}
+.npill{position:absolute;left:0;top:50%;height:42px;margin-top:-21px;border-radius:999px;background:rgba(246,248,247,.1);pointer-events:none}
+.nav{gap:3px}

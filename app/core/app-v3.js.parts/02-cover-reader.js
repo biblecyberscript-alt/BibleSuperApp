@@ -207,11 +207,11 @@
   function openDoor(m) {
     var sc = document.getElementById('rscroll'), door = document.getElementById('door');
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!sc || !door || reduce) { goRead(m); return; }
+    if (!sc || !door || reduce) { transition('fade', function () { goRead(m); }); return; }
     document.getElementById('sticky').classList.remove('show');
     door.querySelector('.first').style.transition = door.querySelector('.row').style.transition = 'opacity .3s';
     door.querySelector('.first').style.opacity = 0; door.querySelector('.row').style.opacity = 0;
     sc.scrollTo({ top: door.offsetTop, behavior: 'smooth' });
-    var t0 = Date.now(), iv = setInterval(function () { if (Math.abs(sc.scrollTop - door.offsetTop) < 2 || Date.now() - t0 > 900) { clearInterval(iv); goRead(m); var c = app.querySelector('.cover .tabs, .cover .top'); app.querySelectorAll('.cover .top, .cover .tabs').forEach(function (x) { x.style.opacity = 0; x.style.transition = 'opacity .35s'; requestAnimationFrame(function () { x.style.opacity = 1; }); }); } }, 40);
+    var t0 = Date.now(), iv = setInterval(function () { if (Math.abs(sc.scrollTop - door.offsetTop) < 2 || Date.now() - t0 > 900) { clearInterval(iv); transition('fade', function () { goRead(m); }); app.querySelectorAll('.cover .top, .cover .tabs').forEach(function (x) { x.style.opacity = 0; x.style.transition = 'opacity .35s'; requestAnimationFrame(function () { x.style.opacity = 1; }); }); } }, 40);
   }
 

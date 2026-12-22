@@ -223,6 +223,118 @@
   /* =====================================================================
      Рендер
      ===================================================================== */
+  /* ---------- Переходы между экранами ----------
+     render() остаётся синхронным: старый .screen переносится (не копируется) в инертный «призрак» в конце .app,
+     новый экран уже на месте и доступен коду сразу; анимируем обоих через WAAPI и призрак удаляем.
+     Вид перехода выводится из того, что изменилось; transition(kind, fn, dir) задаёт его явно:
+     'push' | 'pop' | 'tab' | 'chapter' | 'fade' | 'chtab' | 'none' */
+  var EASE_IN = 'cubic-bezier(.16,1,.3,1)', EASE_OUT = 'cubic-bezier(.7,0,.84,0)', EASE_MOVE = 'cubic-bezier(.65,0,.35,1)';
+  var TABS = ['home', 'bible', 'workshop', 'profile'];
+  var navAt = null, trans = null, kindNext = null, goneSheet = null;
+  var reduceMq = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : null;
+  function reduced() { return !!(reduceMq && reduceMq.matches); }
+  function transition(kind, fn, dir) { var prev = kindNext; kindNext = { kind: kind, dir: dir || 1 }; try { if (fn) fn(); else render(); } finally { kindNext = prev; } }
+  function navKind(a, b) {
+    if (!a) return { kind: 'none' };
+    if (kindNext) return kindNext;
+    if (a.key === b.key) return { kind: 'none' };
+    if (a.tab !== b.tab) return { kind: 'tab', dir: TABS.indexOf(b.tab) > TABS.indexOf(a.tab) ? 1 : -1 };
+    if (b.depth !== a.depth) return { kind: b.depth > a.depth ? 'push' : 'pop', dir: 1 };
+    if (b.depth) return { kind: a.top === b.top ? 'none' : 'fade' };   // та же страница с другими параметрами — без мигания
+    if (a.ch !== b.ch) return { kind: 'chapter', dir: b.ch > a.ch ? 1 : -1 };
+    return { kind: 'chtab' };
+  }
+  function scrollsOf(root) {
+    var out = [];
+    [root].concat([].slice.call(root.querySelectorAll('*'))).forEach(function (el) { var t = el.scrollTop, l = el.scrollLeft; if (t || l) out.push([el, t, l]); });
+    return out;
+  }
+  // призрак не должен отзываться на запросы кода: без id и data-act (внутри svg id нужны самому рисунку)
+  function neuter(root) {
+    [root].concat([].slice.call(root.querySelectorAll('[id],[data-act]'))).forEach(function (el) { if (!el.ownerSVGElement) el.removeAttribute('id'); el.removeAttribute('data-act'); });
+  }
+  function takeGhost(kind, keepNav) {
+    var scr = app.querySelector(':scope > .screen'); if (!scr || scr.querySelector('iframe')) return null;  // iframe при переносе перезагрузился бы
+    var g = document.createElement('div'); g.className = 'ghost'; g.setAttribute('aria-hidden', 'true'); g.inert = true;
+    var pos = scrollsOf(scr), nav = !keepNav && app.querySelector(':scope > .nav'), sheet = kind !== 'pop' && goneSheet;
+    g.appendChild(scr); if (nav) g.appendChild(nav);
+    if (sheet) { var l = document.createElement('div'); l.className = 'layer'; sheet.forEach(function (n) { n.querySelectorAll('iframe').forEach(function (f) { f.remove(); }); pos = pos.concat(scrollsOf(n)); l.appendChild(n); }); g.appendChild(l); }
+    neuter(g);
+    g.addEventListener('scroll', function (e) { e.stopPropagation(); }, true);  // старые обработчики прокрутки молчат: закладка и меню не сдвинутся
+    return { el: g, pos: pos };
+  }
+  function putGhost(gh) { app.appendChild(gh.el); gh.pos.forEach(function (p) { p[0].scrollTop = p[1]; p[0].scrollLeft = p[2]; }); }
+  function finishTrans() {
+    var t = trans; if (!t) return; trans = null; clearTimeout(t.timer);
+    t.anims.forEach(function (a) { a.onfinish = null; a.cancel(); });
+    if (t.gh) t.gh.el.remove(); if (t.dim) t.dim.remove();
+    t.touched.forEach(function (el) { el.style.willChange = ''; el.style.zIndex = ''; el.classList.remove('tin'); });
+  }
+  // Анимации перехода вешаются на то, что сейчас в документе; at — сколько уже прошло (повторный render того же экрана не обрывает движение)
+  function playTrans(t, at) {
+    var scr = app.querySelector(':scope > .screen'), nav = app.querySelector(':scope > .nav'), k = t.kind, d = t.dir, g = t.gh && t.gh.el, w = app.clientWidth, long = 0;
+    if (!scr) return finishTrans();
+    t.anims = []; t.touched = [];
+    function touch(el, z) { el.style.willChange = 'transform,opacity'; if (z != null) el.style.zIndex = z; t.touched.push(el); }
+    function run(el, frames, dur, ease, delay) { var a = el.animate(frames, { duration: dur, easing: ease, delay: delay || 0, fill: 'both' }); a.currentTime = at; t.anims.push(a); if (dur + (delay || 0) > long) long = dur + (delay || 0); return a; }
+    function x(v) { return 'translate3d(' + v + ',0,0)'; }
+    if (g && t.dim) { touch(g); touch(t.dim); }
+    scr.classList.add('tin'); touch(scr, 0);
+    if (reduced()) { scr.style.zIndex = 2; run(scr, [{ opacity: 0 }, { opacity: 1 }], 150, 'linear'); }
+    else if (k === 'chapter') {   // соседние главы едут лентой, без наложения текста на текст
+      run(scr, [{ transform: x(d * 100 + '%') }, { transform: x('0') }], 380, EASE_MOVE);
+      if (g) run(g, [{ transform: x('0') }, { transform: x(-d * 100 + '%') }], 380, EASE_MOVE);
+    } else if (k === 'push') {
+      scr.style.zIndex = 2;
+      run(scr, [{ transform: x(d * 28 + '%') }, { transform: x('0') }], 360, EASE_IN); run(scr, [{ opacity: 0 }, { opacity: 1 }], 100, 'linear');
+      if (g) { run(g, [{ transform: x('0') }, { transform: x(-d * 8 + '%') }], 360, EASE_IN); run(t.dim, [{ opacity: 0 }, { opacity: .4 }], 360, EASE_IN); }
+    } else if (k === 'pop') {
+      if (g) {
+        g.style.zIndex = 2;
+        run(g, [{ transform: x('0') }, { transform: x('28%') }], 260, EASE_OUT); run(g, [{ opacity: 1 }, { opacity: 0 }], 110, 'linear', 50);
+        run(t.dim, [{ opacity: .4 }, { opacity: 0 }], 320, EASE_IN);
+        if (nav && g.querySelector('.nav') == null && !t.navStays) { nav.style.zIndex = 0; t.touched.push(nav); run(nav, [{ translate: -w * .08 + 'px 0' }, { translate: '0px 0' }], 320, EASE_IN); }
+      }
+      run(scr, g ? [{ transform: x('-8%') }, { transform: x('0') }] : [{ opacity: 0 }, { opacity: 1 }], 320, EASE_IN);
+    } else if (k === 'tab') {
+      scr.style.zIndex = 2;   // «сквозь фон»: старая вкладка гаснет, следом проявляется новая со сдвигом по направлению
+      if (g) run(g, [{ opacity: 1 }, { opacity: 0 }], 90, 'linear');
+      run(scr, [{ transform: x(d * 12 + 'px') }, { transform: x('0') }], 260, EASE_IN, 40);
+      run(scr, [{ opacity: 0 }, { opacity: 1 }], 180, 'linear', 60);
+    } else { scr.style.zIndex = 2; run(scr, [{ opacity: 0 }, { opacity: 1 }], 220, 'linear'); }
+    var done = function () { if (trans === t) finishTrans(); };
+    var len = function (a) { var o = a.effect.getTiming(); return o.duration + o.delay; }, last = t.anims.reduce(function (m, a) { return len(a) > len(m) ? a : m; }, t.anims[0]);
+    last.onfinish = done; clearTimeout(t.timer); t.timer = setTimeout(done, long - at + 400);  // запас, если событие не пришло
+  }
+  // Смена вкладки главы («Текст», «Персонажи»…): обложка и лента на месте, проявляется только содержимое ниже
+  function fadeBelow() {
+    var h = app.querySelector('.screen .chh'); if (!h) return;
+    for (var el = h.nextElementSibling; el; el = el.nextElementSibling) el.animate(reduced() ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, translate: '0 8px' }, { opacity: 1, translate: '0 0' }], { duration: reduced() ? 150 : 240, easing: EASE_IN });
+  }
+  // Нижнее меню не участвует в переходе: стоит на месте, переезжают подсветка и значки (FLIP), подпись проявляется
+  function navRects() {
+    var nav = app.querySelector(':scope > .nav'); if (!nav) return null;
+    var x0 = nav.getBoundingClientRect().left, r = { hide: nav.classList.contains('hide'), on: null, i: {}, pill: null }, p = nav.querySelector('.npill'), on = nav.querySelector('button.on');
+    nav.querySelectorAll('button').forEach(function (b) { r.i[b.dataset.id] = b.firstElementChild.getBoundingClientRect().left - x0; });
+    if (on) r.on = on.dataset.id;
+    if (p && p.offsetWidth) r.pill = p.getBoundingClientRect().left - x0;
+    return r;
+  }
+  function navPlace(from, moving) {
+    var nav = app.querySelector(':scope > .nav'); if (!nav) return;
+    var pill = nav.querySelector('.npill'), on = nav.querySelector('button.on');
+    if (on) { pill.style.width = on.offsetWidth + 'px'; pill.style.transform = 'translateX(' + on.offsetLeft + 'px)'; } else pill.style.display = 'none';
+    if (!from) return;
+    if (from.hide && moving) { nav.classList.add('hide'); nav.offsetWidth; requestAnimationFrame(function () { nav.classList.remove('hide'); }); }
+    if (reduced()) return;
+    var x0 = nav.getBoundingClientRect().left, o = { duration: 320, easing: EASE_MOVE };
+    function move(el, was) { if (was == null) return; var dx = was - (el.getBoundingClientRect().left - x0); if (Math.abs(dx) > 1) el.animate([{ translate: dx + 'px 0' }, { translate: '0px 0' }], o); }
+    if (on) move(pill, from.pill);
+    nav.querySelectorAll('button').forEach(function (b) { move(b.firstElementChild, from.i[b.dataset.id]); });
+    var label = on && on.querySelector('span');
+    if (label && from.on !== on.dataset.id) label.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: 120, easing: 'linear', fill: 'backwards' });
+  }
+
   var scrollMem = {}, ancMem = {};
   var navCalm = 0;
   function render() { navCalm = Date.now() + 600;
@@ -237,6 +349,19 @@
     var key = top ? 'p:' + top.id + JSON.stringify(top.params || {}) : ui.tab + (ui.tab === 'bible' ? ':' + ui.ch + ':' + ui.chTab : '');
     var html = top ? renderPage(top) : ui.tab === 'home' ? renderHome() : ui.tab === 'bible' ? renderReader() : ui.tab === 'workshop' ? renderWorkshop() : renderProfile();
     hintQ = []; sheetOn = false; hSync();
+    // переход: что было и что стало
+    var at = { key: key, depth: ui.stack.length, top: top && top.id, tab: ui.tab, ch: ui.ch }, tk = navKind(navAt, at), nav0 = navRects(), made = null; navAt = at;
+    if (viewer) dropViewer();
+    if (tk.kind !== 'none') {
+      finishTrans();
+      var mapNext = html.indexOf('class="mapfull"') >= 0;
+      if (tk.kind !== 'chtab' && html.indexOf('class="onb') < 0) {
+        var keep = !top && !!nav0, gh = mapNext ? null : takeGhost(tk.kind, keep);
+        made = { kind: mapNext ? 'fade' : tk.kind, dir: tk.dir || 1, gh: gh, navStays: keep, anims: [], touched: [], t0: 0 };
+        if (gh) { made.dim = document.createElement('i'); made.dim.className = 'tdim'; made.dim.setAttribute('aria-hidden', 'true'); }
+      }
+    } else if (trans) { if (trans.gh) { trans.gh.el.remove(); trans.dim.remove(); } trans.anims.forEach(function (a) { a.onfinish = null; a.cancel(); }); }
+    goneSheet = null;
     app.innerHTML = html + (top ? '' : renderNav()) + '<div class="layer" id="layer"></div>';
     var sc = app.querySelector('.screen .scroll');
     if (sc) { sc.dataset.key = key; sc.scrollTop = scrollMem[key] || 0; }
@@ -254,6 +379,10 @@
     if (coach) coachDraw();
     renderPresenter();
     anc = ancMem[key]; var ae = sc && anc && sc.querySelector('.v[data-vid="' + anc.id + '"]'); if (ae) sc.scrollTop += ae.getBoundingClientRect().top - sc.getBoundingClientRect().top - anc.d;
+    navPlace(nav0, tk.kind !== 'none');
+    if (made) { trans = made; if (made.gh) { putGhost(made.gh); app.appendChild(made.dim); } made.t0 = performance.now(); playTrans(made, 0); }
+    else if (tk.kind === 'chtab') fadeBelow();
+    else if (trans) { if (trans.gh) { putGhost(trans.gh); app.appendChild(trans.dim); } playTrans(trans, performance.now() - trans.t0); }
   }
   // Сюжет иллюстрации (data-focus — доля высоты картинки) ставится на долю data-t высоты кадра
   function frame(im) {
@@ -267,8 +396,8 @@
   }
   function renderNav() {
     var t = ui.stack.length && !ui.stack[ui.stack.length - 1].keepNav ? '' : ui.tab;
-    function b(id, ic, label) { return '<button data-act="tab" data-id="' + id + '" class="' + (t === id ? 'on' : '') + '" aria-label="' + label + '"' + (t === id ? ' aria-current="page"' : '') + '>' + I(ic, t === id ? 20 : 22) + (t === id ? label : '') + '</button>'; }
-    return '<nav class="nav" id="nav" aria-label="Основное меню">' + b('home', 'home', 'Главная') + b('bible', 'book', 'Библия') + b('workshop', 'ws', 'Мастерская') + b('profile', 'user', 'Профиль') + '</nav>';
+    function b(id, ic, label) { return '<button data-act="tab" data-id="' + id + '" class="' + (t === id ? 'on' : '') + '" aria-label="' + label + '"' + (t === id ? ' aria-current="page"' : '') + '>' + I(ic, t === id ? 20 : 22) + (t === id ? '<span>' + label + '</span>' : '') + '</button>'; }
+    return '<nav class="nav" id="nav" aria-label="Основное меню"><i class="npill" aria-hidden="true"></i>' + b('home', 'home', 'Главная') + b('bible', 'book', 'Библия') + b('workshop', 'ws', 'Мастерская') + b('profile', 'user', 'Профиль') + '</nav>';
   }
 
   /* ---------- Обложка главы (она же «дверь» следующей главы) ---------- */
@@ -480,12 +609,12 @@
   function openDoor(m) {
     var sc = document.getElementById('rscroll'), door = document.getElementById('door');
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!sc || !door || reduce) { goRead(m); return; }
+    if (!sc || !door || reduce) { transition('fade', function () { goRead(m); }); return; }
     document.getElementById('sticky').classList.remove('show');
     door.querySelector('.first').style.transition = door.querySelector('.row').style.transition = 'opacity .3s';
     door.querySelector('.first').style.opacity = 0; door.querySelector('.row').style.opacity = 0;
     sc.scrollTo({ top: door.offsetTop, behavior: 'smooth' });
-    var t0 = Date.now(), iv = setInterval(function () { if (Math.abs(sc.scrollTop - door.offsetTop) < 2 || Date.now() - t0 > 900) { clearInterval(iv); goRead(m); var c = app.querySelector('.cover .tabs, .cover .top'); app.querySelectorAll('.cover .top, .cover .tabs').forEach(function (x) { x.style.opacity = 0; x.style.transition = 'opacity .35s'; requestAnimationFrame(function () { x.style.opacity = 1; }); }); } }, 40);
+    var t0 = Date.now(), iv = setInterval(function () { if (Math.abs(sc.scrollTop - door.offsetTop) < 2 || Date.now() - t0 > 900) { clearInterval(iv); transition('fade', function () { goRead(m); }); app.querySelectorAll('.cover .top, .cover .tabs').forEach(function (x) { x.style.opacity = 0; x.style.transition = 'opacity .35s'; requestAnimationFrame(function () { x.style.opacity = 1; }); }); } }, 40);
   }
 
   /* ---------- Вопрос → ответ → источники → ачивка ---------- */
@@ -580,7 +709,7 @@
     sheetOn = false; hSync();
     var cb = sheetOnClose; sheetOnClose = null;
     app.querySelectorAll('.e.on, .v.sel').forEach(function (x) { x.classList.remove('on'); x.classList.remove('sel'); });
-    if (instant) { layer.innerHTML = ''; if (cb) cb(); return; }
+    if (instant) { goneSheet = [].slice.call(layer.children); setTimeout(function () { goneSheet = null; }, 0); layer.innerHTML = ''; if (cb) cb(); return; }
     sh.classList.remove('in'); sc.classList.remove('in');
     setTimeout(function () { if (layer.contains(sh)) layer.innerHTML = ''; if (cb) cb(); }, 360);
   }
@@ -725,6 +854,7 @@
     draw(false); app.appendChild(d); viewer = d;
   }
   var viewer = null;
+  function dropViewer() { viewer.remove(); viewer = null; }
   function closeViewer() { if (viewer) { viewer.remove(); viewer = null; render(); } }
 
   /* ---------- Главная ---------- */
@@ -2744,5 +2874,5 @@
   if (ui.tab === 'bible') { ui.ch = ui.bm.ch; ui.eng = ui.ch; if (ui.bm.v > 1) coldVid = 'JHN.' + ui.ch + '.' + ui.bm.v; }
   render();
   if (coldVid) { setTimeout(function () { scrollToVerse(coldVid); }, 30); hintAdd(function () { toast('Продолжаем с ' + ref(coldVid)); return true; }); }
-  window.BSA_UI = { render: function () { render(); }, ui: ui, runStep: runStep, openAsk: openAsk, openPerson: openPerson, openRoute: openRoute, openPlace: openPlace, openViewer: openViewer, goRead: goRead, openTarget: openTarget, nextStyle: nextStyle, gReset: function () { gReset(); } };
+  window.BSA_UI = { render: function () { render(); }, ui: ui, runStep: runStep, openAsk: openAsk, openPerson: openPerson, openRoute: openRoute, openPlace: openPlace, openViewer: openViewer, transition: transition, goRead: goRead, openTarget: openTarget, nextStyle: nextStyle, gReset: function () { gReset(); } };
 })();
