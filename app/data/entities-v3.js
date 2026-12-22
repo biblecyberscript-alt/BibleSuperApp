@@ -835,7 +835,7 @@ window.BSA_ENTITIES={
     "place:bethabara": {
       "type": "place",
       "name": "Вифавара",
-      "short": "Место, где крестил Иоанн Креститель",
+      "short": "Место за Иорданом, где крестил Иоанн",
       "aka": [],
       "firstRef": "JHN.1.28",
       "chapters": [
@@ -890,7 +890,7 @@ window.BSA_ENTITIES={
     "place:cana": {
       "type": "place",
       "name": "Кана Галилейская",
-      "short": "Селение, где Иисус сотворил первое чудо",
+      "short": "Селение, где было первое знамение",
       "aka": [],
       "firstRef": "JHN.2.1",
       "chapters": [
@@ -1021,7 +1021,7 @@ window.BSA_ENTITIES={
     "place:galilee-sea": {
       "type": "place",
       "name": "Море Галилейское",
-      "short": "Озеро, где Иисус призвал рыбаков",
+      "short": "Озеро рыбаков в Галилее",
       "aka": [
         "Тивериадское море"
       ],
@@ -1055,7 +1055,7 @@ window.BSA_ENTITIES={
     "place:capernaum-synagogue": {
       "type": "place",
       "name": "Капернаумская синагога",
-      "short": "Синагога, где Иисус изгнал нечистого духа",
+      "short": "Синагога, где шла беседа о хлебе жизни",
       "aka": [],
       "firstRef": "JHN.6.59",
       "chapters": [
@@ -1269,7 +1269,7 @@ window.BSA_ENTITIES={
     "place:lazarus-tomb": {
       "type": "place",
       "name": "Гробница Лазаря",
-      "short": "Пещера, откуда Лазарь вышел живым",
+      "short": "Пещера с камнем у входа в Вифании",
       "aka": [],
       "firstRef": "JHN.11.17",
       "chapters": [
