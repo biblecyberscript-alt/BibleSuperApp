@@ -2,20 +2,20 @@
 /* стили, которые раньше лежали в блоке «Путь»: карточка прогресса, древо родства, аватары, метки */
 .av.s28{width:28px;height:28px;border-radius:999px;font-size:10px}
 .bk{height:20px;padding:0 6px;border-radius:8px;border:1px dashed rgba(242,246,248,.6);font:700 10px/18px var(--mono);color:#F2F6F8}
-.bk.in{border:0;background:#F2F6F8;color:#19252A;line-height:20px}
+.bk.in{border:0;background:#F2F6F8;color:var(--on-lime);line-height:20px}
 .btn .mn{font-weight:500;opacity:.75}
 .ms{position:relative;z-index:1;flex:none;width:30px;height:30px;margin-left:6px;border-radius:8px;font:900 15px/30px var(--f);text-align:center}
-.ms.rd{background:var(--lime);color:#19252A}
+.ms.rd{background:var(--lime);color:var(--on-lime)}
 .ms.c{width:12px;height:12px;margin:0 9px 0 15px;border-radius:4px}
-.ms.nx{background:#19252A;box-shadow:inset 0 0 0 2px #F2F6F8;color:#F2F6F8}
-.ms.gap{width:auto;min-width:30px;padding:0 5px;font-size:11px;background:#19252A;box-shadow:inset 0 0 0 1px rgba(242,246,248,.4);color:#C9D5DA}
+.ms.nx{background:var(--on-lime);box-shadow:inset 0 0 0 2px #F2F6F8;color:#F2F6F8}
+.ms.gap{width:auto;min-width:30px;padding:0 5px;font-size:11px;background:var(--on-lime);box-shadow:inset 0 0 0 1px rgba(242,246,248,.4);color:#C9D5DA}
 .sheet .refs{font:400 12px var(--mono);color:#C9D5DA;margin-top:-8px}
 .sheet .refs span{color:#A9B8BE}
 /* входы */
 .jcard{margin:16px 16px 0;padding:18px;border-radius:28px;background:var(--surface);display:flex;flex-direction:column;gap:14px;text-align:left;width:calc(100% - 32px)}
 /* аватар: обводка цветом персонажа (ring из Досье) */
 .av{outline:2px solid var(--ring,transparent);outline-offset:-2px}
-.stack>*{box-shadow:0 0 0 2px #26343A}
+.stack>*{box-shadow:0 0 0 2px var(--surface-2)}
 /* древо родства */
 .ftree{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;margin:0 0 4px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
 .ftree::-webkit-scrollbar{display:none}

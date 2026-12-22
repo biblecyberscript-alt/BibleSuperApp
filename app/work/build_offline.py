@@ -13,7 +13,7 @@ for rel in (PRJ / "publish.txt").read_text(encoding="utf-8").split():
 # icons
 logo = Image.open(OUT / "assets/brand/logo-mark.webp").convert("RGBA")
 for n in (192, 512):
-    bg = Image.new("RGBA", (n, n), (0x19, 0x25, 0x2A, 255))
+    bg = Image.new("RGBA", (n, n), (0x0D, 0x17, 0x1B, 255))
     k = int(n * 0.68) / max(logo.size)
     l = logo.resize((max(1, round(logo.width * k)), max(1, round(logo.height * k))), Image.LANCZOS)
     bg.paste(l, ((n - l.width) // 2, (n - l.height) // 2), l)
@@ -27,7 +27,7 @@ if "charset" not in h:  # копия публикации без head: хост 
 if not h.lstrip().lower().startswith("<!doctype"):
     h = "<!doctype html>\n" + h
 head = ('<link rel="manifest" href="manifest.webmanifest">\n'
-        '<meta name="theme-color" content="#19252A">\n'
+        '<meta name="theme-color" content="#0D171B">\n'
         '<link rel="apple-touch-icon" href="assets/brand/icon-192.png">\n')
 D = "<!doctype html>" + chr(10)
 h = h.replace("</head>", head + "</head>", 1) if "</head>" in h else h.replace(D, D + head, 1)
@@ -38,7 +38,7 @@ p.write_text(h, encoding="utf-8")
 
 (OUT / "manifest.webmanifest").write_text(json.dumps({
     "name": "BSA — Bible Super App (прототип)", "short_name": "BSA", "start_url": "./",
-    "display": "standalone", "background_color": "#19252A", "theme_color": "#19252A",
+    "display": "standalone", "background_color": "#0D171B", "theme_color": "#0D171B",
     "icons": [{"src": f"assets/brand/icon-{n}.png", "sizes": f"{n}x{n}", "type": "image/png"} for n in (192, 512)],
 }, ensure_ascii=False, indent=1), encoding="utf-8")
 

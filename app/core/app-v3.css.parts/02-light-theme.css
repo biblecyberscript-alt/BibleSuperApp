@@ -1,12 +1,12 @@
 /* ---------- Светлая тема ---------- */
-.app[data-theme=light]{--ground:#E9EEF0;--ground-top:#F4F7F8;--surface:#F4F7F8;--surface-2:#DDE5E8;--sheet:#F4F7F8;--ink:#20282B;--text:#20282B;--meta:#3A4448;--muted:#4F6673;--accent:#5F6F76;--track:#C7D2D6;--line:rgba(32,40,43,.08);--line-2:rgba(32,40,43,.18);--m-person:#9A6A12;--m-place:#1F7F86;--m-group:rgba(168,74,52,.8)}
+.app[data-theme=light]{--ground:#F4F6F3;--ground-rgb:244,246,243;--ground-top:#FFFFFF;--surface:#FFFFFF;--surface-2:#E7EDEB;--sheet:#FFFFFF;--ink:#142126;--text:#142126;--meta:#50616A;--muted:#50616A;--accent:#5A6B73;--track:#C7D2D0;--line:rgba(20,33,38,.08);--line-2:rgba(20,33,38,.18);--hair:rgba(20,33,38,.08);--hi:0 1px 2px rgba(20,33,38,.05);--lime:#B8E026;--lime-ink:#557307;--okg:#557307;--warm:#B27A14;--cool:#14837A;--lilac:#6E58C4;--m-person:#8C5E0F;--m-place:#17727A;--m-group:rgba(168,74,52,.8);--star:#C98A0B}
 .app[data-theme=light] .scr .e.on{background:rgba(154,106,18,.15)}
-.app[data-theme=light] .nav{background:rgba(244,247,248,.9)}
-.app[data-theme=light] .btn{color:#19252A}
+.app[data-theme=light] .nav{background:rgba(255,255,255,.92)}
+.app[data-theme=light] .btn{color:var(--on-lime)}
 /* светлая тема: поверхности на картинке остаются графитовыми (тёмный герой), остальное — светлое */
-.app[data-theme=light] :is(.cover:not(.typo),.door:not(.typo),.home-cover,.viewer,.ach,.pstrip,.onb){--ground:#19252A;--ground-top:#1F2B31;--surface:#24333A;--surface-2:#2B3A41;--ink:#F2F6F8;--text:#DCE4E7;--meta:#B5C3C9;--muted:#9FB0B7;--accent:#8FA2AA;--track:#3A4A51;color:var(--ink)}
+.app[data-theme=light] :is(.cover:not(.typo),.door:not(.typo),.home-cover,.viewer,.ach,.pstrip,.onb,.coach,.bn.hero,.home-wow .htr .bn){--ground:#0D171B;--ground-rgb:13,23,27;--ground-top:#17272E;--surface:#17272E;--surface-2:#23383F;--ink:#F6F8F7;--text:#E3EAEC;--meta:#A6B6C0;--muted:#A6B6C0;--accent:#8FA5AE;--track:rgba(246,248,247,.2);color:var(--ink)}
 .app[data-theme=light] .phead{--ink:#F2F6F8;--meta:#B5C3C9;--muted:#9FB0B7;color:var(--ink)}
-.app[data-theme=light] .ach{background:rgba(31,43,49,.96)}
+.app[data-theme=light] .ach{background:rgba(23,39,46,.96)}
 .app[data-theme=light] :is(.cover.typo,.door.typo) .tabs button:not(.on){color:#3A4448}
 .app[data-theme=light] :is(.cover.typo,.door.typo) :is(.capsule,.glass){background:rgba(32,40,43,.06);border-color:rgba(32,40,43,.1);color:#20282B}
 .app[data-theme=light] :is(.desc,.review p,.seg button,.radio button,.chgrid button,.vmeta .by,.sec-h a,.sec-h button,.fmts button){color:#3A4448}
@@ -20,7 +20,7 @@
 .app[data-theme=light] .search label{box-shadow:inset 0 0 0 1.5px rgba(32,40,43,.25)}
 .app[data-theme=light] mark.ask{color:#20282B;background:rgba(32,40,43,.1)}
 .app[data-theme=light] mark.ask.fade{background:rgba(32,40,43,.03);text-decoration-color:rgba(32,40,43,.25)}
-.app[data-theme=light] .sticky{background:rgba(244,247,248,.92);border-bottom-color:rgba(32,40,43,.08)}
+.app[data-theme=light] .sticky{background:rgba(244,246,243,.94);border-bottom-color:rgba(32,40,43,.08)}
 .app[data-theme=light] .sticky .capsule,.app[data-theme=light] .sticky .glass{background:rgba(32,40,43,.06);color:#20282B}
 .app[data-theme=light] .vres mark{background:rgba(32,40,43,.12)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
@@ -30,7 +30,7 @@
 .av.crop{position:relative;padding:0}
 .av.crop img{position:absolute;max-width:none}
 /* главная: логотип и заголовок читаются на светлых иллюстрациях */
-.home-cover .shade{background:linear-gradient(180deg,rgba(15,23,26,.72) 0%,rgba(15,23,26,.25) 22%,rgba(25,37,42,0) 34%,rgba(25,37,42,.35) 52%,rgba(25,37,42,.88) 72%,var(--ground) 100%)}
+.home-cover .shade{background:linear-gradient(180deg,rgba(13,23,27,.72) 0%,rgba(13,23,27,.25) 22%,rgba(var(--ground-rgb),0) 34%,rgba(var(--ground-rgb),.35) 52%,rgba(var(--ground-rgb),.88) 72%,var(--ground) 100%)}
 .home-cover .top img{filter:drop-shadow(0 1px 8px rgba(0,0,0,.45))}
 .home-cover .id{text-shadow:0 2px 16px rgba(0,0,0,.35)}
 
@@ -39,7 +39,7 @@
 .phead iframe.live.on{opacity:1}
 /* переход карты в цвет карточки и тёмный язычок поверх светлой карты */
 .phead .mapfade{position:absolute;inset:0 0 -2px 0;pointer-events:none;background:linear-gradient(180deg,transparent 42%,color-mix(in srgb,var(--sheet) 60%,transparent) 72%,var(--sheet) 95%)}
-.sheet.onmap .grab{background:rgba(15,23,26,.62);width:44px;margin-left:-22px;height:5px}
+.sheet.onmap .grab{background:rgba(13,23,27,.62);width:44px;margin-left:-22px;height:5px}
 .sheet img{-webkit-user-drag:none;user-select:none}
 /* факты в карточке места */
 .facts{display:flex;flex-direction:column;gap:8px}

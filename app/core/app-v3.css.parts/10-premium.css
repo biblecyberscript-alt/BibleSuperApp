@@ -1,7 +1,4 @@
 /* ---------- Премиальная доводка главной и Мастерской (по разбору Codex Astra, 2026-12-12) ---------- */
-/* Поверхности: карточка заметно отделена от фона, подложка иконки — от карточки */
-.app{--surface:#243238;--surface-2:#304249;--hair:rgba(255,255,255,.07);--hi:inset 0 1px 0 rgba(255,255,255,.045)}
-.app[data-theme=light]{--ground:#F5F7F8;--ground-top:#FFFFFF;--surface:#FFFFFF;--surface-2:#EEF2F4;--sheet:#FFFFFF;--muted:#4F6673;--meta:#3A4448;--hair:rgba(25,37,42,.08);--hi:0 1px 2px rgba(25,37,42,.05);--okg:#5F7F08}
 .flow3,.frow,.wit,.author3,.seg,.wsearch,.fstate{border:1px solid var(--hair);box-shadow:var(--hi)}
 /* Шкала текста: заголовок экрана 28/32, раздел 18/24, карточка 16/21, вторичный 13/18 */
 .ptitle{margin:54px 16px 0;font:900 28px/32px var(--f);letter-spacing:-.01em}
@@ -17,8 +14,6 @@
 .bn .stn{cursor:pointer}
 .bn.hero .idt>span{font:700 15px/1.2 var(--f);text-transform:none;letter-spacing:0}
 .bn.hero .idt em{font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;font-style:normal;color:var(--meta)}
-/* Обложка главы в светлой теме остаётся тёмной: белая типографика поверх иллюстрации */
-.app[data-theme=light] .bn.hero{--surface:#19252A;--surface-2:#24333A;--ink:#F2F6F8;--text:#DCE4E7;--meta:#B5C3C9;--muted:#9FB0B7;--track:rgba(242,246,248,.22);color:#F2F6F8}
 /* Лаунчер: подписи в две строки, «скоро» отдельно */
 .flow3 .grid{gap:14px 4px}
 .ap{min-height:80px}
@@ -48,15 +43,15 @@
 .wfeat .k{font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#E8D9B5}
 .wfeat b{font:900 24px/28px var(--f);letter-spacing:-.01em}
 .wfeat .s{font:400 13px/18px var(--f);color:rgba(242,246,248,.82)}
-.wfeat .cta{position:absolute;right:16px;bottom:18px;height:40px;padding:0 14px 0 18px;border-radius:20px;background:#F4E6C6;color:#19252A;display:flex;align-items:center;gap:4px;font:700 14px var(--f)}
+.wfeat .cta{position:absolute;right:16px;bottom:18px;height:40px;padding:0 14px 0 18px;border-radius:20px;background:#F4E6C6;color:#0D171B;display:flex;align-items:center;gap:4px;font:700 14px var(--f)}
 .wfeat:active,.pack3:active{transform:scale(.985)}
 .packs3{gap:12px;padding:0 16px;scroll-padding-inline:16px}
-.pack3{position:relative;overflow:hidden;width:260px;min-height:156px;padding:16px;border-radius:22px;background:var(--pbg,#2B3A41);color:#F2F6F8;box-shadow:0 12px 28px rgba(0,0,0,.22)}
+.pack3{position:relative;overflow:hidden;width:260px;min-height:156px;padding:16px;border-radius:22px;background:var(--pbg,#23383F);color:#F2F6F8;box-shadow:0 12px 28px rgba(0,0,0,.22)}
 .app[data-theme=light] .pack3{color:#F2F6F8}
 .pack3 .pim{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
 .pack3 .psh{position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--pbg) 30%,transparent) 0%,color-mix(in srgb,var(--pbg) 92%,#000) 100%)}
 .pack3>*:not(.pim):not(.psh){position:relative}
-.pack3 .ics i{background:rgba(15,23,26,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.1)}
+.pack3 .ics i{background:rgba(13,23,27,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.1)}
 .pack3 b{font:700 18px/22px var(--f);text-transform:none}
 .pack3>span{font:400 13px var(--f);opacity:.85}
 .wlist{gap:8px}
@@ -73,7 +68,7 @@
 .fstate{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:var(--surface)}
 .fstate .t{flex:1;display:flex;flex-direction:column;gap:2px}.fstate b{font:700 15px var(--f)}.fstate .t span{font:400 13px/18px var(--f);color:var(--muted)}
 .app[data-theme=light] .adds .t span{color:var(--muted)}.app[data-theme=light] .adds .t b{color:var(--ink)}
-.app[data-theme=light] .fcov .grad{background:linear-gradient(180deg,rgba(25,37,42,.45) 0%,rgba(25,37,42,0) 25%,rgba(245,247,248,0) 62%,var(--ground) 100%)}
+.app[data-theme=light] .fcov .grad{background:linear-gradient(180deg,rgba(var(--ground-rgb),.45) 0%,rgba(var(--ground-rgb),0) 25%,rgba(245,247,248,0) 62%,var(--ground) 100%)}
 /* Нижнее меню: постоянная ширина на всех вкладках */
 .nav{width:320px;justify-content:space-between;padding:0 8px}
 .nav button{flex:none}.nav button.on{flex:1}
@@ -99,13 +94,13 @@
 .switch,.frow button.switch{border-radius:999px}
 .frow button.switch{width:48px;height:28px;margin:0;border:0;background-clip:border-box;position:relative}
 .frow button.switch::before{content:"";position:absolute;inset:-8px -4px}
-.switch.on{background:#98BD36}.app[data-theme=light] .switch.on{background:#64860C}
+.switch.on{background:var(--okg)}.switch.on::after{background:var(--ground-top)}
 .list .lsub{margin:14px 0 2px;padding:0}
 /* Каталог: описание в две строки, «Установлен» без кнопки */
 .wit .t>span.d{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .wit b{white-space:normal}
 .wit .inst{flex:none;display:inline-flex;align-items:center;gap:4px;font:500 12px var(--f);color:var(--muted)}
-.wit .inst svg{stroke:#98BD36}.app[data-theme=light] .wit .inst svg{stroke:var(--okg)}
+.wit .inst svg{stroke:var(--okg)}.app[data-theme=light] .wit .inst svg{stroke:var(--okg)}
 .packs3{padding-bottom:18px;margin-bottom:-12px}
 /* обложка игры: широкая композиция без растяжения — тёмный фон, портрет справа */
 .wfeat{background:radial-gradient(120% 140% at 85% 30%,#5A3A26 0%,#2A1C14 55%,#17110D 100%)}
@@ -113,8 +108,8 @@
 .wfeat .sh{background:linear-gradient(180deg,rgba(15,12,10,0) 45%,rgba(15,12,10,.55) 100%)}
 .wfeat .t{right:150px;top:22px;bottom:auto}
 .wfeat .cta{left:20px;right:auto;bottom:20px}
-.app[data-theme=light] .wfeat{box-shadow:0 8px 24px rgba(25,37,42,.12)}
-.app[data-theme=light] .pack3{box-shadow:0 8px 20px rgba(25,37,42,.1)}
+.app[data-theme=light] .wfeat{box-shadow:0 8px 24px rgba(var(--ground-rgb),.12)}
+.app[data-theme=light] .pack3{box-shadow:0 8px 20px rgba(var(--ground-rgb),.1)}
 /* шапка страниц при прокрутке */
 .ptop{transition:background .2s,box-shadow .2s}
 .ptop .ptt{flex:1;margin:0 12px;font:700 16px var(--f);color:var(--ink);opacity:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .2s}
@@ -123,18 +118,18 @@
 .ptop.solid .glass{background:var(--surface);border-color:var(--hair)}
 /* светлая тема: контраст функциональных элементов */
 .app[data-theme=light] .nav button.on svg{stroke:var(--okg)}
-.app[data-theme=light] .ptop:not(.solid) .glass{background:rgba(25,37,42,.55);color:#FFFFFF;border-color:rgba(255,255,255,.2)}
+.app[data-theme=light] .ptop:not(.solid) .glass{background:rgba(var(--ground-rgb),.55);color:#FFFFFF;border-color:rgba(255,255,255,.2)}
 .app[data-theme=light] .wlist svg[stroke="var(--lime)"],.app[data-theme=light] .wit .shield svg{stroke:var(--okg)}
 /* страница сборки: иллюстрация из каталога */
-.pkhead{position:relative;overflow:hidden;background:var(--pbg,#2B3A41);color:#F2F6F8;padding:120px 20px 24px}
+.pkhead{position:relative;overflow:hidden;background:var(--pbg,#23383F);color:#F2F6F8;padding:120px 20px 24px}
 .pkhead .pim{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6}
-.pkhead .psh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,26,.25) 0%,color-mix(in srgb,var(--pbg) 70%,#0F171A) 70%,#0F171A 100%)}
+.pkhead .psh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,23,27,.25) 0%,color-mix(in srgb,var(--pbg) 70%,#0F171A) 70%,#0F171A 100%)}
 .pkhead>*:not(.pim):not(.psh){position:relative}
 .pkhead p{color:rgba(242,246,248,.86)}.pkhead .mono{color:rgba(242,246,248,.75)}
 .app[data-theme=light] .pkhead{color:#F2F6F8}
 .app[data-theme=light] .wlist .wit svg[stroke="var(--lime)"]{stroke:var(--okg)}
 .pkdone{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:26px;background:var(--surface);border:1px solid var(--hair);font:600 14px var(--f);color:var(--muted)}
-.pkdone svg{stroke:#98BD36}.app[data-theme=light] .pkdone svg{stroke:var(--okg)}
+.pkdone svg{stroke:var(--okg)}.app[data-theme=light] .pkdone svg{stroke:var(--okg)}
 .flow3{padding:16px 6px 18px}
 .flow3 .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 2px}
 .ap>span{font:500 11px/14px var(--f);letter-spacing:-.02em;text-overflow:clip}
@@ -159,7 +154,7 @@ section.flow3 .addf{display:inline-flex;align-items:center;gap:4px;height:32px;p
 .lrib.soonr .ap{width:68px}.lrib.soonr .ap i{width:52px;height:52px;border-radius:16px}
 .lrib.soonr .ap>span{font-size:11.5px;color:var(--muted)}
 /* плитки форматов: одинаковый фон и кадрирование */
-.ap i.th,.frow .thumb{background:#24333A}
+.ap i.th,.frow .thumb{background:var(--surface-2)}
 .ap i.th img,.frow .thumb img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 /* баннер игры: белое небо уходит в коричневую среду, текст отдельно от героев */
 .wfeat img{width:62%;mix-blend-mode:multiply;filter:contrast(1.08) saturate(1.05);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
@@ -168,7 +163,7 @@ section.flow3 .addf{display:inline-flex;align-items:center;gap:4px;height:32px;p
 .wfeat b{font-size:22px;line-height:26px}
 /* страница формата: заголовки преимуществ основным цветом */
 .adds b{font:600 15px/20px var(--f);color:var(--ink)}.adds span{font:400 14px/20px var(--f);color:var(--muted)}
-.app[data-theme=light] .fcov .grad{background:linear-gradient(180deg,rgba(25,37,42,.4) 0%,rgba(25,37,42,0) 25%,rgba(245,247,248,0) 78%,var(--ground) 100%)}
+.app[data-theme=light] .fcov .grad{background:linear-gradient(180deg,rgba(var(--ground-rgb),.4) 0%,rgba(var(--ground-rgb),0) 25%,rgba(245,247,248,0) 78%,var(--ground) 100%)}
 /* закреплённые панели: сплошная шапка, мягкое затухание над кнопками */
 .ptop.solid{background:var(--ground)}
 .fixbtn{padding-top:56px;background:linear-gradient(180deg,color-mix(in srgb,var(--ground) 0%,transparent) 0,color-mix(in srgb,var(--ground) 85%,transparent) 40%,var(--ground) 62%)}
@@ -193,8 +188,6 @@ section.flow3{padding-bottom:16px}
 /* лента форматов: 3,5 плитки — видна половина следующей */
 .lrib .ap{width:86px;min-width:0;padding:0}
 .lrib .ap i.th .mascot{transform:scale(1.3)}
-.ap i.th,.frow .thumb{background:#33454C}
-.app[data-theme=light] .ap i.th,.app[data-theme=light] .frow .thumb{background:#E3EAED}
 .hpromise{margin:16px 32px 0;font-size:13px;line-height:18px}
 /* баннер игры: естественный свет, небо уходит в фон маской */
 .wfeat img{mix-blend-mode:normal;filter:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%),linear-gradient(180deg,transparent 0,#000 34%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 34%),linear-gradient(180deg,transparent 0,#000 34%);mask-composite:intersect;object-position:50% 12%}
@@ -236,11 +229,10 @@ section.flow3{padding-bottom:12px}
 .wit .soonb{flex:none;font:500 12px var(--f);color:var(--muted);padding:0 6px;min-height:44px}
 /* светлая тема: шапка сборки плавно переходит в фон, звёзды янтарные */
 .app[data-theme=light] .pkhead{padding-bottom:56px;margin-bottom:-28px}
-.app[data-theme=light] .pkhead .psh{background:linear-gradient(180deg,rgba(15,23,26,.25) 0%,color-mix(in srgb,var(--pbg) 70%,#0F171A) 56%,color-mix(in srgb,var(--pbg) 60%,#0F171A) 78%,var(--ground) 100%)}
-.app[data-theme=light]{--star:#C98A0B}
+.app[data-theme=light] .pkhead .psh{background:linear-gradient(180deg,rgba(13,23,27,.25) 0%,color-mix(in srgb,var(--pbg) 70%,#0F171A) 56%,color-mix(in srgb,var(--pbg) 60%,#0F171A) 78%,var(--ground) 100%)}
 /* подтверждение состояния вместо «кнопки» */
 .pkdone{background:color-mix(in srgb,var(--lime) 14%,var(--ground));border:0;color:var(--ink);font-weight:600}
-.app[data-theme=light] .pkdone{background:color-mix(in srgb,#64860C 12%,#FFFFFF)}
+.app[data-theme=light] .pkdone{background:color-mix(in srgb,var(--okg) 12%,var(--surface))}
 .app[data-theme=light] .hcar .hdots i{background:rgba(242,246,248,.35)}.app[data-theme=light] .hcar .hdots i.on{background:#F2F6F8}
 .bn.hero .go3{padding-bottom:40px}.hcar .hdots{bottom:16px;left:34px}
 .app[data-theme=light] .pkhead{margin-bottom:0}
@@ -259,22 +251,19 @@ section.flow3{padding-bottom:12px}
 .wlist.soon .soonb{display:none}
 .wlist.soon .wit{cursor:pointer}
 /* единый зелёный для состояний */
-.app[data-theme=light]{--okg:#64860C}
-.wit .inst svg,.pkdone svg{stroke:#98BD36}
+.wit .inst svg,.pkdone svg{stroke:var(--okg)}
 /* светлая тема: короткий чистый переход шапки сборки */
 .app[data-theme=light] .pkhead{padding-bottom:32px}
-.app[data-theme=light] .pkhead .psh{background:linear-gradient(180deg,rgba(15,23,26,.25) 0%,color-mix(in srgb,var(--pbg) 70%,#0F171A) 62%,color-mix(in srgb,var(--pbg) 70%,#0F171A) 86%,var(--ground) 100%)}
+.app[data-theme=light] .pkhead .psh{background:linear-gradient(180deg,rgba(13,23,27,.25) 0%,color-mix(in srgb,var(--pbg) 70%,#0F171A) 62%,color-mix(in srgb,var(--pbg) 70%,#0F171A) 86%,var(--ground) 100%)}
 .pkhead p,.pkhead h1{text-wrap:pretty}
 /* ---- раунд 7: собственные миниатюры Карты, Иллюстраций и игры ---- */
 .fcov img[src*="map-cover"]{height:100%!important}
-.wit .inst svg,.pkdone svg,.pkhead~* .wit svg[stroke="var(--lime)"]{stroke:#98BD36}
+.wit .inst svg,.pkdone svg,.pkhead~* .wit svg[stroke="var(--lime)"]{stroke:var(--okg)}
 .wlist.soon .wit::after{content:"";width:8px;height:8px;border-right:2px solid var(--line-2);border-top:2px solid var(--line-2);transform:rotate(45deg);margin-right:8px;flex:none}
-.wit>svg[stroke="var(--lime)"]{stroke:#98BD36}.app[data-theme=light] .wit>svg[stroke="var(--lime)"]{stroke:var(--okg)}
+.wit>svg[stroke="var(--lime)"]{stroke:var(--okg)}.app[data-theme=light] .wit>svg[stroke="var(--lime)"]{stroke:var(--okg)}
 
 /* ---------- Главная «Первый свет» (бриф с Astra, 2026-12): палитра Midnight Olive, герой во всю ширину, сетка 5×4 ---------- */
-.screen.home-wow{--ground:#0D171B;--ground-top:#17272E;--surface:#17272E;--surface-2:#23383F;--ink:#F6F8F7;--text:#E3EAEC;--meta:#A6B6C0;--muted:#A6B6C0;--lime:#C5F45B;--warm:#F1CB88;--cool:#68D4CB;--lilac:#B9A6F2;--hair:rgba(255,255,255,.07);--gA:#C5F45B;--gB:#0D171B;background:var(--ground)}
-.app[data-theme=light] .screen.home-wow{--ground:#F4F6F3;--ground-top:#FFFFFF;--surface:#FFFFFF;--surface-2:#E7EDEB;--ink:#142126;--text:#142126;--meta:#50616A;--muted:#50616A;--lime:#B8E026;--warm:#B27A14;--cool:#14837A;--lilac:#6E58C4;--hair:rgba(20,33,38,.08)}
-.home-wow .scroll{background:var(--ground)}
+.screen.home-wow{--gA:var(--lime);--gB:var(--ground);background:var(--ground)}
 /* шапка поверх героя */
 .home-wow .hhd{position:absolute;top:0;left:0;right:0;z-index:6;padding:50px 18px 0;pointer-events:none}
 .home-wow .hhd>*{pointer-events:auto}
@@ -285,18 +274,18 @@ section.flow3{padding-bottom:12px}
 /* герой во всю ширину */
 .home-wow .hcar{position:relative;margin:0}
 .home-wow .htr{padding:0;gap:0;scroll-padding:0}
-.home-wow .htr .bn,.home-wow .htr .bn.hero{width:100%;height:356px;border-radius:0;background:#0D171B;--surface:#0D171B;--surface-2:#17272E;--ink:#F6F8F7;--text:#E3EAEC;--meta:#B9C7CE;--muted:#A6B6C0;--track:rgba(246,248,247,.2);color:#F6F8F7}
+.home-wow .htr .bn,.home-wow .htr .bn.hero{width:100%;height:356px;border-radius:0;background:#0D171B;--surface:#0D171B;--surface-2:#17272E;--meta:#B9C7CE;color:#F6F8F7}
 .home-wow .bn.hero .pic::after{background:linear-gradient(180deg,#0D171B66 0%,#0D171B00 32%,#0D171B33 51%,#0D171BD9 82%,#0D171B 100%)}
 .home-wow .bn.typo .pic{background:radial-gradient(ellipse 80% 70% at 70% 20%,#2A4A45 0%,#17272E 45%,#0D171B 100%)}
-.home-wow .bn.typo .pic::before{content:"Ин";position:absolute;right:-8px;top:62px;font:900 210px/1 var(--f);letter-spacing:-.06em;color:rgba(197,244,91,.07)}
+.home-wow .bn.typo .pic::before{content:"Ин";position:absolute;right:-8px;top:62px;font:900 210px/1 var(--f);letter-spacing:-.06em;color:color-mix(in srgb,var(--lime) 7%,transparent)}
 .home-wow .bn.hero .go3{padding:0 16px 34px 18px;gap:14px}
-.home-wow .bn.hero .go3 .m{font:500 10.5px/1 var(--mono);letter-spacing:.12em;color:#C5F45B}
+.home-wow .bn.hero .go3 .m{font:500 10.5px/1 var(--mono);letter-spacing:.12em;color:var(--lime)}
 .home-wow .bn.hero .idt{gap:12px}
 .home-wow .bn.hero .idt b{font:900 56px/56px var(--f);letter-spacing:-.03em;color:#F6F8F7;margin:-6px 0 -8px}
 .home-wow .bn.hero .idt>span{font:700 17px/21px var(--f);color:#F6F8F7}
 .home-wow .bn.hero .go3 .s{color:#B9C7CE}
-.home-wow .bn.hero .go3 .bar i{background:#C5F45B}
-.home-wow .bn .go{width:54px;height:54px;border-radius:27px;background:#C5F45B;color:#101D21;box-shadow:0 10px 28px -8px rgba(197,244,91,.55)}
+.home-wow .bn.hero .go3 .bar i{background:var(--lime)}
+.home-wow .bn .go{width:54px;height:54px;border-radius:27px;background:var(--lime);color:#101D21;box-shadow:0 10px 28px -8px color-mix(in srgb,var(--lime) 55%,transparent)}
 .home-wow .bn .stn{top:98px;left:auto;right:16px}
 .home-wow .bn.txt{padding:0 20px 40px}
 .home-wow .bn.txt.pic{background-color:#0D171B}
@@ -406,7 +395,7 @@ section.flow3{padding-bottom:12px}
 .app[data-theme=light] .home-wow:not(.lit) .wglow{background:radial-gradient(ellipse 72% 70% at 48% 30%,color-mix(in srgb,#68D4CB 8%,transparent) 0%,transparent 72%)}
 .app[data-theme=light] .home-wow .hfade{border-radius:20px 20px 0 0}
 .app[data-theme=light] .wh .cnt em{color:#526F08}
-.home-wow .bn.typo .pic::before{color:rgba(197,244,91,.1)}
+.home-wow .bn.typo .pic::before{color:color-mix(in srgb,var(--lime) 10%,transparent)}
 /* 07 режиссура появления: блик только у художественного ряда, всё — до 1,2 с */
 .intro .bn.hero .go3{animation:wUp .5s .18s cubic-bezier(.16,1,.3,1) both}
 .intro .wh{animation:wUp .4s .3s cubic-bezier(.16,1,.3,1) both}
@@ -426,19 +415,11 @@ section.flow3{padding-bottom:12px}
 .wc.soon i svg{transform:scale(1.1)}
 .home-wow:not(.lit) .wglow{background:radial-gradient(ellipse 72% 55% at 48% 28%,color-mix(in srgb,#68D4CB 13%,transparent) 0%,transparent 72%)}
 .app[data-theme=light] .home-wow:not(.lit) .wglow{background:radial-gradient(ellipse 72% 70% at 48% 30%,color-mix(in srgb,#68D4CB 13%,transparent) 0%,transparent 72%)}
-.home-wow .bn.typo .pic::before{color:rgba(197,244,91,.13)}
+.home-wow .bn.typo .pic::before{color:color-mix(in srgb,var(--lime) 13%,transparent)}
 .home-wow .bn.typo .pic{background:radial-gradient(ellipse 80% 70% at 70% 20%,#2F5650 0%,#17272E 45%,#0D171B 100%)}
 @media (max-height:800px){.home-wow .hpromise{display:none}}
-/* ---------- Мастерская: палитра Midnight Olive как на Главной (вкладка, страница формата, страница сборки) ---------- */
-.screen:is(:has(>.scroll>.wsearch),:has(.fcov),:has(.pkhead)){--ground:#0D171B;--ground-top:#17272E;--surface:#17272E;--surface-2:#23383F;--ink:#F6F8F7;--text:#E3EAEC;--meta:#A6B6C0;--muted:#A6B6C0;--lime:#C5F45B;--hair:rgba(255,255,255,.07);background:var(--ground)}
-.app[data-theme=light] .screen:is(:has(>.scroll>.wsearch),:has(.fcov),:has(.pkhead)){--ground:#F4F6F3;--ground-top:#FFFFFF;--surface:#FFFFFF;--surface-2:#E7EDEB;--ink:#142126;--text:#142126;--meta:#50616A;--muted:#50616A;--lime:#B8E026;--hair:rgba(20,33,38,.08)}
-.screen:is(:has(>.scroll>.wsearch),:has(.fcov),:has(.pkhead)) .scroll{background:var(--ground)}
-.screen:is(:has(>.scroll>.wsearch),:has(.fcov),:has(.pkhead)) :is(.ap i.th,.frow .thumb),.app[data-theme=light] .screen:is(:has(>.scroll>.wsearch),:has(.fcov),:has(.pkhead)) :is(.ap i.th,.frow .thumb){background:var(--surface-2)}
-.screen:is(:has(>.scroll>.wsearch),:has(.fcov),:has(.pkhead)) .ptop.solid{background:var(--ground)}
-.screen:is(:has(>.scroll>.wsearch),:has(.fcov),:has(.pkhead)) .ptop.solid .glass{background:var(--surface);border-color:var(--hair)}
-.screen:is(:has(>.scroll>.wsearch),:has(.fcov),:has(.pkhead)) .fixbtn{background:linear-gradient(180deg,color-mix(in srgb,var(--ground) 0%,transparent) 0,var(--ground) 50%)}
-.screen:has(.pkhead) .pkhead .psh{background:linear-gradient(180deg,rgba(13,23,27,.25) 0%,color-mix(in srgb,var(--pbg) 70%,#0D171B) 70%,var(--ground) 100%)}
-.app[data-theme=light] .screen:has(.pkhead) .pkhead .psh{background:linear-gradient(180deg,rgba(13,23,27,.25) 0%,color-mix(in srgb,var(--pbg) 70%,#0D171B) 62%,color-mix(in srgb,var(--pbg) 70%,#0D171B) 86%,var(--ground) 100%)}
+.pkhead .psh{background:linear-gradient(180deg,rgba(13,23,27,.25) 0%,color-mix(in srgb,var(--pbg) 70%,#0D171B) 70%,var(--ground) 100%)}
+.app[data-theme=light] .pkhead .psh{background:linear-gradient(180deg,rgba(13,23,27,.25) 0%,color-mix(in srgb,var(--pbg) 70%,#0D171B) 62%,color-mix(in srgb,var(--pbg) 70%,#0D171B) 86%,var(--ground) 100%)}
 /* 2026-12-16 · вырез камеры (Dynamic Island). Шапки стояли на жёстких 40–52 px и на iPhone с «островом» (safe-area 59 px) заезжали под него.
    --sate — безопасная зона сверху от системы; --sat — она же, но не меньше прежних 44 px; --satx — сколько добавить к старым отступам.
    На компьютере и в артефакте --satx = 0, всё как было. Мокап на лендинге задаёт --sate сам (у iframe env() = 0). */
@@ -472,5 +453,5 @@ section.flow3{padding-bottom:12px}
 .gcl.gsheet::before{display:block;content:"";top:9px;left:50%;right:auto;width:38px;height:4px;border-radius:2px;transform:translateX(-50%);background:var(--g-cloud-ink);opacity:.18}
 .gcl.gsheet .gcx{top:12px;right:10px}
 @media (prefers-reduced-motion:reduce){.gsh,.gsh.out,.gsh .gpkw{animation:none}}
-.gcl.gsheet .gopt:not(.on):not(.own){background:rgba(25,37,42,.08)}
+.gcl.gsheet .gopt:not(.on):not(.own){background:rgba(var(--ground-rgb),.08)}
 

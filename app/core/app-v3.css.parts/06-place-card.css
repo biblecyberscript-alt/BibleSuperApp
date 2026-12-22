@@ -1,6 +1,6 @@
 /* ---------- Карточка места ---------- */
 .plpath{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-bottom:-4px}
-.plpath button,.plpath span{height:28px;padding:0 10px;border-radius:999px;background:rgba(15,23,26,.32);color:#F2F6F8;font:600 12px var(--f);display:inline-flex;align-items:center}
+.plpath button,.plpath span{height:28px;padding:0 10px;border-radius:999px;background:rgba(13,23,27,.32);color:#F2F6F8;font:600 12px var(--f);display:inline-flex;align-items:center}
 .plpath i{font-style:normal;color:rgba(242,246,248,.6);font-size:12px}
 .plcats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .plc{display:grid;grid-template-columns:28px 1fr;grid-template-rows:auto auto;column-gap:8px;row-gap:4px;align-items:center;padding:10px;border-radius:14px;background:var(--surface-2);min-width:0}
@@ -29,7 +29,7 @@
 .plfact{position:relative;margin:0 16px;min-height:420px;border-radius:28px;background:var(--surface);overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 22px 22px;box-shadow:0 8px 0 -4px var(--surface-2),0 16px 0 -8px rgba(242,246,248,.05);animation:gin .25s var(--ease)}
 .plfact::after{content:"";position:absolute;right:-30px;bottom:-30px;width:180px;height:180px;border-radius:50%;border:24px solid var(--c);opacity:.05}
 .plfh{align-self:stretch;margin:0 -22px;padding:14px 16px;display:flex;align-items:center;gap:12px;text-align:left;background:color-mix(in srgb,var(--c) 22%,var(--surface));border-bottom:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
-.plfh .pi{width:40px;height:40px;border-radius:14px;background:rgba(15,23,26,.25);display:flex;align-items:center;justify-content:center}
+.plfh .pi{width:40px;height:40px;border-radius:14px;background:rgba(13,23,27,.25);display:flex;align-items:center;justify-content:center}
 .plfh>span:last-child{display:flex;flex-direction:column;gap:3px}
 .plsr{display:flex;align-items:center;gap:6px;font:600 13px var(--f);color:var(--ink)}
 .plft{margin:auto 0 12px;padding-top:40px;font:900 28px/1.2 var(--f)}
