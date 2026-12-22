@@ -29,7 +29,6 @@ mark.ask.g{background:color-mix(in srgb,var(--lime) 32%,transparent);color:inher
 .gyou{margin:0;font:700 15px/1.35 var(--f);color:var(--g-cloud-ink)}
 .grep{margin:0;font:400 15px/1.5 var(--f);color:var(--g-cloud-sub)}
 .gref{display:inline;padding:0 2px;font:700 15px var(--f);color:var(--g-cloud-ink);text-decoration:underline;text-underline-offset:3px;min-height:0}
-.gtr{display:inline-flex;align-items:center;gap:6px;font:600 12px var(--f);color:var(--g-cloud-meta)}
 .glab{font:700 12px var(--f);letter-spacing:.02em;color:var(--g-cloud-meta)}
 .gft{padding-right:58px;font:800 20px/1.3 var(--f)}
 .gfb{margin:0;font:400 15px/1.5 var(--f);color:var(--g-cloud-sub)}
@@ -88,7 +87,7 @@ mark.ask.g{background:color-mix(in srgb,var(--lime) 32%,transparent);color:inher
 .gorig{width:120px;height:120px;border-radius:28px;background:var(--lime);display:flex;align-items:center;justify-content:center}
 .gmc.truth .gtt{padding:0}
 .gverse{margin:0;font:italic 400 15px/1.5 var(--f);color:var(--g-cloud-sub)}.gverse span,.gverse i{display:block;font:500 12px var(--mono);font-style:normal;color:var(--g-cloud-meta);margin-top:4px}
-.gcells{display:flex;gap:6px}.gcells span,.gtruths .cells span{width:40px;height:52px;border-radius:8px;background:#2B3B42;border:1.5px solid #5C6E75;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+.gcells{display:flex;gap:6px}.gcells span,.gtruths .cells span{width:30px;height:40px;border-radius:8px;background:#2B3B42;border:1.5px solid #5C6E75;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
 .gcells span.on,.gtruths .cells span.on{background:var(--lime);border:0}
 .two .btn{flex:1}
 /* конец главы — блок пути */
@@ -138,7 +137,7 @@ mark.ask.g{background:color-mix(in srgb,var(--lime) 32%,transparent);color:inher
 .gnav{display:flex;justify-content:space-between;margin:6px 6px 0}.gnav button{min-height:44px;padding:0 10px;font:500 14px var(--f);color:#B5C3C9}.gnav button.r{color:var(--ink)}
 .gtruths{position:absolute;left:16px;right:16px;bottom:16px;padding:12px 14px;border-radius:20px;background:var(--surface);display:flex;align-items:center;gap:12px}
 .gtruths.top{position:static;margin:14px 16px}
-.gtruths .cells{display:flex;gap:6px}
+.gtruths .cells{display:flex;gap:4px}
 .gtruths .t{flex:1;display:flex;flex-direction:column;gap:2px}.gtruths b{font:700 14px var(--f)}.gtruths .t span{font:500 12px/1.35 var(--f);color:#B5C3C9}
 .gdraft{margin:8px 20px;font:500 12px var(--f);letter-spacing:.02em;color:#8FA3AB;text-align:center}
 .gdraft.abs{position:absolute;left:0;right:0;bottom:4px;margin:0}
@@ -161,7 +160,11 @@ mark.ask.g{background:color-mix(in srgb,var(--lime) 32%,transparent);color:inher
 .gsay{align-self:stretch;padding:16px 18px;border-radius:20px;background:var(--g-cloud);color:var(--g-cloud-ink);display:flex;flex-direction:column;gap:6px;text-align:center}
 .gsay b{font:800 20px/1.3 var(--f)}.gsay>span{font:500 15px/1.4 var(--f);color:var(--g-cloud-sub)}
 .gsay .gverse{font-size:15px}
-.gprayer{margin:6px 0 0;font:italic 400 15px/1.5 var(--f);color:var(--g-cloud-sub);text-align:left}
+.gimq{font-weight:700}
+.gimgs{display:flex;flex-wrap:wrap;gap:0 10px}.gimgs .glink{min-height:32px;padding:0;font-size:13px}
+.gfin>*{flex:none}.gfq{align-self:stretch;margin:6px 0 0;font:800 17px/1.3 var(--f);color:var(--ink)}
+.gfsc{max-height:264px;overflow-y:auto;padding:4px}.gfsc .gmco{flex:none;min-height:52px;font-size:15px;padding:10px 16px}.gfsc .gmco span{display:block;font:500 12px var(--f);color:var(--muted)}
+.gfown{align-self:stretch}.gfown .btn{background:var(--surface);color:var(--ink)}
 .gcards,.gmcs{align-self:stretch;display:flex;flex-direction:column;gap:10px}
 .gcardo,.gmco{min-height:64px;padding:12px 20px;line-height:1.3;border-radius:20px;background:var(--surface);color:var(--ink);font:700 18px var(--f);text-align:left;border:2px solid transparent}
 .gcardo.on,.gmco.on{background:var(--ground);border-color:var(--lime);box-shadow:0 0 0 4px color-mix(in srgb,var(--lime) 18%,transparent)}
