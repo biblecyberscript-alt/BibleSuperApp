@@ -1,4 +1,13 @@
 /* BSA — интерфейс прототипа v3. Токены и узоры — дизайн-система BSA, раздел «Приложение» (тема «Графит»). */
+/* Шрифты лежат в приложении (assets/fonts, лицензия там же): кириллица и латиница, из сети ничего не грузим */
+@font-face{font-family:"Roboto";font-style:normal;font-weight:100 900;font-display:swap;src:url(../assets/fonts/roboto-cyr.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Roboto";font-style:normal;font-weight:100 900;font-display:swap;src:url(../assets/fonts/roboto-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:100 800;font-display:swap;src:url(../assets/fonts/mono-cyr.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:100 800;font-display:swap;src:url(../assets/fonts/mono-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Caveat";font-style:normal;font-weight:400 700;font-display:swap;src:url(../assets/fonts/caveat-cyr.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Caveat";font-style:normal;font-weight:400 700;font-display:swap;src:url(../assets/fonts/caveat-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Unbounded";font-style:normal;font-weight:200 900;font-display:swap;src:url(../assets/fonts/unbounded-cyr.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Unbounded";font-style:normal;font-weight:200 900;font-display:swap;src:url(../assets/fonts/unbounded-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{
   --ground:#19252A; --ground-top:#2F3A3F; --surface:#222F35; --surface-2:#26343A; --sheet:#1F2B31; --media:#0F171A;
   --ink:#F2F6F8; --text:#E6ECEF; --meta:#B5C3C9; --muted:#9FB0B7; --accent:#82979F; --track:#3A4A51;
@@ -6,7 +15,7 @@
   --m-person:#E3B76B; --m-place:#5FC2C9; --m-group:rgba(229,154,134,.75);
   --r-family:#E3B76B; --r-ally:#8FD3A8; --r-enemy:#E58A7A; --r-met:#9FB0B7;
   --line:rgba(242,246,248,.08); --line-2:rgba(242,246,248,.16);
-  --glass:rgba(15,23,26,.45); --f:Roboto,system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  --glass:rgba(15,23,26,.45); --f:Roboto,system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace; --display:"Unbounded",Roboto,system-ui,sans-serif;
   --ease:cubic-bezier(.2,.8,.2,1); --fs:18px;
 }
 *{box-sizing:border-box}
