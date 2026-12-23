@@ -32,7 +32,8 @@
   };
   var FOLD = { events: 'people', mission: 'faith', legacy: 'word' };
   // Фокус кадра для квадратной миниатюры (доля ширины полосы): порядок сцен — как в work/make_fact_scenes.py
-  var FFOCUS = { power: [.62, .12, .5], life: [.6, .45, .5], faith: [.33, .62, .75], nature: [.82, .4, .72], word: [.35, .22, .5], people: [.5, .48, .3] };
+  var FC_N = 6;   // сцен на направление (спрайт 6×6 полос)
+  var FFOCUS = { power: [.4, .78, .5, .65, .6, .75], life: [.55, .4, .8, .25, .25, .55], faith: [.38, .65, .62, .35, .6, .7], nature: [.8, .35, .5, .55, .4, .4], word: [.4, .3, .22, .5, .35, .5], people: [.5, .45, .35, .7, .3, .5] };
   var FCREG = {}, FC_SPRITE = 'assets/facts/scenes.webp';
   setTimeout(function () { var im = new Image(); im.src = FC_SPRITE; if (im.decode) im.decode().catch(function () {}); }, 600);
   function factDir(f) { var d = f.dir || f.cat; d = FOLD[d] || d; return FDIR[d] ? d : 'word'; }
@@ -49,10 +50,10 @@
   function fcVerse(f) { var v = [f.verseId, f.ref].filter(function (x) { return /^JHN\.\d+\.\d+/.test(x || ''); })[0]; return v ? String(v).split('-')[0] : ''; }
   function fcLabel(f) { var r = String(f.ref || ''); if (/^JHN\./.test(r)) return rangeRef(r); return r || (fcVerse(f) ? ref(fcVerse(f)) : ''); }
   function fcSource(f) { return f.source || (f.sources && f.sources.length ? f.sources.map(function (s) { return s.ref || s.title; }).filter(Boolean).join('; ') : ''); }
-  function fcPic(dir, v) { return '<span class="fc-pic" style="--y:' + ((FDIRS.indexOf(dir) * 3 + v) * 100 / 17).toFixed(3) + '%;--fx:' + FFOCUS[dir][v] + '" aria-hidden="true"><i></i></span>'; }
+  function fcPic(dir, v) { return '<span class="fc-pic" style="--y:' + ((FDIRS.indexOf(dir) * FC_N + v) * 100 / (FC_N * 6 - 1)).toFixed(3) + '%;--fx:' + FFOCUS[dir][v] + '" aria-hidden="true"><i></i></span>'; }
   function factCard(f, o) {
     o = o || {}; var size = o.size || 'card', dir = factDir(f), d = FDIR[dir];
-    var v = o.v != null ? o.v % 3 : parseInt(fcHash(String(f.title)), 36) % 3;
+    var v = o.v != null ? o.v % FC_N : parseInt(fcHash(String(f.title)), 36) % FC_N;
     var key = fcHash(String(f.title) + '|' + fcParas(f).join('')); FCREG[key] = { f: f, v: v, who: o.who || '' };
     var hist = f.src === 'history', cert = fcCert(f), verse = fcVerse(f), label = fcLabel(f), source = fcSource(f);
     var head = '<span class="fc-dir">' + d.name + (o.who ? '<em>' + esc(o.who) + '</em>' : '') + '</span>';
@@ -68,18 +69,31 @@
     return '<article class="' + cls + '"><div class="fc-in">' + fcPic(dir, v) + '<div class="fc-b"><div class="fc-h"><span class="fc-mark">' + factIcon(dir, 20) + '</span>' + head + '</div>' +
       '<h3 class="fc-t">' + title + '</h3>' + (short && short !== f.title ? '<p class="fc-s">' + lr(esc(short)) + '</p>' : '') + '<footer class="fc-foot">' + foot + '</footer></div></div></article>';
   }
-  function fcVariants(list) {
+  // Сцены не повторяются: внутри списка — по кругу из шести, а начало круга у каждого места и направления своё
+  function fcVariants(list, seed) {
     var seen = {};
-    return list.map(function (f) { var d = factDir(f); if (!(d in seen)) seen[d] = parseInt(fcHash(String(list[0] && list[0].title)), 36) % 3; return seen[d]++ % 3; });
+    return list.map(function (f) { var d = factDir(f); if (!(d in seen)) seen[d] = parseInt(fcHash(d + '|' + (seed || String(list[0] && list[0].title))), 36) % FC_N; return seen[d]++ % FC_N; });
   }
-  function factCards(list, o) { var vs = fcVariants(list); return list.map(function (f, i) { return factCard(f, Object.assign({}, o, { v: vs[i] })); }).join(''); }
+  // Самое характерное направление места — первым: сколько фактов здесь против того, как часто направление встречается вообще, и что это за место
+  var FC_BASE = { power: 79, life: 172, faith: 61, nature: 194, word: 15, people: 22 };
+  function fcRank(n, tags) {
+    var t = tags || {}, kind = t.type || '', role = (t.role || []).join(' '), work = (t.work || []).join(' '), w = {};
+    FDIRS.forEach(function (d) { w[d] = n[d] ? n[d] * n[d] / Math.sqrt(FC_BASE[d]) : 0; });   // квадрат: одиночный редкий факт не обгоняет два-три по делу
+    if (/Озеро|Река|Море|Гора|Пустыня|Долина/.test(kind)) w.nature *= 2;
+    if (/Святыня/.test(kind) || /Религиозный|паломничества/.test(role)) w.faith *= 1.8;
+    if (/Крепость/.test(kind) || /Столица|Резиденция/.test(role)) w.power *= 1.7;
+    if (/Рыболовство|Засолка|Земледелие|Ремёсла|Торговля/.test(work) || /Таможня/.test(role)) w.life *= 1.6;
+    return FDIRS.slice().sort(function (a, b) { return w[b] - w[a] || FDIRS.indexOf(a) - FDIRS.indexOf(b); });
+  }
+  function factCards(list, o) { var vs = fcVariants(list, o && o.seed); return list.map(function (f, i) { return factCard(f, Object.assign({}, o, { v: vs[i] })); }).join(''); }
   function factList(list, o) { return '<div class="fclist' + (o && o.size === 'row' ? ' rows' : '') + '">' + factCards(list, o) + '</div>'; }
   function factRail(list, o) { return '<div class="fcrail">' + factCards(list, o) + '</div>'; }
   function factFilter(list, o) {
     o = o || {}; var n = {};
-    var sorted = list.slice().sort(function (a, b) { return FDIRS.indexOf(factDir(a)) - FDIRS.indexOf(factDir(b)); });
-    sorted.forEach(function (f) { var d = factDir(f); n[d] = (n[d] || 0) + 1; });
-    var dirs = FDIRS.filter(function (d) { return n[d]; }), body = o.rail && sorted.length > 1 ? factRail(sorted, o) : factList(sorted, o);
+    list.forEach(function (f) { var d = factDir(f); n[d] = (n[d] || 0) + 1; });
+    var order = o.seed ? fcRank(n, o.tags) : FDIRS;
+    var sorted = list.slice().sort(function (a, b) { return order.indexOf(factDir(a)) - order.indexOf(factDir(b)); });
+    var dirs = order.filter(function (d) { return n[d]; }), body = o.rail && sorted.length > 1 ? factRail(sorted, o) : factList(sorted, o);
     if (sorted.length <= 4 || dirs.length < 2) return '<div class="fcf">' + body + '</div>';
     return '<div class="fcf"><div class="fcf-chips" role="group" aria-label="Направление фактов"><button data-fcfd="all" aria-pressed="true">Все<i>' + sorted.length + '</i></button>' +
       dirs.map(function (d) { return '<button class="fc-' + d + '" data-fcfd="' + d + '" aria-pressed="false">' + factIcon(d, 16) + FDIR[d].short + '<i>' + n[d] + '</i></button>'; }).join('') + '</div>' + body + '</div>';

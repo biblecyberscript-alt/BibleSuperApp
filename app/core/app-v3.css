@@ -834,7 +834,7 @@ mark.ask.fade{background:rgba(242,246,248,.05);color:inherit;text-decoration-col
 .fc-b{flex:1;display:flex;flex-direction:column;min-width:0}
 /* сцена: кадр из спрайта заполняет любую рамку, ничего не сплющивая */
 .fc-pic{display:block;flex:none;position:relative;overflow:hidden;container-type:size;background:color-mix(in srgb,var(--d) 22%,var(--surface-2))}
-.fc-pic i{position:absolute;width:max(100cqw,240cqh);aspect-ratio:12/5;left:calc((100cqw - max(100cqw,240cqh)) * var(--fx,.5));top:calc((100cqh - max(100cqw,240cqh) / 2.4) / 2);background:url(../assets/facts/scenes.webp) 0 var(--y)/100% 1800% no-repeat}
+.fc-pic i{position:absolute;width:max(100cqw,240cqh);aspect-ratio:12/5;left:calc((100cqw - max(100cqw,240cqh)) * var(--fx,.5));top:calc((100cqh - max(100cqw,240cqh) / 2.4) / 2);background:url(../assets/facts/scenes.webp) 0 var(--y)/100% 3600% no-repeat}
 .fc-mark{flex:none;width:40px;height:40px;border-radius:999px;display:flex;align-items:center;justify-content:center;color:var(--d);background:color-mix(in srgb,var(--d) 16%,var(--surface))}
 .fc-dir{min-width:0;display:flex;flex-wrap:wrap;column-gap:6px;font:700 12px/1.35 var(--f);color:var(--d)}
 .fc-dir em{font:500 12px/1.35 var(--f);font-style:normal;color:var(--muted)}

@@ -152,7 +152,7 @@
   }
   function plFactsBlock(id, rail) {
     var fs = plFacts(id); if (!fs) return '';
-    return plSec('Факты о месте', fs.length, factFilter(fs, { rail: rail }), 'fx');
+    return plSec('Факты о месте', fs.length, factFilter(fs, { rail: rail, seed: id, tags: pBlock(id).tagSet }), 'fx');
   }
   function plInsideBlock(id) {
     if (isM(id)) {
@@ -201,7 +201,7 @@
   }
   function pagePlFacts(id) {
     var e = { name: pName(id) }, all = plFacts(id) || [];
-    return shell(pTop(id, 'Факты о месте', e.name) + (all.length ? '<div class="plfx">' + factFilter(all) + '</div>' : '<div class="empty">Фактов пока нет</div>'));
+    return shell(pTop(id, 'Факты о месте', e.name) + (all.length ? '<div class="plfx">' + factFilter(all, { seed: id, tags: pBlock(id).tagSet }) + '</div>' : '<div class="empty">Фактов пока нет</div>'));
   }
   function plSwipe() {}      // листания по одной карточке больше нет (вызовы остались в 01 и 11)
   function plSrcSheet() {}
