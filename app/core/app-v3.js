@@ -475,7 +475,14 @@
     var name = chName(n);
     return '<div class="poster" style="' + tintVars(n) + '"><b class="pnum" aria-hidden="true">' + n + '</b><' + tag + ' class="pname"><span class="sr-only">Глава ' + n + '. </span>' + esc(name || 'Глава ' + n) + '</' + tag + '><span class="pwhen">' + esc(chWhen(n)) + '</span></div>';
   }
-  function thumbOf(src) { return String(src || '').replace(/^assets\/ill\/(?!thumb\/)/, 'assets/ill/thumb/'); }
+  // Маленькая обложка 3:4 — кадр из листа стиля assets/ill/thumbs-<стиль>.webp (7 в ряд, work/make_ill_thumbs.py).
+  // viewBox вырезает кадр и ведёт себя как object-fit:cover в любой рамке. У «Динотопии» одна картинка — берём её саму
+  function thumbHtml(src) {
+    var m = /^assets\/ill\/jhn(\d+)-(anime|cube|cyber|lowpoly)\.webp$/.exec(src || '');
+    if (!m) return '<img class="thm" loading="lazy" decoding="async" src="' + esc(src) + '" alt="">';
+    var i = m[1] - 1;
+    return '<svg class="thm" viewBox="' + (i % 7 * 240 + 1) + ' ' + (Math.floor(i / 7) * 320 + 1) + ' 238 318" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><image href="assets/ill/thumbs-' + m[2] + '.webp" width="1680" height="960"/></svg>';
+  }
   function coverHtml(n, mode) {
     var b = H.on('bsa.illustrations') ? ill(n) : null, img = b && b.image, tabs = chapterTabs(n);
     var cls = mode === 'home' ? 'cover home-cover' : 'cover rc';
@@ -714,7 +721,7 @@
     var read = H.readCount(), tiles = '', places = {}, answers = 0;
     for (var i = 1; i <= LAST; i++) {
       var b = H.on('bsa.illustrations') ? ill(i) : null, img = b && b.image, done = H.isRead(i);
-      tiles += '<button class="' + (done ? 'on' : '') + '" style="' + tintVars(i) + '" data-act="read" data-ch="' + i + '" aria-label="Глава ' + i + (chName(i) ? ': ' + esc(chName(i)) : '') + (done ? ', прочитана' : ', ещё не прочитана') + '">' + (img ? '<img loading="lazy" decoding="async" src="' + thumbOf(img) + '" alt="">' : '') + '<b>' + i + '</b></button>';
+      tiles += '<button class="' + (done ? 'on' : '') + '" style="' + tintVars(i) + '" data-act="read" data-ch="' + i + '" aria-label="Глава ' + i + (chName(i) ? ': ' + esc(chName(i)) : '') + (done ? ', прочитана' : ', ещё не прочитана') + '">' + (img ? thumbHtml(img) : '') + '<b>' + i + '</b></button>';
       if (done) CH[i].verses.forEach(function (v) { (MENT[v.id] || []).forEach(function (m) { if (ent(m.e).type === 'place') places[m.e] = 1; }); });
       if (G()) answers += gMarks(i).filter(function (g) { return g.mark.kind === 'question' && g.mark.answered; }).length;
     }
@@ -1193,7 +1200,7 @@
       var on = ui.libB === 'Ин', cells = '', now = (ui.bm && ui.bm.ch) || ui.ch;
       for (var i = 1; i <= LAST; i++) {
         var nm0 = chName(i), bi = H.on('bsa.illustrations') ? ill(i) : null, im0 = bi && bi.image, st0 = i === now ? 'cur' : H.isRead(i) ? 'read' : '';
-        cells += '<div class="ct"><button class="' + st0 + '" style="' + tintVars(i) + '" data-act="read" data-ch="' + i + '" aria-label="Глава ' + i + (st0 === 'cur' ? ', сейчас' : st0 ? ', прочитана' : '') + (nm0 ? ': ' + esc(nm0) : '') + '"><span class="pic">' + (im0 ? '<img loading="lazy" decoding="async" src="' + thumbOf(im0) + '" alt="">' : '') + '<b>' + i + '</b>' + (st0 === 'cur' ? '<em>сейчас</em>' : st0 ? '<i>' + I('check', 12, 'currentColor', 3) + '</i>' : '') + '</span>' + (nm0 ? '<span class="nm">' + hyName(nm0) + '</span>' : '') + '</button><button class="ci" data-act="bpv" data-ch="' + i + '" aria-label="О главе ' + i + '">' + I('info', 18, 'currentColor', 2) + '</button></div>';
+        cells += '<div class="ct"><button class="' + st0 + '" style="' + tintVars(i) + '" data-act="read" data-ch="' + i + '" aria-label="Глава ' + i + (st0 === 'cur' ? ', сейчас' : st0 ? ', прочитана' : '') + (nm0 ? ': ' + esc(nm0) : '') + '"><span class="pic">' + (im0 ? thumbHtml(im0) : '') + '<b>' + i + '</b>' + (st0 === 'cur' ? '<em>сейчас</em>' : st0 ? '<i>' + I('check', 12, 'currentColor', 3) + '</i>' : '') + '</span>' + (nm0 ? '<span class="nm">' + hyName(nm0) + '</span>' : '') + '</button><button class="ci" data-act="bpv" data-ch="' + i + '" aria-label="О главе ' + i + '">' + I('info', 18, 'currentColor', 2) + '</button></div>';
       }
       return '<button class="bl-b" data-act="blb" data-id="Ин" aria-expanded="' + on + '"><span class="ab">Ин</span><span class="t"><b>' + nm + '</b><span>' + LAST + ' глава · прочитано ' + H.readCount() + '</span></span>' + I(on ? 'up' : 'down', 16, 'currentColor', 2.2) + '</button>' + (on ? '<div class="chgrid bl-g">' + cells + '</div>' : '');
     }
@@ -1609,7 +1616,7 @@
   }
   function styleBtn(n, b, s) {
     var nmx = esc((s.list[s.k] || {}).name || styleName(b));
-    return '<div class="sbtn3" role="group" aria-label="Стиль иллюстрации"><button class="ar" data-act="nextstyle" data-ch="' + n + '" data-dir="-1" aria-label="Предыдущий стиль">' + I('left', 14, 'currentColor', 2.4) + '</button><button class="mid" data-act="nextstyle" data-ch="' + n + '" aria-label="Стиль иллюстрации: ' + nmx + '. Следующий"><span class="sw">' + s.list.slice(0, 4).map(function (x) { return '<img src="' + thumbOf(x.image) + '" alt="">'; }).join('') + '</span><span class="nm">' + nmx + '</span><span class="ct" aria-hidden="true">' + s.list.map(function (x, i) { return '<i' + (i === s.k ? ' class="on"' : '') + '></i>'; }).join('') + '</span></button><button class="ar" data-act="nextstyle" data-ch="' + n + '" data-dir="1" aria-label="Следующий стиль">' + I('right', 14, 'currentColor', 2.4) + '</button></div>';
+    return '<div class="sbtn3" role="group" aria-label="Стиль иллюстрации"><button class="ar" data-act="nextstyle" data-ch="' + n + '" data-dir="-1" aria-label="Предыдущий стиль">' + I('left', 14, 'currentColor', 2.4) + '</button><button class="mid" data-act="nextstyle" data-ch="' + n + '" aria-label="Стиль иллюстрации: ' + nmx + '. Следующий"><span class="nm">' + nmx + '</span><span class="ct" aria-hidden="true">' + s.list.map(function (x, i) { return '<i' + (i === s.k ? ' class="on"' : '') + '></i>'; }).join('') + '</span></button><button class="ar" data-act="nextstyle" data-ch="' + n + '" data-dir="1" aria-label="Следующий стиль">' + I('right', 14, 'currentColor', 2.4) + '</button></div>';
   }
   // Смена обложки: старая картинка рассыпается плитками 6×12 по диагонали, под ней проявляется новая (≤450 мс, transform/opacity)
   function tileSwap(c, im, swap) {
@@ -1788,7 +1795,7 @@
     var s = styleSet(n); if (!s || !s.list.length) return '';
     return '<div class="trows">' + s.list.map(function (x, i) {
       var on = i === s.k;
-      return '<button class="trow sty' + (on ? ' on' : '') + '" data-act="nextstyle" data-ch="' + n + '" data-id="' + x.id + '" aria-pressed="' + on + '"><img loading="lazy" decoding="async" src="' + thumbOf(x.image) + '" alt=""><span class="t"><b>' + esc(x.name) + '</b><span>' + (on ? 'Сейчас на обложке' : 'Показать на обложке') + '</span></span><span class="ck">' + (on ? I('check', 16, 'currentColor', 2.6) : '') + '</span></button>';
+      return '<button class="trow sty' + (on ? ' on' : '') + '" data-act="nextstyle" data-ch="' + n + '" data-id="' + x.id + '" aria-pressed="' + on + '">' + thumbHtml(x.image) + '<span class="t"><b>' + esc(x.name) + '</b><span>' + (on ? 'Сейчас на обложке' : 'Показать на обложке') + '</span></span><span class="ck">' + (on ? I('check', 16, 'currentColor', 2.6) : '') + '</span></button>';
     }).join('') + '</div>';
   }
 
