@@ -66,7 +66,7 @@ a{color:inherit}
 .switch::before{content:"Выкл";position:absolute;right:calc(100% + 8px);top:50%;transform:translateY(-50%);font:500 12px var(--f);color:var(--muted)}
 .switch.on::before{content:"Вкл";color:var(--ink);font-weight:700}
 
-/* ---------- Обложка главы и «дверь» ---------- */
+/* ---------- Обложка главы (и главной) ---------- */
 .cover{position:relative;height:660px;overflow:hidden;background:var(--media);flex:none}
 .cover>img.ill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 26%;transition:opacity .5s}
 .cover .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--ground-rgb),.6) 0%,rgba(var(--ground-rgb),0) 17%,rgba(var(--ground-rgb),0) 40%,rgba(var(--ground-rgb),.55) 58%,rgba(var(--ground-rgb),.9) 78%,var(--ground) 100%)}
@@ -82,18 +82,6 @@ a{color:inherit}
 .tabs button{border-radius:20px;color:#DCE4E7;font:500 14px var(--f)}
 .tabs button.on{background:var(--ink);color:var(--ground);font-weight:700}
 .tabs i{font-style:normal;color:#9FB0B7}.tabs .on i{color:#4F6673}
-.door{position:relative;height:660px;overflow:hidden;background:var(--media);margin-top:28px}
-.door.typo{background:linear-gradient(180deg,var(--ground) 0%,var(--ground-top) 40%,var(--ground) 100%)}
-.door>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 26%}
-.door .shade{position:absolute;inset:0;background:linear-gradient(180deg,var(--ground) 0%,rgba(var(--ground-rgb),.7) 10%,rgba(var(--ground-rgb),0) 24%,rgba(var(--ground-rgb),0) 40%,rgba(var(--ground-rgb),.55) 58%,rgba(var(--ground-rgb),.9) 78%,var(--ground) 100%)}
-.door .row{position:absolute;top:4px;left:8px;right:8px;height:48px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;z-index:2}
-.door .row button{height:44px;padding:0 10px;display:flex;align-items:center;gap:4px;color:#DCE4E7;font:500 14px var(--f)}
-.door .row .mid{color:var(--ink);font-weight:700}
-.door .row .r{justify-self:end}
-.door .first{position:absolute;left:20px;right:20px;bottom:196px;margin:0;font:400 15px/1.5 var(--f);color:var(--text);z-index:2}
-.door .first .mono{display:block;margin-bottom:8px;color:#C9D5DA}
-.door .id{position:absolute;left:20px;right:20px;bottom:80px;display:flex;align-items:flex-end;gap:14px;z-index:2}
-.door .go{position:absolute;left:16px;right:16px;bottom:12px;height:48px;border-radius:999px;z-index:2}
 
 /* ---------- Закреплённая шапка ---------- */
 .sticky{position:absolute;top:0;left:0;right:0;height:104px;z-index:30;background:rgba(var(--ground-rgb),.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(242,246,248,.06);transform:translateY(-110%);transition:transform .3s var(--ease)}
@@ -102,12 +90,9 @@ a{color:inherit}
 .sticky .capsule{background:rgba(242,246,248,.07);border:0;backdrop-filter:none;height:40px}
 .sticky .capsule button{height:40px}
 .sticky .glass{width:40px;height:40px;background:rgba(242,246,248,.07);border:0;backdrop-filter:none}
-.sticky .bar{position:absolute;left:0;bottom:-1px;height:2px;background:var(--ink);width:0}
 
 /* ---------- Текст Писания ---------- */
 .scr{position:relative;padding:18px 16px 0 22px;font:400 var(--fs)/1.68 var(--f);color:var(--text)}
-.v{display:flex;align-items:flex-end;gap:10px;margin:0 0 14px}
-.v p{margin:0;flex:1}
 .v.kv{flex-wrap:wrap;border-left:3px solid var(--lime);padding-left:10px}
 .app[data-theme=light] .v.kv{border-left-color:var(--lime-ink)}
 .kvl{order:-1;flex:0 0 100%;text-align:left;background:none;border:0;padding:6px 0;min-height:32px;font:700 12px var(--f);letter-spacing:.02em;color:var(--lime);cursor:pointer}
@@ -120,7 +105,6 @@ a{color:inherit}
 .v.kvo .kvw{display:block}
 @media (prefers-reduced-motion:reduce){.kvl::after{transition:none}}
 .v sup{font:400 11px var(--mono);color:var(--accent);margin-right:6px;vertical-align:.45em}
-.v .gap{flex:none;width:24px}
 .v.flash p{animation:flash 1.6s var(--ease)}
 @keyframes flash{0%,30%{background:rgba(242,246,248,.12);border-radius:8px}100%{background:transparent}}
 .v.sel p{background:rgba(242,246,248,.1);border-radius:8px;margin:-4px -8px;padding:4px 8px}
@@ -133,11 +117,6 @@ a{color:inherit}
 .clean .e{text-decoration:none;cursor:text}
 mark.ask{color:#fff;background:rgba(242,246,248,.16);border-radius:8px;padding:1px 3px;margin:0 -3px;text-decoration:underline solid var(--ink) 2px;text-underline-offset:5px;transition:background 1.6s,text-decoration-color 1.6s,color 1.6s}
 mark.ask.fade{background:rgba(242,246,248,.05);color:inherit;text-decoration-color:rgba(242,246,248,.3)}
-.gm{flex:none;position:relative;width:44px;height:44px;margin:0 -10px -6px;display:flex;align-items:center;justify-content:center;color:var(--meta)}
-.gm.route{color:var(--m-place)}
-.gm.new::after{content:"";position:absolute;top:9px;right:9px;width:6px;height:6px;border-radius:3px;background:var(--lime)}
-.gm.done{color:var(--accent)}
-.gm.open .dot{width:30px;height:30px;border-radius:999px;background:var(--ink);color:var(--ground);display:flex;align-items:center;justify-content:center}
 .cut{text-align:center;font:500 13px var(--f);color:#6D8088;margin:26px 0 0}
 
 /* ---------- Итог главы ---------- */
@@ -203,8 +182,8 @@ mark.ask.fade{background:rgba(242,246,248,.05);color:inherit;text-decoration-col
 .qwin{position:absolute;left:16px;right:16px;z-index:55;padding:18px 18px 16px;border-radius:20px;background:var(--ink);color:var(--ground);box-shadow:0 20px 50px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:12px;pointer-events:auto;animation:qin .3s var(--ease)}
 @keyframes qin{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
 .qwin .lbl{font:500 12px var(--f);letter-spacing:.02em;color:#4F6673}
-.qwin .q{font:700 18px/1.35 var(--f);padding-right:46px}
-.qwin h3{margin:0;padding-right:46px;font:900 20px/1.2 var(--f)}
+.qwin .q{font:700 18px/1.35 var(--f);padding-right:58px;min-height:40px}
+.qwin h3{margin:0;padding-right:58px;font:900 20px/1.2 var(--f)}
 .qwin p{margin:0;font:400 15px/1.55 var(--f);color:#2C363A}
 .qwin .row{display:flex;gap:8px;align-items:center}
 .qwin .later{height:44px;padding:0 12px;color:#3A4448;font:500 15px var(--f)}
@@ -216,7 +195,7 @@ mark.ask.fade{background:rgba(242,246,248,.05);color:inherit;text-decoration-col
 .qwin .top button{height:44px;padding:0 8px;display:flex;align-items:center;gap:4px;font:500 15px var(--f)}
 .qwin .x{width:44px;padding:0!important;justify-content:center;border-radius:999px;background:#E3EAED}
 .qwin sup{font:400 11px var(--mono);color:#4F6673;margin-right:5px}
-.owl{position:absolute;z-index:56;width:60px;height:60px;border-radius:999px;background:var(--surface-2);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;pointer-events:none;animation:qin .3s var(--ease)}
+.owl{position:absolute;z-index:56;width:52px;height:52px;border-radius:999px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;pointer-events:none;animation:qin .3s var(--ease)}
 .stem{position:absolute;z-index:54;width:2px;background:var(--ink)}
 
 /* ачивка */
@@ -229,3 +208,7 @@ mark.ask.fade{background:rgba(242,246,248,.05);color:inherit;text-decoration-col
 .ach .plus{flex:none;height:36px;padding:0 12px;border-radius:999px;background:color-mix(in srgb,var(--lime) 14%,transparent);color:var(--lime);font:900 15px var(--f);display:flex;align-items:center;gap:5px}
 .toast{position:absolute;left:16px;right:16px;bottom:96px;z-index:70;padding:14px 16px;border-radius:20px;background:var(--surface-2);box-shadow:0 14px 40px rgba(0,0,0,.45);display:flex;gap:12px;align-items:center;font:500 14px/1.4 var(--f);animation:achin .35s var(--ease)}
 
+/* светлая тема: окно вопроса остаётся светлой карточкой (тёмный текст внутри читается) */
+.app[data-theme=light] .qwin{--ink:#FFFFFF;--ground:#142126;box-shadow:0 18px 44px rgba(20,33,38,.22);border:1px solid rgba(20,33,38,.1)}
+.app[data-theme=light] .gend .gto{color:var(--lime-ink)}
+.app[data-theme=light] .qwin .btn.dark{color:#FFF}

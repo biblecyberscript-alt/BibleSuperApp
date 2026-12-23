@@ -61,7 +61,7 @@
       case 'door': openDoor(+t.dataset.ch); break;
       case 'bmback': var bb = ui.bm; if (bb) goRead(bb.ch, bb.v > 1 ? 'JHN.' + bb.ch + '.' + bb.v : null); break;
       case 'continue': var bm =ui.bm || { ch: 1, v: 1 }; goRead(bm.ch, bm.v > 1 ? 'JHN.' + bm.ch + '.' + bm.v : null); ui.eng = bm.ch; break;
-      case 'chtab': ui.chTab = id; render(); if (id !== 'text') { var sc3 = document.getElementById('rscroll'), hd = app.querySelector('.rib'); if (sc3 && hd) sc3.scrollTop += hd.getBoundingClientRect().top - sc3.getBoundingClientRect().top - 72; } break;
+      case 'chtab': switchTab(id); break;
       case 'chpick': closeSheet(true); closeAsk(true); ui.stack.push({ id: 'biblib', params: {} }); render(); break;
       case 'blt': ui.libT = ui.libT === id ? '' : id; render(); break;
       case 'blb': ui.libB = ui.libB === id ? '' : id; render(); break;
@@ -129,7 +129,7 @@
         // без render(): шапка и меню остаются как были, перерисовываем только текст, кнопку и чип
         var scr = document.getElementById('scr'), mk = app.querySelector('.mk');
         if (!scr || !mk) { render(); return; }
-        scr.classList.toggle('clean', !ui.marks); scr.innerHTML = CH[ui.ch].verses.map(function (v) { return verseRow(v); }).join('');
+        scr.classList.toggle('clean', !ui.marks); scr.innerHTML = CH[ui.ch].verses.map(function (v) { return verseRow(v); }).join(''); alignMarks();
         mk.outerHTML = marksBtn();
         var ch0 = app.querySelector('.gchip'); if (ch0) ch0.remove();
         if (G() && ui.marks && ui.chTab === 'text') { var scn = scr.closest('.screen'); if (scn) scn.insertAdjacentHTML('beforeend', gChipHtml(ui.ch)); }

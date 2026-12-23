@@ -29,7 +29,7 @@
       else h += (s.text || []).map(function (t) { return '<p>' + (t[0] ? '<sup>' + esc(t[0]) + '</sup>' : '') + esc(t[1]) + '</p>'; }).join('') + (s.external ? '' : '<p style="font-size:13px;color:#4F6673">Книга появится в приложении вместе со всей Библией.</p>');
     }
     var top = y + 46;
-    sc.insertAdjacentHTML('beforeend', '<span class="stem" style="right:30px;top:' + (y - 2) + 'px;height:16px"></span><div class="qwin" role="dialog" aria-label="Вопрос к стиху" style="top:' + top + 'px">' + h + '</div><span class="owl" style="right:1px;top:' + (top - 30) + 'px">' + OWL(40) + '</span>');
+    sc.insertAdjacentHTML('beforeend', '<span class="stem" style="right:30px;top:' + (y - 2) + 'px;height:16px"></span><div class="qwin" role="dialog" aria-label="Вопрос к стиху" style="top:' + top + 'px">' + h + '</div><span class="owl" style="right:28px;top:' + (top + 12) + 'px">' + MASCOT(46) + '</span>');
     var q = sc.querySelector('.qwin'), want = Math.min(top - 150, top + q.offsetHeight + 120 - sc.clientHeight);
     if (want > sc.scrollTop) sc.scrollTo({ top: want, behavior: 'smooth' });
   }
@@ -51,7 +51,7 @@
   function showAchievement(fid, gained) {
     var t = H.zone('reader.toast', { factId: fid })[0], x = t ? (t.block || t) : null, c = x && x.collection;
     var old = app.querySelector('.ach'); if (old) old.remove();
-    var ring = c ? segRing(c.total, c.open, 35, 76, 4, 'var(--lime)', 'rgba(242,246,248,.18)', true) + '<img loading="lazy" decoding="async" src="' + c.image + '" alt="">' : '<span style="position:absolute;inset:9px;border-radius:29px;background:#2B3A41;display:flex;align-items:center;justify-content:center">' + OWL(34) + '</span>';
+    var ring = c ? segRing(c.total, c.open, 35, 76, 4, 'var(--lime)', 'rgba(242,246,248,.18)', true) + '<img loading="lazy" decoding="async" src="' + c.image + '" alt="">' : '<span style="position:absolute;inset:9px;border-radius:29px;background:#2B3A41;display:flex;align-items:center;justify-content:center">' + MASCOT(44) + '</span>';
     var d = document.createElement('button');
     d.className = 'ach'; d.setAttribute('data-act', 'page'); d.setAttribute('data-id', 'research'); d.setAttribute('role', 'status');
     d.innerHTML = '<span class="ring">' + ring + '</span><span class="t"><b>Факт открыт</b><span class="s">' + (c ? esc(c.title) + ' · <b style="font:inherit;color:var(--ink)">' + c.open + '</b> из ' + c.total : 'В библиотеке фактов') + '</span></span>' + (gained ? '<span class="plus">' + starIc(15, 'var(--lime)') + '+' + gained + '</span>' : '');
@@ -221,7 +221,11 @@
     function book(s) {
       var m = /^(\S+) (.+) (\d+)$/.exec(s), ab = m[1], nm = m[2], cnt = +m[3];
       if (ab !== 'Ин') return '<button class="bl-b dim" data-act="toast" data-msg="' + esc('В полной версии: ' + nm + '. Сейчас доступно Евангелие от Иоанна.') + '"><span class="ab">' + ab + '</span><span class="t"><b>' + nm + '</b><span>' + cnt + ' ' + plural(cnt, 'глава', 'главы', 'глав') + ' · в полной версии</span></span></button>';
-      var on = ui.libB === 'Ин', cells = '', gp = gPlan(); for (var i = 1; i <= LAST; i++) { var gt = gp && gp.chapters && gp.chapters[i - 1]; cells += '<div class="ct"><button class="' + (i === ((ui.bm && ui.bm.ch) || ui.ch) ? 'cur' : H.isRead(i) ? 'read' : '') + '" data-act="read" data-ch="' + i + '" aria-label="Глава ' + i + (i === ((ui.bm && ui.bm.ch) || ui.ch) ? ', сейчас' : H.isRead(i) ? ', прочитана' : '') + (gt ? ': ' + esc(gt.title) : '') + '"><b>' + i + '</b>' + (gt ? '<span>' + esc(gt.title) + '</span>' : '') + '</button><button class="ci" data-act="bpv" data-ch="' + i + '" aria-label="О главе ' + i + '">i</button></div>'; }
+      var on = ui.libB === 'Ин', cells = '', now = (ui.bm && ui.bm.ch) || ui.ch;
+      for (var i = 1; i <= LAST; i++) {
+        var nm0 = chName(i), bi = H.on('bsa.illustrations') ? ill(i) : null, im0 = bi && bi.image, st0 = i === now ? 'cur' : H.isRead(i) ? 'read' : '';
+        cells += '<div class="ct"><button class="' + st0 + '" style="' + tintVars(i) + '" data-act="read" data-ch="' + i + '" aria-label="Глава ' + i + (st0 === 'cur' ? ', сейчас' : st0 ? ', прочитана' : '') + (nm0 ? ': ' + esc(nm0) : '') + '"><span class="pic">' + (im0 ? '<img loading="lazy" decoding="async" src="' + thumbOf(im0) + '" alt="">' : '') + '<b>' + i + '</b>' + (st0 === 'cur' ? '<em>сейчас</em>' : st0 ? '<i>' + I('check', 12, 'currentColor', 3) + '</i>' : '') + '</span>' + (nm0 ? '<span class="nm">' + hyName(nm0) + '</span>' : '') + '</button><button class="ci" data-act="bpv" data-ch="' + i + '" aria-label="О главе ' + i + '">' + I('info', 18, 'currentColor', 2) + '</button></div>';
+      }
       return '<button class="bl-b" data-act="blb" data-id="Ин" aria-expanded="' + on + '"><span class="ab">Ин</span><span class="t"><b>' + nm + '</b><span>' + LAST + ' глава · прочитано ' + H.readCount() + '</span></span>' + I(on ? 'up' : 'down', 16, 'currentColor', 2.2) + '</button>' + (on ? '<div class="chgrid bl-g">' + cells + '</div>' : '');
     }
     var body = '<h1 class="ptitle" style="margin-top:110px">Библия</h1><p class="meta" style="margin:4px 20px 14px">Синодальный перевод · сейчас доступно Евангелие от Иоанна</p><button class="wsearch" data-act="search" style="margin:0 20px 10px;width:calc(100% - 40px)">' + I('search', 17, 'currentColor', 2) + 'Найти главу, событие, стих</button>';
@@ -232,12 +236,12 @@
     return shell(body);
   }
   function openChPreview(n) {
-    var b = H.on('bsa.illustrations') ? ill(n) : null, img = b && b.image, gp = gPlan(), gc = gp && gp.chapters && gp.chapters[n - 1];
+    var b = H.on('bsa.illustrations') ? ill(n) : null, img = b && b.image;
     var tabs = chapterTabs(n), pl = 0, pe = 0; tabs.forEach(function (t) { if (t.id === 'people') pe = t.items.length; else pl = t.items.length; });
     var f = H.on('bsa.research') ? (H.zone('chapter.footer', { chapterId: 'JHN.' + n }).filter(function (x) { return (x.block || {}).type === 'factsSummary'; })[0] || {}).block : null;
     var st = [[pl, 'мест'], [pe, 'персонажей'], [chEvents(n).length, 'событий'], [f && f.total, 'фактов']].filter(function (x) { return x[0]; });
     var cells = CH[n].verses.map(function (v) { return '<button data-act="goverse" data-id="' + v.id + '" aria-label="Стих ' + vOf(v.id) + '">' + vOf(v.id) + '</button>'; }).join('');
-    openSheet('<div class="bpv"><div class="bpi' + (img ? '' : ' typo') + '">' + (img ? '<img src="' + img + '" alt="Иллюстрация к главе ' + n + '" data-focus="' + (b.focus || 0.5) + '" data-t="0.43">' : '<span class="bn">' + n + '</span>') + '<span class="shade"></span>' + (H.isRead(n) ? '<span class="chip rd">' + I('check', 14, 'currentColor', 2.6) + 'Прочитано</span>' : '') + '</div><div class="pad" style="padding-top:14px"><div><span class="mono">Евангелие от Иоанна · глава ' + n + '</span><h2 style="margin-top:6px">' + esc((gc && gc.title) || 'Глава ' + n) + '</h2><span class="meta">' + chMeta(n) + '</span></div>' +
+    openSheet('<div class="bpv"><div class="bpi' + (img ? '' : ' typo') + '">' + (img ? '<img src="' + img + '" alt="Иллюстрация к главе ' + n + '" data-focus="' + (b.focus || 0.5) + '" data-t="0.43"' + (b.safe ? ' data-safe="' + b.safe.join(',') + '"' : '') + '>' : '<span class="bn">' + n + '</span>') + '<span class="shade"></span>' + (H.isRead(n) ? '<span class="chip rd">' + I('check', 14, 'currentColor', 2.6) + 'Прочитано</span>' : '') + '</div><div class="pad" style="padding-top:14px"><div><span class="mono">Евангелие от Иоанна · глава ' + n + '</span><h2 style="margin-top:6px">' + esc(chName(n) || 'Глава ' + n) + '</h2><span class="meta">' + esc(chWhen(n)) + '</span><span class="meta" style="display:block">' + chMeta(n) + '</span></div>' +
       (st.length ? '<div class="bst">' + st.map(function (x) { return '<span><b>' + x[0] + '</b>' + x[1] + '</span>'; }).join('') + '</div>' : '') +
       '<button class="btn w" data-act="read" data-ch="' + n + '">Читать' + I('arrow', 18, 'currentColor', 2.4) + '</button><div><span class="meta">Перейти к стиху</span><div class="chgrid vgrid">' + cells + '</div></div></div></div>', { label: 'Глава ' + n, x: true });
     document.querySelectorAll('#layer img[data-focus]').forEach(function (im) { if (im.complete) frame(im); else im.onload = function () { frame(im); }; });
