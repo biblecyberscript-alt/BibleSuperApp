@@ -467,7 +467,7 @@
   function coverFocus(b) {
     var f = b.safe ? b.safe[0] : (b.focus || 0.5) - 0.11;
     if (/\/jhn19-lowpoly/.test(b.image || '')) return f + 0.1;  // здесь кресты ниже, чем в других стилях
-    return /\/jhn6-/.test(b.image || '') ? f + 0.035 : f;
+    return /\/jhn6-/.test(b.image || '') ? f + 0.06 : f;
   }
   function coverAttrs(b) { return ' data-focus="' + coverFocus(b).toFixed(3) + '" data-t="0.24"'; }
   // Плакат главы: крупная цифра, имя главы, «где и когда». tag — заголовок на обложке, в «двери» обычный span
@@ -616,6 +616,13 @@
     });
     return SECT;
   }
+  // Примечания о рукописях — там, где читатель встречает эти стихи (показываются и без разметки)
+  var NOTE_BEFORE = { 'JHN.7.53': 'В древнейших рукописях отрывка Ин 7:53–8:11 нет; в Синодальном переводе он есть.' };
+  var NOTE_AFTER = {
+    'JHN.5.4': 'Слов об ангеле (конец стиха 3 и стих 4) нет в древнейших рукописях; в Синодальном переводе они есть.',
+    'JHN.8.11': 'Здесь заканчивается отрывок Ин 7:53–8:11, которого нет в древнейших рукописях.'
+  };
+  function vnote(t) { return t ? '<p class="plnote vnote">' + t + '</p>' : ''; }
   function verseRow(v) {
     var gm = '', sec = sections()[v.id];
     if (ui.marks) {
@@ -626,7 +633,7 @@
     }
     var kv = ui.marks && H.on('bsa.keyverses') ? H.zone('reader.verse', { verseId: v.id }).filter(function (x) { return x.formatId === 'bsa.keyverses'; })[0] : null;
     var head = sec && ui.marks ? '<h3 class="shd" title="Подзаголовок редакции, не часть текста">' + esc(sec) + (vOf(v.id) === 1 ? '<small>заголовки редакции</small>' : '') + '</h3>' : '';
-    return head + (v.id === 'JHN.7.53' ? '<p class="plnote vnote">В древнейших рукописях отрывка Ин 7:53–8:11 нет; в Синодальном переводе он есть.</p>' : '') + '<div class="v' + (kv ? ' kv' : '') + (gm ? ' hasgm' : '') + '" data-vid="' + v.id + '">' + (kv ? '<button class="kvl" data-act="kv" data-v="' + v.id + '" aria-expanded="false">' + esc(kv.mark.label) + '</button>' : '') + '<p><sup>' + vOf(v.id) + '</sup>' + verseText(v) + '</p>' + gm + (kv ? '<span class="kvw">' + esc(kv.mark.why) + '<em>Черновик редакции BSA — требует проверки служителем</em></span>' : '') + '</div>';
+    return head + vnote(NOTE_BEFORE[v.id]) + '<div class="v' + (kv ? ' kv' : '') + (gm ? ' hasgm' : '') + '" data-vid="' + v.id + '">' + (kv ? '<button class="kvl" data-act="kv" data-v="' + v.id + '" aria-expanded="false">' + esc(kv.mark.label) + '</button>' : '') + '<p><sup>' + vOf(v.id) + '</sup>' + verseText(v) + '</p>' + gm + (kv ? '<span class="kvw">' + esc(kv.mark.why) + '<em>Черновик редакции BSA — требует проверки служителем</em></span>' : '') + '</div>' + vnote(NOTE_AFTER[v.id]);
   }
   function verseText(v, phrase) {
     var t = v.t, marks = [];

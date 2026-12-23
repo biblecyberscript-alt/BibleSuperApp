@@ -139,7 +139,10 @@
 .sbtn3 .mid{padding:0 2px;min-width:0}
 .sbtn3 .nm{flex:none;font-size:12px;letter-spacing:-.01em}
 .sbtn3 .ar{width:34px}
-.sbtn3 .mid{gap:5px}
+.sbtn3 .mid{flex-direction:column;justify-content:center;gap:4px;overflow:hidden}
+.sbtn3 .nm{line-height:14px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+/* узкий телефон: имя стиля важнее стрелок — стиль меняется нажатием и свайпом по картинке */
+@media (max-width:389px){.sbtn3 .ar{display:none}.sbtn3{padding:0 6px}.sbtn3 .mid{padding:0 4px}}
 .cover.rc{touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .cover.rc img.ill{-webkit-user-drag:none}
 .toast.shint{bottom:120px;left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);padding:10px 16px;font-size:13px;background:rgba(13,23,27,.82);color:#F2F6F8}
