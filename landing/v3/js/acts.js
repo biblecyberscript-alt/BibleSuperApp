@@ -1,5 +1,6 @@
 // Сцены лендинга. Каждая: root (группа), light (свет), update(p, k) → камера. p — доля прокрутки раздела 0…1
 import { T, C, clamp, lerp, seg, ease, es, out, inn, damp, tex, video, clay, lump, slab, flat, rr, screenMat, phone, device, card, gridPlane, PW, PH } from './kit.js';
+const CALM = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const TAU = Math.PI * 2, F = 28, TAN = Math.tan(F * Math.PI / 360);
 const bez = (t, a, b, c, d) => { const u = 1 - t; return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d; };
 const rnd = (() => { let s = 7; return (a = 0, b = 1) => { s = (s * 16807) % 2147483647; return a + (b - a) * s / 2147483647; }; })();
@@ -16,7 +17,7 @@ export function tile(k, s = 1) {   // значок инструмента из �
   const m = mesh(f, screenMat(tex('icons'), 1, 1), 0, 0, s * .09, 0); g.add(mesh(slab(s * 1.03, s * 1.03, s * .31, s * .17, s * .04), std(0x2b3d45, .45)), m); g.u = m.material.uniforms; return g;
 }
 // телефон с записью приложения: пока ролик не готов — его первый кадр
-function player(ph) { let cur; return (name, still, from) => { const v = video(name), key = name; v.play(cur === key ? null : from); if (v.ready) ph.show(v.t); else ph.show(tex(still)); cur = key; }; }
+function player(ph) { let cur; return (name, still, from) => { const key = name; if (CALM) { ph.show(tex(still)); cur = key; return; } const v = video(name); v.play(cur === key ? null : from); if (v.ready) ph.show(v.t); else ph.show(tex(still)); cur = key; }; }
 
 // =============== 1. Первый экран ===============
 export function hero(A) {
@@ -26,7 +27,7 @@ export function hero(A) {
   const word = k => { if (Lg[k]) return Lg[k]; const d = A.letters[k], pts = a => { const o = []; for (let i = 0; i < a.length; i += 2) o.push(new T.Vector2(a[i], a[i + 1])); return o; }, sp = d.g.map(q => { const s = new T.Shape(pts(q[0])); s.holes = q.slice(1).map(h => new T.Path(pts(h))); return s; });
     const g = new T.ExtrudeGeometry(sp, { depth: 420, bevelThickness: 26, bevelSize: 12, bevelOffset: -12, bevelSegments: 2, curveSegments: 7 }); const m = mesh(g, Lm); m.userData = d; root.add(m); return Lg[k] = m; };
   const W = [  // имя, ширина, пропорция, старт(x,y,z), место(x,y,z), поворот y
-    ['w-links', 3.0, 803 / 720, -4.35, 2.55, -.9, -4.7, 3.1, -1.0, .3], ['w-john', 2.7, 450 / 720, -6.5, 3.15, -1.9, -7.7, 4.6, -1.8, .3], ['w-family', 3.1, 978 / 720, -9.5, -2.5, 1.5, -5.6, -.75, .5, .34], ['w-guide', 3.4, 528 / 720, -7, -7, 2.5, -5.0, -4.2, 1.5, .26],
+    ['w-links', 3.0, 803 / 720, -4.3, 2.72, -.9, -4.7, 3.1, -1.0, .3], ['w-john', 2.7, 450 / 720, -6.5, 3.15, -1.9, -7.7, 4.6, -1.8, .3], ['w-family', 3.1, 978 / 720, -9.5, -2.5, 1.5, -5.6, -.75, .5, .34], ['w-guide', 3.4, 528 / 720, -7, -7, 2.5, -5.0, -4.2, 1.5, .26],
     ['w-samaria', 2.9, 626 / 720, 4.3, 2.75, -1.1, 4.7, 3.75, -1.1, -.3], ['w-chron', 2.7, 1, 6.5, 3.0, -2.0, 7.9, 3.4, -1.5, -.34], ['w-jesus', 3.3, 626 / 720, 9.5, -1.8, 1.8, 5.1, .25, 1.1, -.3], ['w-map', 2.1, 1091 / 720, 11, -4, -.5, 8.1, -1.3, -.7, -.36], ['w-formats', 3.1, 738 / 720, 7, -7, 2.4, 4.9, -3.6, .9, -.24], ['w-game', 2.0, 997 / 720, 11, -7, -1, 8.0, -5.0, -.4, -.3]
   ].map((w, i) => { const c = card(w[0], w[1], w[2]); root.add(c); return { c, a: w.slice(3, 6), b: w.slice(6, 9), ry: w[9], i }; });
   const ma = mesh(new T.PlaneGeometry(1.75, 1.75 * 360 / 327), new T.MeshBasicMaterial({ map: tex('m-w1'), transparent: true, alphaTest: .4, toneMapped: false }), 1.0, 2.05, .02); ma.material.map = tex('m-w1'); ma.material.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <colorspace_fragment>', ''); }; W[3].c.add(ma);
@@ -37,16 +38,16 @@ export function hero(A) {
       // буквы — по ширине кадра
       const vh = tall ? 10.6 : 9.5, vw = Math.min(vh * k.asp, 19), lz = -3.25, D0 = vh / (2 * TAN), kz = (D0 - lz) / D0, lw = (tall ? vw * .9 : Math.min(vw * .915, 17)) * kz, top = 4.4;
       for (const m of Object.values(Lg)) m.visible = false;
-      const put = (q, x, y, s, i) => { const m = word(q); m.visible = p < .5; const u = es(p, .02 + i * .025, .4); m.scale.set(s, s, s * .9); m.position.set(x, y + u * (7 + i), lz - .3 + u * 2); m.rotation.x = -u * .7; };
-      const cy0 = tall ? 2.15 : 3.15;
+      const put = (q, x, y, s, i) => { const m = word(q); const u = es(p, .015 + i * .03, .2 + i * .03); m.visible = u < 1; m.scale.set(s, s, s * .9); m.position.set(x, y, lz - .3 - u * u * 1.6); m.rotation.x = -u * 1.75; };
+      const cy0 = tall ? 2.15 : 3.15, low = Math.max(0, 104 / k.H - .115) * vh;
       if (tall) { const L = ['a2', 'b2', 'c2'].map(q => lw / word(q).userData.w); let y = cy0 + vh / 2 * kz - .098 * vh * kz - .05; L.forEach((s, i) => { y -= 1456 * s; put(['a2', 'b2', 'c2'][i], -lw / 2, y, s, i); y -= .26; }); }
-      else { const a = word('a').userData.w, b = word('b').userData.w, s = lw / (a + b + 620), s2 = lw / word('c').userData.w; let y = cy0 + vh / 2 * kz - .115 * vh * kz - 1456 * s; put('a', -lw / 2, y, s, 0); put('b', -lw / 2 + (a + 620) * s, y, s, 1); put('c', -lw / 2, y - 1456 * s2 - .34, s2, 2); }
+      else { const a = word('a').userData.w, b = word('b').userData.w, s = lw / (a + b + 620), s2 = lw / word('c').userData.w; let y = cy0 + vh / 2 * kz - Math.max(.115, 104 / k.H) * vh * kz - 1456 * s; put('a', -lw / 2, y, s, 0); put('b', -lw / 2 + (a + 620) * s, y, s, 1); put('c', -lw / 2, y - 1456 * s2 - .34, s2, 2); }
       ph.rotation.set(lerp(.05, 0, open) * (1 - go) + Math.sin(t * .5) * .018 * (1 - go), lerp(-.34, .16, open) * (1 - go) + k.mx * .14 * (1 - go) + Math.sin(t * .4) * .03 * (1 - go), lerp(.018, 0, open) * (1 - go));
-      ph.position.y = Math.sin(t * .6) * .07 * (1 - go) + (tall ? lerp(-1.25, 0, open) : 0);
+      ph.position.y = Math.sin(t * .6) * .07 * (1 - go) + (tall ? lerp(-1.25, 0, open) : lerp(-low, 0, open));
       play('styles', 'v-styles', 0); ph.u.mixT.value = es(p, .56, .8); ph.u.B.value = tex('s-text'); ph.u.dim.value = 1;
       const sq = tall ? .56 : Math.min(1, k.asp / 1.5) * .98 + .02;
-      for (const w of W) { const q = w.c, e = clamp(open * 1.25 - w.i % 5 * .05), g = inn(clamp(go * 1.5 - (w.i % 4) * .06)); let [x, y, z] = [0, 1, 2].map(j => lerp(w.a[j], w.b[j], e)); if (tall) { x *= lerp(.62, .5, e); z -= 1.2; y = lerp(y - 1.5, y * 1.05, e); } else x *= sq;
-        q.position.set(x + x * g * 1.5, y + y * g * .8, z + g * 9); q.rotation.set(y * .02, w.ry * (1 - .25 * e) + k.mx * .07, 0); q.scale.setScalar(tall ? .62 : 1); sway(q, t, w.i); q.position.x += k.mx * z * .12; q.visible = g < .98; }
+      for (const w of W) { const q = w.c, e = clamp(open * 1.25 - w.i % 5 * .05), g = inn(clamp(go * 1.5 - (w.i % 4) * .06)); let [x, y, z] = [0, 1, 2].map(j => lerp(w.a[j], w.b[j], e)); if (tall) { x *= lerp(.62, .5, e); z -= 1.2; y = lerp(y - 1.5, y * 1.05, e); } else { x *= sq; y -= low * (1 - e); }
+        q.position.set(x + x * g * 1.5, y + y * g * .8, z + g * 9); q.rotation.set(y * .02, w.ry * (1 - .25 * e) + k.mx * .07, 0); q.scale.setScalar(tall ? .62 : lerp(.86, 1, e)); sway(q, t, w.i); q.position.x += k.mx * z * .12; q.visible = g < .98; }
       for (const o of ic) { const a = es(open, .1 + o.i * .05, .75 + o.i * .02), g = inn(clamp(go * 1.5)); o.g.visible = a > .01 && g < .98; o.g.scale.setScalar(Math.max(.001, a) * (tall ? .7 : 1)); const x = o.x * (tall ? .48 : sq); o.g.position.set(x * (1 + g * 1.4), o.y * lerp(.6, 1, a) * (1 + g * .7), o.z + g * 8); o.g.rotation.set(0, -x * .035 + (1 - a) * 2, 0); sway(o.g, t, o.i + 4, 1.6); }
       const D1 = fit(14.4, tall ? 9.6 : 20.5, k), D2 = PH / (MATCH * 2 * TAN), D = lerp(lerp(D0, D1, open), D2, go);
       return { p: [k.mx * .9 * (1 - go), lerp(cy0, 0, open) + k.my * -.4 * (1 - go), D], l: [0, lerp(cy0, 0, open), 0] };
@@ -84,7 +85,7 @@ export function kids(A, final = false) {
       }
       const look = es(p, .1, .7); for (const q of K) { q.head.rotation.x -= look * .2; q.d.u.dim.value = 1.05; } ring.scale.setScalar(lerp(.6, 1, es(p, 0, .6)));
       const e = es(p, 0, .8), a = lerp(.9, -.35, e), D = fit(tall ? 34 : 22, tall ? 19 : 31, k), pit = lerp(.3, .82, e);
-      return { p: [Math.sin(a) * Math.cos(pit) * D, Math.sin(pit) * D, Math.cos(a) * Math.cos(pit) * D], l: [0, 2.6, 0], sx: tall ? 0 : .37, sy: tall ? -.2 : 0 };
+      return { p: [Math.sin(a) * Math.cos(pit) * D, Math.sin(pit) * D, Math.cos(a) * Math.cos(pit) * D], l: [0, 2.6, 0], sx: tall ? 0 : .37, sy: tall ? -.36 : 0 };
     } };
 }
 
@@ -95,7 +96,7 @@ export function desk(A) {
   m.userData.u.uGlow.value.set(0, 2.2, 5.2); m.userData.u.uGlowC.value.setRGB(1, 1.05, 1.1).multiplyScalar(2);
   const U = lump(A.people.armU, m), Fo = lump(A.people.armF, m); root.add(U, Fo);
   const cen = phone(tex('s-text')); cen.scale.setScalar(.36); cen.rotation.x = -Math.PI / 2; cen.position.set(-.55, .1, 4.4); root.add(cen);
-  const S = [['d1', 3.4, 4.53, -5.2, .2, .1], ['d2', 5.2, 3.64, -9.6, -5.4, .14], ['d4', 5.4, 3.78, 5.9, -4.9, -.1], ['d0', 1.75, 3.78, -1.7, -1.3, -.12], ['d3', 1.75, 3.78, 1.15, -2.3, .1], ['d7', 3.3, 4.4, -2.9, -6.4, -.06], ['d8', 1.7, 3.68, 8.9, .5, .2], ['d5', 1.75, 3.78, -9.8, .9, -.2], ['d6', 1.7, 3.68, 1.5, -7.2, -.12], ['d9', 4.6, 3.22, 5.6, .9, .07]].map(([n, w, h, x, z, r], i) => {
+  const S = [['d1', 3.4, 4.53, -5.2, .2, .1], ['d2', 5.2, 3.64, -9.6, -5.4, .14], ['d4', 5.4, 3.78, 5.9, -4.9, -.1], ['d0', 1.75, 3.78, -1.7, -1.3, -.12], ['d3', 1.75, 3.78, 1.15, -2.3, .1], ['d7', 3.3, 4.4, -2.9, -6.4, -.06], ['d8', 1.7, 3.68, 8.3, .5, .2], ['d5', 1.75, 3.78, -9.8, .9, -.2], ['d6', 1.7, 3.68, 1.5, -7.2, -.12], ['d9', 4.6, 3.22, 5.0, .9, .07]].map(([n, w, h, x, z, r], i) => {
     const d = device('g-' + n, w, h, { r: .14, d: .2, bez: w > 3 ? .16 : .1, c: [0x2a3a42, 0xc9d3d7, 0x33464f, 0xe3e9ec][i % 4], met: .3 }); d.rotation.set(-Math.PI / 2, 0, r); d.position.set(x, .13, z); root.add(d); return { d, hx: x, hz: z, x, z, vx: 0, vz: 0, r, r0: r, rad: Math.hypot(w, h) * .42, i, lift: 0 }; });
   const mug = lump(A.props.mug, clay()); mug.position.set(-6.4, 0, 6.2); mug.rotation.y = 2.2; root.add(mug); const hp = lump(A.props.phones, clay()); hp.position.set(6.7, 0, 5.4); hp.rotation.y = -.5; root.add(hp);
   const hand = new T.Vector3(2, .5, 3), v = new T.Vector3(), sh = new T.Vector3(-1.95, 2.55, -.95).applyAxisAngle(new T.Vector3(0, 1, 0), Math.PI).add(g.position), goal = new T.Vector3(); let hov = 0;
@@ -105,13 +106,13 @@ export function desk(A) {
     update(p, k) {
       const t = k.t, tall = k.asp < .8, w = es(p, 0, .3) * (1 - es(p, .82, 1)), dt = Math.min(k.dt, .033);
       // рука тянется к указателю; без мыши — сама ищет устройства по кругу
-      const auto = k.idle > 2.2 || !k.mouse; if (auto) { const a = t * .55; goal.set(1.2 + Math.sin(a) * 5.4, .55, -.4 + Math.cos(a * 1.37) * 3.6); } else { v.set(k.px, k.py, .5).unproject(k.cam).sub(k.cam.position).normalize(); const s = (.4 - k.cam.position.y) / v.y; goal.copy(k.cam.position).addScaledVector(v, s); }
-      hov = damp(hov, w > .6 ? 1 : 0, 4, dt); goal.lerp(v.set(2.6, .5, 5.6), 1 - hov); const reach = 7.0; v.copy(goal).sub(sh); v.y = 0; if (v.length() > reach) goal.copy(sh).add(v.setLength(reach)).setY(.5); goal.y = .55; hand.x = damp(hand.x, goal.x, 5.5, dt); hand.y = .55; hand.z = damp(hand.z, goal.z, 5.5, dt);
+      const auto = k.idle > 2.2 || !k.mouse; if (auto) { const a = t * .55; goal.set(1.2 + Math.sin(a) * 5.4, .55, -.4 + Math.cos(a * 1.37) * 3.6); } else { v.set(k.px, k.py, .5).unproject(k.cam).sub(k.cam.position).normalize(); const s = (.4 - k.cam.position.y) / v.y; if (s > 0 && s < 90) goal.copy(k.cam.position).addScaledVector(v, s); else goal.set(1.2, .55, -.4); }
+      hov = damp(hov, w > .6 ? 1 : 0, 4, dt); const gx = goal.x, gz = goal.z; goal.lerp(v.set(2.6, .5, 5.6), 1 - hov); const reach = 7.0; v.copy(goal).sub(sh); v.y = 0; if (v.length() > reach) goal.copy(sh).add(v.setLength(reach)).setY(.5); goal.y = .55; hand.x = damp(hand.x, goal.x, 5.5, dt); hand.y = .55; hand.z = damp(hand.z, goal.z, 5.5, dt);
       const L1 = 3.1, L2 = 3.6; v.copy(hand).sub(sh); const dist = Math.min(v.length(), L1 + L2 - .02), sc = Math.max(1, v.length() / (L1 + L2 - .05)); const ca = clamp((L1 * L1 + dist * dist - L2 * L2) / (2 * L1 * dist), -1, 1), ang = Math.acos(ca); v.normalize(); const el = v.clone().applyAxisAngle(Y, -ang * .75).multiplyScalar(L1 * sc).add(sh); el.y = Math.max(.75, el.y - .3); aim(U, sh, el); aim(Fo, el, hand); U.scale.z = sh.distanceTo(el) / 3.1; Fo.scale.z = el.distanceTo(hand) / 3.75;
-      const cx = auto ? hand.x : (goal.x), cz = auto ? hand.z : (goal.z);
+      const cx = auto ? hand.x : gx, cz = auto ? hand.z : gz;
       for (const o of S) { let fx = (o.hx - o.x) * 7, fz = (o.hz - o.z) * 7; const push = (x, z, r, f) => { const dx = o.x - x, dz = o.z - z, d = Math.hypot(dx, dz) || .01, q = r + o.rad - d; if (q > 0) { fx += dx / d * q * f; fz += dz / d * q * f; return q; } return 0; };
-        const q = hov * push(cx, cz, 1.5, 46) + push(hand.x, hand.z, .7, 26); for (const b of S) if (b !== o) push(b.x, b.z, b.rad * .62 - o.rad * .25, 12); push(-.55, 4.4, .7, 20);
-        o.vx = (o.vx + fx * dt) * Math.exp(-5.2 * dt); o.vz = (o.vz + fz * dt) * Math.exp(-5.2 * dt); o.x += o.vx * dt; o.z += o.vz * dt; o.lift = damp(o.lift, q > 0 ? .35 : 0, 7, dt); o.r = damp(o.r, o.r0 + clamp(o.vx * .05, -.4, .4), 6, dt);
+        const q = hov * push(cx, cz, 1.7, 60) + push(hand.x, hand.z, .7, 26); for (const b of S) if (b !== o) push(b.x, b.z, b.rad * .62 - o.rad * .25, 12); push(-.55, 4.4, .7, 20);
+        o.vx = (o.vx + fx * dt) * Math.exp(-5.2 * dt); o.vz = (o.vz + fz * dt) * Math.exp(-5.2 * dt); o.x += o.vx * dt; if (!tall) o.x = Math.min(o.x, 9 - o.d.w / 2); o.z += o.vz * dt; o.lift = damp(o.lift, q > 0 ? .35 : 0, 7, dt); o.r = damp(o.r, o.r0 + clamp(o.vx * .05, -.4, .4), 6, dt);
         o.d.position.set(o.x, .13 + o.lift, o.z); o.d.rotation.set(-Math.PI / 2 + clamp(o.vz * .03, -.25, .25), clamp(o.vx * .03, -.25, .25), o.r); }
       head.rotation.y = clamp((-(hand.x)) * .07, -.5, .5); head.rotation.x = clamp((5 - hand.z) * -.02, -.2, .1) + .05; head.rotation.z = Math.sin(t * .6) * .02;
       const H = fit(tall ? 33 : 21.5, tall ? 20 : 33, k), Dm = PH * .36 / (MATCH * 2 * TAN), a = (p - .5) * .16;
@@ -138,8 +139,8 @@ export function solve() {
         o.position.set(Math.cos(th) * rr_ * (tall ? .62 : 1), y * (tall ? 1.25 : 1), Math.sin(th) * rr_ + .25); const sc = q.z * lerp(1, .12, ease(seg(u, .88, 1))) * Math.max(.0001, live) * (tall ? .8 : 1); o.scale.setScalar(sc);
         o.rotation.set(Math.sin(t * .5 + q.a) * .28 * wd, Math.cos(th) * -.35 + Math.sin(t * .4 + q.a * 2) * .3 * wd, Math.sin(q.a + t * .3) * .3 * wd); o.updateMatrix(); body.setMatrixAt(i, o.matrix); face.setMatrixAt(i, M.multiplyMatrices(o.matrix, off)); }
       body.instanceMatrix.needsUpdate = face.instanceMatrix.needsUpdate = true;
-      const D = lerp(PH / (MATCH * 2 * TAN), fit(tall ? 19 : 13.6, tall ? 9 : 19, k), w), end = inn(seg(p, .84, 1)), a = (p - .5) * .5 * w;
-      return { p: [Math.sin(a) * D, Math.sin(p * 3) * .8 * w, lerp(Math.cos(a) * D, 1.2, end)], l: [0, 0, 0], sx: tall ? 0 : .36 * w, sy: tall ? .12 * w : 0 };
+      const D = lerp(PH / (MATCH * 2 * TAN), fit(tall ? 18.5 : 13.6, tall ? 9 : 19, k), w), end = inn(seg(p, .84, 1)), a = (p - .5) * .5 * w;
+      return { p: [Math.sin(a) * D, Math.sin(p * 3) * .8 * w, lerp(Math.cos(a) * D, 1.2, end)], l: [0, 0, 0], sx: tall ? 0 : .36 * w, sy: tall ? .33 * w : 0 };
     } };
 }
 
@@ -219,8 +220,8 @@ export function formats(A) {
         for (const e of O[i]) { const b = ease(clamp(a * 1.5 - e.i * .1)); if (i === 4) { const lp = (t * .32 + e.i) % 5, th = lp - 1, fl = lp > 4 ? (lp - 4) : 0; const c = th + (fl ? -fl * 4 : 0); e.m.position.set((tall ? (c - 1) * 1.7 : c * 2.85) * lerp(.15, 1, b), -2.7 - Math.abs(c - 1) * .26 + (fl ? Math.sin(fl * Math.PI) * 1.2 : 0), lerp(-3, 2.2 - Math.abs(c - .4) * .6 - (fl ? Math.sin(fl * Math.PI) * 6 : 0), b)); e.m.rotation.set(0, -c * .1, (1 - c) * .05); e.m.scale.setScalar(Math.max(.001, b) * sc); continue; }
           e.m.position.set(e.x * lerp(.12, 1, b) * (tall ? .5 : 1), e.y * lerp(.3, 1, b), lerp(-3, e.z, b)); e.m.rotation.set(0, lerp(e.ry * 4, e.ry, b), 0); e.m.scale.setScalar(Math.max(.001, b) * (tall ? .66 : 1)); sway(e.m, t, e.i + i, 1.1); } });
       if (S[2].visible && hs.length) { const a = S[2].a, key = Math.round(a * 200); if (hs.last !== key) { hs.last = key; for (let i = 0; i < hs.length; i++) { const h = hs[i]; o.position.set(h.x, 0, h.z); o.scale.set(1, Math.max(.001, h.h * out(clamp(a * 2 - h.d))), 1); o.updateMatrix(); land.setMatrixAt(i, o.matrix); } land.instanceMatrix.needsUpdate = true; land.computeBoundingSphere(); } LG.rotation.set(.3, Math.sin(t * .16) * .14 - .1 + (f - .5) * .3, 0); LG.scale.setScalar(tall ? .56 : 1.02); LG.position.set(tall ? 0 : .3, tall ? -4 : -5.1, tall ? -.2 : -1.6); pins.forEach((g, i) => { g.position.y = .35 + Math.abs(Math.sin(t * 1.1 + i)) * .16 + (1 - out(clamp(a * 2 - .6))) * 5; g.visible = a > .35; }); }
-      const zoom = [0, .2, 1.2, .3, 0][show], D = fit(tall ? 17 : 11.6, tall ? 7.6 : 19, k) + zoom - Math.sin(f * Math.PI) * .7, a = (show % 2 ? -.1 : .1) * Math.sin(f * Math.PI);
-      const hgt = lerp(0, 2.6, (show === 2 ? 1 : 0) * S[2].a || 0); return { p: [Math.sin(a) * D, .25 + hgt + k.my * -.3, Math.cos(a) * D], l: [0, -.05, 0], sx: tall ? 0 : .3, sy: tall ? .27 : 0 };
+      const zoom = [0, .2, 1.2, .3, 0][show], D = fit(tall ? 19.4 : 11.6, tall ? 7.6 : 19, k) + zoom - Math.sin(f * Math.PI) * .7, a = (show % 2 ? -.1 : .1) * Math.sin(f * Math.PI);
+      const hgt = lerp(0, 2.6, (show === 2 ? 1 : 0) * S[2].a || 0); return { p: [Math.sin(a) * D, .25 + hgt + k.my * -.3, Math.cos(a) * D], l: [0, -.05, 0], sx: tall ? 0 : .3, sy: tall ? .35 : 0 };
     } };
 }
 
@@ -246,7 +247,7 @@ export function mission() {
   return { root, light: { p: [-10, 17, 8], t: [0, 0, 0], i: 2.5, box: 13, r: 5 },
     update(p, k) {
       const t = k.t, tall = k.asp < .8, f = seg(p, .08, .68); const moving = f < 1 || last < 1; if (moving) { for (let i = 0; i < N; i++) { const q = P[i], u = ease(clamp((f * 1.55 - q.d) / .95)), v = 1 - u, a = q.a + t * .06 * v, r = Math.hypot(q.sx, q.sz), sw = v * u * 4; o.position.set(lerp(Math.cos(a) * r, q.x, u) + Math.sin(u * 5 + q.a) * sw * .8, lerp(q.sy + Math.sin(t * .5 + q.a * 3) * .4, q.y, u) + sw * .9, lerp(Math.sin(a) * r * .8 - 2, q.z, u)); o.rotation.set(v * (q.a + t * .3), v * (q.a * 2 + t * .2), 0); const s = lerp(.16 + (i % 5) * .045, q.s, u); o.scale.set(s, i < nx * nz ? lerp(s, .12, u) : s, s); o.updateMatrix(); M.setMatrixAt(i, o.matrix); M.setColorAt(i, c.lerpColors(q.c0, q.col, ease(seg(u, .5, 1)))); } M.instanceMatrix.needsUpdate = M.instanceColor.needsUpdate = true; } last = f;
-      pl.intensity = es(p, .5, .85) * 60; const e = es(p, 0, 1), a = lerp(-.7, .12, e), D = fit(tall ? 22 : 14, tall ? 13 : 19, k), pit = lerp(.44, .72, e); return { p: [Math.sin(a) * Math.cos(pit) * D + k.mx, Math.sin(pit) * D + 1, Math.cos(a) * Math.cos(pit) * D], l: [0, 1, 0], sy: tall ? -.22 : -.42 };
+      pl.intensity = es(p, .5, .85) * 60; const e = es(p, 0, 1), a = lerp(-.7, .12, e), D = fit(tall ? 22 : 14, tall ? 13 : 19, k), pit = lerp(.44, .72, e); return { p: [Math.sin(a) * Math.cos(pit) * D + k.mx, Math.sin(pit) * D + 1, Math.cos(a) * Math.cos(pit) * D], l: [0, 1, 0], sy: tall ? -.34 : -.42 };
     } };
 }
 

@@ -36,7 +36,7 @@ export function restVideos() { const n = performance.now(); for (const o of vids
 
 // ---------- лепка ----------
 export async function loadBin(url) {
-  const b = await (await fetch(url)).arrayBuffer(), n = new Uint32Array(b, 0, 1)[0], head = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))), o = 4 + n, R = {};
+  const raw = atob((await (await fetch(url)).json()).b), u8 = Uint8Array.from(raw, c => c.charCodeAt(0)), b = u8.buffer, n = new Uint32Array(b, 0, 1)[0], head = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))), o = 4 + n, R = {};
   for (const k in head) {
     const h = head[k], g = new T.BufferGeometry(), at = (A, [off, len], s, norm) => new T.BufferAttribute(new A(b, o + off, len), s, norm);
     g.setAttribute('position', at(Uint16Array, h.p, 4, true)); g.setAttribute('normal', at(Int8Array, h.n, 4, true)); g.setAttribute('color', at(Uint8Array, h.c, 4, true));

@@ -1,0 +1,14 @@
+// Готовые снимки 3D-моделей с прозрачным фоном: три телефона для дорожной карты и ключи для уровней
+import { chromium, serve } from './lib.mjs'; import { writeFileSync, mkdirSync } from 'fs';
+const U = await serve(new URL('..', import.meta.url).pathname), b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage({ viewport: { width: 600, height: 400 } });
+p.on('pageerror', e => console.log(e.message)); await p.route('**/world.js', r => r.abort()); await p.goto(U); mkdirSync('/tmp/w/ren', { recursive: true });
+const out = await p.evaluate(async () => {
+  const K = await import('./js/kit.js'), { T } = K, R = {};
+  const shot = async (w, h, fill, cam) => { const c = document.createElement('canvas'), r = new T.WebGLRenderer({ canvas: c, antialias: true, alpha: true, preserveDrawingBuffer: true }); r.setPixelRatio(1); r.setSize(w, h, false); r.setClearColor(0, 0); K.setRenderer(r); r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.05; r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap;
+    const s = new T.Scene(); s.environment = K.studioEnv(r); const L = new T.DirectionalLight(0xfff3e2, 2.6); L.position.set(-8, 13, 16); L.castShadow = true; L.shadow.mapSize.setScalar(2048); Object.assign(L.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, far: 60 }); L.shadow.radius = 5; L.shadow.normalBias = .03; s.add(L, new T.HemisphereLight(0xa9c6d4, 0x0e1619, .7)); await fill(s); const q = new T.PerspectiveCamera(28, w / h, .1, 200); q.position.fromArray(cam); q.lookAt(0, 0, 0); r.render(s, q); r.render(s, q); return c.toDataURL('image/png'); };
+  R.trio = await shot(1900, 1500, async s => { for (const [n, x, y, z, a, c] of [['v-map', -4.6, -.5, -1.5, .34, .05], ['s-home', 0, .35, 1.4, -.22, -.03], ['v-dossier', 4.7, -.9, -1.2, -.4, -.06]]) { const t = K.tex(n); await t.promise; const f = K.phone(t); f.position.set(x, y, z); f.rotation.set(-.12, a, c); s.add(f); } await K.tex('logo').promise; }, [0, 1.2, 27]);
+  const P = await K.loadBin('geo/props.json'); const key = (s, x, y, z, a, dark) => { const m = K.clay({ roughness: .28, metalness: .35, envMapIntensity: 1.5 }); if (dark) m.color.set(0x3c4447); const g = K.lump(P.key, m); g.children[0].position.x -= 1.1; const h = new T.Group(); h.add(g); h.position.set(x, y, z); h.rotation.set(.35, -.4, a); h.scale.setScalar(1.7); s.add(h); };
+  R.key2 = await shot(900, 620, s => { key(s, -.6, 1.3, 0, .55, 1); key(s, .5, -1.4, 1, .1, 1); }, [0, 0, 19]);
+  R.key6 = await shot(900, 620, s => { for (let i = 0; i < 6; i++) key(s, -2.1 + (i % 3) * 2.3, i < 3 ? 1.7 : -1.6, i * .5, .95 - (i % 3) * .28); }, [0, 0, 21]); return R;
+});
+for (const k in out) writeFileSync(`/tmp/w/ren/${k}.png`, Buffer.from(out[k].split(',')[1], 'base64')); process.exit();
