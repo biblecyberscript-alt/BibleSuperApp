@@ -92,10 +92,153 @@
   // Камера живого превью (x,z,dist) — полная карта стартует в том же кадре, если открыта для того же места/маршрута
   var mapCam = null;
   function mapKey(src) { var m = /[?&]((?:place|route)=[^&]*)/.exec(src || ''); return m ? decodeURIComponent(m[1]) : ''; }
+  /* ---------- Живая карта под интерфейсом ---------- */
+  // Карта лежит отдельным слоем под приложением и остаётся «тёплой»: второй раз открывается без загрузки.
+  // Страница карты в приложении прозрачна; вход и выход — жест «интерфейс расходится» (04-viewer.js).
+  var mapHost = null, mapWant = null, mapNow = '', mapReady = false, mapBusy = false, mapChOn = false, mapSplit = 0;
+  function mapGround(sel) {
+    var id = ROUTE_BY_ID[sel] ? ROUTE_BY_ID[sel].to : sel;
+    return /^place:/.test(id || '') ? 'assets/map/flat/place-' + id.slice(6) + '.webp' : '';
+  }
+  function mapPayload(src) {
+    var q = new URLSearchParams(String(src).split('?')[1] || '');
+    if (q.get('route')) return { route: q.get('route').split(','), names: q.get('names') ? q.get('names').split('|') : null };
+    if (q.get('place')) return { place: q.get('place'), name: q.get('name') || '', note: q.get('note') || '' };
+    return null;
+  }
+  // дороги главы: все маршруты главы отдельными переходами (туда и обратно считаются одним)
+  var mapChMemo = {};
+  function mapChapter(n) {
+    if (n in mapChMemo) return mapChMemo[n];
+    var stops = [], names = [], legs = [], seen = {};
+    function stop(spec, name) { var i = stops.indexOf(spec); if (i < 0) { i = stops.push(spec) - 1; names.push(name); } return i; }
+    (ENT.routes || []).filter(function (r) { return chOf(r.v) === n; }).forEach(function (r) {
+      var key = [r.from, r.to].sort().join('>'); if (seen[key]) return; seen[key] = 1;
+      var f = H.zone('pages', { routeId: r.id }).filter(function (x) { return x.formatId === 'bsa.map' && x.embed; })[0], p = f && mapPayload(f.embed.src);
+      if (p && p.route && p.route.length > 1) legs.push([stop(p.route[0], ent(r.from).name || ''), stop(p.route[p.route.length - 1], ent(r.to).name || '')]);
+    });
+    return (mapChMemo[n] = legs.length ? { route: stops, names: names, legs: legs } : null);
+  }
+  function mapPost(msg) { var f = mapHost && mapHost.firstElementChild; if (f && f.contentWindow) f.contentWindow.postMessage({ bsaMapApp: msg }, '*'); }
+  function mapPal() { return ui.theme === 'light' ? 'parchment' : 'graphite'; }
+  // later — первая загрузка ждёт конца жеста: сборка рельефа занимает главный поток и не должна дёргать движение
+  function mapShow(later) {
+    if (!mapWant) return;
+    if (!mapHost) {
+      mapHost = document.createElement('div'); mapHost.className = 'maphost';
+      mapHost.innerHTML = '<iframe class="mapfull" title="Карта Евангелий" allow="fullscreen"></iframe><img class="mapground" alt="" draggable="false">';
+      app.parentNode.insertBefore(mapHost, app);
+      mapHost.lastElementChild.onerror = function () { this.removeAttribute('src'); this.hidden = true; };
+      window.addEventListener('resize', mapFit);
+    }
+    var fr = mapHost.firstElementChild, img = mapHost.lastElementChild, key = mapWant.src + '|' + mapWant.sel;
+    mapFit(); mapHost.classList.add('on'); app.classList.add('mapunder');
+    if (!fr.getAttribute('src') && later) {
+      if (mapWant.ground) { img.hidden = false; img.src = mapWant.ground; } else img.hidden = true;
+    } else if (!fr.getAttribute('src')) {
+      var src = mapWant.src, cam = mapCam && mapCam.k && mapCam.k === mapKey(src) ? '&cam=' + mapCam.cam.join(',') : '';
+      if (mapWant.ground) { img.hidden = false; img.src = mapWant.ground; } else img.hidden = true;
+      fr.setAttribute('src', src + (src.indexOf('?') < 0 ? '?' : '&') + 'inapp=1&mv=18&pal=' + mapPal() + cam);
+      mapNow = key;
+    } else {
+      mapPost({ active: true, pal: mapPal() });
+      if (mapNow !== key && mapReady) { mapPost({ show: mapPayload(mapWant.src) || { none: true } }); mapNow = key; }
+    }
+  }
+  function mapFit() { if (!mapHost) return; var s = mapHost.style; s.left = app.offsetLeft + 'px'; s.top = app.offsetTop + 'px'; s.width = app.offsetWidth + 'px'; s.height = app.offsetHeight + 'px'; }
+  function mapHide() { if (!mapHost) return; mapHost.classList.remove('on'); app.classList.remove('mapunder'); mapChOn = false; mapNow = mapNow.replace(/#ch$/, ''); mapPost({ active: false }); }
+  function mapCurtains(h) {
+    if (h.still) return [];
+    return [[0, h.splitY, -h.dT], [h.splitY, h.H - h.splitY, h.dB]].map(function (c) {
+      var i = document.createElement('i'); i.className = 'mapcurtain'; i.setAttribute('aria-hidden', 'true'); i.style.top = c[0] + 'px'; i.style.height = c[1] + 'px';
+      app.insertBefore(i, app.firstChild); h.add(i, [{ translate: '0px 0px' }, { translate: '0px ' + c[2] + 'px' }], h.D); return i;
+    });
+  }
+  function mapPart(y) {
+    var scrim = [].slice.call(app.querySelectorAll(':scope > .layer .scrim'));
+    var h = part(app, y, { skip: scrim, duration: 520 });
+    scrim.forEach(function (el) { h.add(el, [{ opacity: 1 }, { opacity: 0 }], 520, 'linear'); });
+    return h;
+  }
+  // открыть: интерфейс расходится вверх и вниз, под ним — карта
+  function mapGo(t) {
+    var p = t.dataset.p || '';
+    if (!mapLive(p)) return false;
+    if (mapBusy) return true;
+    var rs = sheetOn ? sheetRe : null, live = mapLive(p);
+    finishTrans(); closeAsk(true);
+    mapWant = { sel: p, src: live.embed.src, ground: mapGround(p) };
+    var R = app.getBoundingClientRect(); mapSplit = Math.round(R.height * .44);
+    mapBusy = true; mapShow(true);
+    var h = mapPart(mapSplit), cur = mapCurtains(h);
+    if (h.still) h.add(app, [{ opacity: 1 }, { opacity: 0 }]);
+    h.play(1, function () {
+      h.drop(); cur.forEach(function (c) { c.remove(); });
+      closeSheet(true); ui.stack.push({ id: 'map', params: { id: p }, reSheet: rs }); mapBusy = false; transition('none');
+      var top = app.querySelector('.mapscr .ptop'); if (top && top.animate && !h.still) top.animate([{ translate: '0 -100px', opacity: 0 }, { translate: '0 0', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    });
+    return true;
+  }
+  // закрыть: тот же жест в обратную сторону — интерфейс возвращается поверх карты
+  function mapBack() {
+    if (mapBusy) return;
+    mapBusy = true;
+    var bk = ui.stack.pop(); transition('none');
+    if (bk && bk.reSheet) bk.reSheet();
+    var sh = app.querySelector(':scope > .layer .sheet'); if (sh) { sh.style.transition = 'none'; sh.classList.add('in'); app.querySelector(':scope > .layer .scrim').classList.add('in'); sh.offsetWidth; sh.style.transition = ''; }
+    app.classList.add('mapunder');
+    var h = mapPart(mapSplit || Math.round(app.clientHeight * .44)), cur = mapCurtains(h);
+    var done = function () { cur.forEach(function (c) { c.remove(); }); mapBusy = false; mapSync(); };
+    if (h.still) { done(); h.drop(); return; }
+    h.seek(h.T); h.join(done);
+  }
+  function mapSync() {
+    if (mapBusy) return;
+    if (app.querySelector(':scope > .screen.mapscr')) mapShow(); else mapHide();
+  }
+  new MutationObserver(mapSync).observe(app, { childList: true });
+  app.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-act]'); if (!t || !app.contains(t)) return;
+    var a = t.dataset.act;
+    if (a === 'page' && t.dataset.id === 'map') { if (mapGo(t)) { e.stopPropagation(); e.preventDefault(); } }
+    else if (a === 'back' && t.closest('.mapscr')) { e.stopPropagation(); mapBack(); }
+    else if (a === 'mapch') {
+      e.stopPropagation(); mapChOn = !mapChOn; t.setAttribute('aria-pressed', mapChOn);
+      mapPost({ show: mapChOn ? mapChapter(ui.ch) : mapPayload(mapWant.src) || { none: true } });
+    }
+  }, true);
+  window.addEventListener('message', function (e) {
+    var d = e.data || {}, fr = mapHost && mapHost.firstElementChild; if (!fr || e.source !== fr.contentWindow) return;
+    if (d.type === 'bsa-map-ready') {
+      mapReady = true; mapHost.classList.add('ready');
+      if (mapWant && mapNow !== mapWant.src + '|' + mapWant.sel) { mapPost({ show: mapPayload(mapWant.src) || { none: true } }); mapNow = mapWant.src + '|' + mapWant.sel; }
+      if (!mapHost.classList.contains('on')) mapPost({ active: false });
+    } else if (d.type === 'bsa-map-select' && d.key) {
+      if (d.cards) Object.keys(d.cards).forEach(function (k) { MOBJ[k] = d.cards[k]; });
+      MOBJ[d.key] = d.card || MOBJ[d.key] || { name: d.name || d.key };
+      openPlace(mapId(d.key), null, true);
+    } else if (d.type === 'bsa-map-pick' && d.key) {
+      var id = mapId(d.key), fs = plFacts(id) || [], evs = plChron(id), bits = [];
+      if (fs.length) bits.push(fs.length + ' ' + plural(fs.length, 'факт', 'факта', 'фактов'));
+      if (evs.length) bits.push(evs.length + ' ' + plural(evs.length, 'эпизод', 'эпизода', 'эпизодов'));
+      mapPost({ meta: { key: d.key, text: bits.join(' · ') } });
+    }
+  });
+  // Что показывает живая карта для этого выбора; null — живой карты нет (плоская схема)
+  function mapLive(sel) {
+    var selEv = (ENT.events || []).some(function (e) { return e.id === sel; }), rt = ROUTE_BY_ID[sel];
+    if (selEv || !H.on('bsa.map')) return null;
+    return isM(sel) ? { embed: { src: 'map/index.html?place=' + encodeURIComponent(String(sel).slice(4)), title: 'Земля Евангелий' } } : H.zone('pages', rt ? { routeId: sel } : sel ? { entityId: sel } : {}).filter(function (f) { return f.formatId === 'bsa.map' && f.embed; })[0] || null;
+  }
   function pageMap(sel) {
     var pins = [], selEv = (ENT.events || []).filter(function (e) { return e.id === sel; })[0], rt = ROUTE_BY_ID[sel];
-    var live = selEv || !H.on('bsa.map') ? null : isM(sel) ? { embed: { src: 'map/index.html?place=' + encodeURIComponent(String(sel).slice(4)), title: 'Земля Евангелий' } } : H.zone('pages', rt ? { routeId: sel } : sel ? { entityId: sel } : {}).filter(function (f) { return f.formatId === 'bsa.map' && f.embed; })[0];
-    if (live) return '<div class="screen"><iframe src="' + esc(live.embed.src + (live.embed.src.indexOf('?') < 0 ? '?' : '&') + 'inapp=1&mv=17&pal=' + (ui.theme === 'light' ? 'parchment' : 'graphite') + (mapCam && mapCam.k && mapCam.k === mapKey(live.embed.src) ? '&cam=' + mapCam.cam.join(',') : '')) + '" title="' + esc(live.embed.title || 'Карта') + '" allow="fullscreen" class="mapfull" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#0D171B"></iframe><div class="ptop"><button class="glass" data-act="back" aria-label="Назад">' + I('left', 20, 'currentColor', 2) + '</button></div></div>';
+    var live = mapLive(sel);
+    if (live) {
+      mapWant = { sel: String(sel || ''), src: live.embed.src, ground: mapGround(sel) };
+      var stops = mapChapter(ui.ch);
+      return '<div class="screen mapscr"><div class="ptop"><button class="glass" data-act="back" aria-label="Назад">' + I('left', 20, 'currentColor', 2) + '</button>' +
+        (stops ? '<button class="glass mapch" data-act="mapch" aria-pressed="false">' + I('map', 16, 'currentColor', 2) + 'Дороги главы ' + ui.ch + '</button>' : '') + '</div></div>';
+    }
     if (H.on('bsa.dossier')) H.ext('map.layers', { chapterId: 'JHN.' + ui.ch }).forEach(function (layer) { (layer.items || []).forEach(function (pt) { var ll = geo(pt.place); if (!ll) return; pins.push({ id: pt.eventId, ll: [ll[0] + 0.05, ll[1] - 0.04], event: true, on: pt.eventId === sel, ring: H.ext('map.eventParticipants', { eventId: pt.eventId }).map(function (a) { return a.entityId; }).filter(function (p) { return /^person:/.test(p); }), act: 'mapev' }); }); });
     Object.keys(ENT.entities).forEach(function (k) { var e = ENT.entities[k]; if (e.type === 'place' && geo(k)) pins.push({ id: k, ll: geo(k), label: (e.chapters || []).indexOf(ui.ch) >= 0 || k === sel ? e.name : '', on: k === sel, act: 'ent' }); });
     var body = '<div style="position:relative;height:560px">' + mapSvg({ pins: pins, h: 560, route: rt ? [rt.from].concat(rt.via || [], rt.to) : null }) + '<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--ground-rgb),.6) 0%,rgba(var(--ground-rgb),0) 20%,rgba(var(--ground-rgb),0) 80%,var(--ground) 100%);pointer-events:none"></div></div>';

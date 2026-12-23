@@ -56,3 +56,18 @@
 .app[data-theme=light] .plplain{color:#F2F6F8}
 .app[data-theme=light] .plplain :is(h2,.role,.cert){color:#F2F6F8}
 .app .plplain h2{color:#F2F6F8}
+/* Живая карта: слой под приложением; страница карты прозрачна, касания уходят в карту */
+.maphost{position:absolute;overflow:hidden;background:#0D171B;visibility:hidden}
+.maphost.on{visibility:visible}
+.maphost>iframe,.maphost>.mapground{position:absolute;inset:0;width:100%;height:100%;border:0}
+.maphost>.mapground{object-fit:cover;pointer-events:none;transition:opacity .42s var(--ease)}
+.maphost.ready>.mapground{opacity:0}
+@media (min-width:900px){.maphost{border-radius:38px}}
+.app.mapunder{background:transparent;pointer-events:none}
+.app.mapunder>*:not(.screen):not(.layer):not(.mapcurtain){pointer-events:auto}
+.app.mapunder>.screen{pointer-events:none}
+.app.mapunder>.screen .ptop>*,.app.mapunder>.layer>*{pointer-events:auto}
+.mapcurtain{position:absolute;left:0;right:0;background:var(--ground);pointer-events:none}
+.mapscr .mapch{width:auto;gap:8px;padding:0 16px;font:700 13px var(--f);border-radius:999px;display:inline-flex;align-items:center;margin-left:auto}
+.mapscr .mapch[aria-pressed=true]{background:var(--lime);color:#10181B;border-color:transparent}
+.app[data-theme=light] .mapscr .ptop .glass:not([aria-pressed=true]){background:var(--surface);color:var(--ink);border-color:var(--hair)}
