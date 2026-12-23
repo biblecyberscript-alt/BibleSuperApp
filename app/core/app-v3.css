@@ -2180,10 +2180,23 @@ section.flow3{padding-bottom:12px}
 .wc i{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:transform .18s var(--ease)}
 .wc span{display:block;max-width:100%;font:500 12px/14px var(--f);text-align:center;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:normal;word-break:normal}
 .wc.live i{width:54px;height:54px;border-radius:16px;background:#23383F;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),inset 0 1px 0 rgba(255,255,255,.22),0 10px 22px -10px rgba(0,0,0,.75)}
-.wc.live i img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-.wc.live i .mascot{transform:scale(1.25)}
 .wc.live i::before{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,0) 42%);pointer-events:none}
 .app[data-theme=light] .wc.live i{background:#E7EDEB;box-shadow:inset 0 0 0 1px rgba(20,33,38,.06),0 8px 18px -10px rgba(20,33,38,.45)}
+/* Значки форматов: картинка на весь квадрат */
+.fic{position:absolute;inset:0;display:block;overflow:hidden;border-radius:inherit}
+.frow .thumb{position:relative}
+.fic img{position:absolute;display:block;max-width:none}
+.fic.fic-pic img{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:none}
+.fic-dos{background:radial-gradient(circle at 50% 34%,#5AA7AE 0%,#2E7A82 38%,#1B4D53 100%)}
+.fic.fic-dos img{width:150%;height:auto;left:-25%;top:-1%;object-fit:fill}
+.fic-guide{background:radial-gradient(circle at 50% 30%,#E2FA7A 0%,#C5F45B 45%,#A5CC1C 100%)}
+.fic.fic-guide img{width:100%;height:100%;left:0;bottom:-3%}
+.fic.fic-ic{display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#F3D9A0,#D7A94E)}
+.fic.fic-game{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6%;padding:11%}
+.fic-game b{position:relative;overflow:hidden;border-radius:30%;min-width:0;min-height:0}
+.fic.fic-game img{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;transform:scale(1.18);transform-origin:50% 12%}
+.wc.live i:has(.fic-game),.frow .thumb:has(.fic-game),.screen:is(:has(>.scroll>.wsearch),:has(.fcov),:has(.pkhead)) .frow .thumb:has(.fic-game){background:rgba(255,255,255,.17)}
+.app[data-theme=light] .wc.live i:has(.fic-game),.app[data-theme=light] .frow .thumb:has(.fic-game),.app[data-theme=light] .screen:is(:has(>.scroll>.wsearch),:has(.fcov),:has(.pkhead)) .frow .thumb:has(.fic-game){background:rgba(20,33,38,.15)}
 .wc.live.off i{filter:grayscale(.8);opacity:.55}
 .wc.live.off span{color:var(--meta)}
 .wsep{display:flex;align-items:center;gap:10px;margin:20px 18px 14px}
@@ -2250,9 +2263,6 @@ section.flow3{padding-bottom:12px}
 .wc.live i{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 6px 14px -6px rgba(0,0,0,.45)}
 .wc.live i::before{background:linear-gradient(180deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,0) 45%)}
 .wc.live[data-id="bsa.map"] i::before{background:linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 45%),radial-gradient(circle at 30% 75%,rgba(0,0,0,.18),transparent 55%)}
-.wc.live[data-id="bsa.research"] i .mascot{transform:scale(1.1)}
-.wc.live[data-id="bsa.illustrations"] i img{transform:scale(1.45);object-position:50% 45%}
-.wc.live[data-id="bsa.game"] i img{transform:scale(1.12);transform-origin:50% 30%}
 /* 05 спокойная типографика сетки */
 .wc{gap:6px}
 .wc span{font:500 11.5px/14px var(--f);letter-spacing:-.02em}
@@ -2280,7 +2290,6 @@ section.flow3{padding-bottom:12px}
 .home-wow .hpromise{margin:20px 20px 0;letter-spacing:-.01em}
 /* «Первый свет», волна 3 — финальные правки Astra (W2: 8,93) */
 .home-wow .hpromise{margin-top:12px}
-.wc.live[data-id="bsa.illustrations"] i img{transform:scale(1.3)}
 .wc.soon i svg{transform:scale(1.1)}
 .home-wow:not(.lit) .wglow{background:radial-gradient(ellipse 72% 55% at 48% 28%,color-mix(in srgb,#68D4CB 13%,transparent) 0%,transparent 72%)}
 .app[data-theme=light] .home-wow:not(.lit) .wglow{background:radial-gradient(ellipse 72% 70% at 48% 30%,color-mix(in srgb,#68D4CB 13%,transparent) 0%,transparent 72%)}

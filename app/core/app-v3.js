@@ -136,14 +136,25 @@
   /* ---------- Форматы: данные для интерфейса ---------- */
   var OFFICIAL = ['bsa.illustrations', 'bsa.map', 'bsa.dossier', 'bsa.research', 'bsa.game'];
   var FMT = {
-    'bsa.illustrations': { name: 'Иллюстрации', sub: function () { var b = ill(ui.ch); return b ? 'Стиль: ' + styleName(b) : 'Обложки глав'; }, icon: 'image', thumb: 'assets/thumbs/ill.webp', page: 'illustrations' },
-    'bsa.map': { name: 'Карта', sub: function () { return 'Места и маршруты в тексте'; }, icon: 'map', thumb: 'assets/thumbs/map.svg', cover: 'assets/thumbs/map-cover.webp', page: 'map' },
+    'bsa.illustrations': { name: 'Иллюстрации', sub: function () { var b = ill(ui.ch); return b ? 'Стиль: ' + styleName(b) : 'Обложки глав'; }, icon: 'image', thumb: 'assets/thumbs/ill-well.webp', page: 'illustrations' },
+    'bsa.map': { name: 'Карта', sub: function () { return 'Места и маршруты в тексте'; }, icon: 'map', thumb: 'assets/thumbs/map.webp', cover: 'assets/thumbs/map-cover.webp', page: 'map' },
     'bsa.dossier': { name: 'Персонажи', sub: function () { return 'Люди и их связи'; }, icon: 'person', thumb: 'assets/chars/jesus-christ.webp', page: 'dossier' },
     'bsa.research': { name: 'Путеводитель', sub: function () { var p = gPlan(); return p ? 'План · ' + H.readCount() + ' из ' + LAST : 'План чтения с маскотом'; }, icon: 'mascot', page: 'research' },
     'bsa.keyverses': { name: 'Ключевые стихи', sub: function () { return 'Главные стихи глав выделены в тексте'; }, icon: 'star', page: 'keyverses' },
-    'bsa.game': { name: 'Заместитель Пилата', sub: function () { return 'Игра · 16+'; }, icon: 'game', page: 'game', thumb: 'assets/thumbs/game.webp', cover: 'formats/game/assets/cover.webp' }
+    'bsa.game': { name: 'Заместитель Пилата', sub: function () { return 'Игра · 16+'; }, icon: 'game', page: 'game', cover: 'formats/game/assets/cover.webp' }
   };
-  function fthumb(fid) { var f = FMT[fid]; if (f.icon === 'mascot') return MASCOT(40, 'calm'); if (f.icon === 'owl') return OWL(34); if (f.thumb) return '<img loading="lazy" decoding="async" src="' + f.thumb + '" alt="">'; return I(f.icon, 24, 'var(--ink)'); }
+  // Значки форматов (главная и «Мои форматы»): одна система — картинка заполняет весь квадрат со скруглением.
+  // Игры — «папка», как на телефоне: четыре героя игры на своих цветах.
+  var FOLDER = [['bravus', '#2C4A6E'], ['simeon', '#8A6A2A'], ['jonah', '#2F5E4E'], ['zebedee', '#24606A']];
+  function fthumb(fid) {
+    var f = FMT[fid], img = function (src) { return '<img decoding="async" src="' + src + '" alt="">'; };
+    var box = function (k, inner) { return '<span class="fic fic-' + k + '">' + inner + '</span>'; };
+    if (fid === 'bsa.game') return box('game', FOLDER.map(function (x) { return '<b style="background:' + x[1] + '">' + img('formats/game/assets/' + x[0] + '.webp') + '</b>'; }).join(''));
+    if (fid === 'bsa.research') return box('guide', img('assets/guide/icon-head.webp'));
+    if (fid === 'bsa.dossier') return box('dos', img(f.thumb));
+    if (f.thumb) return box('pic', img(f.thumb));
+    return box('ic', I(f.icon, 26, '#19252A', 2));
+  }
   function ill(n) { var row = H.zone('chapter.header', { chapterId: 'JHN.' + n }).filter(function (x) { return (x.block || {}).type === 'illustration'; })[0]; return row ? row.block : null; }
   function styleName(b) { return ((b.styles || []).filter(function (s) { return s.id === b.styleId; })[0] || {}).name || ''; }
   function chapterTabs(n) {
@@ -1476,7 +1487,7 @@
     var act = LIVE2.slice(); if (H.status('bsa.keyverses').installed) act.push(['bsa.keyverses', 'star', 'Ключевые стихи']);
     var lab = function (t) { return SOFT[t] || esc(t); }, k = 0, cell = function (cls, attrs, ic, t) { var c = k % 5, r = Math.floor(k / 5); k++; return '<button class="wc ' + cls + '" style="--c:' + c + ';--r:' + r + '" ' + attrs + '><i>' + ic + '</i><span>' + lab(t) + '</span></button>'; };
     var live = act.map(function (x) { return cell('live' + (H.status(x[0]).enabled ? '' : ' off'), 'data-act="fmtlib" data-id="' + x[0] + '"', FMT[x[0]] ? fthumb(x[0]) : I(x[1], 24), x[2]); });
-    live.push(cell('live' + (H.status('bsa.game').enabled ? '' : ' off'), 'data-act="fmtlib" data-id="bsa.game"', '<img src="assets/thumbs/game.webp" alt="">', 'Игры'));
+    live.push(cell('live' + (H.status('bsa.game').enabled ? '' : ' off'), 'data-act="fmtlib" data-id="bsa.game"', fthumb('bsa.game'), 'Игры'));
     k = Math.ceil(k / 5) * 5;
     var soon = SOON2.map(function (x) { return cell('soon t-' + (SOON_TONE[x[0]] || 'c'), 'data-act="toast" data-msg="' + esc(soonMsg(x[1])) + '"', I(x[0], 23, 'currentColor', 1.75), x[1]); });
     var on = act.filter(function (x) { return H.status(x[0]).enabled; }).length + (H.status('bsa.game').enabled ? 1 : 0), all = act.length + 1 + SOON2.length;
