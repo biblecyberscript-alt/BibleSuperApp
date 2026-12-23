@@ -18,7 +18,7 @@ for (const style of styles) for (let seed = 1; seed <= runs; seed++) {
   const ref = simulate(style, seed, true).frames;
   const s = E.session(seed);
   for (let i = 0; i < ref.length; i++) {
-    for (let k = 0; s.extra && k < 10; k++) { const x = s.screen; s.act(x.input === 'order' ? { t: 'send', team: [s.st.agents.find(z => !z.busy).index] } : { t: 'tap' }); extras++; }
+    for (let k = 0; s.extra && k < 10; k++) { const x = s.screen; s.act(x.input === 'swipe' ? { t: 'swipe', side: 'left' } : { t: 'tap' }); extras++; }
     const f = ref[i], g = s.frame, scr = s.screen;
     if (f.kind !== g.kind || (f.node && f.node.id) !== (g.node && g.node.id) || (f.kind === 'ledger' && (f.wallet !== g.wallet)) || (f.kind === 'final' && f.wallet !== g.wallet)) {
       if (bad++ < 5) console.log('расхождение', style, seed, i, f.kind, f.node && f.node.id, '≠', g.kind, g.node && g.node.id);
@@ -29,13 +29,14 @@ for (const style of styles) for (let seed = 1; seed <= runs; seed++) {
     let a;
     if (scr.input === 'swipe') a = { t: 'swipe', side: f.selected === 1 ? 'right' : 'left' };
     else if (scr.input === 'ledger') a = { t: 'ledger', checked: scr.items.map(x => x.id) };
+    else if (scr.input === 'order') a = { t: 'send', team: [f.selected] };
     else a = { t: i % 2 ? 'swipe' : 'tap', side: 'left' };
     if (!s.act(a)) { if (bad++ < 5) console.log('отказ действия', style, seed, i, f.kind); break; }
   }
   games++;
 }
 // журнал: повтор с записанным зерном даёт тот же экран
-const r1 = E.replay([{ t: 'seed', seed: 77 }, { t: 'tap' }, { t: 'swipe', side: 'right' }]);
+const r1 = E.replay([{ t: 'seed', seed: 77, v: E.VERSION }, { t: 'tap' }, { t: 'swipe', side: 'right' }]);
 const s2 = E.session(77); s2.act({ t: 'tap' }); s2.act({ t: 'swipe', side: 'right' });
 if (r1.screen.id !== s2.screen.id) { bad++; console.log('повтор журнала расходится'); }
 console.log('доп. экранов', extras); console.log('партий', games, 'экранов', screens, 'расхождений', bad);

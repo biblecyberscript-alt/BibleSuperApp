@@ -18,11 +18,14 @@
 |---|---|---|---|
 | Читалка: обложка, текст, закладки, «дверь» главы | `02-cover-reader.js` | `00-base…`, `07-core-v2-brief.css` | `briefs/design-brief.md`, `briefs/ux-brief.md`; холст ядра v2: https://claude.ai/artifact/8wtz7gCC3cwJAb1EoNwwbr |
 | Вопрос «?», шторки, лист стиха, библиотека Библии, «Аа» | `03-question-sheets-bible.js` | `00-base…` | `briefs/ux-brief.md` |
-| Главная: карусель, лаунчер форматов, стили, лента, «Слои», материал к встрече, полноэкранная иллюстрация | `04-fullimage-home.js` | `01-home-workshop-pages.css`, `07-core-v2-brief.css` | `briefs/home-brief.md`; холст https://claude.ai/artifact/SpiWsXvDM4RrECvQQZmHkW |
-| Мастерская, каталог, онбординг, тур-подсказки | `05-workshop-onboarding.js` | `01-home…`, `07-core-v2…` | `briefs/requirements.md`, `feedback/` |
+| Источники под фактами, шторка с текстом стиха или ссылкой | `03-sources.js`, `core/sources.js` | `05-guide.css` | `docs/STATE.md` |
+| Главная: карусель, лаунчер форматов, стили, лента, «Слои», материал к встрече, полноэкранная иллюстрация | `04-home.js` (полноэкранная иллюстрация — `04-viewer.js`) | `01-home-workshop-pages.css`, `07-core-v2-brief.css` | `briefs/home-brief.md`; холст https://claude.ai/artifact/SpiWsXvDM4RrECvQQZmHkW |
+| Мастерская, каталог, введение (два экрана) | `05-workshop-onboarding.js` | `01-home…`, `07-core-v2…` | `briefs/requirements.md`, `feedback/` |
 | Профиль, страницы форматов, витрина, карта-страница, древо | `07-profile-pages.js` | `01-home…` | `briefs/ux-brief.md` |
 | Карточка персонажа, библиотеки, факты, иллюстрации | `08-person-card.js` | `04-person-card.css` | `briefs/person-card-brief.md`; холст https://claude.ai/artifact/6AeEX4BaWqYNnmS9GYWK7t |
 | Карточка места | `10-place-card.js` | `06-place-card.css` | `briefs/place-card-brief.md` (читать раздел «ИТОГ» и «Дополнение 2026-12-01»); холст https://claude.ai/artifact/PAVMYJrmToQZEcrn9cTTJy |
+| Шесть направлений фактов (знак, цвет, узор) | `08-fact-card.js` | `04-fact-card.css` | ландшафт превью: `app/map/land-v1.js` (`BSA_LAND.svg`), собирает `app/work/make_map_poster.mjs` (он же — заставку карты и значок `thumbs/map.webp`) |
+| Просмотр иллюстрации и «пиксели света» | `04-viewer.js` (частицы — `dust()` в `02-cover-reader.js`) | `11-motion.css` | интерфейс уходит вверх и вниз и возвращается; подсветка обложки тает вместе с ним; переходы экранов и шторок тоже в `11-motion.css` |
 | Путеводитель (экраны) | `11-guide.js` | `05-guide.css` | `formats/research/guide/ui-rules.md`; холст https://claude.ai/artifact/9AX8hahYYFSbBBXVZMfjot |
 | Экран игры | `09-game-screen.js` | `08-game-screen.css` | `formats/game/ui/design-brief.md`, `formats/game/ENGINE.md`; холст https://claude.ai/artifact/RcoRm5bm57eBCQTNFcVovm |
 | Светлая тема | — | `02-light-theme.css` (+ правки в `07`, `09`) | `briefs/design-brief.md` |
@@ -49,6 +52,7 @@
 | `place-facts-v1.js` | факты о 131 объекте карты вне Ин |
 | `places-inner-v1.js`, `portrait-frames-v1.js`, `speakers-v1.js` | места внутри городов, кадрирование портретов, кто говорит |
 | `desc-sources-v1.js` | источники описаний 107 сущностей |
+| `scripture-*.js` | главы Библии, на которые ссылаются источники (собирает `work/build_scripture.mjs`) |
 | `meeting-v1.js` | «Материал к встрече» по главам |
 
 Правило против кэша: при изменении данных — новое имя `-vN.js` и правка `index.html`.

@@ -4,9 +4,8 @@
 .app[data-theme=light] .nav{background:rgba(244,247,248,.9)}
 .app[data-theme=light] .btn{color:#19252A}
 /* светлая тема: поверхности на картинке остаются графитовыми (тёмный герой), остальное — светлое */
-.app[data-theme=light] :is(.cover:not(.typo),.door:not(.typo),.home-cover,.viewer,.ach,.pstrip,.onb){--ground:#19252A;--ground-top:#1F2B31;--surface:#24333A;--surface-2:#2B3A41;--ink:#F2F6F8;--text:#DCE4E7;--meta:#B5C3C9;--muted:#9FB0B7;--accent:#8FA2AA;--track:#3A4A51;color:var(--ink)}
+.app[data-theme=light] :is(.cover:not(.typo),.door:not(.typo),.home-cover,.viewer,.pstrip,.onb){--ground:#19252A;--ground-top:#1F2B31;--surface:#24333A;--surface-2:#2B3A41;--ink:#F2F6F8;--text:#DCE4E7;--meta:#B5C3C9;--muted:#9FB0B7;--accent:#8FA2AA;--track:#3A4A51;color:var(--ink)}
 .app[data-theme=light] .phead{--ink:#F2F6F8;--meta:#B5C3C9;--muted:#9FB0B7;color:var(--ink)}
-.app[data-theme=light] .ach{background:rgba(31,43,49,.96)}
 .app[data-theme=light] :is(.cover.typo,.door.typo) .tabs button:not(.on){color:#3A4448}
 .app[data-theme=light] :is(.cover.typo,.door.typo) :is(.capsule,.glass){background:rgba(32,40,43,.06);border-color:rgba(32,40,43,.1);color:#20282B}
 .app[data-theme=light] :is(.desc,.review p,.seg button,.radio button,.chgrid button,.vmeta .by,.sec-h a,.sec-h button,.fmts button){color:#3A4448}
@@ -43,11 +42,11 @@
 .sheet img{-webkit-user-drag:none;user-select:none}
 /* факты в карточке места */
 .facts{display:flex;flex-direction:column;gap:8px}
-.fact{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:18px;background:var(--surface-2);text-align:left;color:var(--ink)}
-.fact b{font:700 16px/1.3 var(--f)}.fact p{margin:0;font:400 14px/1.5 var(--f);color:var(--text)}.fact .mono{font-size:10px}
+.fact{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:20px;background:var(--surface-2);text-align:left;color:var(--ink)}
+.fact b{font:700 15px/1.3 var(--f)}.fact p{margin:0;font:400 14px/1.5 var(--f);color:var(--text)}.fact .mono{font-size:10px}
 .fact.lock{flex-direction:row;align-items:center;gap:12px;background:none;border:1px dashed var(--line-2)}
 .fact.lock .t{flex:1;display:flex;flex-direction:column;gap:4px}.fact.lock b{font-weight:500;font-size:15px}
-.fact .q{flex:none;width:40px;height:40px;border-radius:20px;background:var(--surface-2);display:flex;align-items:center;justify-content:center}
+.fact .q{flex:none;width:40px;height:40px;border-radius:999px;background:var(--surface-2);display:flex;align-items:center;justify-content:center}
 .phead .flat{position:absolute;right:-12px;bottom:0;width:300px;height:240px;object-fit:contain;max-width:none}
 .phead iframe.flat{border:0;background:transparent;pointer-events:none;opacity:0;transition:opacity .6s var(--ease)}
 .phead iframe.flat.on{opacity:1}

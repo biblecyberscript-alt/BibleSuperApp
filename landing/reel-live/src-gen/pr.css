@@ -1,0 +1,89 @@
+  /* ---------- 03 · три главы «проблема → решение» со схемами; линия-путеводитель идёт по левому краю ---------- */
+  :root { --red: #FF5A5F; }
+  .prob { position: relative; padding: 120px clamp(20px, 4vw, 64px) 140px; }
+  .prob::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(180deg, rgba(9,14,16,0) 0, rgba(9,14,16,.88) 140px, rgba(9,14,16,.9) calc(100% - 140px), rgba(9,14,16,0) 100%); }
+  .mhead { position: relative; z-index: 0; }
+  .mhead::before { content: ""; position: absolute; inset: -40px -60px; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(9,14,16,.92) 55%, rgba(9,14,16,0)); }
+  .pbody { position: relative; z-index: 16; max-width: 1240px; margin: 0 auto; padding-left: 112px; }
+  .pspine { position: absolute; left: 22px; top: 0; bottom: 0; width: 1px; }
+  .prh { margin: 0 0 120px; }
+  .prh .tag { margin-bottom: 22px; }
+  .prob h2 { margin: 0; max-width: 980px; font: 800 clamp(34px, 3.7vw, 58px)/1.06 var(--f); letter-spacing: -.012em; color: var(--ink); text-wrap: balance; }
+  .prob h2 em { font-style: normal; color: var(--lime); }
+  /* глава */
+  .pch { position: relative; }
+  .pch + .pch { margin-top: 150px; }
+  .pnode { position: absolute; left: -112px; top: 2px; width: 46px; height: 46px; margin-left: -.5px; transform: translateX(22px) translateX(-50%); display: grid; place-items: center; border-radius: 50%;
+    background: #0b1215; box-shadow: inset 0 0 0 1.5px var(--lime); font: 700 15px var(--mono); color: var(--lime); letter-spacing: .02em; }
+  .ptit { margin: 0 0 34px; font: 800 clamp(28px, 2.6vw, 42px)/1.15 var(--f); letter-spacing: -.01em; text-wrap: balance; }
+  .pqa { color: rgba(242,246,248,.5); } .parr { color: var(--lime); font-weight: 600; } .pqb { color: var(--ink); }
+  .ppair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pfig { margin: 0; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; background: #0f1619; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+  .pfig.now { background: linear-gradient(180deg, #151f17, #10181a); box-shadow: inset 0 0 0 1px rgba(184,224,38,.3); }
+  .pvis { padding: 18px 18px 0; }
+  .pvis svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .pfig figcaption { padding: 18px 28px 28px; }
+  .plb { display: block; margin-bottom: 8px; font: 700 15px/1 var(--f); }
+  .was .plb { color: #FF7A7E; } .now .plb { color: var(--lime); }
+  .pfig p { margin: 0; max-width: 520px; font: 400 18px/1.55 var(--f); color: rgba(242,246,248,.78); }
+  .pfig p + p { margin-top: 10px; }
+  .was p { color: rgba(242,246,248,.66); }
+  /* схемы */
+  .pvis .sf { fill: #141c20; stroke: rgba(242,246,248,.14); stroke-width: 1; }
+  .pvis .sf2 { fill: #18222a; stroke: rgba(242,246,248,.16); stroke-width: 1; }
+  .pvis .sfk { fill: #18222a; stroke: var(--lime); stroke-width: 1.4; }
+  .pvis .sfl { fill: rgba(184,224,38,.07); stroke: rgba(184,224,38,.6); stroke-width: 1.2; }
+  .pvis .sfd { fill: none; stroke: rgba(242,246,248,.24); stroke-width: 1.2; stroke-dasharray: 4 4; }
+  .pvis .tl { fill: rgba(242,246,248,.2); } .pvis .lhl { fill: rgba(184,224,38,.22); }
+  .pvis .dot { fill: rgba(242,246,248,.22); } .pvis .dotl { fill: rgba(184,224,38,.55); }
+  .pvis g path, .pvis g circle, .pvis g rect, .pvis g line, .pvis g polyline { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+  .pvis .ic * { stroke: #93A7AF; } .pvis .lm * { stroke: #C8EE3A; } .pvis .rd * { stroke: #FF6B70; } .pvis .dk * { stroke: #0f1a0c; stroke-width: 2; }
+  .pvis path.ln, .pvis path.lnl { fill: none; stroke: rgba(242,246,248,.14); stroke-width: 1; } .pvis path.lnl { stroke: rgba(184,224,38,.4); }
+  .pvis path.lm { fill: none; stroke: #C8EE3A; stroke-width: 1.6; } .pvis path.rd { fill: none; stroke: #FF6B70; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .pvis .dash { stroke-dasharray: 4 5; }
+  .pvis .port { fill: #C8EE3A; }
+  .pvis .lf, .pvis .lfc { fill: #C8EE3A; }
+  .pvis .rdr { fill: rgba(184,224,38,.06); stroke: rgba(184,224,38,.55); stroke-width: 1.2; }
+  .pvis .rbub { fill: rgba(255,90,95,.08); stroke: rgba(255,90,95,.5); stroke-width: 1.2; }
+  .pvis .rins { fill: rgba(255,90,95,.07); stroke: #FF6B70; stroke-width: 1.3; stroke-dasharray: 5 4; }
+  .pvis .rbg { fill: #1d1316; stroke: rgba(255,90,95,.6); stroke-width: 1.3; }
+  .pvis text { font-family: var(--f); }
+  .pvis .tx { font-size: 13px; font-weight: 600; fill: rgba(242,246,248,.72); } .pvis .lt { fill: #DDF57A; } .pvis .rdt { fill: #FF8A8E; }
+  .pvis .txs { font-size: 11.5px; font-weight: 600; fill: rgba(242,246,248,.5); } .pvis .txs.rdt { fill: #FF8A8E; }
+  .pvis .txd { font-size: 10.5px; font-weight: 700; fill: #0f1a0c; }
+  /* появление: проблема, затем решение; лаймовые связи прорисовываются */
+  .prob.rv .pfig, .prob.rv .ptit { transition: opacity .8s ease, transform .9s cubic-bezier(.2,.8,.2,1); }
+  .prob.rv .pch:not(.in) .ptit { opacity: 0; transform: translateY(18px); }
+  .prob.rv .pch:not(.in) .pfig { opacity: 0; transform: translateY(26px); }
+  .prob.rv .pch.in .was { transition-delay: .15s; } .prob.rv .pch.in .now { transition-delay: .45s; }
+  .prob.rv .pvis .dr { stroke-dasharray: 400; stroke-dashoffset: 0; transition: stroke-dashoffset 1.4s cubic-bezier(.5,0,.2,1) .9s; }
+  .prob.rv .pvis .dr.dash { stroke-dasharray: 4 5; transition: none; }
+  .prob.rv .pch:not(.in) .pvis .dr:not(.dash) { stroke-dashoffset: 400; }
+  @media (prefers-reduced-motion: reduce) { .prob.rv .pch:not(.in) .ptit, .prob.rv .pch:not(.in) .pfig { opacity: 1; transform: none; } .prob.rv .pch:not(.in) .pvis .dr:not(.dash) { stroke-dashoffset: 0; } }
+  @media (max-width: 1100px) and (min-width: 900px) { .pbody { padding-left: 84px; } .pspine { left: 14px; } .pnode { left: -84px; transform: translateX(14px) translateX(-50%); } .pfig figcaption { padding: 16px 20px 22px; } .pfig p { font-size: 16.5px; } }
+  @media (max-width: 899px) {
+    .prob { padding: 72px 16px 96px; }
+    .pbody { padding-left: 40px; }
+    .pspine { left: 0; }
+    .prh { margin-bottom: 80px; }
+    .prob h2 { font-size: 31px; }
+    .pch + .pch { margin-top: 96px; }
+    .pnode { left: -40px; top: -4px; width: 36px; height: 36px; font-size: 12.5px; transform: translateX(-50%); }
+    .ptit { font-size: 25px; margin-bottom: 22px; }
+    .ppair { grid-template-columns: 1fr; gap: 16px; }
+    .pvis { padding: 10px 4px 0; }
+    .pvis .tx { font-size: 15px; } .pvis .txs { font-size: 13px; }
+    .pfig figcaption { padding: 14px 18px 22px; }
+    .pfig p { font-size: 16.5px; }
+  }
+  /* ---------- неоновая линия-путеводитель по лендингу ---------- */
+  .guide { position: absolute; left: 0; top: 0; width: 100%; z-index: 2; pointer-events: none; overflow: visible; }
+  .guide path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .guide .gt { stroke: rgba(130,151,159,.16); stroke-width: 1.5; stroke-dasharray: 2 7; }
+  .guide .gw { stroke: rgba(184,224,38,.22); stroke-width: 7; }
+  .guide .gl { stroke: #D6FF3A; stroke-width: 2; }
+  /* ---------- плотнее отступы ---------- */
+  .mission { padding-top: 92px; }
+  .partner { margin-bottom: 64px; }
+  @media (max-width: 899px) { .mission { padding-top: 64px; } .partner { margin-bottom: 44px; } }

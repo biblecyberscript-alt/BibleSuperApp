@@ -11,7 +11,15 @@
   const limits = {'chapter.cover': 1, 'chapter.header': 2, 'chapter.footer': 2,
     'reader.gutter': 2, 'verse.actions': 3, 'home.tiles': 1, 'home.banners': 3};
   const dailyLimit = 10, inlineLimit = 6;
-  const copy = value => JSON.parse(JSON.stringify(value));
+  // Глубокая копия данных (как через JSON, но в разы быстрее: без превращения в текст и обратно).
+  function copy(v) {
+    if (v === null || typeof v !== 'object') return typeof v === 'number' && !isFinite(v) ? null : v;
+    if (typeof v.toJSON === 'function') return copy(v.toJSON());
+    if (Array.isArray(v)) return v.map(x => (x === undefined || typeof x === 'function' ? null : copy(x)));
+    const out = {};
+    for (const k of Object.keys(v)) { const x = v[k]; if (x !== undefined && typeof x !== 'function') out[k] = copy(x); }
+    return out;
+  }
   const owns = (obj, prop) => Object.prototype.hasOwnProperty.call(obj, prop);
   const dictionary = obj => obj && typeof obj === 'object' && !Array.isArray(obj);
 
@@ -50,7 +58,8 @@
   }
   function save() {
     try { window.localStorage.setItem(key, JSON.stringify(state)); } catch (_) { /* Только в памяти. */ }
-    emit('state', copy(state));
+    // копия всего состояния дорогая — делаем её, только если событие кто-то слушает
+    if (listeners.has('state') && listeners.get('state').size) emit('state', copy(state));
   }
   function status(id, path) {
     const entry = registry.get(id), flags = state.formats[id], blockedBy = [];
@@ -188,12 +197,24 @@
   function data() {
     return Object.assign({entities: {}, mentions: [], routes: [], events: [], sections: []}, window.BSA_ENTITIES);
   }
+  // Упоминания не меняются: один раз раскладываем по главам, чтобы не перебирать всю книгу на каждый вызов.
+  let byChapter = null, byChapterOf = null;
+  function mentionsOf(db, chapterId) {
+    if (byChapterOf !== db.mentions) {
+      byChapterOf = db.mentions; byChapter = new Map();
+      for (const m of db.mentions) {
+        const ch = m.v.split('.').slice(0, 2).join('.');
+        if (!byChapter.has(ch)) byChapter.set(ch, []);
+        byChapter.get(ch).push(m);
+      }
+    }
+    return byChapter.get(chapterId) || [];
+  }
   function entityList(type, ctx) {
     const db = data(), items = new Map();
-    for (const {e, v} of db.mentions) {
+    for (const {e, v} of ctx.chapterId ? mentionsOf(db, ctx.chapterId) : db.mentions) {
       if (!db.entities[e] || db.entities[e].type !== type) continue;
       if (ctx.verseId && ctx.verseId !== v) continue;
-      if (ctx.chapterId && !v.startsWith(ctx.chapterId + '.')) continue;
       if (!items.has(e)) items.set(e, new Set());
       items.get(e).add(v);
     }
@@ -290,6 +311,16 @@
     }
     return Array.from(types).sort();
   }
+  function snapshot(source) {
+    const out = {};
+    for (const k of Object.keys(source)) {
+      let value, done = false;
+      Object.defineProperty(out, k, {enumerable: true, configurable: true,
+        get() { if (!done) { done = true; const v = source[k]; value = v && typeof v === 'object' ? copy(v) : v; } return value; },
+        set(v) { done = true; value = v; }});
+    }
+    return out;
+  }
   function bulk(enabled) {
     const before = statuses();
     for (const id of registry.keys()) {
@@ -300,7 +331,9 @@
   const BSA = window.BSA = {
     register, status, setEnabled, setInstalled, zone, extensions, highlightTypes, on, off, emit,
     manifests: () => Array.from(registry.values(), e => copy(e.manifest)),
-    get state() { return copy(state); },
+    // Снимок состояния: копия каждого поля делается, только когда его читают
+    // (раньше на каждое обращение копировалось всё — это главная трата времени в дневнике и читалке).
+    get state() { return snapshot(state); },
     entities: {data, list: entityList}, settings: namespace('settings'), storage: namespace('storage'),
     setPreference(field, value) {
       if (field === 'onboarding' ? typeof value !== 'boolean' :

@@ -35,11 +35,9 @@
   // chOf() объявлена в 08-person-card.js (здесь был дубль, который всё равно перекрывался)
   function srcNote(id) {
     var r = window.BSA_DESC_SRC && window.BSA_DESC_SRC[id]; if (!r) return '';
-    var parts = [].concat(r.refs || [], r.hist || []).filter(Boolean);
-    return (parts.length ? '<p class="plnote">Источники: ' + lr(esc(parts.join('; '))) + '</p>' : '') + (r.note ? '<p class="plnote">' + lr(esc(r.note)) + '</p>' : '');
+    return srcChips([].concat(r.refs || [], r.hist || []).filter(Boolean)) + (r.note ? '<p class="plnote">' + lr(esc(r.note)) + '</p>' : '');
   }
   function firstLine(e, id) { return (e && e.firstRef ? '<p class="meta" style="margin:6px 4px 0">Первое упоминание · ' + esc(ref(e.firstRef)) + '</p>' : '') + (id ? srcNote(id) : ''); }
-  function srcRefs(a) { return (a || []).map(function (x) { return x.ref; }).join('; '); }
   var PLNOTE = '<p class="plnote">Описание — справочная сводка редакции BSA, требует проверки</p>';
   function vOf(id) { return +String(id).split('.')[2]; }
   function ref(id) { var p = String(id).split('.'); return 'Ин ' + p[1] + (p[2] ? ':' + p[2] : ''); }
@@ -49,14 +47,14 @@
   function chMeta(n) { var v = CH[n].verses.length, min = Math.max(1, Math.round(words(n) / 150)); return v + ' ' + plural(v, 'стих', 'стиха', 'стихов') + ' · ' + min + ' мин'; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   /* Ссылки на Писание в готовом HTML: «Ин 4:46–54», «Мф 8:5–13», «Ис 53», «(5:8)» → кликабельные (act sref) */
-  var BK = 'Быт|Исх|Лев|Чис|Втор|Нав|Суд|Руф|[1-4] ?Цар|[12] ?Пар|Ездр|Неем|Есф|Иов|Пс|Притч|Еккл|Песн|Ис|Иер|Плач|Иез|Дан|Ос|Иоил|Ам|Авд|Ион|Мих|Наум|Авв|Соф|Агг|Зах|Мал|Мф|Мк|Лк|Ин|Деян|Иак|[12] ?Пет|[1-3] ?Ин|Иуд|Рим|[12] ?Кор|Гал|Еф|Фил|Кол|[12] ?Фес|[12] ?Тим|Тит|Флм|Евр|Откр';
+  var BK = 'Быт|Исх|Лев|Числ?|Втор|Нав|Суд|Руф|[1-4] ?Цар(?:ств)?|[12] ?Пар|Ездр?|Неем|Есф|Иов|Пс|Притч|Еккл|Песн|Ис|Иер|Плач|Иез|Дан|Ос|Иоил|Ам|Авд|Ион|Мих|Наум|Авв|Соф|Агг|Зах|Мал|Мф|Мк|Лк|Ин|Деян|Иак|[12] ?Пет|[1-3] ?Ин|Иуд|Рим|[12] ?Кор|Гал|Еф|Флп|Фил|Кол|[12] ?Фес|[12] ?Тим|Тит|Флм|Евр|Откр|[1-3] ?Макк?|Тов|Сир';
   var REFRE = new RegExp('(?<![\\wА-Яа-яЁё])(?:((?:' + BK + ')\\.?)\\s(\\d+)(?::(\\d+)(?:[–-]\\d+)?)?|\\((\\d+):(\\d+)(?:[–-]\\d+)?\\))', 'g');
   function lr(html) {
     var skip = 0;
     return String(html).split(/(<[^>]+>)/).map(function (s, i) {
       if (i % 2) { if (/^<(button|a)[\s>]/i.test(s)) skip++; else if (/^<\/(button|a)>/i.test(s)) skip = Math.max(0, skip - 1); return s; }
       if (skip) return s;
-      return s.replace(REFRE, function (m, bk, c, v, c2, v2) { return '<a href="#" class="sref" data-act="sref" data-b="' + (bk ? bk.replace(/[\s.]/g, '') : 'Ин') + '" data-c="' + (c || c2) + '" data-v="' + (v || v2 || 1) + '">' + m + '</a>'; });
+      return s.replace(REFRE, function (m, bk, c, v, c2, v2) { return '<a href="#" class="sref" data-act="srcx" data-s="' + (bk ? m : 'Ин ' + m.slice(1, -1)) + '">' + m + '</a>'; });
     }).join('');
   }
   function initials(n) { return String(n).split(/[\s,]+/).filter(Boolean).slice(0, 1).map(function (w) { return w.slice(0, 2); }).join(''); }
@@ -70,7 +68,7 @@
   if (!ui.pos || typeof ui.pos !== 'object') ui.pos = {};  // запомненный стих каждой главы
   ui.stack = []; ui.chTab = 'text'; ui.step = -1;
   if (ui.fsv !== 2) { ui.fs = 14; ui.fsv = 2; }
-  function saveUi() { try { localStorage.setItem(UI_KEY, JSON.stringify({ tab: ui.tab, ch: ui.ch, theme: ui.theme, fs: ui.fs, marks: ui.marks, onboarded: ui.onboarded, coached: ui.coached, styleHint: ui.styleHint, vHint: ui.vHint, fsv: ui.fsv, wsTab: ui.wsTab, bm: ui.bm, pos: ui.pos, show: ui.show })); } catch (e) {} }
+  function saveUi() { try { localStorage.setItem(UI_KEY, JSON.stringify({ tab: ui.tab, ch: ui.ch, theme: ui.theme, fs: ui.fs, marks: ui.marks, onboarded: ui.onboarded, styleHint: ui.styleHint, vHint: ui.vHint, fsv: ui.fsv, wsTab: ui.wsTab, bm: ui.bm, pos: ui.pos, show: ui.show, gChipMode: ui.gChipMode })); } catch (e) {} }
 
   /* ---------- Иконки ---------- */
   var IC = {

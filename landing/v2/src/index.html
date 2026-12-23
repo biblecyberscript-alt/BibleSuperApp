@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bible Super App — библейское суперприложение</title>
+<meta name="description" content="Платформа современных инструментов для самостоятельного изучения Библии: карты, персонажи, иллюстрации, путеводители и игры подключаются прямо к библейскому тексту.">
+<meta property="og:title" content="Bible Super App — библейское суперприложение">
+<meta property="og:description" content="Платформа современных инструментов для самостоятельного изучения Библии.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="thumb.png">
+<meta name="theme-color" content="#19252A">
+<link rel="icon" href="assets/brand/logo-mark.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="preload" as="image" href="img/poster-home.webp">
+<style>
+{{PHONE_CSS}}
+{{MISSION_CSS}}
+{{HC_CSS}}
+{{SITE_CSS}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="bar" id="bar">
+  <div class="bar-in">
+    <a class="brand" href="#top" aria-label="Bible Super App — в начало"><img src="assets/brand/logo.webp" alt="Bible Super App" width="136" height="36"></a>
+    <nav class="nav" id="nav" aria-label="Разделы">
+      <a href="#problem">Зачем</a>
+      <a href="#mission">Миссия</a>
+      <a href="#how">Как это работает</a>
+      <a href="#formats">Инструменты</a>
+      <a href="#workshop">Мастерская</a>
+      <a href="#audience">Для кого</a>
+    </nav>
+    <a class="b b-main b-sm" href="{{PROTO}}" target="_blank" rel="noopener">Открыть прототип</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav"><span class="sr">Меню</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<!-- 1 · Первый экран -->
+<section class="hero" id="top" aria-labelledby="h1">
+  <div class="hero-bg" aria-hidden="true"><i class="beam b1"></i><i class="beam b2"></i><i class="beam b3"></i></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <h1 id="h1" aria-label="Библейское суперприложение"><span class="hl" aria-hidden="true"><span class="hw hw-lt">Библейское</span></span><span class="hl" aria-hidden="true"><span class="hw">супер-</span></span><span class="hl" aria-hidden="true"><span class="hw">приложение</span></span></h1>
+      <p class="hero-lead enter e2">Платформа современных инструментов для самостоятельного изучения Библии.</p>
+      <p class="hero-desc enter e3">Подключайте интерактивные карты, истории персонажей, иллюстрации, путеводители и&nbsp;другие инструменты прямо к&nbsp;библейскому тексту.</p>
+      <div class="actions enter e3">
+        <a class="b b-main" href="{{PROTO}}" target="_blank" rel="noopener">Открыть прототип <i class="b-chip" aria-hidden="true"><svg class="b-ic" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></i></a>
+        <a class="b b-ghost" href="#final" data-todo="partner-contact">Стать партнёром</a>
+      </div>
+    </div>
+    <figure class="hero-fig" aria-label="Читалка BSA: глава 4 Евангелия от Иоанна с иллюстрацией. Вокруг — окна приложения: карточка Иисуса Христа, связи, хроника, превью места, карта, вопрос путеводителя, иллюстрация, игровые карточки и форматы">
+      <div class="st" id="st" aria-hidden="true">
+        <i class="st-floor"></i>
+        <div class="st-k"><div class="st-cam"><div class="st-ptr"><div class="st-tilt"><div class="st-rig">
+          <div class="it t-prophet mid" style="--d:0.55s"><div class="in"><div class="bob" style="--bt:6.4s;--bd:-2s"><div class="pane"><img src="img/hero/h-prophet.webp" alt="" width="420" height="236"><i class="gl"></i></div></div></div></div>
+          <div class="it t-samaria mid" style="--d:0.5s"><div class="in"><div class="bob" style="--bt:6.9s;--bd:-3.1s"><div class="pane"><img src="img/hero/h-samaria.webp" alt="" width="570" height="533"><i class="gl"></i></div></div></div></div>
+          <div class="it t-links mid" style="--d:0.5s"><div class="in"><div class="bob" style="--bt:7.0s;--bd:-1s"><div class="pane"><img src="img/hero/h-links.webp" alt="" width="440" height="363"><i class="gl"></i></div></div></div></div>
+          <div class="it t-cube far" style="--d:0.45s"><div class="in"><div class="bob" style="--bt:7.2s;--bd:-3s"><div class="pane"><img src="img/hero/h-cube.webp" alt="" width="400" height="866"><i class="gl"></i></div></div></div></div>
+          <div class="it t-chron mid" style="--d:0.5s"><div class="in"><div class="bob" style="--bt:6.8s;--bd:-4s"><div class="pane"><img src="img/hero/h-chron.webp" alt="" width="440" height="485"><i class="gl"></i></div></div></div></div>
+          <div class="it t-map" style="--d:0.6s"><div class="in"><div class="bob" style="--bt:6.2s;--bd:-1.4s"><div class="pane"><img src="img/hero/h-map.webp" alt="" width="500" height="769"><i class="gl"></i></div></div></div></div>
+          <div class="it ic i3 far" style="--d:0.90s;--i:3"><div class="in"><div class="bob" style="--bt:5.00s;--bd:-0.0s"><div class="pane"><i class="ict"></i><i class="gl"></i></div></div></div></div>
+          <div class="it ic i4" style="--d:0.96s;--i:4"><div class="in"><div class="bob" style="--bt:5.37s;--bd:-0.7s"><div class="pane"><i class="ict"></i><i class="gl"></i></div></div></div></div>
+          <div class="it ic i5 far" style="--d:1.02s;--i:5"><div class="in"><div class="bob" style="--bt:5.74s;--bd:-1.4s"><div class="pane"><i class="ict"></i><i class="gl"></i></div></div></div></div>
+          <div class="it ic i10 mid" style="--d:1.08s;--i:10"><div class="in"><div class="bob" style="--bt:6.11s;--bd:-2.1s"><div class="pane"><i class="ict"></i><i class="gl"></i></div></div></div></div>
+          <div class="it ic g1 mid" style="--d:1.14s"><div class="in"><div class="bob" style="--bt:5.08s;--bd:-2.8s"><div class="pane"><i class="ict gm" style="--c:#F0B44C"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 17a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z"/><path d="M6 15v-2"/><path d="M12 15V9"/><circle cx="12" cy="6" r="3"/></svg></i><i class="gl"></i></div></div></div></div>
+          <div class="it t-phone" style="--d:0s"><div class="in"><div class="hp" id="hero-phone">
+            <i class="hp-b hp-act"></i><i class="hp-b hp-vu"></i><i class="hp-b hp-vd"></i><i class="hp-b hp-pw"></i>
+            <i class="hp-e" style="--e:1"></i><i class="hp-e" style="--e:2"></i><i class="hp-e" style="--e:3"></i><i class="hp-e" style="--e:4"></i><i class="hp-e" style="--e:5"></i><i class="hp-e" style="--e:6"></i><i class="hp-e" style="--e:7"></i><i class="hp-e" style="--e:8"></i><i class="hp-e" style="--e:9"></i><i class="hp-e" style="--e:10"></i><i class="hp-e" style="--e:11"></i><i class="hp-e" style="--e:12"></i><i class="hp-e" style="--e:13"></i><i class="hp-e" style="--e:14"></i>
+            <div class="hp-f"><div class="hp-s"><div class="hp-scr"><img src="img/hero/h-reader-long.webp" alt="" width="780" height="2728"></div><img class="hp-nav" src="img/hero/h-nav.webp" alt="" width="780" height="288"><i class="hp-g"></i></div><i class="hp-isl"></i></div>
+          </div></div></div>
+          <div class="it t-deck" style="--d:.75s"><div class="in"><div class="bob" style="--bt:5.6s;--bd:-2.9s"><div class="pane card dk1"><img src="img/hero/h-card-sever.webp" alt="" width="300" height="301"><i class="gl"></i></div><div class="pane card dk2"><img src="img/hero/h-card-numeriy.webp" alt="" width="300" height="301"><i class="gl"></i></div><div class="pane card dk3"><img src="img/hero/h-card-fabius.webp" alt="" width="300" height="301"><i class="gl"></i></div></div></div></div>
+          <div class="it t-tree" style="--d:0.65s"><div class="in"><div class="bob" style="--bt:6.6s;--bd:-3.4s"><div class="pane"><img src="img/hero/h-tree.webp" alt="" width="440" height="553"><i class="gl"></i></div></div></div></div>
+          <div class="it t-jesus" style="--d:0.6s"><div class="in"><div class="bob" style="--bt:7.0s;--bd:-0.8s"><div class="pane"><img src="img/hero/h-jesus.webp" alt="" width="480" height="430"><i class="gl"></i></div></div></div></div>
+          <div class="it t-formats" style="--d:0.8s"><div class="in"><div class="bob" style="--bt:5.8s;--bd:-2.2s"><div class="pane"><img src="img/hero/h-formats.webp" alt="" width="420" height="428"><i class="gl"></i></div></div></div></div>
+          <div class="it t-quest" style="--d:0.7s"><div class="in"><div class="bob" style="--bt:6s;--bd:-2.6s"><img class="masc" src="assets/guide/w2-think.webp" alt="" width="321" height="360"><div class="pane"><img src="img/hero/h-question.webp" alt="" width="640" height="415"><i class="gl"></i></div></div></div></div>
+          <div class="it ic i0" style="--d:1.20s;--i:0"><div class="in"><div class="bob" style="--bt:5.45s;--bd:-3.5s"><div class="pane"><i class="ict"></i><i class="gl"></i></div></div></div></div>
+          <div class="it ic i8" style="--d:1.26s;--i:8"><div class="in"><div class="bob" style="--bt:5.82s;--bd:-0.2s"><div class="pane"><i class="ict"></i><i class="gl"></i></div></div></div></div>
+          <div class="it ic i14" style="--d:1.32s;--i:14"><div class="in"><div class="bob" style="--bt:6.19s;--bd:-0.9s"><div class="pane"><i class="ict"></i><i class="gl"></i></div></div></div></div>
+          <div class="it ic g2" style="--d:1.38s"><div class="in"><div class="bob" style="--bt:5.16s;--bd:-1.6s"><div class="pane"><i class="ict gm" style="--c:#B8E026"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5"/></svg></i><i class="gl"></i></div></div></div></div>
+        </div></div></div></div></div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- 2 · Проблема → решение -->
+<section class="prob" id="problem" aria-labelledby="prob-h">
+  <div class="wrap prob-wrap env">
+    <span class="spine" aria-hidden="true"></span>
+    <h2 id="prob-h" class="prob-h" data-reveal>Почему библейские инструменты не&nbsp;служат в&nbsp;полную силу&nbsp;— и&nbsp;как мы это меняем</h2>
+
+    <article class="ch" aria-labelledby="ch1-h">
+      <span class="ch-node" aria-hidden="true">01</span>
+      <h3 class="ch-t" id="ch1-h"><span class="ch-was">Инструменты разбросаны</span> <span class="ch-now">{{ICON_TURN}}Собрать их в&nbsp;одном месте</span></h3>
+      <div class="pair">
+        <figure class="pn pn-was">
+          <p class="pn-lab"><i aria-hidden="true"></i>Проблема</p>
+          <div class="pn-art">{{SCHEME:p1}}</div>
+          <figcaption>Полезные ресурсы раскиданы по&nbsp;десяткам сайтов и&nbsp;приложений&nbsp;— переключаться между ними неудобно.</figcaption>
+        </figure>
+        <span class="pair-turn" aria-hidden="true">{{ICON_ARROW}}</span>
+        <figure class="pn pn-now">
+          <p class="pn-lab"><i aria-hidden="true"></i>Решение</p>
+          <div class="pn-art">{{SCHEME:s1}}</div>
+          <figcaption>Мини-приложения подключаются прямо к&nbsp;библейскому тексту. Вы&nbsp;сами выбираете, какие инструменты задействовать и&nbsp;как сочетать их между собой.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="ch" aria-labelledby="ch2-h">
+      <span class="ch-node" aria-hidden="true">02</span>
+      <h3 class="ch-t" id="ch2-h"><span class="ch-was">Новым идеям негде жить</span> <span class="ch-now">{{ICON_TURN}}Мастерская сообщества</span></h3>
+      <div class="pair">
+        <figure class="pn pn-was">
+          <p class="pn-lab"><i aria-hidden="true"></i>Проблема</p>
+          <div class="pn-art">{{SCHEME:p2}}</div>
+          <figcaption>Авторам и&nbsp;разработчикам негде удобно разместить свои материалы, чтобы их нашли читатели.</figcaption>
+        </figure>
+        <span class="pair-turn" aria-hidden="true">{{ICON_ARROW}}</span>
+        <figure class="pn pn-now">
+          <p class="pn-lab"><i aria-hidden="true"></i>Решение</p>
+          <div class="pn-art">{{SCHEME:s2}}</div>
+          <figcaption>Открытая Мастерская, где авторы публикуют инструменты, а&nbsp;пользователи подключают их в&nbsp;один клик.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="ch" aria-labelledby="ch3-h">
+      <span class="ch-node" aria-hidden="true">03</span>
+      <h3 class="ch-t" id="ch3-h"><span class="ch-was">Недоверие к&nbsp;авторам</span> <span class="ch-now">{{ICON_TURN}}Защита и&nbsp;модерация</span></h3>
+      <div class="pair">
+        <figure class="pn pn-was">
+          <p class="pn-lab"><i aria-hidden="true"></i>Проблема</p>
+          <div class="pn-art">{{SCHEME:p3}}</div>
+          <figcaption>Когда материалы создают разные люди, непонятно, можно ли им доверять и&nbsp;не&nbsp;повредят ли они тексту Библии.</figcaption>
+        </figure>
+        <span class="pair-turn" aria-hidden="true">{{ICON_ARROW}}</span>
+        <figure class="pn pn-now">
+          <p class="pn-lab"><i aria-hidden="true"></i>Решение</p>
+          <div class="pn-art">{{SCHEME:s3}}</div>
+          <figcaption>Текст защищён технически: его невозможно изменить или вставить что-то между строк&nbsp;— дополнительные материалы открываются только в&nbsp;отдельных окнах. В&nbsp;общий каталог попадают лишь проверенные разработки, а&nbsp;новинки выносятся в&nbsp;отдельный раздел.</figcaption>
+        </figure>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 3 · Наша миссия (сцена и тексты — как в reel-live) -->
+<section class="mission" id="mission" aria-labelledby="mis-h">
+  <div class="mhead">
+    <div class="mh-l">
+      <h2 id="mis-h" data-reveal>Наша миссия</h2>
+      <p class="mlead" data-reveal>Объединить <span>технологии и таланты</span> ради изучения Библии</p>
+    </div>
+    <p class="mtext" data-reveal>Мы стремимся объединить знания, опыт и творческий потенциал христианского сообщества с возможностями современных технологий, чтобы помочь каждому <b>самостоятельно изучать Священное Писание</b>.</p>
+  </div>
+  <div class="stagewrap" id="stagewrap"><div class="stage" id="stage" role="img" aria-label="Платформа «Мастерская сообщества»: форматы — карты, персонажи, иллюстрации, интерактив и игры — по очереди подключаются к телефону с библейским текстом"></div></div>
+</section>
+
+<!-- 4 · Как это работает: карусель 8 экранов (как в reel-live) -->
+<section class="hcar" id="how" aria-labelledby="hc-h">
+  <div class="hch">
+    <h2 id="hc-h" data-reveal>Как это работает</h2>
+    <p class="hcl" data-reveal>Восемь экранов настоящего прототипа: путь читателя и&nbsp;направления, в&nbsp;которых платформа может развиваться.</p>
+  </div>
+  <div class="hct" id="hct">
+    <div class="hcs">
+      <div class="hcstage" id="hcstage"></div>
+      <div class="hcbar" aria-hidden="true"><span class="hcnum" id="hcnum">01</span><span class="hcseg" id="hcseg"></span><span class="hcnum hcall">08</span></div>
+    </div>
+  </div>
+  <div class="hcend"><a class="b b-main" href="{{PROTO}}" target="_blank" rel="noopener">Открыть прототип <svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+</section>
+
+<!-- 5 · Инструменты, которые уже есть в прототипе -->
+<section class="fmt" id="formats" aria-labelledby="fmt-h">
+  <div class="wrap fmt-grid">
+    <div class="fmt-copy">
+      <h2 id="fmt-h" data-reveal>Что уже работает в&nbsp;прототипе</h2>
+      <p class="lead" data-reveal>Пока в&nbsp;прототипе существуют 5&nbsp;инструментов. Но&nbsp;в&nbsp;будущем Мастерская сможет объединить сотни других.</p>
+      <ul class="fmt-list" role="list">
+        <li><button class="fmt-row" type="button" aria-pressed="true" data-f="9" data-alt="Экран прототипа: карта, на которой выделена Самария">{{ICON:map}}<span class="fmt-n">Карта</span><span class="fmt-d">Галилея, Самария, гора Гаризим&nbsp;— места главы на&nbsp;карте Святой земли.</span></button></li>
+        <li><button class="fmt-row" type="button" aria-pressed="false" data-f="2" data-alt="Экран прототипа: карточка Симона Петра — семья, связи и хроника">{{ICON:users}}<span class="fmt-n">Персонажи</span><span class="fmt-d">Карточка героя: семья, связи и&nbsp;хроника встреч. Например, Симон Пётр.</span></button></li>
+        <li><button class="fmt-row" type="button" aria-pressed="false" data-f="5" data-alt="Экран прототипа: текст Ин 4 и окно путеводителя «Гора Гаризим»">{{ICON:compass}}<span class="fmt-n">Путеводитель</span><span class="fmt-d">Объясняет контекст стиха: почему самарянка говорит о&nbsp;горе Гаризим.</span></button></li>
+        <li><button class="fmt-row" type="button" aria-pressed="false" data-f="12" data-alt="Экран прототипа: иллюстрация к Ин 4 в стиле «Динотопия»">{{ICON:palette}}<span class="fmt-n">Иллюстрации</span><span class="fmt-d">Сцена главы в&nbsp;разных художественных стилях: аниме, лоу-поли, кубический мир.</span></button></li>
+        <li><button class="fmt-row" type="button" aria-pressed="false" data-f="17" data-alt="Экран прототипа: заставка игры «Заместитель Пилата»">{{ICON:gamepad-2}}<span class="fmt-n">Игры</span><span class="fmt-d">Простые сюжетные игры по&nbsp;мотивам Библии&nbsp;— например, «Заместитель Пилата».</span></button></li>
+      </ul>
+    </div>
+    <figure class="fmt-fig">
+      <div class="dv"><div class="dv-scr"><div class="fmt-img" id="fmt-img" role="img" aria-label="Экран прототипа: карта, на которой выделена Самария"></div></div><i class="dv-isl" aria-hidden="true"></i></div>
+    </figure>
+  </div>
+</section>
+
+<!-- 6 · Мастерская для авторов -->
+<section class="ws" id="workshop" aria-labelledby="ws-h">
+  <div class="wrap ws-grid">
+    <div class="ws-copy">
+      <h2 id="ws-h" data-reveal>Мастерская: авторы публикуют, читатели подключают</h2>
+      <p class="lead" data-reveal>Авторам не&nbsp;нужно строить отдельное приложение. Инструмент публикуется в&nbsp;открытой Мастерской, и&nbsp;читатель подключает его к&nbsp;тексту Библии в&nbsp;один клик.</p>
+      <ol class="steps" data-reveal>
+        <li><b>Автор создаёт инструмент</b><span>карту, игру, путеводитель или свой формат</span></li>
+        <li><b>Публикует в&nbsp;Мастерской</b><span>новинки сначала попадают в&nbsp;отдельный раздел</span></li>
+        <li><b>Читатель подключает</b><span>в&nbsp;один клик, рядом с&nbsp;текстом главы</span></li>
+      </ol>
+      <a class="b b-ghost" href="#final" data-todo="partner-contact">Стать партнёром</a>
+    </div>
+    <figure class="ws-fig" data-reveal>
+      <div class="ui" aria-label="Пример интерфейса Мастерской">
+        <div class="ui-top"><b class="ui-h">Мастерская</b><span class="ui-search">{{ICON:search}}Форматы, авторы, сборки</span></div>
+        <div class="ui-seg" aria-hidden="true"><span>Мои форматы</span><span class="on">Каталог</span></div>
+        <p class="ui-sec">{{ICON:badge-check}}Проверенные</p>
+        <div class="ui-row"><span class="ui-ic">{{ICON:image}}</span><span class="ui-t"><b>Стили иллюстраций</b><span>Картинка к&nbsp;каждой главе · Команда BSA</span></span><button class="ui-btn done" type="button" aria-pressed="true" disabled>Подключено</button></div>
+        <p class="ui-sec new">{{ICON:sparkles}}Новинки</p>
+        <div class="ui-row"><span class="ui-ic">{{ICON:route}}</span><span class="ui-t"><b>Визуальный путь</b><span>Путешествие по&nbsp;событиям главы · Команда BSA</span></span><button class="ui-btn" type="button" aria-pressed="false">Подключить</button></div>
+        <div class="ui-row ui-yours"><span class="ui-ic">{{ICON:plus}}</span><span class="ui-t"><b>Ваш инструмент</b><span>Появится здесь после публикации</span></span><button class="ui-btn" type="button" aria-pressed="false">Подключить</button></div>
+      </div>
+      <figcaption class="note">Пример интерфейса. «Стили иллюстраций» и&nbsp;«Визуальный путь» взяты из&nbsp;прототипа.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 7 · Защита текста и модерация -->
+<section class="trust" id="trust" aria-labelledby="tr-h">
+  <div class="wrap trust-grid">
+    <div class="trust-copy">
+      <h2 id="tr-h" data-reveal>Текст Библии неизменен. Инструменты работают вокруг него</h2>
+      <ul class="pts" role="list">
+        <li>{{ICON:lock}}<div><h3>Текст нельзя изменить</h3><p>Его невозможно отредактировать или вставить что-то между строк. Это защищено технически.</p></div></li>
+        <li>{{ICON:app-window}}<div><h3>Материалы&nbsp;— в&nbsp;отдельных окнах</h3><p>Карточки, карты и&nbsp;пояснения открываются рядом с&nbsp;текстом, а&nbsp;не&nbsp;внутри него.</p></div></li>
+        <li>{{ICON:badge-check}}<div><h3>Каталог с&nbsp;проверкой</h3><p>В&nbsp;общий каталог попадают лишь проверенные разработки, а&nbsp;новинки выносятся в&nbsp;отдельный раздел.</p></div></li>
+      </ul>
+    </div>
+    <figure class="trust-fig" data-reveal>
+      <div class="dv"><div class="dv-scr"><div class="tr-img" role="img" aria-label="Экран прототипа: текст Ин 4 без изменений; подчёркнутые слова и значки на полях открывают отдельные окна"></div></div><i class="dv-isl" aria-hidden="true"></i></div>
+    </figure>
+  </div>
+</section>
+
+<!-- 8 · Для кого -->
+<section class="aud" id="audience" aria-labelledby="aud-h">
+  <div class="wrap">
+    <h2 id="aud-h" data-reveal>Кому это нужно</h2>
+    <ul class="aud-list" role="list">
+      <li class="aud-row"><h3>Читателям</h3><p>Изучать Писание самостоятельно: карты, персонажи, иллюстрации и&nbsp;путеводители&nbsp;— рядом с&nbsp;текстом.</p><a class="tl" href="{{PROTO}}" target="_blank" rel="noopener">Открыть прототип</a></li>
+      <li class="aud-row"><h3>Церквям, издательствам и&nbsp;школам</h3><p>Добавляйте свои форматы в&nbsp;суперприложение или стройте вместе с&nbsp;нами.</p><a class="tl" href="#final" data-todo="partner-contact">Стать партнёром</a></li>
+      <li class="aud-row"><h3>Авторам и&nbsp;разработчикам</h3><p>Публикуйте инструменты в&nbsp;открытой Мастерской, чтобы их нашли читатели.</p><a class="tl" href="#workshop">Как устроена Мастерская</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 9 · Вопросы -->
+<section class="faq" id="faq" aria-labelledby="faq-h">
+  <div class="wrap faq-in">
+    <h2 id="faq-h" data-reveal>Вопросы</h2>
+    <div class="faq-list">
+      <details><summary>Можно ли изменить текст Библии?</summary><p>Нет. Текст защищён технически: его невозможно изменить или вставить что-то между строк. Дополнительные материалы открываются только в&nbsp;отдельных окнах.</p></details>
+      <details><summary>Кто может опубликовать свой инструмент?</summary><p>Авторы и&nbsp;разработчики публикуют инструменты в&nbsp;открытой Мастерской. В&nbsp;общий каталог попадают лишь проверенные разработки, а&nbsp;новинки выносятся в&nbsp;отдельный раздел.</p></details>
+      <details><summary>Какие инструменты уже есть?</summary><p>В&nbsp;прототипе пять: карта, персонажи, путеводитель, иллюстрации и&nbsp;игры.</p></details>
+      <details><summary>Где попробовать?</summary><p>Прототип открыт для всех: <a class="tl" href="{{PROTO}}" target="_blank" rel="noopener">открыть прототип</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · Финал -->
+<section class="final" id="final" aria-labelledby="fin-h">
+  <div class="wrap final-in env">
+    <span class="spine" aria-hidden="true"></span>
+    <div class="final-copy">
+      <h2 id="fin-h" data-reveal>Откройте Евангелие от&nbsp;Иоанна, главу&nbsp;4, в&nbsp;прототипе</h2>
+      <p class="lead" data-reveal>Текст главы, карта Самарии, путеводитель, персонажи и&nbsp;иллюстрации&nbsp;— в&nbsp;одном месте.</p>
+      <div class="actions">
+        <a class="b b-main" id="final-cta" href="{{PROTO}}" target="_blank" rel="noopener">Открыть прототип <svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        <a class="b b-ghost" href="#final" data-todo="partner-contact" id="partner-btn">Стать партнёром</a>
+      </div>
+      <p class="todo-note" id="partner-note" role="status" hidden>Контакт для партнёров скоро появится здесь.</p>
+    </div>
+    <figure class="final-fig" data-reveal>
+      <div class="dv"><div class="dv-scr"><div class="fin-img" role="img" aria-label="Главный экран прототипа: Евангелие от Иоанна, глава 4, и подключённые форматы — карта, персонажи, путеводитель, иллюстрации, игры"></div></div><i class="dv-isl" aria-hidden="true"></i></div>
+    </figure>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <img src="assets/brand/logo.webp" alt="Bible Super App" width="120" height="32" loading="lazy">
+    <nav aria-label="Разделы в подвале"><a href="#problem">Зачем</a><a href="#mission">Миссия</a><a href="#how">Как это работает</a><a href="#formats">Инструменты</a><a href="#workshop">Мастерская</a><a href="#faq">Вопросы</a></nav>
+    <a class="tl" href="{{PROTO}}" target="_blank" rel="noopener">Прототип</a>
+    <p class="foot-c">Bible Super App · 2026</p>
+  </div>
+</footer>
+
+<svg class="guide" id="guide" aria-hidden="true"></svg>
+{{PHONE_TEMPLATE}}
+<script>
+{{SITE_JS}}
+window.BSA_INIT = window.BSA_INIT || {};
+BSA_INIT.mission = function () {
+{{MISSION_JS}}
+};
+BSA_INIT.carousel = function () {
+{{HC_JS}}
+};
+BSA_START();
+</script>
+</body>
+</html>
