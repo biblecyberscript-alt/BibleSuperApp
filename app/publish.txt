@@ -364,8 +364,14 @@ assets/map/flat/place-samaria.webp
 core/app-v3.css
 core/app-v3.js
 core/sdk.js
+core/sources.js
 data/characters-v2.js
 data/desc-sources-v1.js
+data/scripture-gospels.js
+data/scripture-history.js
+data/scripture-law.js
+data/scripture-letters.js
+data/scripture-prophets.js
 data/entities-v3.js
 data/john-v1.js
 data/meeting-v1.js

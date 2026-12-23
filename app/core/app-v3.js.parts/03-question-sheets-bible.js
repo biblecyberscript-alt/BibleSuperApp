@@ -16,17 +16,10 @@
     var y = scr.offsetTop + row.offsetTop + row.offsetHeight;
     var m = ask.g.mark, a = m.answer || {}, h = '';
     if (ask.stage === 'q') h = '<span class="lbl">ВОПРОС · ' + ref(ask.vid).toUpperCase() + '</span><span class="q">' + esc(m.question) + '</span><div class="row"><button class="btn dark sm" data-act="askgo">Узнать</button><button class="later" data-act="askclose">Позже</button></div>';
-    else if (ask.stage === 'a' || ask.stage === 's') {
+    else if (ask.stage === 'a') {
       h = '<span class="lbl">ОТВЕТ · ' + ref(ask.vid).toUpperCase() + '</span><h3>' + esc(a.title) + '</h3>' + (a.body || []).map(function (p) { return '<p>' + lr(esc(p)) + '</p>'; }).join('');
-      var src = a.sources || [];
-      if (src.length) h += '<button class="divider" data-act="srctoggle" aria-expanded="' + (ask.stage === 's') + '">Источники' + (ask.stage === 's' ? '' : ' · ' + src.length) + I(ask.stage === 's' ? 'up' : 'down', 16, 'currentColor', 2.2) + '</button>';
-      if (ask.stage === 's') h += src.map(function (s, i) { return '<button class="src" data-act="src" data-id="' + i + '">' + I(s.external ? 'doc' : 'book', 20, '#19252A') + '<span class="t"><b>' + esc(s.ref) + '</b><span>' + esc(s.title) + '</span></span>' + I('right', 16, '#3A4448', 2) + '</button>'; }).join('');
+      h += srcChips((a.sources || []).length ? a.sources : [ref(ask.vid)]);
       h += '<div class="row"><button class="btn dark sm" data-act="askdone">Понятно</button></div>';
-    } else if (ask.stage === 'x') {
-      var s = (a.sources || [])[ask.src] || {};
-      h = '<div class="top"><button data-act="srcback">' + I('left', 18, 'currentColor', 2) + 'К ответу</button><button class="x" data-act="askdone" aria-label="Закрыть">' + I('close', 16, 'currentColor', 2.2) + '</button></div><span class="lbl">ИСТОЧНИК' + (s.external ? '' : ' · СИНОДАЛЬНЫЙ ПЕРЕВОД') + '</span><h3>' + esc(s.ref) + '</h3>';
-      if (s.john) h += '<p><sup>' + vOf(s.john) + '</sup>' + esc(VERSE[s.john].t) + '</p><button class="btn dark sm" data-act="srcgo" data-id="' + s.john + '">Открыть ' + esc(ref(s.john)) + I('arrow', 16, 'currentColor', 2.2) + '</button>';
-      else h += (s.text || []).map(function (t) { return '<p>' + (t[0] ? '<sup>' + esc(t[0]) + '</sup>' : '') + esc(t[1]) + '</p>'; }).join('') + (s.external ? '' : '<p style="font-size:13px;color:#4F6673">Книга появится в приложении вместе со всей Библией.</p>');
     }
     var top = y + 46;
     sc.insertAdjacentHTML('beforeend', '<span class="stem" style="right:30px;top:' + (y - 2) + 'px;height:16px"></span><div class="qwin" role="dialog" aria-label="Вопрос к стиху" style="top:' + top + 'px">' + h + '</div><span class="owl" style="right:1px;top:' + (top - 30) + 'px">' + OWL(40) + '</span>');
@@ -75,7 +68,7 @@
   }
   // Тянуть шторку вниз: идёт за пальцем 1:1, вверх — с сопротивлением; закрывает расстояние или быстрый взмах.
   // Прокрутка содержимого жест не начинает: тянется только за верх шторки или когда всё внутри прокручено до начала.
-  function dragSheet(sh, sc) {
+  function dragSheet(sh, sc, shut) {
     var g = null;
     function scrolled(el) { for (; el && el !== sh; el = el.parentNode) if (el.scrollTop > 0) return true; return false; }
     function start(x, y, t, time) {
@@ -105,7 +98,7 @@
       if (close) sh.classList.add('fling');
       sh.style.transform = ''; sc.style.opacity = '';
       swallowClick();  // отпускание после свайпа не должно нажать то, что под пальцем
-      if (close) closeSheet();
+      if (close) (shut || closeSheet)();
     }
     sh.addEventListener('touchstart', function (e) { if (e.touches.length === 1) start(e.touches[0].clientX, e.touches[0].clientY, e.target, e.timeStamp); else end(e.timeStamp, true); }, { passive: true });
     sh.addEventListener('touchmove', function (e) { move(e.touches[0].clientX, e.touches[0].clientY, e.timeStamp, e); }, { passive: false });

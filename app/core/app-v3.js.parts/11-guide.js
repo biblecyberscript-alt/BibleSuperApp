@@ -135,7 +135,7 @@
     var s = gStop(chOf(vid), m.id), dir = s && factDir(s), at = esc(ref((s && s.origin) || vid));
     var h = (dir ? factPattern(dir, 'gpat') + '<span class="gdir"><i>' + factIcon(dir, 20, 'currentColor') + '</i><span><b>' + FDIR[dir].name + '</b>' + at + '</span></span>' : '<span class="glab">Факт · ' + at + '</span>') +
       '<b class="gft">' + esc(m.title) + '</b>' + (m.body || []).map(function (p) { return '<p class="gfb">' + lr(esc(p)) + '</p>'; }).join('') + (s && GCERT[s.certainty] ? '<p class="gcert">' + GCERT[s.certainty] + '</p>' : '');
-    if ((m.sources || []).length) h += '<details class="gsrc" ontoggle="if(this.open)this.scrollIntoView(false)"><summary>Источники · ' + m.sources.length + '</summary>' + m.sources.map(function (s) { return '<div><b>' + esc(s.ref) + '</b>' + (s.title ? ' · ' + esc(s.title) : '') + (s.text ? s.text.map(function (x) { return '<p><sup>' + esc(x[0]) + '</sup>' + esc(x[1]) + '</p>'; }).join('') : '') + '</div>'; }).join('') + '</details>';
+    h += srcChips((m.sources || []).length ? m.sources : [ref((s && s.origin) || vid)]);
     if (m.event) h += '<button class="gev" data-act="g" data-g="chron"><i></i>К событию «' + esc(m.event.title) + '» в хронике</button>';
     return h + '<button class="gcx" data-act="g" data-g="close" aria-label="Закрыть">×</button><button class="sr" data-act="g" data-g="close">Закрыть</button>';
   }
@@ -344,10 +344,9 @@
     var d = factDir(s) || 'word', v = s.verseId, at = gref(v), head = '<div class="gfn-p" style="--d:' + FDIR[d].color + '">';
     if (!s.open) return head + '<p class="gfn-x">Эта находка ждёт в тексте, у стиха ' + at + '. Её открывает значок на поле.</p><button class="gfn-go" data-act="g" data-g="goto" data-id="' + esc(s.id) + '" data-v="' + v + '">Открыть у стиха ' + at + I('arrow', 16, 'currentColor', 2.4) + '</button></div>';
     var m = gMarkBy(s.id, v), body = (m && m.body) || [s.short];
-    var src = (s.sources || []).filter(function (x) { return x.ref || x.title; }).map(function (x) { return '<li>' + esc(x.ref || '') + (x.title && x.title !== x.ref ? '<span>' + esc(x.title) + '</span>' : '') + '</li>'; }).join('');
     return head + '<h4>' + esc(s.title) + '</h4>' + body.map(function (t) { return '<p>' + lr(esc(t)) + '</p>'; }).join('') +
       (GCERT[s.certainty] ? '<p class="gfn-cert">' + GCERT[s.certainty] + '</p>' : '') +
-      (src ? '<div class="gfn-src"><span>Источники</span><ul>' + src + '</ul></div>' : '') +
+      srcChips((s.sources || []).length ? s.sources : [ref(s.origin || v)]) +
       '<button class="gfn-go" data-act="goverse" data-id="' + (s.origin || v) + '">' + esc(ref(s.origin || v)) + I('arrow', 16, 'currentColor', 2.4) + '</button></div>';
   }
   function gFindBlock(n) {
@@ -465,7 +464,7 @@
     var f = null; for (var c = 1; c <= LAST && !f; c++) gMarks(c).forEach(function (g) { if (!f && g.mark.id === fid) f = g; });
     if (!f) { var ch = gpage({ page: 'chronicle' }); (ch && ch.chapters || []).forEach(function (x) { x.events.forEach(function (e) { (e.facts || []).forEach(function (y) { if (y.factId === fid) f = { verseId: y.ref, mark: { title: y.title, body: [y.short] } }; }); }); }); }
     if (!f) return;
-    openSheet('<div class="pad"><span class="mono">Факт · ' + esc(ref(f.verseId)) + '</span><h2 style="font-size:22px">' + esc(f.mark.title) + '</h2>' + (f.mark.body || []).map(function (p) { return '<p class="desc">' + esc(p) + '</p>'; }).join('') + (srcRefs(f.mark.sources) ? '<p class="meta">Источники: ' + esc(srcRefs(f.mark.sources)) + '</p>' : '') + '<button class="btn w" data-act="goverse" data-id="' + f.verseId + '">Читать ' + esc(ref(f.verseId)) + '</button></div>', { label: f.mark.title });
+    openSheet('<div class="pad"><span class="mono">Факт · ' + esc(ref(f.verseId)) + '</span><h2 style="font-size:22px">' + esc(f.mark.title) + '</h2>' + (f.mark.body || []).map(function (p) { return '<p class="desc">' + lr(esc(p)) + '</p>'; }).join('') + srcChips((f.mark.sources || []).length ? f.mark.sources : [ref(f.verseId)]) + '<button class="btn w" data-act="goverse" data-id="' + f.verseId + '">Читать ' + esc(ref(f.verseId)) + '</button></div>', { label: f.mark.title });
   }
 
   /* --- Вход (Q6/Q7) и финал «Оглянуться на книгу»: «выбор картами» --- */

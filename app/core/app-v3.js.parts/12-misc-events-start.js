@@ -58,7 +58,7 @@
   app.addEventListener('input', function (e) { if (e.target.id === 'sq') { sq = e.target.value; var pos = e.target.selectionStart; render(); var i = document.getElementById('sq'); if (i) { i.focus(); i.setSelectionRange(pos, pos); } } });
   document.addEventListener('click', function (e) {
     if (press === 'fired') { press = null; e.preventDefault(); return; }
-    if (gOpenNow && !e.target.closest('.gcl') && !e.target.closest('.gm.g')) { gCloseCloud(); if (!e.target.closest('[data-act]')) return; }
+    if (gOpenNow && !e.target.closest('.gcl,.srcl') && !e.target.closest('.gm.g')) { gCloseCloud(); if (!e.target.closest('[data-act]')) return; }
     var t = e.target.closest('[data-act]'); if (!t) { if (!ui.vHint && e.target.closest('.scr .v')) { ui.vHint = true; saveUi(); toast('Удерживайте стих — копировать или поделиться'); } return; }
     var a = t.dataset.act, id = t.dataset.id;
     if (t.tagName === 'A') e.preventDefault();
@@ -94,10 +94,6 @@
       case 'askgo': if (ask) { if (!ask.was) BSA.discoveries.report({ formatId: 'bsa.research', kind: 'fact', id: ask.fid }); ask.stage = 'a'; drawAsk(); } break;
       case 'askclose': closeAsk(true); break;
       case 'askdone': askDone(); break;
-      case 'srctoggle': if (ask) { ask.stage = ask.stage === 's' ? 'a' : 's'; drawAsk(); } break;
-      case 'src': if (ask) { ask.stage = 'x'; ask.src = +id; drawAsk(); } break;
-      case 'srcback': if (ask) { ask.stage = 's'; drawAsk(); } break;
-      case 'srcgo': askDone(); goRead(chOf(id), id, 1); break;
       case 'sclose': closeSheet(); break;
       case 'goverse': remQ(); closeSheet(true); goRead(chOf(id), id, 1); break;
       case 'mplace': openPlace(mapId(id)); break;   // объект карты из списка «Внутри области»
@@ -121,7 +117,10 @@
       case 'vadd': var x = VITRINE.filter(function (v) { return v.id === id; })[0]; if (x.fid) { setFormat(x.fid, true); render(); } else toast('В полной версии: форматы от сообщества.'); break;
       case 'showmode': ui.show = !ui.show; saveUi(); render(); break;
       case 'toast': toast(t.dataset.msg); break;
-      case 'sref': var sc0 = +t.dataset.c, sv0 = +t.dataset.v; if (t.dataset.b === 'Ин' && sc0 >= 1 && sc0 <= LAST) { var sid = 'JHN.' + sc0 + '.' + sv0; closeSheet(true); goRead(sc0, sv0 > 1 && VERSE[sid] ? sid : null, 1); } else toast('Эта книга появится с выходом приложения'); break;
+      case 'srcx': openSrc(t.dataset.s); break;
+      case 'srcclose': closeSrc(); break;
+      case 'srcfull': srcSh.draw(true); break;
+      case 'srcread': var sid = 'JHN.' + t.dataset.c + '.' + t.dataset.v; goRead(+t.dataset.c, +t.dataset.v > 1 && VERSE[sid] ? sid : null, 1); break;
       case 'layers': openLayers(); break;
       case 'meet': openMeeting(+t.dataset.ch || 0); break;
       case 'mnav': openMeeting(+t.dataset.ch); break;
@@ -209,7 +208,7 @@
       el.scrollLeft += d; e.preventDefault();
     }, { passive: false });
   })();
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (viewer) closeViewer(); else if (ask) closeAsk(true); else closeSheet(); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (srcOn()) closeSrc(); else if (viewer) closeViewer(); else if (ask) closeAsk(true); else closeSheet(); } });
 
   // Первый запуск: все официальные форматы, кроме игры, включены
   try { if (!localStorage.getItem(UI_KEY)) { BSA.demo.enableAll(); } } catch (e) {}

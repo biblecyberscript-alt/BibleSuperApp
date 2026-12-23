@@ -18,6 +18,7 @@
 |---|---|---|---|
 | Читалка: обложка, текст, закладки, «дверь» главы | `02-cover-reader.js` | `00-base…`, `07-core-v2-brief.css` | `briefs/design-brief.md`, `briefs/ux-brief.md`; холст ядра v2: https://claude.ai/artifact/8wtz7gCC3cwJAb1EoNwwbr |
 | Вопрос «?», шторки, лист стиха, библиотека Библии, «Аа» | `03-question-sheets-bible.js` | `00-base…` | `briefs/ux-brief.md` |
+| Источники под фактами, шторка с текстом стиха или ссылкой | `03-sources.js`, `core/sources.js` | `05-guide.css` | `docs/STATE.md` |
 | Главная: карусель, лаунчер форматов, стили, лента, «Слои», материал к встрече, полноэкранная иллюстрация | `04-home.js` (полноэкранная иллюстрация — `04-viewer.js`) | `01-home-workshop-pages.css`, `07-core-v2-brief.css` | `briefs/home-brief.md`; холст https://claude.ai/artifact/SpiWsXvDM4RrECvQQZmHkW |
 | Мастерская, каталог, введение (два экрана) | `05-workshop-onboarding.js` | `01-home…`, `07-core-v2…` | `briefs/requirements.md`, `feedback/` |
 | Профиль, страницы форматов, витрина, карта-страница, древо | `07-profile-pages.js` | `01-home…` | `briefs/ux-brief.md` |
@@ -51,6 +52,7 @@
 | `place-facts-v1.js` | факты о 131 объекте карты вне Ин |
 | `places-inner-v1.js`, `portrait-frames-v1.js`, `speakers-v1.js` | места внутри городов, кадрирование портретов, кто говорит |
 | `desc-sources-v1.js` | источники описаний 107 сущностей |
+| `scripture-*.js` | главы Библии, на которые ссылаются источники (собирает `work/build_scripture.mjs`) |
 | `meeting-v1.js` | «Материал к встрече» по главам |
 
 Правило против кэша: при изменении данных — новое имя `-vN.js` и правка `index.html`.

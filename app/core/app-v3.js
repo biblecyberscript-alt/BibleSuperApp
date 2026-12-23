@@ -35,11 +35,9 @@
   // chOf() объявлена в 08-person-card.js (здесь был дубль, который всё равно перекрывался)
   function srcNote(id) {
     var r = window.BSA_DESC_SRC && window.BSA_DESC_SRC[id]; if (!r) return '';
-    var parts = [].concat(r.refs || [], r.hist || []).filter(Boolean);
-    return (parts.length ? '<p class="plnote">Источники: ' + lr(esc(parts.join('; '))) + '</p>' : '') + (r.note ? '<p class="plnote">' + lr(esc(r.note)) + '</p>' : '');
+    return srcChips([].concat(r.refs || [], r.hist || []).filter(Boolean)) + (r.note ? '<p class="plnote">' + lr(esc(r.note)) + '</p>' : '');
   }
   function firstLine(e, id) { return (e && e.firstRef ? '<p class="meta" style="margin:6px 4px 0">Первое упоминание · ' + esc(ref(e.firstRef)) + '</p>' : '') + (id ? srcNote(id) : ''); }
-  function srcRefs(a) { return (a || []).map(function (x) { return x.ref; }).join('; '); }
   var PLNOTE = '<p class="plnote">Описание — справочная сводка редакции BSA, требует проверки</p>';
   function vOf(id) { return +String(id).split('.')[2]; }
   function ref(id) { var p = String(id).split('.'); return 'Ин ' + p[1] + (p[2] ? ':' + p[2] : ''); }
@@ -49,14 +47,14 @@
   function chMeta(n) { var v = CH[n].verses.length, min = Math.max(1, Math.round(words(n) / 150)); return v + ' ' + plural(v, 'стих', 'стиха', 'стихов') + ' · ' + min + ' мин'; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   /* Ссылки на Писание в готовом HTML: «Ин 4:46–54», «Мф 8:5–13», «Ис 53», «(5:8)» → кликабельные (act sref) */
-  var BK = 'Быт|Исх|Лев|Чис|Втор|Нав|Суд|Руф|[1-4] ?Цар|[12] ?Пар|Ездр|Неем|Есф|Иов|Пс|Притч|Еккл|Песн|Ис|Иер|Плач|Иез|Дан|Ос|Иоил|Ам|Авд|Ион|Мих|Наум|Авв|Соф|Агг|Зах|Мал|Мф|Мк|Лк|Ин|Деян|Иак|[12] ?Пет|[1-3] ?Ин|Иуд|Рим|[12] ?Кор|Гал|Еф|Фил|Кол|[12] ?Фес|[12] ?Тим|Тит|Флм|Евр|Откр';
+  var BK = 'Быт|Исх|Лев|Числ?|Втор|Нав|Суд|Руф|[1-4] ?Цар(?:ств)?|[12] ?Пар|Ездр?|Неем|Есф|Иов|Пс|Притч|Еккл|Песн|Ис|Иер|Плач|Иез|Дан|Ос|Иоил|Ам|Авд|Ион|Мих|Наум|Авв|Соф|Агг|Зах|Мал|Мф|Мк|Лк|Ин|Деян|Иак|[12] ?Пет|[1-3] ?Ин|Иуд|Рим|[12] ?Кор|Гал|Еф|Флп|Фил|Кол|[12] ?Фес|[12] ?Тим|Тит|Флм|Евр|Откр|[1-3] ?Макк?|Тов|Сир';
   var REFRE = new RegExp('(?<![\\wА-Яа-яЁё])(?:((?:' + BK + ')\\.?)\\s(\\d+)(?::(\\d+)(?:[–-]\\d+)?)?|\\((\\d+):(\\d+)(?:[–-]\\d+)?\\))', 'g');
   function lr(html) {
     var skip = 0;
     return String(html).split(/(<[^>]+>)/).map(function (s, i) {
       if (i % 2) { if (/^<(button|a)[\s>]/i.test(s)) skip++; else if (/^<\/(button|a)>/i.test(s)) skip = Math.max(0, skip - 1); return s; }
       if (skip) return s;
-      return s.replace(REFRE, function (m, bk, c, v, c2, v2) { return '<a href="#" class="sref" data-act="sref" data-b="' + (bk ? bk.replace(/[\s.]/g, '') : 'Ин') + '" data-c="' + (c || c2) + '" data-v="' + (v || v2 || 1) + '">' + m + '</a>'; });
+      return s.replace(REFRE, function (m, bk, c, v, c2, v2) { return '<a href="#" class="sref" data-act="srcx" data-s="' + (bk ? m : 'Ин ' + m.slice(1, -1)) + '">' + m + '</a>'; });
     }).join('');
   }
   function initials(n) { return String(n).split(/[\s,]+/).filter(Boolean).slice(0, 1).map(function (w) { return w.slice(0, 2); }).join(''); }
@@ -774,7 +772,7 @@
   function hSync() { clearTimeout(hT); hT = setTimeout(hDo, 40); }
   function hDo() {
     if (hBusy) return;
-    var want = ui.stack.length + (sheetOn ? 1 : 0) + (tabBack ? 1 : 0) + (jumpBack ? 1 : 0) + (viewer && !viewer.closing ? 1 : 0);
+    var want = ui.stack.length + (sheetOn ? 1 : 0) + (tabBack ? 1 : 0) + (jumpBack ? 1 : 0) + (viewer && !viewer.closing ? 1 : 0) + (srcOn() ? 1 : 0);
     try {
       if (want > hN) { while (hN < want) history.pushState({ bsa: ++hN }, ''); }
       else if (want < hN) { var k = hN - want; hN = want; history.go(-k); }
@@ -788,6 +786,7 @@
     try {
       var vw = viewer && !viewer.closing ? 1 : 0;
       var want = ui.stack.length + (sheetOn ? 1 : 0) + (tabBack ? 1 : 0) + (jumpBack ? 1 : 0) + vw, jb = null, re = null;
+      if (srcOn()) { closeSrc(); if (want <= to) return; }  // «Назад» из источника возвращает к факту
       if (vw && want > to) { closeViewer(); if (--want <= to) return; }  // «Назад» из открытой иллюстрации — без перерисовки
       for (; want > to; want--) {
         re = null;
@@ -842,7 +841,7 @@
     sc.scrollTo({ top: el.offsetTop + document.getElementById('scr').offsetTop - 130, behavior: smooth ? 'smooth' : 'auto' });
     el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
   }
-  function goRead(n, vid, ref) { closeSheet(true); closeAsk(true); var rs0 = document.getElementById('rscroll'); ui.stack = []; if (ui.tab !== 'bible') tabBack = ui.tab; else if (ref && ref !== 2 && !jumpBack) jumpBack = { ch: ui.ch, y: rs0 ? rs0.scrollTop : scrollMem['bible:' + ui.ch + ':text'] || 0 }; ui.tab = 'bible'; ui.ch = Math.max(1, Math.min(LAST, n)); ui.chTab = 'text'; ui.noAnc = true; delete scrollMem['bible:' + ui.ch + ':text']; delete ancMem['bible:' + ui.ch + ':text']; if (!vid && (!ref || ref === 2) && ui.pos[ui.ch] > 1) vid = 'JHN.' + ui.ch + '.' + ui.pos[ui.ch]; if (ref) engageLater(ui.ch, vid); else { clearTimeout(engT); ui.eng = ui.ch; ui.refNav = false; ui.bm = { ch: ui.ch, v: vid ? vOf(vid) : 1 }; } saveUi(); render(); if (vid) setTimeout(function () { scrollToVerse(vid); }, 30); }
+  function goRead(n, vid, ref) { closeSrc(true); closeSheet(true); closeAsk(true); var rs0 = document.getElementById('rscroll'); ui.stack = []; if (ui.tab !== 'bible') tabBack = ui.tab; else if (ref && ref !== 2 && !jumpBack) jumpBack = { ch: ui.ch, y: rs0 ? rs0.scrollTop : scrollMem['bible:' + ui.ch + ':text'] || 0 }; ui.tab = 'bible'; ui.ch = Math.max(1, Math.min(LAST, n)); ui.chTab = 'text'; ui.noAnc = true; delete scrollMem['bible:' + ui.ch + ':text']; delete ancMem['bible:' + ui.ch + ':text']; if (!vid && (!ref || ref === 2) && ui.pos[ui.ch] > 1) vid = 'JHN.' + ui.ch + '.' + ui.pos[ui.ch]; if (ref) engageLater(ui.ch, vid); else { clearTimeout(engT); ui.eng = ui.ch; ui.refNav = false; ui.bm = { ch: ui.ch, v: vid ? vOf(vid) : 1 }; } saveUi(); render(); if (vid) setTimeout(function () { scrollToVerse(vid); }, 30); }
 
   /* «Дверь»: картинка следующей главы без склейки становится её обложкой, страница встаёт на самый верх */
   var doorBusy = false;
@@ -875,6 +874,104 @@
     var done = function () { if (!doorBusy) return; doorBusy = false; ghost.remove(); scr.style.zIndex = ''; };
     fly.onfinish = done; setTimeout(done, 900);
   }
+  /* ---------- Источники: кнопки под фактом и шторка с текстом ----------
+     Библия → текст стиха и переход к нему; сторонний источник → знак «!» и ссылка наружу. Разбор и адреса — core/sources.js. */
+  var SRCS = window.BSA_SOURCES, srcTxt = {}, srcSh = null, srcFrom = null;
+  function srcOn() { return !!(srcSh && srcSh.isConnected && !srcSh.closing); }
+  // list: строки или { ref, title, text }; повторы убираем, Библия идёт первой
+  function srcChips(list, opt) {
+    var seen = {}, bib = [], ext = []; opt = opt || {};
+    (list || []).forEach(function (s) {
+      var r = typeof s === 'string' ? s : s && (s.ref || s.title); if (!r) return;
+      if (/^JHN\./.test(r)) r = rangeRef(r.replace(/^(JHN\.\d+)$/, '$1.')).replace(/^JHN\.(\d+)\.?$/, 'Ин $1');
+      if (seen[r]) return; seen[r] = 1;
+      if (s.title || s.text) srcTxt[r] = s;
+      (SRCS.parse(r) ? bib : ext).push(r);
+    });
+    if (!bib.length && !ext.length) return '';
+    return '<div class="srcs' + (opt.cls ? ' ' + opt.cls : '') + '"><span class="srcs-h">' + (bib.length + ext.length > 1 ? 'Источники' : 'Источник') + '</span>' +
+      bib.map(function (r) { return '<button class="srcb" data-act="srcx" data-s="' + esc(r) + '" aria-label="' + esc(r) + ', открыть текст">' + I('book', 15, 'currentColor', 2) + '<span>' + esc(r) + '</span></button>'; }).join('') +
+      ext.map(function (r) { return '<button class="srcb x" data-act="srcx" data-s="' + esc(r) + '" aria-label="Сторонний источник: ' + esc(r) + '"><i class="srcw" aria-hidden="true">!</i><span>' + esc(r) + '</span></button>'; }).join('') + '</div>';
+  }
+  function srcChapter(p, c) {  // { номер: текст } или null, если глава ещё не загружена
+    if (p.book === 'Ин') { var o = {}; if (!CH[c]) return null; CH[c].verses.forEach(function (v) { o[vOf(v.id)] = v.t; }); return o; }
+    return (window.BSA_SCR || {})[p.book + ' ' + c] || null;
+  }
+  var srcLoads = {};
+  function srcLoad(part, cb) {
+    var L = srcLoads[part];
+    if (L && L.done) return cb();
+    if (L) return L.cbs.push(cb);
+    L = srcLoads[part] = { cbs: [cb] };
+    var s = document.createElement('script'); s.src = 'data/scripture-' + part + '.js';
+    s.onload = function () { L.done = true; L.cbs.forEach(function (f) { f(); }); };
+    s.onerror = function () { delete srcLoads[part]; s.remove(); L.cbs.forEach(function (f) { f(); }); };
+    document.head.appendChild(s);
+  }
+  function srcHit(q, c, v) { return !q.v ? false : q.c2 ? (c === q.c ? v >= q.v : c === q.c2 ? v <= q.to : c > q.c && c < q.c2) : c === q.c && v >= q.v && v <= q.to; }
+  function srcVerses(p, full) {
+    var h = '', chs = [];
+    p.parts.forEach(function (q) { for (var c = q.c; c <= (q.c2 || q.c); c++) if (chs.indexOf(c) < 0) chs.push(c); });
+    chs.forEach(function (c) {
+      var t = srcChapter(p, c); if (!t) return;
+      var ns = Object.keys(t).map(Number).sort(function (a, b) { return a - b; }), last = 0;
+      var hit = function (n) { return p.parts.some(function (q) { return srcHit(q, c, n); }); }, any = ns.some(hit);
+      var list = full ? ns : any ? ns.filter(hit) : ns.slice(0, 4);
+      if (!list.length) return;
+      if (full || chs.length > 1) h += '<span class="srct-c">Глава ' + c + '</span>';
+      h += list.map(function (n) { var gap = !full && last && n > last + 1 ? '<i class="srct-g" aria-hidden="true">…</i>' : ''; last = n; return gap + '<p' + (full && hit(n) ? ' class="on"' : '') + '><sup>' + n + '</sup>' + esc(t[n]) + '</p>'; }).join('');
+      if (!full && !any && ns.length > 4) h += '<i class="srct-g" aria-hidden="true">…</i>';
+    });
+    return h;
+  }
+  function srcBible(p, r, full) {
+    var john = p.book === 'Ин', s = srcTxt[r] || {}, tx = p.deut ? '' : srcVerses(p, full), first = p.parts[0];
+    if (!tx && s.text) tx = s.text.map(function (x) { return '<p>' + (x[0] ? '<sup>' + esc(x[0]) + '</sup>' : '') + esc(x[1]) + '</p>'; }).join('');
+    var h = '<span class="srck"><i>' + I('book', 15, 'currentColor', 2.2) + '</i>Библия' + (tx ? ' · Синодальный перевод' : '') + '</span><h2>' + esc(p.label) + '</h2><span class="meta">' + esc(p.name) + (s.title ? ' · ' + esc(s.title) : '') + '</span>';
+    h += tx ? '<div class="srct">' + tx + '</div>' : '<p class="srcn">' + (p.deut ? 'Эта книга есть не во всех изданиях Библии. Её текста в приложении пока нет.' : 'Текст не загрузился. Проверьте связь и откройте источник ещё раз.') + '</p>';
+    if (john) h += '<button class="btn w" data-act="srcread" data-c="' + first.c + '" data-v="' + (first.v || 1) + '">Перейти к ' + (first.v ? 'стиху' : 'главе') + I('arrow', 18, 'currentColor', 2.2) + '</button>';
+    else if (p.deut) h += srcOut(['https://www.google.com/search?q=' + encodeURIComponent(p.name + ' книга ' + p.label.replace(/^\D*\d?\D+/, '') + ' текст'), 'поиск в интернете'], false);
+    else if (tx && !full) h += '<button class="btn w" data-act="srcfull">Открыть всю главу' + I('arrow', 18, 'currentColor', 2.2) + '</button>';
+    return h;
+  }
+  function srcOut(u, open) { return '<a class="btn w srco" href="' + esc(u[0]) + '" target="_blank" rel="noopener noreferrer">' + (open ? 'Открыть источник' : 'Найти источник') + '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h10v10M18 6L6 18"/></svg></a><span class="srcu">' + esc(u[1].charAt(0).toUpperCase() + u[1].slice(1)) + '. Откроется в новой вкладке</span>'; }
+  function srcExt(r) {
+    var s = srcTxt[r] || {}, ls = SRCS.link(r);
+    return '<span class="srck x"><i class="srcw">!</i>' + (ls[0].bible ? 'Сторонний источник о тексте Библии' : 'Не из Библии · сторонний источник') + '</span>' + ls.map(function (l, i) {
+      return (i ? '<hr>' : '') + '<h2>' + esc(l.label) + '</h2><span class="meta">' + esc(l.about) + '</span>' + (!i && s.title ? '<p class="srcn">' + esc(s.title) + '</p>' : '') + srcOut([l.url, l.site], l.open);
+    }).join('');
+  }
+  function openSrc(r) {
+    var p = SRCS.parse(r), had = srcOn();
+    if (!had) { srcFrom = document.activeElement; if (srcSh) srcSh.remove(); }
+    function draw(full) {
+      if (srcSh.ref !== r) return;
+      var b = srcSh.querySelector('.srcbody'); b.innerHTML = '<div class="pad">' + (p ? srcBible(p, r, full) : srcExt(r)) + '</div>'; srcSh.full = !!full; b.scrollTop = 0;
+      if (full) { var on = b.querySelector('.on'); if (on && on.offsetTop > 260) b.scrollTop = on.offsetTop - 90; }
+    }
+    if (!had) {
+      srcSh = document.createElement('div'); srcSh.className = 'srcl';
+      srcSh.innerHTML = '<div class="scrim" data-act="srcclose" aria-hidden="true"></div><section class="sheet srcsheet" role="dialog" aria-modal="true" tabindex="-1"><span class="grab"></span><button class="sx" data-act="srcclose" aria-label="Закрыть источник">' + I('close', 18, 'currentColor', 2.2) + '</button><div class="body srcbody"></div></section>';
+      app.appendChild(srcSh);
+    }
+    var sh = srcSh.querySelector('.sheet'), sc = srcSh.querySelector('.scrim'); srcSh.ref = r; srcSh.draw = draw;
+    sh.setAttribute('aria-label', 'Источник: ' + r);
+    if (p && p.book !== 'Ин' && !p.deut && !srcChapter(p, p.parts[0].c)) { srcSh.querySelector('.srcbody').innerHTML = '<div class="pad"><h2>' + esc(p.label) + '</h2><span class="meta">' + esc(p.name) + '</span><div class="srcw8" role="status" aria-label="Загружаем текст"><i></i><i></i><i></i></div></div>'; srcLoad(p.part, function () { draw(); }); } else draw();
+    if (!had) {
+      dragSheet(sh, sc, closeSrc);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { sh.classList.add('in'); sc.classList.add('in'); }); });
+      sh.focus({ preventScroll: true }); hSync();
+    }
+  }
+  function closeSrc(instant) {
+    if (!srcOn()) return;
+    var l = srcSh, sh = l.querySelector('.sheet'), sc = l.querySelector('.scrim'); l.closing = true; hSync();
+    if (srcFrom && srcFrom.isConnected) srcFrom.focus({ preventScroll: true }); srcFrom = null;
+    if (instant === true) return l.remove();
+    sh.classList.remove('in'); sc.classList.remove('in'); sh.classList.add('out'); sc.classList.add('out');
+    setTimeout(function () { l.remove(); }, 260);
+  }
+
   /* ---------- Вопрос → ответ → источники → ачивка ---------- */
   var ask = null;
   function openAsk(fid, vid) {
@@ -893,17 +990,10 @@
     var y = scr.offsetTop + row.offsetTop + row.offsetHeight;
     var m = ask.g.mark, a = m.answer || {}, h = '';
     if (ask.stage === 'q') h = '<span class="lbl">ВОПРОС · ' + ref(ask.vid).toUpperCase() + '</span><span class="q">' + esc(m.question) + '</span><div class="row"><button class="btn dark sm" data-act="askgo">Узнать</button><button class="later" data-act="askclose">Позже</button></div>';
-    else if (ask.stage === 'a' || ask.stage === 's') {
+    else if (ask.stage === 'a') {
       h = '<span class="lbl">ОТВЕТ · ' + ref(ask.vid).toUpperCase() + '</span><h3>' + esc(a.title) + '</h3>' + (a.body || []).map(function (p) { return '<p>' + lr(esc(p)) + '</p>'; }).join('');
-      var src = a.sources || [];
-      if (src.length) h += '<button class="divider" data-act="srctoggle" aria-expanded="' + (ask.stage === 's') + '">Источники' + (ask.stage === 's' ? '' : ' · ' + src.length) + I(ask.stage === 's' ? 'up' : 'down', 16, 'currentColor', 2.2) + '</button>';
-      if (ask.stage === 's') h += src.map(function (s, i) { return '<button class="src" data-act="src" data-id="' + i + '">' + I(s.external ? 'doc' : 'book', 20, '#19252A') + '<span class="t"><b>' + esc(s.ref) + '</b><span>' + esc(s.title) + '</span></span>' + I('right', 16, '#3A4448', 2) + '</button>'; }).join('');
+      h += srcChips((a.sources || []).length ? a.sources : [ref(ask.vid)]);
       h += '<div class="row"><button class="btn dark sm" data-act="askdone">Понятно</button></div>';
-    } else if (ask.stage === 'x') {
-      var s = (a.sources || [])[ask.src] || {};
-      h = '<div class="top"><button data-act="srcback">' + I('left', 18, 'currentColor', 2) + 'К ответу</button><button class="x" data-act="askdone" aria-label="Закрыть">' + I('close', 16, 'currentColor', 2.2) + '</button></div><span class="lbl">ИСТОЧНИК' + (s.external ? '' : ' · СИНОДАЛЬНЫЙ ПЕРЕВОД') + '</span><h3>' + esc(s.ref) + '</h3>';
-      if (s.john) h += '<p><sup>' + vOf(s.john) + '</sup>' + esc(VERSE[s.john].t) + '</p><button class="btn dark sm" data-act="srcgo" data-id="' + s.john + '">Открыть ' + esc(ref(s.john)) + I('arrow', 16, 'currentColor', 2.2) + '</button>';
-      else h += (s.text || []).map(function (t) { return '<p>' + (t[0] ? '<sup>' + esc(t[0]) + '</sup>' : '') + esc(t[1]) + '</p>'; }).join('') + (s.external ? '' : '<p style="font-size:13px;color:#4F6673">Книга появится в приложении вместе со всей Библией.</p>');
     }
     var top = y + 46;
     sc.insertAdjacentHTML('beforeend', '<span class="stem" style="right:30px;top:' + (y - 2) + 'px;height:16px"></span><div class="qwin" role="dialog" aria-label="Вопрос к стиху" style="top:' + top + 'px">' + h + '</div><span class="owl" style="right:1px;top:' + (top - 30) + 'px">' + OWL(40) + '</span>');
@@ -952,7 +1042,7 @@
   }
   // Тянуть шторку вниз: идёт за пальцем 1:1, вверх — с сопротивлением; закрывает расстояние или быстрый взмах.
   // Прокрутка содержимого жест не начинает: тянется только за верх шторки или когда всё внутри прокручено до начала.
-  function dragSheet(sh, sc) {
+  function dragSheet(sh, sc, shut) {
     var g = null;
     function scrolled(el) { for (; el && el !== sh; el = el.parentNode) if (el.scrollTop > 0) return true; return false; }
     function start(x, y, t, time) {
@@ -982,7 +1072,7 @@
       if (close) sh.classList.add('fling');
       sh.style.transform = ''; sc.style.opacity = '';
       swallowClick();  // отпускание после свайпа не должно нажать то, что под пальцем
-      if (close) closeSheet();
+      if (close) (shut || closeSheet)();
     }
     sh.addEventListener('touchstart', function (e) { if (e.touches.length === 1) start(e.touches[0].clientX, e.touches[0].clientY, e.target, e.timeStamp); else end(e.timeStamp, true); }, { passive: true });
     sh.addEventListener('touchmove', function (e) { move(e.touches[0].clientX, e.touches[0].clientY, e.timeStamp, e); }, { passive: false });
@@ -2584,7 +2674,7 @@
     body += '<div class="lgrp">' + f.categories.filter(function (c) { return c.total; }).map(function (c) {
       var on = op === c.id;
       return '<button class="lg fcg" data-act="fcopen" data-id="' + c.id + '" aria-expanded="' + on + '"><b>' + esc(c.title || FCAT[c.id]) + '</b><span class="fbar"><span class="bar"><i style="width:' + Math.round(100 * c.open / c.total) + '%"></i></span></span><span class="n">' + c.open + '/' + c.total + '</span>' + I(on ? 'down' : 'right', 16, on ? 'currentColor' : 'var(--accent)', 2.2) + '</button>' +
-        (on ? '<div class="lopen facts">' + (c.items || []).map(function (x) { return '<div class="fact"><b>' + esc(x.title) + '</b><p>' + lr(esc(x.short)) + '</p><span class="mono">' + lr(esc(ref(x.ref)) + (srcRefs((x.sources || []).filter(function (q) { return q.ref !== ref(x.ref); })) ? ' · Источник: ' + esc(srcRefs((x.sources || []).filter(function (q) { return q.ref !== ref(x.ref); }))) : '')) + '</span></div>'; }).join('') +
+        (on ? '<div class="lopen facts">' + (c.items || []).map(function (x) { return '<div class="fact"><b>' + esc(x.title) + '</b><p>' + lr(esc(x.short)) + '</p>' + srcChips((x.sources || []).length ? x.sources : [ref(x.ref)]) + '</div>'; }).join('') +
           (c.locked || []).map(function (x) { return '<button class="fact lock" data-act="findday" data-id="' + esc(x.factId) + '" data-v="' + x.ref + '"><span class="q">' + OWL(30) + '</span><span class="t"><b>' + esc(x.question) + '</b><span class="mono">Ответ в тексте · ' + esc(ref(x.ref)) + '</span></span>' + I('right', 18, 'var(--accent)', 2) + '</button>'; }).join('') + '</div>' : '');
     }).join('') + '</div>';
     return shell(body);
@@ -3608,7 +3698,7 @@
     if (isM(id) && !one) {   // объект карты: что внутри (области, города) и что о нём в Библии
       var b = mBlock(id), mi = (b.inside || []).map(function (x) { return [mapId(x[0]), x[1]]; }), mOpen = mi.filter(function (x) { return isM(x[0]) || chOpen(plFirst(x[0])); }), mMore = mi.length - mOpen.length;
       if (mi.length) t.push('<div class="ptile wide plins">' + hd(I('pin', 14, 'var(--m-place)', 2.2), b.mtype === 'unit' ? 'Области и места' : b.mtype === 'place' ? 'Внутри города' : 'Внутри области', '') + '<span class="tags">' + mOpen.map(function (x) { return plOpenTag(x[0], x[1]); }).join('') + (mMore ? '<span class="tag more">ещё ' + mMore + '</span>' : '') + '</span></div>');
-      if (b.gospel || b.refs.length) t.push('<div class="ptile wide plbib">' + hd(I('book', 14, 'var(--lime)', 2.2), 'В Библии', '') + (b.gospel ? '<p class="plgos">' + esc(b.gospel) + '</p>' : '') + b.refs.map(function (r) { return '<span class="plref"><b>' + esc(r.r) + '</b>' + esc(r.t) + '</span>'; }).join('') + (b.refs.length ? '<span class="plleg">Синодальный перевод</span>' : '') + '</div>');
+      if (b.gospel || b.refs.length) t.push('<div class="ptile wide plbib">' + hd(I('book', 14, 'var(--lime)', 2.2), 'В Библии', '') + (b.gospel ? '<p class="plgos">' + esc(b.gospel) + '</p>' : '') + b.refs.map(function (r) { return '<button class="plref" data-act="srcx" data-s="' + esc(r.r) + '"><b>' + esc(r.r) + '</b>' + esc(r.t) + '</button>'; }).join('') + (b.refs.length ? '<span class="plleg">Синодальный перевод</span>' : '') + '</div>');
     }
     var insOpen = ins.filter(function (k) { return chOpen(plFirst(k)); }), insMore = ins.length - insOpen.length;
     if (ins.length && !one) t.push('<div class="ptile wide plins">' + hd(I('pin', 14, 'var(--m-place)', 2.2), placeBlock(id) && placeBlock(id).tagSet && placeBlock(id).tagSet.type === 'Город' ? 'Внутри города' : 'Внутри области', '') + '<span class="tags">' + insOpen.map(function (k) { return (ent(k).type === 'place' ? '<button class="tag" data-act="ent" data-id="' + esc(k) + '">' : '<span class="tag">') + esc(plName(k)) + (INNER_BY[k] && INNER_BY[k].certainty && INNER_BY[k].certainty !== 'точно' ? ' <i class="cert">?</i>' : '') + (ent(k).type === 'place' ? '</button>' : '</span>'); }).join('') + (insMore ? '<span class="tag more">ещё ' + insMore + '</span>' : '') + '</span></div>');
@@ -3655,7 +3745,7 @@
     if (!f) return shell(body + '<div class="empty">Фактов пока нет</div>');
     var col = (PCAT[f.cat] || ['Факт', '#8FA3AB'])[1];
     body += '<div class="plfact" id="plfact" style="--c:' + col + '">' + factPattern(f.cat, 'big') + '<div class="plfh"><span class="pi">' + (f.cat ? pcIco(f.cat, 20, col) : I('info', 18, col, 2)) + '</span><span><span class="glab" style="color:' + col + '">' + esc((PCAT[f.cat] || ['Факт'])[0]) + '</span><span class="plsr"><i class="' + (f.src === 'history' ? 'h' : 's') + '"></i>' + (f.src === 'history' ? 'Факт из истории' : 'Факт из Писания') + '</span></span></div>' +
-      '<b class="plft">' + esc(f.title) + '</b>' + (f.short ? '<p class="plfs">' + lr(esc(f.short)) + '</p>' : '') + (f.verseId ? '<button class="plfr" data-act="goverse" data-id="' + f.verseId + '"><i class="s"></i>' + esc(f.ref || rangeRef(f.verseId)) + ' · открыть в тексте ›</button>' : f.ref ? '<span class="plfr"><i class="s"></i>' + lr(esc(f.ref)) + '</span>' : f.source ? '<button class="plfr" data-act="toast" data-msg="' + esc('Источник: ' + f.source) + '"><i class="h" style="border:1.4px solid currentColor;border-radius:50%;box-sizing:border-box"></i>' + esc(f.source) + ' · об источнике ›</button>' : '') + '</div>';
+      '<b class="plft">' + esc(f.title) + '</b>' + (f.short ? '<p class="plfs">' + lr(esc(f.short)) + '</p>' : '') + srcChips([f.ref || f.verseId, f.source].concat(f.sources || []), { cls: 'mid' }) + '</div>';
     body += '<div class="plnav"><button data-act="g" data-g="plfi" data-id="' + (i - 1) + '"' + (i ? '' : ' disabled') + ' aria-label="Предыдущий факт">' + I('left', 18, 'currentColor', 2) + '</button><span><b>Факт ' + (i + 1) + ' из ' + list.length + '</b><span class="dots">' + list.map(function (x, k) { return '<i class="' + (k === i ? 'on' : '') + '" style="--c:' + col + '"></i>'; }).join('') + '</span></span><button data-act="g" data-g="plfi" data-id="' + (i + 1) + '"' + (i < list.length - 1 ? '' : ' disabled') + ' aria-label="Следующий факт">' + I('right', 18, 'currentColor', 2) + '</button></div>';
     return shell(body);
   }
@@ -3806,7 +3896,7 @@
     var s = gStop(chOf(vid), m.id), dir = s && factDir(s), at = esc(ref((s && s.origin) || vid));
     var h = (dir ? factPattern(dir, 'gpat') + '<span class="gdir"><i>' + factIcon(dir, 20, 'currentColor') + '</i><span><b>' + FDIR[dir].name + '</b>' + at + '</span></span>' : '<span class="glab">Факт · ' + at + '</span>') +
       '<b class="gft">' + esc(m.title) + '</b>' + (m.body || []).map(function (p) { return '<p class="gfb">' + lr(esc(p)) + '</p>'; }).join('') + (s && GCERT[s.certainty] ? '<p class="gcert">' + GCERT[s.certainty] + '</p>' : '');
-    if ((m.sources || []).length) h += '<details class="gsrc" ontoggle="if(this.open)this.scrollIntoView(false)"><summary>Источники · ' + m.sources.length + '</summary>' + m.sources.map(function (s) { return '<div><b>' + esc(s.ref) + '</b>' + (s.title ? ' · ' + esc(s.title) : '') + (s.text ? s.text.map(function (x) { return '<p><sup>' + esc(x[0]) + '</sup>' + esc(x[1]) + '</p>'; }).join('') : '') + '</div>'; }).join('') + '</details>';
+    h += srcChips((m.sources || []).length ? m.sources : [ref((s && s.origin) || vid)]);
     if (m.event) h += '<button class="gev" data-act="g" data-g="chron"><i></i>К событию «' + esc(m.event.title) + '» в хронике</button>';
     return h + '<button class="gcx" data-act="g" data-g="close" aria-label="Закрыть">×</button><button class="sr" data-act="g" data-g="close">Закрыть</button>';
   }
@@ -4015,10 +4105,9 @@
     var d = factDir(s) || 'word', v = s.verseId, at = gref(v), head = '<div class="gfn-p" style="--d:' + FDIR[d].color + '">';
     if (!s.open) return head + '<p class="gfn-x">Эта находка ждёт в тексте, у стиха ' + at + '. Её открывает значок на поле.</p><button class="gfn-go" data-act="g" data-g="goto" data-id="' + esc(s.id) + '" data-v="' + v + '">Открыть у стиха ' + at + I('arrow', 16, 'currentColor', 2.4) + '</button></div>';
     var m = gMarkBy(s.id, v), body = (m && m.body) || [s.short];
-    var src = (s.sources || []).filter(function (x) { return x.ref || x.title; }).map(function (x) { return '<li>' + esc(x.ref || '') + (x.title && x.title !== x.ref ? '<span>' + esc(x.title) + '</span>' : '') + '</li>'; }).join('');
     return head + '<h4>' + esc(s.title) + '</h4>' + body.map(function (t) { return '<p>' + lr(esc(t)) + '</p>'; }).join('') +
       (GCERT[s.certainty] ? '<p class="gfn-cert">' + GCERT[s.certainty] + '</p>' : '') +
-      (src ? '<div class="gfn-src"><span>Источники</span><ul>' + src + '</ul></div>' : '') +
+      srcChips((s.sources || []).length ? s.sources : [ref(s.origin || v)]) +
       '<button class="gfn-go" data-act="goverse" data-id="' + (s.origin || v) + '">' + esc(ref(s.origin || v)) + I('arrow', 16, 'currentColor', 2.4) + '</button></div>';
   }
   function gFindBlock(n) {
@@ -4136,7 +4225,7 @@
     var f = null; for (var c = 1; c <= LAST && !f; c++) gMarks(c).forEach(function (g) { if (!f && g.mark.id === fid) f = g; });
     if (!f) { var ch = gpage({ page: 'chronicle' }); (ch && ch.chapters || []).forEach(function (x) { x.events.forEach(function (e) { (e.facts || []).forEach(function (y) { if (y.factId === fid) f = { verseId: y.ref, mark: { title: y.title, body: [y.short] } }; }); }); }); }
     if (!f) return;
-    openSheet('<div class="pad"><span class="mono">Факт · ' + esc(ref(f.verseId)) + '</span><h2 style="font-size:22px">' + esc(f.mark.title) + '</h2>' + (f.mark.body || []).map(function (p) { return '<p class="desc">' + esc(p) + '</p>'; }).join('') + (srcRefs(f.mark.sources) ? '<p class="meta">Источники: ' + esc(srcRefs(f.mark.sources)) + '</p>' : '') + '<button class="btn w" data-act="goverse" data-id="' + f.verseId + '">Читать ' + esc(ref(f.verseId)) + '</button></div>', { label: f.mark.title });
+    openSheet('<div class="pad"><span class="mono">Факт · ' + esc(ref(f.verseId)) + '</span><h2 style="font-size:22px">' + esc(f.mark.title) + '</h2>' + (f.mark.body || []).map(function (p) { return '<p class="desc">' + lr(esc(p)) + '</p>'; }).join('') + srcChips((f.mark.sources || []).length ? f.mark.sources : [ref(f.verseId)]) + '<button class="btn w" data-act="goverse" data-id="' + f.verseId + '">Читать ' + esc(ref(f.verseId)) + '</button></div>', { label: f.mark.title });
   }
 
   /* --- Вход (Q6/Q7) и финал «Оглянуться на книгу»: «выбор картами» --- */
@@ -4276,7 +4365,7 @@
   app.addEventListener('input', function (e) { if (e.target.id === 'sq') { sq = e.target.value; var pos = e.target.selectionStart; render(); var i = document.getElementById('sq'); if (i) { i.focus(); i.setSelectionRange(pos, pos); } } });
   document.addEventListener('click', function (e) {
     if (press === 'fired') { press = null; e.preventDefault(); return; }
-    if (gOpenNow && !e.target.closest('.gcl') && !e.target.closest('.gm.g')) { gCloseCloud(); if (!e.target.closest('[data-act]')) return; }
+    if (gOpenNow && !e.target.closest('.gcl,.srcl') && !e.target.closest('.gm.g')) { gCloseCloud(); if (!e.target.closest('[data-act]')) return; }
     var t = e.target.closest('[data-act]'); if (!t) { if (!ui.vHint && e.target.closest('.scr .v')) { ui.vHint = true; saveUi(); toast('Удерживайте стих — копировать или поделиться'); } return; }
     var a = t.dataset.act, id = t.dataset.id;
     if (t.tagName === 'A') e.preventDefault();
@@ -4312,10 +4401,6 @@
       case 'askgo': if (ask) { if (!ask.was) BSA.discoveries.report({ formatId: 'bsa.research', kind: 'fact', id: ask.fid }); ask.stage = 'a'; drawAsk(); } break;
       case 'askclose': closeAsk(true); break;
       case 'askdone': askDone(); break;
-      case 'srctoggle': if (ask) { ask.stage = ask.stage === 's' ? 'a' : 's'; drawAsk(); } break;
-      case 'src': if (ask) { ask.stage = 'x'; ask.src = +id; drawAsk(); } break;
-      case 'srcback': if (ask) { ask.stage = 's'; drawAsk(); } break;
-      case 'srcgo': askDone(); goRead(chOf(id), id, 1); break;
       case 'sclose': closeSheet(); break;
       case 'goverse': remQ(); closeSheet(true); goRead(chOf(id), id, 1); break;
       case 'mplace': openPlace(mapId(id)); break;   // объект карты из списка «Внутри области»
@@ -4339,7 +4424,10 @@
       case 'vadd': var x = VITRINE.filter(function (v) { return v.id === id; })[0]; if (x.fid) { setFormat(x.fid, true); render(); } else toast('В полной версии: форматы от сообщества.'); break;
       case 'showmode': ui.show = !ui.show; saveUi(); render(); break;
       case 'toast': toast(t.dataset.msg); break;
-      case 'sref': var sc0 = +t.dataset.c, sv0 = +t.dataset.v; if (t.dataset.b === 'Ин' && sc0 >= 1 && sc0 <= LAST) { var sid = 'JHN.' + sc0 + '.' + sv0; closeSheet(true); goRead(sc0, sv0 > 1 && VERSE[sid] ? sid : null, 1); } else toast('Эта книга появится с выходом приложения'); break;
+      case 'srcx': openSrc(t.dataset.s); break;
+      case 'srcclose': closeSrc(); break;
+      case 'srcfull': srcSh.draw(true); break;
+      case 'srcread': var sid = 'JHN.' + t.dataset.c + '.' + t.dataset.v; goRead(+t.dataset.c, +t.dataset.v > 1 && VERSE[sid] ? sid : null, 1); break;
       case 'layers': openLayers(); break;
       case 'meet': openMeeting(+t.dataset.ch || 0); break;
       case 'mnav': openMeeting(+t.dataset.ch); break;
@@ -4427,7 +4515,7 @@
       el.scrollLeft += d; e.preventDefault();
     }, { passive: false });
   })();
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (viewer) closeViewer(); else if (ask) closeAsk(true); else closeSheet(); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (srcOn()) closeSrc(); else if (viewer) closeViewer(); else if (ask) closeAsk(true); else closeSheet(); } });
 
   // Первый запуск: все официальные форматы, кроме игры, включены
   try { if (!localStorage.getItem(UI_KEY)) { BSA.demo.enableAll(); } } catch (e) {}
