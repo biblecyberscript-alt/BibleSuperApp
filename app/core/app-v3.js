@@ -1510,6 +1510,20 @@
       '<button class="lrow dim" data-act="toast" data-msg="' + esc(soonMsg('Запомнить стих')) + '"><span class="li">' + I('fmem', 20) + '</span><span class="t"><b>Запомнить стих</b><span>Идея · скоро</span></span></button></div></div>', { label: 'Игры' });
   }
 
+
+  /* Десктоп: слева от телефона — о чём приложение, для жюри и показа (на узких экранах скрыто) */
+  function showcase() {
+    var st = document.querySelector('.stage'); if (!st || st.querySelector('.showcase')) return;
+    var verses = TEXT.chapters.reduce(function (s, c) { return s + c.verses.length; }, 0), k = Object.keys(ENT.entities), cnt = function (t) { return k.filter(function (x) { return ENT.entities[x].type === t; }).length; };
+    var pics = ''; for (var n = 1; n <= LAST; n++) { var b = ill(n); if (b && b.image) pics += '<button data-act="showch" data-ch="' + n + '" aria-label="Глава ' + n + ': ' + esc(chName(n)) + '" title="' + n + '. ' + esc(chName(n)) + '"><img src="' + b.image + '" alt="" loading="lazy" decoding="async"></button>'; }
+    var el = document.createElement('aside'); el.className = 'showcase'; el.setAttribute('aria-label', 'О приложении');
+    el.innerHTML = '<img class="sc-logo" src="assets/brand/logo.webp" alt="Bible Super App"><h1>Текст не меняется.<br>Слои — ваши.</h1><p>Евангелие от Иоанна целиком. Карта, люди, путеводитель, картины и игра ложатся поверх текста — и убираются одним нажатием.</p>' +
+      '<dl>' + [[LAST, 'глава'], [verses, plural(verses, 'стих', 'стиха', 'стихов')], [cnt('person'), 'в досье людей'], [cnt('place'), 'на карте мест']].map(function (x) { return '<div><dt>' + x[1] + '</dt><dd>' + x[0] + '</dd></div>'; }).join('') + '</dl><div class="sc-pics">' + pics + '</div>';
+    st.appendChild(el);
+    if (window.BSA_ART) window.BSA_ART.scan(el);
+    el.addEventListener('click', function (e) { var t = e.target.closest('[data-act="showch"]'); if (!t) return; closeSheet(true); ui.stack = []; ui.onboarded = true; var d = app.querySelector('.onb'); if (d) d.remove(); goRead(+t.dataset.ch); });
+  }
+  setTimeout(showcase, 0);
   /* ---------- Мастерская: магазин форматов ---------- */
   var WSCAT = [['all', 'Все'], ['study', 'Изучение'], ['art', 'Иллюстрации'], ['maps', 'Карты'], ['games', 'Игры'], ['audio', 'Аудио'], ['make', 'Творчество']];
   // Паспорт каждого живого формата: цвет, обещание одной строкой, размер его файлов в прототипе
@@ -3471,9 +3485,9 @@
     { t: 'Глава с обложкой', d: 'Иоанн 4: иллюстрация и лента форматов.', say: 'Каждая глава начинается с иллюстрации. Под ней лента форматов: люди, места, события главы — и всё, что ещё подключено.', run: function () { enable(['bsa.illustrations', 'bsa.map', 'bsa.dossier']); goRead(4); } },
     { t: 'Человек из текста', d: 'Нажатие на имя — превью.', say: 'Имена подчёркнуты. Нажимаем — и видим, кто это: семья, библейские связи, хроника по прочитанному, без забегания вперёд.', run: function () { enable(['bsa.dossier']); goRead(4, 'JHN.4.9'); setTimeout(function () { openPerson('person:samaritan-woman', 'JHN.4.9'); }, 400); } },
     { t: 'Маршрут', d: 'Из Иудеи в Галилею.', say: 'Значок пути на поле показывает, откуда и куда шёл Иисус.', run: function () { enable(['bsa.map']); goRead(4, 'JHN.4.3'); setTimeout(function () { var r = (ROUTES['JHN.4.3'] || [])[0]; if (r) openRoute(r.id); }, 400); } },
-    { t: 'Вопрос на полях', d: 'Сова спрашивает, ответ с источниками.', say: 'Исследование задаёт вопрос к трудному месту. Ответ — сразу в тексте, с источниками.', run: function () { enable(['bsa.map', 'bsa.dossier', 'bsa.research']); goRead(4, 'JHN.4.9'); setTimeout(function () { openAsk('samaritan-water', 'JHN.4.9'); }, 500); } },
+    { t: 'Вопрос на полях', d: 'Вопрос к читателю и ответ с источниками.', say: 'Исследование задаёт вопрос к трудному месту. Ответ — сразу в тексте, с источниками.', run: function () { enable(['bsa.map', 'bsa.dossier', 'bsa.research']); goRead(4, 'JHN.4.9'); setTimeout(function () { openAsk('samaritan-water', 'JHN.4.9'); }, 500); } },
     { t: 'Конец главы', d: 'Итог и превью следующей главы.', say: 'В конце — тихий итог и приглашение в следующую главу.', run: function () { goRead(4); setTimeout(function () { var sc = document.getElementById('rscroll'), e = document.getElementById('end'); if (sc && e) sc.scrollTo({ top: e.offsetTop - 120, behavior: 'smooth' }); }, 300); } },
-    { t: 'Главная', d: 'Продолжить и 20 форматов.', say: 'Сверху — продолжение чтения с закладки. Ниже все форматы: живые, идеи сообщества и пустые места под новые. Это экосистема, а не одна читалка.', run: function () { go('home'); } },
+    { t: 'Главная', d: 'Глава с обложкой и форматы вокруг неё.', say: 'Сверху — продолжение чтения с закладки. Ниже все форматы: живые, идеи сообщества и пустые места под новые. Это экосистема, а не одна читалка.', run: function () { go('home'); } },
     { t: 'Мастерская', d: 'Каталог: сборки, новое, авторы.', say: 'Всё дополнительное — форматы. Их включают и выключают, а новые приходят от сообщества.', run: function () { ui.wsTab = 'shop'; go('workshop'); } },
     { t: 'Установка формата', d: 'Страница формата и кнопка установки.', say: 'У каждого формата своя страница: что он делает, кто автор. Установил — и он появился в ленте главы и на главной.', run: function () { ui.tab = 'workshop'; ui.stack = [{ id: 'format', params: { id: 'bsa.research' } }]; render(); } },
     { t: 'Карта и персонажи вместе', d: 'События и участники.', say: 'Форматы усиливают друг друга: на карте видны события и их участники.', run: function () { enable(['bsa.map', 'bsa.dossier']); ui.stack = [{ id: 'map', params: { id: 'jhn-4-samaritan' } }]; var ev = (ENT.events || []).filter(function (e) { return e.ref.indexOf('JHN.4.') === 0; })[0]; if (ev) ui.stack[0].params.id = ev.id; render(); } },

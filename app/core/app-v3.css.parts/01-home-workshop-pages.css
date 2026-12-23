@@ -516,3 +516,37 @@
 .snone b{font:700 17px/23px var(--f);color:var(--ink)}
 .snone span{font:400 13px/19px var(--f);color:var(--meta)}
 .smore{width:calc(100% - 32px);height:44px;margin:4px 16px 0;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line-2);font:700 13px/18px var(--f);color:var(--ink)}
+
+/* ---------- Планшет: колонка форматов не растягивается ---------- */
+@media (min-width:600px) and (max-width:1079px){
+.ws .scroll>*,.pf .scroll>*{width:100%;max-width:640px;margin-left:auto;margin-right:auto;box-sizing:border-box}
+.ws .scroll>.ws-feat,.ws .scroll>.ws-seg,.ws .scroll>.ws-demo,.ws .scroll>.ws-auth,.ws .scroll>.ws-cta,.pf .scroll>.pf-path,.pf .scroll>.pf-set{width:calc(100% - 32px);max-width:608px}
+.ws .scroll>.ws-h,.ws .scroll>.ws-note,.pf .scroll>.ws-h,.pf .scroll>.pf-empty{width:calc(100% - 40px);max-width:600px}
+.ws-feat{height:330px}
+.pf-grid{gap:8px}
+.hm-fmt,.hm-promise{max-width:640px;margin-left:auto;margin-right:auto}
+.hm-bn{height:clamp(420px,52cqh,600px)}
+.hm-cap{left:50%;right:auto;width:100%;max-width:640px;transform:translateX(-50%)}
+.hm.intro .hm-hero .hm-cap{animation-name:hmFade}
+.hm-game .hm-art>img{object-fit:contain}
+}
+@keyframes hmFade{from{opacity:0}}
+
+/* ---------- Десктоп: сцена для показа ---------- */
+.showcase{display:none}
+@media (min-width:1280px){
+.stage{gap:56px}
+.stage>.presenter{order:1}
+.showcase{display:flex;flex-direction:column;order:-1;width:360px;max-height:min(864px,calc(100vh - 40px));overflow-y:auto;scrollbar-width:none;color:#F6F8F7}
+.sc-logo{height:34px;align-self:flex-start}
+.showcase h1{margin:28px 0 14px;font:600 30px/37px var(--display);letter-spacing:-.015em;text-wrap:balance}
+.showcase p{margin:0;font:400 15px/23px var(--f);color:#A6B6C0;text-wrap:pretty}
+.showcase dl{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:8px;margin:24px 0;padding:16px 0;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1)}
+.showcase dl div{display:flex;flex-direction:column-reverse;gap:2px}
+.showcase dt{font:400 12px/16px var(--f);color:#A6B6C0}
+.showcase dd{margin:0;font:700 22px/28px var(--f);font-variant-numeric:tabular-nums}
+.sc-pics{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;flex:none}
+.sc-pics button{position:relative;aspect-ratio:3/4;border-radius:8px;overflow:hidden;transition:transform .18s var(--ease)}
+.sc-pics button:hover{transform:translateY(-3px)}
+.sc-pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+}
