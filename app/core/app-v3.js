@@ -3853,7 +3853,7 @@
   function gCloseCloud(keep, focus) {
     // шторка уезжает вниз и удаляется; .gone — чтобы новая шторка не путалась со старой, пока та уезжает
     app.querySelectorAll('.gsh:not(.out)').forEach(function (w) { w.classList.add('out'); var g = w.querySelector('.gcl'); if (g) g.classList.add('gone'); setTimeout(function () { w.remove(); }, 260); });
-    gRestoreVerses();
+    gRestoreVerses(); gChipUnder(false);
     var was = gOpenNow; if (!keep) gOpenNow = null;
     var b = gUnmarkButton(was); if (b && focus) b.focus({ preventScroll: true });
   }
@@ -3862,7 +3862,7 @@
     gPillOff(); app.querySelectorAll('.shint').forEach(function (x) { x.remove(); });
     var m = gMarkBy(id, vid), sc = document.getElementById('rscroll'), row = sc && sc.querySelector('.v[data-vid="' + vid + '"]'); if (!m || !row) return;
     gRestoreVerses(); gOpenNow = null; gUnmarkButton(prev);
-    if (kind === 'f' && !m.open && !H.isOpen('fact', id)) { gcmd('openFact', { factId: id }); gReset(); m = gMarkBy(id, vid); m.fresh = true; gRefresh(chOf(vid)); }
+    if (kind === 'f' && !m.open && !H.isOpen('fact', id)) { gcmd('openFact', { factId: id }); gReset(); m = gMarkBy(id, vid); m.fresh = true; setTimeout(function () { gRefresh(chOf(vid)); }, 420); }  // находки в конце главы — после выезда шторки
     gOpenNow = { kind: kind, id: id, vid: vid };
     if (m.phrase && (!m.origin || m.origin.verseId === vid)) row.querySelector('p').innerHTML = '<sup>' + vOf(vid) + '</sup>' + verseText(VERSE[vid], m.phrase).replace('<mark class="ask">', '<mark class="ask g">');
     else row.querySelector('p').innerHTML = '<sup>' + vOf(vid) + '</sup><mark class="ask g">' + verseText(VERSE[vid]) + '</mark>';
@@ -3878,10 +3878,11 @@
       w.innerHTML = '<div class="gpkw">' + MPEEK(gFace(kind, m)) + '</div><div class="gcl gsheet" role="dialog" tabindex="-1">' + html + '</div>';
       (app.querySelector('.screen') || app).appendChild(w); d = w.querySelector('.gcl'); gSwipe(d);
     }
-    d.setAttribute('aria-label', label);
-    d.focus({ preventScroll: true });
+    d.setAttribute('aria-label', label); gChipUnder(true);
     if (!keepScroll) gShowVerse(sc, row, w);
+    d.focus({ preventScroll: true });
   }
+  function gChipUnder(on) { var c = document.getElementById('gchip'); if (c) c.classList.toggle('under', on); }
   function gFace(kind, m) { return kind === 'q' ? (m.answered ? 'joy' : 'think') : 'fact'; }
   // Открыли остановку или ответили — счётчики чипа и находки в конце главы обновляются на месте
   function gRefresh(n) {

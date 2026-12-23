@@ -79,8 +79,8 @@ mark.ask.g{background:color-mix(in srgb,var(--lime) 20%,transparent);color:inher
 
 /* чип «перед чтением»: сначала строкой, потом кружком у края — текст не закрыт */
 .gchip{position:absolute;left:16px;right:16px;bottom:92px;z-index:35;height:56px;pointer-events:none;transition:transform .35s var(--ease),opacity .25s}
-.gchip.cov,.gchip.away{opacity:0;transform:translateY(14px)}
-.gchip.cov>*,.gchip.away>*{pointer-events:none!important;visibility:hidden;transition:visibility 0s .25s}
+.gchip.cov,.gchip.away,.gchip.under{opacity:0;transform:translateY(14px)}
+.gchip.cov>*,.gchip.away>*,.gchip.under>*{pointer-events:none!important;visibility:hidden;transition:visibility 0s .25s}
 .gcfull,.gcmini{position:absolute;bottom:0;pointer-events:auto;display:flex;align-items:center;background:var(--surface-2);color:var(--ink);box-shadow:0 10px 28px rgba(0,0,0,.3),inset 0 0 0 1px var(--line);border-radius:999px;transition:opacity .25s,transform .35s var(--ease),visibility 0s}
 .gcfull{left:0;right:0;height:56px;gap:12px;padding:0 18px 0 8px;text-align:left}
 .gcfull .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
@@ -371,5 +371,4 @@ mark.ask.g{background:color-mix(in srgb,var(--lime) 20%,transparent);color:inher
 }
 @keyframes gfade{from{opacity:0}to{opacity:1}}
 /* закладка и «к встрече» не садятся на чип путеводителя */
-.screen:has(.gchip:not(.cov):not(.away)) .bmchip{bottom:158px}
-.screen:has(>.gsh:not(.out)) .gchip{opacity:0}.screen:has(>.gsh:not(.out)) .gchip>*{visibility:hidden;pointer-events:none}
+.screen:has(>.gchip:not(.cov):not(.away)) .bmchip{bottom:158px}
