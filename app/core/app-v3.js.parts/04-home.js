@@ -126,7 +126,7 @@
   }
   function styleBtn(n, b, s) {
     var nmx = esc((s.list[s.k] || {}).name || styleName(b));
-    return '<div class="sbtn3" role="group" aria-label="Стиль иллюстрации"><button class="ar" data-act="nextstyle" data-ch="' + n + '" data-dir="-1" aria-label="Предыдущий стиль">' + I('left', 14, 'currentColor', 2.4) + '</button><button class="mid" data-act="nextstyle" data-ch="' + n + '" aria-label="Стиль иллюстрации: ' + nmx + '. Следующий"><span class="sw">' + s.list.slice(0, 4).map(function (x) { return '<img src="' + x.image + '" alt="">'; }).join('') + '</span><span class="nm">' + nmx + '</span><span class="ct" aria-hidden="true">' + s.list.map(function (x, i) { return '<i' + (i === s.k ? ' class="on"' : '') + '></i>'; }).join('') + '</span></button><button class="ar" data-act="nextstyle" data-ch="' + n + '" data-dir="1" aria-label="Следующий стиль">' + I('right', 14, 'currentColor', 2.4) + '</button></div>';
+    return '<div class="sbtn3" role="group" aria-label="Стиль иллюстрации"><button class="ar" data-act="nextstyle" data-ch="' + n + '" data-dir="-1" aria-label="Предыдущий стиль">' + I('left', 14, 'currentColor', 2.4) + '</button><button class="mid" data-act="nextstyle" data-ch="' + n + '" aria-label="Стиль иллюстрации: ' + nmx + '. Следующий"><span class="sw">' + s.list.slice(0, 4).map(function (x) { return '<img src="' + thumbOf(x.image) + '" alt="">'; }).join('') + '</span><span class="nm">' + nmx + '</span><span class="ct" aria-hidden="true">' + s.list.map(function (x, i) { return '<i' + (i === s.k ? ' class="on"' : '') + '></i>'; }).join('') + '</span></button><button class="ar" data-act="nextstyle" data-ch="' + n + '" data-dir="1" aria-label="Следующий стиль">' + I('right', 14, 'currentColor', 2.4) + '</button></div>';
   }
   // Смена обложки: старая картинка рассыпается плитками 6×12 по диагонали, под ней проявляется новая (≤450 мс, transform/opacity)
   function tileSwap(c, im, swap) {
@@ -137,7 +137,7 @@
     var ox = (cw - dw) * pos[0] / 100, oy = (ch - dh) * pos[1] / 100, R = 12, C = 6, tw = cw / C, th = ch / R, h = '';
     for (var r = 0; r < R; r++) for (var k = 0; k < C; k++) h += '<i style="left:' + (k * tw).toFixed(1) + 'px;top:' + (r * th).toFixed(1) + 'px;width:' + (tw + 1).toFixed(1) + 'px;height:' + (th + 1).toFixed(1) + 'px;background-position:' + (ox - k * tw).toFixed(1) + 'px ' + (oy - r * th).toFixed(1) + 'px;animation-delay:' + (r + k) * 13 + 'ms"></i>';
     var ov = document.createElement('div'); ov.className = 'tiles'; ov.setAttribute('aria-hidden', 'true');
-    ov.style.setProperty('--o', 'url("' + im.src + '")'); ov.style.setProperty('--bs', dw.toFixed(1) + 'px ' + dh.toFixed(1) + 'px'); ov.innerHTML = h;
+    ov.style.setProperty('--o', 'url("' + im.src + '")'); ov.style.setProperty('--bs', dw.toFixed(1) + 'px ' + dh.toFixed(1) + 'px'); ov.innerHTML = h; ov.style.transform = im.style.transform;
     im.after(ov); swap(); im.classList.remove('tin'); void im.offsetWidth; im.classList.add('tin');
     setTimeout(function () { ov.remove(); im.classList.remove('tin'); }, 460);
   }
@@ -159,8 +159,8 @@
       app.querySelectorAll('.sty').forEach(function (r) { var on = r.dataset.id === pick; r.classList.toggle('on', on); r.setAttribute('aria-pressed', on); r.querySelector('.ck').innerHTML = on ? I('check', 16, 'currentColor', 2.6) : ''; r.querySelector('.t span').textContent = on ? 'Сейчас на обложке' : 'Показать на обложке'; });
       var c = app.querySelector('.cover.rc'), b = ill(n), im = c && c.querySelector('img.ill'), bt = c && c.querySelector('.sbtn3');
       if (im && b) {
-        if (ready) { im.src = b.image; im.dataset.focus = b.focus || 0.5; frame(im, ready); } else {
-        var pre = new Image(), swap = function () { im.src = b.image; im.dataset.focus = b.focus || 0.5; im.onload = function () { frame(im); }; };
+        if (ready) { im.src = b.image; im.dataset.focus = coverFocus(b); frame(im, ready); } else {
+        var pre = new Image(), swap = function () { im.src = b.image; im.dataset.focus = coverFocus(b); im.onload = function () { frame(im); }; };
         pre.onload = pre.onerror = function () { tileSwap(c, im, swap); }; pre.src = b.image; }
       }
       if (bt) styleBtnSwap(bt, n, b, styleSet(n));
@@ -213,8 +213,9 @@
       var sc = document.getElementById('rscroll'); if (!sc || ui.styleHint || !app.querySelector('.cover.rc .sbtn3')) return true;
       if (sc.scrollTop > 120 || sheetOn || app.querySelector('#layer .sheet,.gmo,.qwin,.viewer')) return false;  // не время (текст, лист, оверлей) — отложить
       ui.styleHint = true; saveUi();
-      var d = document.createElement('div'); d.className = 'toast shint'; d.setAttribute('role', 'status'); d.setAttribute('aria-live', 'polite'); d.textContent = 'Листайте картинку, чтобы сменить стиль'; app.appendChild(d);
-      setTimeout(function () { d.style.transition = 'opacity .3s'; d.style.opacity = 0; setTimeout(function () { d.remove(); }, 320); }, 3000);
+      var d = document.createElement('div'); d.className = 'shint'; d.setAttribute('role', 'status'); d.setAttribute('aria-live', 'polite'); d.textContent = 'Свайп по картинке — другой стиль';
+      var cov = app.querySelector('.cover.rc .poster'); if (!cov) return true; cov.appendChild(d);
+      setTimeout(function () { d.style.opacity = 0; setTimeout(function () { d.remove(); }, 320); }, 3000);
       return true;
     });
   }
@@ -236,7 +237,7 @@
   function wireRibbon() {
     var tr = document.getElementById('ribtr'), dt = document.getElementById('ribth'); if (!tr || !dt) return;
     // точки-страницы: следят за прокруткой, клик по точке листает
-    var pg = Math.max(1, Math.ceil(tr.scrollWidth / Math.max(1, tr.clientWidth - 40))), maxS = tr.scrollWidth - tr.clientWidth;
+    var pg = Math.max(1, Math.ceil(tr.scrollWidth / Math.max(1, tr.clientWidth) - 0.05)), maxS = tr.scrollWidth - tr.clientWidth;
     dt.innerHTML = Array.apply(null, Array(pg)).map(function (x, i) { return '<button data-i="' + i + '" aria-label="Лента, страница ' + (i + 1) + '"></button>'; }).join('');
     dt.style.visibility = pg > 1 && maxS > 4 ? '' : 'hidden';
     function upd() { var k = maxS > 0 ? Math.round((pg - 1) * tr.scrollLeft / maxS) : 0; dt.querySelectorAll('button').forEach(function (d, i) { d.classList.toggle('on', i === k); }); }
@@ -253,19 +254,23 @@
   function chHead(n) {
     return '<div class="chh"><button class="ar" data-act="read" data-ch="' + (n - 1) + '"' + (n === 1 ? ' disabled' : '') + ' aria-label="Предыдущая глава">' + I('left', 18, 'currentColor', 2) + '</button><button class="md" data-act="chpick" aria-label="Все главы"><em>Евангелие от Иоанна</em><b>Глава ' + n + '</b></button><button class="ar" data-act="read" data-ch="' + (n + 1) + '"' + (n === LAST ? ' disabled' : '') + ' aria-label="Следующая глава">' + I('right', 18, 'currentColor', 2) + '</button><i class="cprog" id="cbar" role="progressbar" aria-label="Прогресс главы"></i></div>';
   }
-  /* Вкладки ленты — хроника главы: вертикальная линия с точками, превью людей, место, адрес стиха */
-  function tlRow(kind, act, id, title, meta, extra) {
-    return '<button class="cev ' + kind + '" data-act="' + act + '" data-id="' + esc(id) + '"><span class="n"><i></i></span><span class="x"><b>' + esc(title) + '</b><span class="m">' + esc(meta) + '</span>' + (extra || '') + '</span>' + I('right', 16, 'var(--accent)', 2) + '</button>';
-  }
-  function whoRow(ids, max) {
+  /* Вкладки ленты: строки одной системы (trow — в 02-cover-reader.js) */
+  function namesOf(ids, max) {
     var p = (ids || []).filter(function (x) { return x.indexOf('person:') === 0 || x.indexOf('group:') === 0; });
-    return p.length ? '<span class="who"><span class="mini">' + p.slice(0, max || 4).map(function (x) { return avatarOf(x, 's22'); }).join('') + '</span><span class="nm">' + esc(p.slice(0, 3).map(function (x) { return ent(x).name; }).join(', ') + (p.length > 3 ? ' +' + (p.length - 3) : '')) + '</span></span>' : '';
+    return p.slice(0, max || 3).map(function (x) { return ent(x).name; }).join(', ') + (p.length > (max || 3) ? ' и ещё ' + (p.length - (max || 3)) : '');
   }
-  function placeChip(id) { return id ? '<span class="plc" role="link" aria-label="' + esc(ent(id).name) + ': на карте" ' + (H.on('bsa.map') ? 'data-act="page" data-id="map" data-p="' : 'data-act="ent" data-id="') + esc(id) + '">' + I('pin', 13, 'currentColor', 2) + esc(ent(id).name) + '</span>' : ''; }
+  // Картинка события — место (нажатие на неё открывает карту), а без места — значок
+  function placeThumb(id) {
+    if (!id) return tileIc('fevent', 'ev');
+    return '<span class="pthumb" role="link" tabindex="0" aria-label="' + esc(ent(id).name) + ': на карте" ' + (H.on('bsa.map') ? 'data-act="page" data-id="map" data-p="' : 'data-act="ent" data-id="') + esc(id) + '">' + avatarOf(id, 's48') + '</span>';
+  }
   function eventsTab(n) {
     var evs = chEvents(n);
-    return '<div class="rail rd">' + evs.map(function (e, i) {
-      return tlRow('ev', 'goverse', e.ref.split('-')[0], e.title, rangeRef(e.ref), placeChip(e.place) + whoRow(e.participants, 5));
+    if (!evs.length) return '<div class="tempty">' + tileIc('fevent') + '<b>Событий в хронике нет</b><p>В Ин ' + n + ' хроника не выделяет отдельных событий. ' + esc(chWhen(n)) + '.</p></div>';
+    return '<div class="trows">' + evs.map(function (e) {
+      var who = (e.participants || []).filter(function (x) { return x !== 'person:jesus-christ'; });
+      var sub = [e.place ? ent(e.place).name : '', namesOf(who.length ? who : e.participants, 1)].filter(Boolean).join(' · ');
+      return trow({ act: 'goverse', id: e.ref.split('-')[0], cls: 'ev', thumb: placeThumb(e.place), title: e.title, sub: sub, tail: esc(shortRef(e.ref)) });
     }).join('') + '</div>';
   }
   // План главы: события, образы и новые персонажи по порядку стихов
@@ -277,27 +282,30 @@
   function planTab(n) {
     var p = gPlan(), c = p && p.chapters[n - 1], pts = [], seen = {};
     function vn(v) { return vOf(v); }
-    ((c && c.events) || []).forEach(function (e) { var v = String(e.ref).split('-')[0]; pts.push({ n: vn(v), h: tlRow('ev' + (e.state === 'done' ? ' done' : e.state === 'current' ? ' now' : ''), 'goverse', v, e.title, rangeRef(e.ref) + (e.state === 'done' ? ' · прочитано' : '')) }); });
+    ((c && c.events) || []).forEach(function (e) {
+      var v = String(e.ref).split('-')[0], done = e.state === 'done';
+      pts.push({ n: vn(v), h: trow({ act: 'goverse', id: v, cls: 'ev' + (done ? ' done' : e.state === 'current' ? ' now' : ''), thumb: tileIc(done ? 'check' : 'fevent', done ? 'done' : 'ev'), title: e.title, sub: 'Событие' + (done ? ' · прочитано' : ''), tail: esc(shortRef(e.ref)) }) });
+    });
     ((p && p.images && p.images.items) || []).forEach(function (t) {
       var tv = t.verseId; if (!tv || chOf(tv) !== n) return;
-      pts.push({ n: vn(tv) + 0.5, h: tlRow('tr' + (t.open ? ' done' : ''), 'goverse', tv, t.open ? 'Образ: ' + t.line : 'Образ ' + t.n + ' · откроется в тексте', rangeRef(tv)) });
+      pts.push({ n: vn(tv) + 0.5, h: trow({ act: 'goverse', id: tv, cls: 'tr', thumb: tileIc('star', t.open ? 'done' : ''), title: t.open ? t.line : 'Образ ' + t.n, sub: t.open ? 'Образ' : 'Откроется в тексте', tail: esc(shortRef(tv)) }) });
     });
     chapterTabs(n).filter(function (t) { return t.id === 'people'; }).forEach(function (t) { t.items.forEach(function (it) {
-      var first = it.verses.slice().sort(function (a, b) { return vn(a) - vn(b); })[0], e = ent(it.entityId), pb = personBlock(it.entityId);
+      var first = it.verses.slice().sort(function (a, b) { return vn(a) - vn(b); })[0], e = ent(it.entityId);
       if (!first || e.type !== 'person' || firstCh(it.entityId) < n) return;
-      pts.push({ n: vn(first) + 0.2, h: tlRow('pe', 'ent', it.entityId, e.name, 'Новое лицо · ' + rangeRef(first), '<span class="who"><span class="mini">' + avatarOf(it.entityId, 's22') + '</span><span class="nm">' + esc((pb && pb.subtitle) || e.short || '') + '</span></span>') });
+      pts.push({ n: vn(first) + 0.2, h: trow({ act: 'ent', id: it.entityId, cls: 'person', thumb: avatarOf(it.entityId, 's48'), title: e.name, sub: 'Новое лицо в книге', tail: esc(shortRef(first)) }) });
     }); });
     pts.sort(function (a, b) { return a.n - b.n; });
     var mine = G() ? gMarks(n).filter(function (g) { return g.mark.kind === 'question' && g.mark.answered; }) : [];
     var mh = mine.length ? '<div class="myans"><h4>Мои ответы</h4>' + mine.map(function (g) { var a = g.mark.answered; return '<button data-act="goverse" data-id="' + g.verseId + '"><b>' + esc(g.mark.text) + '</b><span>' + esc(a.text || a.label || '') + ' · ' + esc(ref(g.verseId)) + '</span></button>'; }).join('') + '</div>' : '';
-    return mh + '<div class="rail rd">' + (pts.length ? pts.map(function (x) { return x.h; }).join('') : '<p class="meta lmore">План этой главы появится позже</p>') + '</div><button class="link-card" style="margin:6px 18px 0;width:calc(100% - 36px);justify-content:space-between" data-act="rguide">План всей книги' + I('right', 18, 'var(--accent)', 2) + '</button>';
+    return mh + (pts.length ? '<div class="trows">' + pts.map(function (x) { return x.h; }).join('') + '</div>' : '<div class="tempty">' + tileIc('fguide') + '<b>Плана этой главы пока нет</b></div>') + '<button class="link-card wide" data-act="rguide">План всей книги' + I('right', 18, 'var(--accent)', 2) + '</button>';
   }
-  // Иллюстрации: стили списком — превью картинки главы в этом стиле и название
+  // Иллюстрации: стили теми же строками — своя картинка главы в каждом стиле
   function stylesTab(n) {
     var s = styleSet(n); if (!s || !s.list.length) return '';
-    return '<div class="stl">' + s.list.map(function (x, i) {
+    return '<div class="trows">' + s.list.map(function (x, i) {
       var on = i === s.k;
-      return '<button class="sty' + (on ? ' on' : '') + '" data-act="nextstyle" data-ch="' + n + '" data-id="' + x.id + '" aria-pressed="' + on + '"><img loading="lazy" decoding="async" src="' + x.image + '" alt=""><span class="t"><b>' + esc(x.name) + '</b><span>' + (on ? 'Сейчас на обложке' : 'Показать на обложке') + '</span></span><span class="ck">' + (on ? I('check', 16, 'currentColor', 2.6) : '') + '</span></button>';
+      return '<button class="trow sty' + (on ? ' on' : '') + '" data-act="nextstyle" data-ch="' + n + '" data-id="' + x.id + '" aria-pressed="' + on + '"><img loading="lazy" decoding="async" src="' + thumbOf(x.image) + '" alt=""><span class="t"><b>' + esc(x.name) + '</b><span>' + (on ? 'Сейчас на обложке' : 'Показать на обложке') + '</span></span><span class="ck">' + (on ? I('check', 16, 'currentColor', 2.6) : '') + '</span></button>';
     }).join('') + '</div>';
   }
 
@@ -332,7 +340,7 @@
       '\n\n(Черновик редакции BSA — требует проверки служителем)';
   }
   var meetCur = 0, meetBack = null;
-  function meetBtn(n) { return (window.BSA_MEETING || {})['JHN.' + n] ? '<button class="link-card" style="justify-content:space-between;margin:0 16px 14px;width:auto" data-act="meet" data-ch="' + n + '"><span class="t"><b>Материал к встрече</b><span class="s">Вопросы и ключевые стихи для группы</span></span>' + I('right', 18, 'var(--accent)', 2) + '</button>' : ''; }
+  function meetBtn(n) { return (window.BSA_MEETING || {})['JHN.' + n] ? '<button class="link-card" style="justify-content:space-between;margin:12px 16px 0;width:calc(100% - 32px)" data-act="meet" data-ch="' + n + '"><span class="t"><b>Материал к встрече</b><span class="s">Вопросы и ключевые стихи для группы</span></span>' + I('right', 18, 'var(--accent)', 2) + '</button>' : ''; }
   function openMeeting(n, y) {
     n = n || ui.ch; var d = meetData(n), h; meetCur = n;
     if (!d) { toast('Материал к этой главе ещё готовится'); return; }

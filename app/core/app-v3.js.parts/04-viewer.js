@@ -4,7 +4,7 @@
   function part(root, splitY, opts) {
     if (parted) parted.drop();
     opts = opts || {}; root = root || app;
-    var R = app.getBoundingClientRect(), H = R.height, top = [], bot = [], through = opts.through || [], skip = opts.skip || [], still = reduced();
+    var R = app.getBoundingClientRect(), H = R.height, top = [], bot = [], through = opts.through || [], skip = opts.skip || [], down = opts.down || [], still = reduced();
     if (splitY == null) splitY = Math.round(H / 2);
     function visit(el) {
       if (skip.indexOf(el) >= 0) return;
@@ -15,7 +15,7 @@
       // крупный прозрачный блок, лежащий по обе стороны разреза, разбираем на части; цельные куски и карточки едут целиком
       var straddle = y0 < splitY - 96 && y1 > splitY + 1 && s.backgroundColor === 'rgba(0, 0, 0, 0)' && ![].some.call(el.childNodes, function (n) { return n.nodeType === 3 && n.nodeValue.trim(); });
       if ((through.indexOf(el) >= 0 || straddle) && kids.length) return kids.forEach(visit);
-      ((y0 + y1) / 2 < splitY ? top : bot).push({ el: el, y0: y0, y1: y1 });
+      (down.indexOf(el) < 0 && (y0 + y1) / 2 < splitY ? top : bot).push({ el: el, y0: y0, y1: y1 });
     }
     [].slice.call(root.children).forEach(visit);
     var dT = Math.ceil(Math.max.apply(null, [splitY].concat(top.map(function (p) { return p.y1; }))) + 8);
@@ -62,13 +62,16 @@
   }
 
   /* ---------- Полная иллюстрация ---------- */
-  var viewer = null;
-  function openViewer() {
-    var n = ui.ch, b = ill(n); if (!b || !b.image || viewer) return;
+  var viewer = null, byKeys = false;
+  // фокус-кольцо показываем только тем, кто ходит клавиатурой: после касания и мыши его не должно быть
+  window.addEventListener('keydown', function () { byKeys = true; }, true);
+  window.addEventListener('pointerdown', function () { byKeys = false; }, true);
+  function openViewer(opts) {
+    var n = ui.ch, b = ill(n), now = !!(opts && opts.instant); if (!b || !b.image || viewer) return;
     finishTrans(); closeAsk(true); if (sheetOn) closeSheet(true);
     var set = styleSet(n), list = set && set.list.length ? set.list : [{ id: b.styleId, name: styleName(b), image: b.image }], cur = set && set.list.length ? set.k : 0, count = list.length;
     var R = app.getBoundingClientRect(), W = R.width, H = R.height;
-    var cover = app.querySelector(':scope > .screen .cover.rc'), cim = cover && cover.querySelector('img.ill'), cr = cim && cim.getBoundingClientRect();
+    var cover = app.querySelector(':scope > .screen .cover.rc'), cim = cover && cover.querySelector('img.ill'), cr = cim && cover.getBoundingClientRect();
     if (!cim || cr.bottom - R.top < 160 || !cim.naturalWidth) { cover = cim = null; }  // обложки не видно — расходимся посередине
     var still = reduced(), back = document.createElement('div'), d = document.createElement('div');
     var ret = document.activeElement && document.activeElement !== document.body && app.contains(document.activeElement) ? document.activeElement : null;
@@ -83,7 +86,7 @@
     }
 
     back.className = 'vback' + (still ? ' still' : '');
-    back.innerHTML = '<div class="vw1"><div class="vw2"><div class="vpic"><div class="vflip"><div class="vstrip"></div></div></div><i class="vtshade"></i></div><i class="vbshade"></i></div>';
+    back.innerHTML = '<div class="vw1"><div class="vw2"><div class="vpic"><div class="vflip"><div class="vstrip"></div></div></div><i class="vtshade"></i></div></div><i class="vedge"></i>';
     var w1 = back.querySelector('.vw1'), w2 = back.querySelector('.vw2'), pic = back.querySelector('.vpic'), flip = back.querySelector('.vflip'), strip = back.querySelector('.vstrip');
     var ims = [img(cur - 1), img(cur), img(cur + 1)], box = fullBox(cim || ims[1]);
     function place() {
@@ -118,7 +121,7 @@
 
     // — расхождение —
     var coverTop = cim ? cr.top - R.top : 0, splitY = cim ? cr.bottom - R.top : Math.round(H * 0.5);
-    var h = part(app, splitY, { through: cover ? [cover] : [], skip: cover ? [cim, cover.querySelector('.shade')] : [], duration: 520, total: 680 });
+    var h = part(app, splitY, { through: cover ? [cover] : [], skip: cover ? [cim, cover.querySelector('.shade'), cover.querySelector('canvas')].filter(Boolean) : [], down: cover ? [cover.querySelector('.poster')].filter(Boolean) : [], duration: 520, total: 680 });
     var y0a = cim ? Math.min(0, coverTop) : splitY, y0b = cim ? y0a : splitY - h.dT, y1a = splitY, y1b = splitY + h.dB, anchor = null;
     function ty(v) { return 'translate3d(0,' + v + 'px,0)'; }
     app.insertBefore(back, app.firstChild); app.appendChild(d);
@@ -131,14 +134,18 @@
       h.add(w2, [{ transform: ty(y0a - y1a + 2 * H) }, { transform: ty(y0b - y1b + 2 * H) }], 520);
       h.add(pic, [{ transform: ty(-y0a) }, { transform: ty(-y0b) }], 520);
       anchor = h.add(flip, cim ? fromCover(splitY, h.dB) : [{ transform: 'translate3d(' + -W * 0.04 + 'px,' + -H * 0.04 + 'px,0) scale(1.08)' }, { transform: 'translate3d(0px,0px,0) scale(1)' }], 520);
-      [].forEach.call(back.querySelectorAll('.vtshade,.vbshade'), function (s) { if (cim) h.add(s, [{ opacity: 1 }, { opacity: 0 }], 360, 'linear'); else s.style.display = 'none'; });
+      var tsh = back.querySelector('.vtshade'), edge = back.querySelector('.vedge');
+      if (cim) h.add(tsh, [{ opacity: 1 }, { opacity: 0 }], 360, 'linear'); else tsh.style.display = 'none';
+      // мягкий край нижней части: едет вместе с ней всю дорогу и гаснет только у самого низа экрана
+      h.add(edge, [{ transform: ty(splitY) }, { transform: ty(splitY + h.dB) }], 520);
+      h.add(edge, [{ opacity: 1 }, { opacity: 1, offset: .62 }, { opacity: 0 }], 520, 'linear');
       if (cover) cover.classList.add('parted');
       var from = function (el, y, delay, dur) { if (el) h.add(el, [{ translate: '0px ' + y + 'px', opacity: 0 }, { translate: '0px 0px', opacity: 1 }], dur || 240, EASE_IN, delay); };
       from(d.querySelector('.back'), -100, 400); from(d.querySelector('.vtitle'), -100, 420); from(d.querySelector('.vshare'), -100, 440);
       from(label, 140, 410); from(sbtn, 140, 440);
       h.add(d.querySelector('.vshade'), [{ opacity: 0 }, { opacity: 1 }], 320, 'linear', 360);
     }
-    h.play(1);
+    if (now) h.seek(h.T); else h.play(1);
 
     // — смена стиля: лента из трёх картинок едет за пальцем и доводится —
     var slide = null, stale = false;
@@ -226,13 +233,26 @@
         cleanup();
         if (stale) render();
         var f = ret && ret.isConnected ? ret : cim ? app.querySelector('.cover.rc img.ill') : null;
-        if (f) f.focus({ preventScroll: true });
+        if (f && byKeys) f.focus({ preventScroll: true });
       });
     };
     d.drop = cleanup;
     viewer = d; hSync();
-    d.querySelector('.back').focus({ preventScroll: true });
+    d.tabIndex = -1;
+    (byKeys ? d.querySelector('.back') : d).focus({ preventScroll: true });
   }
+  // Поворот или новый размер окна при открытой картинке: собираем заново в тех же координатах, без анимации
+  var vsT = null;
+  window.addEventListener('resize', function () {
+    if (!viewer || viewer.closing) return;
+    clearTimeout(vsT); vsT = setTimeout(function () {
+      if (!viewer || viewer.closing) return;
+      var bare = viewer.classList.contains('bare');
+      viewer.drop(); app.querySelectorAll(':scope > .screen .cover.rc img[data-focus]').forEach(function (im) { frame(im); });
+      openViewer({ instant: true });
+      if (bare && viewer) viewer.classList.add('bare');
+    }, 140);
+  });
   function closeViewer() { if (viewer) viewer.close(); }
   function dropViewer() { if (viewer) viewer.drop(); }
   app.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('img[data-act="viewer"]')) { e.preventDefault(); openViewer(); } });

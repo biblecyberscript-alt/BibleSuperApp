@@ -85,8 +85,7 @@
 .vstrip img{position:absolute;max-width:none;-webkit-user-drag:none}
 .vback img.side{visibility:hidden}.vback.sw img.side{visibility:visible}
 .vtshade{position:absolute;left:0;right:0;top:0;height:104px;background:linear-gradient(180deg,rgba(var(--ground-rgb),.5),rgba(var(--ground-rgb),0))}
-.vbshade{position:absolute;left:0;right:0;bottom:0;height:198px;background:linear-gradient(180deg,rgba(var(--ground-rgb),0),var(--ground))}
-.cover.parted{background:transparent}
+.cover.parted,.cover.rc.parted{background:transparent}
 .cover.parted>img.ill,.cover.parted>.shade,.cover.parted>.tiles{visibility:hidden}
 .viewer{position:absolute;inset:0;z-index:75;touch-action:none;user-select:none;-webkit-user-select:none}
 .viewer .vsh,.viewer .vshade{position:absolute;inset:0;pointer-events:none}
