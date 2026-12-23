@@ -376,7 +376,7 @@
     }, 90);
     sc.addEventListener('scroll', function () {
       st.classList.toggle('show', sc.scrollTop > 550);
-      if (later) return;
+      if (later) { sc._y = sc.scrollTop; return; }
       var end = document.getElementById('end'), lim = end ? end.offsetTop - sc.clientHeight * 0.6 : sc.scrollHeight;
       var p = Math.max(0, Math.min(1, sc.scrollTop / Math.max(1, lim)));
       if (bar) bar.style.transform = 'scaleX(' + p + ')';
@@ -407,6 +407,8 @@
     if (id === ui.chTab) return;
     var sc = document.getElementById('rscroll'), rib = app.querySelector('.rib'), y = sc ? sc.scrollTop : 0, x = (document.getElementById('ribtr') || {}).scrollLeft;
     var top = rib ? rib.offsetTop - 56 : 0;
+    // куда встать после перерисовки, решаем здесь — значит, старые запомненные места не нужны и длинный текст можно дорисовать следом
+    var k = 'bible:' + ui.ch + ':' + id; delete scrollMem[k]; delete ancMem[k];
     ui.chTab = id; render();
     var s2 = document.getElementById('rscroll'), tr = document.getElementById('ribtr');
     if (s2) s2.scrollTop = Math.min(y, Math.max(0, top));

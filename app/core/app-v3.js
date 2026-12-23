@@ -886,7 +886,7 @@
     }, 90);
     sc.addEventListener('scroll', function () {
       st.classList.toggle('show', sc.scrollTop > 550);
-      if (later) return;
+      if (later) { sc._y = sc.scrollTop; return; }
       var end = document.getElementById('end'), lim = end ? end.offsetTop - sc.clientHeight * 0.6 : sc.scrollHeight;
       var p = Math.max(0, Math.min(1, sc.scrollTop / Math.max(1, lim)));
       if (bar) bar.style.transform = 'scaleX(' + p + ')';
@@ -917,6 +917,8 @@
     if (id === ui.chTab) return;
     var sc = document.getElementById('rscroll'), rib = app.querySelector('.rib'), y = sc ? sc.scrollTop : 0, x = (document.getElementById('ribtr') || {}).scrollLeft;
     var top = rib ? rib.offsetTop - 56 : 0;
+    // куда встать после перерисовки, решаем здесь — значит, старые запомненные места не нужны и длинный текст можно дорисовать следом
+    var k = 'bible:' + ui.ch + ':' + id; delete scrollMem[k]; delete ancMem[k];
     ui.chTab = id; render();
     var s2 = document.getElementById('rscroll'), tr = document.getElementById('ribtr');
     if (s2) s2.scrollTop = Math.min(y, Math.max(0, top));
@@ -1084,7 +1086,10 @@
     sheetOnClose = opt.onClose || null; sheetRe = opt.re || null;
     var sh = layer.querySelector('.sheet'), sc = layer.querySelector('.scrim');
     revealImgs(layer);
-    requestAnimationFrame(function () { requestAnimationFrame(function () { sh.classList.add('in'); sc.classList.add('in'); }); });
+    if (opt.instant) {  // лист уже стоял на экране и только обновился — второй раз не выезжает
+      sh.classList.add('instant', 'in'); sc.classList.add('instant', 'in');
+      requestAnimationFrame(function () { requestAnimationFrame(function () { sh.classList.remove('instant'); sc.classList.remove('instant'); }); });
+    } else requestAnimationFrame(function () { requestAnimationFrame(function () { sh.classList.add('in'); sc.classList.add('in'); }); });
     dragSheet(sh, sc);
   }
   // Тянуть шторку вниз: идёт за пальцем 1:1, вверх — с сопротивлением; закрывает расстояние или быстрый взмах.
@@ -1262,12 +1267,12 @@
       '<button class="btn w" data-act="read" data-ch="' + n + '">Читать' + I('arrow', 18, 'currentColor', 2.4) + '</button><div><span class="meta">Перейти к стиху</span><div class="chgrid vgrid">' + cells + '</div></div></div></div>', { label: 'Глава ' + n, x: true });
     document.querySelectorAll('#layer img[data-focus]').forEach(function (im) { if (im.complete) frame(im); else im.onload = function () { frame(im); }; });
   }
-  function openAa() {
+  function openAa(instant) {
     function radio(items, cur, act) { return '<div class="radio" role="radiogroup">' + items.map(function (x) { return '<button role="radio" aria-checked="' + (x[0] == cur) + '"' + (act === 'fs' ? ' aria-label="Размер ' + x[0] + ' px"' : '') + ' class="' + (x[0] == cur ? 'on' : '') + '" data-act="' + act + '" data-id="' + x[0] + '"' + (x[2] ? ' style="font-size:' + x[2] + '"' : '') + '>' + x[1] + '</button>'; }).join('') + '</div>'; }
     openSheet('<div class="pad"><h2>Текст</h2><p style="margin:0;padding:14px 16px;border-radius:18px;background:var(--ground);font:400 ' + ui.fs + 'px/1.55 var(--f);color:var(--text)"><sup class="mono" style="letter-spacing:0;margin-right:6px">14</sup>а кто будет пить воду, которую Я дам ему, тот не будет жаждать вовек…</p>' +
       '<div style="display:flex;flex-direction:column;gap:8px"><span class="meta">Размер</span>' + radio([[13, 'А', '12px'], [14, 'А', '14px'], [16, 'А', '16px'], [18, 'А', '18px'], [20, 'А', '20px'], [22, 'А', '22px'], [24, 'А', '24px'], [26, 'А', '26px']], ui.fs, 'fs') + '<span class="meta" id="fslab" aria-live="polite">' + ({ 13: 'Мелкий', 14: 'Обычный', 16: 'Чуть крупнее', 18: 'Крупный', 20: 'Очень крупный', 22: 'Огромный', 24: 'Огромный+', 26: 'Максимальный' }[ui.fs] || '') + ' · ' + ui.fs + ' px</span></div>' +
       '<div style="display:flex;flex-direction:column;gap:8px"><span class="meta">Тема</span>' + radio([['dark', 'Графит'], ['light', 'Светлая']], ui.theme, 'theme') + '</div>' +
-      '<button class="setrow" style="margin:0;width:100%;border:0;height:auto;padding:6px 0" data-act="marks"><span style="display:flex;flex-direction:column;gap:2px"><b style="font:700 16px var(--f)">Разметка в тексте</b><span class="meta">Подчёркивания и значки на поле</span></span><span class="switch' + (ui.marks ? ' on' : '') + '" role="switch" aria-checked="' + ui.marks + '"></span></button></div>', { label: 'Настройки чтения' });
+      '<button class="setrow" style="margin:0;width:100%;border:0;height:auto;padding:6px 0" data-act="marks"><span style="display:flex;flex-direction:column;gap:2px"><b style="font:700 16px var(--f)">Разметка в тексте</b><span class="meta">Подчёркивания и значки на поле</span></span><span class="switch' + (ui.marks ? ' on' : '') + '" role="switch" aria-checked="' + ui.marks + '"></span></button></div>', { label: 'Настройки чтения', instant: instant });
   }
 
   /* ---------- «Интерфейс расходится» (общий жест: иллюстрация, карта, вход в игру) ---------- */
@@ -1863,7 +1868,7 @@
   }
 
   /* Шторка «Слои»: что подключено к тексту главы */
-  function openLayers() {
+  function openLayers(instant) {
     var rows = LIVE2.concat([['bsa.game', 'fgame', 'Игровой режим']], H.status('bsa.keyverses').installed ? [['bsa.keyverses', 'star', 'Ключевые стихи']] : []).map(function (x) {
       var st = H.status(x[0]), f = FMT[x[0]];
       return '<button class="lrow" data-act="lswitch" data-id="' + x[0] + '"><span class="li">' + I(x[1], 20) + '</span><span class="t"><b>' + x[2] + '</b><span>' + esc(!st.enabled && st.wanted ? 'Ждёт: ' + (st.blockedBy || []).map(function (b) { return b.label; }).join(', ') : f.sub()) + '</span></span><span class="switch' + (st.wanted ? ' on' : '') + '" role="switch" aria-checked="' + !!st.wanted + '"></span></button>';
@@ -1872,7 +1877,7 @@
       '<button class="lrow" data-act="lmarks"><span class="li">' + I('ftext', 20) + '</span><span class="t"><b>Разметка в тексте</b><span>Подчёркивания и значки на поле</span></span><span class="switch' + (ui.marks ? ' on' : '') + '" role="switch" aria-checked="' + ui.marks + '"></span></button></div>' +
       '<button class="link-card" style="justify-content:space-between" data-act="meet">Материал к встрече' + I('right', 18, 'var(--accent)', 2) + '</button>' +
       '<button class="link-card" style="justify-content:space-between" data-act="aa">Размер текста и тема' + I('right', 18, 'var(--accent)', 2) + '</button>' +
-      '<button class="link-card" style="justify-content:space-between" data-act="ws" data-id="shop">Ещё ' + SOON2.length + ' форматов в Мастерской' + I('right', 18, 'var(--accent)', 2) + '</button></div>', { label: 'Слои' });
+      '<button class="link-card" style="justify-content:space-between" data-act="ws" data-id="shop">Ещё ' + SOON2.length + ' форматов в Мастерской' + I('right', 18, 'var(--accent)', 2) + '</button></div>', { label: 'Слои', instant: instant });
   }
   /* Материал к встрече группы: данные data/meeting-v1.js, текст стихов — из текста главы */
   function meetData(n) {
@@ -4475,6 +4480,16 @@
     closeSheet(true); var mo2 = app.querySelector('.gmo'); if (mo2) mo2.remove(); ui.stack.push({ id: id, params: Object.assign({}, params || {}, { id: params && (params.entityId || params.routeId || params.eventId) }) }); render();
   }
 
+  // Тема — это только цвета: экран не пересобираем (прокрутка, лист и фокус остаются как были).
+  // Пересобрать нужно лишь там, где палитра зашита в адрес живой карты
+  function setTheme(id) {
+    ui.theme = id; saveUi();
+    var radios = app.querySelectorAll('#layer [data-act=theme]');
+    if (!radios.length || app.querySelector('iframe')) { render(); openAa(true); return; }
+    app.setAttribute('data-theme', id === 'light' ? 'light' : 'dark');
+    radios.forEach(function (b) { var on = b.dataset.id === id; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+  }
+
   /* ---------- События ---------- */
   var press = null;
   app.addEventListener('pointerdown', function (e) {
@@ -4505,9 +4520,9 @@
       case 'blb': ui.libB = ui.libB === id ? '' : id; render(); break;
       case 'bpv': openChPreview(+t.dataset.ch); break;
       case 'aa': openAa(); break;
-      case 'fs': ui.fs = +id; saveUi(); render(); openAa(); break;
-      case 'theme': ui.theme = id; saveUi(); render(); openAa(); break;
-      case 'marks': ui.marks = !ui.marks; saveUi(); render(); openAa(); break;
+      case 'fs': ui.fs = +id; saveUi(); render(); openAa(true); break;
+      case 'theme': setTheme(id); break;
+      case 'marks': ui.marks = !ui.marks; saveUi(); render(); openAa(true); break;
       case 'viewer': openViewer(); break;
       case 'vclose': closeViewer(); break;
       case 'vnext': if (viewer) viewer.next(1); break;
@@ -4548,7 +4563,7 @@
       case 'mgo': var mb0 = document.querySelector('#layer .body'); meetBack = { n: meetCur, y: mb0 ? mb0.scrollTop : 0 }; remQ(); closeSheet(true); goRead(chOf(id), id, 1); break;
       case 'mtback': var mb1 = meetBack; meetBack = null; var mc = document.getElementById('mtchip'); if (mc) mc.remove(); if (mb1) openMeeting(mb1.n, mb1.y); break;
       case 'mcopy': case 'mshare': var mt = meetText(meetCur); if (t.dataset.act === 'mshare' && navigator.share) { navigator.share({ text: mt }).catch(function () {}); break; } copyText(mt); toast('Скопировано'); break;
-      case 'lswitch': fToggle(id); render(); openLayers(); break;
+      case 'lswitch': fToggle(id); render(); openLayers(true); break;
       case 'nextstyle': nextStyle(+t.dataset.ch || ui.ch, t.dataset.id, +t.dataset.dir || 1); break;
       case 'hedit': ui.hedit = !ui.hedit; render(); if (ui.hedit) toast('В полной версии: порядок и состав плиток.'); break;
       case 'folder': openGames(); break;
@@ -4565,7 +4580,7 @@
         var ch0 = app.querySelector('.gchip'); if (ch0) ch0.remove();
         if (G() && ui.marks && ui.chTab === 'text') { var scn = scr.closest('.screen'); if (scn) scn.insertAdjacentHTML('beforeend', gChipHtml(ui.ch)); }
       })(); break;
-      case 'lmarks': ui.marks = !ui.marks; saveUi(); render(); openLayers(); break;
+      case 'lmarks': ui.marks = !ui.marks; saveUi(); render(); openLayers(true); break;
       case 'lswitch2': setFormat(id, true); render(); toast(id === 'bsa.keyverses' ? 'Включено: откройте главу и найдите ключевые стихи' : 'Формат добавлен'); break;
       case 'packadd': PACKS.filter(function (p) { return p.id === id; })[0].items.forEach(function (k) { if (k.indexOf('bsa.') === 0 && !H.status(k).wanted) setFormat(k, true); }); render(); toast('Сборка добавлена. В полной версии: подключение идей-форматов.'); break;
       case 'lgopen': var lh = (ui.stack[ui.stack.length - 1].params || {}).id; ui.lgOpen = { hero: lh, cat: ui.lgOpen && ui.lgOpen.hero === lh && ui.lgOpen.cat === id ? null : id }; render(); break;

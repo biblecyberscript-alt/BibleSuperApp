@@ -37,6 +37,16 @@
     closeSheet(true); var mo2 = app.querySelector('.gmo'); if (mo2) mo2.remove(); ui.stack.push({ id: id, params: Object.assign({}, params || {}, { id: params && (params.entityId || params.routeId || params.eventId) }) }); render();
   }
 
+  // Тема — это только цвета: экран не пересобираем (прокрутка, лист и фокус остаются как были).
+  // Пересобрать нужно лишь там, где палитра зашита в адрес живой карты
+  function setTheme(id) {
+    ui.theme = id; saveUi();
+    var radios = app.querySelectorAll('#layer [data-act=theme]');
+    if (!radios.length || app.querySelector('iframe')) { render(); openAa(true); return; }
+    app.setAttribute('data-theme', id === 'light' ? 'light' : 'dark');
+    radios.forEach(function (b) { var on = b.dataset.id === id; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+  }
+
   /* ---------- События ---------- */
   var press = null;
   app.addEventListener('pointerdown', function (e) {
@@ -67,9 +77,9 @@
       case 'blb': ui.libB = ui.libB === id ? '' : id; render(); break;
       case 'bpv': openChPreview(+t.dataset.ch); break;
       case 'aa': openAa(); break;
-      case 'fs': ui.fs = +id; saveUi(); render(); openAa(); break;
-      case 'theme': ui.theme = id; saveUi(); render(); openAa(); break;
-      case 'marks': ui.marks = !ui.marks; saveUi(); render(); openAa(); break;
+      case 'fs': ui.fs = +id; saveUi(); render(); openAa(true); break;
+      case 'theme': setTheme(id); break;
+      case 'marks': ui.marks = !ui.marks; saveUi(); render(); openAa(true); break;
       case 'viewer': openViewer(); break;
       case 'vclose': closeViewer(); break;
       case 'vnext': if (viewer) viewer.next(1); break;
@@ -110,7 +120,7 @@
       case 'mgo': var mb0 = document.querySelector('#layer .body'); meetBack = { n: meetCur, y: mb0 ? mb0.scrollTop : 0 }; remQ(); closeSheet(true); goRead(chOf(id), id, 1); break;
       case 'mtback': var mb1 = meetBack; meetBack = null; var mc = document.getElementById('mtchip'); if (mc) mc.remove(); if (mb1) openMeeting(mb1.n, mb1.y); break;
       case 'mcopy': case 'mshare': var mt = meetText(meetCur); if (t.dataset.act === 'mshare' && navigator.share) { navigator.share({ text: mt }).catch(function () {}); break; } copyText(mt); toast('Скопировано'); break;
-      case 'lswitch': fToggle(id); render(); openLayers(); break;
+      case 'lswitch': fToggle(id); render(); openLayers(true); break;
       case 'nextstyle': nextStyle(+t.dataset.ch || ui.ch, t.dataset.id, +t.dataset.dir || 1); break;
       case 'hedit': ui.hedit = !ui.hedit; render(); if (ui.hedit) toast('В полной версии: порядок и состав плиток.'); break;
       case 'folder': openGames(); break;
@@ -127,7 +137,7 @@
         var ch0 = app.querySelector('.gchip'); if (ch0) ch0.remove();
         if (G() && ui.marks && ui.chTab === 'text') { var scn = scr.closest('.screen'); if (scn) scn.insertAdjacentHTML('beforeend', gChipHtml(ui.ch)); }
       })(); break;
-      case 'lmarks': ui.marks = !ui.marks; saveUi(); render(); openLayers(); break;
+      case 'lmarks': ui.marks = !ui.marks; saveUi(); render(); openLayers(true); break;
       case 'lswitch2': setFormat(id, true); render(); toast(id === 'bsa.keyverses' ? 'Включено: откройте главу и найдите ключевые стихи' : 'Формат добавлен'); break;
       case 'packadd': PACKS.filter(function (p) { return p.id === id; })[0].items.forEach(function (k) { if (k.indexOf('bsa.') === 0 && !H.status(k).wanted) setFormat(k, true); }); render(); toast('Сборка добавлена. В полной версии: подключение идей-форматов.'); break;
       case 'lgopen': var lh = (ui.stack[ui.stack.length - 1].params || {}).id; ui.lgOpen = { hero: lh, cat: ui.lgOpen && ui.lgOpen.hero === lh && ui.lgOpen.cat === id ? null : id }; render(); break;

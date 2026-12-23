@@ -23,3 +23,4 @@
 
 /* стихи и конец главы, которые ещё дорисовываются (01-formats-bridge, «сначала первый экран») */
 .app [data-later] { display: none !important; }
+.sheet.instant,.scrim.instant{transition:none}
