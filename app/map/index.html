@@ -1180,7 +1180,8 @@ let jourTex = null, jourOn = false; const FOG_C = [0.91, 0.933, 0.945];   // т�
 let selDim = 0.45, quiet = 0, flatPlaces = false, flatMap = false;   // flatMap — та же карта строго сверху (карточка в шторке)
    // quiet — дороги и реки фоном; flatPlaces — места точками, без 3D-построек (превью)   // насколько притемнять всё вне выбранной области (превью — сильнее)   // модули добавляют сюда f(dt) → true, пока им нужны кадры (инерция и т. п.)
 function frame(now) {
-  raf = 0; const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now; let busy = false;
+  raf = 0; if (warm && asleep) return;   // карта спрятана или под жестом ухода — не рисуем; «проснись» позовёт кадр сам
+  const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now; let busy = false;
   const k = REDUCED ? 1 : 1 - Math.exp(-dt * camRate), k2 = REDUCED ? 1 : 1 - Math.exp(-dt * 6);
   if (stepFlight(now)) busy = true;
   for (const p of ['x', 'z', 'yaw', 'tilt']) { const dlt = goal[p] - cam[p]; if (Math.abs(dlt) > 1e-3) { cam[p] += dlt * k; busy = true; } else cam[p] = goal[p]; }

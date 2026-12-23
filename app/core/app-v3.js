@@ -2406,7 +2406,7 @@
   // закрыть: тот же жест в обратную сторону — интерфейс возвращается поверх карты
   function mapBack() {
     if (mapBusy) return;
-    mapBusy = true;
+    mapBusy = true; mapPost({ active: false });   // пока интерфейс возвращается, карта стоит: перерисовки не отнимают кадры у жеста
     var bk = ui.stack.pop(); transition('none');
     if (bk && bk.reSheet) bk.reSheet();
     var sh = app.querySelector(':scope > .layer .sheet'); if (sh) { sh.style.transition = 'none'; sh.classList.add('in'); app.querySelector(':scope > .layer .scrim').classList.add('in'); sh.offsetWidth; sh.style.transition = ''; }
