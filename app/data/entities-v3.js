@@ -29,6 +29,7 @@ window.BSA_ENTITIES={
         12,
         13,
         14,
+        15,
         16,
         17,
         18,
@@ -5232,6 +5233,12 @@ window.BSA_ENTITIES={
       "e": "person:jesus-christ",
       "s": 0,
       "l": 5
+    },
+    {
+      "v": "JHN.15.1",
+      "e": "person:jesus-christ",
+      "s": 0,
+      "l": 6
     },
     {
       "v": "JHN.15.8",
