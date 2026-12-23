@@ -151,11 +151,6 @@
       return '<button class="erow" ' + act + '><span class="evi">' + I(x[1], 20) + '</span><span class="t"><b>' + esc(x[2]) + '</b><span>' + esc(x[3]) + '</span></span></button>';
     });
   }
-  /* Встреча, шаг 3 — выбор форматов */
-  function onbPick() {
-    var sel = ui.onbSel || LIVE2.filter(function (x) { return H.on(x[0]); }).map(function (x) { return x[0]; });
-    return '<div class="opick">' + LIVE2.map(function (x) { var on = sel.indexOf(x[0]) >= 0; return '<button class="' + (on ? 'on' : '') + '" data-act="onbsel" data-id="' + x[0] + '" aria-pressed="' + on + '"><i>' + I(x[1], 24) + (on ? '<em>' + I('check', 12, 'currentColor', 3) + '</em>' : '') + '</i><span>' + x[2] + '</span></button>'; }).join('') + '</div>';
-  }
   /* Профиль: мои форматы, сборки, авторы */
   function profMine() {
     var mine = LIVE2.filter(function (x) { return H.status(x[0]).wanted; });
@@ -166,29 +161,74 @@
   }
 
 
-  /* ---------- Встреча (5 шагов) ---------- */
+  /* ---------- Встреча: один стих (Ин 4:9) всё время на экране, слои приходят вокруг него ---------- */
   var onb = 0;
-  function showOnboarding() {
-    var d = app.querySelector('.onb'); if (!d) { d = document.createElement('div'); d.className = 'onb'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Знакомство с BSA'); app.appendChild(d); }
-    var v9 = VERSE['JHN.4.9'].t, plain = '<sup class="mono" style="letter-spacing:0;margin-right:6px">4:9</sup>' + esc(v9);
-    var marked = '<sup class="mono" style="letter-spacing:0;margin-right:6px">4:9</sup><span class="e person">Женщина Самарянская</span> говорит Ему: как ты, будучи Иудей, просишь пить у меня, Самарянки? ибо Иудеи с Самарянами не сообщаются.';
-    var foot = [['Библия.<br>Слово в слово.', 'Текст не меняется. Всё остальное — рядом с ним.', 'Дальше'], ['Текст раскрывается<br>нажатием', 'Имена и места подчёркнуты. Вопросы — на поле справа.', 'Дальше'], ['Форматы —<br>как приложения', 'Карта, персонажи, путеводитель, иллюстрации, игра — это форматы. Их ставят из Мастерской и убирают одним нажатием.', 'Дальше'], ['Форматы<br>работают вместе', 'Одно нажатие на место в тексте — и карта покажет его, персонажи — кто там был, путеводитель — что важно знать.', 'Дальше'], ['Что интересно?', 'Отметьте форматы — их можно поменять в любой момент. Новые приходят из Мастерской.', 'Дальше'], ['Размер текста', 'Выберите, как удобнее читать. Позже это меняется в «Слоях» и в Профиле.', 'Начать читать']][onb];
-    var h = (onb === 0 ? '<img class="logo" src="assets/brand/logo-mark.webp" alt="BSA">' : '') + '<button class="skip" data-act="onb" data-id="skip">Пропустить</button>';
-    if (onb === 0) h += '<p class="verse" style="margin:0"><span>' + plain + '</span></p>';
-    if (onb === 1) h += '<div class="verse" style="top:150px"><p style="margin:0;flex:1">' + marked + '</p><span style="flex:none;color:var(--ink)">' + I('q', 22) + '</span></div><div class="bubble"><span style="font:500 16px/1.4 var(--f)">Почему иудеи с самарянами не сообщались?</span><span class="btn sm" style="align-self:flex-start;background:var(--ink);color:var(--ground)">Узнать</span></div>';
-    if (onb === 2) h += '<div class="opick st">' + LIVE2.concat([['bsa.game', 'fgame', 'Игра']]).map(function (x) { return '<div><i>' + I(x[1], 24) + '</i><span>' + x[2] + '</span></div>'; }).join('') + '<div><i>' + I('fws', 24) + '</i><span>Мастерская</span></div></div>';
-    if (onb === 3) h += '<p class="verse" style="margin:0;top:120px"><span><sup class="mono" style="letter-spacing:0;margin-right:6px">4:5</sup>' + esc(VERSE['JHN.4.5'].t).replace('Сихарь', '<span class="e place">Сихарь</span>') + '</span></p><div class="orows">' + [['fmap', 'Карта', 'где это'], ['fperson', 'Персонажи', 'кто там был'], ['fguide', 'Путеводитель', 'что важно знать']].map(function (x) { return '<div><i>' + I(x[0], 22) + '</i><span><b>' + x[1] + '</b> — ' + x[2] + '</span></div>'; }).join('') + '</div>';
-    if (onb === 4) h += onbPick();
-    if (onb === 5) h += '<div class="osz"><p style="font-size:' + (ui.fs >= 18 ? 18 : 14) + 'px"><sup class="mono">1:1</sup>' + esc(VERSE['JHN.1.1'] ? VERSE['JHN.1.1'].t : 'В начале было Слово, и Слово было у Бога, и Слово было Бог.') + '</p><div>' + [[14, 'Обычный', 14], [22, 'Крупный', 20]].map(function (o) { var on = (o[0] === 22) === (ui.fs >= 18); return '<button class="' + (on ? 'on' : '') + '" data-act="onbfs" data-id="' + o[0] + '" aria-pressed="' + on + '"><b style="font-size:' + o[2] + 'px">Аа</b><span>' + o[1] + '</span></button>'; }).join('') + '</div></div>';
-    h += '<div class="foot"><span class="mono num">0' + (onb + 1) + ' / 06</span><h1>' + foot[0] + '</h1><p>' + foot[1] + '</p><button class="btn w" style="height:56px;border-radius:28px;font-size:16px" data-act="onb" data-id="' + (onb === 5 ? 'done' : 'next') + '">' + foot[2] + '</button></div>';
-    d.innerHTML = h;
+  var OB = [
+    ['Библия.<br>Слово в слово.', 'Текст не меняется ни на букву. Всё остальное — рядом с ним.', 'Дальше'],
+    ['Имена и места —<br>под пальцем', 'Подчёркнутое в тексте открывается одним нажатием.', 'Дальше'],
+    ['Кто перед вами', 'Карточка человека: что о нём сказано в Писании и что известно из истории.', 'Дальше'],
+    ['Где это было', 'Колодец Иакова у Сихаря: путь из Иудеи в Галилею шёл через Самарию.', 'Дальше'],
+    ['Вопрос —<br>и ваш ответ', 'Без экзаменов и оценок. Выберите, что ближе вам.', 'Дальше'],
+    ['Выберите слои', 'Любой можно убрать или вернуть позже. Текст останется.', 'Открыть приложение']
+  ];
+  var OBQ = { q: 'Что тебе легче: заговорить с незнакомцем или ждать, пока заговорят с тобой?', o: ['Заговорить', 'Подождать'], a: 'Женщина удивлена: «Иудеи с Самарянами не сообщаются» (4:9). Паломники из Галилеи шли через Самарию, и по дороге бывали стычки.', s: 'Иосиф Флавий, Иудейские древности 20.6.1' };
+  function obSel() { return ui.onbSel || LIVE2.filter(function (x) { return H.on(x[0]); }).map(function (x) { return x[0]; }); }
+  function obBuild(d) {
+    var v = VERSE['JHN.4.9'], t = esc(v.t).replace('Женщина Самарянская', '<span class="ws-m ob-p">Женщина Самарянская</span>').replace('Самарянки?', '<span class="ws-m place ob-pl">Самарянки?</span>');
+    var st = styleSet(4), pic = st && st.list.length ? (st.list.filter(function (s) { return s.id === 'anime'; })[0] || st.list[0]).image : 'assets/ill/jhn4-anime.webp';
+    d.innerHTML = '<div class="ob-top"><button class="ob-aa" data-act="onbfs" aria-pressed="false" aria-label="Крупный текст">Аа</button><ol class="ob-dots" aria-hidden="true">' + OB.map(function () { return '<li></li>'; }).join('') + '</ol><button class="ob-skip" data-act="onb" data-id="skip">Пропустить</button></div>' +
+      '<div class="ob-stage"><div class="ob-art"><div class="ob-logo"><img src="assets/brand/logo-mark.webp" alt=""><span>Евангелие от Иоанна · глава 4</span></div><div class="ob-map"><img src="assets/map/flat/place-jacobs-well.webp" alt="Самария на карте, отмечен колодец Иакова"><span>Сихарь · колодец Иакова</span></div><div class="ob-ill"><img src="' + pic + '" alt="Картина к главе 4: разговор у колодца"></div></div>' +
+      '<div class="ob-verse"><p><sup>4:9</sup>' + t + '<span class="ws-q ob-qm" aria-hidden="true">?</span></p></div>' +
+      '<div class="ob-under"><div class="ob-person"><img src="assets/chars/samaritan-woman.webp" alt=""><span><b>Самарянка</b><span>Пришла к колодцу за водой и оставила водонос (4:7, 4:28)</span></span></div>' +
+      '<div class="ob-q"><p>' + OBQ.q + '</p><div>' + OBQ.o.map(function (o, i) { return '<button data-obq="' + i + '">' + o + '</button>'; }).join('') + '</div><p class="ob-a" aria-live="polite">' + OBQ.a + ' <em>' + OBQ.s + '</em></p></div>' +
+      '<div class="ob-layers" role="group" aria-label="Слои">' + LIVE2.map(function (x) { return '<button data-act="onbsel" data-id="' + x[0] + '"><i>' + I(x[1], 20, 'currentColor', 1.9) + '</i><span>' + x[2] + '</span><em>' + I('check', 14, 'currentColor', 2.8) + '</em></button>'; }).join('') + '</div></div></div>' +
+      '<div class="ob-foot"><div aria-live="polite"><h1></h1><p></p></div><button class="btn w ob-go" data-act="onb"></button></div>';
   }
+  function showOnboarding() {
+    var d = app.querySelector('.onb');
+    if (!d) { d = document.createElement('div'); d.className = 'onb'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'Знакомство с BSA'); app.appendChild(d); }
+    if (!d.querySelector('.ob-stage')) obBuild(d);
+    var s = OB[onb], sel = obSel(), big = ui.fs >= 18;
+    d.dataset.step = onb;
+    var layer = function (k, from) { return onb >= from && (onb < 5 || sel.indexOf(k) >= 0); };
+    var on = { mark: layer('bsa.dossier', 1), place: layer('bsa.map', 1), person: layer('bsa.dossier', 2), map: layer('bsa.map', 3), quest: layer('bsa.research', 4), ill: layer('bsa.illustrations', 5) };
+    Object.keys(on).forEach(function (k) { d.classList.toggle('has-' + k, on[k]); });
+    d.querySelector('.ob-p').classList.toggle('on', on.mark); d.querySelector('.ob-pl').classList.toggle('on', on.place);
+    d.classList.toggle('big', big);
+    var aa = d.querySelector('.ob-aa'); aa.dataset.id = big ? '14' : '22'; aa.setAttribute('aria-pressed', big);
+    [].forEach.call(d.querySelectorAll('.ob-dots li'), function (li, i) { li.className = i === onb ? 'on' : i < onb ? 'was' : ''; });
+    [].forEach.call(d.querySelectorAll('.ob-layers button'), function (b) { var x = sel.indexOf(b.dataset.id) >= 0; b.classList.toggle('on', x); b.setAttribute('aria-pressed', x); });
+    var h = d.querySelector('.ob-foot h1'), p = d.querySelector('.ob-foot p'), go = d.querySelector('.ob-go');
+    h.innerHTML = s[0]; p.textContent = s[1]; go.textContent = s[2]; go.dataset.id = onb === 5 ? 'done' : 'next';
+    var wrap = h.parentNode; wrap.classList.remove('ob-in'); void wrap.offsetWidth; wrap.classList.add('ob-in');
+    d.setAttribute('aria-label', 'Знакомство с BSA, шаг ' + (onb + 1) + ' из ' + OB.length);
+    if (!d.contains(document.activeElement)) { d.tabIndex = -1; d.focus({ preventScroll: true }); }
+  }
+  // Ответ на вопрос прямо во встрече
+  app.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-obq]'); if (!t) return;
+    var q = t.closest('.ob-q'); q.classList.add('answered');
+    [].forEach.call(q.querySelectorAll('[data-obq]'), function (b) { var x = b === t; b.classList.toggle('on', x); b.setAttribute('aria-pressed', x); });
+    var st = q.closest('.ob-stage'); setTimeout(function () { st.scrollTo({ top: st.scrollHeight, behavior: 'smooth' }); }, 60);
+  });
+  // Переход на главную без разрыва: копия встречи уходит поверх уже нарисованного экрана
+  app.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('.onb [data-act="onb"]'); if (!t || t.dataset.id === 'next') return;
+    var d = t.closest('.onb'), g = d.cloneNode(true); g.className = d.className + ' ob-ghost'; g.setAttribute('aria-hidden', 'true'); g.inert = true;
+    setTimeout(function () { app.appendChild(g); setTimeout(function () { g.remove(); }, 460); }, 0);
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    var d = app.querySelector('.onb:not(.ob-ghost)'); if (!d) return;
+    if (e.key === 'Escape') { e.preventDefault(); d.querySelector('.ob-skip').click(); }
+    else if (e.key === 'ArrowRight' && onb < OB.length - 1) { onb++; showOnboarding(); }
+    else if (e.key === 'ArrowLeft' && onb > 0) { onb--; showOnboarding(); }
+  });
 
   /* ---------- Мини-презентация: подсказки поверх настоящего интерфейса ---------- */
   var coach = null;
   function cfr(items) { return '<div class="cfr">' + items.map(function (x) { return '<span>' + (x[0].indexOf('<') === 0 ? '<i>' + x[0] + '</i>' : '<img src="' + x[0] + '" alt="">') + '<b>' + x[1] + '</b></span>'; }).join('') + '</div>'; }
   var COACH = [
-    { sel: '.hplus', t: 'Круг «+» — добавить новые форматы. Мастерская внизу: все форматы, включить или убрать одним нажатием.' },
+    { sel: '.hm-fmt', t: 'Форматы этой главы. «Настроить» — включить или убрать в Мастерской.' },
     { t: 'В тексте нажимайте на подчёркнутые имена и места.', x: function () { return '<p class="cvs">' + esc(VERSE['JHN.4.5'].t).replace('Сихарь', '<span class="e place">Сихарь</span>') + '</p>'; } },
     { t: 'В читалке слои переключаются под обложкой главы.', x: function () { return cfr([[I('ftext', 26), 'Текст'], [I('fperson', 26), 'Персонажи'], [I('fmap', 26), 'Места'], [I('fill', 26), 'Картинки']]); } }
   ];
