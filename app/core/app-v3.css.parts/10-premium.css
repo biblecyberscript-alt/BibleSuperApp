@@ -249,6 +249,7 @@ section.flow3{padding-bottom:12px}
 .ap i.th,.frow .thumb{position:relative}.ap i.th img,.frow .thumb img{display:block}
 /* подтверждение подключения: галочка с текстом на фоне страницы */
 .pkdone,.app[data-theme=light] .pkdone{background:none;height:44px;font:600 14px var(--f);color:var(--ink)}
+.fixbtn:has(>.pkdone){padding-top:8px;background:var(--ground);box-shadow:0 -14px 18px var(--ground)}
 /* Каталог: в разделе «Скоро» нет повторяющихся статусов, строка целиком кликабельна */
 .wlist.soon .soonb{display:none}
 .wlist.soon .wit{cursor:pointer}

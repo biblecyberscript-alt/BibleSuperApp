@@ -37,6 +37,15 @@
 .sp-sc .up .ic,.sp-sc .up .lab{color:var(--up)}.sp-sc .down .ic,.sp-sc .down .lab{color:var(--dn)}
 .sp-sc .up .ic,.sp-sc .down .ic{animation:spflash .7s cubic-bezier(.16,1,.3,1)}
 @keyframes spflash{35%{transform:scale(1.28)}}
+/* после хода: стрелка над шкалой показывает, куда она ушла, у кошелька — сколько пришло или ушло */
+.sp-sc .up .pv,.sp-sc .down .pv{color:var(--up);animation:spdelta 1.5s cubic-bezier(.16,1,.3,1)}
+.sp-sc .down .pv{color:var(--dn);animation-name:spdeltad}.sp-sc .down .pv svg{transform:rotate(180deg)}
+@keyframes spdelta{0%{opacity:0;transform:translateY(7px)}18%,70%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-4px)}}
+@keyframes spdeltad{0%{opacity:0;transform:translateY(-4px)}18%,70%{opacity:1;transform:none}100%{opacity:0;transform:translateY(5px)}}
+.sp .purse{position:relative}
+.sp .purse .dlt{position:absolute;left:50%;top:100%;margin-top:-4px;font:700 13px/16px var(--f);font-style:normal;font-variant-numeric:tabular-nums;color:var(--up);text-shadow:0 1px 4px rgba(0,0,0,.8);pointer-events:none;opacity:0;animation:spcoin 1.6s .2s cubic-bezier(.16,1,.3,1)}
+.sp .purse .dlt.neg{color:var(--dn)}
+@keyframes spcoin{0%{opacity:0;transform:translate(-50%,-6px)}20%,70%{opacity:1;transform:translate(-50%,4px)}100%{opacity:0;transform:translate(-50%,12px)}}
 .sp-help{position:absolute;left:16px;right:16px;top:calc(148px + var(--satx,0px));z-index:12;padding:12px 14px;border-radius:14px;background:var(--pp);color:var(--ink);font:400 14px/20px var(--f);box-shadow:0 12px 26px rgba(0,0,0,.45);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s,transform .18s,visibility .18s;pointer-events:none}
 .sp-help.on{opacity:1;visibility:visible;transform:none}
 /* середина */
@@ -85,6 +94,10 @@
 .sp-hint .ch{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;max-width:48%;padding:4px 14px;border-radius:22px;border:1px solid rgba(201,163,104,.38);font:600 13px/16px var(--f);color:var(--txt);text-align:center}
 .sp-hint .ch i{font-style:normal;color:var(--br);flex:none}
 .sp-hint .ch:hover{border-color:var(--cream)}
+.sp-hint{position:relative;z-index:3}
+.sp-hint .ch{transition:opacity .16s,transform .16s}
+.sp .sp-hint .ch.on{background:var(--cream);border-color:var(--cream);color:#21170E;transform:scale(1.04)}.sp .sp-hint .ch.on i{color:#21170E}
+.sp .sp-hint .ch.off{opacity:.3}
 .sp-hint.teach .ch{border-color:var(--br);color:var(--cream)}
 .sp-hint .sw{display:none;font:600 13px/16px var(--f);color:var(--cream)}
 @media (hover:none),(pointer:coarse){
@@ -313,5 +326,18 @@
   .sp *,.sp *::before,.sp *::after{animation:none!important}
   .sp-sc .fc,.sp-sc .fc>span,.sp .coin,.paper .opa img{transition:none}
   .sp-help{transform:none;transition:opacity .15s,visibility .15s}
+}
+/* планшет: стол и лист не растягиваются на всю ширину */
+@media (min-width:600px) and (max-width:1079px){
+  .sp:not(.spm)>.sp-top,.sp>.sp-sc,.sp>.sp-main{width:100%;max-width:600px;margin-left:auto;margin-right:auto;box-sizing:border-box}
+  .sp .sp-pop,.sp .sp-scroll,.sp .sp-help,.spm .mb,.sp.spm .mt{left:max(20px,calc(50% - 280px));right:max(20px,calc(50% - 280px))}
+}
+@media (min-width:600px) and (max-width:1079px) and (min-height:800px){
+  .sp-cw{width:min(100cqw - 60px,(100cqh - 64px) * .857,420px)}
+  .sp-wz{height:clamp(190px,26%,270px)}
+  .sp-win .tx,.sp-win .ln p{font-size:20px;line-height:29px}
+  .sp-win .ask{font-size:20px;line-height:28px}
+  .paper .pb{padding:32px 40px}
+  .paper p{font-size:19px;line-height:29px}
 }
 /* ---------- конец блока игры ---------- */
