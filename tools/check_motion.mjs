@@ -82,7 +82,8 @@ const PROBE = `window.__measure=(act,ms)=>new Promise((done,fail)=>{
     if(++n===4)setTimeout(()=>{t0=performance.now();try{act()}catch(e){fail(e)}},0);
     if(t0!=null&&now-t0>ms){po.takeRecords().forEach(e=>tasks.push(e));po.disconnect();
       const lt=tasks.filter(e=>e.startTime>=t0-5).map(e=>e.duration);
-      return done({max:Math.max(0,...frames),over:frames.filter(x=>x>50).length,task:Math.max(0,...lt)});}
+      // первый кадр — отклик на нажатие (экран собирается), остальные — само движение
+      return done({max:Math.max(0,...frames),mid:Math.max(0,...frames.slice(1)),over:frames.filter(x=>x>50).length,task:Math.max(0,...lt)});}
     requestAnimationFrame(f);}
   requestAnimationFrame(f);});`;
 
@@ -129,17 +130,18 @@ async function main() {
       ((results[j.n] ||= [])[j.k] ||= []).push(r);
     }
   }));
-  const sum = list => ({ max: Math.round(median(list.map(r => r.max))), over: median(list.map(r => r.over)), task: Math.round(median(list.map(r => r.task))), error: list.find(r => r.error)?.error });
+  const sum = list => ({ max: Math.round(median(list.map(r => r.max))), mid: Math.round(median(list.map(r => r.mid || 0))), over: median(list.map(r => r.over)), task: Math.round(median(list.map(r => r.task))), error: list.find(r => r.error)?.error });
   const out = {};
   const pad = (s, w) => String(s).padEnd(w), num = s => String(s).padStart(5);
-  console.log(pad('Переход', 26) + (VS ? '  до: кадр  >50  task │' : '') + '  кадр  >50  task   (мс, медиана из ' + RUNS + ', CPU×' + CPU + ')');
+  console.log('мс, медиана из ' + RUNS + ', CPU×' + CPU + '. «кадр» — самый долгий; «в движ.» — самый долгий после первого (само движение); «>50» — сколько долгих кадров');
+  console.log(pad('Переход', 26) + (VS ? '  до: кадр в движ.  >50  task │ после:' : '') + '  кадр в движ.  >50  task');
   let bad = 0;
   for (const n of names) {
     const rows = results[n].map(sum); out[n] = { title: scenarios[n][0], runs: rows };
-    const cell = r => num(r.max) + num(r.over) + num(r.task);
+    const cell = r => num(r.max) + '  ' + num(r.mid) + num(r.over) + num(r.task);
     const now = rows[rows.length - 1];
     if (now.max > 50) bad++;
-    console.log(pad(scenarios[n][0], 26) + (VS ? '    ' + cell(rows[0]) + ' │' : '') + ' ' + cell(now) + (now.max > 50 ? '  ✗' : '') + (rows.map(r => r.error).find(Boolean) ? '  ОШИБКА: ' + rows.map(r => r.error).find(Boolean) : ''));
+    console.log(pad(scenarios[n][0], 26) + (VS ? '    ' + cell(rows[0]) + ' │       ' : '') + ' ' + cell(now) + (now.max > 50 ? '  ✗' : '') + (rows.map(r => r.error).find(Boolean) ? '  ОШИБКА: ' + rows.map(r => r.error).find(Boolean) : ''));
   }
   console.log(`Переходов: ${names.length}, с кадром >50 мс: ${bad}. Заняло ${Math.round((Date.now() - started) / 1000)} с.`);
   if (opt('json')) await writeFile(opt('json'), JSON.stringify(out, null, 1));

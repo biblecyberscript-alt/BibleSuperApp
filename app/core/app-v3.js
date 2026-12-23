@@ -310,12 +310,12 @@
     var list = laterList(); if (!list.length) return;
     list.forEach(function (x) { x.setAttribute('data-later', ''); });
     var L = later = { list: list, i: 0, after: [] };
-    L.timer = setTimeout(function () { if (later === L) laterFlush(); }, 900);  // запас, если кадры не идут (вкладка скрыта)
+    L.timer = setTimeout(function () { if (later === L) laterFlush(); }, 1500);  // запас, если кадры не идут (вкладка скрыта)
     function step() {
       requestAnimationFrame(function () { setTimeout(function () {
         if (later !== L) return;
         if (L.i >= L.list.length) return laterFlush();
-        var size = L.list[0].classList.contains('gsec') ? 1 : 20;
+        var size = L.list[0].classList.contains('gsec') ? 1 : 14;
         for (var end = Math.min(L.list.length, L.i + size); L.i < end; L.i++) L.list[L.i].removeAttribute('data-later');
         step();
       }, 0); });
@@ -635,7 +635,8 @@
       S.r = requestAnimationFrame(tick);
     }
     draw(0, last / 1000);
-    S.r = requestAnimationFrame(tick);
+    // первые полсекунды — переход: частицы стоят и не отнимают кадры у движения
+    S.t = setTimeout(function () { if (air !== S) return; last = performance.now(); S.r = requestAnimationFrame(tick); }, 620);
   }
   // Первое появление главы: один собранный выход плаката (≤700 мс). Без анимации всё и так на месте
   var revealed = 0;

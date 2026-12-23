@@ -125,7 +125,8 @@
       S.r = requestAnimationFrame(tick);
     }
     draw(0, last / 1000);
-    S.r = requestAnimationFrame(tick);
+    // первые полсекунды — переход: частицы стоят и не отнимают кадры у движения
+    S.t = setTimeout(function () { if (air !== S) return; last = performance.now(); S.r = requestAnimationFrame(tick); }, 620);
   }
   // Первое появление главы: один собранный выход плаката (≤700 мс). Без анимации всё и так на месте
   var revealed = 0;
