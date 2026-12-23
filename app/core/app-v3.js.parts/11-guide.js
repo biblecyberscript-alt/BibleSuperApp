@@ -108,7 +108,7 @@
     gPillOff(); app.querySelectorAll('.shint').forEach(function (x) { x.remove(); });
     var m = gMarkBy(id, vid), sc = document.getElementById('rscroll'), row = sc && sc.querySelector('.v[data-vid="' + vid + '"]'); if (!m || !row) return;
     gRestoreVerses(); gOpenNow = null; gUnmarkButton(prev);
-    if (kind === 'f' && !m.open && !H.isOpen('fact', id)) { gcmd('openFact', { factId: id }); gReset(); m = gMarkBy(id, vid); m.fresh = true; }
+    if (kind === 'f' && !m.open && !H.isOpen('fact', id)) { gcmd('openFact', { factId: id }); gReset(); m = gMarkBy(id, vid); m.fresh = true; gRefresh(chOf(vid)); }
     gOpenNow = { kind: kind, id: id, vid: vid };
     if (m.phrase && (!m.origin || m.origin.verseId === vid)) row.querySelector('p').innerHTML = '<sup>' + vOf(vid) + '</sup>' + verseText(VERSE[vid], m.phrase).replace('<mark class="ask">', '<mark class="ask g">');
     else row.querySelector('p').innerHTML = '<sup>' + vOf(vid) + '</sup><mark class="ask g">' + verseText(VERSE[vid]) + '</mark>';
@@ -129,6 +129,13 @@
     if (!keepScroll) gShowVerse(sc, row, w);
   }
   function gFace(kind, m) { return kind === 'q' ? (m.answered ? 'joy' : 'think') : 'fact'; }
+  // Открыли остановку или ответили — счётчики чипа и находки в конце главы обновляются на месте
+  function gRefresh(n) {
+    var b = gBook(n); if (!b) return;
+    var f = document.querySelector('#end .gfind'); if (f) f.outerHTML = gFindings(b);
+    var c = document.querySelector('#gchip .gcount'); if (c) c.innerHTML = '<b>' + b.found + '</b>/' + b.total;
+    var m = document.querySelector('#gchip .gcmini'); if (m) m.setAttribute('aria-label', 'Путеводитель главы: найдено ' + b.found + ' из ' + b.total);
+  }
   // Стих целиком между липкой шапкой и макушкой учёного
   function gShowVerse(sc, row, w) {
     var rt = row.getBoundingClientRect().top - sc.getBoundingClientRect().top, hb = row.offsetHeight;
@@ -458,7 +465,7 @@
         var ow = t.closest('.gown'), txt = t.dataset.o === 'own' ? (ow && ow.querySelector('textarea') || {}).value : null;
         if (t.dataset.o === 'own' && !(txt || '').trim()) { if (ow) ow.querySelector('textarea').focus(); return; }
         var kb2 = t.matches(':focus-visible');
-        gcmd('answer', { questionId: id, option: t.dataset.o, text: txt || undefined }); gReset();
+        gcmd('answer', { questionId: id, option: t.dataset.o, text: txt || undefined }); gReset(); if (gOpenNow) gRefresh(chOf(gOpenNow.vid));
         var cl = app.querySelector('.gsh:not(.out) .gcl'), m = gOpenNow && gMarkBy(id, gOpenNow.vid);
         if (cl && m) { var bd = cl.querySelector('.gbody'), y = bd ? bd.scrollTop : 0; cl.innerHTML = gQuestionHtml(m, gOpenNow.vid); cl.querySelector('.gbody').scrollTop = y; var pw = app.querySelector('.gsh:not(.out) .gpkw'); if (pw) pw.innerHTML = MPEEK('joy'); (kb2 && cl.querySelector('.gopt.on') || cl).focus({ preventScroll: true }); }
         break;

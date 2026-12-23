@@ -349,8 +349,9 @@ mark.ask.g{background:color-mix(in srgb,var(--lime) 20%,transparent);color:inher
 .gfacts .gmain{margin-bottom:10px}
 
 /* крупный текст: записи и пояснения растут вместе с настройкой чтения */
-.app:not([data-big="0"]) :is(.gctx,.gq,.gopt,.grep p,.gcl .fc-s,.ghook,.gline span,.gnotes q,.gsay p){font-size:calc(var(--fs)*.82)}
-.app:not([data-big="0"]) :is(.gch b,.gstop b,.gqlist b,.gcardo b){font-size:calc(var(--fs)*.8)}
+/* в шторках крупный текст уже даёт общий zoom — здесь только экраны и панель у стиха */
+.app:not([data-big="0"]) :is(.gcl,.gend,.gdiary,.gscene) :is(.gctx,.gq,.gopt,.grep p,.fc-s,.gnotes q,.gsay p){font-size:calc(var(--fs)*.82)}
+.app:not([data-big="0"]) :is(.gend,.gdiary,.gscene) :is(.gch b,.gqlist b,.gcardo b){font-size:calc(var(--fs)*.8)}
 .app:not([data-big="0"]) :is(.gsix em,.glit em){display:none}
 .app:not([data-big="0"]) .gcl{max-height:62vh}
 .app:not([data-big="0"]) .gpkw{height:64px}
@@ -371,3 +372,4 @@ mark.ask.g{background:color-mix(in srgb,var(--lime) 20%,transparent);color:inher
 @keyframes gfade{from{opacity:0}to{opacity:1}}
 /* закладка и «к встрече» не садятся на чип путеводителя */
 .screen:has(.gchip:not(.cov):not(.away)) .bmchip{bottom:158px}
+.screen:has(>.gsh:not(.out)) .gchip{opacity:0}.screen:has(>.gsh:not(.out)) .gchip>*{visibility:hidden;pointer-events:none}
