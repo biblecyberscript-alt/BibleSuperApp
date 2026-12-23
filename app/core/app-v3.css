@@ -435,6 +435,7 @@ mark.ask.fade{background:rgba(242,246,248,.05);color:inherit;text-decoration-col
 .phead .bust.seen,.phead img.flat.seen{animation:none;opacity:1}
 .phead .bwrap.seen .ph{display:none}
 
+/* ---------- Карточка факта: шесть направлений (знак и тон) ---------- */
 /* ---------- Карточка персонажа v2 ---------- */
 /* стили, которые раньше лежали в блоке «Путь»: карточка прогресса, древо родства, аватары, метки */
 .av.s28{width:28px;height:28px;border-radius:999px;font-size:10px}
@@ -2112,3 +2113,4 @@ section.flow3{padding-bottom:12px}
 .gcl.gsheet .gcx{top:12px;right:10px}
 @media (prefers-reduced-motion:reduce){.gsh,.gsh.out,.gsh .gpkw{animation:none}}
 .gcl.gsheet .gopt:not(.on):not(.own){background:rgba(25,37,42,.08)}
+/* ---------- Движение: переходы экранов, просмотр иллюстрации ---------- */
