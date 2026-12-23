@@ -65,6 +65,7 @@
 
   /* ---------- Полная иллюстрация ---------- */
   var viewer = null, byKeys = false;
+  var EASE_TINT = 'cubic-bezier(.3,.22,.7,.78)';  // подсветка обложки: почти ровно, только мягкие начало и конец
   // фокус-кольцо показываем только тем, кто ходит клавиатурой: после касания и мыши его не должно быть
   window.addEventListener('keydown', function () { byKeys = true; }, true);
   window.addEventListener('pointerdown', function () { byKeys = false; }, true);
@@ -99,7 +100,7 @@
     }
 
     back.className = 'vback' + (still ? ' still' : '');
-    back.innerHTML = '<div class="vw1"><div class="vw2"><div class="vpic"><div class="vflip"><div class="vstrip"></div></div></div><i class="vtshade"></i></div></div><i class="vedge"></i>';
+    back.innerHTML = '<div class="vw1"><div class="vw2"><div class="vpic"><div class="vflip"><div class="vstrip"></div></div></div></div></div><i class="vedge"></i>';
     var w1 = back.querySelector('.vw1'), w2 = back.querySelector('.vw2'), pic = back.querySelector('.vpic'), flip = back.querySelector('.vflip'), strip = back.querySelector('.vstrip');
     var ims = [img(cur - 1), img(cur), img(cur + 1)], box = fullBox(cim || ims[1]);
     function place() {
@@ -136,10 +137,17 @@
 
     // — расхождение —
     var coverTop = cim ? cr.top - R.top : 0, splitY = cim ? cr.bottom - R.top : Math.round(H * 0.5);
-    var h = part(app, splitY, { through: cover ? [cover] : [], skip: cover ? [cim, cover.querySelector('.shade'), cover.querySelector('canvas')].filter(Boolean) : [], down: cover ? [cover.querySelector('.poster')].filter(Boolean) : [], duration: 520, total: 680 });
+    var h = part(app, splitY, { through: cover ? [cover] : [], skip: cover ? [cim, cover.querySelector('.shade'), cover.querySelector('.dust')].filter(Boolean) : [], down: cover ? [cover.querySelector('.poster')].filter(Boolean) : [], duration: 520, total: 680 });
     var y0a = cim ? Math.min(0, coverTop) : splitY, y0b = cim ? y0a : splitY - h.dT, y1a = splitY, y1b = splitY + h.dB, anchor = null;
     function ty(v) { return 'translate3d(0,' + v + 'px,0)'; }
+    // «пиксели света» лежат над картинкой и под кнопками; проявляются, когда интерфейс уже почти ушёл
+    var glow = document.createElement('div'); glow.className = 'vglow'; d.insertBefore(glow, d.firstChild);
+    function sprinkle() {
+      var p = dust(n, faceZone(ims[1].getAttribute('src'), box, W, H)); glow.textContent = ''; if (!p) return;
+      glow.appendChild(p); if (p.animate) p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, easing: 'linear' });
+    }
     app.insertBefore(back, app.firstChild); app.appendChild(d);
+    h.add(glow, [{ opacity: 0 }, { opacity: 1 }], 320, 'linear', 360);
     if (still) {
       w1.style.transform = ty(-H); w2.style.transform = ty(H);
       h.add(back, [{ opacity: 0 }, { opacity: 1 }]); h.add(d, [{ opacity: 0 }, { opacity: 1 }]);
@@ -149,19 +157,29 @@
       h.add(w2, [{ transform: ty(y0a - y1a + 2 * H) }, { transform: ty(y0b - y1b + 2 * H) }], 520);
       h.add(pic, [{ transform: ty(-y0a) }, { transform: ty(-y0b) }], 520);
       anchor = h.add(flip, cim ? fromCover(splitY, h.dB) : [{ transform: 'translate3d(' + -W * 0.04 + 'px,' + -H * 0.04 + 'px,0) scale(1.08)' }, { transform: 'translate3d(0px,0px,0) scale(1)' }], 520);
-      var tsh = back.querySelector('.vtshade'), edge = back.querySelector('.vedge');
-      if (cim) h.add(tsh, [{ opacity: 1 }, { opacity: 0 }], 360, 'linear'); else tsh.style.display = 'none';
+      var edge = back.querySelector('.vedge');
       // мягкий край нижней части: едет вместе с ней всю дорогу и гаснет только у самого низа экрана
       h.add(edge, [{ transform: ty(splitY) }, { transform: ty(splitY + h.dB) }], 520);
-      h.add(edge, [{ opacity: 1 }, { opacity: 1, offset: .62 }, { opacity: 0 }], 520, 'linear');
-      if (cover) cover.classList.add('parted');
+      // из обложки край проявляется постепенно, пока растворяется её подсветка: в первом кадре картинка та же, что в читалке
+      var soft = cim ? .45 : 1;
+      h.add(edge, [{ opacity: cim ? 0 : 1 }, { opacity: soft, offset: .5 }, { opacity: soft, offset: .62 }, { opacity: 0 }], 520, 'linear');
+      if (cover) {
+        cover.classList.add('parted');
+        // подсветка обложки не пропадает разом: остаётся на месте и растворяется вместе с уходом интерфейса (и так же возвращается)
+        var tint = cover.querySelector('.shade'), dots = cover.querySelector('.dust'), gone = [{ opacity: 1 }, { opacity: 0 }];
+        var long = h.T - 2;  // на 2 мс короче жеста: при равной длине Chrome на обратном ходу сразу показывает подсветку непрозрачной
+        h.add(tint, gone, long, EASE_TINT);
+        var tail = document.createElement('i'); tail.className = 'vtail'; tail.style.top = splitY + 'px'; back.appendChild(tail);
+        h.add(tail, gone, long, EASE_TINT);
+        if (dots) h.add(dots, gone, long, EASE_TINT);
+      }
       var from = function (el, y, delay, dur) { if (el) h.add(el, [{ translate: '0px ' + y + 'px', opacity: 0 }, { translate: '0px 0px', opacity: 1 }], dur || 240, EASE_IN, delay); };
       from(d.querySelector('.back'), -100, 400); from(d.querySelector('.vtitle'), -100, 420); from(d.querySelector('.vshare'), -100, 440);
       from(label, 140, 410); from(sbtn, 140, 440);
       h.add(d.querySelector('.vshade'), [{ opacity: 0 }, { opacity: 1 }], 320, 'linear', 360);
     }
     if (now) h.seek(h.T); else h.play(1);
-    setTimeout(function () { if (viewer === d) addSides(); }, h.T + 60);  // в документ — когда движение кончилось
+    setTimeout(function () { if (viewer === d) { addSides(); sprinkle(); } }, h.T + 60);  // в документ — когда движение кончилось
 
     // — смена стиля: лента из трёх картинок едет за пальцем и доводится —
     var slide = null, stale = false;
@@ -181,6 +199,7 @@
       else { var last = ims.pop(); last.src = list[(cur - 1 + count) % count].image; ims.unshift(last); }
       strip.textContent = ''; ims.forEach(function (im) { strip.appendChild(im); }); place();
       var next = dir > 0 ? ims[2] : ims[0]; if (next.decode) next.decode().catch(function () {});
+      sprinkle();  // у новой картинки лица в других местах
       if (ui.tab === 'bible' && !ui.stack.length) nextStyle(n, list[cur].id, dir, ims[1]);  // обложка под нами обновляется на месте
       else { BSA.settings.set('bsa.illustrations', 'styleId', list[cur].id); stale = true; }
     }
@@ -247,8 +266,8 @@
       d.closing = true; hSync(); clearTimeout(labelT);
       if (slide) { slide.cancel(); slide = null; commit(); move(0); sides(false); }
       if (anchor && cim) anchor.effect.setKeyframes(fromCover(splitY, h.dB));
-      if (d.classList.contains('bare') && h.time() > h.D) h.seek(h.D);  // кнопки уже спрятаны — не ждём их ухода
-      h.join(function () {
+      // чуть медленнее общего обратного хода: подсветка обложки возвращается около 600 мс
+      h.play(-1.1, function () {
         cleanup();
         if (stale) render();
         var f = ret && ret.isConnected ? ret : cim ? app.querySelector('.cover.rc img.ill') : null;

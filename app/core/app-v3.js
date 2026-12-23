@@ -454,7 +454,7 @@
     app.style.setProperty('--fs', ui.fs + 'px'); app.dataset.big = ui.fs >= 26 ? 2 : ui.fs >= 20 ? 1 : 0;
     var key = top ? 'p:' + top.id + JSON.stringify(top.params || {}) : ui.tab + (ui.tab === 'bible' ? ':' + ui.ch + ':' + ui.chTab : '');
     var html = top ? renderPage(top) : ui.tab === 'home' ? renderHome() : ui.tab === 'bible' ? renderReader() : ui.tab === 'workshop' ? renderWorkshop() : renderProfile();
-    hintQ = []; sheetOn = false; hSync();
+    hintQ = []; sheetOn = false; app.classList.remove('sheeted'); hSync();
     // переход: что было и что стало
     var at = { key: key, depth: ui.stack.length, top: top && top.id, tab: ui.tab, ch: ui.ch }, tk = navKind(navAt, at), nav0 = navRects(), made = null, fresh = !navAt || navAt.key !== key; navAt = at;
     if (viewer) dropViewer();
@@ -522,7 +522,6 @@
     var cls = mode === 'home' ? 'cover home-cover' : 'cover rc';
     var h = '<section class="' + cls + (img ? '' : ' typo') + '" aria-label="Обложка главы ' + n + '"' + (mode === 'home' ? '' : ' style="' + tintVars(n) + '"') + '>';
     if (img) h += '<img class="ill" src="' + img + '" alt="Иллюстрация к главе ' + n + '" data-act="viewer" tabindex="0" data-focus="' + (b.focus || 0.5) + '" data-t="' + (mode === 'home' ? 0.26 : 0.43) + '">';
-    if (mode !== 'home') h += '<canvas class="air" aria-hidden="true"></canvas>';
     h += '<div class="shade"></div>';
     if (mode === 'home') {
       h += '<div class="top"><img src="assets/brand/logo.webp" alt="Bible Super App" style="height:28px"><button class="glass" data-act="search" aria-label="Поиск">' + I('search', 19, 'currentColor', 2) + '</button></div>';
@@ -537,87 +536,54 @@
     return h + (img ? '<span class="vexp" aria-hidden="true">' + I('expand', 15, 'currentColor', 2) + '</span>' : '') + '</section>';
   }
 
-  /* Оттенок и частицы живого слоя у каждой главы: [тёмный, светлый, слой, частиц, цвет частиц] */
+  /* Оттенок каждой главы: [тёмный, светлый] */
   var TINT = {
-    1: ['#1E4750', '#BFE6DF', 'motes', 22, '255,226,170'], 2: ['#3C4A22', '#DDE9B8', 'embers', 18, '255,190,110'],
-    3: ['#1F2C5A', '#C3CCFF', 'stars', 34, '214,224,255'], 4: ['#5A3D1C', '#F6DCA6', 'dust', 30, '255,232,190'],
-    5: ['#14505A', '#B5ECE6', 'ripple', 6, '205,250,244'], 6: ['#0F3458', '#B4DAF5', 'spray', 36, '214,238,255'],
-    7: ['#593621', '#F7CFAE', 'ripple', 5, '255,230,205'], 8: ['#4A343A', '#EFCFD2', 'embers', 14, '255,214,170'],
-    9: ['#125358', '#BDF0E4', 'motes', 24, '220,255,240'], 10: ['#2F4A2C', '#CFE8B8', 'dust', 24, '230,245,200'],
-    11: ['#4A4636', '#E8E0C2', 'motes', 14, '255,240,205'], 12: ['#23502F', '#C8EDB4', 'leaves', 9, '176,214,120'],
-    13: ['#5A3318', '#FFD3A0', 'embers', 14, '255,196,120'], 14: ['#59281F', '#FFC6AE', 'embers', 14, '255,184,128'],
-    15: ['#4A5220', '#E3EFA6', 'leaves', 9, '196,220,110'], 16: ['#46304E', '#E6CDEF', 'motes', 18, '236,214,255'],
-    17: ['#1B2760', '#C0C8FF', 'stars', 38, '220,228,255'], 18: ['#4E2A1E', '#FFBE94', 'embers', 20, '255,160,90'],
-    19: ['#2C3644', '#CBD6E4', 'dust', 10, '205,215,228'], 20: ['#3D2F5E', '#DCCBFF', 'motes', 20, '255,214,232'],
-    21: ['#24476A', '#F8D5C4', 'ripple', 6, '255,222,200']
+    1: ['#1E4750', '#BFE6DF'], 2: ['#3C4A22', '#DDE9B8'], 3: ['#1F2C5A', '#C3CCFF'], 4: ['#5A3D1C', '#F6DCA6'],
+    5: ['#14505A', '#B5ECE6'], 6: ['#0F3458', '#B4DAF5'], 7: ['#593621', '#F7CFAE'], 8: ['#4A343A', '#EFCFD2'],
+    9: ['#125358', '#BDF0E4'], 10: ['#2F4A2C', '#CFE8B8'], 11: ['#4A4636', '#E8E0C2'], 12: ['#23502F', '#C8EDB4'],
+    13: ['#5A3318', '#FFD3A0'], 14: ['#59281F', '#FFC6AE'], 15: ['#4A5220', '#E3EFA6'], 16: ['#46304E', '#E6CDEF'],
+    17: ['#1B2760', '#C0C8FF'], 18: ['#4E2A1E', '#FFBE94'], 19: ['#2C3644', '#CBD6E4'], 20: ['#3D2F5E', '#DCCBFF'],
+    21: ['#24476A', '#F8D5C4']
   };
-  /* ---------- Живой слой обложки: один маленький холст (половина размера), 30 кадров/с, до 40 частиц ---------- */
-  var air = null;
-  function airStop() { if (air) { clearTimeout(air.t); cancelAnimationFrame(air.r); air = null; } }
-  function airStart(cv, n) {
-    airStop();
-    if (!cv || reduced()) return;
-    var w = Math.round(cv.clientWidth / 2), h = Math.round(cv.clientHeight / 2), cx = w && h ? cv.getContext('2d') : null;
-    if (!cx) return;
-    cv.width = w; cv.height = h;
-    var t = TINT[n] || TINT[1], kind = t[2], col = t[4];
-    var dot = document.createElement('canvas'); dot.width = dot.height = 16;
-    var dx = dot.getContext('2d'), gr = dx.createRadialGradient(8, 8, 0, 8, 8, 8);
-    gr.addColorStop(0, 'rgba(' + col + ',1)'); gr.addColorStop(.35, 'rgba(' + col + ',.7)'); gr.addColorStop(1, 'rgba(' + col + ',0)');
-    dx.fillStyle = gr; dx.fillRect(0, 0, 16, 16);
+  /* ---------- «Пиксели света»: единственный эффект на иллюстрациях (обложка читалки и открытая картинка) ----------
+     22 квадратика создаются один раз, дальше их двигает чистый CSS (transform и opacity) — кода на каждый кадр нет.
+     Два характера: по умолчанию парят вверх; в главах из SETTLE медленно оседают (зной, пыль, ветви, тишина).
+     avoid — рамка лиц в долях слоя [x0, y0, x1, y1]: там частицы не рождаются */
+  var SETTLE = { 4: 1, 8: 1, 12: 1, 15: 1, 19: 1 };
+  function dust(n, avoid) {
+    if (reduced()) return null;
+    var d = document.createElement('div'), fall = !!SETTLE[n], hi = (TINT[n] || TINT[1])[1], h = '';
+    var colors = [hi, '#FFF6E2', 'color-mix(in srgb,' + hi + ' 55%,#fff)'];
     function rnd(a, b) { return a + Math.random() * (b - a); }
-    var list = [];
-    for (var i = 0; i < t[3]; i++) list.push({ x: Math.random(), y: Math.random(), s: Math.random(), p: rnd(0, 6.28) });
-    function sprite(x, y, r, a) { cx.globalAlpha = a; cx.drawImage(dot, x - r, y - r, r * 2, r * 2); }
-    function draw(dt, time) {
-      cx.clearRect(0, 0, w, h);
-      list.forEach(function (p) {
-        var x, y, k;
-        if (kind === 'stars') {                       // небо: мерцание и еле заметный ветер
-          p.x = (p.x + dt * .004) % 1;
-          sprite(p.x * w, (.03 + p.y * .34) * h, 1 + p.s * 1.3, .18 + .4 * Math.pow(.5 + .5 * Math.sin(time * (.6 + p.s) + p.p), 3));
-        } else if (kind === 'dust') {                 // зной и пыль: медленный снос вбок
-          p.x = (p.x + dt * (.012 + p.s * .02)) % 1;
-          sprite(p.x * w, (.26 + p.y * .48) * h + Math.sin(time * .7 + p.p) * 4, 1 + p.s * 1.6, .12 + .2 * Math.abs(Math.sin(time * .4 + p.p)));
-        } else if (kind === 'motes') {                // свет: пылинки поднимаются
-          p.y -= dt * (.008 + p.s * .014); if (p.y < 0) p.y = 1;
-          sprite(p.x * w + Math.sin(time * .5 + p.p) * 6, (.12 + p.y * .72) * h, 1.2 + p.s * 2, .34 * Math.sin(Math.min(1, p.y) * Math.PI));
-        } else if (kind === 'embers') {               // лампы и факелы: тёплые искры с дрожанием
-          p.y -= dt * (.02 + p.s * .03); if (p.y < 0) { p.y = 1; p.x = Math.random(); }
-          sprite(p.x * w + Math.sin(time * 1.3 + p.p) * 4, (.3 + p.y * .48) * h, 1 + p.s * 1.4, (.2 + .3 * Math.abs(Math.sin(time * 3 + p.p))) * p.y);
-        } else if (kind === 'spray') {                // море: брызги по дуге
-          k = (p.y + time * (.16 + p.s * .18)) % 1;
-          x = (p.x + k * .12) % 1; y = .66 - Math.sin(k * Math.PI) * (.06 + p.s * .1);
-          sprite(x * w, y * h + (p.x - .5) * h * .18, .8 + p.s * 1.4, .42 * Math.sin(k * Math.PI));
-        } else if (kind === 'leaves') {               // листья: редкое кружение вниз
-          p.y += dt * (.022 + p.s * .02); if (p.y > 1) { p.y = 0; p.x = Math.random(); }
-          x = p.x * w + Math.sin(time * .8 + p.p) * 12; y = p.y * h * .82;
-          cx.globalAlpha = .42 * Math.sin(p.y * Math.PI); cx.fillStyle = 'rgb(' + col + ')';
-          cx.save(); cx.translate(x, y); cx.rotate(Math.sin(time * .9 + p.p) + p.p); cx.beginPath(); cx.ellipse(0, 0, 3.4 + p.s * 1.6, 1.3, 0, 0, 6.29); cx.fill(); cx.restore();
-        } else {                                      // ripple: круги на воде
-          k = (p.s + time * .11) % 1;
-          cx.globalAlpha = .3 * (1 - k) * Math.min(1, k * 6); cx.strokeStyle = 'rgb(' + col + ')'; cx.lineWidth = 1;
-          cx.beginPath(); cx.ellipse((.12 + p.x * .76) * w, (.56 + p.y * .16) * h, 2 + k * 26, .8 + k * 7, 0, 0, 6.29); cx.stroke();
-        }
-      });
-      cx.globalAlpha = 1;
+    function busy(x, y) { return avoid && x > avoid[0] - .03 && x < avoid[2] + .03 && y > avoid[1] - (fall ? .1 : .02) && y < avoid[3] + (fall ? .02 : .1); }
+    for (var i = 0; i < 22; i++) {
+      // по одной частице на вертикальную полосу — без комков; глубина: дальние мельче, бледнее и медленнее
+      var deep = rnd(0, 1), x = 0, y = 0;
+      for (var k = 0; k < 8; k++) { x = (i + rnd(0, 1)) / 22; y = rnd(.04, .9); if (!busy(x, y)) break; x = rnd(.03, .97); }
+      var t = (11 - 4.5 * deep) * (fall ? 1.3 : 1);
+      h += '<i style="left:' + (x * 100).toFixed(1) + '%;top:' + (y * 100).toFixed(1) + '%;--s:' + (2.4 + 4.6 * deep).toFixed(1) + 'px;--o:' + (.6 + .4 * deep).toFixed(2) +
+        ';--t:' + t.toFixed(1) + 's;--w:-' + rnd(0, t).toFixed(1) + 's;--dx:' + Math.round(rnd(-22, 22)) + 'px;--dy:' + Math.round((fall ? 1 : -1) * (34 + 56 * deep)) + 'px;--c:' + colors[i % 3] + '"></i>';
     }
-    var S = air = { t: 0, r: 0 }, last = performance.now();
-    function tick(now) {
-      if (air !== S) return;
-      if (!cv.isConnected) { air = null; return; }
-      var sc = cv.closest('.scroll');
-      // не видно или не до того: лист, полная иллюстрация, вкладка скрыта, обложка прокручена — холст спит
-      if (document.hidden || viewer || sheetOn || (sc && sc.scrollTop > cv.clientHeight - 80)) {
-        S.t = setTimeout(function () { last = performance.now(); S.r = requestAnimationFrame(tick); }, 400); return;
-      }
-      if (now - last >= 32) { var dt = Math.min(64, now - last) / 1000; last = now; draw(dt, now / 1000); }
-      S.r = requestAnimationFrame(tick);
-    }
-    draw(0, last / 1000);
-    // первые полсекунды — переход: частицы стоят и не отнимают кадры у движения
-    S.t = setTimeout(function () { if (air !== S) return; last = performance.now(); S.r = requestAnimationFrame(tick); }, 620);
+    d.className = 'dust'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = h;
+    return d;
   }
+  // где на картинке лица (рамка tight из формата «Иллюстрации») в долях слоя W×H, если картинка стоит в прямоугольнике b
+  function faceZone(src, b, W, H) {
+    var m = window.BSA_ART && BSA_ART.of(src), t = m && m.tight;
+    return t ? [(b.x + t[0] * b.w) / W, (b.y + t[1] * b.h) / H, (b.x + t[2] * b.w) / W, (b.y + t[3] * b.h) / H] : null;
+  }
+  // На обложке частицы живут между кнопками и низом (под размытые кнопки не заходят) и замирают, когда обложка прокручена
+  function coverDust(c, n) {
+    var im = c && c.querySelector('img.ill'); if (!im || !c.isConnected) return;
+    if (viewer) return setTimeout(coverDust, 700, c, n);  // картинка открыта на весь экран — обложка подождёт
+    var W = c.clientWidth, H = c.clientHeight, top = 108, s = Math.max(W / 720, H / 1600), pos = (im.style.objectPosition || '50% 26%').split(' ').map(parseFloat);
+    var d = dust(n, faceZone(im.getAttribute('src'), { w: 720 * s, h: 1600 * s, x: (W - 720 * s) * pos[0] / 100, y: (H - 1600 * s) * pos[1] / 100 - top }, W, H - top));
+    if (!d) return;
+    c.insertBefore(d, c.querySelector('.shade'));
+    if (d.animate) d.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, easing: 'linear' });
+    if (window.IntersectionObserver) new IntersectionObserver(function (e) { d.classList.toggle('off', !e[e.length - 1].isIntersecting); }).observe(d);
+  }
+  document.addEventListener('visibilitychange', function () { app.classList.toggle('away', document.hidden); });
   // Первое появление главы: картинка чуть «садится» на место (≤700 мс)
   var revealed = 0;
   function revealCover(n) {
@@ -773,15 +739,15 @@
     var sc = document.getElementById('rscroll'); if (!sc) return;
     var st = document.getElementById('sticky'), bar = document.getElementById('rbar'), cbar = document.getElementById('cbar'), n = ui.ch;
     var marked = H.isRead(n);
-    // глубина обложки: картинка и частицы едут медленнее страницы (только transform, по кадру)
-    var cim = sc.querySelector('.cover.rc > img.ill'), cv = sc.querySelector('.cover.rc > canvas.air'), raf = 0, was = 0;
+    // глубина обложки: картинка едет медленнее страницы (только transform, по кадру)
+    var cim = sc.querySelector('.cover.rc > img.ill'), raf = 0, was = 0;
     function depth() {
       raf = 0; var y = Math.min(560, Math.max(0, sc.scrollTop)); if (y === was) return; was = y;
       var t = y ? 'translate3d(0,' + (y * 0.3).toFixed(1) + 'px,0)' : '';
-      if (cim) cim.style.transform = t; if (cv) cv.style.transform = t;
+      if (cim) cim.style.transform = t;
     }
     if (!reduced() && cim) { sc.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(depth); }, { passive: true }); depth(); }
-    airStart(cv, n); revealCover(n);
+    setTimeout(coverDust, 620, sc.querySelector('.cover.rc'), n); revealCover(n);  // частицы — когда переход уже прошёл
     sc.addEventListener('scroll', function () {
       st.classList.toggle('show', sc.scrollTop > 550);
       if (later) { sc._y = sc.scrollTop; return; }
@@ -909,13 +875,6 @@
     var done = function () { if (!doorBusy) return; doorBusy = false; ghost.remove(); scr.style.zIndex = ''; };
     fly.onfinish = done; setTimeout(done, 900);
   }
-  // Окно изменилось (поворот, размер): холст частиц — по новой обложке
-  var rsT = null;
-  window.addEventListener('resize', function () {
-    clearTimeout(rsT); rsT = setTimeout(function () {
-      var cv = app.querySelector(':scope > .screen .cover.rc > canvas.air'); if (cv) airStart(cv, ui.ch);
-    }, 180);
-  });
   /* ---------- Вопрос → ответ → источники → ачивка ---------- */
   var ask = null;
   function openAsk(fid, vid) {
@@ -983,7 +942,7 @@
   function openSheet(html, opt) {
     var act = document.activeElement, fkey = focusKey(act);
     if (fkey && !(act.closest && act.closest('#layer'))) sheetFrom = fkey;
-    opt = opt || {}; closeSheet(true); sheetOn = true; hSync(); app.querySelectorAll('.shint').forEach(function (x) { x.remove(); });
+    opt = opt || {}; closeSheet(true); sheetOn = true; app.classList.add('sheeted'); hSync(); app.querySelectorAll('.shint').forEach(function (x) { x.remove(); });
     var layer = document.getElementById('layer');
     layer.innerHTML = '<div class="scrim" data-act="sclose" aria-hidden="true"></div><section class="sheet' + (opt.cls ? ' ' + opt.cls : '') + '" role="dialog" aria-modal="true"' + (opt.label ? ' aria-label="' + esc(opt.label) + '"' : '') + ' style="' + (opt.top ? 'top:' + opt.top + 'px;max-height:none' : '') + '"><span class="grab"></span><button class="sr-only" data-act="sclose">Закрыть</button>' + (opt.x !== false ? '<button class="sx" data-act="sclose" aria-label="Закрыть">' + I('close', 18, 'currentColor', 2.4) + '</button>' : '') + '<div class="body">' + html + '</div></section>';
     sheetOnClose = opt.onClose || null; sheetRe = opt.re || null;
@@ -1051,7 +1010,7 @@
   function closeSheet(instant) {
     var layer = document.getElementById('layer'); if (!layer) return;
     var sh = layer.querySelector('.sheet'), sc = layer.querySelector('.scrim'); if (!sh || (!instant && sh.classList.contains('out'))) return;
-    sheetOn = false; hSync();
+    sheetOn = false; app.classList.remove('sheeted'); hSync();
     var cb = sheetOnClose; sheetOnClose = null;
     app.querySelectorAll('.e.on, .v.sel').forEach(function (x) { x.classList.remove('on'); x.classList.remove('sel'); });
     verseSheetOff(instant);
@@ -1269,6 +1228,7 @@
 
   /* ---------- Полная иллюстрация ---------- */
   var viewer = null, byKeys = false;
+  var EASE_TINT = 'cubic-bezier(.3,.22,.7,.78)';  // подсветка обложки: почти ровно, только мягкие начало и конец
   // фокус-кольцо показываем только тем, кто ходит клавиатурой: после касания и мыши его не должно быть
   window.addEventListener('keydown', function () { byKeys = true; }, true);
   window.addEventListener('pointerdown', function () { byKeys = false; }, true);
@@ -1303,7 +1263,7 @@
     }
 
     back.className = 'vback' + (still ? ' still' : '');
-    back.innerHTML = '<div class="vw1"><div class="vw2"><div class="vpic"><div class="vflip"><div class="vstrip"></div></div></div><i class="vtshade"></i></div></div><i class="vedge"></i>';
+    back.innerHTML = '<div class="vw1"><div class="vw2"><div class="vpic"><div class="vflip"><div class="vstrip"></div></div></div></div></div><i class="vedge"></i>';
     var w1 = back.querySelector('.vw1'), w2 = back.querySelector('.vw2'), pic = back.querySelector('.vpic'), flip = back.querySelector('.vflip'), strip = back.querySelector('.vstrip');
     var ims = [img(cur - 1), img(cur), img(cur + 1)], box = fullBox(cim || ims[1]);
     function place() {
@@ -1340,10 +1300,17 @@
 
     // — расхождение —
     var coverTop = cim ? cr.top - R.top : 0, splitY = cim ? cr.bottom - R.top : Math.round(H * 0.5);
-    var h = part(app, splitY, { through: cover ? [cover] : [], skip: cover ? [cim, cover.querySelector('.shade'), cover.querySelector('canvas')].filter(Boolean) : [], down: cover ? [cover.querySelector('.poster')].filter(Boolean) : [], duration: 520, total: 680 });
+    var h = part(app, splitY, { through: cover ? [cover] : [], skip: cover ? [cim, cover.querySelector('.shade'), cover.querySelector('.dust')].filter(Boolean) : [], down: cover ? [cover.querySelector('.poster')].filter(Boolean) : [], duration: 520, total: 680 });
     var y0a = cim ? Math.min(0, coverTop) : splitY, y0b = cim ? y0a : splitY - h.dT, y1a = splitY, y1b = splitY + h.dB, anchor = null;
     function ty(v) { return 'translate3d(0,' + v + 'px,0)'; }
+    // «пиксели света» лежат над картинкой и под кнопками; проявляются, когда интерфейс уже почти ушёл
+    var glow = document.createElement('div'); glow.className = 'vglow'; d.insertBefore(glow, d.firstChild);
+    function sprinkle() {
+      var p = dust(n, faceZone(ims[1].getAttribute('src'), box, W, H)); glow.textContent = ''; if (!p) return;
+      glow.appendChild(p); if (p.animate) p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, easing: 'linear' });
+    }
     app.insertBefore(back, app.firstChild); app.appendChild(d);
+    h.add(glow, [{ opacity: 0 }, { opacity: 1 }], 320, 'linear', 360);
     if (still) {
       w1.style.transform = ty(-H); w2.style.transform = ty(H);
       h.add(back, [{ opacity: 0 }, { opacity: 1 }]); h.add(d, [{ opacity: 0 }, { opacity: 1 }]);
@@ -1353,19 +1320,29 @@
       h.add(w2, [{ transform: ty(y0a - y1a + 2 * H) }, { transform: ty(y0b - y1b + 2 * H) }], 520);
       h.add(pic, [{ transform: ty(-y0a) }, { transform: ty(-y0b) }], 520);
       anchor = h.add(flip, cim ? fromCover(splitY, h.dB) : [{ transform: 'translate3d(' + -W * 0.04 + 'px,' + -H * 0.04 + 'px,0) scale(1.08)' }, { transform: 'translate3d(0px,0px,0) scale(1)' }], 520);
-      var tsh = back.querySelector('.vtshade'), edge = back.querySelector('.vedge');
-      if (cim) h.add(tsh, [{ opacity: 1 }, { opacity: 0 }], 360, 'linear'); else tsh.style.display = 'none';
+      var edge = back.querySelector('.vedge');
       // мягкий край нижней части: едет вместе с ней всю дорогу и гаснет только у самого низа экрана
       h.add(edge, [{ transform: ty(splitY) }, { transform: ty(splitY + h.dB) }], 520);
-      h.add(edge, [{ opacity: 1 }, { opacity: 1, offset: .62 }, { opacity: 0 }], 520, 'linear');
-      if (cover) cover.classList.add('parted');
+      // из обложки край проявляется постепенно, пока растворяется её подсветка: в первом кадре картинка та же, что в читалке
+      var soft = cim ? .45 : 1;
+      h.add(edge, [{ opacity: cim ? 0 : 1 }, { opacity: soft, offset: .5 }, { opacity: soft, offset: .62 }, { opacity: 0 }], 520, 'linear');
+      if (cover) {
+        cover.classList.add('parted');
+        // подсветка обложки не пропадает разом: остаётся на месте и растворяется вместе с уходом интерфейса (и так же возвращается)
+        var tint = cover.querySelector('.shade'), dots = cover.querySelector('.dust'), gone = [{ opacity: 1 }, { opacity: 0 }];
+        var long = h.T - 2;  // на 2 мс короче жеста: при равной длине Chrome на обратном ходу сразу показывает подсветку непрозрачной
+        h.add(tint, gone, long, EASE_TINT);
+        var tail = document.createElement('i'); tail.className = 'vtail'; tail.style.top = splitY + 'px'; back.appendChild(tail);
+        h.add(tail, gone, long, EASE_TINT);
+        if (dots) h.add(dots, gone, long, EASE_TINT);
+      }
       var from = function (el, y, delay, dur) { if (el) h.add(el, [{ translate: '0px ' + y + 'px', opacity: 0 }, { translate: '0px 0px', opacity: 1 }], dur || 240, EASE_IN, delay); };
       from(d.querySelector('.back'), -100, 400); from(d.querySelector('.vtitle'), -100, 420); from(d.querySelector('.vshare'), -100, 440);
       from(label, 140, 410); from(sbtn, 140, 440);
       h.add(d.querySelector('.vshade'), [{ opacity: 0 }, { opacity: 1 }], 320, 'linear', 360);
     }
     if (now) h.seek(h.T); else h.play(1);
-    setTimeout(function () { if (viewer === d) addSides(); }, h.T + 60);  // в документ — когда движение кончилось
+    setTimeout(function () { if (viewer === d) { addSides(); sprinkle(); } }, h.T + 60);  // в документ — когда движение кончилось
 
     // — смена стиля: лента из трёх картинок едет за пальцем и доводится —
     var slide = null, stale = false;
@@ -1385,6 +1362,7 @@
       else { var last = ims.pop(); last.src = list[(cur - 1 + count) % count].image; ims.unshift(last); }
       strip.textContent = ''; ims.forEach(function (im) { strip.appendChild(im); }); place();
       var next = dir > 0 ? ims[2] : ims[0]; if (next.decode) next.decode().catch(function () {});
+      sprinkle();  // у новой картинки лица в других местах
       if (ui.tab === 'bible' && !ui.stack.length) nextStyle(n, list[cur].id, dir, ims[1]);  // обложка под нами обновляется на месте
       else { BSA.settings.set('bsa.illustrations', 'styleId', list[cur].id); stale = true; }
     }
@@ -1451,8 +1429,8 @@
       d.closing = true; hSync(); clearTimeout(labelT);
       if (slide) { slide.cancel(); slide = null; commit(); move(0); sides(false); }
       if (anchor && cim) anchor.effect.setKeyframes(fromCover(splitY, h.dB));
-      if (d.classList.contains('bare') && h.time() > h.D) h.seek(h.D);  // кнопки уже спрятаны — не ждём их ухода
-      h.join(function () {
+      // чуть медленнее общего обратного хода: подсветка обложки возвращается около 600 мс
+      h.play(-1.1, function () {
         cleanup();
         if (stale) render();
         var f = ret && ret.isConnected ? ret : cim ? app.querySelector('.cover.rc img.ill') : null;
@@ -3608,14 +3586,14 @@
     var path = plPath(id, b); if (path) h = h.replace('<div style="display:flex;flex-direction:column;gap:4px"><h2', path + '<div style="display:flex;flex-direction:column;gap:4px"><h2');
     return h;
   }
-  function plTiles(id, one, prev) {
+  function plTiles(id, one) {
     var evs = plChron(id), le = lastEvent(evs), fs = plFacts(id), ins = plInside(id), t = [];
     var hd = function (ico, title, cnt) { return '<span class="hd"><span class="ic">' + ico + '</span><b>' + title + '</b>' + (cnt !== '' ? '<span class="c">' + cnt + I('right', 14, 'var(--accent)', 2.2) + '</span>' : '') + '</span>'; };
     if (!evs.length) {   // эпизодов у Иоанна нет: стихи, где место названо, или честная строка
       var ms = isM(id) ? [] : plMentions(id), msOpen = ms.filter(function (m) { return chOpen(chOf(m.v)); }), mb = isM(id) ? mBlock(id) : null;
-      if (ms.length) t.push('<div class="ptile wide plbib">' + hd(chrIco('#5FC2C9'), 'В тексте', '') + (msOpen.length ? msOpen.slice(0, prev ? 2 : 4).map(function (m) { return '<button class="plref" data-act="goverse" data-id="' + m.v + '"><b>' + esc(ref(m.v)) + '</b>' + esc(verseCut(m.v)) + '</button>'; }).join('') : '<span class="evl">Первое упоминание — Ин ' + chOf(ms[0].v) + '. Откроется по мере чтения</span>') + '</div>');
+      if (ms.length) t.push('<div class="ptile wide plbib">' + hd(chrIco('#5FC2C9'), 'В тексте', '') + (msOpen.length ? msOpen.slice(0, 4).map(function (m) { return '<button class="plref" data-act="goverse" data-id="' + m.v + '"><b>' + esc(ref(m.v)) + '</b>' + esc(verseCut(m.v)) + '</button>'; }).join('') : '<span class="evl">Первое упоминание — Ин ' + chOf(ms[0].v) + '. Откроется по мере чтения</span>') + '</div>');
       else if (mb && !mb.refs.length && !mb.gospel) t.push('<div class="ptile wide">' + hd(chrIco('#5FC2C9'), 'Хроника', '') + '<span class="evl">В Библии это место по имени не названо</span></div>');
-      else if (prev) t.push('<div class="ptile wide">' + hd(chrIco('#5FC2C9'), 'Хроника', '') + '<span class="evl">' + (mb && mb.refs.length ? 'В Евангелии от Иоанна событий здесь нет. В других книгах: ' + mb.refs.slice(0, 3).map(function (r) { return esc(r.r); }).join('; ') : 'В Евангелии от Иоанна событий здесь нет') + '</span></div>');
+      else if (!mb) t.push('<div class="ptile wide">' + hd(chrIco('#5FC2C9'), 'Хроника', '') + '<span class="evl">В Евангелии от Иоанна событий здесь нет</span></div>');
     }
     if (evs.length) {
       var who = le ? (le.participants || []).filter(function (p) { return p.indexOf('person:') === 0; }) : [];
@@ -3629,13 +3607,13 @@
         (cats.length && !one ? '<span class="plcats">' + cats.map(function (c) { return '<span class="plc" style="--c:' + PCAT[c][1] + '">' + factPattern(c, 'sm') + '<span class="pi" style="background:' + PCAT[c][1] + '2E">' + pcIco(c, 16) + '</span><b>' + PCAT[c][0] + '</b><span class="fig">' + byc[c].map(function (f) { return '<i class="' + (f.src === 'history' ? 'h' : 's') + '" style="--c:' + PCAT[c][1] + '"></i>'; }).join('') + '</span></span>'; }).join('') + '</span><span class="plleg"><span><i class="s"></i>из Писания</span><span><i class="h"></i>из истории</span></span>' :
           '<span class="evl">' + fs.length + ' ' + plural(fs.length, 'факт', 'факта', 'фактов') + (cats.length ? ' · ' + cats.map(function (c) { return PCS[c].toLowerCase(); }).join(', ') : '') + '</span>') + '</button>');
     }
-    if (isM(id) && !one && !prev) {   // объект карты: что внутри (области, города) и что о нём в Библии
+    if (isM(id) && !one) {   // объект карты: что внутри (области, города) и что о нём в Библии
       var b = mBlock(id), mi = (b.inside || []).map(function (x) { return [mapId(x[0]), x[1]]; }), mOpen = mi.filter(function (x) { return isM(x[0]) || chOpen(plFirst(x[0])); }), mMore = mi.length - mOpen.length;
       if (mi.length) t.push('<div class="ptile wide plins">' + hd(I('pin', 14, 'var(--m-place)', 2.2), b.mtype === 'unit' ? 'Области и места' : b.mtype === 'place' ? 'Внутри города' : 'Внутри области', '') + '<span class="tags">' + mOpen.map(function (x) { return plOpenTag(x[0], x[1]); }).join('') + (mMore ? '<span class="tag more">ещё ' + mMore + '</span>' : '') + '</span></div>');
       if (b.gospel || b.refs.length) t.push('<div class="ptile wide plbib">' + hd(I('book', 14, 'var(--lime)', 2.2), 'В Библии', '') + (b.gospel ? '<p class="plgos">' + esc(b.gospel) + '</p>' : '') + b.refs.map(function (r) { return '<span class="plref"><b>' + esc(r.r) + '</b>' + esc(r.t) + '</span>'; }).join('') + (b.refs.length ? '<span class="plleg">Синодальный перевод</span>' : '') + '</div>');
     }
     var insOpen = ins.filter(function (k) { return chOpen(plFirst(k)); }), insMore = ins.length - insOpen.length;
-    if (ins.length && !one && !prev) t.push('<div class="ptile wide plins">' + hd(I('pin', 14, 'var(--m-place)', 2.2), placeBlock(id) && placeBlock(id).tagSet && placeBlock(id).tagSet.type === 'Город' ? 'Внутри города' : 'Внутри области', '') + '<span class="tags">' + insOpen.map(function (k) { return (ent(k).type === 'place' ? '<button class="tag" data-act="ent" data-id="' + esc(k) + '">' : '<span class="tag">') + esc(plName(k)) + (INNER_BY[k] && INNER_BY[k].certainty && INNER_BY[k].certainty !== 'точно' ? ' <i class="cert">?</i>' : '') + (ent(k).type === 'place' ? '</button>' : '</span>'); }).join('') + (insMore ? '<span class="tag more">ещё ' + insMore + '</span>' : '') + '</span></div>');
+    if (ins.length && !one) t.push('<div class="ptile wide plins">' + hd(I('pin', 14, 'var(--m-place)', 2.2), placeBlock(id) && placeBlock(id).tagSet && placeBlock(id).tagSet.type === 'Город' ? 'Внутри города' : 'Внутри области', '') + '<span class="tags">' + insOpen.map(function (k) { return (ent(k).type === 'place' ? '<button class="tag" data-act="ent" data-id="' + esc(k) + '">' : '<span class="tag">') + esc(plName(k)) + (INNER_BY[k] && INNER_BY[k].certainty && INNER_BY[k].certainty !== 'точно' ? ' <i class="cert">?</i>' : '') + (ent(k).type === 'place' ? '</button>' : '</span>'); }).join('') + (insMore ? '<span class="tag more">ещё ' + insMore + '</span>' : '') + '</span></div>');
     return t.length ? '<div class="ptiles' + (one ? ' g2' : '') + '">' + t.join('') + '</div>' : '';
   }
   function plPlain(id, b, chip) { var path = plPath(id, b); return '<div class="pad plplain">' + (chip ? '<span class="chip">' + chip + '</span>' : '') + path + '<h2 style="font-size:' + nameSize(pName(id)) + 'px">' + esc(pName(id)) + '</h2><span class="role">' + esc(b.tagSet ? b.tagSet.type : b.subtitle || 'Место') + '</span>' + ({ 'предположительно': '<span class="meta">Место установлено предположительно</span>', 'по преданию': '<span class="meta">Место известно по преданию</span>' }[b.certainty] || '') + '</div>'; }
@@ -3643,8 +3621,9 @@
     var e = { name: pName(id) }, b = pBlock(id);
     var h = onMap || isM(id) ? plPlain(id, b, verse ? esc(ref(verse)) : '') : (b.land || b.flatSvg || b.flat) ? plHead(id, b, '--sheet', verse ? esc(ref(verse)) : '') :
       '<div class="pad"><span class="mono">' + esc(b.subtitle || e.short || 'Место') + '</span><h2 style="font-size:' + nameSize(e.name) + 'px">' + esc(e.name) + '</h2></div>';
-    h += '<div class="pbody" style="padding-top:12px">' + (b.desc && b.desc !== (b.subtitle || e.short) ? '<p class="desc">' + esc(b.desc) + '</p>' + (srcNote(id) || PLNOTE) : '') + plTiles(id, false, true) +
-      '<div class="two">' + (H.on('bsa.map') && !onMap ? '<button class="btn nbtn" data-act="page" data-id="map" data-p="' + esc(id) + '">' + I('map', 18, 'currentColor', 2) + 'На карте</button>' : '') + '<button class="btn nbtn" data-act="page" data-id="place" data-p="' + esc(id) + '"' + (onMap ? ' style="grid-column:1/-1"' : '') + '>Подробнее о месте</button></div></div>';
+    // в шторке всё то же, что на странице места; единственная кнопка — «На карте» (если открыто с самой карты, она не нужна)
+    h += '<div class="pbody" data-place="' + esc(id) + '" style="padding-top:12px">' + (b.desc && b.desc !== (b.subtitle || e.short) ? '<p class="desc">' + esc(b.desc) + '</p>' + (srcNote(id) || PLNOTE) : '') + plTiles(id, false) +
+      (H.on('bsa.map') && !onMap ? '<button class="btn nbtn w" data-act="page" data-id="map" data-p="' + esc(id) + '">' + I('map', 18, 'currentColor', 2) + 'На карте</button>' : '') + '</div>';
     openSheet(h, { label: e.name, x: 1, cls: onMap || isM(id) || !(b.land || b.flatSvg || b.flat) ? '' : 'hero', re: function () { openPlace(id, verse, onMap); } });
     var sh = app.querySelector('.sheet'); if (sh) sh.style.background = 'var(--sheet)';
   }
