@@ -305,14 +305,14 @@
     }), { size: 'row' }) + '</div>';
     // две находки на одном стихе подписываем направлением, а если и оно одно — названием
     var twins = {}; shut.forEach(function (s) { twins[s.verseId] = (twins[s.verseId] || 0) + 1; twins[s.verseId + s.dir] = (twins[s.verseId + s.dir] || 0) + 1; });
-    if (shut.length) h += '<h3>' + (open.length ? 'Ещё не открыты' : 'Ждут в тексте') + '</h3><p class="ghint">Нажми — окажешься у нужного стиха.</p><ul class="gmiss">' + shut.map(function (s) {
+    if (shut.length) h += '<h3>' + (open.length ? 'Ещё не открыты' : 'Ждут в тексте') + '</h3><p class="ghint">Нажмите — окажетесь у нужного стиха.</p><ul class="gmiss">' + shut.map(function (s) {
       var two = twins[s.verseId] > 1;
       var name = twins[s.verseId + s.dir] > 1 && s.title ? s.title : FDIR[s.dir].short;
       return '<li' + (two ? ' class="gtwin"' : '') + '><button class="fc-' + s.dir + '" data-act="g" data-g="goto" data-k="f" data-id="' + esc(s.id) + '" data-v="' + s.verseId + '" aria-label="Стих ' + gref(s.verseId) + ': ' + FDIR[s.dir].name + '">' + factIcon(s.dir, 18) + '<b>' + gref(s.verseId) + '</b>' + (two ? '<em>' + esc(name) + '</em>' : '') + '</button></li>';
     }).join('') + '</ul>';
     if (b.questions.length) h += '<h3>Вопросы · ' + ans + ' из ' + b.questions.length + '</h3><ul class="gqlist">' + b.questions.map(function (q) {
       var a = q.answered, t = a ? (a.option === 'own' ? a.text : a.label) : '';
-      return '<li><button data-act="g" data-g="goto" data-k="q" data-id="' + esc(q.id) + '" data-v="' + q.verseId + '"><span class="gmk q' + (a ? ' done' : '') + '">' + (a ? GOK : GQ) + '</span><span class="t"><b>' + esc(q.text) + '</b><span>' + (a ? '«' + esc(t) + '»' : 'стих ' + gref(q.verseId) + ' · ждёт твоего ответа') + '</span></span></button></li>';
+      return '<li><button data-act="g" data-g="goto" data-k="q" data-id="' + esc(q.id) + '" data-v="' + q.verseId + '"><span class="gmk q' + (a ? ' done' : '') + '">' + (a ? GOK : GQ) + '</span><span class="t"><b>' + esc(q.text) + '</b><span>' + (a ? '«' + esc(t) + '»' : 'стих ' + gref(q.verseId) + ' · ждёт вашего ответа') + '</span></span></button></li>';
     }).join('') + '</ul>';
     return h + '</div>';
   }
