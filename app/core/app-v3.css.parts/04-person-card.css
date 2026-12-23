@@ -130,4 +130,9 @@
 .app[data-theme=light] :is(.bars i,.bar){background:#D3DCE0}
 .app[data-theme=light] .bars i.on{background:#3E9BA3}
 .app[data-theme=light] .bars i.cur{background:var(--ink)}
+/* пара «Семья / Связи» всегда заполняет ряд */
+.ptiles .g2.solo{grid-template-columns:minmax(0,1fr)}
+.sheet .pbody.plbody{padding-bottom:20px}
+.plrow.q span{display:flex;flex-direction:column;gap:2px}.plrow.q small{font:500 12px var(--f);color:var(--muted)}
+.bfly{position:absolute;z-index:60;pointer-events:none;max-width:none;will-change:transform}
 
