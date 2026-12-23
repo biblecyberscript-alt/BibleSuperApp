@@ -1,67 +1,210 @@
-  /* ---------- Профиль: путь по книге, свои ответы, находки, форматы ---------- */
+  /* ---------- Профиль: ваш путь по книге и следы на нём ---------- */
   // Шесть направлений фактов — те же, что на карточках фактов; если общий модуль карточек есть, берём его знаки
   var PF_DIRS = [['power', 'Власть', 'shield'], ['life', 'Быт', 'home'], ['faith', 'Вера', 'star'], ['nature', 'Природа', 'map'], ['word', 'Слова', 'doc'], ['people', 'Люди', 'group']];
   var PF_FOLD = { events: 'people', mission: 'faith', legacy: 'word' };
+  // Карта пути 360×510: [x, y, короткое имя остановки]. Дорога идёт змейкой, по четыре главы в ряду
+  var PF_ST = [[44, 52, 'Иордан'], [134, 40, 'Кана'], [226, 56, 'Иерусалим'], [312, 44, 'Сихарь'],
+    [314, 138, 'Вифезда'], [226, 152, 'Озеро'], [136, 136, 'Кущи'], [46, 148, 'Храм'],
+    [44, 238, 'Силоам'], [134, 226, 'Притвор'], [224, 240, 'Вифания'], [314, 228, 'Осанна'],
+    [314, 324, 'Вечеря'], [226, 336, 'Вечеря'], [136, 322, 'Лоза'], [46, 334, 'Ночь'],
+    [40, 422, 'Молитва'], [112, 434, 'Кедрон'], [182, 418, 'Голгофа'], [254, 432, 'Утро'], [320, 414, 'Море']];
+  var PF_H = 474;
+  function pfSeg(i) {  // дорога от главы i+1 к следующей
+    var a = PF_ST[i], b = PF_ST[i + 1], x1 = a[0], y1 = a[1], x2 = b[0], y2 = b[1];
+    if (Math.abs(y2 - y1) > 60) { var bx = x1 > 180 ? 362 : -2; return 'M' + x1 + ' ' + y1 + 'C' + bx + ' ' + (y1 + 6) + ' ' + bx + ' ' + (y2 - 6) + ' ' + x2 + ' ' + y2; }
+    var m = (x1 + x2) / 2; return 'M' + x1 + ' ' + y1 + 'C' + m + ' ' + y1 + ' ' + m + ' ' + y2 + ' ' + x2 + ' ' + y2;
+  }
+  // Местность под дорогой: река, горы Самарии, озеро, стены Иерусалима, ночь, холм, рассвет. Краска приходит с чтением
+  function pfLand() {
+    var on = function (list) { return list.some(function (n) { return H.isRead(n); }) ? ' lit' : ''; };
+    // силуэт города за третьим рядом: стены с зубцами, башни и Храм посередине
+    var city = 'M-6 262V240l14-2v-9h20v11h10v-18l6-5 6 5v18h12v-8h24v10l12-2v-14h18v12h14v-6h8v-20h60v22h10v7h16v-15h22v9h10v-20l7-5 7 5v22h14v-10h26v8h16v-13h18v15l22 2v24C300 270 250 258 180 264S60 256 -6 262Z';
+    var cols = [166, 176, 186, 196].map(function (x) { return 'M' + x + ' 215v16'; }).join('');
+    var stars = [[78, 292], [118, 374], [182, 294], [262, 292], [276, 368], [20, 294], [196, 380], [84, 390], [352, 300]].map(function (p) { return 'M' + p[0] + ' ' + p[1] + 'h.01'; }).join('');
+    var tree = function (x, y) { return 'M' + x + ' ' + y + 'c-14 0-16-18-4-21c0-12 20-12 20 0c13 2 9 21-5 21h-4v10h-4v-10Z'; };
+    return '<svg class="pf-land" viewBox="0 0 360 ' + PF_H + '" aria-hidden="true">' +
+      '<g class="t-river' + on([1]) + '"><path d="M-4 0C44 20 2 62 16 84C32 108 60 106 78 88"/></g>' +
+      '<g class="t-hill' + on([4]) + '"><path d="M250 76C272 52 280 22 294 18S316 44 332 26S362 58 372 76Z"/><circle cx="350" cy="10" r="8" class="sun"/></g>' +
+      '<g class="t-lake' + on([6]) + '"><path class="w" d="M164 158c0-24 30-40 66-38s64 14 58 36s-32 32-68 30s-56-10-56-28Z"/><path class="ln" d="M182 176q8 5 16 0t16 0M250 174q8 5 16 0t16 0"/><path class="bt" d="M258 126h26l-5 8h-16ZM271 124v-16l10 14Z"/></g>' +
+      '<g class="t-wall' + on([7, 8, 9, 10]) + '"><path d="' + city + '"/><path class="tm" d="' + cols + '"/></g>' +
+      '<g class="t-night' + on([13, 14, 15, 16, 17, 18]) + '"><path class="sky" d="M-14 284C60 268 150 294 226 284S376 272 376 320S330 376 248 372S182 390 172 414S150 482 84 482S-14 474 -14 414Z"/><path class="st" d="' + stars + '"/><path class="moon" d="M180 268a13 13 0 1 0 13 17a11 11 0 0 1-13-17Z"/></g>' +
+      '<g class="t-olive' + on([18]) + '"><path d="' + tree(76, 408) + tree(146, 396) + '"/></g>' +
+      '<g class="t-golg' + on([19]) + '"><path class="h" d="M128 482Q182 378 236 482Z"/><path class="c" d="M182 394v-26M174 376h16M162 404v-18M156 392h12M202 404v-18M196 392h12"/></g>' +
+      '<g class="t-dawn' + on([20, 21]) + '"><path class="gl" d="M222 478a100 86 0 0 1 200 0Z"/><path class="ln" d="M282 462q8 5 16 0t16 0t16 0t16 0M298 476q8 5 16 0t16 0t16 0"/></g></svg>';
+  }
+  // Квадрат вокруг лиц из листа маленьких обложек (кадры 240×320 — той же нарезки, что в work/make_ill_thumbs.py)
+  function pfFace(n) {
+    var b = H.on('bsa.illustrations') ? ill(n) : null, src = b && b.image; if (!src) return '';
+    var m = /^assets\/ill\/jhn(\d+)-(anime|cube|cyber|lowpoly)\.webp$/.exec(src);
+    if (!m) return '<img src="' + esc(src) + '" alt="" loading="lazy" decoding="async">';
+    var a = window.BSA_ART && window.BSA_ART.of(src), i = m[1] - 1, y = 40, x = 0, s = 238;
+    if (a) {
+      var top = (a.box[1] + a.box[3]) / 2 * 1600 - 960 * .46; top = Math.max(Math.min(top, a.tight[1] * 1600 - 960 * .09), a.tight[3] * 1600 - 960 * .76); top = Math.max(0, Math.min(640, top));
+      s = Math.max(130, Math.min(238, Math.max((a.tight[2] - a.tight[0]) * 240, (a.tight[3] - a.tight[1]) * 1600 / 3) * 1.12));
+      x = Math.max(0, Math.min(240 - s, (a.tight[0] + a.tight[2]) * 120 - s / 2)); y = Math.max(0, Math.min(320 - s, ((a.tight[1] + a.tight[3]) * 800 - top) / 3 - s / 2));
+    }
+    return '<svg viewBox="' + (i % 7 * 240 + x + 1).toFixed(0) + ' ' + (Math.floor(i / 7) * 320 + y + 1).toFixed(0) + ' ' + (s - 2).toFixed(0) + ' ' + (s - 2).toFixed(0) + '" aria-hidden="true" focusable="false"><image href="assets/ill/thumbs-' + m[2] + '.webp" width="1680" height="960"/></svg>';
+  }
+  function pfCur() { return (ui.bm && ui.bm.ch) || ui.ch; }
+  function pfState(n) { return H.isRead(n) ? 'прочитана' : n === pfCur() ? 'вы здесь' : 'впереди'; }
+  function pfMap(sel) {
+    var cur = pfCur(), read = H.readCount(), all = read >= LAST, at = all ? LAST : cur;
+    var road = '', lit = '';
+    for (var i = 0; i < LAST - 1; i++) { var d = pfSeg(i); road += d; if (H.isRead(i + 1)) lit += '<path d="' + d + '" style="--i:' + i + '"/>'; }
+    var nodes = '';
+    for (var n = 1; n <= LAST; n++) {
+      var s = PF_ST[n - 1], done = H.isRead(n), now = n === at && !all;
+      nodes += '<button class="pf-st' + (done ? ' done' : '') + (now ? ' now' : '') + (n === sel ? ' sel' : '') + '" data-pf="st" data-n="' + n + '" style="left:' + (s[0] / 3.6).toFixed(2) + '%;top:' + (s[1] * 100 / PF_H).toFixed(2) + '%;--i:' + (n - 1) + '" aria-pressed="' + (n === sel) + '" aria-label="Глава ' + n + ': ' + esc(chName(n)) + ', ' + pfState(n) + '">' +
+        '<span class="pic" style="' + tintVars(n) + '">' + (pfFace(n) || '<i aria-hidden="true">' + n + '</i>') + '</span><span class="lb"><b>' + n + '</b> ' + s[2] + '</span></button>';
+    }
+    var m = PF_ST[at - 1], left = m[0] > 280;
+    return '<div class="pf-map" role="group" aria-label="Путь по Евангелию от Иоанна: ' + read + ' из ' + LAST + ' глав прочитано">' + pfLand() +
+      '<svg class="pf-road" viewBox="0 0 360 ' + PF_H + '" aria-hidden="true"><path class="dirt" d="' + road + '"/><g class="lit">' + lit + '</g></svg>' + nodes +
+      '<img class="pf-mas' + (left ? ' flip' : '') + '" src="assets/guide/f2-wave.webp" alt="" aria-hidden="true" style="left:' + ((m[0] + (left ? -26 : 26)) / 3.6).toFixed(2) + '%;top:' + (m[1] * 100 / PF_H).toFixed(2) + '%"></div>';
+  }
+  /* ---------- данные следов: считаются после первого кадра и живут до следующего изменения ---------- */
+  var pfC = null, pfSeen = false;
+  BSA.on('state', function () { pfC = null; });
   function findsByDir() {
-    var ids = BSA.discoveries.list('bsa.research', 'fact').map(function (d) { return d.id; }), cnt = {}, left = {};
+    var ids = BSA.discoveries.list('bsa.research', 'fact').map(function (d) { return d.id; }), cnt = {}, left = {}, rest = ids.length;
     ids.forEach(function (id) { left[id] = 1; });
-    var keys = Object.keys(ENT.entities).sort(function (a, b) { return (ENT.entities[a].type === 'place' ? 0 : 1) - (ENT.entities[b].type === 'place' ? 0 : 1); });
-    for (var i = 0; i < keys.length && Object.keys(left).length; i++) {
+    var keys = rest ? Object.keys(ENT.entities).sort(function (a, b) { return (ENT.entities[a].type === 'place' ? 0 : 1) - (ENT.entities[b].type === 'place' ? 0 : 1); }) : [];
+    for (var i = 0; i < keys.length && rest; i++) {
       var t = ENT.entities[keys[i]].type; if (t !== 'person' && t !== 'place') continue;
       var b = (H.zone('entity.facts', { entityId: keys[i] })[0] || {}).block; if (!b) continue;
       var groups = b.categories && t === 'person' ? b.categories.map(function (c) { return (c.items || []).map(function (f) { return [f, c.id]; }); }) : [(b.items || []).map(function (f) { return [f, f.dir || f.cat]; })];
-      groups.forEach(function (g) { g.forEach(function (x) { var fid = x[0].factId || x[0].id; if (!left[fid]) return; delete left[fid]; var d = x[0].dir || x[1]; d = PF_FOLD[d] || d; cnt[d] = (cnt[d] || 0) + 1; }); });
+      groups.forEach(function (g) { g.forEach(function (x) { var fid = x[0].factId || x[0].id; if (!left[fid]) return; delete left[fid]; rest--; var d = x[0].dir || x[1]; d = PF_FOLD[d] || d; cnt[d] = (cnt[d] || 0) + 1; }); });
     }
     return { total: ids.length, by: cnt };
   }
-  // Ответы на вопросы путеводителя: те же значки «?», что на полях глав
+  // Ответы на вопросы путеводителя: те же значки «?», что на полях глав, и вечерние вопросы
   function myThoughts() {
     var out = [];
-    for (var n = 1; n <= LAST; n++) gutterMarks(n).forEach(function (g) {
-      var m = g.mark, a = m && m.kind === 'question' && m.answered; if (a) out.push({ question: m.text, label: a.label || a.text || '', verseId: g.verseId });
-    });
-    // вопрос на вечер отвечают в конце главы — он тоже среди мыслей
-    if (G()) ((gDiary() || {}).notes || []).forEach(function (x) { if (x.evening) out.push({ question: x.question, label: x.answer, verseId: 'JHN.' + x.chapter + '.1', ch: x.chapter }); });
+    ((G() && gDiary() || {}).notes || []).forEach(function (x) { out.push({ question: x.question, label: x.answer, verseId: x.verseId || 'JHN.' + x.chapter + '.1', ch: x.chapter, evening: !!x.evening }); });
     return out;
   }
-  function renderProfile() {
-    var cur = (ui.bm && ui.bm.ch) || ui.ch, read = H.readCount(), pics = H.on('bsa.illustrations');
-    var tiles = ''; for (var i = 1; i <= LAST; i++) {
-      var b = pics ? ill(i) : null, done = H.isRead(i);
-      tiles += '<button class="pf-ch' + (done ? ' done' : '') + (i === cur && !done ? ' now' : '') + '" data-act="goverse" data-id="JHN.' + i + '.1" aria-label="Глава ' + i + ': ' + esc(chName(i)) + (done ? ', прочитана' : i === cur ? ', сейчас' : '') + '">' + (b && b.image ? '<img src="' + b.image + '" alt="" loading="lazy">' : '') + '<em>' + i + '</em>' + (done ? '<i>' + I('check', 10, 'currentColor', 3.4) + '</i>' : '') + '</button>';
-    }
-    var th = myThoughts(), f = findsByDir(), F = window.BSA_FACT;
-    var h = '<div class="screen pf"><div class="scroll"><header class="ws-head"><h1>Профиль</h1></header>' +
-      '<section class="pf-path" aria-label="Путь по книге"><div class="pf-count">' + (read ? '<b>' + read + '</b><span>из ' + LAST + ' главы Евангелия от Иоанна<br>прочитано</span>' : '<b>' + LAST + '</b><span>глава Евангелия от Иоанна.<br>Каждая откроется обложкой здесь</span>') + '</div><div class="pf-grid">' + tiles + '</div>' +
-      '<button class="pf-go" data-act="continue">' + (read || (ui.bm && ui.bm.v > 1) ? 'Продолжить: глава ' + cur : 'Начать с главы 1') + I('arrow', 18, 'currentColor', 2.4) + '</button></section>';
-    // без Путеводителя пустые разделы не показываем: заполнить их нечем
+  function pfData() {
+    if (pfC) return pfC;
+    var wait = {};  // направление → первый ещё не открытый стих в прочитанных главах и сколько таких
+    ((G() && gDiary() || {}).chapters || []).forEach(function (c) {
+      if (!H.isRead(c.n)) return;
+      c.stops.forEach(function (s) { if (s.open) return; var d = PF_FOLD[s.dir] || s.dir, w = wait[d] || (wait[d] = { n: 0, v: s.verseId }); w.n++; });
+    });
+    return (pfC = { thoughts: myThoughts(), finds: findsByDir(), wait: wait });
+  }
+  // Кого вы встретили: участники событий и сцен этих глав (кроме Иисуса — Он в каждой), чаще — раньше
+  function pfPeople(test) {
+    var cnt = {}, first = [];
+    (ENT.events || []).concat(ENT.scenes || []).forEach(function (ev) {
+      if (!test(chOf(ev.ref))) return;
+      (ev.participants || []).forEach(function (id) {
+        var e = ENT.entities[id]; if (!e || e.type !== 'person' || id === 'person:jesus-christ') return;
+        if (!cnt[id]) { cnt[id] = 0; first.push(id); } cnt[id]++;
+      });
+    });
+    return first.sort(function (a, b) { return cnt[b] - cnt[a]; }).map(function (id) { return { id: id }; });
+  }
+  function pfName(id) { return ent(id).name.replace(/\s*\(.*\)/, ''); }
+  function pfSign(d, s) { var F = window.BSA_FACT; return F && F.icon ? F.icon(d[0], s) : I(d[2], s, 'currentColor', 1.9); }
+  /* Карточка остановки: картина главы, где и когда, ваши следы здесь */
+  function pfTraces(n) {
+    var h = '', th = pfData().thoughts.filter(function (x) { return x.ch === n; })[0];
+    if (th) h += '<button class="pf-ans" data-act="goverse" data-id="' + th.verseId + '"><span>' + esc(th.question) + '</span><b>' + esc(th.label) + '</b></button>';
+    var ppl = H.isRead(n) || n === pfCur() ? pfPeople(function (c) { return c === n; }).slice(0, 5) : [];
+    if (ppl.length) h += '<div class="pf-here"><span>' + ppl.map(function (p) { return '<button data-act="ent" data-id="' + p.id + '" aria-label="' + esc(ent(p.id).name) + '">' + avatarOf(p.id) + '</button>'; }).join('') + '</span><em>' + ppl.slice(0, 2).map(function (p) { return esc(pfName(p.id)); }).join(', ') + (ppl.length > 2 ? ' и другие' : '') + '</em></div>';
+    var dirs = G() ? (gBook(n) || {}).dirs || {} : {};
+    var got = PF_DIRS.filter(function (d) { return (dirs[d[0]] || {}).n; });
+    if (got.length) h += '<div class="pf-got" aria-label="Находки этой главы">' + got.map(function (d) { return '<span class="d-' + d[0] + '">' + pfSign(d, 16) + d[1] + ' ' + dirs[d[0]].n + '</span>'; }).join('') + '</div>';
+    if (ui.bm && ui.bm.ch === n && ui.bm.v > 1) h += '<button class="pf-bm" data-act="goverse" data-id="JHN.' + n + '.' + ui.bm.v + '">' + I('mark', 16, 'currentColor', 2) + 'Закладка на стихе ' + ui.bm.v + '</button>';
+    return h;
+  }
+  function pfCard(n, lazy) {
+    var b = H.on('bsa.illustrations') ? ill(n) : null, done = H.isRead(n), cur = pfCur(), here = n === cur && !done, when = chWhen(n);
+    var go = here || (done && n === cur) ? '<button class="pf-go" data-act="continue">' + (H.readCount() || ui.bm.v > 1 ? (done ? 'Вернуться в главу ' : 'Продолжить: глава ') + n : 'Начать с главы 1') + I('arrow', 18, 'currentColor', 2.4) + '</button>'
+      : '<button class="pf-go quiet" data-act="goverse" data-id="JHN.' + n + '.1">Открыть главу ' + n + I('arrow', 18, 'currentColor', 2.4) + '</button>';
+    return '<article class="pf-card' + (done ? ' done' : here ? ' now' : ' ahead') + '" data-n="' + n + '">' +
+      '<div class="pf-art" style="' + tintVars(n) + '">' + (b && b.image ? '<img src="' + b.image + '" alt="" data-inset="0,0.36" decoding="async">' : '') +
+      '<span class="pf-tag">' + (done ? I('check', 13, 'currentColor', 3.2) + 'Прочитана' : here ? 'Вы здесь' : 'Впереди') + '</span>' +
+      '<h2><b>' + n + '</b>' + hyName(chName(n)) + '</h2></div>' +
+      '<div class="pf-body"><p class="pf-when">' + esc(when) + (when === chMeta(n) ? '' : ' · ' + chMeta(n).replace(/ (стих|мин)/g, '\u00a0$1')) + '</p><div class="pf-tr">' + (lazy ? '' : pfTraces(n)) + '</div>' + go + '</div></article>';
+  }
+  /* Ниже карты: ответы, люди, находки, библиотеки, форматы, настройки */
+  function pfRest() {
+    var cur = pfCur(), read = H.readCount(), D = pfData(), th = D.thoughts, f = D.finds, h = '';
     if (th.length || G()) {
-    h += '<div class="ws-h"><h2>Мои мысли</h2>' + (th.length ? '<span>' + th.length + ' ' + plural(th.length, 'ответ', 'ответа', 'ответов') + ' в путеводителе</span>' : '') + '</div>';
-    var qb = !th.length && G() ? gBook(cur) : null, q1 = qb && qb.questions[0];
-    h += th.length ? '<ul class="pf-th">' + th.slice(0, 4).map(function (a) { return '<li><button data-act="goverse" data-id="' + a.verseId + '"><span>' + esc(a.question) + '</span><b>' + esc(a.label) + '</b><em>' + (a.ch ? 'Ин ' + a.ch + ' · вечером' : esc(ref(a.verseId))) + '</em></button></li>'; }).join('') + '</ul>'
-      : q1 ? '<p class="pf-lead">Здесь соберутся ваши ответы на вопросы путеводителя. Первый — из главы ' + cur + ':</p>' + guideQuestion(q1)
-      : '<div class="pf-empty"><p>Здесь соберутся ваши ответы на вопросы путеводителя. Первый ждёт у колодца в Сихаре: «заговорить или подождать?»</p><button data-act="goverse" data-id="JHN.4.9">Открыть Ин 4:9' + I('right', 16, 'currentColor', 2.2) + '</button></div>';
+      h += '<section class="pf-sec"><div class="pf-h"><h2>Мои мысли</h2>' + (th.length ? '<span>' + th.length + ' ' + plural(th.length, 'ответ', 'ответа', 'ответов') + '</span>' : '') + '</div>';
+      var qb = !th.length && G() ? gBook(cur) : null, q1 = qb && qb.questions[0];
+      h += th.length ? '<ul class="pf-th">' + th.slice().reverse().slice(0, 4).map(function (a) { return '<li><button data-act="goverse" data-id="' + a.verseId + '"><b>' + esc(a.label) + '</b><span>' + esc(a.question) + '</span><em>' + (a.evening ? 'Ин ' + a.ch + ' · вечером' : esc(ref(a.verseId))) + '</em></button></li>'; }).join('') + '</ul>'
+        : '<p class="pf-lead">Здесь соберутся ваши ответы на вопросы путеводителя.' + (q1 ? ' Первый ждёт в главе ' + cur + '.' : '') + '</p>' + (q1 ? guideQuestion(q1) : '');
+      h += '</section>';
+    }
+    var met = pfPeople(function (c) { return H.isRead(c); }), show = met.length ? met.slice(0, 7) : pfPeople(function (c) { return c === cur; }).slice(0, 4);
+    if (show.length) {
+      h += '<section class="pf-sec"><div class="pf-h"><h2>Люди на пути</h2>' + (met.length ? '<span>' + met.length + ' ' + plural(met.length, 'человек', 'человека', 'человек') + '</span>' : '') + '</div>';
+      if (!met.length) h += '<p class="pf-lead">Они соберутся здесь по мере чтения. В главе ' + cur + ' вас ждут:</p>';
+      h += '<ul class="pf-ppl' + (met.length ? '' : ' wait') + '">' + show.map(function (p) { return '<li><button data-act="ent" data-id="' + p.id + '">' + avatarOf(p.id) + '<span>' + esc(pfName(p.id)) + '</span></button></li>'; }).join('') +
+        (met.length > show.length && H.on('bsa.dossier') ? '<li><button data-act="page" data-id="dossier"><i class="av more">+' + (met.length - show.length) + '</i><span>Все люди</span></button></li>' : '') + '</ul></section>';
     }
     if (f.total || G()) {
-    h += '<div class="ws-h"><h2>Находки</h2><span>' + (f.total ? f.total + ' ' + plural(f.total, 'факт', 'факта', 'фактов') : 'Факты открываются по ходу чтения') + '</span></div><div class="pf-dirs">' + PF_DIRS.map(function (d) {
-      var n = f.by[d[0]] || 0; return '<span class="pf-dir d-' + d[0] + (n ? ' has' : '') + '"><i>' + (F && F.icon ? F.icon(d[0], 18) : I(d[2], 18, 'currentColor', 1.9)) + '</i>' + d[1] + (n ? '<b>' + n + '</b>' : '') + '</span>';
-    }).join('') + '</div>';
+      h += '<section class="pf-sec"><div class="pf-h"><h2>Находки</h2><span>' + (f.total ? f.total + ' ' + plural(f.total, 'факт', 'факта', 'фактов') : 'открываются по ходу чтения') + '</span></div><ul class="pf-dirs">' + PF_DIRS.map(function (d) {
+        var n = f.by[d[0]] || 0, w = D.wait[d[0]], inner = '<i>' + pfSign(d, 24) + '</i><b>' + d[1] + '</b><span>' + (w ? (n ? 'ещё ' : 'ждут ') + w.n + ' в тексте' : n ? 'открыто' : 'впереди') + '</span>' + (n ? '<em>' + n + '</em>' : '');
+        return '<li class="pf-dir d-' + d[0] + (n ? ' has' : '') + '">' + (w ? '<button data-act="goverse" data-id="' + w.v + '" aria-label="' + d[1] + ': открыто ' + n + ', ещё ' + w.n + ' в прочитанных главах. Открыть ' + ref(w.v) + '">' + inner + '</button>' : '<div>' + inner + '</div>') + '</li>';
+      }).join('') + '</ul>';
+      if (G()) h += '<button class="pf-link" data-act="open" data-open="page:research" data-params="' + esc(JSON.stringify({ page: 'diary' })) + '">Открыть полевой дневник' + I('right', 17, 'currentColor', 2.2) + '</button>';
+      h += '</section>';
     }
-    if (G()) h += '<button class="ws-cta" data-act="open" data-open="page:research" data-params="' + esc(JSON.stringify({ page: 'diary' })) + '">Открыть полевой дневник' + I('right', 17, 'currentColor', 2.2) + '</button>';
-    var libs = [['map', 'Места', 'assets/thumbs/map.svg', Object.keys(ENT.entities).filter(function (k) { return ENT.entities[k].type === 'place'; }).length + ' на карте'],
-      ['dossier', 'Персонажи', 'assets/chars/nicodemus.webp', Object.keys(ENT.entities).filter(function (k) { return ENT.entities[k].type === 'person'; }).length + ' в досье'],
-      ['illustrations', 'Иллюстрации', (ill(4) || {}).image || 'assets/ill/jhn4-anime.webp', read ? read + ' в коллекции' : 'собираются с главами']].filter(function (l) { return H.on('bsa.' + l[0]); });
-    if (libs.length) h += '<ul class="ws-list pf-libs">' + libs.map(function (l) { return '<li class="ws-row"><button class="ws-open" data-act="page" data-id="' + l[0] + '"><span class="ws-cv pf-lib l-' + l[0] + '"><img src="' + l[2] + '" alt="" loading="lazy"></span><span class="ws-t"><b>' + l[1] + '</b><span>' + l[3] + '</span></span>' + I('right', 18, 'var(--meta)', 2) + '</button></li>'; }).join('') + '</ul>';
+    var places = Object.keys(ENT.entities).filter(function (k) { return ENT.entities[k].type === 'place'; }).length, people = Object.keys(ENT.entities).filter(function (k) { return ENT.entities[k].type === 'person'; }).length;
+    var libs = [['map', 'Места', 'assets/thumbs/map.svg', places + ' на карте'], ['dossier', 'Персонажи', 'assets/chars/nicodemus.webp', people + ' в досье'],
+      ['illustrations', 'Картины', '', read ? read + ' в коллекции' : 'собираются с главами']].filter(function (l) { return H.on('bsa.' + l[0]); });
     var mine = Object.keys(IDN).filter(function (k) { return H.status(k).wanted; });
-    h += '<div class="ws-h"><h2>Мои форматы</h2><button data-act="ws" data-id="mine">Настроить</button></div>' + (mine.length ? '<div class="pf-fmts">' + mine.map(function (k) { return '<button ' + fmtOpen(k) + '>' + fcv(k) + '<span>' + (SOFT[FMT[k].name] || (k === 'bsa.game' ? 'Игра' : FMT[k].name)) + '</span></button>'; }).join('') + '</div>' : '<p class="pf-lead">Сейчас открыт только текст Евангелия. Форматы включаются в Мастерской.</p>');
-    h += '<div class="ws-h"><h2>Настройки</h2></div><div class="pf-set">' +
+    h += '<div class="pf-side">';
+    if (libs.length) h += '<section class="pf-sec"><div class="pf-h"><h2>Библиотеки</h2></div><ul class="pf-libs">' + libs.map(function (l) { return '<li><button data-act="page" data-id="' + l[0] + '"><span class="pf-lib l-' + l[0] + '">' + (l[0] === 'illustrations' ? pfFace(4) : '<img src="' + l[2] + '" alt="" loading="lazy">') + '</span><b>' + l[1] + '</b><span>' + l[3] + '</span></button></li>'; }).join('') + '</ul></section>';
+    h += '<section class="pf-sec"><div class="pf-h"><h2>Мои форматы</h2><button data-act="ws" data-id="mine">Настроить</button></div>' + (mine.length ? '<div class="pf-fmts">' + mine.map(function (k) { return '<button ' + fmtOpen(k) + '>' + fcv(k) + '<span>' + (SOFT[FMT[k].name] || (k === 'bsa.game' ? 'Игра' : FMT[k].name)) + '</span></button>'; }).join('') + '</div>' : '<p class="pf-lead">Сейчас открыт только текст Евангелия. Форматы включаются в Мастерской.</p>') + '</section>';
+    h += '<section class="pf-sec" id="pfSet"><div class="pf-h"><h2>Настройки</h2></div><div class="pf-set">' +
       '<button data-act="aa">Текст и тема' + I('right', 18, 'var(--meta)', 2) + '</button>' +
       '<button data-act="howto">Как пользоваться BSA' + I('right', 18, 'var(--meta)', 2) + '</button>' +
       '<button data-act="showmode">Режим показа<span class="switch' + (ui.show ? ' on' : '') + '" role="switch" aria-checked="' + !!ui.show + '"></span></button>' +
       '<button data-act="about">О приложении' + I('right', 18, 'var(--meta)', 2) + '</button>' +
-      '<button data-act="demo" data-id="resetc" class="pf-reset">' + (rstArm ? 'Точно сбросить? Нажмите ещё раз' : 'Начать заново') + '</button></div>';
-    return h + '<div class="pad-nav"></div></div></div>';
+      '<button data-act="demo" data-id="resetc" class="pf-reset">' + (rstArm ? 'Точно сбросить? Нажмите ещё раз' : 'Начать заново') + '</button></div></section>';
+    return h + '</div>';
   }
+  // то, что не видно в первом кадре, строим сразу после него
+  function pfFill() {
+    var box = app.querySelector('.screen.pf .pf-rest:not([data-ok])'); if (!box) return;
+    box.dataset.ok = 1; box.innerHTML = pfRest();
+    var card = app.querySelector('.screen.pf .pf-card'), tr = card && card.querySelector('.pf-tr');
+    if (tr && !tr.firstChild) tr.innerHTML = pfTraces(+card.dataset.n);
+    var scr = box.closest('.screen'); revealImgs(scr); artScan(scr);
+  }
+  function renderProfile() {
+    var cur = pfCur(), read = H.readCount(), all = read >= LAST;
+    if (ui.pfAt !== cur + ':' + read) { ui.pfAt = cur + ':' + read; ui.pfSel = all ? LAST : cur; }
+    var sel = ui.pfSel || cur, ready = (scrollMem.profile || 0) > 80 || !!rstArm;  // вернулись к прокрученному: всё сразу, иначе некуда встать
+    var intro = !pfSeen; pfSeen = true;
+    var line = all ? 'Прочитана вся книга — ' + LAST + '\u00a0глава Евангелия от Иоанна' : read ? 'Прочитано ' + read + ' из ' + LAST + ' главы Евангелия от Иоанна' : 'Евангелие от Иоанна, ' + LAST + '\u00a0глава. Дорога начинается у Иордана';
+    if (!ready) requestAnimationFrame(function () { setTimeout(pfFill, 0); });
+    return '<div class="screen pf' + (intro ? ' intro' : '') + '"><div class="scroll"><header class="pf-head"><div><h1>Ваш путь</h1><p>' + line + '</p></div><button class="pf-gear" data-pf="set" aria-label="Настройки">' + '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M18 7h2M4 17h3M12 17h8"/><circle cx="15.5" cy="7" r="2.4"/><circle cx="9.5" cy="17" r="2.4"/></svg></button></header>' +
+      '<div class="pf-journey">' + pfMap(sel) + '<div class="pf-cardbox" aria-live="polite">' + pfCard(sel, !ready) + '</div></div>' +
+      '<div class="pf-rest"' + (ready ? ' data-ok="1">' + pfRest() : '>') + '</div><div class="pad-nav"></div></div></div>';
+  }
+  app.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-pf]'); if (!t) return;
+    var scr = t.closest('.screen'), sc = scr.querySelector('.scroll'), smooth = reduced() ? 'auto' : 'smooth';
+    if (t.dataset.pf === 'set') { pfFill(); var s = scr.querySelector('#pfSet'); if (s) sc.scrollTo({ top: sc.scrollTop + s.getBoundingClientRect().top - sc.getBoundingClientRect().top - 60, behavior: smooth }); return; }
+    var n = +t.dataset.n, box = scr.querySelector('.pf-cardbox');
+    if (ui.pfSel !== n) {
+      ui.pfSel = n; pfFill();
+      scr.querySelectorAll('.pf-st').forEach(function (b) { var on = +b.dataset.n === n; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on); });
+      box.style.minHeight = box.offsetHeight + 'px'; box.innerHTML = pfCard(n, false); box.style.minHeight = '';
+      revealImgs(box); artScan(box);
+      if (box.animate && !reduced()) box.firstChild.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: EASE_IN });
+    }
+    // карточка должна быть видна: подводим её под нижний край, карту не уводим дальше нужного
+    if (sc.clientWidth < 600) {
+      var cr = box.getBoundingClientRect(), vr = sc.getBoundingClientRect(), need = Math.min(cr.bottom - (vr.bottom - 92), cr.top - vr.top - 70);
+      if (need > 0) sc.scrollTo({ top: sc.scrollTop + need, behavior: smooth });
+    }
+  });
 
   /* ---------- Страницы ---------- */
   function shell(body, opt) {
