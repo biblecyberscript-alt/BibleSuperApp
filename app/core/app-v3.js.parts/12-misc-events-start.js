@@ -63,9 +63,21 @@
     var a = t.dataset.act, id = t.dataset.id;
     if (t.tagName === 'A') e.preventDefault();
     var nk = navHint(a, t, id);
-    if (nk) { tapMark(t); soon(nk.kind, nk.dir || 1, function () { act(a, id, t); }); }
+    if (nk) soon(nk.kind, nk.dir || 1, function () { act(a, id, t); }, t);
     else act(a, id, t);
   });
+  // «Назад» на карте ведёт страница карты (07): там экран собирается раньше, чем что-то двинется.
+  // Поэтому шапка карты уходит сразу, а само нажатие повторяем следующим кадром
+  var again = false;
+  document.addEventListener('click', function (e) {
+    if (again) return;
+    var t = e.target.closest && e.target.closest('.mapscr [data-act=back]'), top = t && t.closest('.ptop');
+    if (!top || !top.animate || reduced() || document.hidden) return;
+    e.stopPropagation(); e.preventDefault(); flush();
+    var a = top.animate([{ translate: '0px 0px', opacity: 1 }, { translate: '0px -100px', opacity: 0 }], { duration: 260, easing: LEAD, fill: 'forwards' }); a.currentTime = AHEAD;
+    var p = pend = { run: function () { if (pend !== p) return; pend = null; clearTimeout(p.guard); again = true; try { if (t.isConnected) t.click(); } finally { again = false; a.cancel(); } } };
+    requestAnimationFrame(function () { setTimeout(p.run, 0); }); p.guard = setTimeout(p.run, 250);
+  }, true);
   // Какой переход вызовет нажатие (null — экран не меняется): по нему движение начинается раньше сборки (01, soon).
   // Ошибиться не страшно: переход всё равно выводится из того, что получилось, а лишний разбег отменяется
   function navHint(a, t, id) {
@@ -87,6 +99,9 @@
       case 'page': return t.dataset.id === 'map' ? null : push;
       case 'open': var o = /^chapter:JHN\.(\d+)/.exec(t.dataset.open || ''); return o ? read(+o[1]) : /^page:/.test(t.dataset.open || '') ? push : null;
       case 'chtab': return id !== ui.chTab && inBook ? { kind: 'chtab' } : null;
+      case 'viewer': return inBook && !viewer ? { kind: 'viewer' } : null;
+      case 'ent': case 'mplace': case 'aa': case 'layers': case 'about': case 'meet': case 'bpv': case 'folder': return { kind: 'sheet' };
+      case 'g': return /^(chapter|intro|image|factsheet|menu|plsrc)$/.test(t.dataset.g) ? { kind: 'sheet' } : null;
     }
     return null;
   }

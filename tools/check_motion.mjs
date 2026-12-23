@@ -50,6 +50,8 @@ const toEl = (sel, off = 200) => `{const s=q("#rscroll"),e=q('${sel}');if(!e)thr
 // дневник — у читателя, который прошёл знакомство и прочитал 8 глав (иначе открылся бы экран знакомства)
 const reader8 = 'BSA.command("bsa.research","onboard",{answers:{read:"some",like:"who",time:"5"}});for(let i=1;i<9;i++)BSA.progress.markRead("JHN."+i);U.gReset();';
 const diary = reader8 + 'U.openTarget("page:research",{});await W(900);';
+// на карту — из карточки места в тексте («На карте»)
+const toMap = read(4) + toEl('.e.place') + 'click(".e.place");await W(1200);';
 const scenarios = {
   home_read: ['Главная → чтение', home, 'click("[data-act=continue]")'],
   ch_next: ['Глава вперёд', read(4) + scrollTo(900), `click('.capsule [data-ch="5"]')`],
@@ -70,8 +72,8 @@ const scenarios = {
   diary_tap: ['Дневник кнопкой из профиля', reader8 + 'U.ui.tab="profile";U.render();await W(900);q("[data-act=open][data-open=\\"page:research\\"]").scrollIntoView({block:"center"});await W(500);', 'click("[data-act=open][data-open=\\"page:research\\"]")'],
   page_back: ['Страница: назад', read(4) + 'click(".cover [data-act=search]");await W(700);', 'click("[data-act=back]")'],
   view_swipe: ['Из прокрученной: обложка', read(4) + scrollTo(200), 'click(".cover img.ill")'],
-  map_open: ['Карта: открыть', home + 'await W(300);', 'click("[data-act=page][data-id=map]")'],
-  map_back: ['Карта: назад', home + 'await W(300);click("[data-act=page][data-id=map]");await W(2500);', 'click(".mapscr [data-act=back]")'],
+  map_open: ['Карта: открыть', toMap, `click('#layer [data-act=page][data-id=map]')`],
+  map_back: ['Карта: назад', toMap + `click('#layer [data-act=page][data-id=map]');await W(2500);`, 'click(".mapscr [data-act=back]")'],
   diary_ch: ['Лист главы дневника', diary + '{const e=q(".gch[data-id=\\"3\\"]");e.scrollIntoView({block:"center"});}await W(350);', `click('.gch[data-id="3"]')`],
   nav_bible: ['Меню: Библия', home, 'click("#nav [data-id=bible]")'],
   nav_ws: ['Меню: Мастерская', home, 'click("#nav [data-id=workshop]")'],

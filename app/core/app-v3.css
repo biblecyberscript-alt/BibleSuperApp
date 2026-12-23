@@ -2960,6 +2960,11 @@ section.flow3{padding-bottom:12px}
 .tghost *,.tghost *::before,.tghost *::after{pointer-events:none!important;transition:none!important;animation-delay:-60s!important;animation-play-state:paused!important}
 .tdim{background:#000;opacity:0;z-index:1}
 .screen.tin{background-color:var(--ground)}
+/* Движение с первого кадра (01, lead): затемнение до сборки листа (цвет фона .scrim) и накрытие под вкладками главы */
+.tveil{position:absolute;inset:0;z-index:59;background:rgba(6,11,13,.62);opacity:0}
+.tcover{position:absolute;left:0;right:0;bottom:0;z-index:32;background:var(--ground);opacity:0;pointer-events:none}
+/* шторка Путеводителя видна уже в первом кадре */
+@media (prefers-reduced-motion:no-preference){.gsh:not(.out){animation-delay:-.02s}}
 /* подсветка активной вкладки — отдельный слой, чтобы переезжать между вкладками */
 .nav button{position:relative;z-index:1}
 .npill{position:absolute;left:0;top:50%;height:42px;margin-top:-21px;border-radius:999px;background:rgba(246,248,247,.1);pointer-events:none}

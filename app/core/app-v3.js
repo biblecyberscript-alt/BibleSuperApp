@@ -350,33 +350,67 @@
      что уже на экране (только transform/opacity — их ведёт композитор), а render() идёт следующим кадром. Пока он
      собирает новый экран, уходящий продолжает ехать; дальше переход подхватывает его с того же места.
      Медленное начало кривой тут не годится: нужно, чтобы движение было видно сразу и не останавливалось. */
-  var LEAD = 'cubic-bezier(.2,.5,.45,1)', EASE_GO = 'cubic-bezier(.3,.5,.2,1)';
+  var LEAD = 'cubic-bezier(.2,.5,.45,1)', EASE_GO = 'cubic-bezier(.3,.5,.2,1)', SOFT_IN = 'cubic-bezier(.3,.3,.6,1)';
+  var AHEAD = 32;   // первый же кадр показывает движение уже начавшимся, а не нулевое положение
   var pend = null, leading = null;
   function lead(kind, dir) {
     var scr = app.querySelector(':scope > .screen:not(.ghost)'); if (!scr || !scr.animate) return null;
-    var w = appWidth(), list = [], layer = sheetOn && app.querySelector(':scope > #layer');
-    function go(el, frames, dur, ease) { var a = el.animate(frames, { duration: dur, easing: ease || LEAD, fill: 'forwards' }); a.bsaLead = 1; list.push(a); return a; }
+    var w = appWidth(), list = [], layer = app.querySelector(':scope > #layer'), L = { el: scr, list: list, out: null };
+    function go(el, frames, dur, ease) { var a = el.animate(frames, { duration: dur, easing: ease || LEAD, fill: 'forwards' }); a.currentTime = AHEAD; a.bsaLead = 1; list.push(a); return a; }
     function px(v) { return Math.round(v) + 'px 0px'; }
-    var out = null;   // главное движение уходящего экрана и его непрозрачность в конце — чтобы переход продолжил с того же места
+    // главное движение уходящего экрана и его непрозрачность в конце — чтобы переход продолжил с того же места
     function screen(dx, o, dur, ease) {
       var fr = [{ translate: '0px 0px', opacity: 1 }, { translate: px(dx), opacity: o }];
-      out = { a: go(scr, fr, dur, ease), o: o };
-      if (layer && layer.firstChild) go(layer, fr, dur, ease);  // открытый лист уходит вместе с экраном
+      L.out = { a: go(scr, fr, dur, ease), o: o };
+      if (sheetOn && layer && layer.firstChild) go(layer, fr, dur, ease);  // открытый лист уходит вместе с экраном
     }
     if (kind === 'chapter') screen(-dir * w * .16, 1, 1000);
     else if (kind === 'push') screen(-w * .07, .55, 1000);
     else if (kind === 'pop') screen(w * .16, .6, 900);
-    else if (kind === 'tab') screen(-dir * 14, 0, 380, 'cubic-bezier(.3,.3,.6,1)');   // «сквозь фон»: гаснет, следом проявится новая
-    else if (kind === 'chtab') {
+    else if (kind === 'tab') screen(-dir * 14, 0, 380, SOFT_IN);   // «сквозь фон»: гаснет, следом проявится новая
+    else if (kind === 'chtab') {   // содержимое под вкладками уходит в фон: гасим не его само (это вся глава), а накрываем
       var h = scr.querySelector('.chh'); if (!h) return null;
-      for (var el = h.nextElementSibling; el; el = el.nextElementSibling) go(el, [{ opacity: 1 }, { opacity: .1 }], 260, 'cubic-bezier(.3,.3,.6,1)');
+      var top = Math.max(0, Math.round(h.getBoundingClientRect().bottom - scr.getBoundingClientRect().top));
+      var c = document.createElement('i'); c.className = 'tcover'; c.setAttribute('aria-hidden', 'true'); c.style.top = top + 'px'; scr.appendChild(c);
+      go(c, [{ opacity: 0 }, { opacity: .92 }], 240, SOFT_IN);
+      L.drop = function () { c.remove(); };
     } else if (kind === 'door') {   // «дверь» приподнимается, страница вокруг гаснет
       var face = scr.querySelector('#door.door .dface'); if (!face) return null;
       go(face, [{ translate: '0px 0px' }, { translate: '0px -22px' }], 700);
       var body = scr.querySelector('.scr'); if (body) go(body, [{ opacity: 1 }, { opacity: .25 }], 500);
       var end = scr.querySelector('#end'); if (end) go(end, [{ opacity: 1 }, { opacity: .25 }], 500);
+    } else if (kind === 'sheet') {   // лист снизу: фон темнеет сразу, сам лист выезжает, как только собран
+      if (sheetOn || !layer) return null;
+      var v = document.createElement('i'); v.className = 'tveil'; v.setAttribute('aria-hidden', 'true'); app.insertBefore(v, layer);
+      var va = go(v, [{ opacity: 0 }, { opacity: 1 }], 360, EASE_IN);
+      L.drop = function () { v.remove(); };
+      L.done = function () { veilToScrim(v, va); };
+    } else if (kind === 'viewer') {   // интерфейс начинает расходиться: верх вверх, низ вниз (дальше подхватывает part() в 04-viewer)
+      [['.cover.rc .top3', -8], ['.cover.rc .poster', 12], ['.cover.rc .vexp', 12], ['.rib', 14], ['.chh', 14]].forEach(function (x) { apart(scr.querySelector(x[0]), x[1]); });
+      apart(app.querySelector(':scope > .nav:not(.hide)'), 16);
+      L.done = function () {};   // сами доиграют и вернутся в ноль, пока куски уже далеко
     }
-    return list.length ? (leading = { el: scr, list: list, out: out }) : null;
+    // сдвиг через transform, чтобы не спорить с translate, которым куски ведёт part(); туда и обратно — следов не остаётся
+    function apart(el, y) {
+      if (!el) return;
+      var base = getComputedStyle(el).transform; if (base === 'none') base = '';
+      var a = el.animate([{ transform: base || 'none', easing: LEAD }, { transform: 'translateY(' + y + 'px) ' + base, offset: .4, easing: 'ease-in-out' }, { transform: base || 'none' }], { duration: 480 });
+      a.currentTime = AHEAD; a.bsaLead = 1; list.push(a);
+    }
+    return list.length ? (leading = L) : null;
+  }
+  // затемнение, начатое до сборки листа, передаётся фону самого листа — без скачка и без двойной темноты
+  function veilToScrim(v, va) {
+    var sc = sheetOn && app.querySelector(':scope > #layer > .scrim'), p = va.effect.getComputedTiming().progress;
+    if (p == null) p = 1;
+    if (!sc) {   // лист не открылся — отпускаем
+      va.cancel(); v.animate([{ opacity: p }, { opacity: 0 }], { duration: 140, easing: 'linear', fill: 'forwards' }).onfinish = function () { v.remove(); };
+      return;
+    }
+    sc.style.transition = 'none'; sc.classList.add('in');
+    sc.animate([{ opacity: p }, { opacity: 1 }], { duration: 240, easing: LEAD });
+    v.remove();
+    requestAnimationFrame(function () { requestAnimationFrame(function () { sc.style.transition = ''; }); });
   }
   // где сейчас уходящий экран (для того, кто подхватывает движение)
   function leadState() {
@@ -387,6 +421,7 @@
   // подсветка меню и переключателей трогается в тот же кадр, не дожидаясь нового экрана
   function tapMark(el) {
     var nav = el.closest('.nav');
+    if (el.classList.contains('e')) return el.classList.add('on');   // имя или место в стихе
     if (nav) {
       var pill = nav.querySelector('.npill'), on = nav.querySelector('button.on');
       if (pill && on && on !== el && !reduced()) {
@@ -397,18 +432,20 @@
       [].forEach.call(el.parentElement.children, function (x) { x.classList.toggle('on', x === el); });
     }
   }
-  // сделать fn сразу после первого кадра движения
-  function soon(kind, dir, fn) {
+  // сделать fn сразу после первого кадра движения; el — нажатая кнопка (ей подсветка в тот же кадр)
+  function soon(kind, dir, fn, el) {
     flush();
     var L = !reduced() && !document.hidden && lead(kind, dir);
+    if (el && !reduced()) tapMark(el);
     if (!L) return fn();
     var p = pend = { run: function () {
       if (pend !== p) return;
       pend = null; clearTimeout(p.guard); leading = L;
       try { fn(); } finally {
         leading = null;
+        if (L.done) L.done();
         // экран не сменился (или остался жить) — возвращаем как было
-        if (L.el.isConnected && !L.el.classList.contains('ghost') && !L.el.closest('.tghost')) L.list.forEach(function (a) { a.cancel(); });
+        else if (L.el.isConnected && !L.el.classList.contains('ghost') && !L.el.closest('.tghost')) { L.list.forEach(function (a) { a.cancel(); }); if (L.drop) L.drop(); }
       }
     } };
     requestAnimationFrame(function () { setTimeout(p.run, 0); });
@@ -4865,9 +4902,21 @@
     var a = t.dataset.act, id = t.dataset.id;
     if (t.tagName === 'A') e.preventDefault();
     var nk = navHint(a, t, id);
-    if (nk) { tapMark(t); soon(nk.kind, nk.dir || 1, function () { act(a, id, t); }); }
+    if (nk) soon(nk.kind, nk.dir || 1, function () { act(a, id, t); }, t);
     else act(a, id, t);
   });
+  // «Назад» на карте ведёт страница карты (07): там экран собирается раньше, чем что-то двинется.
+  // Поэтому шапка карты уходит сразу, а само нажатие повторяем следующим кадром
+  var again = false;
+  document.addEventListener('click', function (e) {
+    if (again) return;
+    var t = e.target.closest && e.target.closest('.mapscr [data-act=back]'), top = t && t.closest('.ptop');
+    if (!top || !top.animate || reduced() || document.hidden) return;
+    e.stopPropagation(); e.preventDefault(); flush();
+    var a = top.animate([{ translate: '0px 0px', opacity: 1 }, { translate: '0px -100px', opacity: 0 }], { duration: 260, easing: LEAD, fill: 'forwards' }); a.currentTime = AHEAD;
+    var p = pend = { run: function () { if (pend !== p) return; pend = null; clearTimeout(p.guard); again = true; try { if (t.isConnected) t.click(); } finally { again = false; a.cancel(); } } };
+    requestAnimationFrame(function () { setTimeout(p.run, 0); }); p.guard = setTimeout(p.run, 250);
+  }, true);
   // Какой переход вызовет нажатие (null — экран не меняется): по нему движение начинается раньше сборки (01, soon).
   // Ошибиться не страшно: переход всё равно выводится из того, что получилось, а лишний разбег отменяется
   function navHint(a, t, id) {
@@ -4889,6 +4938,9 @@
       case 'page': return t.dataset.id === 'map' ? null : push;
       case 'open': var o = /^chapter:JHN\.(\d+)/.exec(t.dataset.open || ''); return o ? read(+o[1]) : /^page:/.test(t.dataset.open || '') ? push : null;
       case 'chtab': return id !== ui.chTab && inBook ? { kind: 'chtab' } : null;
+      case 'viewer': return inBook && !viewer ? { kind: 'viewer' } : null;
+      case 'ent': case 'mplace': case 'aa': case 'layers': case 'about': case 'meet': case 'bpv': case 'folder': return { kind: 'sheet' };
+      case 'g': return /^(chapter|intro|image|factsheet|menu|plsrc)$/.test(t.dataset.g) ? { kind: 'sheet' } : null;
     }
     return null;
   }
