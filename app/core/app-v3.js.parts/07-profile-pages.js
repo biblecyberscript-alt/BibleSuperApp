@@ -295,14 +295,15 @@
   window.addEventListener('message', function (e) {
     var d = e.data || {}, fr = mapHost && mapHost.firstElementChild; if (!fr || e.source !== fr.contentWindow) return;
     if (d.type === 'bsa-map-ready') {
-      mapReady = true; mapHost.classList.add('ready');
+      mapReady = true; mapHost.classList.add('ready'); mapContours();
       var on = mapHost.classList.contains('on');
       if (on && mapWant && mapNow !== mapStamp()) { mapPost({ show: mapShowMsg() }); mapNow = mapStamp(); }
       mapPost(on ? { active: true, reveal: true } : { active: false });
     } else if (d.type === 'bsa-map-select' && d.key) {
       if (d.cards) Object.keys(d.cards).forEach(function (k) { MOBJ[k] = d.cards[k]; });
       MOBJ[d.key] = d.card || MOBJ[d.key] || { name: d.name || d.key };
-      openPlace(mapId(d.key), null, true);
+      var spec = mapId(d.key), showCard = function () { openPlace(spec, null, true); };
+      if (mapContours(showCard)) showCard();
     } else if (d.type === 'bsa-map-pick' && d.key) {
       var id = mapId(d.key), fs = plFacts(id) || [], evs = plChron(id), bits = [];
       if (fs.length) bits.push(fs.length + ' ' + plural(fs.length, 'факт', 'факта', 'фактов'));

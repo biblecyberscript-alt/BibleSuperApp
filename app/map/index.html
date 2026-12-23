@@ -2401,7 +2401,8 @@ function appCard(type, it) {
   else if (type === 'place') { const r = it.cell >= 0 && regById[fine.region[it.cell]], u = r && unitOf[r.id]; path = [...(u ? [ref('unit', u)] : []), ...(r ? [ref('region', r)] : [])]; if (r) col = stateHex(r.id); }
   else col = it.style === 'sea' || it.key === 'jordan' || it.key === 'nile' ? '#6096aa' : '#7d8a90';
   return { name: it.name, short: it.short || '', kind: (it.tags && it.tags.type) || kindOf(type, it), kindOf: kindOf(type, it), type, sub: it.sub || '', region: it.region || '', desc: defn(it.desc || ''), certainty: it.certainty || '', color: it.color || col,
-    tags: it.tags || null, gospel: it.gospel || '', refs: it.refs || [], ruler: it.ruler || '', alt: it.alt || '', path, inside };
+    tags: it.tags || null, gospel: it.gospel || '', refs: it.refs || [], ruler: it.ruler || '', alt: it.alt || '', path, inside,
+    x: it.x, y: it.y, ids: type === 'unit' ? it.regions : type === 'region' ? [it.id] : type === 'place' && it.cell >= 0 && fine.region[it.cell] ? [fine.region[it.cell]] : [] };   // для схемы в шапке листа приложения
 }
 let appAll = null;
 function appCards() {   // все объекты карты разом: из страницы области можно открыть её города и государство
