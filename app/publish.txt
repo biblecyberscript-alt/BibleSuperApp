@@ -415,6 +415,7 @@ assets/map/flat/route-sychar-galilee-jhn-4-43.webp
 assets/map/flat/route-sychar-jacobs-well-jhn-4-30.webp
 assets/map/flat/route-tiberias-outskirts-capernaum-jhn-6-17.webp
 assets/map/flat/route-tiberias-tiberias-outskirts-jhn-6-23.webp
+assets/map/overture.webp
 core/app-v3.css
 core/app-v3.js
 core/sdk.js

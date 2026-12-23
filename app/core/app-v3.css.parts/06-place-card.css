@@ -68,16 +68,17 @@
 .maphost{position:absolute;overflow:hidden;background:#0D171B;visibility:hidden}
 .maphost.on{visibility:visible}
 .maphost>iframe,.maphost>.mapground{position:absolute;inset:0;width:100%;height:100%;border:0}
-.maphost>.mapground{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0 24px 12%;background:#0D171B;color:#F2F6F8;text-align:center;pointer-events:none;transition:opacity .26s var(--ease),visibility 0s .26s}
-.mapground img{width:100%;max-width:480px;aspect-ratio:5/4;object-fit:contain;-webkit-mask-image:radial-gradient(closest-side,#000 68%,transparent);mask-image:radial-gradient(closest-side,#000 68%,transparent)}
-.mapground img[hidden]{display:none}
-.mapground b{font:900 24px/1.15 var(--f);text-wrap:balance}
-.mapground span{font:500 13px var(--f);color:rgba(242,246,248,.68)}
-.mapground>i{position:relative;width:120px;height:3px;margin-top:8px;border-radius:2px;background:rgba(242,246,248,.14);overflow:hidden}
-.mapground>i::after{content:"";position:absolute;inset:0;width:40%;border-radius:2px;background:var(--lime);animation:mapwait 1.1s cubic-bezier(.65,0,.35,1) infinite}
-@keyframes mapwait{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+.maphost[data-pal=parchment]{background:#E6DCC3}
+.maphost>.mapground{overflow:hidden;background:inherit;pointer-events:none;transition:opacity .24s linear,visibility 0s .24s}
+.maphost>.mapground{background:#0B1317}
+.maphost[data-pal=parchment]>.mapground{background:#E6DCC3}
+/* снимок карты тем же кадром: высота — по экрану, лишнее по ширине обрезано поровну; слева графит, справа пергамент */
+.mapposter{position:absolute;top:0;left:50%;height:100%;aspect-ratio:720/844;translate:-50% 0;overflow:hidden}
+.mapposter img{position:absolute;left:0;top:0;width:200%;max-width:none;height:100%}
+.maphost[data-pal=parchment] .mapposter img{left:-100%}
+.mapground b{position:absolute;left:16px;right:16px;bottom:132px;font:900 24px/1.15 var(--f);text-align:center;text-wrap:balance;color:#F2F6F8;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.maphost[data-pal=parchment] .mapground b{color:#2B2016;text-shadow:0 0 12px #FFF9EA}
 .maphost.ready>.mapground{opacity:0;visibility:hidden}
-@media (prefers-reduced-motion:reduce){.mapground>i{display:none}}
 @media (min-width:900px){.maphost{border-radius:38px}}
 .app.mapunder{background:transparent;pointer-events:none}
 .app.mapunder>*:not(.screen):not(.layer):not(.mapcurtain){pointer-events:auto}
