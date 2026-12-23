@@ -863,6 +863,10 @@ mark.ask.g{background:rgba(184,224,38,.32);color:inherit;text-decoration:none;pa
 .app:not([data-big="0"]) .gfn-six{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px}
 .app:not([data-big="0"]) .gfn-t{width:clamp(200px,68%,260px)}
 @media (prefers-reduced-motion:reduce){.gfn-t{transition:none}}
+.gchip{transition:opacity .25s,transform .25s var(--ease)}
+.gchip.under{opacity:0;transform:translateY(12px);pointer-events:none}
+.app[data-theme=light] .gsh .gcl.gsheet{box-shadow:0 -8px 30px rgba(32,40,43,.2)}
+.app[data-theme=light] .gto{color:var(--lime-ink)}
 /* ---------- Карточка места ---------- */
 .plpath{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-bottom:-4px}
 .plpath button,.plpath span{height:28px;padding:0 10px;border-radius:999px;background:rgba(15,23,26,.32);color:#F2F6F8;font:600 12px var(--f);display:inline-flex;align-items:center}

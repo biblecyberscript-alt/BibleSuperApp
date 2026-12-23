@@ -677,7 +677,9 @@
     var w = row.querySelector('.kvw'), open = bt.getAttribute('aria-expanded') !== 'true';
     bt.setAttribute('aria-expanded', open); bt.classList.toggle('on', open);
     if (w.getAnimations) w.getAnimations().forEach(function (a) { a.cancel(); });
+    var chip = document.getElementById('gchip'); if (chip) chip.classList.toggle('under', open);  // плашка шага не закрывает пометку
     if (open) {
+      app.querySelectorAll('.gbub,.shint').forEach(function (x) { x.remove(); });
       row.classList.add('kvo'); litWrap(row.dataset.vid);
       if (w.animate && !reduced()) w.animate([{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: 80, easing: EASE_IN, fill: 'backwards' });
       var sc = document.getElementById('rscroll'); if (sc) showVerseAbove(row, sc.clientHeight - 90);
