@@ -975,7 +975,7 @@ mark.ask.fade{background:rgba(242,246,248,.05);color:inherit;text-decoration-col
 .fc-b{flex:1;display:flex;flex-direction:column;min-width:0}
 /* сцена: кадр из спрайта заполняет любую рамку, ничего не сплющивая */
 .fc-pic{display:block;flex:none;position:relative;overflow:hidden;container-type:size;background:color-mix(in srgb,var(--d) 22%,var(--surface-2))}
-.fc-pic i{position:absolute;width:max(100cqw,240cqh);aspect-ratio:12/5;left:calc((100cqw - max(100cqw,240cqh)) * var(--fx,.5));top:calc((100cqh - max(100cqw,240cqh) / 2.4) / 2);background:url(../assets/facts/scenes.webp) 0 var(--y)/100% 1800% no-repeat}
+.fc-pic i{position:absolute;width:max(100cqw,240cqh);aspect-ratio:12/5;left:calc((100cqw - max(100cqw,240cqh)) * var(--fx,.5));top:calc((100cqh - max(100cqw,240cqh) / 2.4) / 2);background:url(../assets/facts/scenes.webp) 0 var(--y)/100% 3600% no-repeat}
 .fc-mark{flex:none;width:40px;height:40px;border-radius:999px;display:flex;align-items:center;justify-content:center;color:var(--d);background:color-mix(in srgb,var(--d) 16%,var(--surface))}
 .fc-dir{min-width:0;display:flex;flex-wrap:wrap;column-gap:6px;font:700 12px/1.35 var(--f);color:var(--d)}
 .fc-dir em{font:500 12px/1.35 var(--f);font-style:normal;color:var(--muted)}
@@ -1613,6 +1613,8 @@ mark.ask.g{background:color-mix(in srgb,var(--lime) 20%,transparent);color:inher
 .plahead{margin:4px 16px 16px;padding:14px 16px;border-radius:20px;border:1.5px dashed rgba(242,246,248,.16);display:flex;align-items:center;gap:12px}
 .plahead>b{font:900 24px var(--f);color:var(--muted)}.plahead span{display:flex;flex-direction:column;gap:2px}.plahead span b{font:700 15px var(--f)}.plahead span span{font:500 12px var(--f);color:var(--muted)}
 .phead.plpg{height:300px}.phead.plpg .col{top:100px}
+.phead.plh{height:auto;min-height:240px}.phead.plh .col{position:relative;left:auto;top:auto;margin:0 0 0 20px;padding:28px 0 18px}
+.phead.plh.plpg{height:auto;min-height:300px}.phead.plh.plpg .col{top:auto;padding-top:100px}
 :is(.phead.plpg,.phead:has(.plpath)) .col{width:204px}:is(.phead.plpg,.phead:has(.plpath)) h2{hyphens:manual;overflow-wrap:break-word;text-wrap:balance;line-height:1.08}
 .plpath{width:max-content;max-width:calc(100vw - 40px);position:relative;z-index:2}
 
@@ -1668,24 +1670,33 @@ mark.ask.g{background:color-mix(in srgb,var(--lime) 20%,transparent);color:inher
 .maphost{position:absolute;overflow:hidden;background:#0D171B;visibility:hidden}
 .maphost.on{visibility:visible}
 .maphost>iframe,.maphost>.mapground{position:absolute;inset:0;width:100%;height:100%;border:0}
-.maphost>.mapground{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0 24px 12%;background:#0D171B;color:#F2F6F8;text-align:center;pointer-events:none;transition:opacity .26s var(--ease),visibility 0s .26s}
-.mapground img{width:100%;max-width:480px;aspect-ratio:5/4;object-fit:contain;-webkit-mask-image:radial-gradient(closest-side,#000 68%,transparent);mask-image:radial-gradient(closest-side,#000 68%,transparent)}
-.mapground img[hidden]{display:none}
-.mapground b{font:900 24px/1.15 var(--f);text-wrap:balance}
-.mapground span{font:500 13px var(--f);color:rgba(242,246,248,.68)}
-.mapground>i{position:relative;width:120px;height:3px;margin-top:8px;border-radius:2px;background:rgba(242,246,248,.14);overflow:hidden}
-.mapground>i::after{content:"";position:absolute;inset:0;width:40%;border-radius:2px;background:var(--lime);animation:mapwait 1.1s cubic-bezier(.65,0,.35,1) infinite}
-@keyframes mapwait{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
-.maphost.ready>.mapground{opacity:0;visibility:hidden}
-@media (prefers-reduced-motion:reduce){.mapground>i{display:none}}
+.maphost[data-pal=parchment]{background:#E6DCC3}
+.maphost>.mapground{overflow:hidden;background:inherit;pointer-events:none}
+.maphost>.mapground{background:#0B1317}
+.maphost[data-pal=parchment]>.mapground{background:#E6DCC3}
+/* снимок карты тем же кадром: высота — по экрану, лишнее по ширине обрезано поровну; слева графит, справа пергамент */
+.mapposter{position:absolute;top:0;left:50%;height:100%;aspect-ratio:720/844;translate:-50% 0;overflow:hidden}
+.mapposter img{position:absolute;left:0;top:0;width:200%;max-width:none;height:100%}
+.maphost[data-pal=parchment] .mapposter img{left:-100%}
+.mapground b{position:absolute;left:16px;right:16px;bottom:132px;font:900 24px/1.15 var(--f);text-align:center;text-wrap:balance;color:#F2F6F8;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.maphost[data-pal=parchment] .mapground b{color:#2B2016;text-shadow:0 0 12px #FFF9EA}
+.maphost.ready>.mapground{opacity:0;visibility:hidden;transition:opacity .24s linear,visibility 0s .24s}   /* задержка только на уходе: снимок виден с первого кадра */
 @media (min-width:900px){.maphost{border-radius:38px}}
+/* планшет: на карте лист встаёт сбоку, карта рядом остаётся видна и слушается пальцев */
+@media (min-width:700px) and (max-width:1079px){
+.app.mapunder>.layer>.scrim{background:transparent;pointer-events:none}
+.app.mapunder>.layer>.sheet{left:auto;right:12px;top:12px;bottom:12px;width:400px;max-width:none;max-height:none;margin:0;border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.5);transform:translateX(calc(100% + 16px))}
+.app.mapunder>.layer>.sheet.in{transform:none}
+.app.mapunder>.layer>.sheet .grab{display:none}
+.app.mapunder>.layer>.sheet>.body{flex:1}
+}
 .app.mapunder{background:transparent;pointer-events:none}
 .app.mapunder>*:not(.screen):not(.layer):not(.mapcurtain){pointer-events:auto}
 .app.mapunder>.screen{pointer-events:none}
 .app.mapunder>.screen .ptop>*,.app.mapunder>.layer>*{pointer-events:auto}
 .mapcurtain{position:absolute;left:0;right:0;background:var(--ground);pointer-events:none}
 .mapscr .mapch{width:auto;gap:8px;padding:0 16px;font:700 13px var(--f);border-radius:999px;display:inline-flex;align-items:center;margin-left:auto}
-.mapscr .mapch[aria-pressed=true]{background:var(--lime);color:#10181B;border-color:transparent}
+.mapscr .mapch[aria-pressed=true]{background:rgba(16,24,27,.92);color:var(--lime);border:1.5px solid var(--lime)}   /* лаймовая заливка на карте одна — у выбранного масштаба */
 .app[data-theme=light] .mapscr .ptop .glass:not([aria-pressed=true]){background:var(--surface);color:var(--ink);border-color:var(--hair)}
 /* ---------- Бриф ядра v2 (2026-11-28): компактнее, масштаб экосистемы ---------- */
 /* Меню на 10 % компактнее */

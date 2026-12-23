@@ -18,9 +18,36 @@
     function mx(k) { return '#' + [16, 8, 0].map(function (s, j) { var v = Math.round(((n >> s) & 255) * (1 - k) + g[j] * k); return ('0' + v.toString(16)).slice(-2); }).join(''); }
     return [mx(0.55), mx(0.72)];
   }
+  // Схема объекта карты для шапки листа и страницы: тот же приём, что у готовых картинок мест (assets/map/flat), но рисуется из контуров карты
+  var mapContWait = null, mapSvgN = 0;
+  function mapContours(cb) {   // контуры (50 КБ) грузятся один раз; true — уже есть
+    if (window.BSA_CONTOURS) return true;
+    if (!mapContWait) {
+      mapContWait = []; var s = document.createElement('script'); s.src = 'map/data/contours-cabdc49d.js';
+      s.onload = s.onerror = function () { mapContWait.splice(0).forEach(function (f) { f(); }); };
+      document.head.appendChild(s);
+    }
+    if (cb) mapContWait.push(cb); return false;
+  }
+  function mapScheme(c) {
+    var C = window.BSA_CONTOURS; if (!C || c.x == null || c.y == null) return '';
+    var own = {}, area = c.type === 'unit' || c.type === 'region', box = [1e9, -1e9, 1e9, -1e9];
+    (c.ids || []).forEach(function (i) { if (C.regions[i]) own[i] = 1; });
+    if (area) Object.keys(own).forEach(function (i) { C.regions[i].forEach(function (r) { for (var j = 0; j < r.length; j += 2) { box[0] = Math.min(box[0], r[j]); box[1] = Math.max(box[1], r[j]); box[2] = Math.min(box[2], r[j + 1]); box[3] = Math.max(box[3], r[j + 1]); } }); });
+    if (box[0] > box[1]) box = [c.x, c.x, -c.y, -c.y];
+    var k = Math.min(2.2, 180 / Math.max(box[1] - box[0], box[3] - box[2], 1)), tx = 196 - (box[0] + box[1]) / 2 * k, ty = 128 - (box[2] + box[3]) / 2 * k, n = ++mapSvgN;
+    function d(rings) { return rings.map(function (r) { var o = ''; for (var j = 0; j < r.length; j += 2) o += (j ? 'L' : 'M') + (r[j] * k + tx).toFixed(1) + ' ' + (r[j + 1] * k + ty).toFixed(1); return o + 'Z'; }).join(''); }
+    var out = '<svg viewBox="0 0 300 240" aria-hidden="true"><defs><radialGradient id="msg' + n + '" gradientUnits="userSpaceOnUse" cx="190" cy="128" r="165"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="msm' + n + '" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="240"><rect width="300" height="240" fill="url(#msg' + n + ')"/></mask></defs><g mask="url(#msm' + n + ')" stroke-linejoin="round">' +
+      '<path d="' + d(C.coast) + '" fill="rgba(10,18,22,.34)" fill-rule="evenodd" stroke="rgba(214,232,236,.55)" stroke-width="1.2"/>';
+    Object.keys(C.regions).forEach(function (i) { if (!own[i]) out += '<path d="' + d(C.regions[i]) + '" fill="none" stroke="rgba(232,240,240,.3)" stroke-width="1"/>'; });
+    Object.keys(own).forEach(function (i) { out += '<path d="' + d(C.regions[i]) + '" fill="rgba(242,246,248,' + (area ? '.2' : '.1') + ')" fill-rule="evenodd" stroke="rgba(240,248,232,' + (area ? '.92' : '.6') + ')" stroke-width="' + (area ? 2.4 : 1.6) + '"/>'; });
+    out += '<path d="' + d(C.lakes) + '" fill="#2f6178" stroke="rgba(190,228,240,.7)" stroke-width="1"/>';
+    if (!area) { var x = (c.x * k + tx).toFixed(1), y = (-c.y * k + ty).toFixed(1); out += '<g fill="none" stroke="#C5F45B"><circle cx="' + x + '" cy="' + y + '" r="19" opacity=".35" stroke-width="1.5"/><circle cx="' + x + '" cy="' + y + '" r="12" opacity=".65" stroke-width="1.5"/></g><circle cx="' + x + '" cy="' + y + '" r="6.5" fill="#C5F45B" stroke="#10181B" stroke-width="3"/>'; }
+    return out + '</g></svg>';
+  }
   function mBlock(id) {
     var key = String(id).slice(4), c = MOBJ[key] || {};
-    return { desc: c.desc || '', sub: c.sub || '', region: c.region || '', certainty: c.certainty || '', color: mCol(c.color), subtitle: c.kind || 'Место на карте', tagSet: c.tags || (c.kind ? { type: c.kind } : null),
+    return { flatSvg: mapScheme(c), desc: c.desc || '', sub: c.sub || '', region: c.region || '', certainty: c.certainty || '', color: mCol(c.color), subtitle: c.kind || 'Место на карте', tagSet: c.tags || (c.kind ? { type: c.kind } : null),
       flatEmbed: /^(pt|place|region|unit|area):/.test(key) ? 'map/index.html?preview=1&flat=1&place=' + encodeURIComponent(key) : null, path: c.path || null, inside: c.inside || null, gospel: c.gospel || '', refs: c.refs || [], mtype: c.type || '' };
   }
   // Всё, что внутри объекта карты (области государства, города области), — ключи карты
@@ -81,9 +108,11 @@
     else (f.items || []).concat(f.locked || []).forEach(function (x) { items.push({ cat: x.cat || null, title: x.title || x.question, short: x.short || '', ref: x.ref, verseId: x.verseId, source: x.source, src: x.src || 'scripture' }); });
     return items.length ? items : null;
   }
-  function plHead(id, b, base, chip) {
-    var e = isM(id) ? { name: pName(id), short: '' } : ent(id), h = flatHead(b.flatSvg || b.flat, b.color, chip || '', e.name, b.tagSet ? b.tagSet.type + (b.tagSet.role && b.tagSet.role.length ? ' · ' + b.tagSet.role.join(', ').toLowerCase() : '') : (b.subtitle || e.short || 'Место'), b.flatEmbed, b.backdrop, { 'предположительно': 'Место установлено предположительно', 'по преданию': 'Место известно по преданию' }[b.certainty] || '');
-    if (base === '--ground') h = h.replace('var(--sheet) 100%', 'var(--ground) 100%').replace('<div class="phead"', '<div class="phead plpg"');
+  function plHead(id, b, base, chip, still) {
+    var e = isM(id) ? { name: pName(id), short: '' } : ent(id), h = flatHead(b.flatSvg || b.flat, b.color, chip || '', e.name, b.tagSet ? b.tagSet.type + (b.tagSet.role && b.tagSet.role.length ? ' · ' + b.tagSet.role.join(', ').toLowerCase() : '') : (b.subtitle || e.short || 'Место'), still ? null : b.flatEmbed, b.backdrop, { 'предположительно': 'Место установлено предположительно', 'по преданию': 'Место известно по преданию' }[b.certainty] || '');
+    h = h.replace(' 58%,var(--sheet) 100%', ' 74%,var(--sheet) 100%');   // текст шапки не попадает на светлый край градиента
+    h = h.replace('<div class="phead"', '<div class="phead plh"');   // шапка места растёт вместе с длинным именем и путём
+    if (base === '--ground') h = h.replace('var(--sheet) 100%', 'var(--ground) 100%').replace('<div class="phead plh"', '<div class="phead plh plpg"');
     var path = plPath(id, b); if (path) h = h.replace('<div style="display:flex;flex-direction:column;gap:4px"><h2', path + '<div style="display:flex;flex-direction:column;gap:4px"><h2');
     return h;
   }
@@ -123,7 +152,7 @@
   }
   function plFactsBlock(id, rail) {
     var fs = plFacts(id); if (!fs) return '';
-    return plSec('Факты о месте', fs.length, factFilter(fs, { rail: rail }), 'fx');
+    return plSec('Факты о месте', fs.length, factFilter(fs, { rail: rail, seed: id, tags: pBlock(id).tagSet }), 'fx');
   }
   function plInsideBlock(id) {
     if (isM(id)) {
@@ -140,8 +169,8 @@
   }
   function plDesc(id, b) { var e = isM(id) ? { short: '' } : ent(id); return b.desc && b.desc !== (b.subtitle || e.short) ? '<p class="desc">' + lr(esc(b.desc)) + '</p>' + (srcNote(id) || PLNOTE) : ''; }
   function openPlace(id, verse, onMap) {
-    var e = { name: pName(id) }, b = pBlock(id), pic = !(onMap || isM(id)) && (b.flatSvg || b.flat);
-    var h = pic ? plHead(id, b, '--sheet', verse ? esc(ref(verse)) : '') : plPlain(id, b, verse ? esc(ref(verse)) : '');
+    var e = { name: pName(id) }, b = pBlock(id), pic = b.flatSvg || b.flat;
+    var h = pic ? plHead(id, b, '--sheet', verse ? esc(ref(verse)) : '', onMap || isM(id)) : plPlain(id, b, verse ? esc(ref(verse)) : '');
     var canMap = H.on('bsa.map') && !onMap;
     h += '<div class="pbody plbody">' + plDesc(id, b) + plFactsBlock(id, true) + plChronBlock(id, true) + plBible(id, true) +
       '<div class="plact">' + (canMap ? '<button class="btn quiet" data-act="page" data-id="map" data-p="' + esc(id) + '">' + I('map', 18, 'currentColor', 2) + 'На карте</button>' : '') + '<button class="btn" data-act="page" data-id="place" data-p="' + esc(id) + '">Подробнее</button></div></div>';
@@ -172,7 +201,7 @@
   }
   function pagePlFacts(id) {
     var e = { name: pName(id) }, all = plFacts(id) || [];
-    return shell(pTop(id, 'Факты о месте', e.name) + (all.length ? '<div class="plfx">' + factFilter(all) + '</div>' : '<div class="empty">Фактов пока нет</div>'));
+    return shell(pTop(id, 'Факты о месте', e.name) + (all.length ? '<div class="plfx">' + factFilter(all, { seed: id, tags: pBlock(id).tagSet }) + '</div>' : '<div class="empty">Фактов пока нет</div>'));
   }
   function plSwipe() {}      // листания по одной карточке больше нет (вызовы остались в 01 и 11)
   function plSrcSheet() {}
