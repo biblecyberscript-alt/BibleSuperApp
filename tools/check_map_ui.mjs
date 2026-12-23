@@ -81,7 +81,7 @@ const run = () => page.evaluate(async keys => {
   const out = [];
   for (const key of keys) {
     const sheet = await open(key), a = look(sheet);
-    const id = sheet.querySelector('[data-act=page][data-id=place]').dataset.p;
+    const id = sheet.querySelector('.plact [data-act=page][data-id=place]').dataset.p;
     const name = window.__cards[key].name;
     sheet.closest('.layer').innerHTML = '';
     U.ui.stack = [{ id: 'place', params: { id } }]; U.render();
@@ -109,7 +109,7 @@ if (SHOTS) {
   const by = out.filter((o, i) => out.findIndex(x => x.id === o.id) === i).sort((a, b) => a.len - b.len), pick = [...by.slice(0, 3), ...by.slice(-3)];
   for (const [i, o] of pick.entries()) {
     await page.evaluate(id => { BSA_UI.ui.stack = [{ id: 'place', params: { id } }]; BSA_UI.render(); }, o.id);
-    await page.waitForTimeout(250);
+    await page.waitForTimeout(3500);   // схема в шапке — встроенная карта, ей нужно время
     await page.screenshot({ path: join(SHOTS, `${i < 3 ? 'short' : 'long'}${i % 3}.png`) });
   }
 }
