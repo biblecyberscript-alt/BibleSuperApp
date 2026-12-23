@@ -265,7 +265,6 @@ assets/chars/zilpah.webp
 assets/chars/zimran.webp
 assets/chars/zipporah.webp
 assets/guide/f1-read.webp
-assets/guide/f2-wave.webp
 assets/guide/icon-head.webp
 assets/guide/w1-hello.webp
 assets/guide/w2-think.webp
@@ -417,7 +416,6 @@ data/places-inner-v1.js
 data/portrait-frames-v1.js
 data/speakers-v1.js
 formats/dossier/index.js
-formats/game/assets/ag_fabius.webp
 formats/game/assets/ag_fabius_head.webp
 formats/game/assets/ag_felix_head.webp
 formats/game/assets/ag_guard.webp
@@ -478,7 +476,6 @@ formats/game/assets/p20/tobiah_donkeys.webp
 formats/game/assets/p20/trebius_guard.webp
 formats/game/assets/pisec.webp
 formats/game/assets/quintus.webp
-formats/game/assets/roman.webp
 formats/game/assets/sabinus.webp
 formats/game/assets/severus.webp
 formats/game/assets/simeon.webp
@@ -497,3 +494,4 @@ assets/thumbs/map.svg
 assets/thumbs/map-cover.webp
 assets/thumbs/ill.webp
 assets/thumbs/game.webp
+assets/map/overture.webp

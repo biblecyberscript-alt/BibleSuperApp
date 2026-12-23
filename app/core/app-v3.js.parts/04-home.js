@@ -247,8 +247,8 @@
       return tlRow('ev', 'goverse', e.ref.split('-')[0], e.title, rangeRef(e.ref), placeChip(e.place) + whoRow(e.participants, 5));
     }).join('') + '</div>';
   }
-  // План главы: события, истины и новые персонажи по порядку стихов
-  var TRUTH_AT = { 'truth:love': 'JHN.3.16', 'truth:sin': 'JHN.8.34', 'truth:cross': 'JHN.19.30', 'truth:choice': 'JHN.20.31' }, FIRSTCH = null;
+  // План главы: события, образы и новые персонажи по порядку стихов
+  var FIRSTCH = null;
   function firstCh(id) {
     if (!FIRSTCH) { FIRSTCH = {}; Object.keys(MENT).forEach(function (v) { var c = chOf(v); MENT[v].forEach(function (m) { if (!(FIRSTCH[m.e] <= c)) FIRSTCH[m.e] = c; }); }); }
     return FIRSTCH[id] || 99;
@@ -257,9 +257,9 @@
     var p = gPlan(), c = p && p.chapters[n - 1], pts = [], seen = {};
     function vn(v) { return vOf(v); }
     ((c && c.events) || []).forEach(function (e) { var v = String(e.ref).split('-')[0]; pts.push({ n: vn(v), h: tlRow('ev' + (e.state === 'done' ? ' done' : e.state === 'current' ? ' now' : ''), 'goverse', v, e.title, rangeRef(e.ref) + (e.state === 'done' ? ' · прочитано' : '')) }); });
-    ((p && p.truths && p.truths.items) || []).forEach(function (t) {
-      var tv = TRUTH_AT[t.id]; if (!tv || chOf(tv) !== n) return;
-      pts.push({ n: vn(tv) + 0.5, h: tlRow('tr' + (t.open ? ' done' : ''), 'goverse', tv, t.open ? (t.line || 'Истина ' + t.n) : 'Истина ' + t.n + ' · откроется в тексте', rangeRef(tv)) });
+    ((p && p.images && p.images.items) || []).forEach(function (t) {
+      var tv = t.verseId; if (!tv || chOf(tv) !== n) return;
+      pts.push({ n: vn(tv) + 0.5, h: tlRow('tr' + (t.open ? ' done' : ''), 'goverse', tv, t.open ? 'Образ: ' + t.line : 'Образ ' + t.n + ' · откроется в тексте', rangeRef(tv)) });
     });
     chapterTabs(n).filter(function (t) { return t.id === 'people'; }).forEach(function (t) { t.items.forEach(function (it) {
       var first = it.verses.slice().sort(function (a, b) { return vn(a) - vn(b); })[0], e = ent(it.entityId), pb = personBlock(it.entityId);
@@ -282,7 +282,7 @@
 
   /* Шторка «Слои»: что подключено к тексту главы */
   function openLayers() {
-    var rows = LIVE2.concat([['bsa.game', 'fgame', 'Игровой режим']], H.status('bsa.keyverses').installed ? [['bsa.keyverses', 'star', 'Ключевые стихи']] : []).map(function (x) {
+    var rows = LIVE2.concat([['bsa.game', 'fgame', 'Заместитель Пилата']], H.status('bsa.keyverses').installed ? [['bsa.keyverses', 'star', 'Ключевые стихи']] : []).map(function (x) {
       var st = H.status(x[0]), f = FMT[x[0]];
       return '<button class="lrow" data-act="lswitch" data-id="' + x[0] + '"><span class="li">' + I(x[1], 20) + '</span><span class="t"><b>' + x[2] + '</b><span>' + esc(!st.enabled && st.wanted ? 'Ждёт: ' + (st.blockedBy || []).map(function (b) { return b.label; }).join(', ') : f.sub()) + '</span></span><span class="switch' + (st.wanted ? ' on' : '') + '" role="switch" aria-checked="' + !!st.wanted + '"></span></button>';
     }).join('');
@@ -306,7 +306,7 @@
   }
   function meetText(n) {
     var d = meetData(n); if (!d) return '';
-    return 'Ин ' + n + ' — материал к встрече\n\nО главе\n' + d.m.sum + '\n\nВопросы\n' + d.m.q.map(function (q, i) { return (i + 1) + '. ' + q; }).join('\n') +
+    return 'Ин ' + n + ' — материал к встрече\n\nО главе\n' + d.m.sum + (d.m.ctx ? '\n\nКонтекст эпохи\n' + d.m.ctx + ' (' + d.m.ctxSrc + ')' : '') + '\n\nВопросы\n' + d.m.q.map(function (q, i) { return (i + 1) + '. ' + q; }).join('\n') +
       '\n\nКлючевые стихи\n' + d.vs.map(function (v) { return v.r + ' — «' + v.t + '»\n' + v.why; }).join('\n') + '\n\nИсточники\n' + (d.ev.length ? d.ev.map(function (e) { return e.ref + ' — ' + e.t; }) : d.src.map(function (s) { return s.r; })).join('\n') +
       '\n\n(Черновик редакции BSA — требует проверки служителем)';
   }
@@ -319,7 +319,7 @@
     function nb(k, l) { return meetData(k) ? '<button class="btn ghost" data-act="mnav" data-ch="' + k + '" style="flex:1">' + l + '</button>' : '<span style="flex:1"></span>'; }
     h = '<div class="pad"><div class="mtbar" style="position:static;padding:0">' + nb(n - 1, '‹ Ин ' + (n - 1)) + nb(n + 1, 'Ин ' + (n + 1) + ' ›') + '</div><div><h2>Ин ' + n + ' — материал к встрече</h2><span class="meta">Черновик редакции BSA — требует проверки служителем</span></div>' +
       '<div class="sh3" style="margin:0"><b>О главе</b></div><p style="margin:0;font:400 15px/1.5 var(--f);color:var(--ink)">' + esc(d.m.sum) + '</p>' +
-      (d.m.note ? '<p class="meta">' + esc(d.m.note) + '</p>' : '') +
+      (d.m.note ? '<p class="meta">' + esc(d.m.note) + '</p>' : '') + (d.m.ctx ? '<div class="sh3" style="margin:6px 0 0"><b>Контекст эпохи</b></div><p style="margin:0;font:400 15px/1.5 var(--f);color:var(--ink)">' + esc(d.m.ctx) + '</p><p class="meta">' + esc(d.m.ctxSrc) + '</p>' : '') +
       '<div class="sh3" style="margin:6px 0 0"><b>Вопросы</b></div><ol class="mtq">' + d.m.q.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ol>' +
       '<div class="sh3" style="margin:6px 0 0"><b>Ключевые стихи</b></div>' + d.vs.map(function (v) { return '<button class="link-card mtv" data-act="mgo" data-id="' + v.id + '"><span class="t"><b>' + v.r + '</b><span class="s">' + esc(v.t) + '</span><span class="s" style="opacity:.7">' + esc(v.why) + '</span></span></button>'; }).join('') +
       '<div class="sh3" style="margin:6px 0 0"><b>Источники</b></div>' + (d.ev.length ? '' : d.src.map(go).join('')) + d.ev.map(function (e) { return go({ id: e.id, r: e.ref + ' — ' + e.t }); }).join('') +
@@ -331,7 +331,7 @@
   function openGames() {
     var gs = H.status('bsa.game'), r = H.readCount();
     openSheet('<div class="pad"><div><h2>Игры</h2><span class="meta">Игры по событиям Евангелия</span></div><div class="lrows">' +
-      '<button class="lrow" data-act="fmtopen" data-id="bsa.game"><span class="li">' + I('fgame', 20) + '</span><span class="t"><b>Заместитель Пилата</b><span>' + (gs.enabled ? 'Игровой режим · 16+' : 'Формат выключен') + '</span></span>' + I(gs.enabled ? 'right' : 'lock', 18, 'var(--accent)', 2) + '</button>' +
+      '<button class="lrow" data-act="fmtopen" data-id="bsa.game"><span class="li">' + I('fgame', 20) + '</span><span class="t"><b>Заместитель Пилата</b><span>' + (gs.enabled ? 'Игра · 16+' : 'Формат выключен') + '</span></span>' + I(gs.enabled ? 'right' : 'lock', 18, 'var(--accent)', 2) + '</button>' +
       '<button class="lrow dim" data-act="toast" data-msg="' + esc(soonMsg('Квиз для группы')) + '"><span class="li">' + I('fquiz', 20) + '</span><span class="t"><b>Квиз для группы</b><span>Идея · скоро</span></span></button>' +
       '<button class="lrow dim" data-act="toast" data-msg="' + esc(soonMsg('Запомнить стих')) + '"><span class="li">' + I('fmem', 20) + '</span><span class="t"><b>Запомнить стих</b><span>Идея · скоро</span></span></button></div></div>', { label: 'Игры' });
   }
