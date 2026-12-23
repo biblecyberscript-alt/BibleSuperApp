@@ -4125,9 +4125,11 @@
   function gNavRow(kind, id, vid) {
     var chain = gChain(chOf(vid)), i = -1; chain.forEach(function (x, k) { if (x.id === id) i = k; });
     var same = chain.filter(function (x) { return x.k === kind; }), num = 0; same.forEach(function (x, k) { if (x.id === id) num = k + 1; });
-    var nx = chain[i + 1];
+    var nx = chain[i + 1], here = nx && nx.v === vid, ns = here && nx.k === 'f' ? gStop(chOf(vid), nx.id) : null;
+    // следующая находка на этом же стихе: вместо номера стиха — её знак и короткое имя
+    var to = !here ? 'Дальше · стих ' + (nx ? vOf(nx.v) : '') : 'Ещё здесь · ' + (ns ? factIcon(ns.dir, 16) + FDIR[ns.dir].short : 'вопрос');
     return '<div class="gnav2"><span>' + (kind === 'q' ? 'Вопрос ' : 'Остановка ') + num + ' из ' + same.length + '</span>' +
-      (nx ? '<button class="gnext" data-act="g" data-g="next" data-k="' + nx.k + '" data-id="' + esc(nx.id) + '" data-v="' + nx.v + '">Дальше · стих ' + vOf(nx.v) + GARR + '</button>' : '<button class="gnext" data-act="g" data-g="toend">Находки главы' + GARR + '</button>') + '</div>';
+      (nx ? '<button class="gnext" data-act="g" data-g="next" data-k="' + nx.k + '" data-id="' + esc(nx.id) + '" data-v="' + nx.v + '">' + to + GARR + '</button>' : '<button class="gnext" data-act="g" data-g="toend">Находки главы' + GARR + '</button>') + '</div>';
   }
   function gHead(cls) { return '<button class="gcx" data-act="g" data-g="close" aria-label="Закрыть">' + I('close', 18, 'currentColor', 2.4) + '</button>'; }
   function gQuestionHtml(m, vid) {
@@ -4263,8 +4265,10 @@
       var f = gFactObj(s), full = gAllMarks(b.n).filter(function (g) { return g.mark.id === s.id; })[0];
       f.body = full ? full.mark.body : [s.short]; return f;
     }), { size: 'row' }) + '</div>';
+    var twins = {}; shut.forEach(function (s) { twins[s.verseId] = (twins[s.verseId] || 0) + 1; });  // две находки на одном стихе подписываем направлением
     if (shut.length) h += '<h3>' + (open.length ? 'Ещё не открыты' : 'Ждут в тексте') + '</h3><p class="ghint">Нажми — окажешься у нужного стиха.</p><ul class="gmiss">' + shut.map(function (s) {
-      return '<li><button class="fc-' + s.dir + '" data-act="g" data-g="goto" data-k="f" data-id="' + esc(s.id) + '" data-v="' + s.verseId + '" aria-label="Стих ' + gref(s.verseId) + ': ' + FDIR[s.dir].name + '">' + factIcon(s.dir, 18) + '<b>' + gref(s.verseId) + '</b></button></li>';
+      var two = twins[s.verseId] > 1;
+      return '<li' + (two ? ' class="gtwin"' : '') + '><button class="fc-' + s.dir + '" data-act="g" data-g="goto" data-k="f" data-id="' + esc(s.id) + '" data-v="' + s.verseId + '" aria-label="Стих ' + gref(s.verseId) + ': ' + FDIR[s.dir].name + '">' + factIcon(s.dir, 18) + '<b>' + gref(s.verseId) + '</b>' + (two ? '<em>' + FDIR[s.dir].short + '</em>' : '') + '</button></li>';
     }).join('') + '</ul>';
     if (b.questions.length) h += '<h3>Вопросы · ' + ans + ' из ' + b.questions.length + '</h3><ul class="gqlist">' + b.questions.map(function (q) {
       var a = q.answered, t = a ? (a.option === 'own' ? a.text : a.label) : '';
