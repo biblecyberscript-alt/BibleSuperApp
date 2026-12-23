@@ -46,17 +46,12 @@
   function askDone() {
     var a = ask; if (!a) return;
     a.ok = true; closeAsk(false);
-    if (!a.was && H.isOpen('fact', a.fid)) showAchievement(a.fid, a.gained);
+    if (!a.was && H.isOpen('fact', a.fid)) showAchievement(a.fid);
   }
-  function showAchievement(fid, gained) {
-    var t = H.zone('reader.toast', { factId: fid })[0], x = t ? (t.block || t) : null, c = x && x.collection;
-    var old = app.querySelector('.ach'); if (old) old.remove();
-    var ring = c ? segRing(c.total, c.open, 35, 76, 4, 'var(--lime)', 'rgba(242,246,248,.18)', true) + '<img loading="lazy" decoding="async" src="' + c.image + '" alt="">' : '<span style="position:absolute;inset:9px;border-radius:29px;background:#2B3A41;display:flex;align-items:center;justify-content:center">' + OWL(34) + '</span>';
-    var d = document.createElement('button');
-    d.className = 'ach'; d.setAttribute('data-act', 'page'); d.setAttribute('data-id', 'research'); d.setAttribute('role', 'status');
-    d.innerHTML = '<span class="ring">' + ring + '</span><span class="t"><b>Факт открыт</b><span class="s">' + (c ? esc(c.title) + ' · <b style="font:inherit;color:var(--ink)">' + c.open + '</b> из ' + c.total : 'В библиотеке фактов') + '</span></span>' + (gained ? '<span class="plus">' + starIc(15, 'var(--lime)') + '+' + gained + '</span>' : '');
-    app.appendChild(d);
-    setTimeout(function () { d.classList.add('out'); setTimeout(function () { d.remove(); }, 420); }, 3400);
+  // ответ по старому окну вопроса: та же карточка путеводителя (11-guide.js)
+  function showAchievement(fid) {
+    var t = H.zone('reader.toast', { factId: fid })[0], x = t ? (t.block || t) : null;
+    if (x && x.verseId) gNoteFact(fid, x.verseId);
   }
 
   /* ---------- Шторки ---------- */
@@ -65,7 +60,7 @@
   function openSheet(html, opt) {
     var act = document.activeElement, fkey = focusKey(act);
     if (fkey && !(act.closest && act.closest('#layer'))) sheetFrom = fkey;
-    opt = opt || {}; closeSheet(true); sheetOn = true; app.classList.add('sheeted'); hSync(); app.querySelectorAll('.shint').forEach(function (x) { x.remove(); });
+    opt = opt || {}; gnClose(); closeSheet(true); sheetOn = true; app.classList.add('sheeted'); hSync(); app.querySelectorAll('.shint').forEach(function (x) { x.remove(); });
     var layer = document.getElementById('layer');
     layer.innerHTML = '<div class="scrim" data-act="sclose" aria-hidden="true"></div><section class="sheet' + (opt.cls ? ' ' + opt.cls : '') + '" role="dialog" aria-modal="true"' + (opt.label ? ' aria-label="' + esc(opt.label) + '"' : '') + ' style="' + (opt.top ? 'top:' + opt.top + 'px;max-height:none' : '') + '"><span class="grab"></span><button class="sr-only" data-act="sclose">Закрыть</button>' + (opt.x !== false ? '<button class="sx" data-act="sclose" aria-label="Закрыть">' + I('close', 18, 'currentColor', 2.4) + '</button>' : '') + '<div class="body">' + html + '</div></section>';
     sheetOnClose = opt.onClose || null; sheetRe = opt.re || null;

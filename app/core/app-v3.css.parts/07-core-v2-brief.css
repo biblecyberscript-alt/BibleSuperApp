@@ -376,10 +376,8 @@ mark.ask.g{background:rgba(184,224,38,.16)}
 .plplain h2{margin:0;font:900 28px/1.05 var(--f);text-transform:uppercase}
 .plplain .role{font:500 14px var(--f);color:var(--meta)}
 .plplain .plpath{margin:0}
-.gpq.off{display:none}
 .bmchip{position:absolute;left:50%;transform:translateX(-50%);bottom:92px;z-index:37;height:44px;padding:0 18px 0 12px;border-radius:999px;display:flex;align-items:center;gap:6px;background:var(--surface-2);color:var(--ink);border:1px solid var(--lime);box-shadow:0 10px 26px rgba(0,0,0,.4);font:700 14px var(--f);white-space:nowrap;animation:gin .3s var(--ease)}
-.screen:has(.gpq:not(.off)) .bmchip{bottom:158px}
-.screen:has(#bmchip) .mtchip{bottom:148px}.screen:has(.gpq:not(.off)) .mtchip{bottom:158px}.screen:has(.gpq:not(.off)):has(#bmchip) .mtchip{bottom:214px}
+.screen:has(#bmchip) .mtchip{bottom:148px}
 /* ux8: спокойный экран чтения */
 .gcx{position:absolute;top:2px;right:2px;width:44px;height:44px;border-radius:999px;font:400 28px/44px var(--f);color:var(--g-cloud-ink);text-align:center;padding:0;z-index:2}
 .gcl .gq,.gcl .gft{padding-right:40px}
