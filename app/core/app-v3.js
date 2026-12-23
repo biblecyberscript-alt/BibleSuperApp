@@ -1315,7 +1315,7 @@
         var tint = cover.querySelector('.shade'), dots = cover.querySelector('.dust'), gone = [{ opacity: 1 }, { opacity: 0 }];
         var long = h.T - 2;  // на 2 мс короче жеста: при равной длине Chrome на обратном ходу сразу показывает подсветку непрозрачной
         h.add(tint, gone, long, EASE_TINT);
-        var tail = document.createElement('i'); tail.className = 'vtail'; tail.style.top = splitY - 1 + 'px'; back.appendChild(tail);
+        var tail = document.createElement('i'); tail.className = 'vtail'; tail.style.top = splitY + 'px'; back.appendChild(tail);
         h.add(tail, gone, long, EASE_TINT);
         if (dots) h.add(dots, gone, long, EASE_TINT);
       }
