@@ -1,2 +1,17 @@
 /* ---------- Карточка факта: шесть направлений (знак и тон) ---------- */
 .pltabs.six{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* узоры направлений: у верхнего края карточки, к тексту растворяются */
+.fpat{position:absolute;pointer-events:none;color:var(--c);overflow:hidden}
+.app[data-theme=light] .fpat{color:color-mix(in srgb,var(--c) 58%,#14191B)}
+.plc{position:relative;overflow:hidden}
+.plc>:not(.fpat){position:relative;z-index:1}
+.fpat.sm{right:0;top:0;width:60%;height:100%;opacity:.2;-webkit-mask-image:linear-gradient(235deg,#000 5%,transparent 68%);mask-image:linear-gradient(235deg,#000 5%,transparent 68%)}
+.fpat.big{left:0;top:68px;width:100%;height:124px;opacity:.42;-webkit-mask-image:linear-gradient(180deg,#000 8%,rgba(0,0,0,.55) 45%,transparent 100%);mask-image:linear-gradient(180deg,#000 8%,rgba(0,0,0,.55) 45%,transparent 100%)}
+.plfact::after{content:none}
+.plfact>:not(.fpat){position:relative;z-index:1}
+.plfact .plft{padding-top:88px;text-wrap:balance;overflow-wrap:anywhere}
+.plfact .plfs{align-self:stretch;text-wrap:pretty}
+.plfact .plfr{display:block;max-width:100%;line-height:1.5;text-wrap:balance}
+.plfact .plfr i{margin-right:6px}
+.app[data-theme=light] .plfact .glab{color:color-mix(in srgb,var(--c) 45%,#14191B)!important}
+.app[data-theme=light] .plfact .plfh svg,.app[data-theme=light] .pltabs button svg,.app[data-theme=light] .plc .pi svg{stroke:color-mix(in srgb,var(--c) 58%,#14191B)}

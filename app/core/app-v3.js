@@ -2365,7 +2365,20 @@
   var FOLD = { events: 'people', mission: 'faith', legacy: 'word' };
   function factDir(f) { var d = f.dir || f.cat; d = FOLD[d] || d; return FDIR[d] ? d : null; }
   function factIcon(dir, s, col) { return I('x', s || 20, col || FDIR[dir].color, 1.9).replace('</svg>', FDIR[dir].path + '</svg>'); }
-
+  // Узор направления вместо картинки: тонкий орнамент по мотивам эпохи — [ширина, высота клетки, рисунок]
+  var FPAT = {
+    power: [24, 24, '<path d="M0 21H24M21 21V3H3V15H15V9H9"/>'],                                   // меандр
+    faith: [40, 40, '<circle cx="20" cy="23" r="7.5"/><path d="M16.5 16.4l.3-4.9 3.2 2.8 3.2-2.8.3 4.9M0 0l8 8M40 0l-8 8M0 40l8-8M40 40l-8-8"/><path d="M20 21v.1M17 25v.1M23 25v.1" stroke-width="2.2"/>'],   // гранаты в сетке
+    life: [24, 24, '<path d="M2 3h8M2 6.5h8M2 10h8M15 2v8M18.5 2v8M22 2v8M3 14v8M6.5 14v8M10 14v8M14 15h8M14 18.5h8M14 22h8"/>'],   // плетение корзины
+    nature: [48, 48, '<path d="M0 10q6-7 12 0t12 0 12 0 12 0M24 45V27M24 31q-5-1-6-6 5 1 6 6 1-5 6-6-1 5-6 6M24 39q-5-1-6-6 5 1 6 6 1-5 6-6-1 5-6 6"/>'],   // волны и колосья
+    word: [64, 36, '<path d="M4 7h13M22 7h7M34 7h21M55 7v5M9 19h20M34 19h9M43 19v-5M49 19h11M4 31h8M17 31h19M36 31v4M41 31h17"/>'],   // строки свитка
+    people: [44, 52, '<circle cx="11" cy="9" r="3.6"/><path d="M4 24v-3a7 7 0 0 1 14 0v3"/><circle cx="33" cy="35" r="3.6"/><path d="M26 50v-3a7 7 0 0 1 14 0v3"/>']   // ряды фигур
+  }, fpatN = 0;
+  function factPattern(dir, cls) {
+    var p = FPAT[dir]; if (!p) return '';
+    var pid = 'fpat' + (++fpatN);
+    return '<svg class="fpat ' + (cls || '') + '" aria-hidden="true" focusable="false" style="--c:' + FDIR[dir].color + '"><defs><pattern id="' + pid + '" width="' + p[0] + '" height="' + p[1] + '"' + (dir === 'life' ? ' patternTransform="scale(1.25)"' : '') + ' patternUnits="userSpaceOnUse" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">' + p[2] + '</pattern></defs><rect width="100%" height="100%" fill="url(#' + pid + ')"/></svg>';
+  }
   /* ---------- Карточка персонажа v2 (холст 6AeEX4BaWqYNnmS9GYWK7t) ---------- */
   var LCAT = { family: ['Семья', '#E3B76B'], companions: ['Спутники', '#8FD3A8'], ministers: ['Служители', '#8FB7E3'], met: ['Встречи', '#A9B6BC'], adversaries: ['Противники', '#D9897D'], twelve: ['Двенадцать', '#7FCFD6'], army: ['Войско', '#B3A6F0'], court: ['Двор', '#E0A6C8'] };
   var FCAT = { events: 'События', mission: 'Служение и миссия', life: 'Жизнь и быт', legacy: 'Имя и наследие' };
@@ -3365,9 +3378,9 @@
     return s.replace(m[0], '').split('href="#' + m[1] + '"').join('href="#bsa-land"');
   }
   // где это на карте (км): точка или границы контура — берём из самого SVG
-  function landGeo(spec) {
+  function landGeo(spec, raw) {
     if (spec in LAND_GEO) return LAND_GEO[spec];
-    var s = LAND.svg(spec, { w: 100, h: 100 }), r = null, m = /<circle cx="([-\d.]+)" cy="([-\d.]+)" r="[\d.]+" fill="rgba\(197,244,91,\.12\)"/.exec(s);
+    var s = raw || LAND.svg(spec, { w: 56, h: 56 }), r = null, m = /<circle cx="([-\d.]+)" cy="([-\d.]+)" r="[\d.]+" fill="rgba\(197,244,91,\.12\)"/.exec(s);
     if (m) r = { b: [+m[1], +m[1], +m[2], +m[2]], pt: true };
     else if ((m = /<path d="([^"]+)" fill="rgba\(197,244,91,\.2\)"/.exec(s) || /<path d="([^"]+)" fill="none" stroke="rgba\(197,244,91,\.3\)" stroke-width="8"/.exec(s))) {
       var n = m[1].match(/-?\d+(\.\d+)?/g).map(Number), b = [1e9, -1e9, 1e9, -1e9];
@@ -3404,7 +3417,7 @@
   function landThumb(spec) {
     if (!LAND || !spec || !LAND.has(spec)) return '';
     var light = ui.theme === 'light', key = spec + (light ? '|l' : ''); if (key in LAND_TH) return LAND_TH[key];
-    var g = landGeo(spec), s = landShared(LAND.svg(spec, { w: 56, h: 56, light: light }))
+    var raw = LAND.svg(spec, { w: 56, h: 56, light: light }), g = landGeo(spec, raw), s = landShared(raw)
       .replace(/<defs>[\s\S]*?<\/defs>/, '').replace(/<rect [^>]*fill="url\(#[^"]+\)"\/>/g, '').replace(/<path d="[^"]*" fill="none" stroke="rgba\(246,244,230,\.22\)"[^>]*\/>/g, '').replace(/<circle [^>]*\/>/g, '');
     if (g) {
       var b = g.b, c = [(b[0] + b[1]) / 2, (b[2] + b[3]) / 2], v = g.pt ? 54 : Math.min(560, Math.max(36, Math.max(b[1] - b[0], b[3] - b[2]) * 1.3));
@@ -3455,7 +3468,7 @@
       var byc = {}; fs.forEach(function (f) { (byc[f.cat || 'none'] = byc[f.cat || 'none'] || []).push(f); });
       var cats = Object.keys(PCAT).filter(function (c) { return byc[c]; });
       t.push('<button class="ptile' + (one ? '' : ' wide') + '" data-act="page" data-id="plfacts" data-p="' + esc(id) + '">' + hd(I('info', 14, 'var(--lime)', 2.2), 'Факты о локации', fs.length) +
-        (cats.length && !one ? '<span class="plcats">' + cats.map(function (c) { return '<span class="plc"><span class="pi" style="background:' + PCAT[c][1] + '2E">' + pcIco(c, 16) + '</span><b>' + PCAT[c][0] + '</b><span class="fig">' + byc[c].map(function (f) { return '<i class="' + (f.src === 'history' ? 'h' : 's') + '" style="--c:' + PCAT[c][1] + '"></i>'; }).join('') + '</span></span>'; }).join('') + '</span><span class="plleg"><span><i class="s"></i>из Писания</span><span><i class="h"></i>из истории</span></span>' :
+        (cats.length && !one ? '<span class="plcats">' + cats.map(function (c) { return '<span class="plc" style="--c:' + PCAT[c][1] + '">' + factPattern(c, 'sm') + '<span class="pi" style="background:' + PCAT[c][1] + '2E">' + pcIco(c, 16) + '</span><b>' + PCAT[c][0] + '</b><span class="fig">' + byc[c].map(function (f) { return '<i class="' + (f.src === 'history' ? 'h' : 's') + '" style="--c:' + PCAT[c][1] + '"></i>'; }).join('') + '</span></span>'; }).join('') + '</span><span class="plleg"><span><i class="s"></i>из Писания</span><span><i class="h"></i>из истории</span></span>' :
           '<span class="evl">' + fs.length + ' ' + plural(fs.length, 'факт', 'факта', 'фактов') + (cats.length ? ' · ' + cats.map(function (c) { return PCS[c].toLowerCase(); }).join(', ') : '') + '</span>') + '</button>');
     }
     if (isM(id) && !one && !prev) {   // объект карты: что внутри (области, города) и что о нём в Библии
@@ -3506,7 +3519,7 @@
     if (cats.length) body += '<div class="pltabs' + (cats.length > 4 ? ' six' : '') + '">' + cats.map(function (c) { var n = fs.filter(function (f) { return f.cat === c; }).length; return '<button class="' + (c === cat ? 'on' : '') + '" style="--c:' + PCAT[c][1] + '" data-act="g" data-g="plcat" data-id="' + c + '" aria-label="' + PCAT[c][0] + ', ' + n + '">' + pcIco(c, 18) + '<b>' + PCS[c] + '</b><i>' + n + '</i></button>'; }).join('') + '</div>';
     if (!f) return shell(body + '<div class="empty">Фактов пока нет</div>');
     var col = (PCAT[f.cat] || ['Факт', '#8FA3AB'])[1];
-    body += '<div class="plfact" id="plfact" style="--c:' + col + '"><span class="plwm" aria-hidden="true">' + (f.cat ? pcIco(f.cat, 150, col) : '') + '</span><div class="plfh"><span class="pi">' + (f.cat ? pcIco(f.cat, 20, col) : I('info', 18, col, 2)) + '</span><span><span class="glab" style="color:' + col + '">' + esc((PCAT[f.cat] || ['Факт'])[0]) + '</span><span class="plsr"><i class="' + (f.src === 'history' ? 'h' : 's') + '"></i>' + (f.src === 'history' ? 'Факт из истории' : 'Факт из Писания') + '</span></span></div>' +
+    body += '<div class="plfact" id="plfact" style="--c:' + col + '">' + factPattern(f.cat, 'big') + '<div class="plfh"><span class="pi">' + (f.cat ? pcIco(f.cat, 20, col) : I('info', 18, col, 2)) + '</span><span><span class="glab" style="color:' + col + '">' + esc((PCAT[f.cat] || ['Факт'])[0]) + '</span><span class="plsr"><i class="' + (f.src === 'history' ? 'h' : 's') + '"></i>' + (f.src === 'history' ? 'Факт из истории' : 'Факт из Писания') + '</span></span></div>' +
       '<b class="plft">' + esc(f.title) + '</b>' + (f.short ? '<p class="plfs">' + lr(esc(f.short)) + '</p>' : '') + (f.verseId ? '<button class="plfr" data-act="goverse" data-id="' + f.verseId + '"><i class="s"></i>' + esc(f.ref || rangeRef(f.verseId)) + ' · открыть в тексте ›</button>' : f.ref ? '<span class="plfr"><i class="s"></i>' + lr(esc(f.ref)) + '</span>' : f.source ? '<button class="plfr" data-act="toast" data-msg="' + esc('Источник: ' + f.source) + '"><i class="h" style="border:1.4px solid currentColor;border-radius:50%;box-sizing:border-box"></i>' + esc(f.source) + ' · об источнике ›</button>' : '') + '</div>';
     body += '<div class="plnav"><button data-act="g" data-g="plfi" data-id="' + (i - 1) + '"' + (i ? '' : ' disabled') + ' aria-label="Предыдущий факт">' + I('left', 18, 'currentColor', 2) + '</button><span><b>Факт ' + (i + 1) + ' из ' + list.length + '</b><span class="dots">' + list.map(function (x, k) { return '<i class="' + (k === i ? 'on' : '') + '" style="--c:' + col + '"></i>'; }).join('') + '</span></span><button data-act="g" data-g="plfi" data-id="' + (i + 1) + '"' + (i < list.length - 1 ? '' : ' disabled') + ' aria-label="Следующий факт">' + I('right', 18, 'currentColor', 2) + '</button></div>';
     return shell(body);

@@ -81,9 +81,9 @@
     return s.replace(m[0], '').split('href="#' + m[1] + '"').join('href="#bsa-land"');
   }
   // где это на карте (км): точка или границы контура — берём из самого SVG
-  function landGeo(spec) {
+  function landGeo(spec, raw) {
     if (spec in LAND_GEO) return LAND_GEO[spec];
-    var s = LAND.svg(spec, { w: 100, h: 100 }), r = null, m = /<circle cx="([-\d.]+)" cy="([-\d.]+)" r="[\d.]+" fill="rgba\(197,244,91,\.12\)"/.exec(s);
+    var s = raw || LAND.svg(spec, { w: 56, h: 56 }), r = null, m = /<circle cx="([-\d.]+)" cy="([-\d.]+)" r="[\d.]+" fill="rgba\(197,244,91,\.12\)"/.exec(s);
     if (m) r = { b: [+m[1], +m[1], +m[2], +m[2]], pt: true };
     else if ((m = /<path d="([^"]+)" fill="rgba\(197,244,91,\.2\)"/.exec(s) || /<path d="([^"]+)" fill="none" stroke="rgba\(197,244,91,\.3\)" stroke-width="8"/.exec(s))) {
       var n = m[1].match(/-?\d+(\.\d+)?/g).map(Number), b = [1e9, -1e9, 1e9, -1e9];
@@ -120,7 +120,7 @@
   function landThumb(spec) {
     if (!LAND || !spec || !LAND.has(spec)) return '';
     var light = ui.theme === 'light', key = spec + (light ? '|l' : ''); if (key in LAND_TH) return LAND_TH[key];
-    var g = landGeo(spec), s = landShared(LAND.svg(spec, { w: 56, h: 56, light: light }))
+    var raw = LAND.svg(spec, { w: 56, h: 56, light: light }), g = landGeo(spec, raw), s = landShared(raw)
       .replace(/<defs>[\s\S]*?<\/defs>/, '').replace(/<rect [^>]*fill="url\(#[^"]+\)"\/>/g, '').replace(/<path d="[^"]*" fill="none" stroke="rgba\(246,244,230,\.22\)"[^>]*\/>/g, '').replace(/<circle [^>]*\/>/g, '');
     if (g) {
       var b = g.b, c = [(b[0] + b[1]) / 2, (b[2] + b[3]) / 2], v = g.pt ? 54 : Math.min(560, Math.max(36, Math.max(b[1] - b[0], b[3] - b[2]) * 1.3));
@@ -171,7 +171,7 @@
       var byc = {}; fs.forEach(function (f) { (byc[f.cat || 'none'] = byc[f.cat || 'none'] || []).push(f); });
       var cats = Object.keys(PCAT).filter(function (c) { return byc[c]; });
       t.push('<button class="ptile' + (one ? '' : ' wide') + '" data-act="page" data-id="plfacts" data-p="' + esc(id) + '">' + hd(I('info', 14, 'var(--lime)', 2.2), 'Факты о локации', fs.length) +
-        (cats.length && !one ? '<span class="plcats">' + cats.map(function (c) { return '<span class="plc"><span class="pi" style="background:' + PCAT[c][1] + '2E">' + pcIco(c, 16) + '</span><b>' + PCAT[c][0] + '</b><span class="fig">' + byc[c].map(function (f) { return '<i class="' + (f.src === 'history' ? 'h' : 's') + '" style="--c:' + PCAT[c][1] + '"></i>'; }).join('') + '</span></span>'; }).join('') + '</span><span class="plleg"><span><i class="s"></i>из Писания</span><span><i class="h"></i>из истории</span></span>' :
+        (cats.length && !one ? '<span class="plcats">' + cats.map(function (c) { return '<span class="plc" style="--c:' + PCAT[c][1] + '">' + factPattern(c, 'sm') + '<span class="pi" style="background:' + PCAT[c][1] + '2E">' + pcIco(c, 16) + '</span><b>' + PCAT[c][0] + '</b><span class="fig">' + byc[c].map(function (f) { return '<i class="' + (f.src === 'history' ? 'h' : 's') + '" style="--c:' + PCAT[c][1] + '"></i>'; }).join('') + '</span></span>'; }).join('') + '</span><span class="plleg"><span><i class="s"></i>из Писания</span><span><i class="h"></i>из истории</span></span>' :
           '<span class="evl">' + fs.length + ' ' + plural(fs.length, 'факт', 'факта', 'фактов') + (cats.length ? ' · ' + cats.map(function (c) { return PCS[c].toLowerCase(); }).join(', ') : '') + '</span>') + '</button>');
     }
     if (isM(id) && !one && !prev) {   // объект карты: что внутри (области, города) и что о нём в Библии
@@ -222,7 +222,7 @@
     if (cats.length) body += '<div class="pltabs' + (cats.length > 4 ? ' six' : '') + '">' + cats.map(function (c) { var n = fs.filter(function (f) { return f.cat === c; }).length; return '<button class="' + (c === cat ? 'on' : '') + '" style="--c:' + PCAT[c][1] + '" data-act="g" data-g="plcat" data-id="' + c + '" aria-label="' + PCAT[c][0] + ', ' + n + '">' + pcIco(c, 18) + '<b>' + PCS[c] + '</b><i>' + n + '</i></button>'; }).join('') + '</div>';
     if (!f) return shell(body + '<div class="empty">Фактов пока нет</div>');
     var col = (PCAT[f.cat] || ['Факт', '#8FA3AB'])[1];
-    body += '<div class="plfact" id="plfact" style="--c:' + col + '"><span class="plwm" aria-hidden="true">' + (f.cat ? pcIco(f.cat, 150, col) : '') + '</span><div class="plfh"><span class="pi">' + (f.cat ? pcIco(f.cat, 20, col) : I('info', 18, col, 2)) + '</span><span><span class="glab" style="color:' + col + '">' + esc((PCAT[f.cat] || ['Факт'])[0]) + '</span><span class="plsr"><i class="' + (f.src === 'history' ? 'h' : 's') + '"></i>' + (f.src === 'history' ? 'Факт из истории' : 'Факт из Писания') + '</span></span></div>' +
+    body += '<div class="plfact" id="plfact" style="--c:' + col + '">' + factPattern(f.cat, 'big') + '<div class="plfh"><span class="pi">' + (f.cat ? pcIco(f.cat, 20, col) : I('info', 18, col, 2)) + '</span><span><span class="glab" style="color:' + col + '">' + esc((PCAT[f.cat] || ['Факт'])[0]) + '</span><span class="plsr"><i class="' + (f.src === 'history' ? 'h' : 's') + '"></i>' + (f.src === 'history' ? 'Факт из истории' : 'Факт из Писания') + '</span></span></div>' +
       '<b class="plft">' + esc(f.title) + '</b>' + (f.short ? '<p class="plfs">' + lr(esc(f.short)) + '</p>' : '') + (f.verseId ? '<button class="plfr" data-act="goverse" data-id="' + f.verseId + '"><i class="s"></i>' + esc(f.ref || rangeRef(f.verseId)) + ' · открыть в тексте ›</button>' : f.ref ? '<span class="plfr"><i class="s"></i>' + lr(esc(f.ref)) + '</span>' : f.source ? '<button class="plfr" data-act="toast" data-msg="' + esc('Источник: ' + f.source) + '"><i class="h" style="border:1.4px solid currentColor;border-radius:50%;box-sizing:border-box"></i>' + esc(f.source) + ' · об источнике ›</button>' : '') + '</div>';
     body += '<div class="plnav"><button data-act="g" data-g="plfi" data-id="' + (i - 1) + '"' + (i ? '' : ' disabled') + ' aria-label="Предыдущий факт">' + I('left', 18, 'currentColor', 2) + '</button><span><b>Факт ' + (i + 1) + ' из ' + list.length + '</b><span class="dots">' + list.map(function (x, k) { return '<i class="' + (k === i ? 'on' : '') + '" style="--c:' + col + '"></i>'; }).join('') + '</span></span><button data-act="g" data-g="plfi" data-id="' + (i + 1) + '"' + (i < list.length - 1 ? '' : ' disabled') + ' aria-label="Следующий факт">' + I('right', 18, 'currentColor', 2) + '</button></div>';
     return shell(body);
