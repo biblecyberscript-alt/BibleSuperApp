@@ -181,7 +181,7 @@
       requestAnimationFrame(function () { setTimeout(function () {
         if (later !== L) return;
         if (L.i >= L.list.length) return laterFlush();
-        var size = L.list[0].classList.contains('gsec') ? 1 : 14;
+        var size = L.list[0].classList.contains('gsec') ? 1 : 10;
         for (var end = Math.min(L.list.length, L.i + size); L.i < end; L.i++) L.list[L.i].removeAttribute('data-later');
         step();
       }, 0); });
