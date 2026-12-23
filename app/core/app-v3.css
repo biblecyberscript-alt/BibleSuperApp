@@ -730,6 +730,23 @@ mark.ask.fade{background:rgba(242,246,248,.05);color:inherit;text-decoration-col
 .app .screen .pf-set .switch.on{background:var(--ink)}
 .app .screen .pf-set .switch.on::after{background:var(--ground)}
 .pf-set .switch::before{content:none}
+
+/* ---------- Поиск ---------- */
+.search input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.search .sclear{flex:none;display:flex;align-items:center;justify-content:center;width:28px;height:28px;margin-right:-6px;border-radius:999px;background:var(--line-2);color:var(--ink)}
+.search .sclear{position:relative}.search .sclear::before{content:"";position:absolute;inset:-8px}
+.scancel{flex:none;height:44px;font:500 15px/20px var(--f);color:var(--meta)}
+.vres mark,.erow mark{background:color-mix(in srgb,var(--lime) 28%,transparent);color:inherit;border-radius:3px;padding:0}
+.show{padding:0 16px}
+.show button{display:flex;align-items:center;gap:14px;width:100%;padding:9px 4px;text-align:left}
+.show button+button{border-top:1px solid var(--line)}
+.show i{display:flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;border-radius:14px;background:var(--surface);color:var(--ink)}
+.show b{display:block;font:700 14px/20px var(--f);color:var(--ink)}
+.show button>span>span{display:block;font:400 12px/17px var(--f);color:var(--meta)}
+.snone{display:flex;flex-direction:column;gap:4px;margin:28px 20px 12px}
+.snone b{font:700 17px/23px var(--f);color:var(--ink)}
+.snone span{font:400 13px/19px var(--f);color:var(--meta)}
+.smore{width:calc(100% - 32px);height:44px;margin:4px 16px 0;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line-2);font:700 13px/18px var(--f);color:var(--ink)}
 /* ---------- Светлая тема ---------- */
 .app[data-theme=light]{--ground:#F4F6F3;--ground-rgb:244,246,243;--ground-top:#FFFFFF;--surface:#FFFFFF;--surface-2:#E7EDEB;--sheet:#FFFFFF;--ink:#142126;--text:#142126;--meta:#50616A;--muted:#50616A;--accent:#5A6B73;--track:#C7D2D0;--line:rgba(20,33,38,.08);--line-2:rgba(20,33,38,.18);--hair:rgba(20,33,38,.08);--hi:0 1px 2px rgba(20,33,38,.05);--lime:#B8E026;--lime-ink:#557307;--okg:#557307;--warm:#B27A14;--cool:#14837A;--lilac:#6E58C4;--m-person:#8C5E0F;--m-place:#17727A;--m-group:rgba(168,74,52,.8);--star:#C98A0B}
 .app[data-theme=light] .scr .e.on{background:rgba(154,106,18,.15)}
