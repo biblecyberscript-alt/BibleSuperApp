@@ -1663,16 +1663,6 @@
       return '<button class="erow" ' + act + '><span class="evi">' + I(x[1], 20) + '</span><span class="t"><b>' + esc(x[2]) + '</b><span>' + esc(x[3]) + '</span></span></button>';
     });
   }
-  /* Профиль: мои форматы, сборки, авторы */
-  function profMine() {
-    var mine = LIVE2.filter(function (x) { return H.status(x[0]).wanted; });
-    return '<div class="sec-h">Мои форматы <button data-act="ws" data-id="mine">Все</button></div><div class="flow3 pm"><div class="grid">' + mine.map(function (x) { return '<button class="ap" data-act="fmtopen" data-id="' + x[0] + '"><i>' + I(x[1], 23) + '</i><span>' + x[2] + '</span></button>'; }).join('') +
-      '</div></div>' +
-      '<div class="sec-h">Мои сборки</div><button class="card" style="width:calc(100% - 32px)" data-act="ws" data-id="shop"><span class="thumb" style="background:var(--surface-2)">' + I('fws', 24) + '</span><span class="t"><b style="font:700 15px var(--f)">Сборок пока нет</b><span class="meta">Готовые наборы форматов от лидеров</span></span>' + I('right', 18, 'var(--accent)', 2) + '</button>' +
-      '<div class="sec-h">Авторы</div><div class="auths">' + [['B', 'Команда BSA', 'var(--lime)', 'var(--ground)'], ['М', 'Мария С.', '#2B3E5C', 'var(--ink)'], ['А', 'Лидер Артём', '#3A5A2E', 'var(--ink)']].map(function (a) { return '<span><i style="background:' + a[2] + ';color:' + a[3] + '">' + a[0] + '</i>' + a[1] + '</span>'; }).join('') + '</div>';
-  }
-
-
   /* ---------- Встреча: один стих (Ин 4:9) всё время на экране, слои приходят вокруг него ---------- */
   var onb = 0;
   var OB = [
@@ -1796,23 +1786,58 @@
     } catch (x) { toast(x.message || String(x)); }
   }
 
-  /* ---------- Профиль ---------- */
+  /* ---------- Профиль: путь по книге, свои ответы, находки, форматы ---------- */
+  // Шесть направлений фактов — те же, что на карточках фактов; если общий модуль карточек есть, берём его знаки
+  var PF_DIRS = [['power', 'Власть', 'shield'], ['life', 'Быт', 'home'], ['faith', 'Вера', 'star'], ['nature', 'Природа', 'map'], ['word', 'Слова', 'doc'], ['people', 'Люди', 'group']];
+  var PF_FOLD = { events: 'people', mission: 'faith', legacy: 'word' };
+  function findsByDir() {
+    var ids = BSA.discoveries.list('bsa.research', 'fact').map(function (d) { return d.id; }), cnt = {}, left = {};
+    ids.forEach(function (id) { left[id] = 1; });
+    var keys = Object.keys(ENT.entities);
+    for (var i = 0; i < keys.length && Object.keys(left).length; i++) {
+      var t = ENT.entities[keys[i]].type; if (t !== 'person' && t !== 'place') continue;
+      var b = (H.zone('entity.facts', { entityId: keys[i] })[0] || {}).block; if (!b) continue;
+      var groups = b.categories && t === 'person' ? b.categories.map(function (c) { return (c.items || []).map(function (f) { return [f, c.id]; }); }) : [(b.items || []).map(function (f) { return [f, f.dir || f.cat]; })];
+      groups.forEach(function (g) { g.forEach(function (x) { var fid = x[0].factId || x[0].id; if (!left[fid]) return; delete left[fid]; var d = x[0].dir || x[1]; d = PF_FOLD[d] || d; cnt[d] = (cnt[d] || 0) + 1; }); });
+    }
+    return { total: ids.length, by: cnt };
+  }
+  // Ответы на вопросы путеводителя: те же значки «?», что на полях глав
+  function myThoughts() {
+    var out = [];
+    for (var n = 1; n <= LAST; n++) gutterMarks(n).forEach(function (g) {
+      var m = g.mark, a = m && m.kind === 'question' && m.answered; if (a) out.push({ question: m.text, label: a.label || a.text || '', verseId: g.verseId });
+    });
+    return out;
+  }
   function renderProfile() {
-    var libs = [['research', 'Факты', BSA.discoveries.list('bsa.research', 'fact').length, OWL(26)], ['illustrations', 'Иллюстрации', H.readCount(), '<img loading="lazy" decoding="async" src="assets/ill/jhn4-anime.webp" alt="">'],
-      ['map', 'Места', Object.keys(ENT.entities).filter(function (k) { return ENT.entities[k].type === 'place'; }).length, '<img loading="lazy" decoding="async" src="assets/map/flat/place-samaria.webp" alt="">'],
-      ['dossier', 'Персонажи', Object.keys(ENT.entities).filter(function (k) { return ENT.entities[k].type === 'person'; }).length, '<img loading="lazy" decoding="async" src="assets/chars/jesus-christ.webp" alt="" style="background:#1F555B">']];
-    var path = ''; for (var i = 1; i <= LAST; i++) path += '<span style="height:8px;border-radius:4px;background:' + (H.isRead(i) ? 'var(--ink)' : i === ui.ch ? 'var(--lime)' : 'var(--track)') + '"></span>';
-    var h = '<div class="screen"><div class="scroll"><h1 class="ptitle">Профиль</h1>' +
-      '<section class="jcard" aria-label="Путь по книге">' + '<div style="display:flex;justify-content:space-between;align-items:flex-end"><span style="display:flex;flex-direction:column;gap:4px"><span class="mono">Евангелие от Иоанна</span><b style="font:900 38px/1 var(--f)">' + H.readCount() + ' <span class="meta" style="font-size:16px">из ' + LAST + ' ' + plural(LAST, 'главы', 'глав', 'глав') + '</span></b></span><span class="ach plus" style="position:static;animation:none;box-shadow:none;border:0;background:rgba(184,224,38,.14);height:36px;padding:0 12px;border-radius:18px;color:var(--lime);font:900 15px var(--f);display:flex;align-items:center;gap:5px">' + starIc(15, 'var(--lime)') + H.sparks() + '</span></div><div style="display:grid;grid-template-columns:repeat(21,minmax(0,1fr));gap:3px">' + path + '</div>' + '</section>' +
-      profMine() +
-      '<div class="sec-h">Находки</div><ul class="list" style="margin-top:0">' + libs.map(function (l) { return '<li><button class="frow" style="padding:12px 14px" data-act="page" data-id="' + l[0] + '"><span class="thumb" style="width:40px;height:40px;border-radius:12px">' + l[3] + '</span><b style="flex:1;font:700 15px var(--f)">' + l[1] + '</b><span class="meta">' + (l[0] === 'map' || l[0] === 'dossier' ? 'в каталоге ' : '') + l[2] + '</span>' + I('right', 18, 'var(--accent)', 2) + '</button></li>'; }).join('') + '</ul>' +
-      '<div class="sec-h">Настройки</div>' +
-      '<button class="setrow" data-act="aa">Текст и тема' + I('right', 18, 'var(--accent)', 2) + '</button>' +
-      '<button class="setrow" data-act="ws" data-id="mine">Мои форматы' + I('right', 18, 'var(--accent)', 2) + '</button>' +
-      '<button class="setrow" data-act="showmode">Режим показа<span class="switch' + (ui.show ? ' on' : '') + '" role="switch" aria-checked="' + ui.show + '"></span></button>' +
-      '<button class="setrow" data-act="howto">Как пользоваться BSA' + I('right', 18, 'var(--accent)', 2) + '</button>' +
-      '<button class="setrow" data-act="about">О приложении' + I('right', 18, 'var(--accent)', 2) + '</button>' +
-      '<button class="setrow" data-act="demo" data-id="resetc" style="color:' + (rstArm ? 'var(--ink)' : 'var(--meta)') + '">' + (rstArm ? 'Точно сбросить? Нажмите ещё раз' : 'Начать заново') + '</button>';
+    var cur = (ui.bm && ui.bm.ch) || ui.ch, read = H.readCount(), pics = H.on('bsa.illustrations');
+    var tiles = ''; for (var i = 1; i <= LAST; i++) {
+      var b = pics ? ill(i) : null, done = H.isRead(i);
+      tiles += '<button class="pf-ch' + (done ? ' done' : '') + (i === cur && !done ? ' now' : '') + '" data-act="goverse" data-id="JHN.' + i + '.1" aria-label="Глава ' + i + ': ' + esc(chName(i)) + (done ? ', прочитана' : i === cur ? ', сейчас' : '') + '">' + (b && b.image ? '<img src="' + b.image + '" alt="" loading="lazy">' : '') + '<em>' + i + '</em>' + (done ? '<i>' + I('check', 10, 'currentColor', 3.4) + '</i>' : '') + '</button>';
+    }
+    var th = myThoughts(), f = findsByDir(), F = window.BSA_FACT;
+    var h = '<div class="screen pf"><div class="scroll"><header class="ws-head"><h1>Профиль</h1></header>' +
+      '<section class="pf-path" aria-label="Путь по книге"><div class="pf-count"><b>' + read + '</b><span>из ' + LAST + ' глав Евангелия от Иоанна<br>' + (read ? 'прочитано' : 'ещё впереди') + '</span></div><div class="pf-grid">' + tiles + '</div>' +
+      '<button class="pf-go" data-act="continue">' + (read || (ui.bm && ui.bm.v > 1) ? 'Продолжить: глава ' + cur : 'Начать с главы 1') + I('arrow', 18, 'currentColor', 2.4) + '</button></section>';
+    h += '<div class="ws-h"><h2>Мои мысли</h2>' + (th.length ? '<span>' + th.length + ' ' + plural(th.length, 'ответ', 'ответа', 'ответов') + ' в путеводителе</span>' : '') + '</div>';
+    h += th.length ? '<ul class="pf-th">' + th.slice(0, 4).map(function (a) { return '<li><button data-act="goverse" data-id="' + a.verseId + '"><span>' + esc(a.question) + '</span><b>' + esc(a.label) + '</b><em>' + esc(ref(a.verseId)) + '</em></button></li>'; }).join('') + '</ul>'
+      : '<div class="pf-empty"><p>Здесь соберутся ваши ответы на вопросы путеводителя. Первый ждёт у колодца в Сихаре: «заговорить или подождать?»</p><button data-act="goverse" data-id="JHN.4.9">Открыть Ин 4:9' + I('right', 16, 'currentColor', 2.2) + '</button></div>';
+    h += '<div class="ws-h"><h2>Находки</h2><span>' + (f.total ? f.total + ' ' + plural(f.total, 'факт', 'факта', 'фактов') : 'Факты открываются по ходу чтения') + '</span></div><div class="pf-dirs">' + PF_DIRS.map(function (d) {
+      var n = f.by[d[0]] || 0; return '<span class="pf-dir d-' + d[0] + (n ? ' has' : '') + '"><i>' + (F && F.icon ? F.icon(d[0], 18) : I(d[2], 18, 'currentColor', 1.9)) + '</i>' + d[1] + '<b>' + n + '</b></span>';
+    }).join('') + '</div>';
+    var libs = [['map', 'Места', 'assets/map/flat/place-samaria.webp', Object.keys(ENT.entities).filter(function (k) { return ENT.entities[k].type === 'place'; }).length + ' на карте'],
+      ['dossier', 'Персонажи', 'assets/chars/nicodemus.webp', Object.keys(ENT.entities).filter(function (k) { return ENT.entities[k].type === 'person'; }).length + ' в досье'],
+      ['illustrations', 'Иллюстрации', (ill(4) || {}).image || 'assets/ill/jhn4-anime.webp', read ? read + ' в коллекции' : 'собираются с главами']];
+    h += '<ul class="ws-list pf-libs">' + libs.map(function (l) { return '<li class="ws-row"><button class="ws-open" data-act="page" data-id="' + l[0] + '"><span class="ws-cv pf-lib l-' + l[0] + '"><img src="' + l[2] + '" alt="" loading="lazy"></span><span class="ws-t"><b>' + l[1] + '</b><span>' + l[3] + '</span></span>' + I('right', 18, 'var(--meta)', 2) + '</button></li>'; }).join('') + '</ul>';
+    var mine = Object.keys(IDN).filter(function (k) { return H.status(k).wanted; });
+    h += '<div class="ws-h"><h2>Мои форматы</h2><button data-act="ws" data-id="mine">Настроить</button></div><div class="pf-fmts">' + mine.map(function (k) { return '<button ' + fmtOpen(k) + '>' + fcv(k) + '<span>' + (SOFT[FMT[k].name] || (k === 'bsa.game' ? 'Игра' : FMT[k].name)) + '</span></button>'; }).join('') + '</div>';
+    h += '<div class="ws-h"><h2>Настройки</h2></div><div class="pf-set">' +
+      '<button data-act="aa">Текст и тема' + I('right', 18, 'var(--meta)', 2) + '</button>' +
+      '<button data-act="howto">Как пользоваться BSA' + I('right', 18, 'var(--meta)', 2) + '</button>' +
+      '<button data-act="showmode">Режим показа<span class="switch' + (ui.show ? ' on' : '') + '" role="switch" aria-checked="' + !!ui.show + '"></span></button>' +
+      '<button data-act="about">О приложении' + I('right', 18, 'var(--meta)', 2) + '</button>' +
+      '<button data-act="demo" data-id="resetc" class="pf-reset">' + (rstArm ? 'Точно сбросить? Нажмите ещё раз' : 'Начать заново') + '</button></div>';
     return h + '<div class="pad-nav"></div></div></div>';
   }
 

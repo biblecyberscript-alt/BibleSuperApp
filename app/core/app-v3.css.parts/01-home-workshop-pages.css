@@ -453,3 +453,49 @@
 @container (max-height:700px){.onb h1{font-size:20px;line-height:26px}.ob-verse p{font-size:16px;line-height:25px}.onb.big .ob-verse p{font-size:19px;line-height:28px}.ob-art{height:112px}.ob-top{padding-top:36px}.ob-foot{gap:10px;padding-bottom:16px}.ob-person img{width:44px;height:44px}.ob-logo img{width:52px}.ob-layers button{height:42px}}
 @media (prefers-reduced-motion:reduce){.ob-art>div,.ob-under>div,.ob-verse .ws-m::after,.ob-verse .ob-qm{transform:none;transition:opacity .15s}.ob-verse .ws-m:not(.on)::after{opacity:0}.ob-in,.ob-q.answered .ob-a{animation:none}.onb.ob-ghost{animation:obOut .15s linear both}}
 .onb:focus{outline:none}
+
+/* ---------- Профиль ---------- */
+.pf-path{margin:16px 16px 0}
+.pf-count{display:flex;align-items:flex-end;gap:14px;margin:0 4px 14px}
+.pf-count b{font:700 56px/46px var(--display);letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums}
+.pf-count span{font:400 13px/18px var(--f);color:var(--meta)}
+.pf-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.pf-ch{position:relative;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:var(--surface);color:var(--ink)}
+.pf-ch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.34;filter:saturate(.5)}
+.pf-ch em{position:absolute;left:5px;bottom:4px;font:700 11px/1 var(--f);font-style:normal;color:#F6F8F7;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.pf-ch:not(:has(img)) em{color:var(--meta);text-shadow:none}
+.pf-ch.done img{opacity:1;filter:none}
+.pf-ch i{position:absolute;right:3px;top:3px;display:flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:999px;background:#F6F8F7;color:#101D21}
+.pf-ch.now img{opacity:1;filter:none}
+.pf-ch.now::after{content:"";position:absolute;inset:0;border-radius:8px;box-shadow:inset 0 0 0 2.5px var(--lime)}
+.pf-go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;margin-top:12px;border-radius:999px;background:var(--lime);color:var(--on-lime);font:700 15px/20px var(--f)}
+.pf-th{list-style:none;margin:0;padding:0 16px}
+.pf-th li+li{border-top:1px solid var(--line)}
+.pf-th button{display:flex;flex-direction:column;gap:4px;width:100%;padding:12px 4px;text-align:left}
+.pf-th span{font:400 13px/18px var(--f);color:var(--meta)}
+.pf-th b{font:700 15px/21px var(--f);color:var(--ink)}
+.pf-th em{font:500 11px/14px var(--mono);font-style:normal;color:var(--meta)}
+.pf-empty{margin:0 20px;padding:0}
+.pf-empty p{margin:0;font:400 14px/21px var(--f);color:var(--meta)}
+.pf-empty button{display:flex;align-items:center;gap:6px;height:40px;margin-top:6px;font:700 14px/20px var(--f);color:var(--ink)}
+.pf-dirs{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px}
+.pf-dir{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 10px;border-radius:999px;background:var(--surface);font:500 13px/18px var(--f);color:var(--meta)}
+.pf-dir i{display:flex;color:var(--tone)}
+.pf-dir b{font:700 13px/18px var(--f);color:var(--meta);font-variant-numeric:tabular-nums}
+.pf-dir.has{color:var(--ink)}.pf-dir.has b{color:var(--ink)}
+.pf-dir.d-power{--tone:#A596E0}.pf-dir.d-life{--tone:#D08A6E}.pf-dir.d-faith{--tone:#D9AE5E}.pf-dir.d-nature{--tone:#7DBB93}.pf-dir.d-word{--tone:#7FB4D9}.pf-dir.d-people{--tone:#D98AA0}
+.pf-libs{margin-top:18px}
+.pf-lib{width:52px;height:52px;background:var(--surface-2)}
+.pf-lib.l-dossier img{object-position:50% 20%}
+.ws-h button{min-height:32px;font:500 13px/18px var(--f);color:var(--meta)}
+.pf-fmts{display:flex;flex-wrap:wrap;gap:12px 8px;padding:0 16px}
+.pf-fmts button{display:flex;flex-direction:column;align-items:center;gap:6px;width:62px}
+.pf-fmts .ws-cv{width:56px;height:56px;border-radius:14px}
+.pf-fmts button>span:not(.ws-cv){max-width:100%;font:500 11px/14px var(--f);color:var(--ink);text-align:center;hyphens:manual}
+.pf-set{margin:0 16px;border-radius:20px;background:var(--surface);overflow:hidden}
+.pf-set button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;padding:0 16px;font:500 15px/20px var(--f);color:var(--ink);text-align:left}
+.pf-set button+button{border-top:1px solid var(--line)}
+.pf-set .pf-reset{color:var(--meta)}
+.app .screen .pf-set .switch.on{background:var(--ink)}
+.app .screen .pf-set .switch.on::after{background:var(--ground)}
+.pf-set .switch::before{content:none}
