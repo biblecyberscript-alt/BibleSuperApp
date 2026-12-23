@@ -252,8 +252,27 @@
   function neuter(root) {
     [root].concat([].slice.call(root.querySelectorAll('[id],[data-act]'))).forEach(function (el) { if (!el.ownerSVGElement) el.removeAttribute('id'); el.removeAttribute('data-act'); });
   }
+  // Призрак виден долю секунды и только в пределах экрана. Всё остальное из него убираем: иначе браузер при переносе
+  // заново оформляет всю главу (или весь дневник) ради того, что никто не увидит. Выше экрана — пустой блок той же
+  // высоты (прокрутка не сдвигается), ниже — долой. Сначала все замеры, потом все правки.
+  function pruneScreen(scr) {
+    var sc = scr.querySelector(':scope > .scroll'); if (!sc || sc.scrollHeight < sc.clientHeight * 1.5) return;
+    var box = sc.getBoundingClientRect(), top = box.top - 60, bot = box.bottom + 60, hollow = [], cut = [];
+    (function walk(el) {
+      for (var c = el.firstElementChild; c; c = c.nextElementSibling) {
+        var r = c.getBoundingClientRect();
+        if (!r.height) continue;
+        if (r.bottom < top) hollow.push([c, c.offsetHeight]);
+        else if (r.top > bot) cut.push(c);
+        else if (r.height > box.height && c.childElementCount > 1) walk(c);
+      }
+    })(sc);
+    hollow.forEach(function (x) { var c = x[0]; if (c.ownerSVGElement) return; c.textContent = ''; c.style.boxSizing = 'border-box'; c.style.height = c.style.minHeight = x[1] + 'px'; c.style.visibility = 'hidden'; });
+    cut.forEach(function (c) { c.style.display = 'none'; c.textContent = ''; });
+  }
   function takeGhost(kind, keepNav) {
     var scr = app.querySelector(':scope > .screen'); if (!scr || scr.querySelector('iframe')) return null;  // iframe при переносе перезагрузился бы
+    pruneScreen(scr);
     var g = document.createElement('div'); g.className = 'tghost'; g.setAttribute('aria-hidden', 'true'); g.inert = true;
     var pos = scrollsOf(scr), nav = !keepNav && app.querySelector(':scope > .nav'), sheet = kind !== 'pop' && goneSheet;
     g.appendChild(scr); if (nav) g.appendChild(nav);
@@ -269,9 +288,54 @@
     if (t.gh) t.gh.el.remove(); if (t.dim) t.dim.remove();
     t.touched.forEach(function (el) { el.style.willChange = ''; el.style.zIndex = ''; el.classList.remove('tin'); });
   }
+  // ширина приложения: запоминаем, чтобы не пересчитывать раскладку посреди перехода
+  var appW = 0;
+  function appWidth() { return appW || (appW = app.clientWidth); }
+  window.addEventListener('resize', function () { appW = 0; });
+  /* ---------- Сначала первый экран ----------
+     Длинная глава оформляется порциями: первые стихи сразу, остальные — по кадрам, пока идёт переход.
+     Всё уже в документе (код находит любой стих), просто ещё не занимает места. Любое касание, колесо,
+     клавиша или переход к стиху показывают остаток сразу. */
+  var later = null;
+  // что можно отложить: в тексте главы — стихи после восьмого и конец главы, в дневнике — разделы под первой карточкой
+  function laterList() {
+    var scr = document.getElementById('scr'), list = [], el;
+    if (!scr) return [].slice.call(app.querySelectorAll('.screen.gdiary .gsec'));
+    var vs = scr.querySelectorAll(':scope > .v'); if (vs.length <= 12) return list;
+    for (el = vs[7].nextElementSibling; el; el = el.nextElementSibling) list.push(el);
+    for (el = scr.nextElementSibling; el; el = el.nextElementSibling) list.push(el);
+    return list;
+  }
+  function laterStart() {
+    var list = laterList(); if (!list.length) return;
+    list.forEach(function (x) { x.setAttribute('data-later', ''); });
+    var L = later = { list: list, i: 0, after: [] };
+    L.timer = setTimeout(function () { if (later === L) laterFlush(); }, 900);  // запас, если кадры не идут (вкладка скрыта)
+    function step() {
+      requestAnimationFrame(function () { setTimeout(function () {
+        if (later !== L) return;
+        if (L.i >= L.list.length) return laterFlush();
+        var size = L.list[0].classList.contains('gsec') ? 1 : 20;
+        for (var end = Math.min(L.list.length, L.i + size); L.i < end; L.i++) L.list[L.i].removeAttribute('data-later');
+        step();
+      }, 0); });
+    }
+    step();
+  }
+  function laterDrop() { if (later) { clearTimeout(later.timer); later = null; } }
+  function laterFlush() {
+    var L = later; if (!L) return;
+    laterDrop();
+    for (; L.i < L.list.length; L.i++) L.list[L.i].removeAttribute('data-later');
+    alignMarks();
+    L.after.forEach(function (fn) { fn(); });
+  }
+  function laterThen(fn) { if (later) later.after.push(fn); }
+  ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function (t) { window.addEventListener(t, function () { if (later) laterFlush(); }, { capture: true, passive: true }); });
+
   // Анимации перехода вешаются на то, что сейчас в документе; at — сколько уже прошло (повторный render того же экрана не обрывает движение)
   function playTrans(t, at) {
-    var scr = app.querySelector(':scope > .screen'), nav = app.querySelector(':scope > .nav'), k = t.kind, d = t.dir, g = t.gh && t.gh.el, w = app.clientWidth, long = 0;
+    var scr = app.querySelector(':scope > .screen'), nav = app.querySelector(':scope > .nav'), k = t.kind, d = t.dir, g = t.gh && t.gh.el, w = appWidth(), long = 0;
     if (!scr) return finishTrans();
     t.anims = []; t.touched = [];
     function touch(el, z) { el.style.willChange = 'transform,opacity'; if (z != null) el.style.zIndex = z; t.touched.push(el); }
@@ -336,10 +400,11 @@
 
   var scrollMem = {}, ancMem = {};
   var navCalm = 0;
-  function render() { navCalm = Date.now() + 600;
+  function render() { navCalm = Date.now() + 600; laterDrop();
     var top = ui.stack[ui.stack.length - 1];
     var old = app.querySelector('.screen .scroll');
     if (old && old.dataset.key) scrollMem[old.dataset.key] = old.scrollTop;
+    appWidth();  // пока раскладка чистая — потом её чтение стоило бы полного пересчёта
     var anc = null, noAnc = ui.noAnc; ui.noAnc = false;  // якорный стих: смена размера/темы/слоёв меняет высоты, пиксели прокрутки не годятся
     var okey = old && /^bible:\d+:text$/.test(old.dataset.key || '') ? old.dataset.key : null; if (okey) delete ancMem[okey];  // место в тексте помним по стиху: вкладки главы, листы и страницы не сбивают
     if (okey && !noAnc && old.scrollTop > 300) { var ot = old.getBoundingClientRect().top, av = old.querySelectorAll('.v'); for (var ai = 0; ai < av.length; ai++) { var ar = av[ai].getBoundingClientRect().top - ot; if (ar >= 100) { anc = ancMem[okey] = { id: av[ai].dataset.vid, d: ar, k: okey }; break; } } }
@@ -349,7 +414,7 @@
     var html = top ? renderPage(top) : ui.tab === 'home' ? renderHome() : ui.tab === 'bible' ? renderReader() : ui.tab === 'workshop' ? renderWorkshop() : renderProfile();
     hintQ = []; sheetOn = false; hSync();
     // переход: что было и что стало
-    var at = { key: key, depth: ui.stack.length, top: top && top.id, tab: ui.tab, ch: ui.ch }, tk = navKind(navAt, at), nav0 = navRects(), made = null; navAt = at;
+    var at = { key: key, depth: ui.stack.length, top: top && top.id, tab: ui.tab, ch: ui.ch }, tk = navKind(navAt, at), nav0 = navRects(), made = null, fresh = !navAt || navAt.key !== key; navAt = at;
     if (viewer) dropViewer();
     if (tk.kind !== 'none') {
       finishTrans();
@@ -363,7 +428,8 @@
     goneSheet = null;
     app.innerHTML = html + (top ? '' : renderNav()) + '<div class="layer" id="layer"></div>';
     var sc = app.querySelector('.screen .scroll');
-    if (sc) { sc.dataset.key = key; sc.scrollTop = scrollMem[key] || 0; }
+    if (sc) { sc.dataset.key = key; if (scrollMem[key]) sc.scrollTop = scrollMem[key]; }  // у нового блока прокрутка и так 0, лишняя запись заставила бы пересчитать раскладку
+    if (fresh && !scrollMem[key] && !ancMem[key] && (top ? top.id === 'research' : ui.tab === 'bible' && ui.chTab === 'text')) laterStart();
     var ft = app.querySelector('.ftree'), fh = ft && ft.querySelector('.fnode.hero'); if (fh) ft.scrollLeft = fh.offsetLeft + fh.offsetWidth / 2 - ft.clientWidth / 2;
     gOpenNow = null;
     var rt = app.querySelector('.rib .tr'), ra = rt && rt.querySelector('button.on'); if (ra) rt.scrollLeft = ra.offsetLeft - (rt.clientWidth - ra.offsetWidth) / 2;
@@ -405,9 +471,9 @@
     var ox = artAxis(dw, w, a.box[0], a.box[2], a.tight[0], a.tight[2], 0, 0), oy = artAxis(dh, h, a.box[1], a.box[3], a.tight[1], a.tight[3], (i0 || 0) * h, (i1 || 0) * h);
     return { ox: ox, oy: oy, dw: dw, dh: dh, x: dw - w > .5 ? 100 * ox / (dw - w) : 50, y: dh - h > .5 ? 100 * oy / (dh - h) : 50, box: a.box, tight: a.tight };
   }
-  function frame(im) {
+  function frame(im, size) {
     if (im.hasAttribute('data-noart')) return;
-    var w = im.clientWidth, h = im.clientHeight, ins = null, at = im.getAttribute('data-inset');
+    var w = size ? size[0] : im.clientWidth, h = size ? size[1] : im.clientHeight, ins = null, at = im.getAttribute('data-inset');
     if (at) ins = [''].concat(at.split(',').map(Number)); else ART_INSET.some(function (r) { if (im.matches(r[0])) { ins = r; return true; } return false; });
     var p = artPos(im.getAttribute('src'), w, h, ins ? ins[1] : 0, ins ? ins[2] : 0); if (!p) return;
     im.style.objectPosition = p.x.toFixed(2) + '% ' + p.y.toFixed(2) + '%';
@@ -425,14 +491,15 @@
   var artRO = window.ResizeObserver ? new ResizeObserver(function (es) { es.forEach(function (e) { frame(e.target); }); }) : null;
   function artScan(root) {
     var list = root.tagName === 'IMG' ? [root] : [].slice.call(root.querySelectorAll ? root.querySelectorAll('img') : []);
-    list.forEach(function (im) {
-      if ((im.getAttribute('src') || '').indexOf('assets/ill/') < 0 || im.closest('.vback,.viewer')) return;
+    list = list.filter(function (im) { return (im.getAttribute('src') || '').indexOf('assets/ill/') >= 0 && !im.closest('.vback,.viewer'); });
+    var sizes = list.map(function (im) { return [im.clientWidth, im.clientHeight]; });
+    list.forEach(function (im, i) {
       if (!im._art) { im._art = 1; if (artRO) artRO.observe(im); }
-      frame(im);
+      frame(im, sizes[i]);
     });
   }
   if (window.MutationObserver) new MutationObserver(function (ms) {
-    ms.forEach(function (m) { if (m.type === 'attributes') artScan(m.target); else [].forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1) artScan(n); }); });
+    ms.forEach(function (m) { if (m.type === 'attributes') artScan(m.target); else [].forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1 && !n.classList.contains('tghost')) artScan(n); }); });
   }).observe(app, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
   if (window.BSA_ART) { window.BSA_ART.pos = artPos; window.BSA_ART.place = frame; window.BSA_ART.scan = artScan; }
   function renderNav() {
@@ -657,18 +724,18 @@
   function alignMarks() {
     var scr = document.getElementById('scr'); if (!scr) return;
     var jobs = [];
-    [].forEach.call(scr.querySelectorAll('.v.hasgm'), function (row) {
-      var p = row.querySelector('p'), top = row.getBoundingClientRect().top;
+    [].forEach.call(scr.querySelectorAll('.v.hasgm:not([data-later])'), function (row) {
+      var p = row.querySelector('p'), top = row.getBoundingClientRect().top, at = row.offsetTop;
       [].forEach.call(row.querySelectorAll('.gm'), function (b) {
         var m = b.classList.contains('g') && b.dataset.id ? gMarkBy(b.dataset.id, row.dataset.vid) : null;
         var mid = lineMid(p, m && m.phrase);
-        jobs.push({ b: b, row: row, y: mid == null ? 11 : mid - top });
+        jobs.push({ b: b, at: at, y: mid == null ? 11 : mid - top });
       });
     });
-    jobs.forEach(function (j) { j.abs = j.row.offsetTop + j.y; });
+    jobs.forEach(function (j) { j.abs = j.at + j.y; });
     jobs.sort(function (a, b) { return a.abs - b.abs; });
     var last = -99;
-    jobs.forEach(function (j) { var abs = Math.max(j.abs, last + 27); last = abs; j.b.style.top = Math.round(abs - j.row.offsetTop - 22) + 'px'; });
+    jobs.forEach(function (j) { var abs = Math.max(j.abs, last + 27); last = abs; j.b.style.top = Math.round(abs - j.at - 22) + 'px'; });
   }
   /* Списки вкладок: одна строка на всё — картинка, имя и роль, стих справа */
   function trow(o) {
@@ -791,7 +858,6 @@
     var marked = H.isRead(n), body = document.getElementById('chbody');
     navHold = false;
     if (body && ui.chTab !== 'text') body.style.minHeight = (sc.clientHeight - 200) + 'px';  // смена вкладки не дёргает высоту
-    alignMarks();
     if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(alignMarks);
     // глубина обложки: картинка едет медленнее плаката (только transform, по кадру)
     var cim = sc.querySelector('.cover.rc > img.ill'), cv = sc.querySelector('.cover.rc > canvas.air'), still = reduced(), raf = 0, was = 0;
@@ -802,12 +868,15 @@
     }
     if (!still && cim) { sc.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(depth); }, { passive: true }); depth(); }
     airStart(cv, n); revealCover(n); finaleWatch(sc); doorPull(sc);
+    alignMarks();  // после всех замеров: значки только пишут свои позиции
     // в конце главы идут итог, материал и «дверь»: плашка Путеводителя внизу там лишняя и закрывала бы кнопку следующей главы
     function atEnding() {
+      if (later) return;  // конец главы ещё не на месте — проверим, когда дорисуется
       var end = document.getElementById('end') || sc.querySelector('.door,.fin'), scr = sc.parentNode;
       if (end && scr) scr.classList.toggle('ending', sc.scrollTop + sc.clientHeight > end.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop + 120);
     }
     sc.addEventListener('scroll', atEnding, { passive: true });
+    laterThen(atEnding);
     // вернулись в читалку уже на «двери» (прокрутка восстановлена, события не было) — меню не должно лечь на её кнопку
     setTimeout(function () {
       atEnding();
@@ -816,6 +885,7 @@
     }, 90);
     sc.addEventListener('scroll', function () {
       st.classList.toggle('show', sc.scrollTop > 550);
+      if (later) return;
       var end = document.getElementById('end'), lim = end ? end.offsetTop - sc.clientHeight * 0.6 : sc.scrollHeight;
       var p = Math.max(0, Math.min(1, sc.scrollTop / Math.max(1, lim)));
       if (bar) bar.style.transform = 'scaleX(' + p + ')';
@@ -919,6 +989,7 @@
     d.innerHTML = I('left', 18, 'currentColor', 2.4) + '<span>К материалу</span>'; scr.appendChild(d);
   }
   function scrollToVerse(vid, smooth) {
+    laterFlush();
     var sc = document.getElementById('rscroll'), el = sc && sc.querySelector('.v[data-vid="' + vid + '"]'); if (!el) return;
     ui.gJump = Date.now() + 1500;  // переход к стиху — не чтение: плашка Путеводителя не всплывает
     var y = el.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - 130;
@@ -937,6 +1008,7 @@
     doorBusy = true;
     var old = app.querySelector(':scope > .screen'), os = old.querySelector('.scroll'), y0 = os.scrollTop;
     var from = face.getBoundingClientRect().top - app.getBoundingClientRect().top;
+    pruneScreen(old);  // в призраке остаётся только то, что сейчас на экране
     face.style.visibility = 'hidden';
     revealed = m;
     transition('none', function () { goRead(m); });
@@ -3885,9 +3957,19 @@
   var GOK = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   /* --- данные: кэш до следующего изменения --- */
-  var gPlanCache = null, gMarkCache = {}, gBookCache = {};
+  var gPlanCache = null, gMarkCache = {}, gBookCache = {}, gDiaryCache = null;
   function gPlan() { if (!G()) return null; if (!gPlanCache) gPlanCache = gpage({}); return gPlanCache; }
-  function gReset() { gPlanCache = null; gMarkCache = {}; gBookCache = {}; }
+  function gReset() { gPlanCache = null; gMarkCache = {}; gBookCache = {}; gDiaryCache = null; }
+  // всё, из чего собраны эти кэши (прогресс, находки, ответы, настройки форматов), живёт в ядре — оно и сообщает об изменениях
+  BSA.on('state', gReset);
+  // дневник — вся книга целиком: считаем один раз и заранее, в свободную минуту
+  function gDiary() { if (!G()) return null; return gDiaryCache || (gDiaryCache = gpage({ page: 'diary' })); }
+  var gWarmT = 0;
+  function gWarm() {
+    clearTimeout(gWarmT);
+    if (!G() || gDiaryCache) return;
+    gWarmT = setTimeout(function () { (window.requestIdleCallback || setTimeout)(function () { gDiary(); }); }, 1200);
+  }
   function gBook(n) { if (!gBookCache[n]) gBookCache[n] = gpage({ page: 'book', chapter: n }); return gBookCache[n]; }
   function gCtx(n) {
     var st = ui.gStep && ui.gStep.ch === n ? ui.gStep : null;
@@ -3944,6 +4026,7 @@
     var b = gUnmarkButton(was); if (b && focus) b.focus({ preventScroll: true });
   }
   function gOpenCloud(kind, id, vid, keepScroll) {
+    laterFlush();
     var old = app.querySelector('.gsh:not(.out)'), prev = gOpenNow;
     gPillOff(); app.querySelectorAll('.shint').forEach(function (x) { x.remove(); });
     var m = gMarkBy(id, vid), sc = document.getElementById('rscroll'), row = sc && sc.querySelector('.v[data-vid="' + vid + '"]'); if (!m || !row) return;
@@ -4080,6 +4163,7 @@
   }
   // у конца главы плашка не закрывает находки, «дверь» и «Читать главу N»
   function pqEnd() {
+    if (later) return;
     var sc = document.getElementById('rscroll'), end = document.getElementById('end'); if (!sc || !end) return;
     var atEnd = sc.scrollTop + sc.clientHeight > end.offsetTop + 80;
     var q = app.querySelector('.gpq'), c = document.getElementById('gchip');
@@ -4089,9 +4173,10 @@
   // Читалка: чип появляется вместе с текстом и сам сжимается в кружок, когда читатель пошёл дальше
   function gWireReader() {
     var sc = document.getElementById('rscroll'); if (!sc || !G() || ui.chTab !== 'text') return;
+    gWarm();
     var n = ui.ch, ctx = gCtx(n), shownAt = null;
     var inl = gInline(n), st = inl.filter(function (x) { return (x.block || {}).type === 'guideStep' && !x.block.offPlan; })[0], sm = inl.filter(function (x) { return (x.block || {}).type === 'guideSummary'; })[0];
-    function reached(vid) { var r = sc.querySelector('.v[data-vid="' + vid + '"]'); if (!r) return false; return r.getBoundingClientRect().bottom < sc.getBoundingClientRect().top + sc.clientHeight * .5; }
+    function reached(vid) { var r = sc.querySelector('.v[data-vid="' + vid + '"]'); if (!r || later) return false; return r.getBoundingClientRect().bottom < sc.getBoundingClientRect().top + sc.clientHeight * .5; }
     function chipState() {
       var c = document.getElementById('gchip'); if (!c) return;
       var cov = sc.scrollTop < 240; c.classList.toggle('cov', cov);
@@ -4099,7 +4184,7 @@
       if (shownAt == null) shownAt = sc.scrollTop;
       else if (Math.abs(sc.scrollTop - shownAt) > 320 && !c.classList.contains('mini')) { c.classList.add('mini'); ui.gIntro[n] = 1; }
     }
-    chipState(); pqEnd();
+    chipState(); pqEnd(); laterThen(pqEnd);
     sc.addEventListener('scroll', function () {
       chipState(); if (hintQ.length) hintPump();
       pqEnd();
@@ -4162,7 +4247,7 @@
   }
   // образ: линия мест через всю книгу
   function gImageSheet(id) {
-    var d = gpage({ page: 'diary' }); if (!d) return;
+    var d = gDiary(); if (!d) return;
     var t = d.images.filter(function (x) { return x.id === id; })[0]; if (!t) return;
     var prev = 0;
     openSheet('<div class="pad gims"><header><span class="gim-big">' + GIMGS(t.form, 44) + '</span><div><span class="gkick">Образ ' + t.n + ' из ' + d.images.length + '</span><h2>' + esc(t.title) + '</h2><span class="meta">встретилось ' + t.met + ' из ' + t.total + ' мест</span></div></header>' +
@@ -4198,7 +4283,7 @@
     return '<li><button data-act="' + (x.verseId ? 'goverse" data-id="' + x.verseId : 'g" data-g="chapter" data-id="' + x.chapter) + '"><span class="gkick">' + (x.evening ? 'Вопрос на вечер · глава ' + x.chapter : 'Ин ' + gref(x.verseId)) + '</span><b>' + esc(x.question) + '</b><q>' + esc(x.answer) + '</q></button></li>';
   }
   function pageDiary() {
-    var d = gpage({ page: 'diary' }); if (!d) return titled('Путеводитель', '<div class="empty">Включи формат «Путеводитель» в Мастерской</div>');
+    var d = gDiary(); if (!d) return titled('Путеводитель', '<div class="empty">Включи формат «Путеводитель» в Мастерской</div>');
     var seenImg = (gPlan() || {}).pendingImages || [], fresh = {}; seenImg.forEach(function (x) { fresh[x.id] = 1; });
     var h = '<header class="gdh"><h1>Полевой дневник</h1><p>Евангелие от Иоанна · прочитано ' + d.read + ' из ' + LAST + '</p>' +
       '<div class="gseg" role="img" aria-label="Прочитано ' + d.read + ' из ' + LAST + ' ' + plural(LAST, 'главы', 'глав', 'глав') + '">' + d.chapters.map(function (c) { return '<i class="' + (c.read ? 'on' : c.n === d.current ? 'now' : '') + '"></i>'; }).join('') + '</div></header>';
@@ -4220,7 +4305,7 @@
     prm = prm || {};
     if (prm.page === 'chronicle') return pageGChron();
     if (prm.page === 'scene') return pageGScene(prm.scene || 'onboard');
-    gReset(); var p = gPlan(); if (!p) return titled('Путеводитель', '<div class="empty">Включи формат «Путеводитель» в Мастерской</div>');
+    var p = gPlan(); if (!p) return titled('Путеводитель', '<div class="empty">Включи формат «Путеводитель» в Мастерской</div>');
     if (!p.onboarded && !p.started) return pageGScene('onboard');  // знакомство — только пока Путеводитель не начат
     return pageDiary();
   }
@@ -4272,7 +4357,7 @@
     return titled('Путеводитель', '');
   }
   function pageFinale(s) {
-    var sq = s.questions[0], aq = s.questions[1], d = gpage({ page: 'diary' }), notes = d.notes;
+    var sq = s.questions[0], aq = s.questions[1], d = gDiary(), notes = d.notes;
     var h = '<header class="gfh">' + MPEEK('read') + '<h1>' + esc(s.title) + '</h1><p>' + esc(d.read >= LAST ? s.text.text : 'Прочитано ' + d.read + ' из ' + LAST + ' ' + plural(LAST, 'главы', 'глав', 'глав') + '. Вот что уже собрано.') + '</p></header>';
     h += '<div class="gspread"><section class="gleaf"><h2>Находки</h2>' + gTally(d.found, d.total, 'по всей книге') + '<ul class="gbars">' + FDIRS.map(function (k) {
       var x = d.dirs[k] || { n: 0, m: 0 };

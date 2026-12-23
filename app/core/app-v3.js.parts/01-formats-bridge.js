@@ -118,8 +118,27 @@
   function neuter(root) {
     [root].concat([].slice.call(root.querySelectorAll('[id],[data-act]'))).forEach(function (el) { if (!el.ownerSVGElement) el.removeAttribute('id'); el.removeAttribute('data-act'); });
   }
+  // Призрак виден долю секунды и только в пределах экрана. Всё остальное из него убираем: иначе браузер при переносе
+  // заново оформляет всю главу (или весь дневник) ради того, что никто не увидит. Выше экрана — пустой блок той же
+  // высоты (прокрутка не сдвигается), ниже — долой. Сначала все замеры, потом все правки.
+  function pruneScreen(scr) {
+    var sc = scr.querySelector(':scope > .scroll'); if (!sc || sc.scrollHeight < sc.clientHeight * 1.5) return;
+    var box = sc.getBoundingClientRect(), top = box.top - 60, bot = box.bottom + 60, hollow = [], cut = [];
+    (function walk(el) {
+      for (var c = el.firstElementChild; c; c = c.nextElementSibling) {
+        var r = c.getBoundingClientRect();
+        if (!r.height) continue;
+        if (r.bottom < top) hollow.push([c, c.offsetHeight]);
+        else if (r.top > bot) cut.push(c);
+        else if (r.height > box.height && c.childElementCount > 1) walk(c);
+      }
+    })(sc);
+    hollow.forEach(function (x) { var c = x[0]; if (c.ownerSVGElement) return; c.textContent = ''; c.style.boxSizing = 'border-box'; c.style.height = c.style.minHeight = x[1] + 'px'; c.style.visibility = 'hidden'; });
+    cut.forEach(function (c) { c.style.display = 'none'; c.textContent = ''; });
+  }
   function takeGhost(kind, keepNav) {
     var scr = app.querySelector(':scope > .screen'); if (!scr || scr.querySelector('iframe')) return null;  // iframe при переносе перезагрузился бы
+    pruneScreen(scr);
     var g = document.createElement('div'); g.className = 'tghost'; g.setAttribute('aria-hidden', 'true'); g.inert = true;
     var pos = scrollsOf(scr), nav = !keepNav && app.querySelector(':scope > .nav'), sheet = kind !== 'pop' && goneSheet;
     g.appendChild(scr); if (nav) g.appendChild(nav);
@@ -135,9 +154,54 @@
     if (t.gh) t.gh.el.remove(); if (t.dim) t.dim.remove();
     t.touched.forEach(function (el) { el.style.willChange = ''; el.style.zIndex = ''; el.classList.remove('tin'); });
   }
+  // ширина приложения: запоминаем, чтобы не пересчитывать раскладку посреди перехода
+  var appW = 0;
+  function appWidth() { return appW || (appW = app.clientWidth); }
+  window.addEventListener('resize', function () { appW = 0; });
+  /* ---------- Сначала первый экран ----------
+     Длинная глава оформляется порциями: первые стихи сразу, остальные — по кадрам, пока идёт переход.
+     Всё уже в документе (код находит любой стих), просто ещё не занимает места. Любое касание, колесо,
+     клавиша или переход к стиху показывают остаток сразу. */
+  var later = null;
+  // что можно отложить: в тексте главы — стихи после восьмого и конец главы, в дневнике — разделы под первой карточкой
+  function laterList() {
+    var scr = document.getElementById('scr'), list = [], el;
+    if (!scr) return [].slice.call(app.querySelectorAll('.screen.gdiary .gsec'));
+    var vs = scr.querySelectorAll(':scope > .v'); if (vs.length <= 12) return list;
+    for (el = vs[7].nextElementSibling; el; el = el.nextElementSibling) list.push(el);
+    for (el = scr.nextElementSibling; el; el = el.nextElementSibling) list.push(el);
+    return list;
+  }
+  function laterStart() {
+    var list = laterList(); if (!list.length) return;
+    list.forEach(function (x) { x.setAttribute('data-later', ''); });
+    var L = later = { list: list, i: 0, after: [] };
+    L.timer = setTimeout(function () { if (later === L) laterFlush(); }, 900);  // запас, если кадры не идут (вкладка скрыта)
+    function step() {
+      requestAnimationFrame(function () { setTimeout(function () {
+        if (later !== L) return;
+        if (L.i >= L.list.length) return laterFlush();
+        var size = L.list[0].classList.contains('gsec') ? 1 : 20;
+        for (var end = Math.min(L.list.length, L.i + size); L.i < end; L.i++) L.list[L.i].removeAttribute('data-later');
+        step();
+      }, 0); });
+    }
+    step();
+  }
+  function laterDrop() { if (later) { clearTimeout(later.timer); later = null; } }
+  function laterFlush() {
+    var L = later; if (!L) return;
+    laterDrop();
+    for (; L.i < L.list.length; L.i++) L.list[L.i].removeAttribute('data-later');
+    alignMarks();
+    L.after.forEach(function (fn) { fn(); });
+  }
+  function laterThen(fn) { if (later) later.after.push(fn); }
+  ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function (t) { window.addEventListener(t, function () { if (later) laterFlush(); }, { capture: true, passive: true }); });
+
   // Анимации перехода вешаются на то, что сейчас в документе; at — сколько уже прошло (повторный render того же экрана не обрывает движение)
   function playTrans(t, at) {
-    var scr = app.querySelector(':scope > .screen'), nav = app.querySelector(':scope > .nav'), k = t.kind, d = t.dir, g = t.gh && t.gh.el, w = app.clientWidth, long = 0;
+    var scr = app.querySelector(':scope > .screen'), nav = app.querySelector(':scope > .nav'), k = t.kind, d = t.dir, g = t.gh && t.gh.el, w = appWidth(), long = 0;
     if (!scr) return finishTrans();
     t.anims = []; t.touched = [];
     function touch(el, z) { el.style.willChange = 'transform,opacity'; if (z != null) el.style.zIndex = z; t.touched.push(el); }
@@ -202,10 +266,11 @@
 
   var scrollMem = {}, ancMem = {};
   var navCalm = 0;
-  function render() { navCalm = Date.now() + 600;
+  function render() { navCalm = Date.now() + 600; laterDrop();
     var top = ui.stack[ui.stack.length - 1];
     var old = app.querySelector('.screen .scroll');
     if (old && old.dataset.key) scrollMem[old.dataset.key] = old.scrollTop;
+    appWidth();  // пока раскладка чистая — потом её чтение стоило бы полного пересчёта
     var anc = null, noAnc = ui.noAnc; ui.noAnc = false;  // якорный стих: смена размера/темы/слоёв меняет высоты, пиксели прокрутки не годятся
     var okey = old && /^bible:\d+:text$/.test(old.dataset.key || '') ? old.dataset.key : null; if (okey) delete ancMem[okey];  // место в тексте помним по стиху: вкладки главы, листы и страницы не сбивают
     if (okey && !noAnc && old.scrollTop > 300) { var ot = old.getBoundingClientRect().top, av = old.querySelectorAll('.v'); for (var ai = 0; ai < av.length; ai++) { var ar = av[ai].getBoundingClientRect().top - ot; if (ar >= 100) { anc = ancMem[okey] = { id: av[ai].dataset.vid, d: ar, k: okey }; break; } } }
@@ -215,7 +280,7 @@
     var html = top ? renderPage(top) : ui.tab === 'home' ? renderHome() : ui.tab === 'bible' ? renderReader() : ui.tab === 'workshop' ? renderWorkshop() : renderProfile();
     hintQ = []; sheetOn = false; hSync();
     // переход: что было и что стало
-    var at = { key: key, depth: ui.stack.length, top: top && top.id, tab: ui.tab, ch: ui.ch }, tk = navKind(navAt, at), nav0 = navRects(), made = null; navAt = at;
+    var at = { key: key, depth: ui.stack.length, top: top && top.id, tab: ui.tab, ch: ui.ch }, tk = navKind(navAt, at), nav0 = navRects(), made = null, fresh = !navAt || navAt.key !== key; navAt = at;
     if (viewer) dropViewer();
     if (tk.kind !== 'none') {
       finishTrans();
@@ -229,7 +294,8 @@
     goneSheet = null;
     app.innerHTML = html + (top ? '' : renderNav()) + '<div class="layer" id="layer"></div>';
     var sc = app.querySelector('.screen .scroll');
-    if (sc) { sc.dataset.key = key; sc.scrollTop = scrollMem[key] || 0; }
+    if (sc) { sc.dataset.key = key; if (scrollMem[key]) sc.scrollTop = scrollMem[key]; }  // у нового блока прокрутка и так 0, лишняя запись заставила бы пересчитать раскладку
+    if (fresh && !scrollMem[key] && !ancMem[key] && (top ? top.id === 'research' : ui.tab === 'bible' && ui.chTab === 'text')) laterStart();
     var ft = app.querySelector('.ftree'), fh = ft && ft.querySelector('.fnode.hero'); if (fh) ft.scrollLeft = fh.offsetLeft + fh.offsetWidth / 2 - ft.clientWidth / 2;
     gOpenNow = null;
     var rt = app.querySelector('.rib .tr'), ra = rt && rt.querySelector('button.on'); if (ra) rt.scrollLeft = ra.offsetLeft - (rt.clientWidth - ra.offsetWidth) / 2;
@@ -271,9 +337,9 @@
     var ox = artAxis(dw, w, a.box[0], a.box[2], a.tight[0], a.tight[2], 0, 0), oy = artAxis(dh, h, a.box[1], a.box[3], a.tight[1], a.tight[3], (i0 || 0) * h, (i1 || 0) * h);
     return { ox: ox, oy: oy, dw: dw, dh: dh, x: dw - w > .5 ? 100 * ox / (dw - w) : 50, y: dh - h > .5 ? 100 * oy / (dh - h) : 50, box: a.box, tight: a.tight };
   }
-  function frame(im) {
+  function frame(im, size) {
     if (im.hasAttribute('data-noart')) return;
-    var w = im.clientWidth, h = im.clientHeight, ins = null, at = im.getAttribute('data-inset');
+    var w = size ? size[0] : im.clientWidth, h = size ? size[1] : im.clientHeight, ins = null, at = im.getAttribute('data-inset');
     if (at) ins = [''].concat(at.split(',').map(Number)); else ART_INSET.some(function (r) { if (im.matches(r[0])) { ins = r; return true; } return false; });
     var p = artPos(im.getAttribute('src'), w, h, ins ? ins[1] : 0, ins ? ins[2] : 0); if (!p) return;
     im.style.objectPosition = p.x.toFixed(2) + '% ' + p.y.toFixed(2) + '%';
@@ -291,14 +357,15 @@
   var artRO = window.ResizeObserver ? new ResizeObserver(function (es) { es.forEach(function (e) { frame(e.target); }); }) : null;
   function artScan(root) {
     var list = root.tagName === 'IMG' ? [root] : [].slice.call(root.querySelectorAll ? root.querySelectorAll('img') : []);
-    list.forEach(function (im) {
-      if ((im.getAttribute('src') || '').indexOf('assets/ill/') < 0 || im.closest('.vback,.viewer')) return;
+    list = list.filter(function (im) { return (im.getAttribute('src') || '').indexOf('assets/ill/') >= 0 && !im.closest('.vback,.viewer'); });
+    var sizes = list.map(function (im) { return [im.clientWidth, im.clientHeight]; });
+    list.forEach(function (im, i) {
       if (!im._art) { im._art = 1; if (artRO) artRO.observe(im); }
-      frame(im);
+      frame(im, sizes[i]);
     });
   }
   if (window.MutationObserver) new MutationObserver(function (ms) {
-    ms.forEach(function (m) { if (m.type === 'attributes') artScan(m.target); else [].forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1) artScan(n); }); });
+    ms.forEach(function (m) { if (m.type === 'attributes') artScan(m.target); else [].forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1 && !n.classList.contains('tghost')) artScan(n); }); });
   }).observe(app, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
   if (window.BSA_ART) { window.BSA_ART.pos = artPos; window.BSA_ART.place = frame; window.BSA_ART.scan = artScan; }
   function renderNav() {

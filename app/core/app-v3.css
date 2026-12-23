@@ -2790,3 +2790,6 @@ section.flow3{padding-bottom:12px}
 .cover.parted>.air{visibility:hidden}
 .cover.parted>.poster{z-index:1}
 .viewer:focus{outline:none}
+
+/* стихи и конец главы, которые ещё дорисовываются (01-formats-bridge, «сначала первый экран») */
+.app [data-later] { display: none !important; }

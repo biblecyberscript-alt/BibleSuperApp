@@ -5,6 +5,7 @@
 //   node tools/check_motion.mjs --only door,diary   только названные
 //   node tools/check_motion.mjs --vs ПАПКА/app      «до/после»: замеры чередуются, чтобы шум машины делился поровну
 //   node tools/check_motion.mjs --leaks             память и утечки: 30 смен глав, 20 карточек
+//   node tools/check_motion.mjs --profile diary     на что уходит время одного перехода (стили, раскладка, функции)
 //   --runs N (3) · --jobs N (2) · --cpu N (4) · --dpr N (2) · --json ФАЙЛ
 // Кадр = пауза между соседними requestAnimationFrame, пока идёт переход; longtask — задача дольше 50 мс.
 // Замеры зависят от загрузки машины: сравнивайте «до» и «после» через --vs. Нужен Playwright.
@@ -182,5 +183,37 @@ async function leaks() {
   await ctx.close(); t.server.close();
 }
 
-await (flag('leaks') ? leaks() : main());
+/* ---------- Разбор одного перехода: на что уходит время (--profile имя) ---------- */
+async function profile(name) {
+  const t = await serve(APP), [, setup, act] = scenarios[name];
+  const { ctx, page } = await open(t.url);
+  await run(page, setup); await page.waitForTimeout(700);
+  const cdp = await ctx.newCDPSession(page);
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU });
+  await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 500 });
+  const events = []; cdp.on('Tracing.dataCollected', e => events.push(...e.value));
+  await cdp.send('Tracing.start', { categories: 'devtools.timeline,disabled-by-default-devtools.timeline,blink.user_timing', transferMode: 'ReportEvents' });
+  await cdp.send('Profiler.start');
+  await page.evaluate(PROBE);
+  const r = await page.evaluate('(()=>{' + base + `return __measure(()=>{performance.mark('act');${act}},${WINDOW})})()`);
+  const { profile: prof } = await cdp.send('Profiler.stop');
+  const end = new Promise(ok => cdp.once('Tracing.tracingComplete', ok)); await cdp.send('Tracing.end'); await end;
+  console.log(scenarios[name][0], r);
+  // долгие задачи и что внутри них
+  const mark = events.find(e => e.name === 'act'), t0 = mark ? mark.ts : 0;
+  const main = events.filter(e => e.ph === 'X' && mark && e.pid === mark.pid && e.tid === mark.tid && e.ts >= t0 - 3000);
+  const tasks = main.filter(e => e.name === 'RunTask' && e.dur > 16000).sort((a, b) => b.dur - a.dur).slice(0, 4);
+  for (const task of tasks) {
+    const inner = {};
+    for (const e of main) if (e !== task && e.ts >= task.ts && e.ts + e.dur <= task.ts + task.dur && e.name !== 'RunTask') inner[e.name] = (inner[e.name] || 0) + e.dur / 1000;
+    console.log(`задача ${(task.dur / 1000).toFixed(0)} мс на ${((task.ts - t0) / 1000).toFixed(0)}: ` + Object.entries(inner).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, v]) => k + ' ' + v.toFixed(0)).join(', '));
+  }
+  // самые дорогие функции (своё время)
+  const self = new Map(), byId = new Map(prof.nodes.map(n => [n.id, n]));
+  prof.samples.forEach((id, i) => { const c = byId.get(id).callFrame, k = `${c.functionName || '(анонимная)'} ${c.url.split('/').slice(-2).join('/')}:${c.lineNumber + 1}`; self.set(k, (self.get(k) || 0) + (prof.timeDeltas[i] || 0) / 1000); });
+  [...self].filter(([k]) => !/^\((idle|program)\)/.test(k)).sort((a, b) => b[1] - a[1]).slice(0, +opt('top', 14)).forEach(([k, v]) => console.log('  ' + v.toFixed(0).padStart(5) + '  ' + k));
+  await ctx.close(); t.server.close();
+}
+
+await (flag('leaks') ? leaks() : opt('profile') ? profile(opt('profile')) : main());
 await browser.close();

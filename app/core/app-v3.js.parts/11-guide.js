@@ -45,9 +45,19 @@
   var GOK = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   /* --- данные: кэш до следующего изменения --- */
-  var gPlanCache = null, gMarkCache = {}, gBookCache = {};
+  var gPlanCache = null, gMarkCache = {}, gBookCache = {}, gDiaryCache = null;
   function gPlan() { if (!G()) return null; if (!gPlanCache) gPlanCache = gpage({}); return gPlanCache; }
-  function gReset() { gPlanCache = null; gMarkCache = {}; gBookCache = {}; }
+  function gReset() { gPlanCache = null; gMarkCache = {}; gBookCache = {}; gDiaryCache = null; }
+  // всё, из чего собраны эти кэши (прогресс, находки, ответы, настройки форматов), живёт в ядре — оно и сообщает об изменениях
+  BSA.on('state', gReset);
+  // дневник — вся книга целиком: считаем один раз и заранее, в свободную минуту
+  function gDiary() { if (!G()) return null; return gDiaryCache || (gDiaryCache = gpage({ page: 'diary' })); }
+  var gWarmT = 0;
+  function gWarm() {
+    clearTimeout(gWarmT);
+    if (!G() || gDiaryCache) return;
+    gWarmT = setTimeout(function () { (window.requestIdleCallback || setTimeout)(function () { gDiary(); }); }, 1200);
+  }
   function gBook(n) { if (!gBookCache[n]) gBookCache[n] = gpage({ page: 'book', chapter: n }); return gBookCache[n]; }
   function gCtx(n) {
     var st = ui.gStep && ui.gStep.ch === n ? ui.gStep : null;
@@ -104,6 +114,7 @@
     var b = gUnmarkButton(was); if (b && focus) b.focus({ preventScroll: true });
   }
   function gOpenCloud(kind, id, vid, keepScroll) {
+    laterFlush();
     var old = app.querySelector('.gsh:not(.out)'), prev = gOpenNow;
     gPillOff(); app.querySelectorAll('.shint').forEach(function (x) { x.remove(); });
     var m = gMarkBy(id, vid), sc = document.getElementById('rscroll'), row = sc && sc.querySelector('.v[data-vid="' + vid + '"]'); if (!m || !row) return;
@@ -240,6 +251,7 @@
   }
   // у конца главы плашка не закрывает находки, «дверь» и «Читать главу N»
   function pqEnd() {
+    if (later) return;
     var sc = document.getElementById('rscroll'), end = document.getElementById('end'); if (!sc || !end) return;
     var atEnd = sc.scrollTop + sc.clientHeight > end.offsetTop + 80;
     var q = app.querySelector('.gpq'), c = document.getElementById('gchip');
@@ -249,9 +261,10 @@
   // Читалка: чип появляется вместе с текстом и сам сжимается в кружок, когда читатель пошёл дальше
   function gWireReader() {
     var sc = document.getElementById('rscroll'); if (!sc || !G() || ui.chTab !== 'text') return;
+    gWarm();
     var n = ui.ch, ctx = gCtx(n), shownAt = null;
     var inl = gInline(n), st = inl.filter(function (x) { return (x.block || {}).type === 'guideStep' && !x.block.offPlan; })[0], sm = inl.filter(function (x) { return (x.block || {}).type === 'guideSummary'; })[0];
-    function reached(vid) { var r = sc.querySelector('.v[data-vid="' + vid + '"]'); if (!r) return false; return r.getBoundingClientRect().bottom < sc.getBoundingClientRect().top + sc.clientHeight * .5; }
+    function reached(vid) { var r = sc.querySelector('.v[data-vid="' + vid + '"]'); if (!r || later) return false; return r.getBoundingClientRect().bottom < sc.getBoundingClientRect().top + sc.clientHeight * .5; }
     function chipState() {
       var c = document.getElementById('gchip'); if (!c) return;
       var cov = sc.scrollTop < 240; c.classList.toggle('cov', cov);
@@ -259,7 +272,7 @@
       if (shownAt == null) shownAt = sc.scrollTop;
       else if (Math.abs(sc.scrollTop - shownAt) > 320 && !c.classList.contains('mini')) { c.classList.add('mini'); ui.gIntro[n] = 1; }
     }
-    chipState(); pqEnd();
+    chipState(); pqEnd(); laterThen(pqEnd);
     sc.addEventListener('scroll', function () {
       chipState(); if (hintQ.length) hintPump();
       pqEnd();
@@ -322,7 +335,7 @@
   }
   // образ: линия мест через всю книгу
   function gImageSheet(id) {
-    var d = gpage({ page: 'diary' }); if (!d) return;
+    var d = gDiary(); if (!d) return;
     var t = d.images.filter(function (x) { return x.id === id; })[0]; if (!t) return;
     var prev = 0;
     openSheet('<div class="pad gims"><header><span class="gim-big">' + GIMGS(t.form, 44) + '</span><div><span class="gkick">Образ ' + t.n + ' из ' + d.images.length + '</span><h2>' + esc(t.title) + '</h2><span class="meta">встретилось ' + t.met + ' из ' + t.total + ' мест</span></div></header>' +
@@ -358,7 +371,7 @@
     return '<li><button data-act="' + (x.verseId ? 'goverse" data-id="' + x.verseId : 'g" data-g="chapter" data-id="' + x.chapter) + '"><span class="gkick">' + (x.evening ? 'Вопрос на вечер · глава ' + x.chapter : 'Ин ' + gref(x.verseId)) + '</span><b>' + esc(x.question) + '</b><q>' + esc(x.answer) + '</q></button></li>';
   }
   function pageDiary() {
-    var d = gpage({ page: 'diary' }); if (!d) return titled('Путеводитель', '<div class="empty">Включи формат «Путеводитель» в Мастерской</div>');
+    var d = gDiary(); if (!d) return titled('Путеводитель', '<div class="empty">Включи формат «Путеводитель» в Мастерской</div>');
     var seenImg = (gPlan() || {}).pendingImages || [], fresh = {}; seenImg.forEach(function (x) { fresh[x.id] = 1; });
     var h = '<header class="gdh"><h1>Полевой дневник</h1><p>Евангелие от Иоанна · прочитано ' + d.read + ' из ' + LAST + '</p>' +
       '<div class="gseg" role="img" aria-label="Прочитано ' + d.read + ' из ' + LAST + ' ' + plural(LAST, 'главы', 'глав', 'глав') + '">' + d.chapters.map(function (c) { return '<i class="' + (c.read ? 'on' : c.n === d.current ? 'now' : '') + '"></i>'; }).join('') + '</div></header>';
@@ -380,7 +393,7 @@
     prm = prm || {};
     if (prm.page === 'chronicle') return pageGChron();
     if (prm.page === 'scene') return pageGScene(prm.scene || 'onboard');
-    gReset(); var p = gPlan(); if (!p) return titled('Путеводитель', '<div class="empty">Включи формат «Путеводитель» в Мастерской</div>');
+    var p = gPlan(); if (!p) return titled('Путеводитель', '<div class="empty">Включи формат «Путеводитель» в Мастерской</div>');
     if (!p.onboarded && !p.started) return pageGScene('onboard');  // знакомство — только пока Путеводитель не начат
     return pageDiary();
   }
@@ -432,7 +445,7 @@
     return titled('Путеводитель', '');
   }
   function pageFinale(s) {
-    var sq = s.questions[0], aq = s.questions[1], d = gpage({ page: 'diary' }), notes = d.notes;
+    var sq = s.questions[0], aq = s.questions[1], d = gDiary(), notes = d.notes;
     var h = '<header class="gfh">' + MPEEK('read') + '<h1>' + esc(s.title) + '</h1><p>' + esc(d.read >= LAST ? s.text.text : 'Прочитано ' + d.read + ' из ' + LAST + ' ' + plural(LAST, 'главы', 'глав', 'глав') + '. Вот что уже собрано.') + '</p></header>';
     h += '<div class="gspread"><section class="gleaf"><h2>Находки</h2>' + gTally(d.found, d.total, 'по всей книге') + '<ul class="gbars">' + FDIRS.map(function (k) {
       var x = d.dirs[k] || { n: 0, m: 0 };

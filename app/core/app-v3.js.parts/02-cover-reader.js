@@ -214,18 +214,18 @@
   function alignMarks() {
     var scr = document.getElementById('scr'); if (!scr) return;
     var jobs = [];
-    [].forEach.call(scr.querySelectorAll('.v.hasgm'), function (row) {
-      var p = row.querySelector('p'), top = row.getBoundingClientRect().top;
+    [].forEach.call(scr.querySelectorAll('.v.hasgm:not([data-later])'), function (row) {
+      var p = row.querySelector('p'), top = row.getBoundingClientRect().top, at = row.offsetTop;
       [].forEach.call(row.querySelectorAll('.gm'), function (b) {
         var m = b.classList.contains('g') && b.dataset.id ? gMarkBy(b.dataset.id, row.dataset.vid) : null;
         var mid = lineMid(p, m && m.phrase);
-        jobs.push({ b: b, row: row, y: mid == null ? 11 : mid - top });
+        jobs.push({ b: b, at: at, y: mid == null ? 11 : mid - top });
       });
     });
-    jobs.forEach(function (j) { j.abs = j.row.offsetTop + j.y; });
+    jobs.forEach(function (j) { j.abs = j.at + j.y; });
     jobs.sort(function (a, b) { return a.abs - b.abs; });
     var last = -99;
-    jobs.forEach(function (j) { var abs = Math.max(j.abs, last + 27); last = abs; j.b.style.top = Math.round(abs - j.row.offsetTop - 22) + 'px'; });
+    jobs.forEach(function (j) { var abs = Math.max(j.abs, last + 27); last = abs; j.b.style.top = Math.round(abs - j.at - 22) + 'px'; });
   }
   /* Списки вкладок: одна строка на всё — картинка, имя и роль, стих справа */
   function trow(o) {
@@ -348,7 +348,6 @@
     var marked = H.isRead(n), body = document.getElementById('chbody');
     navHold = false;
     if (body && ui.chTab !== 'text') body.style.minHeight = (sc.clientHeight - 200) + 'px';  // смена вкладки не дёргает высоту
-    alignMarks();
     if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(alignMarks);
     // глубина обложки: картинка едет медленнее плаката (только transform, по кадру)
     var cim = sc.querySelector('.cover.rc > img.ill'), cv = sc.querySelector('.cover.rc > canvas.air'), still = reduced(), raf = 0, was = 0;
@@ -359,12 +358,15 @@
     }
     if (!still && cim) { sc.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(depth); }, { passive: true }); depth(); }
     airStart(cv, n); revealCover(n); finaleWatch(sc); doorPull(sc);
+    alignMarks();  // после всех замеров: значки только пишут свои позиции
     // в конце главы идут итог, материал и «дверь»: плашка Путеводителя внизу там лишняя и закрывала бы кнопку следующей главы
     function atEnding() {
+      if (later) return;  // конец главы ещё не на месте — проверим, когда дорисуется
       var end = document.getElementById('end') || sc.querySelector('.door,.fin'), scr = sc.parentNode;
       if (end && scr) scr.classList.toggle('ending', sc.scrollTop + sc.clientHeight > end.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop + 120);
     }
     sc.addEventListener('scroll', atEnding, { passive: true });
+    laterThen(atEnding);
     // вернулись в читалку уже на «двери» (прокрутка восстановлена, события не было) — меню не должно лечь на её кнопку
     setTimeout(function () {
       atEnding();
@@ -373,6 +375,7 @@
     }, 90);
     sc.addEventListener('scroll', function () {
       st.classList.toggle('show', sc.scrollTop > 550);
+      if (later) return;
       var end = document.getElementById('end'), lim = end ? end.offsetTop - sc.clientHeight * 0.6 : sc.scrollHeight;
       var p = Math.max(0, Math.min(1, sc.scrollTop / Math.max(1, lim)));
       if (bar) bar.style.transform = 'scaleX(' + p + ')';
@@ -476,6 +479,7 @@
     d.innerHTML = I('left', 18, 'currentColor', 2.4) + '<span>К материалу</span>'; scr.appendChild(d);
   }
   function scrollToVerse(vid, smooth) {
+    laterFlush();
     var sc = document.getElementById('rscroll'), el = sc && sc.querySelector('.v[data-vid="' + vid + '"]'); if (!el) return;
     ui.gJump = Date.now() + 1500;  // переход к стиху — не чтение: плашка Путеводителя не всплывает
     var y = el.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - 130;
@@ -494,6 +498,7 @@
     doorBusy = true;
     var old = app.querySelector(':scope > .screen'), os = old.querySelector('.scroll'), y0 = os.scrollTop;
     var from = face.getBoundingClientRect().top - app.getBoundingClientRect().top;
+    pruneScreen(old);  // в призраке остаётся только то, что сейчас на экране
     face.style.visibility = 'hidden';
     revealed = m;
     transition('none', function () { goRead(m); });
