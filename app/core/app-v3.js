@@ -2439,35 +2439,101 @@
   // Шесть направлений фактов — те же, что на карточках фактов; если общий модуль карточек есть, берём его знаки
   var PF_DIRS = [['power', 'Власть', 'shield'], ['life', 'Быт', 'home'], ['faith', 'Вера', 'star'], ['nature', 'Природа', 'map'], ['word', 'Слова', 'doc'], ['people', 'Люди', 'group']];
   var PF_FOLD = { events: 'people', mission: 'faith', legacy: 'word' };
-  // Карта пути 360×510: [x, y, короткое имя остановки]. Дорога идёт змейкой, по четыре главы в ряду
-  var PF_ST = [[44, 52, 'Иордан'], [134, 40, 'Кана'], [226, 56, 'Иерусалим'], [312, 44, 'Сихарь'],
-    [314, 138, 'Вифезда'], [226, 152, 'Озеро'], [136, 136, 'Кущи'], [46, 148, 'Храм'],
-    [44, 238, 'Силоам'], [134, 226, 'Притвор'], [224, 240, 'Вифания'], [314, 228, 'Осанна'],
-    [314, 324, 'Вечеря'], [226, 336, 'Вечеря'], [136, 322, 'Лоза'], [46, 334, 'Ночь'],
-    [40, 422, 'Молитва'], [112, 434, 'Кедрон'], [182, 418, 'Голгофа'], [254, 432, 'Утро'], [320, 414, 'Море']];
-  var PF_H = 474;
+  // Карта пути 360×524: [x, y, короткое имя остановки]. Дорога идёт змейкой, по четыре главы в ряду
+  var PF_ST = [[44, 62, 'Иордан'], [134, 50, 'Кана'], [226, 64, 'Иерусалим'], [314, 54, 'Сихарь'],
+    [314, 162, 'Вифезда'], [226, 174, 'Озеро'], [136, 158, 'Кущи'], [46, 168, 'Храм'],
+    [44, 264, 'Силоам'], [134, 252, 'Притвор'], [224, 266, 'Вифания'], [314, 256, 'Осанна'],
+    [314, 362, 'Вечеря'], [226, 374, 'Вечеря'], [136, 358, 'Лоза'], [46, 370, 'Ночь'],
+    [40, 460, 'Молитва'], [112, 472, 'Кедрон'], [182, 456, 'Голгофа'], [254, 474, 'Утро'], [320, 458, 'Море']];
+  var PF_H = 524;
   function pfSeg(i) {  // дорога от главы i+1 к следующей
     var a = PF_ST[i], b = PF_ST[i + 1], x1 = a[0], y1 = a[1], x2 = b[0], y2 = b[1];
-    if (Math.abs(y2 - y1) > 60) { var bx = x1 > 180 ? 362 : -2; return 'M' + x1 + ' ' + y1 + 'C' + bx + ' ' + (y1 + 6) + ' ' + bx + ' ' + (y2 - 6) + ' ' + x2 + ' ' + y2; }
+    if (Math.abs(y2 - y1) > 60) { var bx = x1 > 180 ? 373 : -13; return 'M' + x1 + ' ' + y1 + 'C' + bx + ' ' + (y1 + 6) + ' ' + bx + ' ' + (y2 - 6) + ' ' + x2 + ' ' + y2; }
     var m = (x1 + x2) / 2; return 'M' + x1 + ' ' + y1 + 'C' + m + ' ' + y1 + ' ' + m + ' ' + y2 + ' ' + x2 + ' ' + y2;
   }
-  // Местность под дорогой: река, горы Самарии, озеро, стены Иерусалима, ночь, холм, рассвет. Краска приходит с чтением
+  /* Местность под дорогой — один нарисованный пейзаж: утро над Иорданом, холмы Самарии, озеро, стены города,
+     ночь, сад и рассвет у моря. Краски — переменные (--l-*), свои в тёмной и светлой теме. Непройденное — в дымке. */
+  var PF_LAND = null;
+  function pfPaint() {
+    var grad = function (id, c, o1, o2) { return '<linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(' + c + ');stop-opacity:' + o1 + '"/><stop offset="1" style="stop-color:var(' + c + ');stop-opacity:' + o2 + '"/></linearGradient>'; };
+    var glow = function (id, c, o) { return '<radialGradient id="' + id + '"><stop offset="0" style="stop-color:var(' + c + ');stop-opacity:' + o + '"/><stop offset="1" style="stop-color:var(' + c + ');stop-opacity:0"/></radialGradient>'; };
+    var e = function (cx, cy, rx, ry, f) { return '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="' + f + '"/>'; };
+    var p = function (c, d) { return '<path class="' + c + '" d="' + d + '"/>'; };
+    // гряда: мягкий слой с тонкой кромкой света
+    var ridge = function (g, edge, depth) { return '<path fill="url(#' + g + ')" d="' + edge + 'V' + depth + 'H-30Z"/><path class="rim" d="' + edge + '"/>'; };
+    // дерево-крона из трёх кругов на стволе, пальма, кипарис
+    var olive = function (x, y, k) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + (k || 1) + ')"><path class="trunk" d="M-1 0c1-4-1-6-3-8M1 0c0-5 1-7 4-9M0 0v-7"/><path class="leaf" d="M-13-10a6 6 0 0 1 6-8a8 8 0 0 1 14 0a6 6 0 0 1 6 8c-3 4-8 3-10 1c-2 3-7 3-9 0c-2 2-6 2-7-1Z"/><path class="leafhi" d="M-8-15q3-4 8-4M2-17q4 0 6 3"/></g>'; };
+    var palm = function (x, y, k) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + (k || 1) + ')"><path class="trunk w" d="M0 0q3-14 1-30"/><path class="leaf" d="M1-30q-8-9-18-3q9-2 17 5q-10-1-13 9q7-8 14-7q-2 6 0 11q1-8 3-11q6 0 11 7q-1-9-10-10q8-6 15-3q-7-10-17-2q2-8 9-10q-9-1-11 9Z"/></g>'; };
+    var stars = [[12, 338], [78, 322], [104, 346], [172, 326], [190, 392], [266, 320], [290, 388], [352, 344], [20, 418], [92, 404], [178, 344], [352, 408], [66, 426], [280, 424]]
+      .map(function (s, i) { return 'M' + s[0] + ' ' + s[1] + 'h.01' + (i % 4 ? '' : 'M' + (s[0] + 11) + ' ' + (s[1] + 7) + 'h.01'); }).join('');
+    var h = '<defs>' + grad('pfFar', '--l-far', 1, 0) + grad('pfPeak', '--l-peak', 1, .1) + grad('pfGreen', '--l-green', 1, .05) + grad('pfStone', '--l-stone', 1, .04) +
+      grad('pfNight', '--l-night', 1, .25) + grad('pfGarden', '--l-garden', .95, 0) + grad('pfWater', '--l-water', 1, .7) + glow('pfSun', '--l-sun', .75) + glow('pfLamp', '--l-lamp', .7) + glow('pfDawn', '--l-dawn', .95) + '</defs>';
+    // 1. Утро за Иорданом
+    h += e(186, 30, 200, 96, 'url(#pfSun)') + '<circle class="sun" cx="180" cy="17" r="10"/>' +
+      ridge('pfFar', 'M-30 44C-4 30 20 24 46 34S92 46 120 30S158 14 186 26S224 34 250 24S300 4 326 16S362 34 390 22', 150) +
+      p('birds', 'M112 14q4-4 7 0q3-4 7 0M134 8q3-3 5 0q2-3 5 0') +
+      // Гаризим и Гевал над Сихарем
+      '<path fill="url(#pfPeak)" d="M236 108L280 30Q290 14 300 28L318 58L338 34Q346 24 354 34L390 92V128H236Z"/>' + p('rim', 'M236 108L280 30Q290 14 300 28L318 58L338 34Q346 24 354 34L390 92') +
+      // деревня в Кане и шесть каменных водоносов
+      p('house', 'M160 44v-12h13v12ZM171 44v-18h16v18ZM186 44v-10h10v10Z') + p('win', 'M164 36h3v4h-3zM176 31h3v4h-3zM181 37h3v4h-3z') +
+      [162, 171, 180].map(function (x, i) { var y = 96 - (i === 1 ? 3 : 0); return p('jar', 'M' + x + ' ' + (y - 11) + 'h5v2c3 2 3 8 0 11h-5c-3-3-3-9 0-11Z'); }).join('') +
+      // колодец Иакова
+      p('pole', 'M264 92v-14M280 92v-14M262 78h20M272 78v7') + p('wall', 'M261 88q11-4 22 0v9q-11 4-22 0Z') + p('rim', 'M261 88q11 4 22 0') +
+      // гряда Самарии и Галилеи
+      ridge('pfGreen', 'M-30 134C8 118 34 112 70 122S128 118 158 106S214 102 244 116S300 130 330 116S368 104 390 110', 252) +
+      // Иордан: сужается к истоку, с бликами и камышом
+      '<path fill="url(#pfWater)" d="M104 4C98 18 86 24 90 40C96 58 100 70 88 86C78 100 82 112 60 118C34 125 12 116-30 132V156C6 134 34 142 62 134C94 124 92 110 100 96C112 78 108 62 100 46C93 32 104 20 107 4Z"/>' +
+      p('shine', 'M99 26q-5 6-3 12M97 62q3 9-3 18M76 116q-8 7-18 9M36 128q-12-2-24 4M94 100q-2 4-5 7') +
+      p('reed', 'M74 108l-3-12M77 108v-15M80 109l4-11M12 122l-3-10M16 122v-13M20 123l4-10M112 66l2-11M115 67l5-9') +
+      // Вифезда: пять крытых ходов
+      p('wall', 'M258 212v-18h36v18h-4v-9a2.5 3 0 0 0-5 0v9h-2v-9a2.5 3 0 0 0-5 0v9h-2v-9a2.5 3 0 0 0-5 0v9h-2v-9a2.5 3 0 0 0-5 0v9Z') + p('rim', 'M256 194h40') +
+      // Галилейское море с лодкой
+      '<path fill="url(#pfWater)" d="M164 178C162 152 190 134 220 136S262 126 282 144S286 176 270 186S240 214 206 206S166 198 164 178Z"/>' +
+      p('shine', 'M178 196q6 4 12 0t12 0M250 182q5 4 10 0t10 0M188 148q6-3 12 0M236 204h12M184 210h8') +
+      p('boat', 'M254 146h32q-4 9-10 9h-12q-6 0-10-9Z') + p('pole', 'M269 146v-22') + p('sail', 'M271 126q11 6 12 17h-12Z') +
+      // шалаши праздника Кущей и огни
+      [[93, 148, 1], [178, 204, 1.15]].map(function (b) { return '<g transform="translate(' + b[0] + ' ' + b[1] + ') scale(' + b[2] + ')">' + p('pole', 'M0 0v-13M18 0v-13M9 0v-13') + p('leaf', 'M-4-12q4-7 8-4q3-6 9-2q5-4 7 1q5 0 3 6q-4-2-7 1q-4-3-8 0q-4-3-7-1q-2-1-5-1Z') + '</g>'; }).join('') +
+      e(118, 196, 14, 14, 'url(#pfLamp)') + p('glint', 'M118 196h.01M108 188h.01M128 190h.01') +
+      // Храм: фасад с колоннами над ступенями
+      p('temple', 'M12 146v-24h64v24ZM20 122v-6h48v6ZM38 116l6-6l6 6Z') + p('gap', 'M19 144v-17M27 144v-17M35 144v-17M53 144v-17M61 144v-17M69 144v-17') + p('gold', 'M12 122h64M20 116h48') +
+      // 3. Стены Иерусалима
+      ridge('pfStone', 'M-30 240h14v-9h7v9h14v-9h7v9h16v-20h5v-6h6v6h5v-6h6v6h5v20h18v-9h7v9h14v-9h7v9h20l8-8h12v-14h24v14h10l6 6h16v-9h7v9h14v-9h7v9h16v-18h6v-6h6v6h6v-6h6v6h6v18h12v-9h7v9h14v-9h7v9h30', 352) +
+      // притвор Соломонов, дома Вифании и гробница, пальмы Осанны
+      p('cols', 'M165 244v-20M172 244v-20M179 244v-20M186 244v-20M193 244v-20') + p('wall', 'M161 224h36l-4-6h-28ZM161 244h36v4h-36Z') +
+      p('house', 'M258 254v-13h14v13ZM270 254v-20h15v20Z') + p('win', 'M262 245h3v4h-3zM276 239h3v4h-3z') +
+      p('wall', 'M254 304q2-22 18-22t20 22Z') + p('gap', 'M266 304v-7a6 6 0 0 1 12 0v7') + '<circle class="stone" cx="283" cy="299" r="6"/>' +
+      palm(350, 268, 1) + palm(359, 298, .8) +
+      // Силоам: купальня со ступенями
+      p('wall', 'M72 282h36v5h-4v4h-4v4H84v-4h-4v-4h-8Z') + p('water', 'M84 287h16v4h-4v3H88v-3h-4Z') + p('shine', 'M87 289h5M94 292h3') +
+      // 4. Ночь
+      ridge('pfNight', 'M-30 330C2 316 30 310 68 320S128 330 166 314S232 304 262 318S326 334 356 320S380 312 390 314', 470) +
+      p('stars', stars) + p('moon', 'M92 318a12 12 0 1 0 14 16a10 10 0 0 1-14-16Z') +
+      // горница с освещёнными окнами
+      e(272, 358, 30, 30, 'url(#pfLamp)') + p('house', 'M255 372v-28h34v28ZM253 344h38v-3h-38Z') + p('lit', 'M261 350h6v8h-6zM277 350h6v8h-6z') + p('pole', 'M289 372l12-13') +
+      // виноградная лоза
+      p('vine', 'M58 424c14-10 26 6 40 0s20-14 34-8s22 14 38 8') + [[72, 420], [104, 419], [142, 420], [158, 428]].map(function (g) { return '<g transform="translate(' + g[0] + ' ' + g[1] + ')">' + p('leaf', 'M0 0c-5-9 3-11 5-6c5-4 9 3 2 6Z') + p('grape', 'M3 4h.01M7 4h.01M5 8h.01') + '</g>'; }).join('') +
+      // 5. Сад за потоком Кедрон, Голгофа, гробница на рассвете, море
+      e(268, 466, 132, 66, 'url(#pfDawn)') +
+      ridge('pfGarden', 'M-30 444C4 430 32 432 62 440S120 432 150 436S188 420 214 438S262 446 292 436S350 424 390 430', 530) +
+      p('brook', 'M86 432c-10 16 6 28-4 44s-16 24-12 48') +
+      olive(14, 448, 1) + olive(76, 456, 1.1) + olive(70, 500, .85) + olive(148, 504, 1) +
+      p('golg', 'M148 476Q166 434 184 437T222 476Z') + p('cross', 'M184 438v-24M177 421h14M166 447v-17M161 434h10M202 447v-17M197 434h10') +
+      p('rays', 'M222 448l-10-16M232 444l-3-18M242 449l10-15M249 457l15-8') +
+      p('wall', 'M208 468q3-22 22-22t24 24Z') + p('lit', 'M224 468v-7a6.5 6.5 0 0 1 13 0v7Z') + '<circle class="stone" cx="242" cy="463" r="6.5"/>' +
+      '<path fill="url(#pfWater)" d="M270 524C276 496 298 488 322 490S372 478 390 472V524Z"/>' + p('shine', 'M300 506q6 4 12 0t12 0M336 494h16M318 518q6 4 12 0t12 0') +
+      p('boat', 'M338 510h28q-3 8-9 8h-10q-6 0-9-8Z') + p('pole', 'M352 510v-16') +
+      e(286, 505, 13, 13, 'url(#pfLamp)') + p('coal', 'M280 509h12M282 506l8 4M290 506l-8 4') + p('flame', 'M286 506c-4-3-1-6 0-9c1 3 5 5 0 9Z');
+    return h;
+  }
   function pfLand() {
-    var on = function (list) { return list.some(function (n) { return H.isRead(n); }) ? ' lit' : ''; };
-    // силуэт города за третьим рядом: стены с зубцами, башни и Храм посередине
-    var city = 'M-6 262V240l14-2v-9h20v11h10v-18l6-5 6 5v18h12v-8h24v10l12-2v-14h18v12h14v-6h8v-20h60v22h10v7h16v-15h22v9h10v-20l7-5 7 5v22h14v-10h26v8h16v-13h18v15l22 2v24C300 270 250 258 180 264S60 256 -6 262Z';
-    var cols = [166, 176, 186, 196].map(function (x) { return 'M' + x + ' 215v16'; }).join('');
-    var stars = [[78, 292], [118, 374], [182, 294], [262, 292], [276, 368], [20, 294], [196, 380], [84, 390], [352, 300]].map(function (p) { return 'M' + p[0] + ' ' + p[1] + 'h.01'; }).join('');
-    var tree = function (x, y) { return 'M' + x + ' ' + y + 'c-14 0-16-18-4-21c0-12 20-12 20 0c13 2 9 21-5 21h-4v10h-4v-10Z'; };
-    return '<svg class="pf-land" viewBox="0 0 360 ' + PF_H + '" aria-hidden="true">' +
-      '<g class="t-river' + on([1]) + '"><path d="M-4 0C44 20 2 62 16 84C32 108 60 106 78 88"/></g>' +
-      '<g class="t-hill' + on([4]) + '"><path d="M250 76C272 52 280 22 294 18S316 44 332 26S362 58 372 76Z"/><circle cx="350" cy="10" r="8" class="sun"/></g>' +
-      '<g class="t-lake' + on([6]) + '"><path class="w" d="M164 158c0-24 30-40 66-38s64 14 58 36s-32 32-68 30s-56-10-56-28Z"/><path class="ln" d="M182 176q8 5 16 0t16 0M250 174q8 5 16 0t16 0"/><path class="bt" d="M258 126h26l-5 8h-16ZM271 124v-16l10 14Z"/></g>' +
-      '<g class="t-wall' + on([7, 8, 9, 10]) + '"><path d="' + city + '"/><path class="tm" d="' + cols + '"/></g>' +
-      '<g class="t-night' + on([13, 14, 15, 16, 17, 18]) + '"><path class="sky" d="M-14 284C60 268 150 294 226 284S376 272 376 320S330 376 248 372S182 390 172 414S150 482 84 482S-14 474 -14 414Z"/><path class="st" d="' + stars + '"/><path class="moon" d="M180 268a13 13 0 1 0 13 17a11 11 0 0 1-13-17Z"/></g>' +
-      '<g class="t-olive' + on([18]) + '"><path d="' + tree(76, 408) + tree(146, 396) + '"/></g>' +
-      '<g class="t-golg' + on([19]) + '"><path class="h" d="M128 482Q182 378 236 482Z"/><path class="c" d="M182 394v-26M174 376h16M162 404v-18M156 392h12M202 404v-18M196 392h12"/></g>' +
-      '<g class="t-dawn' + on([20, 21]) + '"><path class="gl" d="M222 478a100 86 0 0 1 200 0Z"/><path class="ln" d="M282 462q8 5 16 0t16 0t16 0t16 0M298 476q8 5 16 0t16 0t16 0"/></g></svg>';
+    if (!PF_LAND) PF_LAND = pfPaint();
+    var far = Math.max(H.readCount() >= LAST ? LAST : pfCur(), 1), k;
+    for (k = 1; k <= LAST; k++) if (H.isRead(k) && k > far) far = k;
+    var y = [116, 218, 318, 420, 0][Math.min(4, far <= 16 ? Math.ceil(far / 4) - 1 : 4)];
+    return '<svg class="pf-land" viewBox="0 0 360 ' + PF_H + '" aria-hidden="true">' + PF_LAND +
+      (y ? '<linearGradient id="pfVeil" gradientUnits="userSpaceOnUse" x1="0" y1="' + (y - 16) + '" x2="0" y2="' + (y + 54) + '"><stop offset="0" style="stop-color:var(--ground);stop-opacity:0"/><stop offset="1" style="stop-color:var(--ground);stop-opacity:var(--l-veil)"/></linearGradient><path fill="url(#pfVeil)" d="M-30 ' + (y - 16) + 'H390V540H-30Z"/>' : '') +
+      // низ картины тает в фоне — без прямого края
+      '<linearGradient id="pfEnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ground);stop-opacity:0"/><stop offset=".85" style="stop-color:var(--ground);stop-opacity:1"/></linearGradient><path fill="url(#pfEnd)" d="M-30 486H390V532H-30Z"/></svg>';
   }
   // Квадрат вокруг лиц из листа маленьких обложек (кадры 240×320 — той же нарезки, что в work/make_ill_thumbs.py)
   function pfFace(n) {
@@ -2494,10 +2560,11 @@
       nodes += '<button class="pf-st' + (done ? ' done' : '') + (now ? ' now' : '') + (n === sel ? ' sel' : '') + '" data-pf="st" data-n="' + n + '" style="left:' + (s[0] / 3.6).toFixed(2) + '%;top:' + (s[1] * 100 / PF_H).toFixed(2) + '%;--i:' + (n - 1) + '" aria-pressed="' + (n === sel) + '" aria-label="Глава ' + n + ': ' + esc(chName(n)) + ', ' + pfState(n) + '">' +
         '<span class="pic" style="' + tintVars(n) + '">' + (pfFace(n) || '<i aria-hidden="true">' + n + '</i>') + '</span><span class="lb"><b>' + n + '</b> ' + s[2] + '</span></button>';
     }
-    var m = PF_ST[at - 1], left = m[0] > 280;
+    // путеводитель стоит на дороге рядом с текущей остановкой, а не поверх картины главы
+    var m = PF_ST[at - 1], row = at > 16 ? 4 : Math.ceil(at / 4) - 1, ahead = row % 2 && row < 4 ? -1 : 1, left = (m[0] > 280 ? -1 : m[0] < 60 ? 1 : ahead) < 0;
     return '<div class="pf-map" role="group" aria-label="Путь по Евангелию от Иоанна: ' + read + ' из ' + LAST + ' глав прочитано">' + pfLand() +
       '<svg class="pf-road" viewBox="0 0 360 ' + PF_H + '" aria-hidden="true"><path class="dirt" d="' + road + '"/><g class="lit">' + lit + '</g></svg>' + nodes +
-      '<img class="pf-mas' + (left ? ' flip' : '') + '" src="assets/guide/f2-wave.webp" alt="" aria-hidden="true" style="left:' + ((m[0] + (left ? -26 : 26)) / 3.6).toFixed(2) + '%;top:' + (m[1] * 100 / PF_H).toFixed(2) + '%"></div>';
+      '<img class="pf-mas' + (left ? ' flip' : '') + '" src="assets/guide/f2-wave.webp" alt="" aria-hidden="true" style="left:' + ((m[0] + (left ? -39 : 39)) / 3.6).toFixed(2) + '%;top:' + ((m[1] + 4) * 100 / PF_H).toFixed(2) + '%"></div>';
   }
   /* ---------- данные следов: считаются после первого кадра и живут до следующего изменения ---------- */
   var pfC = null, pfSeen = false;
@@ -2525,7 +2592,7 @@
     var wait = {};  // направление → первый ещё не открытый стих в прочитанных главах и сколько таких
     ((G() && gDiary() || {}).chapters || []).forEach(function (c) {
       if (!H.isRead(c.n)) return;
-      c.stops.forEach(function (s) { if (s.open) return; var d = PF_FOLD[s.dir] || s.dir, w = wait[d] || (wait[d] = { n: 0, v: s.verseId }); w.n++; });
+      c.stops.forEach(function (s) { if (s.open) return; var d = PF_FOLD[s.dir] || s.dir, w = wait[d] || (wait[d] = { n: 0, v: s.verseId, t: s.title }); w.n++; });
     });
     return (pfC = { thoughts: myThoughts(), finds: findsByDir(), wait: wait });
   }
@@ -2563,7 +2630,7 @@
       '<div class="pf-art" style="' + tintVars(n) + '">' + (b && b.image ? '<img src="' + b.image + '" alt="" data-inset="0,0.36" decoding="async">' : '') +
       '<span class="pf-tag">' + (done ? I('check', 13, 'currentColor', 3.2) + 'Прочитана' : here ? 'Вы здесь' : 'Впереди') + '</span>' +
       '<h2><b>' + n + '</b>' + hyName(chName(n)) + '</h2></div>' +
-      '<div class="pf-body"><p class="pf-when">' + esc(when) + (when === chMeta(n) ? '' : ' · ' + chMeta(n).replace(/ (стих|мин)/g, '\u00a0$1')) + '</p><div class="pf-tr">' + (lazy ? '' : pfTraces(n)) + '</div>' + go + '</div></article>';
+      '<div class="pf-body"><p class="pf-when">' + esc(when) + (when === chMeta(n) ? '' : ' · ' + chMeta(n).replace(/ (стих|мин)/g, '\u00a0$1').replace(/ · /g, '\u00a0·\u00a0')) + '</p><div class="pf-tr">' + (lazy ? '' : pfTraces(n)) + '</div>' + go + '</div></article>';
   }
   /* Ниже карты: ответы, люди, находки, библиотеки, форматы, настройки */
   function pfRest() {
@@ -2583,15 +2650,19 @@
         (met.length > show.length && H.on('bsa.dossier') ? '<li><button data-act="page" data-id="dossier"><i class="av more">+' + (met.length - show.length) + '</i><span>Все люди</span></button></li>' : '') + '</ul></section>';
     }
     if (f.total || G()) {
-      h += '<section class="pf-sec"><div class="pf-h"><h2>Находки</h2><span>' + (f.total ? f.total + ' ' + plural(f.total, 'факт', 'факта', 'фактов') : 'открываются по ходу чтения') + '</span></div><ul class="pf-dirs">' + PF_DIRS.map(function (d) {
-        var n = f.by[d[0]] || 0, w = D.wait[d[0]], inner = '<i>' + pfSign(d, 24) + '</i><b>' + d[1] + '</b><span>' + (w ? (n ? 'ещё ' : 'ждут ') + w.n + ' в тексте' : n ? 'открыто' : 'впереди') + '</span>' + (n ? '<em>' + n + '</em>' : '');
+      var locked = PF_DIRS.some(function (d) { return D.wait[d[0]]; });
+      h += '<section class="pf-sec"><div class="pf-h"><h2>Находки</h2><span>' + (f.total ? f.total + ' ' + plural(f.total, 'факт', 'факта', 'фактов') : 'открываются по ходу чтения') + '</span></div>' +
+        (locked ? '<p class="pf-lead">Часть фактов открывается сама, пока вы читаете. Остальные ждут значка на полях — нажмите на него у стиха.</p>' : '') + '<ul class="pf-dirs">' + PF_DIRS.map(function (d) {
+        var n = f.by[d[0]] || 0, w = D.wait[d[0]];
+        var sub = w ? (n ? 'ещё ' + w.n + ' · ' + ref(w.v) : '«' + esc(w.t) + '»<br>' + ref(w.v)) : n ? 'открыто' : 'впереди';
+        var inner = '<i>' + pfSign(d, 24) + '</i><b>' + d[1] + '</b><span>' + sub + '</span>' + (n ? '<em>' + n + '</em>' : '');
         return '<li class="pf-dir d-' + d[0] + (n ? ' has' : '') + '">' + (w ? '<button data-act="goverse" data-id="' + w.v + '" aria-label="' + d[1] + ': открыто ' + n + ', ещё ' + w.n + ' в прочитанных главах. Открыть ' + ref(w.v) + '">' + inner + '</button>' : '<div>' + inner + '</div>') + '</li>';
       }).join('') + '</ul>';
       if (G()) h += '<button class="pf-link" data-act="open" data-open="page:research" data-params="' + esc(JSON.stringify({ page: 'diary' })) + '">Открыть полевой дневник' + I('right', 17, 'currentColor', 2.2) + '</button>';
       h += '</section>';
     }
     var places = Object.keys(ENT.entities).filter(function (k) { return ENT.entities[k].type === 'place'; }).length, people = Object.keys(ENT.entities).filter(function (k) { return ENT.entities[k].type === 'person'; }).length;
-    var libs = [['map', 'Места', 'assets/thumbs/map.svg', places + ' на карте'], ['dossier', 'Персонажи', 'assets/chars/nicodemus.webp', people + ' в досье'],
+    var libs = [['map', 'Места', 'assets/thumbs/map.svg', places + ' на карте'], ['dossier', 'Персонажи', 'assets/chars/nicodemus.webp', people + ' ' + plural(people, 'лицо', 'лица', 'лиц')],
       ['illustrations', 'Картины', '', read ? read + ' в коллекции' : 'собираются с главами']].filter(function (l) { return H.on('bsa.' + l[0]); });
     var mine = Object.keys(IDN).filter(function (k) { return H.status(k).wanted; });
     h += '<div class="pf-side">';

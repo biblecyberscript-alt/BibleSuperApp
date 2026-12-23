@@ -579,7 +579,7 @@
 .onb:focus{outline:none}
 
 /* ---------- Профиль: путь по книге ---------- */
-.pf-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:22px 16px 0 20px;padding-top:max(22px,env(safe-area-inset-top))}
+.pf-head{position:relative;z-index:1;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:22px 16px 0 20px;padding-top:max(22px,env(safe-area-inset-top))}
 .pf-head h1{margin:0;font:600 26px/32px var(--display);letter-spacing:-.015em;color:var(--ink)}
 .pf-head p{margin:4px 0 0;font:400 13px/18px var(--f);color:var(--meta);text-wrap:balance}
 .pf-gear{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;color:var(--meta)}
@@ -587,55 +587,95 @@
 .pf-map{position:relative;width:100%;max-width:460px;margin:0 auto;aspect-ratio:360/474}
 .pf-map>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 /* местность: впереди — тенью, прочитанное — в цвете */
-.pf-land{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.pf-land g{color:var(--ink);opacity:.085}
-.pf-land g.lit{opacity:1}
-.pf-land .t-river path{stroke:currentColor;stroke-width:9}
-.pf-land .t-river.lit{color:#2F6F93}
-.pf-land .t-hill path{fill:currentColor}
-.pf-land .t-hill .sun{fill:currentColor}
-.pf-land .t-hill.lit{color:#5B5133}.pf-land .t-hill.lit .sun{fill:#E9C46A}
-.pf-land .t-lake .w{fill:currentColor}
-.pf-land .t-lake .ln{stroke:currentColor;stroke-width:1.6}
-.pf-land .t-lake .bt{fill:currentColor}
-.pf-land .t-lake.lit .w{fill:#17465E}.pf-land .t-lake.lit .ln{stroke:#5FA9C9}.pf-land .t-lake.lit .bt{fill:#E3C08A}
-.pf-land .t-wall path{fill:currentColor}
-.pf-land .t-wall .tm{fill:none;stroke:var(--ground);stroke-width:4}
-.pf-land .t-wall.lit{color:#3F382A}
-.pf-land .t-olive path{fill:currentColor}
-.pf-land .t-olive.lit{color:#35604A}
-.pf-land .t-night .sky{fill:currentColor;opacity:.55}
-.pf-land .t-night .st{stroke:currentColor;stroke-width:2.6}
-.pf-land .t-night .moon{fill:currentColor}
-.pf-land .t-night.lit{color:#8E9BE0}.pf-land .t-night.lit .sky{fill:#232A52;opacity:.9}
-.pf-land .t-golg .h{fill:currentColor}
-.pf-land .t-golg .c{stroke:currentColor;stroke-width:3}
-.pf-land .t-golg.lit .h{fill:#4A2E2C}.pf-land .t-golg.lit .c{stroke:#E5C9B4}
-.pf-land .t-dawn .gl{fill:currentColor}
-.pf-land .t-dawn .ln{stroke:currentColor;stroke-width:1.8}
-.pf-land .t-dawn.lit .gl{fill:#6E4238;opacity:.8}.pf-land .t-dawn.lit .ln{stroke:#F0B48C}
+.pf-land{--l-sun:#E9B862;--l-far:#2E4A45;--l-peak:#4A4A2F;--l-green:#1F3D2C;--l-water:#226083;--l-stone:#463B29;--l-night:#1D2552;--l-garden:#1E3B33;--l-dawn:#B0603F;--l-lamp:#F1C76A;--l-veil:.52;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.pf-land .rim{stroke:#F3E3B4;stroke-opacity:.17;stroke-width:1.2}
+.pf-land .sun{fill:#F2CB78}
+.pf-land .birds{stroke:#E8DCC0;stroke-opacity:.55;stroke-width:1.1}
+.pf-land .house{fill:#7A6A48}
+.pf-land .win{fill:#F1C76A}
+.pf-land .lit{fill:#FBDD8C}
+.pf-land .jar{fill:#A8987A}
+.pf-land .wall{fill:#76684A}
+.pf-land .stone{fill:#9A8D70}
+.pf-land .temple{fill:#8C7A55}
+.pf-land .gold{stroke:#EBCB7A;stroke-width:1.6}
+.pf-land .gap{stroke:#2C2A20;stroke-width:3}
+.pf-land .cols{stroke:#A39270;stroke-width:3}
+.pf-land .pole{stroke:#9C8A66;stroke-width:1.8}
+.pf-land .shine{stroke:#86C6DD;stroke-opacity:.6;stroke-width:1.3}
+.pf-land .water{fill:#2F7DA0}
+.pf-land .brook{stroke:#2C6E8E;stroke-width:4}
+.pf-land .reed{stroke:#7F9A5E;stroke-width:1.4}
+.pf-land .boat{fill:#C99B62}
+.pf-land .sail{fill:#E9DDC2}
+.pf-land .leaf{fill:#4E7B4C}
+.pf-land .leafhi{stroke:#8DB56F;stroke-width:1.2}
+.pf-land .trunk{stroke:#7C6446;stroke-width:2}
+.pf-land .trunk.w{stroke-width:3}
+.pf-land .glint{stroke:#FBE3A0;stroke-width:2.6}
+.pf-land .stars{stroke:#D5DBFF;stroke-width:2}
+.pf-land .moon{fill:#E7E4C8}
+.pf-land .vine{stroke:#6C8F4A;stroke-width:1.8}
+.pf-land .grape{stroke:#9B86CF;stroke-width:4.2}
+.pf-land .golg{fill:#4C302F}
+.pf-land .cross{stroke:#EAD3BE;stroke-width:2.4}
+.pf-land .rays{stroke:#F6C993;stroke-opacity:.7;stroke-width:1.4}
+.pf-land .coal{stroke:#8A5A3C;stroke-width:2.2}
+.pf-land .flame{fill:#F59A4A}
+.app[data-theme=light] .pf-land{--l-sun:#F5C65C;--l-far:#BFD6CC;--l-peak:#D6CB9C;--l-green:#C3DBAF;--l-water:#8FC6E0;--l-stone:#E4D2AC;--l-night:#BCC4EC;--l-garden:#BFD9BE;--l-dawn:#F6B08A;--l-lamp:#FFC94F;--l-veil:.34}
+.app[data-theme=light] .pf-land .rim{stroke:#fff;stroke-opacity:.8}
+.app[data-theme=light] .pf-land .sun{fill:#F3BE45}
+.app[data-theme=light] .pf-land .birds{stroke:#6D7E86}
+.app[data-theme=light] .pf-land .house{fill:#C3A97A}
+.app[data-theme=light] .pf-land .win{fill:#6E5A38}
+.app[data-theme=light] .pf-land .lit{fill:#F2B530}
+.app[data-theme=light] .pf-land .jar{fill:#A58F6C}
+.app[data-theme=light] .pf-land .wall{fill:#C2AB7E}
+.app[data-theme=light] .pf-land .stone{fill:#A08B66}
+.app[data-theme=light] .pf-land .temple{fill:#C9AF78}
+.app[data-theme=light] .pf-land .gold{stroke:#A67C1E}
+.app[data-theme=light] .pf-land .gap{stroke:#F1E6CC}
+.app[data-theme=light] .pf-land .cols{stroke:#AD9466}
+.app[data-theme=light] .pf-land .pole{stroke:#8E744C}
+.app[data-theme=light] .pf-land .shine{stroke:#fff;stroke-opacity:.95}
+.app[data-theme=light] .pf-land .water{fill:#7BB9D8}
+.app[data-theme=light] .pf-land .brook{stroke:#8FC6E0}
+.app[data-theme=light] .pf-land .reed{stroke:#6F8F4C}
+.app[data-theme=light] .pf-land .boat{fill:#A0713E}
+.app[data-theme=light] .pf-land .sail{fill:#fff}
+.app[data-theme=light] .pf-land .leaf{fill:#83AF6C}
+.app[data-theme=light] .pf-land .leafhi{stroke:#5F8E4C}
+.app[data-theme=light] .pf-land .trunk{stroke:#8A6A45}
+.app[data-theme=light] .pf-land .glint{stroke:#E5A620}
+.app[data-theme=light] .pf-land .stars{stroke:#6A74B8}
+.app[data-theme=light] .pf-land .moon{fill:#fff}
+.app[data-theme=light] .pf-land .vine{stroke:#5F8A3E}
+.app[data-theme=light] .pf-land .grape{stroke:#7F68B8}
+.app[data-theme=light] .pf-land .golg{fill:#D2AE9C}
+.app[data-theme=light] .pf-land .cross{stroke:#6E4438}
+.app[data-theme=light] .pf-land .rays{stroke:#D98A4E}
 .pf-road{fill:none;stroke-linecap:round}
-.pf-road .dirt{stroke:var(--ink);stroke-opacity:.26;stroke-width:3;stroke-dasharray:1 8}
+.pf-road .dirt{stroke:var(--ink);stroke-opacity:.45;stroke-width:3;stroke-dasharray:1 8}
 .pf-road .lit path{stroke:var(--lime);stroke-width:4.5}
 .pf-st{position:absolute;width:13.9%;aspect-ratio:1;margin:-6.95% 0 0 -6.95%;padding:0;border-radius:999px;color:var(--ink);z-index:1}
 .pf-st .pic{position:absolute;inset:0;border-radius:999px;overflow:hidden;background:var(--surface-2);box-shadow:0 0 0 2px var(--ground);transition:transform .2s var(--ease)}
-.pf-st .pic>:is(svg,img){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1);opacity:.32;pointer-events:none}
+.pf-st .pic>:is(svg,img){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.5) brightness(.72);pointer-events:none}
 .pf-st .pic>i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:600 15px/1 var(--display);font-style:normal;color:var(--meta)}
 .pf-st:is(.done,.now) .pic>i{color:var(--ink)}
 .pf-st.done .pic>:is(svg,img),.pf-st.now .pic>:is(svg,img),.pf-st.sel .pic>:is(svg,img){filter:none;opacity:1}
-.pf-st.sel:not(.done,.now) .pic>:is(svg,img){opacity:.75}
+.pf-st.sel:not(.done,.now) .pic>:is(svg,img){filter:saturate(.85)}
+.pf-st:not(.done,.now,.sel) .pic{box-shadow:0 0 0 2px var(--ground),0 0 0 3px color-mix(in srgb,var(--ink) 30%,transparent)}
 .pf-st.done .pic{box-shadow:0 0 0 2px var(--ground),0 0 0 3.5px var(--lime)}
 .pf-st.now .pic{box-shadow:0 0 0 2px var(--ground),0 0 0 5px var(--lime)}
 .pf-st.sel .pic{transform:scale(1.16);box-shadow:0 0 0 2px var(--ground),0 0 0 4px var(--ink)}
 .pf-st.now.sel .pic{box-shadow:0 0 0 2px var(--ground),0 0 0 5px var(--lime)}
 .pf-st:active .pic{transform:scale(.94)}
 .pf-st:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
-.pf-st .lb{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;font:400 11px/13px var(--f);color:var(--meta);text-shadow:0 0 3px var(--ground),0 0 3px var(--ground),0 0 6px var(--ground);pointer-events:none}
+.pf-st .lb{position:absolute;left:50%;top:calc(100% + 5px);transform:translateX(-50%);white-space:nowrap;padding:1px 6px;border-radius:999px;background:color-mix(in srgb,var(--ground) 82%,transparent);font:400 11px/14px var(--f);color:var(--meta);pointer-events:none}
 .pf-st .lb b{font-weight:700;font-variant-numeric:tabular-nums}
 .pf-st:is(.done,.now,.sel) .lb{color:var(--ink)}
-.pf-mas{position:absolute;height:13%;width:auto;margin:0;transform:translate(-50%,-78%);pointer-events:none;z-index:2;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
-.pf-mas.flip{transform:translate(-50%,-78%) scaleX(-1)}
-/* карточка остановки */
+.pf-mas{position:absolute;height:8%;width:auto;margin:0;transform:translate(-50%,-100%);pointer-events:none;z-index:2;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+.pf-mas.flip{transform:translate(-50%,-100%) scaleX(-1)}
 .pf-cardbox{margin-top:14px}
 .pf-card{width:100%;max-width:460px;margin:0 auto;border-radius:24px;overflow:hidden;background:var(--surface)}
 .pf-art{position:relative;height:164px;overflow:hidden;background:var(--tint)}
@@ -673,7 +713,7 @@
 .pf-h span{font:400 13px/18px var(--f);color:var(--meta)}
 .pf-h button{min-height:44px;margin:-12px 0;padding:0 4px;font:500 13px/18px var(--f);color:var(--meta)}
 .pf-lead{margin:0 4px 14px;font:400 14px/21px var(--f);color:var(--meta)}
-.pf-sec .hm-q{margin:0}
+.pf-sec .hm-q{margin:0;width:100%}
 .pf-th{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:18px}
 .pf-th button{display:flex;flex-direction:column;gap:4px;width:100%;padding:0 0 0 16px;border-left:3px solid var(--lime);text-align:left}
 .pf-th b{font:700 18px/25px var(--f);color:var(--ink);text-wrap:pretty}
@@ -691,7 +731,7 @@
 .pf-dir i{display:flex;align-items:center;justify-content:center;width:68px;height:68px;margin-bottom:8px;border-radius:999px;border:1.5px dashed color-mix(in srgb,var(--tone) 55%,transparent);color:var(--tone)}
 .pf-dir.has i{border-style:solid;border-color:transparent;background:color-mix(in srgb,var(--tone) 24%,var(--surface))}
 .pf-dir b{font:700 14px/18px var(--f);color:var(--ink)}
-.pf-dir span{font:400 11px/15px var(--f);color:var(--meta)}
+.pf-dir span{font:400 11px/15px var(--f);color:var(--meta);text-wrap:balance}
 .pf-dir em{position:absolute;left:calc(50% + 16px);top:-2px;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:var(--tone);color:#0D171B;font:700 12px/24px var(--f);font-style:normal;font-variant-numeric:tabular-nums}
 :is(.pf-dir,.pf-got span).d-power{--tone:#A596E0}:is(.pf-dir,.pf-got span).d-life{--tone:#D08A6E}:is(.pf-dir,.pf-got span).d-faith{--tone:#D9AE5E}:is(.pf-dir,.pf-got span).d-nature{--tone:#7DBB93}:is(.pf-dir,.pf-got span).d-word{--tone:#7FB4D9}:is(.pf-dir,.pf-got span).d-people{--tone:#D98AA0}
 .pf-link{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;margin-top:18px;border-radius:999px;background:var(--surface);font:700 14px/20px var(--f);color:var(--ink)}
@@ -702,10 +742,10 @@
 .pf-lib.l-dossier img{object-position:50% 20%}
 .pf-libs b{font:700 14px/18px var(--f);color:var(--ink)}
 .pf-libs button>span:not(.pf-lib){font:400 12px/16px var(--f);color:var(--meta)}
-.pf-fmts{display:flex;flex-wrap:wrap;gap:12px 8px}
-.pf-fmts button{display:flex;flex-direction:column;align-items:center;gap:6px;width:64px;padding:0}
+.pf-fmts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 4px}
+.pf-fmts button{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:0}
 .pf-fmts .ws-cv{width:56px;height:56px;border-radius:14px}
-.pf-fmts button>span:not(.ws-cv){max-width:100%;font:500 11px/14px var(--f);color:var(--ink);text-align:center;hyphens:manual}
+.pf-fmts button>span:not(.ws-cv){font:500 11px/14px var(--f);letter-spacing:-.015em;color:var(--ink);text-align:center;white-space:nowrap}
 .ws-h button{min-height:44px;margin:-10px 0;font:500 13px/18px var(--f);color:var(--meta)}
 .pf-set button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;padding:0 4px;font:500 15px/20px var(--f);color:var(--ink);text-align:left}
 .pf-set button+button{border-top:1px solid var(--line)}
@@ -726,15 +766,8 @@
 .app[data-theme=light] .pf-st:is(.done,.now) .pic{box-shadow:0 0 0 2px var(--ground),0 0 0 4px #7FA81B}
 .app[data-theme=light] .pf-st.sel:not(.now) .pic{box-shadow:0 0 0 2px var(--ground),0 0 0 4px var(--ink)}
 .app[data-theme=light] .pf-mas{filter:drop-shadow(0 3px 5px rgba(20,33,38,.25))}
-.app[data-theme=light] .pf-land g{opacity:.11}.app[data-theme=light] .pf-land g.lit{opacity:1}
-.app[data-theme=light] .pf-land .t-river.lit{color:#A9D3E8}
-.app[data-theme=light] .pf-land .t-hill.lit{color:#E3D6AE}.app[data-theme=light] .pf-land .t-hill.lit .sun{fill:#E9B93F}
-.app[data-theme=light] .pf-land .t-lake.lit .w{fill:#BFE0EE}.app[data-theme=light] .pf-land .t-lake.lit .bt{fill:#8A6830}
-.app[data-theme=light] .pf-land .t-wall.lit{color:#E6D9BC}
-.app[data-theme=light] .pf-land .t-olive.lit{color:#9CBB8E}
-.app[data-theme=light] .pf-land .t-night.lit{color:#5A66B0}.app[data-theme=light] .pf-land .t-night.lit .sky{fill:#D3D8F2}
-.app[data-theme=light] .pf-land .t-golg.lit .h{fill:#E5CFC4}.app[data-theme=light] .pf-land .t-golg.lit .c{stroke:#7C3742}
-.app[data-theme=light] .pf-land .t-dawn.lit .gl{fill:#FADDC8}.app[data-theme=light] .pf-land .t-dawn.lit .ln{stroke:#C9704A}
+.app[data-theme=light] .pf-st:not(.done,.now,.sel) .pic>:is(svg,img){filter:saturate(.6);opacity:.82}
+.app[data-theme=light] .pf-road .dirt{stroke-opacity:.6}
 .app[data-theme=light] .pf-art h2{color:#F6F8F7}
 .app[data-theme=light] :is(.pf-dir,.pf-got span) {filter:none}
 .app[data-theme=light] .pf-got svg,.app[data-theme=light] .pf-dir i{color:color-mix(in srgb,var(--tone) 55%,#142126)}
