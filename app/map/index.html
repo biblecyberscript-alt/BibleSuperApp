@@ -1972,11 +1972,11 @@ function renderCard() {
   else if (sel.type === 'place' && it.cell >= 0 && fine.region[it.cell]) { const r = regById[fine.region[it.cell]], u = r && unitOf[r.id]; if (r) card.append(el('div', 'bm-h', 'Где'), crumbs([...(u ? [['unit', u.key, u.short || u.name]] : []), ['region', r.key, r.short || r.name]])); }
 }
 const DESK = matchMedia('(min-width: 900px) and (pointer: fine)'); let isDesk = false;   // на ПК описание — панель справа, её состояние не зависит от выбора
-const visW = () => W - (isDesk && sheetOpen ? sheet.offsetWidth + 16 : 0);
+const visW = () => W - (isDesk && sheetOpen ? sheet.offsetWidth + 16 : appCover);
 // на телефоне выбранное место встаёт в середину свободной части — между кнопками сверху и карточкой снизу
-let dockTop = 0;
+let dockTop = 0, appCover = 0;   // appCover — ширина бокового листа приложения (планшет)
 const pickShift = () => isDesk || PREVIEW || FLAT || sheetOpen || sel.type !== 'place' || sel.items.length !== 1 || dockTop < Hh * 0.45 ? 0 : clamp(1 - ((root.dataset.inapp ? 96 : 24) + dockTop) / Hh, 0, 0.4);
-function applyShift() { shiftGoal[0] = isDesk && sheetOpen ? -(sheet.offsetWidth + 16) / W : 0; shiftGoal[1] = (!isDesk && sheetOpen ? sheet.offsetHeight / Hh * 0.7 : pickShift()) + (PREVIEW && !FLAT ? 0.32 : 0); if (FLAT) shiftGoal[0] = 0.15; }   // кадр сдвигается, чтобы выбранное не ушло под лист или панель
+function applyShift() { shiftGoal[0] = isDesk && sheetOpen ? -(sheet.offsetWidth + 16) / W : appCover ? -appCover / W : 0; shiftGoal[1] = (!isDesk && sheetOpen ? sheet.offsetHeight / Hh * 0.7 : pickShift()) + (PREVIEW && !FLAT ? 0.32 : 0); if (FLAT) shiftGoal[0] = 0.15; }   // кадр сдвигается, чтобы выбранное не ушло под лист или панель
 function setSheet(open, src = false) {
   sheetOpen = open; sheetSrc = open && src; if (open) renderCard();
   sheet.classList.toggle('open', open); sheet.inert = !open; $('bm-info').setAttribute('aria-expanded', String(open));
@@ -1997,6 +1997,7 @@ function measureUi() {   // зона капсулы/карточки в коор
   if (r.height) root.style.setProperty('--dock-h', Math.round(r.height) + 'px');   // меню «⋯» встаёт над капсулой любой высоты
   uiRects = r.width && r.height ? [[r.left - o.left - 4, r.top - o.top - 6, r.right - o.left + 4, r.bottom - o.top + 4]] : [];
   dockTop = r.height ? r.top - o.top : 0; applyShift(); invalidate();
+  if (appCover) uiRects.push([o.width - appCover - 4, 0, o.width, o.height]);
   if (root.dataset.inapp) uiRects.push([0, 40, 76, 108], [o.width - 188, 40, o.width, 108]);   // кнопки приложения сверху: «назад» и «Дороги главы»
   for (const q of ['.bm-zoom', '#bm-north', '.bm-sheet.open', '.bm-head']) {   // остальное, что лежит поверх карты: под ним имён не ставим
     const e = root.querySelector(q), b = e && !e.hidden && getComputedStyle(e).opacity > 0.5 && e.getBoundingClientRect(); if (b && b.width && b.height) uiRects.push([b.left - o.left - 2, b.top - o.top - 2, b.right - o.left + 2, b.bottom - o.top + 2]); }
@@ -2652,7 +2653,7 @@ if (root.dataset.inapp && window.parent !== window) {
     if (m.pal) setPalette(m.pal);
     if (m.lines) setLines(m.lines);
     if (m.why) { const l = byKey[m.why.key]; if (l && !l.why && m.why.text) { l.why = m.why.text; showWhy(); if (sel.key) updatePill(); invalidate(); } }   // выбрано место не из главы: строку о нём присылает приложение
-    if (typeof m.sheet === 'boolean') { root.dataset.appsheet = m.sheet ? '1' : '0'; measureUi(); invalidate(); }   // у приложения открыт боковой лист — своя карточка карты не дублирует его
+    if (typeof m.sheet === 'boolean') { root.dataset.appsheet = m.sheet ? '1' : '0'; appCover = +m.cover || 0; measureUi(); invalidate(); }   // у приложения открыт боковой лист — своя карточка карты не дублирует его
     if (m.reveal && !revealed) setTimeout(() => { revealed = true; invalidate(); }, 220);
     if (typeof m.active === 'boolean') { asleep = !m.active; if (!asleep) invalidate(); }
     if (m.show) { setSheet(false); if (m.show.over) overture(m.show.over); else if (m.show.none) { select(null); clearRoutes(); setLevel(2); } else { setChapter(0, []); show(m.show); } invalidate(); }

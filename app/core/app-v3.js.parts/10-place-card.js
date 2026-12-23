@@ -35,7 +35,7 @@
     (c.ids || []).forEach(function (i) { if (C.regions[i]) own[i] = 1; });
     if (area) Object.keys(own).forEach(function (i) { C.regions[i].forEach(function (r) { for (var j = 0; j < r.length; j += 2) { box[0] = Math.min(box[0], r[j]); box[1] = Math.max(box[1], r[j]); box[2] = Math.min(box[2], r[j + 1]); box[3] = Math.max(box[3], r[j + 1]); } }); });
     if (box[0] > box[1]) box = [c.x, c.x, -c.y, -c.y];
-    var k = area ? Math.min(2.2, 180 / Math.max(box[1] - box[0], box[3] - box[2], 1)) : 3.4, tx = 196 - (box[0] + box[1]) / 2 * k, ty = 128 - (box[2] + box[3]) / 2 * k, n = ++mapSvgN;
+    var k = area ? Math.min(2.2, 180 / Math.max(box[1] - box[0], box[3] - box[2], 1)) : 3, tx = 196 - (box[0] + box[1]) / 2 * k, ty = 128 - (box[2] + box[3]) / 2 * k, n = ++mapSvgN;
     function d(rings) { return rings.map(function (r) { var o = ''; for (var j = 0; j < r.length; j += 2) o += (j ? 'L' : 'M') + (r[j] * k + tx).toFixed(1) + ' ' + (r[j + 1] * k + ty).toFixed(1); return o + 'Z'; }).join(''); }
     var out = '<svg viewBox="0 0 300 240" aria-hidden="true"><defs><radialGradient id="msg' + n + '" gradientUnits="userSpaceOnUse" cx="190" cy="128" r="165"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="msm' + n + '" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="240"><rect width="300" height="240" fill="url(#msg' + n + ')"/></mask></defs><g mask="url(#msm' + n + ')" stroke-linejoin="round">' +
       '<path d="' + d(C.coast) + '" fill="rgba(10,18,22,.34)" fill-rule="evenodd" stroke="rgba(214,232,236,.55)" stroke-width="1.2"/>';
@@ -49,7 +49,7 @@
   // Подписи на схеме: вода, соседние города и области — только то, что помещается справа от имени и не налезает друг на друга
   function mapNames(c, area, k, tx, ty) {
     var taken = [], out = '', x0 = 150, x1 = 294, y0 = 40, y1 = 222;
-    if (!area) taken.push([c.x * k + tx - 20, -c.y * k + ty - 20, c.x * k + tx + 20, -c.y * k + ty + 20]);
+    if (!area) taken.push([c.x * k + tx - 9, -c.y * k + ty - 9, c.x * k + tx + 9, -c.y * k + ty + 9]);
     function put(text, px, py, size, fill, italic, dot) {
       var w = text.length * size * 0.56, h = size + 2;
       var spots = dot ? [[px + 6, py - h / 2], [px - 6 - w, py - h / 2], [px - w / 2, py - h - 5], [px - w / 2, py + 5]] : [[px - w / 2, py - h / 2]];
@@ -231,8 +231,10 @@
   function mapSheetWatch() {
     var fr = mapFrame(); if (!fr || !fr.contentWindow) return;
     function tell() {
-      var on = !!app.querySelector(':scope > .layer .sheet:not(.out)');
-      fr.contentWindow.postMessage({ bsaMapApp: { sheet: on } }, '*');
+      var sh = app.querySelector(':scope > .layer .sheet:not(.out)'), on = !!sh;
+      // на широком экране лист стоит сбоку: карта отодвигает выбранное в свободную часть
+      var cover = sh && sh.offsetWidth < app.offsetWidth * 0.8 ? sh.offsetWidth : 0;
+      fr.contentWindow.postMessage({ bsaMapApp: { sheet: on, cover: cover } }, '*');
       if (!on && mapSheetSeen) { mapSheetSeen.disconnect(); mapSheetSeen = null; }
     }
     if (!mapSheetSeen) { mapSheetSeen = new MutationObserver(tell); mapSheetSeen.observe(app, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] }); }
