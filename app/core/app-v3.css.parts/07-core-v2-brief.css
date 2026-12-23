@@ -165,7 +165,6 @@
 .sref{display:inline-block;padding:9px 2px;margin:-9px -2px;line-height:inherit;vertical-align:baseline}
 .sref::after,.v sup::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:32px;transform:translateY(-50%)}
 .app[data-theme=light] :is(.seg,.radio) button.on,.app[data-theme=light] .chgrid button.read{color:var(--ground)}
-.qwin .sref,.gcl .sref,.gmc.glass .sref{text-decoration-color:#5F7F08}
 .bl-t{margin:0 16px 12px;border-radius:20px;background:var(--surface);overflow:hidden}
 .bl-h{display:flex;align-items:center;gap:10px;width:100%;min-height:60px;padding:0 18px;color:var(--ink);text-align:left}
 .bl-h b{flex:1;font:900 20px var(--f)}.bl-h .n{font:500 12px var(--f);color:var(--muted)}
@@ -188,7 +187,6 @@
 .e.place{text-decoration-color:color-mix(in srgb,var(--m-place) 55%,transparent)}
 .e.group{text-decoration-color:color-mix(in srgb,var(--m-group) 60%,transparent)}
 .e.on{background:rgba(227,183,107,.12)}.e.place.on{background:rgba(95,194,201,.12)}
-mark.ask.g{background:color-mix(in srgb,var(--lime) 16%,transparent)}
 
 /* Шторки «Слои» и «Игры» */
 .lrows{display:flex;flex-direction:column;gap:6px}
@@ -354,17 +352,11 @@ mark.ask.g{background:color-mix(in srgb,var(--lime) 16%,transparent)}
 .plplain h2{margin:0;font:900 28px/1.05 var(--f);text-transform:uppercase}
 .plplain .role{font:500 14px var(--f);color:var(--meta)}
 .plplain .plpath{margin:0}
-.gpq.off{display:none}
 .bmchip{position:absolute;left:50%;transform:translateX(-50%);bottom:92px;z-index:37;height:44px;padding:0 18px 0 12px;border-radius:999px;display:flex;align-items:center;gap:6px;background:var(--surface-2);color:var(--ink);border:1px solid var(--lime);box-shadow:0 10px 26px rgba(0,0,0,.4);font:700 14px var(--f);white-space:nowrap;animation:gin .3s var(--ease)}
 .screen:has(.gpq:not(.off)) .bmchip{bottom:158px}
 .screen:has(#bmchip) .mtchip{bottom:148px}.screen:has(.gpq:not(.off)) .mtchip{bottom:158px}.screen:has(.gpq:not(.off)):has(#bmchip) .mtchip{bottom:214px}
 /* ux8: спокойный экран чтения */
-.gcx{position:absolute;top:2px;right:2px;width:44px;height:44px;border-radius:999px;font:400 28px/44px var(--f);color:var(--g-cloud-ink);text-align:center;padding:0;z-index:2}
-.gcl .gq,.gcl .gft{padding-right:40px}
-.gchip.cov{opacity:0;pointer-events:none}
-.screen.ending>:is(.gchip,.gbub){opacity:0;pointer-events:none;visibility:hidden;transition:opacity .2s,visibility .2s}
-.gbub.wait{display:none}
-@media (prefers-reduced-motion:reduce){.gbub,.gchip{transition:none}}
+.screen.ending>.gchip{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .2s,visibility .2s}
 .toast.shint{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 96px)}
 
 /* Подсказки поиска: «Недавние» и «Попробуйте» — чипы */
@@ -444,9 +436,7 @@ mark.ask.g{background:color-mix(in srgb,var(--lime) 16%,transparent)}
 .v .gm{position:absolute;right:-6px;top:-11px;width:44px;height:44px;margin:0;display:flex;align-items:center;justify-content:center;color:var(--meta)}
 .v .gm.route{color:var(--m-place);opacity:.75}
 .v .gm.done{color:var(--accent)}
-.v .gm.g.on{color:var(--ground)}
 .gm.new::after{content:"";position:absolute;top:9px;right:9px;width:6px;height:6px;border-radius:3px;background:var(--lime)}
-.gm.open .dot{width:30px;height:30px;border-radius:999px;background:var(--ink);color:var(--ground);display:flex;align-items:center;justify-content:center}
 .kvl{display:block;width:100%}
 .e.again{text-decoration:none}
 /* Подзаголовки редакции: не Писание — мельче, приглушённее, с короткой чертой цвета главы */

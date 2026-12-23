@@ -79,14 +79,7 @@
       case 'alltags': var b = personBlock(id) || {}, box = document.getElementById('alltags'); if (box) box.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px"><b style="font:700 15px var(--f)">Все теги <span class="meta">' + b.tags.length + '</span></b><button class="meta" data-act="tagsclose">Свернуть</button></div><div class="tags">' + b.tags.map(function (x) { return '<span class="tag" style="background:var(--surface-2)">' + esc(x) + '</span>'; }).join('') + '</div>'; break;
       case 'tagsclose': var bx = document.getElementById('alltags'); if (bx) bx.innerHTML = ''; break;
       case 'route': closeAsk(true); openRoute(id); break;
-      case 'ask': if (ask && ask.fid === id) closeAsk(true); else openAsk(id, t.dataset.v); break;
-      case 'askgo': if (ask) { var s0 = H.sparks(); if (!ask.was) BSA.discoveries.report({ formatId: 'bsa.research', kind: 'fact', id: ask.fid }); ask.gained = H.sparks() - s0; ask.stage = 'a'; drawAsk(); } break;
-      case 'askclose': closeAsk(true); break;
-      case 'askdone': askDone(); break;
-      case 'srctoggle': if (ask) { ask.stage = ask.stage === 's' ? 'a' : 's'; drawAsk(); } break;
-      case 'src': if (ask) { ask.stage = 'x'; ask.src = +id; drawAsk(); } break;
-      case 'srcback': if (ask) { ask.stage = 's'; drawAsk(); } break;
-      case 'srcgo': askDone(); goRead(chOf(id), id, 1); break;
+      case 'ask': openAsk(id, t.dataset.v); break;
       case 'sclose': closeSheet(); break;
       case 'goverse': remQ(); closeSheet(true); goRead(chOf(id), id, 1); break;
       case 'mplace': openPlace(mapId(id)); break;   // объект карты из списка «Внутри области»
@@ -211,7 +204,7 @@
       el.scrollLeft += d; e.preventDefault();
     }, { passive: false });
   })();
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (viewer) closeViewer(); else if (ask) closeAsk(true); else closeSheet(); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (viewer) closeViewer(); else if (gOpenNow && !sheetOn) gCloseCloud(false, true); else closeSheet(); } });
 
   // Первый запуск: все официальные форматы, кроме игры, включены
   try { if (!localStorage.getItem(UI_KEY)) { BSA.demo.enableAll(); } } catch (e) {}

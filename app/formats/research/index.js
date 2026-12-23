@@ -34,6 +34,38 @@
     {id: 'image:vine', n: 5, title: 'Лоза', verseId: 'JHN.15.5', form: 'vine',
       text: {text: 'Лозу обрезали, а сухие ветки шли в огонь (15:6). Над входом в святилище храма висели золотые лозы с гроздьями в рост человека (Флавий, «Иудейская война» 5.5.4).', refs: ['JHN.15.5', 'JHN.15.6']},
       question: 'Что ты сейчас бережно растишь?'}];
+  // Где каждый образ встречается в тексте — собирается в «линию» по мере чтения.
+  const IMAGE_PLACES = {
+    'image:water': ['1.26', '2.7', '3.5', '3.23', '4.7', '4.10', '4.14', '5.7', '7.37', '7.38', '9.7', '13.5', '19.28', '19.34'],
+    'image:bread': ['6.9', '6.11', '6.33', '6.35', '6.48', '6.51', '13.18', '13.26', '21.9', '21.13'],
+    'image:light': ['1.4', '1.5', '1.9', '3.19', '5.35', '8.12', '9.5', '11.9', '12.35', '12.36', '12.46'],
+    'image:shepherd': ['10.2', '10.7', '10.9', '10.11', '10.14', '10.16', '21.15', '21.16', '21.17'],
+    'image:vine': ['15.1', '15.2', '15.4', '15.5', '15.6', '15.8', '15.16']};
+  // «Вопрос на вечер»: один открытый вопрос главы, без верного ответа.
+  const EVENING = {
+    1: 'Филипп говорит: «пойди и посмотри». О чём тебе хочется узнать не с чужих слов, а увидев?',
+    2: 'Вино кончилось посреди праздника. Кого ты зовёшь, когда что-то идёт не так?',
+    3: 'Никодим пришёл ночью. Какой вопрос ты задаёшь только в тишине?',
+    4: 'Разговор начался с просьбы напиться. Какая случайная беседа тебе запомнилась?',
+    5: '«Хочешь ли быть здоров?» — простой вопрос после долгих лет. Какой простой вопрос трудно услышать?',
+    6: 'У мальчика нашлось пять хлебов и две рыбки. Что есть у тебя, хоть и кажется малым?',
+    7: 'О Нём спорят всей толпой. Как ты решаешь, кому верить, когда мнения расходятся?',
+    8: 'Обвинители уходят один за другим. Что помогает человеку отступить в споре?',
+    9: '«Одно знаю, что я был слеп, а теперь вижу». Что ты знаешь по себе, хотя не можешь объяснить?',
+    10: 'Овцы идут за знакомым голосом. Чей голос ты узнаёшь сразу?',
+    11: 'К сёстрам приходят утешать. Что помогает тебе в тяжёлые дни — слова или чьё-то присутствие?',
+    12: 'Мария не пожалела дорогого миро. Кому тебе не жаль отдать что-то дорогое?',
+    13: 'Пётр сначала не даёт умыть себе ноги. Что труднее: помочь или принять помощь?',
+    14: 'Разговор перед разлукой начинается словами «Да не смущается сердце ваше». Что хочется услышать перед расставанием?',
+    15: 'Лозу подрезают ради плодов. От чего тебе стоило отказаться, чтобы что-то выросло?',
+    16: 'Ученикам обещана радость после печали. Какая трудность потом обернулась для тебя иначе?',
+    17: 'В этой главе просят за друзей. Кому ты желаешь добра, не говоря об этом вслух?',
+    18: 'Пётр у огня говорит, что не из учеников. Когда людям труднее всего признаться, с кем они дружат?',
+    19: 'У креста остаются немногие. Кого из людей этой главы тебе легче всего понять?',
+    20: 'Фома хочет увидеть сам. Что тебе нужно, чтобы поверить чужому рассказу?',
+    21: 'После долгой ночи — завтрак на берегу. С кем тебе хочется спокойно позавтракать и поговорить?'};
+  // Интерес из знакомства → направления, которые подсвечиваются и идут первыми.
+  const LIKE_DIRS = {story: ['life', 'power', 'nature'], who: ['people', 'power'], life: ['faith', 'word']};
   const QUESTIONS_V = 2; // версия вариантов ответа: старые a/b без неё не показываем — тексты вариантов изменились
   const COMING = [
     {id: 'plan:love', title: 'Любовь', line: 'Как слово «любовь» звучит в Писании — от Бытия до посланий.'},
@@ -884,7 +916,7 @@
 
   const ENTRY = [
     {key: 'like', multi: true, question: 'Что тебе интересно?', subtitle: 'Можно выбрать несколько — подберу вопросы по пути',
-      cards: [{id: 'story', label: 'История и быт эпохи'}, {id: 'who', label: 'Люди и их поступки'}, {id: 'life', label: 'Вопросы, над которыми можно подумать'}],
+      cards: [{id: 'story', label: 'История и быт эпохи', dirs: LIKE_DIRS.story}, {id: 'who', label: 'Люди и их поступки', dirs: LIKE_DIRS.who}, {id: 'life', label: 'Вопросы, над которыми можно подумать', dirs: LIKE_DIRS.life}],
       reply: {who: 'Буду обращать внимание, кто что делает и как люди отвечают друг другу.', life: 'Буду предлагать вопросы, на которые нет «правильного» ответа.', story: 'Буду рассказывать, как жили люди того времени.'}}];
   // Финал: не выбор веры, а взгляд назад на прочитанное.
   const FINALE = {title: 'Оглянуться на книгу',
@@ -1009,7 +1041,7 @@
     const mark = {kind: 'fact', id: f.factId, title: f.title, phrase: f.phrase, body: f.body, sources: f.sources,
       event: ev ? {id: ev.id, title: ev.title} : null, open: opened().includes(f.factId), command: 'openFact', draft: DRAFT,
       // Совместимость со старой читалкой (вопрос → ответ); уберётся после переноса UI.
-      question: f.title, mascot: 'owl', answer: {title: f.title, body: f.body, sources: f.sources, ref: f.verseId, contentKind: 'reference'}};
+      question: f.title, mascot: 'scientist', answer: {title: f.title, body: f.body, sources: f.sources, ref: f.verseId, contentKind: 'reference'}};
     if (at !== f.verseId) mark.origin = {verseId: f.verseId, phrase: f.phrase};
     return mark;
   }
@@ -1092,6 +1124,67 @@
       image: t ? {id: t.id, n: t.n, form: t.form, title: t.title, verse: {id: t.verseId, text: verseText(t.verseId)}, text: t.text, question: t.question} : null,
       next: nextView(all.slice(i + 1).find(x => !done.includes(x.id)) || all[i + 1]), finale: !all[i + 1], toPath: open, toPathLabel: 'К плану', command: 'stepDone', draft: DRAFT};
   }
+  function focusDirs() {
+    const p = profile(), likes = p.answers.likes && p.answers.likes.length ? p.answers.likes : p.answers.like ? [p.answers.like] : [];
+    return Array.from(new Set([].concat(...likes.map(k => LIKE_DIRS[k] || []))));
+  }
+  // Полевые записи одной главы: остановки, находки по направлениям, вопросы, вопрос на вечер, образы.
+  function chapterBook(n) {
+    const c = CHAPTERS[n] || {}, rows = gutterRows(n, 'read'), known = opened(), focus = focusDirs();
+    const stops = rows.filter(r => r.mark.kind === 'fact').map(r => {
+      const f = facts.find(x => x.factId === r.mark.id);
+      return {id: f.factId, title: f.title, short: f.body[0], dir: f.dir || f.cat, certainty: f.certainty || null,
+        verseId: r.verseId, origin: f.verseId, open: known.includes(f.factId), focus: focus.includes(f.dir || f.cat),
+        sources: f.sources || []};
+    }).sort((a, b) => pos(a.verseId) - pos(b.verseId));
+    const dirs = {};
+    for (const s of stops) { const d = dirs[s.dir] || (dirs[s.dir] = {n: 0, m: 0}); d.m++; if (s.open) d.n++; }
+    const questions = rows.filter(r => r.mark.kind === 'question').sort((a, b) => pos(a.verseId) - pos(b.verseId))
+      .map(r => ({id: r.mark.id, verseId: r.verseId, text: r.mark.text, answered: r.mark.answered}));
+    // «За чем следить»: до трёх остановок разных направлений из начала, середины и конца; интересы читателя — первыми.
+    const watch = [], used = [];
+    const third = i => stops.slice(Math.floor(stops.length * i / 3), Math.floor(stops.length * (i + 1) / 3));
+    for (let i = 0; i < 3; i++) {
+      const part = third(i).filter(s => !used.includes(s.dir));
+      const s = part.find(x => x.focus) || part[0];
+      if (s) { watch.push(s.id); used.push(s.dir); }
+    }
+    const evening = get('evening', {});
+    return {n, title: c.title || 'Глава ' + n, when: c.when || '', ctx: c.ctx || '', ctxSrc: c.ctxSrc || '', area: areaOf(n).title,
+      read: readChapters().includes(n), stops, dirs, found: stops.filter(s => s.open).length, total: stops.length, watch, questions,
+      evening: {text: EVENING[n], answer: evening[n] || ''},
+      events: eventsOf(n).map(e => ({id: e.id, title: e.title, ref: e.ref})),
+      images: IMAGES.map(t => ({id: t.id, form: t.form, title: t.title,
+        refs: IMAGE_PLACES[t.id].filter(r => +r.split('.')[0] === n).map(r => 'JHN.' + r)})).filter(t => t.refs.length)};
+  }
+  // Образ как линия через книгу: где уже встретился (прочитанные главы) и где ещё впереди.
+  function imageLine(t) {
+    const read = readChapters(), done = doneSteps();
+    const seenRef = ref => read.includes(chapterNum(ref)) || done.some(sid => { const s = stepById(sid); return s && pos(ref) >= pos(s.from) && pos(ref) <= pos(s.to); });
+    const places = IMAGE_PLACES[t.id].map(r => 'JHN.' + r).map(ref => ({ref, chapter: chapterNum(ref), met: seenRef(ref), text: verseText(ref)}));
+    return {id: t.id, n: t.n, form: t.form, title: t.title, about: t.text.text, question: t.question,
+      places, met: places.filter(p => p.met).length, total: places.length};
+  }
+  // Полевой дневник: вся книга одним объектом.
+  function diary() {
+    const nx = nextStep(), p = profile(), chapters = [];
+    for (let n = 1; n <= 21; n++) chapters.push(chapterBook(n));
+    const notes = [];
+    for (const c of chapters) {
+      for (const q of c.questions) {
+        if (!q.answered) continue;
+        notes.push({chapter: c.n, verseId: q.verseId, question: q.text, answer: q.answered.option === 'own' ? q.answered.text : q.answered.label});
+      }
+      if (c.evening.answer) notes.push({chapter: c.n, verseId: null, evening: true, question: c.evening.text, answer: c.evening.answer});
+    }
+    const dirs = {};
+    chapters.forEach(c => Object.keys(c.dirs).forEach(k => { const d = dirs[k] || (dirs[k] = {n: 0, m: 0}); d.n += c.dirs[k].n; d.m += c.dirs[k].m; }));
+    return {id: 'research', kind: 'diary', chapters, areas: AREAS, notes, dirs, focus: focusDirs(),
+      found: chapters.reduce((a, c) => a + c.found, 0), total: chapters.reduce((a, c) => a + c.total, 0),
+      read: readChapters().length, started: p.onboarded || doneSteps().length > 0, onboarded: p.onboarded, finished: !nx,
+      current: nx ? nx.chapter : null, next: nx ? Object.assign(nextView(nx), {cta: doneSteps().length ? 'Продолжить' : 'Начать'}) : null,
+      images: IMAGES.map(imageLine), finale: get('finale', {}), draft: DRAFT};
+  }
   function planPage() {
     const done = doneSteps(), read = readChapters(), nx = nextStep(), p = profile();
     const cur = nx ? nx.chapter : 21;
@@ -1151,7 +1244,7 @@
   }
   function finale() {
     const done = doneSteps(), saved = get('finale', {});
-    const scenes = EVENTS.filter(e => done.includes(e.step)).map(e => ({id: e.id, title: e.title, label: refLabel(e.ref), chapter: e.chapter}));
+    const scenes = EVENTS.filter(e => done.includes(e.step)).map(e => ({id: e.id, title: e.title, label: refLabel(e.ref), chapter: e.chapter, quote: e.key.text}));
     const chosen = EVENTS.find(e => e.id === saved.scene && done.includes(e.step)) || null;
     const verse = chosen ? chosen.ref.split('-')[0] : 'JHN.1.1';
     const actions = [{id: 'reread', label: chosen ? 'Перечитать эту сцену' : 'Открыть первую главу', open: 'chapter:JHN.' + chapterNum(verse), params: {verseId: verse}}];
@@ -1244,7 +1337,7 @@
       const t = IMAGES.find(x => chapterNum(x.verseId) === n && imagesOpen().includes(x.id));
       return {block: {type: 'guidePath', chapterId, n, title: (CHAPTERS[n] || {}).title || null,
         read: readChapters().includes(n), path: {read: readChapters().length, total: 21, plan: PLAN.title},
-        events: evs.map(e => eventView(e, done.includes(e.step))), empty: !evs.length,
+        events: evs.map(e => eventView(e, done.includes(e.step))), empty: !evs.length, book: chapterBook(n),
         image: t ? imageView(t, true) : null, toPath: open, label: 'К плану'}};
     },
     'home.banners'() {
@@ -1271,8 +1364,10 @@
         .concat(facts.filter(f => opened().includes(f.factId) && f.title.toLowerCase().includes(q))
           .map(f => ({title: f.title, subtitle: refLabel(f.verseId), open: 'chapter:' + f.verseId.split('.').slice(0, 2).join('.'), params: {verseId: f.verseId}})));
     },
-    pages({page, scene: name, imageId} = {}) {
+    pages({page, scene: name, imageId, chapter} = {}) {
       if (page === 'chronicle') return chronicle();
+      if (page === 'diary') return diary();
+      if (page === 'book') return Object.assign({id: 'research', kind: 'book'}, chapterBook(+chapter || 1));
       if (page === 'scene') return scene(name, {imageId});
       return planPage();
     },
@@ -1297,7 +1392,16 @@
         touch();
         return true;
       },
-      clearAnswers() { return put('answers', {}); },
+      clearAnswers() { put('evening', {}); return put('answers', {}); },
+      // «Вопрос на вечер»: свой ответ по главе; пустая строка стирает.
+      evening({chapter, text} = {}) {
+        if (!EVENING[chapter]) return false;
+        const e = Object.assign({}, get('evening', {}));
+        const t = String(text || '').trim().slice(0, 500);
+        if (t) e[chapter] = t; else delete e[chapter];
+        touch();
+        return put('evening', e);
+      },
       openFact({factId} = {}) {
         if (!facts.some(f => f.factId === factId)) return false;
         return BSA.discoveries.report({formatId: id, kind: 'fact', id: factId});
@@ -1319,7 +1423,7 @@
         return put('finale', f);
       },
       // 'choice' остался от прошлой версии финала — стираем вместе с остальным.
-      restart() { ['profile', 'steps', 'answers', 'seen', 'choice', 'finale'].forEach(k => put(k, null)); return true; }
+      restart() { ['profile', 'steps', 'answers', 'seen', 'choice', 'finale', 'evening'].forEach(k => put(k, null)); return true; }
     }
   });
   // Прочитанное до этой версии формата открывает факты Досье и образы при загрузке.
