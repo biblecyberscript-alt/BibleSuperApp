@@ -149,4 +149,4 @@
 .bfly{position:absolute;z-index:60;pointer-events:none;max-width:none;will-change:transform}
 
 /* на этих страницах нет обложки: кнопка «назад» в светлой теме не может быть белой */
-.app[data-theme=light] .screen:has(.ptop2) .ptop:not(.solid) .glass{background:var(--surface);color:var(--ink);border-color:var(--hair)}
+.app[data-theme=light] .screen:has(.ptop2,.ptitle) .ptop:not(.solid) .glass{background:var(--surface);color:var(--ink);border-color:var(--hair)}
