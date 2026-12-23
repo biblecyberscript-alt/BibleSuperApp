@@ -88,8 +88,17 @@
     return h;
   }
   function plSec(title, count, body, cls) { return body ? '<section class="plsec' + (cls ? ' ' + cls : '') + '"><h3>' + title + (count ? '<span>' + count + '</span>' : '') + '</h3>' + body + '</section>' : ''; }
+  // Хроника объекта карты без эпизодов у Иоанна: где место названо в Библии, по порядку книг; не названо — так и сказано
+  function plRefs(id, short) {
+    var b = mBlock(id), n = b.refs.length, refs = short ? b.refs.slice(0, 2) : b.refs;
+    if (!n && !b.gospel) return plSec('Хроника', '', '<p class="meta plnone">В Библии это место по имени не названо — эпизодов нет.</p>');
+    var john = b.refs.some(function (r) { return /^Ин\b|^Ин\./.test(r.r); });
+    return plSec('Хроника', n ? n + ' ' + plural(n, 'место', 'места', 'мест') + ' в Библии' : '',
+      (b.gospel ? '<p class="plgos">' + lr(esc(b.gospel)) + '</p>' : john ? '' : '<p class="meta plnone">В Евангелии от Иоанна здесь эпизодов нет — вот что о месте в других книгах.</p>') +
+      (refs.length ? '<ol class="pltl">' + refs.map(function (r) { return '<li><b>' + lr(esc(r.r)) + '</b><span>' + esc(r.t) + '</span></li>'; }).join('') + '</ol><p class="plleg">Синодальный перевод' + (short && n > 2 ? ' · все ' + n + ' — по кнопке «Подробнее»' : '') + '</p>' : ''));
+  }
   // Хроника в карточке: есть события — полоса глав и последнее прочитанное; только названо — стихи строками
-  function plChronBlock(id) {
+  function plChronBlock(id, short) {
     var evs = plChron(id), le = lastEvent(evs);
     if (evs.length) {
       var who = le && H.on('bsa.dossier') ? (le.participants || []).filter(function (p) { return p.indexOf('person:') === 0; }).slice(0, 3) : [];
@@ -98,16 +107,16 @@
         (le ? '<span class="ev"><span class="c">' + chOf(le.ref) + '</span><span class="t"><b>' + esc(le.title) + '</b><small>Последнее прочитанное · ' + esc(rangeRef(le.ref)) + '</small></span>' + (who.length ? '<span class="stk">' + who.map(function (p) { return '<span class="sav">' + avatarOf(p, 's28') + '</span>'; }).join('') + '</span>' : '') + I('right', 16, 'var(--meta)', 2.2) + '</span>' :
           '<span class="ev"><span class="c">' + I('lock', 16, 'currentColor', 2) + '</span><span class="t"><b>Всё ещё впереди</b><small>Эпизоды откроются по мере чтения</small></span>' + I('right', 16, 'var(--meta)', 2.2) + '</span>') + '</button>');
     }
-    if (isM(id)) return '';
+    if (isM(id)) return plRefs(id, short);
     var ms = plMentions(id), open = ms.filter(function (m) { return chOpen(chOf(m.v)); });
     if (!ms.length) return '';
     return plSec('В тексте', ms.length + ' ' + plural(ms.length, 'упоминание', 'упоминания', 'упоминаний'),
       open.length ? '<div class="plrows">' + open.slice(0, 4).map(function (m) { return '<button class="plrow" data-act="goverse" data-id="' + m.v + '"><b>' + esc(ref(m.v)) + '</b><span>' + esc(verseCut(m.v)) + '</span></button>'; }).join('') + '</div>' :
         '<p class="meta plnone">Первое упоминание — в Ин ' + chOf(ms[0].v) + '. Откроется по мере чтения.</p>');
   }
-  // Что сказано в Библии об объекте карты (стихи с карты)
+  // Что сказано в Библии об объекте карты (стихи с карты) — когда хроника занята эпизодами из Ин; иначе эти стихи и есть хроника
   function plBible(id, short) {
-    if (!isM(id)) return '';
+    if (!isM(id) || !plChron(id).length) return '';
     var b = mBlock(id), refs = short ? b.refs.slice(0, 2) : b.refs;
     if (!b.gospel && !refs.length) return '';
     return plSec('В Библии', '', (b.gospel ? '<p class="plgos">' + lr(esc(b.gospel)) + '</p>' : '') + (refs.length ? '<div class="plrows">' + refs.map(function (r) { return '<div class="plrow"><b>' + lr(esc(r.r)) + '</b><span>' + esc(r.t) + '</span></div>'; }).join('') + '</div><p class="plleg">Синодальный перевод</p>' : ''));
@@ -134,7 +143,7 @@
     var e = { name: pName(id) }, b = pBlock(id), pic = !(onMap || isM(id)) && (b.flatSvg || b.flat);
     var h = pic ? plHead(id, b, '--sheet', verse ? esc(ref(verse)) : '') : plPlain(id, b, verse ? esc(ref(verse)) : '');
     var canMap = H.on('bsa.map') && !onMap;
-    h += '<div class="pbody plbody">' + plDesc(id, b) + plFactsBlock(id, true) + plChronBlock(id) + plBible(id, true) +
+    h += '<div class="pbody plbody">' + plDesc(id, b) + plFactsBlock(id, true) + plChronBlock(id, true) + plBible(id, true) +
       '<div class="plact">' + (canMap ? '<button class="btn quiet" data-act="page" data-id="map" data-p="' + esc(id) + '">' + I('map', 18, 'currentColor', 2) + 'На карте</button>' : '') + '<button class="btn" data-act="page" data-id="place" data-p="' + esc(id) + '">Подробнее</button></div></div>';
     openSheet(h, { label: e.name, x: 1, cls: pic ? 'hero' : 'hero plm', re: function () { openPlace(id, verse, onMap); } });
     var sh = app.querySelector('.sheet'); if (sh) sh.style.background = 'var(--sheet)';
