@@ -63,7 +63,7 @@ const scenarios = {
   fact: ['Факт Путеводителя', read(9) + toEl('.gm.g[data-g=f]'), 'click(".gm.g[data-g=f]")'],
   question: ['Вопрос Путеводителя', read(16) + toEl('.gm.g[data-g=q]'), 'click(".gm.g[data-g=q]")'],
   next: ['«Дальше»', read(9) + toEl('.gm.g[data-g=f]') + 'click(".gm.g[data-g=f]");await W(900);', 'click(".gsh:not(.out) .gnext")'],
-  diary: ['Полевой дневник', reader8 + read(9), 'U.openTarget("page:research",{})'],
+  diary: ['Полевой дневник', reader8 + read(9) + 'await W(1500);', 'U.openTarget("page:research",{})'],
   diary_ch: ['Лист главы дневника', diary + '{const e=q(".gch[data-id=\\"3\\"]");e.scrollIntoView({block:"center"});}await W(350);', `click('.gch[data-id="3"]')`],
   nav_bible: ['Меню: Библия', home, 'click("#nav [data-id=bible]")'],
   nav_ws: ['Меню: Мастерская', home, 'click("#nav [data-id=workshop]")'],
@@ -108,7 +108,7 @@ async function measure(url, name) {
   try {
     await page.evaluate(() => document.fonts.ready);
     await run(page, setup);
-    await page.waitForTimeout(700);   // дать улечься тому, что приложение делает само после открытия экрана
+    await page.waitForTimeout(600);   // дать улечься тому, что приложение делает само после открытия экрана
     const cdp = await ctx.newCDPSession(page);
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU });
     await page.evaluate(PROBE);

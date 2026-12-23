@@ -158,8 +158,8 @@
     t.touched.forEach(function (el) { el.style.willChange = ''; el.style.zIndex = ''; el.classList.remove('tin'); });
   }
   // ширина приложения: запоминаем, чтобы не пересчитывать раскладку посреди перехода
-  var appW = 0;
-  function appWidth() { return appW || (appW = app.clientWidth); }
+  var appW = 0, appH = 0;
+  function appWidth() { if (!appW) { appW = app.clientWidth; appH = app.clientHeight; } return appW; }
   window.addEventListener('resize', function () { appW = 0; });
   /* ---------- Сначала первый экран ----------
      Длинная глава оформляется порциями: первые стихи сразу, остальные — по кадрам, пока идёт переход.
@@ -170,8 +170,9 @@
   function laterList() {
     var scr = document.getElementById('scr'), list = [], el;
     if (!scr) return [].slice.call(app.querySelectorAll('.screen.gdiary .gsec'));
-    var vs = scr.querySelectorAll(':scope > .v'); if (vs.length <= 12) return list;
-    for (el = vs[7].nextElementSibling; el; el = el.nextElementSibling) list.push(el);
+    var first = appH > 900 ? 16 : 8;  // на высоком экране (планшет) первый экран длиннее
+    var vs = scr.querySelectorAll(':scope > .v'); if (vs.length <= first + 4) return list;
+    for (el = vs[first - 1].nextElementSibling; el; el = el.nextElementSibling) list.push(el);
     for (el = scr.nextElementSibling; el; el = el.nextElementSibling) list.push(el);
     return list;
   }
