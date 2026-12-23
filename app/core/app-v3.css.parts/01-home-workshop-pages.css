@@ -41,8 +41,6 @@
 .vt{border-radius:20px;background:var(--surface);overflow:hidden}
 .vt .head{width:100%;padding:14px 12px;display:flex;gap:14px;align-items:center;text-align:left;color:var(--ink)}
 .vt .cov{flex:none;position:relative;width:64px;height:64px;border-radius:14px;overflow:hidden}
-.split{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
-.split img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .vt .big{position:relative;height:200px;display:none}
 .vt.open .big{display:block}.vt.open .head .cov{display:none}
 .vt .more{display:none;padding:0 16px 16px;flex-direction:column;gap:8px}
