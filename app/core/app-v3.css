@@ -788,7 +788,7 @@ mark.ask.fade{background:rgba(242,246,248,.05);color:inherit;text-decoration-col
 .app[data-theme=light] .sticky{background:rgba(244,246,243,.94);border-bottom-color:rgba(32,40,43,.08)}
 .app[data-theme=light] .sticky .capsule,.app[data-theme=light] .sticky .glass{background:rgba(32,40,43,.06);color:#20282B}
 .app[data-theme=light] .vres mark{background:rgba(32,40,43,.12)}
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 .app[data-theme=light] :is(.cover.typo,.door.typo) .tabs{background:rgba(32,40,43,.06);border-color:rgba(32,40,43,.08)}
 
 /* аватар из портрета-бюста: лицо в круге */
@@ -1899,6 +1899,12 @@ mark.ask.g{background:color-mix(in srgb,var(--lime) 16%,transparent)}
   .cover.rc:not(.typo) .shade,.dface>.shade{background:linear-gradient(180deg,rgba(var(--ground-rgb),.4),transparent 22%,transparent 60%,var(--ground) 98%),linear-gradient(90deg,color-mix(in srgb,var(--tint) 70%,var(--ground)) 40%,transparent 62%)}
   .poster{right:auto;width:38%;left:32px;bottom:110px}
   .pnum{font-size:148px}.pname{font-size:26px}.pwhen{font-size:14px}
+}
+/* телефон боком: обложка в высоту экрана, подпись над нижним меню */
+@media (orientation:landscape) and (max-height:500px){
+  .cover.rc:not(.typo){height:100dvh;min-height:300px}
+  .poster{bottom:88px}
+  .pnum{font-size:88px;margin-bottom:8px}.pname{font-size:22px}.pwhen{margin-top:4px}
 }
 /* ---------- «Слон в претории» v6 — свой полный экран (холст RcoRm5bm57eBCQTNFcVovm, game-ui-handover-v6.md) ---------- */
 /* Игра «Заместитель Пилата», слой 2026-12: пергамент, бронза и вино на тёмном камне. Двигаются только transform и opacity. */

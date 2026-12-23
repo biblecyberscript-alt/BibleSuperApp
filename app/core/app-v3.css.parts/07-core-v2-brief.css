@@ -547,3 +547,9 @@ mark.ask.g{background:color-mix(in srgb,var(--lime) 16%,transparent)}
   .poster{right:auto;width:38%;left:32px;bottom:110px}
   .pnum{font-size:148px}.pname{font-size:26px}.pwhen{font-size:14px}
 }
+/* телефон боком: обложка в высоту экрана, подпись над нижним меню */
+@media (orientation:landscape) and (max-height:500px){
+  .cover.rc:not(.typo){height:100dvh;min-height:300px}
+  .poster{bottom:88px}
+  .pnum{font-size:88px;margin-bottom:8px}.pname{font-size:22px}.pwhen{margin-top:4px}
+}
