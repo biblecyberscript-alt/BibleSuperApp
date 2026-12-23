@@ -1,9 +1,12 @@
 /* ---------- Премиальная доводка главной и Мастерской (по разбору Codex Astra, 2026-12-12) ---------- */
+/* Поверхности: карточка заметно отделена от фона, подложка иконки — от карточки */
+.app{--surface:#243238;--surface-2:#304249;--hair:rgba(255,255,255,.07);--hi:inset 0 1px 0 rgba(255,255,255,.045)}
+.app[data-theme=light]{--ground:#F5F7F8;--ground-top:#FFFFFF;--surface:#FFFFFF;--surface-2:#EEF2F4;--sheet:#FFFFFF;--muted:#4F6673;--meta:#3A4448;--hair:rgba(25,37,42,.08);--hi:0 1px 2px rgba(25,37,42,.05);--okg:#5F7F08}
 .flow3,.frow,.wit,.author3,.seg,.wsearch,.fstate{border:1px solid var(--hair);box-shadow:var(--hi)}
 /* Шкала текста: заголовок экрана 28/32, раздел 18/24, карточка 16/21, вторичный 13/18 */
 .ptitle{margin:54px 16px 0;font:900 28px/32px var(--f);letter-spacing:-.01em}
 .sh3{margin:28px 16px 12px}.sh3 b,.flow3 .bh b{font:700 18px/24px var(--f);text-transform:none;letter-spacing:0}
-.sh3 span{font:500 12px var(--f);letter-spacing:.02em;text-transform:none;color:var(--muted)}
+.sh3 span{font:500 11px var(--mono);letter-spacing:.04em;text-transform:none;color:var(--muted)}
 .flow3 .bh button{text-transform:none;font:500 13px var(--f);letter-spacing:0;color:var(--muted)}
 /* Главная: единый отступ 16 px, чистая обложка */
 .hhd{padding:50px 16px 12px}
@@ -13,13 +16,15 @@
 .hplus{width:52px;height:52px;border-radius:26px;margin-left:-26px;top:-26px;border-width:6px}
 .bn .stn{cursor:pointer}
 .bn.hero .idt>span{font:700 15px/1.2 var(--f);text-transform:none;letter-spacing:0}
-.bn.hero .idt em{font:500 12px var(--f);letter-spacing:.02em;font-style:normal;color:var(--meta)}
+.bn.hero .idt em{font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;font-style:normal;color:var(--meta)}
+/* Обложка главы в светлой теме остаётся тёмной: белая типографика поверх иллюстрации */
+.app[data-theme=light] .bn.hero{--surface:#19252A;--surface-2:#24333A;--ink:#F2F6F8;--text:#DCE4E7;--meta:#B5C3C9;--muted:#9FB0B7;--track:rgba(242,246,248,.22);color:#F2F6F8}
 /* Лаунчер: подписи в две строки, «скоро» отдельно */
 .flow3 .grid{gap:14px 4px}
 .ap{min-height:80px}
 .ap>span{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:13px;min-height:26px;font-size:11px}
 .ap i{border-radius:15px;box-shadow:var(--hi)}
-.flow3 .lsep{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:6px 6px 0;font:500 12px var(--f);letter-spacing:.02em;color:var(--muted)}
+.flow3 .lsep{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:6px 6px 0;font:500 11px var(--mono);letter-spacing:.04em;color:var(--muted)}
 .flow3 .lsep::after{content:"";flex:1;height:1px;background:var(--line)}
 .ap.soon{min-height:72px}.ap.soon i{width:44px;height:44px;border-radius:14px}.ap.soon>span{color:var(--muted)}
 /* Переключатель 48×28, лайм во включённом состоянии, без дублирующей подписи */
@@ -40,19 +45,19 @@
 .wfeat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
 .wfeat .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,12,10,0) 30%,rgba(15,12,10,.86) 100%)}
 .wfeat .t{position:absolute;left:20px;right:120px;bottom:18px;display:flex;flex-direction:column;gap:4px}
-.wfeat .k{font:500 12px var(--f);letter-spacing:.02em;color:#E8D9B5}
+.wfeat .k{font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#E8D9B5}
 .wfeat b{font:900 24px/28px var(--f);letter-spacing:-.01em}
 .wfeat .s{font:400 13px/18px var(--f);color:rgba(242,246,248,.82)}
-.wfeat .cta{position:absolute;right:16px;bottom:18px;height:40px;padding:0 14px 0 18px;border-radius:20px;background:#F4E6C6;color:#0D171B;display:flex;align-items:center;gap:4px;font:700 14px var(--f)}
+.wfeat .cta{position:absolute;right:16px;bottom:18px;height:40px;padding:0 14px 0 18px;border-radius:20px;background:#F4E6C6;color:#19252A;display:flex;align-items:center;gap:4px;font:700 14px var(--f)}
 .wfeat:active,.pack3:active{transform:scale(.985)}
 .packs3{gap:12px;padding:0 16px;scroll-padding-inline:16px}
-.pack3{position:relative;overflow:hidden;width:260px;min-height:156px;padding:16px;border-radius:22px;background:var(--pbg,#23383F);color:#F2F6F8;box-shadow:0 12px 28px rgba(0,0,0,.22)}
+.pack3{position:relative;overflow:hidden;width:260px;min-height:156px;padding:16px;border-radius:22px;background:var(--pbg,#2B3A41);color:#F2F6F8;box-shadow:0 12px 28px rgba(0,0,0,.22)}
 .app[data-theme=light] .pack3{color:#F2F6F8}
 .pack3 .pim{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
 .pack3 .psh{position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--pbg) 30%,transparent) 0%,color-mix(in srgb,var(--pbg) 92%,#000) 100%)}
 .pack3>*:not(.pim):not(.psh){position:relative}
-.pack3 .ics i{background:rgba(13,23,27,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.1)}
-.pack3 b{font:700 18px/24px var(--f);text-transform:none}
+.pack3 .ics i{background:rgba(15,23,26,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.1)}
+.pack3 b{font:700 18px/22px var(--f);text-transform:none}
 .pack3>span{font:400 13px var(--f);opacity:.85}
 .wlist{gap:8px}
 .wit{min-height:66px;padding:12px 12px 12px 14px;border-radius:16px}
@@ -68,13 +73,13 @@
 .fstate{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:var(--surface)}
 .fstate .t{flex:1;display:flex;flex-direction:column;gap:2px}.fstate b{font:700 15px var(--f)}.fstate .t span{font:400 13px/18px var(--f);color:var(--muted)}
 .app[data-theme=light] .adds .t span{color:var(--muted)}.app[data-theme=light] .adds .t b{color:var(--ink)}
-.app[data-theme=light] .fcov .grad{background:linear-gradient(180deg,rgba(var(--ground-rgb),.45) 0%,rgba(var(--ground-rgb),0) 25%,rgba(245,247,248,0) 62%,var(--ground) 100%)}
+.app[data-theme=light] .fcov .grad{background:linear-gradient(180deg,rgba(25,37,42,.45) 0%,rgba(25,37,42,0) 25%,rgba(245,247,248,0) 62%,var(--ground) 100%)}
 /* Нижнее меню: постоянная ширина на всех вкладках */
 .nav{width:320px;justify-content:space-between;padding:0 8px}
 .nav button{flex:none}.nav button.on{flex:1}
 .flow3 .lsep{display:block;margin:4px 6px 0;padding-top:14px;border-top:1px solid var(--line);height:auto;background:none}
 .flow3 .lsep::after{content:none}
-.ap>span{font-size:11px;letter-spacing:-.01em;-webkit-hyphens:auto;hyphens:auto;text-overflow:clip}
+.ap>span{font-size:10.5px;letter-spacing:-.01em;-webkit-hyphens:auto;hyphens:auto;text-overflow:clip}
 .wfeat .sh{background:linear-gradient(180deg,rgba(15,12,10,.2) 0%,rgba(15,12,10,.38) 38%,rgba(15,12,10,.9) 100%)}
 .wfeat .k{color:#F4E6C6;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 /* ---- раунд 2 ---- */
@@ -94,13 +99,13 @@
 .switch,.frow button.switch{border-radius:999px}
 .frow button.switch{width:48px;height:28px;margin:0;border:0;background-clip:border-box;position:relative}
 .frow button.switch::before{content:"";position:absolute;inset:-8px -4px}
-.switch.on{background:var(--okg)}.switch.on::after{background:var(--ground-top)}
+.switch.on{background:#98BD36}.app[data-theme=light] .switch.on{background:#64860C}
 .list .lsub{margin:14px 0 2px;padding:0}
 /* Каталог: описание в две строки, «Установлен» без кнопки */
 .wit .t>span.d{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .wit b{white-space:normal}
 .wit .inst{flex:none;display:inline-flex;align-items:center;gap:4px;font:500 12px var(--f);color:var(--muted)}
-.wit .inst svg{stroke:var(--okg)}.app[data-theme=light] .wit .inst svg{stroke:var(--okg)}
+.wit .inst svg{stroke:#98BD36}.app[data-theme=light] .wit .inst svg{stroke:var(--okg)}
 .packs3{padding-bottom:18px;margin-bottom:-12px}
 /* обложка игры: широкая композиция без растяжения — тёмный фон, портрет справа */
 .wfeat{background:radial-gradient(120% 140% at 85% 30%,#5A3A26 0%,#2A1C14 55%,#17110D 100%)}
@@ -108,8 +113,8 @@
 .wfeat .sh{background:linear-gradient(180deg,rgba(15,12,10,0) 45%,rgba(15,12,10,.55) 100%)}
 .wfeat .t{right:150px;top:22px;bottom:auto}
 .wfeat .cta{left:20px;right:auto;bottom:20px}
-.app[data-theme=light] .wfeat{box-shadow:0 8px 24px rgba(var(--ground-rgb),.12)}
-.app[data-theme=light] .pack3{box-shadow:0 8px 20px rgba(var(--ground-rgb),.1)}
+.app[data-theme=light] .wfeat{box-shadow:0 8px 24px rgba(25,37,42,.12)}
+.app[data-theme=light] .pack3{box-shadow:0 8px 20px rgba(25,37,42,.1)}
 /* шапка страниц при прокрутке */
 .ptop{transition:background .2s,box-shadow .2s}
 .ptop .ptt{flex:1;margin:0 12px;font:700 16px var(--f);color:var(--ink);opacity:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .2s}
@@ -118,26 +123,24 @@
 .ptop.solid .glass{background:var(--surface);border-color:var(--hair)}
 /* светлая тема: контраст функциональных элементов */
 .app[data-theme=light] .nav button.on svg{stroke:var(--okg)}
-.app[data-theme=light] .ptop:not(.solid) .glass{background:rgba(var(--ground-rgb),.55);color:#FFFFFF;border-color:rgba(255,255,255,.2)}
-/* страница без картинки под кнопкой «назад»: в светлой теме белая стрелка была не видна */
-.app[data-theme=light] .screen:has(.ptitle) .ptop:not(.solid) .glass{background:var(--surface);color:var(--ink);border-color:var(--hair)}
+.app[data-theme=light] .ptop:not(.solid) .glass{background:rgba(25,37,42,.55);color:#FFFFFF;border-color:rgba(255,255,255,.2)}
 .app[data-theme=light] .wlist svg[stroke="var(--lime)"],.app[data-theme=light] .wit .shield svg{stroke:var(--okg)}
 /* страница сборки: иллюстрация из каталога */
-.pkhead{position:relative;overflow:hidden;background:var(--pbg,#23383F);color:#F2F6F8;padding:120px 20px 24px}
+.pkhead{position:relative;overflow:hidden;background:var(--pbg,#2B3A41);color:#F2F6F8;padding:120px 20px 24px}
 .pkhead .pim{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6}
-.pkhead .psh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,23,27,.25) 0%,color-mix(in srgb,var(--pbg) 70%,#0F171A) 70%,#0F171A 100%)}
+.pkhead .psh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,26,.25) 0%,color-mix(in srgb,var(--pbg) 70%,#0F171A) 70%,#0F171A 100%)}
 .pkhead>*:not(.pim):not(.psh){position:relative}
 .pkhead p{color:rgba(242,246,248,.86)}.pkhead .mono{color:rgba(242,246,248,.75)}
 .app[data-theme=light] .pkhead{color:#F2F6F8}
 .app[data-theme=light] .wlist .wit svg[stroke="var(--lime)"]{stroke:var(--okg)}
 .pkdone{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:26px;background:var(--surface);border:1px solid var(--hair);font:600 14px var(--f);color:var(--muted)}
-.pkdone svg{stroke:var(--okg)}.app[data-theme=light] .pkdone svg{stroke:var(--okg)}
+.pkdone svg{stroke:#98BD36}.app[data-theme=light] .pkdone svg{stroke:var(--okg)}
 .flow3{padding:16px 6px 18px}
 .flow3 .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 2px}
 .ap>span{font:500 11px/14px var(--f);letter-spacing:-.02em;text-overflow:clip}
 .ap i{width:54px;height:54px}
-.ap>span{font-size:11px}.flow3 .grid{gap:16px 0}
-.ap>span{font-size:11px;letter-spacing:-.01em}
+.ap>span{font-size:10.5px}.flow3 .grid{gap:16px 0}
+.ap>span{font-size:10px;letter-spacing:-.01em}
 /* ---- раунд 3 ---- */
 /* главная: обложка ниже на 36 px, лаунчер — две ленты с видимым продолжением, плюс в заголовке */
 .htr .bn.hero{height:344px}
@@ -154,18 +157,18 @@ section.flow3 .addf{display:inline-flex;align-items:center;gap:4px;height:32px;p
 .lrib .ap>span{font:500 12px/15px var(--f);letter-spacing:0;white-space:nowrap;overflow:visible;text-overflow:clip;max-width:none}
 .lrib .ap i{width:60px;height:60px;border-radius:18px}
 .lrib.soonr .ap{width:68px}.lrib.soonr .ap i{width:52px;height:52px;border-radius:16px}
-.lrib.soonr .ap>span{font-size:12px;color:var(--muted)}
+.lrib.soonr .ap>span{font-size:11.5px;color:var(--muted)}
 /* плитки форматов: одинаковый фон и кадрирование */
-.ap i.th,.frow .thumb{background:var(--surface-2)}
+.ap i.th,.frow .thumb{background:#24333A}
 .ap i.th img,.frow .thumb img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 /* баннер игры: белое небо уходит в коричневую среду, текст отдельно от героев */
 .wfeat img{width:62%;mix-blend-mode:multiply;filter:contrast(1.08) saturate(1.05);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
 .wfeat{background:linear-gradient(100deg,#1E1510 0%,#3A2618 46%,#6A4628 100%)}
 .wfeat .t{right:46%}
-.wfeat b{font-size:20px;line-height:24px}
+.wfeat b{font-size:22px;line-height:26px}
 /* страница формата: заголовки преимуществ основным цветом */
 .adds b{font:600 15px/20px var(--f);color:var(--ink)}.adds span{font:400 14px/20px var(--f);color:var(--muted)}
-.app[data-theme=light] .fcov .grad{background:linear-gradient(180deg,rgba(var(--ground-rgb),.4) 0%,rgba(var(--ground-rgb),0) 25%,rgba(245,247,248,0) 78%,var(--ground) 100%)}
+.app[data-theme=light] .fcov .grad{background:linear-gradient(180deg,rgba(25,37,42,.4) 0%,rgba(25,37,42,0) 25%,rgba(245,247,248,0) 78%,var(--ground) 100%)}
 /* закреплённые панели: сплошная шапка, мягкое затухание над кнопками */
 .ptop.solid{background:var(--ground)}
 .fixbtn{padding-top:56px;background:linear-gradient(180deg,color-mix(in srgb,var(--ground) 0%,transparent) 0,color-mix(in srgb,var(--ground) 85%,transparent) 40%,var(--ground) 62%)}
@@ -175,7 +178,7 @@ section.flow3 .addf{display:inline-flex;align-items:center;gap:4px;height:32px;p
 .lrib .ap{width:auto;min-width:64px;padding:0 2px}
 .soonln{display:flex;align-items:center;gap:12px;width:calc(100% - 32px);margin:16px 16px 0;padding:14px 0 0;border-top:1px solid var(--line);text-align:left;color:var(--ink)}
 .soonln .ics{display:flex}.soonln .ics i{width:30px;height:30px;border-radius:10px;margin-right:-8px;background:var(--surface-2);border:2px solid var(--surface);display:flex;align-items:center;justify-content:center;color:var(--muted)}
-.soonln .t{flex:1;display:flex;flex-direction:column;gap:1px;margin-left:10px}.soonln b{font:600 14px var(--f)}.soonln .t span{font:400 12px var(--f);color:var(--muted)}
+.soonln .t{flex:1;display:flex;flex-direction:column;gap:1px;margin-left:10px}.soonln b{font:600 14px var(--f)}.soonln .t span{font:400 12.5px var(--f);color:var(--muted)}
 section.flow3{padding-bottom:16px}
 .wfeat .t{top:20px;right:44%}.wfeat .s{max-width:170px}
 .wfeat .cta{bottom:18px}
@@ -190,6 +193,8 @@ section.flow3{padding-bottom:16px}
 /* лента форматов: 3,5 плитки — видна половина следующей */
 .lrib .ap{width:86px;min-width:0;padding:0}
 .lrib .ap i.th .mascot{transform:scale(1.3)}
+.ap i.th,.frow .thumb{background:#33454C}
+.app[data-theme=light] .ap i.th,.app[data-theme=light] .frow .thumb{background:#E3EAED}
 .hpromise{margin:16px 32px 0;font-size:13px;line-height:18px}
 /* баннер игры: естественный свет, небо уходит в фон маской */
 .wfeat img{mix-blend-mode:normal;filter:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%),linear-gradient(180deg,transparent 0,#000 34%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 34%),linear-gradient(180deg,transparent 0,#000 34%);mask-composite:intersect;object-position:50% 12%}
@@ -231,10 +236,11 @@ section.flow3{padding-bottom:12px}
 .wit .soonb{flex:none;font:500 12px var(--f);color:var(--muted);padding:0 6px;min-height:44px}
 /* светлая тема: шапка сборки плавно переходит в фон, звёзды янтарные */
 .app[data-theme=light] .pkhead{padding-bottom:56px;margin-bottom:-28px}
-.app[data-theme=light] .pkhead .psh{background:linear-gradient(180deg,rgba(13,23,27,.25) 0%,color-mix(in srgb,var(--pbg) 70%,#0F171A) 56%,color-mix(in srgb,var(--pbg) 60%,#0F171A) 78%,var(--ground) 100%)}
+.app[data-theme=light] .pkhead .psh{background:linear-gradient(180deg,rgba(15,23,26,.25) 0%,color-mix(in srgb,var(--pbg) 70%,#0F171A) 56%,color-mix(in srgb,var(--pbg) 60%,#0F171A) 78%,var(--ground) 100%)}
+.app[data-theme=light]{--star:#C98A0B}
 /* подтверждение состояния вместо «кнопки» */
 .pkdone{background:color-mix(in srgb,var(--lime) 14%,var(--ground));border:0;color:var(--ink);font-weight:600}
-.app[data-theme=light] .pkdone{background:color-mix(in srgb,var(--okg) 12%,var(--surface))}
+.app[data-theme=light] .pkdone{background:color-mix(in srgb,#64860C 12%,#FFFFFF)}
 .app[data-theme=light] .hcar .hdots i{background:rgba(242,246,248,.35)}.app[data-theme=light] .hcar .hdots i.on{background:#F2F6F8}
 .bn.hero .go3{padding-bottom:40px}.hcar .hdots{bottom:16px;left:34px}
 .app[data-theme=light] .pkhead{margin-bottom:0}
@@ -249,26 +255,190 @@ section.flow3{padding-bottom:12px}
 .ap i.th,.frow .thumb{position:relative}.ap i.th img,.frow .thumb img{display:block}
 /* подтверждение подключения: галочка с текстом на фоне страницы */
 .pkdone,.app[data-theme=light] .pkdone{background:none;height:44px;font:600 14px var(--f);color:var(--ink)}
-.fixbtn:has(>.pkdone){padding-top:8px;background:var(--ground);box-shadow:0 -14px 18px var(--ground)}
 /* Каталог: в разделе «Скоро» нет повторяющихся статусов, строка целиком кликабельна */
 .wlist.soon .soonb{display:none}
 .wlist.soon .wit{cursor:pointer}
 /* единый зелёный для состояний */
-.wit .inst svg,.pkdone svg{stroke:var(--okg)}
+.app[data-theme=light]{--okg:#64860C}
+.wit .inst svg,.pkdone svg{stroke:#98BD36}
 /* светлая тема: короткий чистый переход шапки сборки */
 .app[data-theme=light] .pkhead{padding-bottom:32px}
-.app[data-theme=light] .pkhead .psh{background:linear-gradient(180deg,rgba(13,23,27,.25) 0%,color-mix(in srgb,var(--pbg) 70%,#0F171A) 62%,color-mix(in srgb,var(--pbg) 70%,#0F171A) 86%,var(--ground) 100%)}
+.app[data-theme=light] .pkhead .psh{background:linear-gradient(180deg,rgba(15,23,26,.25) 0%,color-mix(in srgb,var(--pbg) 70%,#0F171A) 62%,color-mix(in srgb,var(--pbg) 70%,#0F171A) 86%,var(--ground) 100%)}
 .pkhead p,.pkhead h1{text-wrap:pretty}
 /* ---- раунд 7: собственные миниатюры Карты, Иллюстраций и игры ---- */
 .fcov img[src*="map-cover"]{height:100%!important}
-.wit .inst svg,.pkdone svg,.pkhead~* .wit svg[stroke="var(--lime)"]{stroke:var(--okg)}
+.wit .inst svg,.pkdone svg,.pkhead~* .wit svg[stroke="var(--lime)"]{stroke:#98BD36}
 .wlist.soon .wit::after{content:"";width:8px;height:8px;border-right:2px solid var(--line-2);border-top:2px solid var(--line-2);transform:rotate(45deg);margin-right:8px;flex:none}
-.wit>svg[stroke="var(--lime)"]{stroke:var(--okg)}.app[data-theme=light] .wit>svg[stroke="var(--lime)"]{stroke:var(--okg)}
+.wit>svg[stroke="var(--lime)"]{stroke:#98BD36}.app[data-theme=light] .wit>svg[stroke="var(--lime)"]{stroke:var(--okg)}
 
-/* Главная: правила — в 01-home-workshop-pages.css (пространство имён .hm) */
+/* ---------- Главная «Первый свет» (бриф с Astra, 2026-12): палитра Midnight Olive, герой во всю ширину, сетка 5×4 ---------- */
+.screen.home-wow{--ground:#0D171B;--ground-top:#17272E;--surface:#17272E;--surface-2:#23383F;--ink:#F6F8F7;--text:#E3EAEC;--meta:#A6B6C0;--muted:#A6B6C0;--lime:#C5F45B;--warm:#F1CB88;--cool:#68D4CB;--lilac:#B9A6F2;--hair:rgba(255,255,255,.07);--gA:#C5F45B;--gB:#0D171B;background:var(--ground)}
+.app[data-theme=light] .screen.home-wow{--ground:#F4F6F3;--ground-top:#FFFFFF;--surface:#FFFFFF;--surface-2:#E7EDEB;--ink:#142126;--text:#142126;--meta:#50616A;--muted:#50616A;--lime:#B8E026;--warm:#B27A14;--cool:#14837A;--lilac:#6E58C4;--hair:rgba(20,33,38,.08)}
+.home-wow .scroll{background:var(--ground)}
+/* шапка поверх героя */
+.home-wow .hhd{position:absolute;top:0;left:0;right:0;z-index:6;padding:50px 18px 0;pointer-events:none}
+.home-wow .hhd>*{pointer-events:auto}
+.home-wow .hhd img{height:24px;filter:drop-shadow(0 1px 8px rgba(0,0,0,.35))}
+.app[data-theme=light] .home-wow .hhd img{filter:drop-shadow(0 1px 8px rgba(0,0,0,.35))}
+.home-wow .hhd .glass,.app[data-theme=light] .home-wow .hhd .glass{background:rgba(13,23,27,.38);border:1px solid rgba(255,255,255,.16);color:#F6F8F7;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.home-wow .hhd .glass svg{stroke:#F6F8F7}
+/* герой во всю ширину */
+.home-wow .hcar{position:relative;margin:0}
+.home-wow .htr{padding:0;gap:0;scroll-padding:0}
+.home-wow .htr .bn,.home-wow .htr .bn.hero{width:100%;height:356px;border-radius:0;background:#0D171B;--surface:#0D171B;--surface-2:#17272E;--ink:#F6F8F7;--text:#E3EAEC;--meta:#B9C7CE;--muted:#A6B6C0;--track:rgba(246,248,247,.2);color:#F6F8F7}
+.home-wow .bn.hero .pic::after{background:linear-gradient(180deg,#0D171B66 0%,#0D171B00 32%,#0D171B33 51%,#0D171BD9 82%,#0D171B 100%)}
+.home-wow .bn.typo .pic{background:radial-gradient(ellipse 80% 70% at 70% 20%,#2A4A45 0%,#17272E 45%,#0D171B 100%)}
+.home-wow .bn.typo .pic::before{content:"Ин";position:absolute;right:-8px;top:62px;font:900 210px/1 var(--f);letter-spacing:-.06em;color:rgba(197,244,91,.07)}
+.home-wow .bn.hero .go3{padding:0 16px 34px 18px;gap:14px}
+.home-wow .bn.hero .go3 .m{font:500 10.5px/1 var(--mono);letter-spacing:.12em;color:#C5F45B}
+.home-wow .bn.hero .idt{gap:12px}
+.home-wow .bn.hero .idt b{font:900 56px/56px var(--f);letter-spacing:-.03em;color:#F6F8F7;margin:-6px 0 -8px}
+.home-wow .bn.hero .idt>span{font:700 17px/21px var(--f);color:#F6F8F7}
+.home-wow .bn.hero .go3 .s{color:#B9C7CE}
+.home-wow .bn.hero .go3 .bar i{background:#C5F45B}
+.home-wow .bn .go{width:54px;height:54px;border-radius:27px;background:#C5F45B;color:#101D21;box-shadow:0 10px 28px -8px rgba(197,244,91,.55)}
+.home-wow .bn .stn{top:98px;left:auto;right:16px}
+.home-wow .bn.txt{padding:0 20px 40px}
+.home-wow .bn.txt.pic{background-color:#0D171B}
+.home-wow .hcar .hdots,.app[data-theme=light] .home-wow .hcar .hdots{left:18px;bottom:14px}
+.app[data-theme=light] .home-wow .hcar .hdots i{background:rgba(246,248,247,.3)}.app[data-theme=light] .home-wow .hcar .hdots i.on{background:#F6F8F7}
+/* переход от героя к светлому фону — ниже текста */
+.hfade{height:0}
+.app[data-theme=light] .home-wow .hfade{height:34px;background:linear-gradient(180deg,#0D171B 0%,color-mix(in srgb,#0D171B 35%,var(--ground)) 45%,var(--ground) 100%)}
+/* витрина форматов */
+.wow{position:relative;padding:4px 0 0;isolation:isolate}
+.wglow{position:absolute;z-index:-1;left:0;right:0;top:-40px;height:330px;pointer-events:none;opacity:0;transition:opacity .6s ease;background:radial-gradient(ellipse 72% 55% at 48% 0%,color-mix(in srgb,var(--gA) 20%,transparent) 0%,transparent 72%),radial-gradient(ellipse 100% 70% at 50% 0%,color-mix(in srgb,var(--gB) 55%,transparent) 0%,transparent 80%)}
+.lit .wglow{opacity:1}
+.app[data-theme=light] .wglow{display:none}
+.wh{display:flex;align-items:center;gap:10px;padding:8px 16px 14px 18px}
+.wh b{font:700 21px/26px var(--f);color:var(--ink)}
+.wh .cnt{font:500 12px/1 var(--mono);color:var(--meta);letter-spacing:.04em;margin-top:3px}
+.wh .cnt em{font-style:normal;color:var(--lime);font-weight:700}
+.app[data-theme=light] .wh .cnt em{color:#5F7F08}
+.wplus{margin-left:auto;width:38px;height:38px;border-radius:19px;background:var(--surface-2);color:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.wplus svg{stroke:currentColor}
+.wgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 2px;padding:0 10px}
+.wc{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;padding:2px 0;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.wc i{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:transform .18s var(--ease)}
+.wc span{display:block;max-width:100%;font:500 12px/14px var(--f);text-align:center;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:normal;word-break:normal}
+.wc.live i{width:54px;height:54px;border-radius:16px;background:#23383F;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),inset 0 1px 0 rgba(255,255,255,.22),0 10px 22px -10px rgba(0,0,0,.75)}
+.wc.live i img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.wc.live i .mascot{transform:scale(1.25)}
+.wc.live i::before{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,0) 42%);pointer-events:none}
+.app[data-theme=light] .wc.live i{background:#E7EDEB;box-shadow:inset 0 0 0 1px rgba(20,33,38,.06),0 8px 18px -10px rgba(20,33,38,.45)}
+.wc.live.off i{filter:grayscale(.8);opacity:.55}
+.wc.live.off span{color:var(--meta)}
+.wsep{display:flex;align-items:center;gap:10px;margin:20px 18px 14px}
+.wsep span{font:500 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--meta)}
+.wsep i{flex:1;height:1px;background:linear-gradient(90deg,var(--hair),color-mix(in srgb,var(--ink) 14%,transparent),var(--hair))}
+.wsep em{font:500 12px/1 var(--mono);font-style:normal;color:var(--meta)}
+.wgrid.soon{gap:12px 2px}
+.wc.soon{--tone:var(--cool)}.wc.soon.t-w{--tone:var(--warm)}.wc.soon.t-v{--tone:var(--lilac)}
+.wc.soon i{width:42px;height:42px;border-radius:13px;color:var(--tone);background:color-mix(in srgb,var(--tone) 10%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tone) 16%,transparent)}
+.wc.soon i svg{stroke:currentColor}
+.wc.soon span{color:var(--meta);font-size:11.5px}
+.wc:active i{transform:translateY(2px) scale(.94)}
+.home-wow .hpromise{margin:22px 40px 0;font:400 12px/17px var(--f);color:var(--meta);opacity:.75}
+/* открытие: медленный свет героя и волна по иконкам — только при первом показе */
+@keyframes wReveal{from{transform:scale(1.045);opacity:.6}to{transform:none;opacity:1}}
+@keyframes wUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes wShine{from{transform:translateX(-130%)}to{transform:translateX(130%)}}
+.intro .bn.hero .pic img{animation:wReveal 1.1s cubic-bezier(.16,1,.3,1) both}
+.intro .bn.hero .go3{animation:wUp .6s .25s cubic-bezier(.16,1,.3,1) both}
+.intro .wh{animation:wUp .5s .35s cubic-bezier(.16,1,.3,1) both}
+.intro .wc{animation:wUp .45s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(420ms + var(--c) * 35ms + var(--r) * 55ms)}
+.intro .wc i::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 70%);transform:translateX(-130%);animation:wShine .32s ease-out both;animation-delay:calc(760ms + var(--c) * 35ms + var(--r) * 55ms)}
+.intro .wsep{animation:wUp .45s .6s both}
+@media (prefers-reduced-motion:reduce){.intro .bn.hero .pic img,.intro .bn.hero .go3,.intro .wh,.intro .wc,.intro .wsep{animation:none}.intro .wc i::after{display:none}.wglow{transition:none}}
+@media (max-width:370px){.wgrid{padding:0 6px}.wc span{font-size:11px;line-height:13px}.wc.soon span{font-size:11px}.wc.live i{width:50px;height:50px;border-radius:15px}}
+/* «Первый свет»: все 20 форматов помещаются над навигацией (390×844); светлая тема — лист с закруглением наезжает на героя */
+.home-wow .htr .bn,.home-wow .htr .bn.hero{height:336px}
+.wh{padding:4px 16px 10px 18px}
+.wsep{margin:16px 18px 12px}
+.wgrid.soon{gap:10px 2px}
+.app[data-theme=light] .home-wow .htr .bn,.app[data-theme=light] .home-wow .htr .bn.hero{height:358px}
+.app[data-theme=light] .home-wow .bn.hero .go3{padding-bottom:54px}
+.app[data-theme=light] .home-wow .bn.txt{padding-bottom:60px}
+.app[data-theme=light] .home-wow .hcar .hdots{bottom:36px}
+.app[data-theme=light] .home-wow .hfade{position:relative;z-index:2;height:22px;margin-top:-22px;border-radius:24px 24px 0 0;background:var(--ground);box-shadow:0 -10px 30px -12px rgba(0,0,0,.35)}
+.app[data-theme=light] .home-wow .htr .bn,.app[data-theme=light] .home-wow .htr .bn.hero{height:350px}
+.app[data-theme=light] .home-wow .bn.hero .go3{padding-bottom:48px}
+.app[data-theme=light] .home-wow .hcar .hdots{bottom:32px}
+.wgrid,.wgrid.soon{column-gap:6px}
+.wc span{padding:0 1px}
+/* «Первый свет», волна 2 — семь правок Astra (раунд W1: 8,44) */
+/* 01 место над навигацией */
+.home-wow .htr .bn,.home-wow .htr .bn.hero{height:320px}
+.app[data-theme=light] .home-wow .htr .bn,.app[data-theme=light] .home-wow .htr .bn.hero{height:328px}
+.app[data-theme=light] .home-wow .bn.hero .go3{padding-bottom:44px}
+.app[data-theme=light] .home-wow .hcar .hdots{bottom:30px}
+.home-wow .bn.hero .go3{padding-bottom:32px}
+.wgrid.soon{row-gap:8px}
+.wsep{margin-top:14px}
 .nav{height:56px}
-.pkhead .psh{background:linear-gradient(180deg,rgba(13,23,27,.25) 0%,color-mix(in srgb,var(--pbg) 70%,#0D171B) 70%,var(--ground) 100%)}
-.app[data-theme=light] .pkhead .psh{background:linear-gradient(180deg,rgba(13,23,27,.25) 0%,color-mix(in srgb,var(--pbg) 70%,#0D171B) 62%,color-mix(in srgb,var(--pbg) 70%,#0D171B) 86%,var(--ground) 100%)}
+@media (max-height:800px){.home-wow .htr .bn,.home-wow .htr .bn.hero,.app[data-theme=light] .home-wow .htr .bn,.app[data-theme=light] .home-wow .htr .bn.hero{height:292px}}
+/* 02 свет без шва */
+.wglow{top:-96px;height:360px;background:radial-gradient(ellipse 72% 55% at 48% 28%,color-mix(in srgb,var(--gA) 16%,transparent) 0%,transparent 72%),radial-gradient(ellipse 100% 70% at 50% 28%,color-mix(in srgb,var(--gB) 38%,transparent) 0%,transparent 80%);-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 30%,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 30%,#000 62%,transparent 100%)}
+.home-wow:not(.lit) .wglow{opacity:1;--gA:#68D4CB;--gB:#0D171B;background:radial-gradient(ellipse 72% 55% at 48% 28%,color-mix(in srgb,#68D4CB 8%,transparent) 0%,transparent 72%)}
+/* 03 чистая шапка */
+.home-wow .hhd{padding-top:40px}
+.home-wow .hhd img{height:26px}
+.home-wow .bn.hero .pic::after{background:linear-gradient(180deg,#0D171B99 0%,#0D171B00 32%,#0D171B33 51%,#0D171BD9 82%,#0D171B 100%)}
+.home-wow .hhd .glass{position:relative;width:40px;height:40px;border-radius:20px}
+.home-wow .hhd .glass::before{content:"";position:absolute;inset:-4px}
+.home-wow .bn .stn{height:28px;top:88px}
+.home-wow .bn .stn::before{content:"";position:absolute;inset:-8px 0}
+/* 04 плитки — одна коллекция */
+.wc.live i{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 6px 14px -6px rgba(0,0,0,.45)}
+.wc.live i::before{background:linear-gradient(180deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,0) 45%)}
+.wc.live[data-id="bsa.map"] i::before{background:linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 45%),radial-gradient(circle at 30% 75%,rgba(0,0,0,.18),transparent 55%)}
+.wc.live[data-id="bsa.research"] i .mascot{transform:scale(1.1)}
+.wc.live[data-id="bsa.illustrations"] i img{transform:scale(1.45);object-position:50% 45%}
+.wc.live[data-id="bsa.game"] i img{transform:scale(1.12);transform-origin:50% 30%}
+/* 05 спокойная типографика сетки */
+.wc{gap:6px}
+.wc span{font:500 11.5px/14px var(--f);letter-spacing:-.02em}
+.wc.soon span{font-size:11px;line-height:14px}
+.wsep span{letter-spacing:.09em}
+@media (max-width:370px){.wc span,.wc.soon span{font-size:11px;line-height:14px}}
+/* 06 светлая тема — тоже «первый свет» */
+.app[data-theme=light] .wglow{display:block;height:180px;top:-30px;background:radial-gradient(ellipse 72% 70% at 48% 30%,color-mix(in srgb,var(--gA) 7%,transparent) 0%,transparent 72%),radial-gradient(ellipse 100% 80% at 50% 30%,color-mix(in srgb,var(--gB) 3.5%,transparent) 0%,transparent 80%)}
+.app[data-theme=light] .home-wow:not(.lit) .wglow{background:radial-gradient(ellipse 72% 70% at 48% 30%,color-mix(in srgb,#68D4CB 8%,transparent) 0%,transparent 72%)}
+.app[data-theme=light] .home-wow .hfade{border-radius:20px 20px 0 0}
+.app[data-theme=light] .wh .cnt em{color:#526F08}
+.home-wow .bn.typo .pic::before{color:rgba(197,244,91,.1)}
+/* 07 режиссура появления: блик только у художественного ряда, всё — до 1,2 с */
+.intro .bn.hero .go3{animation:wUp .5s .18s cubic-bezier(.16,1,.3,1) both}
+.intro .wh{animation:wUp .4s .3s cubic-bezier(.16,1,.3,1) both}
+.intro .wc.live{animation:wUp .42s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(380ms + var(--c) * 45ms)}
+.intro .wc.soon{animation:wUp .4s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(540ms + var(--c) * 25ms + (var(--r) - 1) * 55ms)}
+.intro .wsep{animation:wUp .4s .5s both}
+.intro .wc.soon i::after{display:none}
+.intro .wc.live i::after{background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);animation:wShine .28s ease-out both;animation-delay:calc(620ms + var(--c) * 45ms)}
+@media (prefers-reduced-motion:reduce){.intro .wc.live,.intro .wc.soon,.intro .bn.hero .go3,.intro .wh,.intro .wsep{animation:none}.intro .wc.live i::after{display:none}}
+/* 03б кадр героя опущен и мягко уходит в темноту сверху — логотип не ложится на лица */
+.home-wow .bn.hero .pic{background:#0D171B}
+.home-wow .bn.hero .pic img{top:20px;height:calc(100% - 20px);-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.3) 34px,#000 104px);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.3) 34px,#000 104px)}
+.home-wow .hpromise{margin:20px 20px 0;letter-spacing:-.01em}
+/* «Первый свет», волна 3 — финальные правки Astra (W2: 8,93) */
+.home-wow .hpromise{margin-top:12px}
+.wc.live[data-id="bsa.illustrations"] i img{transform:scale(1.3)}
+.wc.soon i svg{transform:scale(1.1)}
+.home-wow:not(.lit) .wglow{background:radial-gradient(ellipse 72% 55% at 48% 28%,color-mix(in srgb,#68D4CB 13%,transparent) 0%,transparent 72%)}
+.app[data-theme=light] .home-wow:not(.lit) .wglow{background:radial-gradient(ellipse 72% 70% at 48% 30%,color-mix(in srgb,#68D4CB 13%,transparent) 0%,transparent 72%)}
+.home-wow .bn.typo .pic::before{color:rgba(197,244,91,.13)}
+.home-wow .bn.typo .pic{background:radial-gradient(ellipse 80% 70% at 70% 20%,#2F5650 0%,#17272E 45%,#0D171B 100%)}
+@media (max-height:800px){.home-wow .hpromise{display:none}}
+/* ---------- Мастерская: палитра Midnight Olive как на Главной (вкладка, страница формата, страница сборки) ---------- */
+.screen:is(:has(>.scroll>.wsearch),:has(.fcov),:has(.pkhead)){--ground:#0D171B;--ground-top:#17272E;--surface:#17272E;--surface-2:#23383F;--ink:#F6F8F7;--text:#E3EAEC;--meta:#A6B6C0;--muted:#A6B6C0;--lime:#C5F45B;--hair:rgba(255,255,255,.07);background:var(--ground)}
+.app[data-theme=light] .screen:is(:has(>.scroll>.wsearch),:has(.fcov),:has(.pkhead)){--ground:#F4F6F3;--ground-top:#FFFFFF;--surface:#FFFFFF;--surface-2:#E7EDEB;--ink:#142126;--text:#142126;--meta:#50616A;--muted:#50616A;--lime:#B8E026;--hair:rgba(20,33,38,.08)}
+.screen:is(:has(>.scroll>.wsearch),:has(.fcov),:has(.pkhead)) .scroll{background:var(--ground)}
+.screen:is(:has(>.scroll>.wsearch),:has(.fcov),:has(.pkhead)) :is(.ap i.th,.frow .thumb),.app[data-theme=light] .screen:is(:has(>.scroll>.wsearch),:has(.fcov),:has(.pkhead)) :is(.ap i.th,.frow .thumb){background:var(--surface-2)}
+.screen:is(:has(>.scroll>.wsearch),:has(.fcov),:has(.pkhead)) .ptop.solid{background:var(--ground)}
+.screen:is(:has(>.scroll>.wsearch),:has(.fcov),:has(.pkhead)) .ptop.solid .glass{background:var(--surface);border-color:var(--hair)}
+.screen:is(:has(>.scroll>.wsearch),:has(.fcov),:has(.pkhead)) .fixbtn{background:linear-gradient(180deg,color-mix(in srgb,var(--ground) 0%,transparent) 0,var(--ground) 50%)}
+.screen:has(.pkhead) .pkhead .psh{background:linear-gradient(180deg,rgba(13,23,27,.25) 0%,color-mix(in srgb,var(--pbg) 70%,#0D171B) 70%,var(--ground) 100%)}
+.app[data-theme=light] .screen:has(.pkhead) .pkhead .psh{background:linear-gradient(180deg,rgba(13,23,27,.25) 0%,color-mix(in srgb,var(--pbg) 70%,#0D171B) 62%,color-mix(in srgb,var(--pbg) 70%,#0D171B) 86%,var(--ground) 100%)}
 /* 2026-12-16 · вырез камеры (Dynamic Island). Шапки стояли на жёстких 40–52 px и на iPhone с «островом» (safe-area 59 px) заезжали под него.
    --sate — безопасная зона сверху от системы; --sat — она же, но не меньше прежних 44 px; --satx — сколько добавить к старым отступам.
    На компьютере и в артефакте --satx = 0, всё как было. Мокап на лендинге задаёт --sate сам (у iframe env() = 0). */
@@ -288,4 +458,18 @@ section.flow3{padding-bottom:12px}
 .spm .mt{top:calc(64px + var(--satx))}
 .spm>.x{top:calc(12px + var(--sate))}
 
-
+/* Путеводитель — шторка снизу (2026-12-16) вместо облака у стиха: меньше шума над текстом.
+   .gsh — обёртка у низа экрана: маскот выглядывает из-за верхнего края, под ним сама шторка .gcl.gsheet */
+.gsh{position:absolute;left:0;right:0;bottom:0;z-index:70;pointer-events:none;animation:gshin .42s cubic-bezier(.2,.9,.25,1) both}
+.gsh.out{animation:gshout .28s ease-in both}
+@keyframes gshin{from{transform:translateY(105%)}to{transform:none}}
+@keyframes gshout{to{transform:translateY(105%)}}
+.gsh .gpkw{position:relative;right:auto;top:auto;height:132px;margin:0 22px -20px auto;width:max-content;z-index:0;animation:gpkin .5s .18s var(--ease) both}
+.gcl.gsheet{position:relative;left:auto;right:auto;top:auto!important;z-index:1;pointer-events:auto;min-height:0!important;max-height:56vh;
+  padding:24px 20px calc(20px + env(safe-area-inset-bottom,0px));border-radius:28px 28px 0 0;
+  background:rgba(238,242,244,.93);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);
+  box-shadow:0 -1px 0 rgba(255,255,255,.7) inset,0 -18px 50px rgba(0,0,0,.45);animation:none}
+.gcl.gsheet::before{display:block;content:"";top:9px;left:50%;right:auto;width:38px;height:4px;border-radius:2px;transform:translateX(-50%);background:var(--g-cloud-ink);opacity:.18}
+.gcl.gsheet .gcx{top:12px;right:10px}
+@media (prefers-reduced-motion:reduce){.gsh,.gsh.out,.gsh .gpkw{animation:none}}
+.gcl.gsheet .gopt:not(.on):not(.own){background:rgba(25,37,42,.08)}

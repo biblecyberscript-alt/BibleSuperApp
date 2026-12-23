@@ -264,15 +264,8 @@ assets/chars/zichri-izhar.webp
 assets/chars/zilpah.webp
 assets/chars/zimran.webp
 assets/chars/zipporah.webp
-assets/fonts/caveat-cyr.woff2
-assets/fonts/caveat-lat.woff2
-assets/fonts/mono-cyr.woff2
-assets/fonts/mono-lat.woff2
-assets/fonts/roboto-cyr.woff2
-assets/fonts/roboto-lat.woff2
-assets/fonts/unbounded-cyr.woff2
-assets/fonts/unbounded-lat.woff2
 assets/guide/f1-read.webp
+assets/guide/f2-wave.webp
 assets/guide/icon-head.webp
 assets/guide/w1-hello.webp
 assets/guide/w2-think.webp
@@ -368,10 +361,6 @@ assets/ill/jhn9-anime.webp
 assets/ill/jhn9-cube.webp
 assets/ill/jhn9-cyber.webp
 assets/ill/jhn9-lowpoly.webp
-assets/ill/thumbs-anime.webp
-assets/ill/thumbs-cube.webp
-assets/ill/thumbs-cyber.webp
-assets/ill/thumbs-lowpoly.webp
 assets/map/flat/place-aenon.webp
 assets/map/flat/place-arimathea.webp
 assets/map/flat/place-bethabara.webp
@@ -415,7 +404,6 @@ assets/map/flat/route-sychar-galilee-jhn-4-43.webp
 assets/map/flat/route-sychar-jacobs-well-jhn-4-30.webp
 assets/map/flat/route-tiberias-outskirts-capernaum-jhn-6-17.webp
 assets/map/flat/route-tiberias-tiberias-outskirts-jhn-6-23.webp
-assets/map/overture.webp
 core/app-v3.css
 core/app-v3.js
 core/sdk.js
@@ -429,6 +417,7 @@ data/places-inner-v1.js
 data/portrait-frames-v1.js
 data/speakers-v1.js
 formats/dossier/index.js
+formats/game/assets/ag_fabius.webp
 formats/game/assets/ag_fabius_head.webp
 formats/game/assets/ag_felix_head.webp
 formats/game/assets/ag_guard.webp
@@ -489,6 +478,7 @@ formats/game/assets/p20/tobiah_donkeys.webp
 formats/game/assets/p20/trebius_guard.webp
 formats/game/assets/pisec.webp
 formats/game/assets/quintus.webp
+formats/game/assets/roman.webp
 formats/game/assets/sabinus.webp
 formats/game/assets/severus.webp
 formats/game/assets/simeon.webp
@@ -505,5 +495,5 @@ map/index.html
 thumb.png
 assets/thumbs/map.svg
 assets/thumbs/map-cover.webp
+assets/thumbs/ill.webp
 assets/thumbs/game.webp
-assets/facts/scenes.webp

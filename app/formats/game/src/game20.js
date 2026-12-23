@@ -1,4 +1,4 @@
-// «Заместитель Пилата» — кампания «20 историй», формат «Заместитель Пилата» (bsa.game).
+// «Заместитель Пилата» — кампания «20 историй», формат «Игровой режим» (bsa.game).
 // Сборка: node formats/game/build20.mjs. Логика партии — дословно play() из narrative/pilate20/sim.mjs (вставляется на место @SIM).
 // Здесь только переходник: кадры симулятора → экраны sections[0] (контракт экрана v7, см. ENGINE.md).
 // Ход хранится журналом: [{t:'seed',seed}, действия…]; состояние — повтором журнала.
@@ -12,7 +12,7 @@
   const LABEL = { pilate: 'Пилат', treasury: 'Казна', order: 'Порядок', communities: 'Общины' };
   const HELP = {
     pilate: 'Доверие префекта Пилата. Без него — отставка. А если он доверит вам слишком много, в претории решат, что вы метите на его место.',
-    treasury: 'Казна: зерно, стройки, жалованье гарнизону. Пустая — беда. Переполненная — тоже: значит, серебро лежит в сундуках, пока город чинит дороги своими руками.',
+    treasury: 'Казна Кесарии: зерно, стройки, жалованье гарнизону. Пустая — беда. Переполненная — тоже: значит, серебро лежит в сундуках, пока город чинит дороги своими руками.',
     order: 'Порядок в городе: гавань, улицы, ворота. Ни бунта, ни солдат на каждом углу.',
     communities: 'Как к вам относятся общины: иудеи, самаряне, горожане-язычники, купцы.'
   };
@@ -84,22 +84,22 @@
   const dot = t => /[.!?…»"]$/.test(String(t).trim()) ? t : String(t).trim() + '.';
   const PILATE = { key: 'Понтий Пилат', who: { key: 'Понтий Пилат', name: 'Понтий Пилат', role: 'префект Иудеи', label: 'Понтий Пилат, префект Иудеи', portrait: 'assets/chars/pontius-pilate.webp', tone: 'boss' }, first: 1, times: 0,
     facts: ['В 1961 году в Кесарии нашли камень с надписью. Она сохранилась не целиком, но в ней Пилат назван префектом Иудеи.',
-      'Ночью внёс в Иерусалим знамёна с изображениями кесаря. Толпа пришла в Кесарию и пять дней и ночей лежала ниц у его дома; он приказал знамёна вернуть (Иосиф Флавий, Иудейская война 2.9.2–3).',
+      'Внёс в Иерусалим штандарты с изображением кесаря; иудеи пять дней стояли у его дома в Кесарии (Иосиф Флавий, Иудейские древности 18.3.1; Иудейская война 2.9.2–3).',
       'Филон Александрийский называет его упрямым и жестоким (О посольстве к Гаю 38).',
-      'Лука называет его правителем Иудеи в пятнадцатый год Тиберия (Лк 3:1).'] };
+      'Правил Иудеей в пятнадцатый год правления Тиберия (Лк 3:1).'] };
   const TONE = k => /guard|centurion|gate_chief|lucius/.test(k) ? 'army' : /treasurer|money|levy/.test(k) ? 'treasury' : /prefect|adviser|supervisor|envoy/.test(k) ? 'boss' : /elder|mourner|pilgrim/.test(k) ? 'temple' : 'people';
   const isLetter = n => n.story_id === 'F';
   const SEVERUS = { key: 'Север', name: 'Север', role: 'советник префекта', label: 'Север, советник префекта', portrait: A + 'severus.webp', tone: 'boss' };
   const STORY = Object.fromEntries(campaign.stories.map(s => [s.id, s.title]));
-  const VERSION = 5; // версия сценария: старый журнал ходов к новой очереди карточек не подходит
+  const VERSION = 4; // версия сценария: старый журнал ходов к новой очереди карточек не подходит
   // Итог службы: по одному последствию из трёх разных областей — человек, город, личный выбор.
   function consequences(F, seed) {
     const person = [], city = [], self = [];
     if (F.lucius_post === 'watch_leader') person.push('Луций командует сменой у ворот, и не по просьбе отца.');
-    if (F.kleon === 'protected') person.push('Клеон остаётся под защитой стражи. Его жалобу взялись разбирать.');
+    if (F.kleon === 'protected') person.push('Клеон остаётся под защитой стражи. Его жалобу приняли к рассмотрению.');
     else if (F.kleon === 'allowed_out') person.push('Клеон ушёл из города к дяде.');
     if (F.nathan === 'extradited') person.push('Писца Нафана увели люди Антипы. Что с ним в Галилее, неизвестно.');
-    else if (F.nathan === 'safe') person.push('Писец Нафан остался в Кесарии: вину его никто не доказал.');
+    else if (F.nathan === 'safe') person.push('Писец Нафан остался в Кесарии: его вину не доказали.');
     if (F.grove_road === 'approved') person.push(F.grove_compensation === 'paid' ? 'Матфию заплатили за оливы. Он сажает новые деревья на другом участке.'
       : F.grove_compensation === 'policy' ? 'Матфий добился переговоров о возмещении. Оливы его отца уже срублены.'
       : F.grove_compensation === 'denied' ? 'Оливы Матфия срубили, и он не получил ни монеты.'
@@ -257,7 +257,7 @@
     pilate: ['Префект перестал звать вас к столу. Говорят, он уже ищет другого заместителя.', 'Префект поручает вам всё больше. В претории шепчутся, что вы метите на его место.'],
     treasury: ['Казначей показывает пустые сундуки. Гарнизону нечем платить к новолунию.', 'Сундуки ломятся, а город нищает. Из Рима могут спросить, откуда столько.'],
     order: ['На рынке драки, у ворот толпа. Стража не успевает.', 'Солдаты на каждом углу. Город молчит, но смотрит исподлобья.'],
-    communities: ['Народ недоволен. На рынке, в синагоге и у языческих храмов ваше имя произносят со злостью.', 'Общины несут вам дары наперебой. Префект спрашивает, чей вы человек.'] };
+    communities: ['Народ недоволен. В синагоге и на рынке ваше имя произносят со злостью.', 'Общины несут вам дары наперебой. Префект спрашивает, чей вы человек.'] };
   const WARN_GATE = {
     pilate: ['Префект требует ежедневных донесений от вашей стражи. Похоже, он больше не доверяет вашим словам.', 'Префект хвалит ваши ворота при всех. Его советники смотрят на вас настороженно.'],
     treasury: ['Казначей урезал довольствие страже ворот. Говорит, взять больше негде.', 'Пошлины у ворот текут рекой. Купцы жалуются, что с них дерут втридорога.'],
@@ -265,9 +265,9 @@
     communities: ['У ворот на вас смотрят исподлобья. Старейшины больше не здороваются.', 'Старейшины хвалят вас при каждом случае. Префект спрашивает, чей вы человек.'] };
   const SEVERUS_M2 = 'В первый месяц к вам приходили с просьбами. Теперь приходят с подарками. Они уже знают, чего вы стоите. Или думают, что знают.';
   const ORDER2 = 'Префект в гневе: «Я поставил его у ворот, а он и там всё портит». В претории о вас больше не вспоминают добрым словом.';
-  const WARN_SEVERUS = [{ by: null, text: 'Купцы понесут вам подарки, старейшины — жалобы, а Пилат потребует порядка.' },
-    { by: null, text: 'Если город начнёт хвалить вас больше, чем его, я бы насторожился.' },
-    { by: null, text: 'Держите шкалы наверху подальше от краёв.' }];
+  const WARN_SEVERUS = [{ by: null, text: 'Купцы принесут вам подарки. Старейшины потребуют справедливости. Пилат потребует порядка.' },
+    { by: null, text: 'И ещё одно. Если однажды весь город станет хвалить вас больше, чем его, я бы на вашем месте насторожился.' },
+    { by: 'Совет', text: 'Держите четыре шкалы наверху между краями: опасны и пустая, и полная. Нажмите на шкалу, чтобы узнать почему.' }];
   const GOAL = 'Проживите три месяца на службе у Пилата. Пока от вашего слова зависит судьба других людей, найдите способ помочь собственной дочери.';
   // Пилат сам напоминает о себе в начале второго месяца — голос зависит от его доверия.
   function pilateNote(v) {
@@ -295,9 +295,9 @@
     const L = st.finL, F = L.flags, target = campaign.rome.target, money = L.wallet + (st.ringSold ? campaign.ring_value : 0);
     const home = money >= target
       ? ['Вы пересчитали серебро ещё раз. ' + coins(money) + '.', 'На дорогу, жильё и лекаря в Риме хватит. Поможет ли он Ливии, вы по-прежнему не знаете.']
-      : ['В кошельке ' + coins(money) + '. До поездки в Рим не хватает ещё ' + (target - money) + '.', 'Три месяца вы находили серебро для чужих дорог, зерна и воды. Остаётся накопить на дорогу для своей дочери.'];
+      : ['В кошельке ' + coins(money) + '. До поездки в Рим не хватает ещё ' + (target - money) + '.', 'Вы три месяца находили серебро для чужих дорог, зерна и воды. Теперь его нужно найти для собственной дочери.'];
     const ps = F.short_physician || 0, fs = F.short_fuel || 0;
-    const care = ps ? (ps === 1 ? 'Один месяц' : ps === 2 ? 'Два месяца' : 'Три месяца') + ' вы посылали лекарю меньше, чем он просил. Он приходил реже.' : 'Лекарю за все визиты заплачено сполна. Жена знает, чего вам это стоило.';
+    const care = ps ? (ps === 1 ? 'Один месяц' : ps === 2 ? 'Два месяца' : 'Три месяца') + ' вы посылали лекарю меньше, чем он просил. Он приходил реже.' : 'Все визиты лекаря оплачены. Жена знает, чего вам это стоило.';
     const warm = fs ? 'Дома ' + times(fs) + ' топили одну комнату, и Ливия спала рядом с матерью.' : null;
     const extra = [];
     if (st.ringSold) extra.push('Перстень Зенона остался у ювелира в Кесарии.');
@@ -309,7 +309,6 @@
     const L = f.live, F = L.flags, target = campaign.rome.target;
     st.finL = L;
     const news = consequences(F, st.seed);
-    st.news = news;
     st.extra.push(doc({ id: 'fin_news', who: SEVERUS, lines: [{ by: null, text: 'Сегодня вас сменят. Я собрал последние вести о людях, которых вы принимали. Думал, вы захотите узнать.' }].concat(news.map(x => ({ by: x[0], text: x[1] }))) }));
     if (F.transferred) st.extra.push(tap({ kind: 'letter', id: 'fin_pilate', hand: 'boss', who: PILATE.who, from: 'Письмо префекта', lines: [pilateLetter(F, st.post2)] }));
     else st.extra.push(doc({ id: 'fin_pilate', who: SEVERUS, lines: [{ by: null, text: 'Приказ префекта о вашем отстранении остаётся в силе. Сегодня кончается и служба у ворот. Завтра можете отправляться домой.' }].concat(F.lucius_post === 'watch_leader' ? [{ by: null, text: 'Луций просил передать: он запомнит, кто дал ему начать с простой службы.' }] : []) }));
@@ -350,66 +349,12 @@
       st.notes.cargo = true;
       st.extra.push(doc({ id: 'cargo', who: person('Децим', 'стражник ворот', 'ag_guard', 'army'), lines: [{ by: null, text: 'Со склада у ворот дважды выдали зерно по одному приказу. Сегодня явился третий гонец с такой же печатью. Он ждёт у ворот. Вы ведь искали, куда пропадают казённые грузы?' }] }));
     }
-    if (f.kind === 'card' && /^G04/.test(f.node.id) && !st.notes.rumor) {
-      st.notes.rumor = true;
-      st.extra.push(doc({ id: 'rumor_gate', who: person('Децим', 'стражник ворот', 'ag_guard', 'army'), lines: [{ by: null, text: 'Паломники в очереди спорят о человеке из Галилеи по имени Иисус. Один говорит: лекарь. Другой: пророк. Третий машет рукой: мало ли кто сейчас ходит по дорогам и собирает народ.' }] }));
-    }
     if (f.kind === 'card' && f.month === 2 && L.role === 'deputy_prefect' && !st.notes.pilate) {
       st.notes.pilate = true;
       st.extra.push(doc({ id: 'severus_m2', who: SEVERUS, lines: [{ by: null, text: SEVERUS_M2 }] }));
       st.extra.push(tap({ kind: 'letter', id: 'pilate_note', hand: 'boss', who: PILATE.who, from: 'Записка префекта', lines: [pilateNote(L.stats.pilate)] }));
     }
   }
-  // Вопросы себе в конце: из своих решений, без оценок и без верного ответа.
-  const QUESTIONS = {
-    person: [
-      ['nathan', 'extradited', 'Писца Нафана увели люди Антипы. Что вы взвешивали, когда решали о нём?'],
-      ['nathan', 'safe', 'Нафана вы людям Антипы не отдали. Что в его истории показалось вам правдой?'],
-      ['kleon', 'protected', 'Клеон ждал решения под защитой стражи. Что вам было бы труднее всего на месте того, кто это решает?'],
-      ['kleon', 'allowed_out', 'Клеон ушёл из города к дяде. Как вы думаете, что ждёт его дальше?'],
-      ['courier_forgiven', true, 'Феликс сам признался, что прочёл письмо, и вы его простили. Что для вас значит такое признание?'],
-      ['courier_forgiven', false, 'Феликс сам признался, и вы передали дело старшему. Что для вас значит чужое письмо?'],
-      ['lucius_post', 'watch_leader', 'Луций дорос до смены у ворот. Когда вы сами брались за дело, к которому не были готовы?']],
-    city: [
-      ['dor_tax', 'relief', 'Вы простили селению у Дора сбор. Давали ли вы кому-то отсрочку в своей жизни? Что из этого вышло?'],
-      ['dor_land', 'ceded', 'Семьи у Дора пашут свою бывшую землю уже на Симона. Что они потеряли, кроме земли?'],
-      ['water_source', 'private_paid', 'Воду в южном квартале продают за плату. Как это решение выглядит из окна того квартала?'],
-      ['water_source', 'public_purchase', 'Город выкупил источник. Что в этом решении далось легко, а что нет?'],
-      ['grove_road', 'approved', 'Дорога прошла через оливы Матфия. Есть ли у вас место, которое вы не отдали бы ни за какую пользу?'],
-      ['grove_road', null, 'Роща Матфия уцелела, а повозки идут в обход. Что вы цените выше скорости?']]
-  };
-  function reflect(st) {
-    const F = st.finL.flags, seed = st.seed, out = [];
-    const pick = (list, k) => list.length ? list[(seed + k) % list.length] : null;
-    const match = q => q[1] === null ? F[q[0]] && F[q[0]] !== 'approved' : F[q[0]] === q[1];
-    const self = [];
-    if (F.malch_ring === true) self.push(['ring', 'Перстень Зенона всё ещё у вас. Что он для вас: золото на дорогу или обязательство?']);
-    else if (F.malch_case || F.malch_expects_favor || F.malch_ring === false) self.push(['noring', 'Перстень Зенона вы у себя не оставили. Что вы тогда взвешивали?']);
-    if (st.reply === 'wife') self.push(['wife', 'Вы просили жену писать правду, даже когда страшно. Кому вы сами могли бы написать такие слова?']);
-    if (st.reply === 'daughter') self.push(['daughter', 'Вы написали Ливии о раковине. Что из детства вы помните так же ясно?']);
-    const p = pick(QUESTIONS.person.filter(match), 0), c = pick(QUESTIONS.city.filter(match), 1), own = pick(self, 2);
-    for (const q of [p, c]) if (q) out.push({ id: q[0] + '_' + q[1], text: q[2] });
-    if (out.length < 2 && own) out.push({ id: own[0], text: own[1] });
-    out.splice(2);
-    out.push({ id: 'f05', text: 'Жена спрашивает, где найти Человека, о котором услышала. Что бы вы ей ответили?' });
-    return out;
-  }
-  // «Что здесь правда»: коротко, с источниками; спорное названо спорным.
-  const TRUTH = {
-    real: [
-      ['Понтий Пилат управлял Иудеей около десяти лет при Тиберии. Его должность — префект: так написано на камне с его именем, найденном в Кесарии в 1961 году (камень теперь в Музее Израиля).', 'Иосиф Флавий, Иудейские древности 18.4.2; надпись из Кесарии. Тацит позже называет его прокуратором (Анналы 15.44).'],
-      ['Кесарию на берегу моря построил Ирод Великий: гавань, храм в честь кесаря, театр. Здесь жил префект.', 'Иосиф Флавий, Иудейская война 1.21.5–8; Иудейские древности 15.9.6.'],
-      ['Легиона в Иудее тогда не было: службу несли вспомогательные отряды, набранные большей частью из местных язычников — из Кесарии и Себастии.', 'Иосиф Флавий, Иудейские древности 19.9.2.'],
-      ['Бенефициарий — солдат, которого начальник освобождал от обычной службы для особых поручений.', 'Римская военная должность, известна по надписям.'],
-      ['Пилат внёс в Иерусалим знамёна с изображениями кесаря и отступил, когда народ пять дней и ночей не уходил от его дома; он же взял деньги храма на водопровод, и это вызвало волнения.', 'Иосиф Флавий, Иудейская война 2.9.2–4; Иудейские древности 18.3.1–2.'],
-      ['Ирод Антипа правил Галилеей и Переей как тетрарх, отдельно от префекта.', 'Лк 3:1; Иосиф Флавий, Иудейские древности 18.'],
-      ['Об исцелении слуги сотника из Капернаума пишут Матфей и Лука, о сыне царедворца — Иоанн.', 'Мф 8:5–13; Лк 7:1–10; Ин 4:46–54.']],
-    made: [
-      ['Должности «заместитель префекта» не было. Герой, его семья, все просители и их истории придуманы.', ''],
-      ['Жалованье, цены, пошлины и стоимость дороги в Рим — условные числа для игры.', ''],
-      ['Раб в Риме считался имуществом хозяина. Правила, по которым раб мог искать защиты от жестокости у статуи императора, известны только со II века. История Клеона упрощена.', 'Гай, Институции 1.52–53.'],
-      ['Слухи и письма о Иисусе придуманы как голоса современников. Слов от Его лица в игре нет.', '']],
-    note: 'Обложка и портреты — художественные образы, не реконструкция одежды и оружия.' };
   const scr = st => st.extra.length ? st.extra[0] : screenOf(st.frame, st);
   function accepts(scr, a) {
     if (scr.input === 'order') return !!a && a.t === 'send' && Array.isArray(a.team) && a.team.length === 1;
@@ -473,28 +418,11 @@
     for (const a of log.slice(kept.length)) if (step(st, a)) kept.push(a);
     return { st, screen: scr(st), log: kept };
   }
-  // Несколько последних разборов: ход на обе стороны можно посчитать заранее, пока игрок думает.
-  const memo = new Map();
-  function current(log) {
-    const k = JSON.stringify(log || []); let r = memo.get(k);
-    if (!r) { r = replay(log); memo.set(k, r); if (memo.size > 4) memo.delete(memo.keys().next().value); }
-    return r;
-  }
-  // Портреты следующих экранов: интерфейс декодирует их до того, как они понадобятся.
-  function peek(ch) {
-    const log = getLog(ch); if (!log.length || log[0].t !== 'seed' || log[0].v !== VERSION) return [];
-    const r = current(log), acts = r.screen.input === 'swipe' ? [{ t: 'swipe', side: 'left' }, { t: 'swipe', side: 'right' }] : r.screen.input === 'tap' ? [{ t: 'tap' }] : [];
-    return acts.map(a => { const x = current(r.log.concat([a])).screen; return x.who && x.who.portrait; }).filter(Boolean);
-  }
+  let memo = { key: null, r: null };
+  function current(log) { const k = JSON.stringify(log || []); if (memo.key !== k) memo = { key: k, r: replay(log) }; return memo.r; }
 
   function view(r, chapterId) {
-    const { st } = r, f = st.frame, L = f.live, prev = st.prev || L, post = POST[L.role] || POST.deputy_prefect;
-    let screen = r.screen;
-    if (screen.kind === 'finale' && st.finL) {
-      const F = st.finL.flags, target = campaign.rome.target, money = st.finL.wallet + (st.ringSold ? campaign.ring_value : 0);
-      screen = Object.assign({}, screen, { news: st.news || [], reflect: reflect(st),
-        home: money >= target ? 'На дорогу Ливии в Рим собрано ' + money + ' из ' + coins(target) + '. Корабль из Кесарии уходит весной.' : 'На дорогу Ливии в Рим отложено ' + money + ' из ' + coins(target) + '.' });
-    }
+    const { st, screen } = r, f = st.frame, L = f.live, prev = st.prev || L, post = POST[L.role] || POST.deputy_prefect;
     const limit = f.month < campaign.months.gates_at ? campaign.months.deputy_screens[f.month - 1] : 0;
     const scales = SC.map(k => ({ id: k, label: LABEL[k] || k, value: L.stats[k], edge: L.stats[k] <= 0 || L.stats[k] >= 100 }));
     const finished = screen.kind === 'finale';
@@ -529,7 +457,7 @@
       arrows: st.decisions < 10, hintLabels: st.decisions < 6,
       desk: [{ id: 'purse', kind: 'purse', title: 'Кошель', amount: L.wallet, entries: L.money.map(m => ({ label: m.label, amount: m.delta })) }].concat(rome, keep),
       dossier: [PILATE].concat([...st.met.values()].map(m => ({ key: m.who.key, who: m.who, first: m.first, times: m.times, facts: m.facts.slice(-4) }))),
-      case: [], scaleHelp: HELP, truth: TRUTH,
+      case: [], scaleHelp: HELP,
       delta: { scales: SC.map(k => ({ id: k, d: L.stats[k] - prev.stats[k] })), purse: L.wallet - prev.wallet },
       ending: finished ? 'gate' : null, turnsMade: r.log.length, log: r.log.length
     };
@@ -557,7 +485,7 @@
   }
   const banner = { id: 'game', title: 'Заместитель Пилата', subtitle: 'Игра 16+: Кесария Приморская, служба при Пилате' };
   BSA.register({
-    id, name: 'Заместитель Пилата', version: '8.0.0', kind: 'tool', levels: [3],
+    id, name: 'Игровой режим', version: '8.0.0', kind: 'tool', levels: [3],
     requires: ['bsa.dossier'], optionalDependencies: [],
     activation: ['onPage:game'], permissions: ['storage', 'progress'],
     contributes: { 'home.banners': { lockedBanner: Object.assign({ cta: 'Включить', open: 'format:' + id }, banner) }, 'home.tiles': {}, pages: {} },
@@ -569,7 +497,6 @@
     commands: {
       act({ chapterId = 'JHN.18', action }) { if (!unlocked(chapterId)) return false; return push(chapterId, action); },
       restart({ chapterId = 'JHN.18' }) { return setLog(chapterId, []); },
-      peek({ chapterId = 'JHN.18' }) { return unlocked(chapterId) ? peek(chapterId) : []; },
       choose({ chapterId = 'JHN.18', choice }) { if (!unlocked(chapterId) || !['yes', 'no'].includes(choice)) return false; const a = legacyAction(current(seeded(getLog(chapterId))).screen, choice); return !!a && push(chapterId, a); }
     }
   });

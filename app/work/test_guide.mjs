@@ -38,8 +38,7 @@ check('Независим от Карты и Досье, вход и первы�
   assert.deepEqual(p.next.params, {verseId: 'JHN.1.1', stepId: 'step:1a'});
   assert.equal(p.areas.length, 6);
   assert.equal(p.areas[0].state, 'current');
-  assert.ok(p.images.items.every(t => t.line === null));
-  assert.equal(p.images.total, 5);
+  assert.ok(p.truths.items.every(t => t.line === null));
   const inl = z(b, 'reader.inline', {chapterId: 'JHN.1', mode: 'step', stepId: 'step:1a'});
   assert.equal(inl[0].before, 'JHN.1.1');
   assert.equal(inl[0].block.hook.theme.id, 'who');
@@ -59,11 +58,11 @@ check('Значки: в простом чтении «?» + «i», в шаге �
   assert.deepEqual(read.filter(r => r.mark.kind === 'question').map(r => r.verseId), ['JHN.4.9', 'JHN.4.29', 'JHN.4.50'], '«?» видны и в простом чтении (аудит пастора)');
   const step = z(b, 'reader.gutter', {chapterId: 'JHN.4', mode: 'step', stepId: 'step:4a'});
   assert.deepEqual(step.filter(r => r.mark.kind === 'question').map(r => r.verseId), ['JHN.4.9']);
-  assert.deepEqual(step.filter(r => r.mark.kind === 'fact').map(r => r.verseId), ['JHN.4.6', 'JHN.4.9', 'JHN.4.20', 'JHN.4.27', 'JHN.4.46', 'JHN.4.20', 'JHN.4.21', 'JHN.4.25', 'JHN.4.35', 'JHN.4.36'], 'факты видны по всей главе');
+  assert.deepEqual(step.filter(r => r.mark.kind === 'fact').map(r => r.verseId), ['JHN.4.6', 'JHN.4.9', 'JHN.4.20', 'JHN.4.27', 'JHN.4.46'], 'факты видны по всей главе');
   const q = step.find(r => r.mark.kind === 'question').mark;
   assert.equal(q.options.length, 2);
   assert.equal(q.own, true);
-  assert.ok(!('truth' in q), 'под ответом нет выводов приложения');
+  assert.deepEqual(q.truth, {n: 1, line: null}, 'название будущей истины скрыто');
   const f = step.find(r => r.mark.kind === 'fact').mark;
   assert.ok(!('total' in f.event) && !('hidden' in f));
   for (let c = 1; c <= 21; c++) for (const mode of ['read', 'step']) {
@@ -95,7 +94,7 @@ check('Тема, ответ «Свои мысли», скрытие и удал�
   assert.equal(page(b, {page: 'chronicle'}).chapters[0].events.find(e => e.id === 'ev:4-well').answer, null);
 });
 
-check('Шаги → главы, образ «Вода», итог шага, факты только открытые', () => {
+check('Шаги → главы, истина 1, итог шага, факты только открытые', () => {
   const {b} = boot();
   cmd(b, 'onboard', {});
   cmd(b, 'stepDone', {stepId: 'step:1a'});
@@ -103,24 +102,24 @@ check('Шаги → главы, образ «Вода», итог шага, фа
   cmd(b, 'stepDone', {stepId: 'step:1b'});
   assert.deepEqual(json(b.state.readChapters), ['JHN.1']);
   cmd(b, 'stepDone', {stepId: 'step:2'});
-  cmd(b, 'stepDone', {stepId: 'step:3'});
   assert.equal(b.discoveries.list(R, 'truth').length, 0);
-  cmd(b, 'stepDone', {stepId: 'step:4a'});
-  assert.deepEqual(json(b.discoveries.list(R, 'truth').map(d => d.id)), ['image:water']);
-  assert.deepEqual(json(b.discoveries.list(R, 'form').map(d => d.id)), ['drop']);
-  const sum = z(b, 'reader.inline', {chapterId: 'JHN.4', mode: 'step', stepId: 'step:4a'})[1].block;
-  assert.equal(sum.image.title, 'Вода');
-  assert.ok(sum.image.verse.text.includes('источником воды'));
-  assert.ok(sum.image.question.includes('?'));
+  cmd(b, 'stepDone', {stepId: 'step:3'});
+  assert.deepEqual(json(b.discoveries.list(R, 'truth').map(d => d.id)), ['truth:love']);
+  assert.deepEqual(json(b.discoveries.list(R, 'form').map(d => d.id)), ['heart']);
+  const sum = z(b, 'reader.inline', {chapterId: 'JHN.3', mode: 'step', stepId: 'step:3'})[1].block;
+  assert.equal(sum.truth.title, 'Бог любит людей');
+  assert.ok(sum.truth.verse.text.startsWith('Ибо так возлюбил'));
+  assert.deepEqual(sum.opened, []);
   assert.ok(cmd(b, 'openFact', {factId: 'bronze-serpent'}));
   assert.equal(cmd(b, 'openFact', {factId: 'bronze-serpent'}), false);
   assert.deepEqual(z(b, 'reader.inline', {chapterId: 'JHN.3', mode: 'step', stepId: 'step:3'})[1].block.opened.map(f => f.factId), ['bronze-serpent']);
   const p = page(b);
-  assert.equal(p.images.items[0].line, 'Вода');
-  assert.equal(p.pendingImages[0].id, 'image:water');
-  cmd(b, 'seen', {kind: 'scene', id: 'image:water'});
-  assert.equal(page(b).pendingImages.length, 0);
-  assert.equal(page(b, {page: 'scene', scene: 'image', imageId: 'image:water'}).image.title, 'Вода');
+  assert.equal(p.truths.items[0].line, 'Бог любит людей');
+  assert.equal(p.pendingTruths[0].id, 'truth:love');
+  cmd(b, 'seen', {kind: 'scene', id: 'truth:love'});
+  assert.equal(page(b).pendingTruths.length, 0);
+  const q = z(b, 'reader.gutter', {chapterId: 'JHN.4', mode: 'step', stepId: 'step:4a'}).find(r => r.mark.kind === 'question').mark;
+  assert.equal(q.truth.line, 'Бог любит людей');
   const night = page(b, {page: 'chronicle'}).chapters.find(c => c.chapter === 3).events.find(e => e.id === 'ev:3-night');
   assert.deepEqual(night.facts.map(f => f.factId), ['bronze-serpent']);
   assert.ok(!JSON.stringify(page(b, {page: 'chronicle'})).includes('hidden'));
@@ -194,8 +193,7 @@ check('Данные: цитаты точны, пределы длины, яко�
   const text = ref => { const [, c, v] = ref.split('.'); return w.BSA_TEXT.chapters[c - 1].verses[v - 1].t; };
   const src = source('formats/research/index.js');
   const grab = name => vm.runInNewContext('(' + src.split('const ' + name + ' = ')[1].split(/;\n/)[0] + ')');
-  const EVENTS = grab('EVENTS'), STEPS = grab('STEPS'), facts = grab('facts'), MORE = [grab('MORE_A'), grab('MORE_B'), grab('MORE_C')];
-  const QUESTIONS = Object.assign(grab('QUESTIONS'), ...MORE.map(m => m.questions));
+  const EVENTS = grab('EVENTS'), QUESTIONS = grab('QUESTIONS'), STEPS = grab('STEPS'), facts = grab('facts');
   const inRef = (v, ref) => { const [, c, r] = ref.split('.'), [a, z2] = r.split('-').map(Number), [, vc, vv] = v.split('.'); return vc === c && +vv >= a && +vv <= z2; };
   for (const e of EVENTS) {
     assert.ok(e.key.text.length <= 60, e.id);
@@ -214,71 +212,22 @@ check('Данные: цитаты точны, пределы длины, яко�
     assert.ok(text(f.verseId).includes(f.phrase), 'фраза факта ' + f.factId);
     assert.ok(inRef(f.verseId, EVENTS.find(e => e.id === f.event).ref), 'факт внутри события ' + f.factId);
   }
-  for (const f of MORE.flatMap(m => m.facts)) {
-    assert.ok(text(f.verseId).includes(f.phrase), 'фраза факта ' + f.factId);
-    assert.ok(inRef(f.verseId, EVENTS.find(e => e.id === f.event).ref), 'факт внутри события ' + f.factId);
-  }
-  for (const f of MORE.flatMap(m => m.dossierFacts)) assert.ok(text(f.verseId).includes(f.phrase), 'фраза факта о человеке ' + f.factId);
   const perEvent = {};
   facts.forEach(f => { perEvent[f.event] = (perEvent[f.event] || 0) + 1; });
   assert.ok(Object.values(perEvent).every(x => x >= 1 && x <= 3));
 });
 
-check('Финал «Оглянуться на книгу»: сцена и свой вопрос, без выбора веры и церквей', () => {
+check('Финал, после выбора, церкви-заглушка', () => {
   const {b} = boot();
-  cmd(b, 'onboard', {});
-  cmd(b, 'stepDone', {stepId: 'step:1a'});
   const fin = page(b, {page: 'scene', scene: 'finale'});
-  assert.equal(fin.title, 'Оглянуться на книгу');
-  assert.deepEqual(fin.questions.map(q => q.id), ['scene', 'question']);
-  assert.ok(fin.questions[0].options.length > 0, 'сцены только из пройденных шагов');
-  assert.ok(fin.questions[0].options.every(o => o.chapter === 1));
-  const pick = fin.questions[0].options[0].id;
-  assert.ok(cmd(b, 'reflect', {scene: pick}));
-  assert.ok(cmd(b, 'reflect', {question: 'Зачем два дня ждать?'}));
-  assert.equal(cmd(b, 'reflect', {scene: 'ev:none'}), false);
-  const again = page(b, {page: 'scene', scene: 'after'});
-  assert.equal(again.questions[0].chosen, pick);
-  assert.equal(again.questions[1].value, 'Зачем два дня ждать?');
-  assert.equal(again.actions[0].label, 'Перечитать эту сцену');
-  assert.equal(cmd(b, 'choose', {choice: 'trust'}), false);
-  assert.equal(page(b, {page: 'churches'}).kind, 'guidePlan');
-  assert.ok(!/довериться|Господи|Церкви/.test(JSON.stringify([fin, again, z(b, 'home.banners')])));
-  assert.ok(cmd(b, 'restart'));
-  assert.equal(page(b, {page: 'scene', scene: 'finale'}).questions[1].value, '');
-});
-
-check('Старый прогресс: прежние истины и ответы без версии не ломают загрузку', () => {
-  const storage = memory();
-  const {b} = boot(storage);
-  cmd(b, 'onboard', {});
-  ['step:1a', 'step:1b', 'step:2', 'step:3', 'step:4a'].forEach(s => cmd(b, 'stepDone', {stepId: s}));
-  const st = JSON.parse(storage.getItem(key));
-  st.discoveries = st.discoveries.filter(d => d.kind !== 'truth' && d.kind !== 'form')
-    .concat([{formatId: R, kind: 'truth', id: 'truth:love', book: 'JHN'}, {formatId: R, kind: 'form', id: 'heart', book: 'JHN'}]);
-  st.storage[R].answers = {'q:4-9': {option: 'a'}, 'q:2-10': {option: 'own', text: 'Мои слова'}};
-  st.storage[R].choice = 'trust';
-  delete st.storage[R].seen;
-  storage.setItem(key, JSON.stringify(st));
-  const {b: b2} = boot(storage);
-  const p = page(b2);
-  assert.equal(p.images.open, 1, 'старые truth:* не считаются');
-  assert.equal(p.pendingImages.length, 0, 'открытое задним числом не всплывает');
-  const ch = page(b2, {page: 'chronicle'});
-  assert.ok(ch.chapters.length > 0);
-  const q = z(b2, 'reader.gutter', {chapterId: 'JHN.4', mode: 'step', stepId: 'step:4a'}).find(r => r.mark.kind === 'question').mark;
-  assert.equal(q.answered, null, 'варианты ответа изменились: старый выбор не показываем');
-});
-
-check('Обложки глав: «где и когда» и строка контекста с источником', () => {
-  const {w} = boot();
-  const m = w.BSA_CHAPTER_META;
-  assert.equal(Object.keys(m).length, 21);
-  for (const [c, x] of Object.entries(m)) {
-    assert.ok(x.when && x.when.length <= 42, 'when ' + c);
-    assert.ok(x.ctx && x.ctx.length <= 120, 'ctx ' + c);
-    assert.ok(x.ctxSrc, 'ctxSrc ' + c);
-  }
+  assert.ok(fin.verse.text.includes('дабы вы уверовали'));
+  assert.equal(fin.options.length, 3);
+  assert.ok(cmd(b, 'choose', {choice: 'trust'}));
+  assert.ok(page(b, {page: 'scene', scene: 'after'}).content.prayer);
+  const c = page(b, {page: 'churches', query: 'алматы'});
+  assert.equal(c.results.length, 1);
+  assert.equal(c.stub, true);
+  assert.ok(page(b, {page: 'churches', query: 'Тромсё'}).empty);
 });
 
 console.log('Пройдено проверок: ' + n);

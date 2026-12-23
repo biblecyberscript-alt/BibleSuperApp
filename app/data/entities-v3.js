@@ -29,7 +29,6 @@ window.BSA_ENTITIES={
         12,
         13,
         14,
-        15,
         16,
         17,
         18,
@@ -170,11 +169,9 @@ window.BSA_ENTITIES={
     },
     "person:wedding-master": {
       "type": "person",
-      "name": "Распорядитель пира в Кане",
+      "name": "Начальник пира в Кане",
       "short": "Распорядитель брачного пира",
-      "aka": [
-        "Распорядитель пира"
-      ],
+      "aka": [],
       "firstRef": "JHN.2.8",
       "chapters": [
         2
@@ -204,11 +201,10 @@ window.BSA_ENTITIES={
     },
     "person:jacob-patriarch": {
       "type": "person",
-      "name": "Иаков, патриарх",
+      "name": "Иаков",
       "short": "Патриарх народа Израиля",
       "aka": [
-        "Израиль",
-        "Иаков"
+        "Израиль"
       ],
       "firstRef": "JHN.4.5",
       "chapters": [
@@ -306,7 +302,7 @@ window.BSA_ENTITIES={
     },
     "person:woman-adultery": {
       "type": "person",
-      "name": "Женщина, обвинённая в прелюбодеянии",
+      "name": "Женщина, взятая в прелюбодеянии",
       "short": "Женщина перед обвинителями",
       "aka": [],
       "firstRef": "JHN.8.3",
@@ -397,11 +393,9 @@ window.BSA_ENTITIES={
     },
     "person:beloved-disciple": {
       "type": "person",
-      "name": "Ученик, которого любил Иисус",
-      "short": "Имя в тексте не названо",
-      "aka": [
-        "Любимый ученик"
-      ],
+      "name": "Любимый ученик Иисуса",
+      "short": "Ученик, которого любил Иисус",
+      "aka": [],
       "firstRef": "JHN.13.23",
       "chapters": [
         13,
@@ -413,12 +407,12 @@ window.BSA_ENTITIES={
     },
     "person:thaddaeus": {
       "type": "person",
-      "name": "Иуда, не Искариот",
+      "name": "Фаддей",
       "short": "Апостол Иуда Иаковлев",
       "aka": [
+        "Иуда не Искариот",
         "Иуда Иаковлев",
-        "Леввей",
-        "Фаддей"
+        "Леввей"
       ],
       "firstRef": "JHN.14.22",
       "chapters": [
@@ -448,7 +442,7 @@ window.BSA_ENTITIES={
     "person:high-priest-acquaintance": {
       "type": "person",
       "name": "Ученик, знакомый первосвященнику",
-      "short": "Провёл Петра во двор первосвященника",
+      "short": "Ученик, знакомый первосвященнику",
       "aka": [],
       "firstRef": "JHN.18.15",
       "chapters": [
@@ -458,11 +452,9 @@ window.BSA_ENTITIES={
     },
     "person:high-priest-maid": {
       "type": "person",
-      "name": "Служанка-привратница",
+      "name": "Служанка первосвященника",
       "short": "Привратница во дворе",
-      "aka": [
-        "Служанка первосвященника"
-      ],
+      "aka": [],
       "firstRef": "JHN.18.16",
       "chapters": [
         18
@@ -512,7 +504,7 @@ window.BSA_ENTITIES={
     "person:caesar": {
       "type": "person",
       "name": "Кесарь",
-      "short": "Римский император (тогда — Тиберий)",
+      "short": "Римский император",
       "aka": [],
       "firstRef": "JHN.19.12",
       "chapters": [
@@ -543,8 +535,8 @@ window.BSA_ENTITIES={
     },
     "person:soldier-pierced-side": {
       "type": "person",
-      "name": "Воин у креста",
-      "short": "Пронзил копьём бок Иисуса",
+      "name": "Воин, пронзивший ребра Иисуса",
+      "short": "Воин у креста",
       "aka": [],
       "firstRef": "JHN.19.34",
       "chapters": [
@@ -564,7 +556,7 @@ window.BSA_ENTITIES={
     "group:jews": {
       "type": "group",
       "name": "Иудеи",
-      "short": "Жители Иудеи; часто — власти Иерусалима",
+      "short": "Иудеи в повествовании",
       "aka": [],
       "firstRef": "JHN.1.19",
       "chapters": [
@@ -584,35 +576,32 @@ window.BSA_ENTITIES={
         18,
         19,
         20
-      ],
-      "desc": "В Евангелии от Иоанна это слово встречается больше пятидесяти раз и значит разное: народ в целом, жителей Иудеи и Иерусалима, а часто — иерусалимские власти, которые спорят с Иисусом. Иудеем называют и самого Иисуса, а Он говорит об иудеях «мы» (Ин 4:9, 22). Родители слепорождённого тоже принадлежат к этому народу, но боятся «Иудеев», то есть начальников (Ин 9:22). Многие из иудеев поверили в Иисуса (8:31; 11:45). Кто именно имеется в виду, видно из сцены."
+      ]
     },
     "group:priests": {
       "type": "group",
       "name": "Священники",
-      "short": "Служители храма из рода Аарона",
+      "short": "Священники при храме",
       "aka": [],
       "firstRef": "JHN.1.19",
       "chapters": [
         1
-      ],
-      "desc": "Приносили жертвы и вели службу в храме. Священников делили на череды, которые служили по очереди; жребий решал, кому войти в храм для каждения (Лк 1:5, 8–9). К Иоанну из Иерусалима посылают священников и левитов (Ин 1:19)."
+      ]
     },
     "group:levites": {
       "type": "group",
       "name": "Левиты",
-      "short": "Помощники священников при храме",
+      "short": "Левиты при храме",
       "aka": [],
       "firstRef": "JHN.1.19",
       "chapters": [
         1
-      ],
-      "desc": "Потомки Левия, помогавшие священникам: следили за чистотой святилища, пели, охраняли ворота (1 Пар 9:22–27; 23:28–32)."
+      ]
     },
     "group:pharisees": {
       "type": "group",
       "name": "Фарисеи",
-      "short": "Движение знатоков и ревнителей Закона",
+      "short": "Фарисейское течение",
       "aka": [],
       "firstRef": "JHN.1.24",
       "chapters": [
@@ -625,8 +614,7 @@ window.BSA_ENTITIES={
         11,
         12,
         18
-      ],
-      "desc": "Влиятельное движение в иудаизме I века. Фарисеи старались соблюдать Закон в повседневной жизни, держались преданий старцев (Мк 7:3) и признавали воскресение мёртвых (Деян 23:8). О них пишет и Иосиф Флавий (Иудейские древности 18.1.3). Люди это были разные: фарисей Никодим приходит беседовать с Иисусом (Ин 3:1–2), а апостол Павел называет себя фарисеем (Деян 23:6)."
+      ]
     },
     "group:israelites": {
       "type": "group",
@@ -637,8 +625,7 @@ window.BSA_ENTITIES={
       "chapters": [
         1,
         3
-      ],
-      "desc": "Потомки Иакова, получившего имя Израиль. Иоанн Креститель говорит, что пришёл крестить, чтобы Иисус был явлен Израилю (Ин 1:31)."
+      ]
     },
     "group:john-disciples": {
       "type": "group",
@@ -649,13 +636,12 @@ window.BSA_ENTITIES={
       "chapters": [
         1,
         3
-      ],
-      "desc": "Люди, которые ходили за Иоанном. Двое из них идут за Иисусом, и один из двоих — Андрей (Ин 1:35–40)."
+      ]
     },
     "group:disciples": {
       "type": "group",
       "name": "Ученики Иисуса",
-      "short": "Те, кто идёт за Иисусом",
+      "short": "Ученики Иисуса",
       "aka": [],
       "firstRef": "JHN.2.2",
       "chapters": [
@@ -675,45 +661,41 @@ window.BSA_ENTITIES={
         19,
         20,
         21
-      ],
-      "desc": "Более широкий круг, чем Двенадцать. Иоанн пишет, что в какой-то момент многие из учеников отошли от Иисуса (Ин 6:66–67)."
+      ]
     },
     "group:jesus-brothers": {
       "type": "group",
       "name": "Братья Иисуса",
-      "short": "Так названы в тексте",
+      "short": "Братья Иисуса",
       "aka": [],
       "firstRef": "JHN.2.12",
       "chapters": [
         2,
         7
-      ],
-      "desc": "Они названы братьями Иисуса (Ин 2:12; 7:3–10; Мк 6:3). Степень родства христианские традиции понимают по-разному."
+      ]
     },
     "group:jewish-leaders": {
       "type": "group",
       "name": "Иудейские начальники",
-      "short": "Власти и члены совета в Иерусалиме",
+      "short": "Иудейские начальники",
       "aka": [],
       "firstRef": "JHN.3.1",
       "chapters": [
         3,
         7,
         12
-      ],
-      "desc": "Люди из иерусалимской власти (Ин 3:1; 7:26, 48). Среди них Никодим. По Иоанну, многие из начальников уверовали в Иисуса, но не говорили об этом открыто, чтобы их не отлучили от синагоги (12:42)."
+      ]
     },
     "group:samaritans": {
       "type": "group",
       "name": "Самаряне",
-      "short": "Жители Самарии с горой Гаризим",
+      "short": "Самарянская община",
       "aka": [],
       "firstRef": "JHN.4.9",
       "chapters": [
         4,
         8
-      ],
-      "desc": "Жители области между Иудеей и Галилеей. Считали Иакова своим отцом (Ин 4:12) и поклонялись на горе Гаризим (4:20). Их храм там разрушил правитель Иудеи Иоанн Гиркан во II веке до н. э. (Иосиф Флавий, Иудейские древности 13.9.1). Отношения с иудеями были натянутыми (Ин 4:9). Небольшая община самарян живёт и сегодня; её священное писание — Пятикнижие."
+      ]
     },
     "group:galileans": {
       "type": "group",
@@ -723,20 +705,18 @@ window.BSA_ENTITIES={
       "firstRef": "JHN.4.45",
       "chapters": [
         4
-      ],
-      "desc": "Жители северной области, где находятся Назарет, Кана и Капернаум. Они принимают Иисуса, потому что видели, что Он сделал в Иерусалиме на празднике (Ин 4:45)."
+      ]
     },
     "group:twelve": {
       "type": "group",
       "name": "Двенадцать апостолов",
-      "short": "Ближайший круг учеников",
+      "short": "Двенадцать апостолов",
       "aka": [],
       "firstRef": "JHN.6.67",
       "chapters": [
         6,
         20
-      ],
-      "desc": "Двенадцать учеников, названных апостолами в других Евангелиях (Мф 10:1–4). У Иоанна Иисус спрашивает их: «не хотите ли и вы отойти?» (Ин 6:67)."
+      ]
     },
     "group:jerusalemites": {
       "type": "group",
@@ -746,13 +726,12 @@ window.BSA_ENTITIES={
       "firstRef": "JHN.7.25",
       "chapters": [
         7
-      ],
-      "desc": "Горожане Иерусалима. У Иоанна они обсуждают, не тот ли это Человек, Которого ищут убить, и не Христос ли Он (Ин 7:25–27)."
+      ]
     },
     "group:chief-priests": {
       "type": "group",
       "name": "Первосвященники",
-      "short": "Высшее священство храма",
+      "short": "Первосвященники при храме",
       "aka": [],
       "firstRef": "JHN.7.32",
       "chapters": [
@@ -761,8 +740,7 @@ window.BSA_ENTITIES={
         12,
         18,
         19
-      ],
-      "desc": "Во главе храма стоял один первосвященник. Во множественном числе так называют действующего и бывших первосвященников и близких к ним людей из священнических семей. Должность зависела от римской власти: наместник мог сменить первосвященника (Иосиф Флавий, Иудейские древности 18.2.2). У Иоанна первосвященники вместе с фарисеями собирают совет (Ин 11:47)."
+      ]
     },
     "group:temple-guards": {
       "type": "group",
@@ -774,65 +752,59 @@ window.BSA_ENTITIES={
         7,
         18,
         19
-      ],
-      "desc": "Люди, которых первосвященники и фарисеи посылают взять Иисуса. Они возвращаются ни с чем и говорят: «никогда человек не говорил так, как Этот Человек» (Ин 7:32, 45–46). Позже участвуют в аресте (18:3, 12)."
+      ]
     },
     "group:greeks": {
       "type": "group",
       "name": "Еллины",
-      "short": "Гости праздника из греков",
+      "short": "Греческие общины",
       "aka": [],
       "firstRef": "JHN.7.35",
       "chapters": [
         7,
         12
-      ],
-      "desc": "Греки, в Синодальном переводе — еллины. Они пришли в Иерусалим поклониться на празднике. Они просят Филиппа показать им Иисуса (Ин 12:20–22)."
+      ]
     },
     "group:scribes": {
       "type": "group",
       "name": "Книжники",
-      "short": "Знатоки и толкователи Закона",
+      "short": "Знатоки и толкователи закона",
       "aka": [],
       "firstRef": "JHN.8.3",
       "chapters": [
         8
-      ],
-      "desc": "Люди, умевшие писать и толковать Закон: учили, составляли документы, участвовали в суде. Ещё Ездру называют книжником, сведущим в законе Моисея (Езд 7:6). У Иоанна книжники названы один раз, в рассказе о женщине (Ин 8:3), которого нет в древнейших рукописях."
+      ]
     },
     "group:moses-disciples": {
       "type": "group",
       "name": "Моисеевы ученики",
-      "short": "Так называют себя фарисеи в споре",
+      "short": "Ученики Моисея",
       "aka": [],
       "firstRef": "JHN.9.28",
       "chapters": [
         9
-      ],
-      "desc": "В споре о прозревшем фарисеи говорят: «мы Моисеевы ученики» (Ин 9:28)."
+      ]
     },
     "group:romans": {
       "type": "group",
       "name": "Римляне",
-      "short": "Власть Рима в Иудее",
+      "short": "Римские власти",
       "aka": [],
       "firstRef": "JHN.11.48",
       "chapters": [
         11
-      ],
-      "desc": "С 6 года н. э. Иудеей управляли римские наместники (Иосиф Флавий, Иудейская война 2.8.1). На совете в Иерусалиме боятся, что придут римляне и овладеют «и местом нашим и народом» (Ин 11:48)."
+      ]
     },
     "group:roman-soldiers": {
       "type": "group",
       "name": "Римские воины",
-      "short": "Солдаты на службе у наместника",
+      "short": "Римский военный отряд",
       "aka": [],
       "firstRef": "JHN.18.3",
       "chapters": [
         18,
         19
-      ],
-      "desc": "В Иудее при наместниках стояли не легионы, а вспомогательные римские отряды. Отряд с тысяченачальником участвует в аресте Иисуса (Ин 18:3, 12); воины исполняют казнь и делят Его одежду (19:23–24). По Иосифу Флавию, гарнизон в крепости Антония у храма следил за порядком в праздники (Иудейская война 5.5.8)."
+      ]
     },
     "group:sons-of-zebedee": {
       "type": "group",
@@ -842,8 +814,7 @@ window.BSA_ENTITIES={
       "firstRef": "JHN.21.2",
       "chapters": [
         21
-      ],
-      "desc": "Братья-рыбаки Иаков и Иоанн (Мф 4:21; 10:2). У Иоанна они названы только так, в сцене у Тивериадского моря (Ин 21:2)."
+      ]
     },
     "place:jerusalem": {
       "type": "place",
@@ -864,7 +835,7 @@ window.BSA_ENTITIES={
     "place:bethabara": {
       "type": "place",
       "name": "Вифавара",
-      "short": "Место за Иорданом, где крестил Иоанн",
+      "short": "Место, где крестил Иоанн Креститель",
       "aka": [],
       "firstRef": "JHN.1.28",
       "chapters": [
@@ -919,7 +890,7 @@ window.BSA_ENTITIES={
     "place:cana": {
       "type": "place",
       "name": "Кана Галилейская",
-      "short": "Селение, где было первое знамение",
+      "short": "Селение, где Иисус сотворил первое чудо",
       "aka": [],
       "firstRef": "JHN.2.1",
       "chapters": [
@@ -1050,7 +1021,7 @@ window.BSA_ENTITIES={
     "place:galilee-sea": {
       "type": "place",
       "name": "Море Галилейское",
-      "short": "Озеро рыбаков в Галилее",
+      "short": "Озеро, где Иисус призвал рыбаков",
       "aka": [
         "Тивериадское море"
       ],
@@ -1084,7 +1055,7 @@ window.BSA_ENTITIES={
     "place:capernaum-synagogue": {
       "type": "place",
       "name": "Капернаумская синагога",
-      "short": "Синагога, где шла беседа о хлебе жизни",
+      "short": "Синагога, где Иисус изгнал нечистого духа",
       "aka": [],
       "firstRef": "JHN.6.59",
       "chapters": [
@@ -1276,13 +1247,12 @@ window.BSA_ENTITIES={
     "group:blind-mans-parents": {
       "type": "group",
       "name": "Родители слепорождённого",
-      "short": "Отец и мать прозревшего",
+      "short": "Родители слепорождённого",
       "aka": [],
       "firstRef": "JHN.9.2",
       "chapters": [
         9
-      ],
-      "desc": "Подтверждают, что сын родился слепым, но не говорят, кто открыл ему глаза, потому что боятся начальников (Ин 9:18–23)."
+      ]
     },
     "place:mt-gerizim": {
       "type": "place",
@@ -1299,7 +1269,7 @@ window.BSA_ENTITIES={
     "place:lazarus-tomb": {
       "type": "place",
       "name": "Гробница Лазаря",
-      "short": "Пещера с камнем у входа в Вифании",
+      "short": "Пещера, откуда Лазарь вышел живым",
       "aka": [],
       "firstRef": "JHN.11.17",
       "chapters": [
@@ -5235,12 +5205,6 @@ window.BSA_ENTITIES={
       "l": 5
     },
     {
-      "v": "JHN.15.1",
-      "e": "person:jesus-christ",
-      "s": 0,
-      "l": 6
-    },
-    {
       "v": "JHN.15.8",
       "e": "group:disciples",
       "s": 71,
@@ -8200,391 +8164,6 @@ window.BSA_ENTITIES={
     {
       "ref": "JHN.21.20-25",
       "title": "Любимый ученик и его свидетельство"
-    }
-  ],
-  "scenes": [
-    {
-      "id": "scene:jordan@JHN.1.28",
-      "place": "place:jordan",
-      "ref": "JHN.1.28",
-      "title": "Здесь крестит Иоанн",
-      "participants": [
-        "person:john-baptist"
-      ]
-    },
-    {
-      "id": "scene:jordan@JHN.3.26",
-      "place": "place:jordan",
-      "ref": "JHN.3.26",
-      "title": "Иоанну напоминают о Том, кто был с ним при Иордане",
-      "participants": [
-        "person:john-baptist",
-        "group:john-disciples"
-      ]
-    },
-    {
-      "id": "scene:jordan@JHN.10.40",
-      "place": "place:jordan",
-      "ref": "JHN.10.40",
-      "title": "Иисус уходит за Иордан, где прежде крестил Иоанн",
-      "participants": [
-        "person:jesus-christ",
-        "person:john-baptist"
-      ]
-    },
-    {
-      "id": "scene:bethsaida@JHN.1.44",
-      "place": "place:bethsaida",
-      "ref": "JHN.1.44",
-      "title": "Филипп назван земляком Андрея и Петра",
-      "participants": [
-        "person:philip-apostle",
-        "person:andrew",
-        "person:peter"
-      ]
-    },
-    {
-      "id": "scene:bethsaida@JHN.12.21",
-      "place": "place:bethsaida",
-      "ref": "JHN.12.21",
-      "title": "Эллины подходят к Филиппу из Вифсаиды Галилейской",
-      "participants": [
-        "person:philip-apostle",
-        "group:greeks"
-      ]
-    },
-    {
-      "id": "scene:nazareth@JHN.1.45",
-      "place": "place:nazareth",
-      "ref": "JHN.1.45",
-      "title": "Филипп называет Иисуса сыном Иосифа из Назарета",
-      "participants": [
-        "person:philip-apostle",
-        "person:nathanael"
-      ]
-    },
-    {
-      "id": "scene:nazareth@JHN.1.46",
-      "place": "place:nazareth",
-      "ref": "JHN.1.46",
-      "title": "Нафанаил спрашивает, может ли из Назарета быть доброе",
-      "participants": [
-        "person:nathanael",
-        "person:philip-apostle"
-      ]
-    },
-    {
-      "id": "scene:nazareth@JHN.18.5",
-      "place": "place:nazareth",
-      "ref": "JHN.18.5-7",
-      "title": "Пришедшие в сад ищут Иисуса Назорея",
-      "participants": [
-        "person:jesus-christ"
-      ]
-    },
-    {
-      "id": "scene:nazareth@JHN.19.19",
-      "place": "place:nazareth",
-      "ref": "JHN.19.19",
-      "title": "Надпись на кресте называет Иисуса Назореем",
-      "participants": [
-        "person:pontius-pilate",
-        "person:jesus-christ"
-      ]
-    },
-    {
-      "id": "scene:salim@JHN.3.23",
-      "place": "place:salim",
-      "ref": "JHN.3.23",
-      "title": "Иоанн крестит в Еноне, близ Салима",
-      "participants": [
-        "person:john-baptist"
-      ]
-    },
-    {
-      "id": "scene:sheep-gate@JHN.5.2",
-      "place": "place:sheep-gate",
-      "ref": "JHN.5.2",
-      "title": "У Овечьих ворот стоит купальня с пятью ходами",
-      "participants": []
-    },
-    {
-      "id": "scene:tiberias@JHN.6.1",
-      "place": "place:tiberias",
-      "ref": "JHN.6.1",
-      "title": "Иисус переправляется в окрестности Тивериады",
-      "participants": [
-        "person:jesus-christ"
-      ]
-    },
-    {
-      "id": "scene:tiberias@JHN.6.23",
-      "place": "place:tiberias",
-      "ref": "JHN.6.23",
-      "title": "Из Тивериады приходят лодки к месту трапезы",
-      "participants": []
-    },
-    {
-      "id": "scene:tiberias@JHN.21.1",
-      "place": "place:tiberias",
-      "ref": "JHN.21.1",
-      "title": "Иисус является ученикам у моря Тивериадского",
-      "participants": [
-        "person:jesus-christ",
-        "group:disciples"
-      ]
-    },
-    {
-      "id": "scene:bethlehem@JHN.7.42",
-      "place": "place:bethlehem",
-      "ref": "JHN.7.42",
-      "title": "В споре вспоминают: Христос должен прийти из Вифлеема",
-      "participants": [
-        "group:jerusalemites",
-        "person:david"
-      ]
-    },
-    {
-      "id": "scene:mt-olives@JHN.8.1",
-      "place": "place:mt-olives",
-      "ref": "JHN.8.1",
-      "title": "Иисус уходит на гору Елеонскую",
-      "participants": [
-        "person:jesus-christ"
-      ]
-    },
-    {
-      "id": "scene:ephraim@JHN.11.54",
-      "place": "place:ephraim",
-      "ref": "JHN.11.54",
-      "title": "Иисус остаётся с учениками в городе Ефраиме",
-      "participants": [
-        "person:jesus-christ",
-        "group:disciples"
-      ]
-    },
-    {
-      "id": "scene:zion@JHN.12.15",
-      "place": "place:zion",
-      "ref": "JHN.12.15",
-      "title": "Евангелист приводит слова пророка о Царе, идущем к Сиону",
-      "participants": [
-        "person:jesus-christ"
-      ]
-    },
-    {
-      "id": "scene:kidron@JHN.18.1",
-      "place": "place:kidron",
-      "ref": "JHN.18.1",
-      "title": "Иисус с учениками переходит поток Кедрон",
-      "participants": [
-        "person:jesus-christ",
-        "group:disciples"
-      ]
-    },
-    {
-      "id": "scene:arimathea@JHN.19.38",
-      "place": "place:arimathea",
-      "ref": "JHN.19.38",
-      "title": "Иосиф из Аримафеи просит у Пилата тело Иисуса",
-      "participants": [
-        "person:joseph-arimathea",
-        "person:pontius-pilate"
-      ]
-    },
-    {
-      "id": "scene:mt-gerizim@JHN.4.20",
-      "place": "place:mt-gerizim",
-      "ref": "JHN.4.20",
-      "title": "Самарянка говорит о поклонении на этой горе",
-      "participants": [
-        "person:samaritan-woman",
-        "person:jesus-christ"
-      ]
-    },
-    {
-      "id": "scene:mt-gerizim@JHN.4.21",
-      "place": "place:mt-gerizim",
-      "ref": "JHN.4.21",
-      "title": "Иисус отвечает о времени поклонения не на горе и не в Иерусалиме",
-      "participants": [
-        "person:jesus-christ",
-        "person:samaritan-woman"
-      ]
-    },
-    {
-      "id": "scene:cana@JHN.21.2",
-      "place": "place:cana",
-      "ref": "JHN.21.2",
-      "title": "Нафанаил назван человеком из Каны Галилейской",
-      "participants": [
-        "person:nathanael"
-      ]
-    },
-    {
-      "id": "scene:capernaum@JHN.2.12",
-      "place": "place:capernaum",
-      "ref": "JHN.2.12",
-      "title": "После Каны Иисус приходит сюда с матерью, братьями и учениками",
-      "participants": [
-        "person:jesus-christ",
-        "person:mary-mother-jesus",
-        "group:disciples",
-        "group:jesus-brothers"
-      ]
-    },
-    {
-      "id": "scene:capernaum@JHN.6.24",
-      "place": "place:capernaum",
-      "ref": "JHN.6.24",
-      "title": "Люди переправляются в Капернаум искать Иисуса",
-      "participants": [
-        "person:jesus-christ"
-      ]
-    },
-    {
-      "id": "scene:galilee@JHN.2.11",
-      "place": "place:galilee",
-      "ref": "JHN.2.11",
-      "title": "Здесь, в Кане, совершается первое знамение",
-      "participants": [
-        "person:jesus-christ",
-        "group:disciples"
-      ]
-    },
-    {
-      "id": "scene:galilee@JHN.4.3",
-      "place": "place:galilee",
-      "ref": "JHN.4.3",
-      "title": "Иисус оставляет Иудею и снова идёт в Галилею",
-      "participants": [
-        "person:jesus-christ"
-      ]
-    },
-    {
-      "id": "scene:galilee@JHN.4.45",
-      "place": "place:galilee",
-      "ref": "JHN.4.45",
-      "title": "Галилеяне принимают Иисуса",
-      "participants": [
-        "person:jesus-christ",
-        "group:galileans"
-      ]
-    },
-    {
-      "id": "scene:galilee@JHN.7.1",
-      "place": "place:galilee",
-      "ref": "JHN.7.1",
-      "title": "Иисус ходит по Галилее",
-      "participants": [
-        "person:jesus-christ"
-      ]
-    },
-    {
-      "id": "scene:galilee@JHN.7.41",
-      "place": "place:galilee",
-      "ref": "JHN.7.41",
-      "title": "В Иерусалиме спорят, придёт ли Христос из Галилеи",
-      "participants": [
-        "group:jerusalemites"
-      ]
-    },
-    {
-      "id": "scene:galilee@JHN.7.52",
-      "place": "place:galilee",
-      "ref": "JHN.7.52",
-      "title": "Никодиму отвечают: из Галилеи не приходит пророк",
-      "participants": [
-        "person:nicodemus",
-        "group:pharisees"
-      ]
-    },
-    {
-      "id": "scene:samaria@JHN.4.4",
-      "place": "place:samaria",
-      "ref": "JHN.4.4",
-      "title": "Путь из Иудеи в Галилею ведёт через Самарию",
-      "participants": [
-        "person:jesus-christ"
-      ]
-    },
-    {
-      "id": "scene:samaria@JHN.4.9",
-      "place": "place:samaria",
-      "ref": "JHN.4.9",
-      "title": "Иоанн замечает: иудеи с самарянами не сообщаются",
-      "participants": [
-        "person:samaritan-woman",
-        "person:jesus-christ"
-      ]
-    },
-    {
-      "id": "scene:samaria@JHN.4.40",
-      "place": "place:samaria",
-      "ref": "JHN.4.40",
-      "title": "Самаряне просят Иисуса остаться, и Он проводит у них два дня",
-      "participants": [
-        "person:jesus-christ",
-        "group:samaritans"
-      ]
-    },
-    {
-      "id": "scene:samaria@JHN.8.48",
-      "place": "place:samaria",
-      "ref": "JHN.8.48",
-      "title": "Собеседники называют Иисуса самарянином",
-      "participants": [
-        "person:jesus-christ"
-      ]
-    },
-    {
-      "id": "scene:judea@JHN.3.22",
-      "place": "place:judea",
-      "ref": "JHN.3.22",
-      "title": "Иисус с учениками приходит в Иудейскую землю",
-      "participants": [
-        "person:jesus-christ",
-        "group:disciples"
-      ]
-    },
-    {
-      "id": "scene:judea@JHN.4.3",
-      "place": "place:judea",
-      "ref": "JHN.4.3",
-      "title": "Иисус оставляет Иудею",
-      "participants": [
-        "person:jesus-christ"
-      ]
-    },
-    {
-      "id": "scene:judea@JHN.7.1",
-      "place": "place:judea",
-      "ref": "JHN.7.1",
-      "title": "Иисус не ходит по Иудее: начальники ищут Его убить",
-      "participants": [
-        "person:jesus-christ",
-        "group:jewish-leaders"
-      ]
-    },
-    {
-      "id": "scene:judea@JHN.7.3",
-      "place": "place:judea",
-      "ref": "JHN.7.3",
-      "title": "Братья советуют Иисусу идти в Иудею",
-      "participants": [
-        "group:jesus-brothers",
-        "person:jesus-christ"
-      ]
-    },
-    {
-      "id": "scene:judea@JHN.11.7",
-      "place": "place:judea",
-      "ref": "JHN.11.7",
-      "title": "Иисус говорит ученикам: пойдём опять в Иудею",
-      "participants": [
-        "person:jesus-christ",
-        "group:disciples"
-      ]
     }
   ]
 };

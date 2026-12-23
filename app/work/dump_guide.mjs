@@ -24,8 +24,10 @@ const c = {chapterId: 'JHN.4', mode: 'step', stepId: nx && nx.params && nx.param
 out.inline4 = z('reader.inline', c); out.gutter4 = z('reader.gutter', c); out.footer4 = z('chapter.footer', c);
 out.inline4read = z('reader.inline', {chapterId: 'JHN.7', mode: 'read'});
 out.footer7 = z('chapter.footer', {chapterId: 'JHN.7', mode: 'read'});
-out.image = z('pages', {page: 'scene', scene: 'image', imageId: ((out.planAfter3.pendingImages || [])[0] || {}).id})[0];
+out.truth = z('pages', {page: 'scene', scene: 'truth', truthId: (out.planAfter3.pendingTruths || [])[0]})[0];
 out.chron = z('pages', {page: 'chronicle'})[0];
 out.finale = z('pages', {page: 'scene', scene: 'finale'})[0];
+out.after = z('pages', {page: 'scene', scene: 'after'})[0];
+out.churches = z('pages', {page: 'churches', query: 'Москва'})[0];
 out.settings = z('settings');
 console.log(JSON.stringify(out, null, 1));
