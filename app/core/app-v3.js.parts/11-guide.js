@@ -151,7 +151,7 @@
   // Стих целиком между липкой шапкой и макушкой учёного
   function gShowVerse(sc, row, w) {
     var rt = row.getBoundingClientRect().top - sc.getBoundingClientRect().top, hb = row.offsetHeight;
-    var vis = w.offsetTop - sc.offsetTop - 10, top = 104;
+    var vis = w.offsetTop - sc.offsetTop - 10, top = voicesOn() ? 138 : 104;
     if (rt >= top && rt + hb <= vis) return;
     var want = Math.max(top, Math.min(rt, vis - hb));
     ui.gJump = Date.now() + 1500;

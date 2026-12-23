@@ -54,3 +54,57 @@
 ::selection{background:color-mix(in srgb,var(--lime) 32%,transparent);color:inherit}
 input,textarea{caret-color:var(--lime)}
 .reader ::selection,.v ::selection{background:color-mix(in srgb,var(--lime) 26%,transparent)}
+
+/* ---------- Голоса и сцена (02-cover-reader.js) ----------
+   Ниточка на поле — кто говорит; полоса под шапкой — вся глава по голосам; строка — где мы и когда. */
+.app{--sp-j:#E9C76A;--sp-ib:#F09A6A;--sp-dis:#6FCB9C;--sp-wom:#E9A3C8;--sp-au:#A99CF0;--sp-ppl:#84B4EC;--sp-pil:#E5806F;--sp-none:rgba(242,246,248,.16)}
+.app[data-theme=light]{--sp-j:#8A6200;--sp-ib:#A64A1E;--sp-dis:#1D7450;--sp-wom:#9A2F6C;--sp-au:#5443AE;--sp-ppl:#1F5E9C;--sp-pil:#A83A2B;--sp-none:rgba(32,40,43,.14)}
+.v.vc::after{content:"";position:absolute;left:-12px;top:5px;bottom:3px;width:3px;border-radius:3px;background:var(--vc)}
+.v.vc.vj::after{bottom:-14px}
+.v.vc.vq::after{-webkit-mask:repeating-linear-gradient(#000 0 7px,transparent 7px 11px);mask:repeating-linear-gradient(#000 0 7px,transparent 7px 11px)}
+.sticky.vx{height:136px}
+.sticky.vx .in{bottom:42px}
+.sticky.vx .vbar{position:absolute;left:16px;right:16px;bottom:34px;height:3px}
+.vline{position:absolute;inset:0;border-radius:3px}
+/* бегунок: невидимая дорожка во всю ширину едет transform-ом, точка — на её левом краю */
+.vcur{position:absolute;left:0;right:0;top:0;height:100%;pointer-events:none;transition:transform .25s var(--ease)}
+.vcur b{position:absolute;left:-2px;top:-3px;width:4px;height:9px;border-radius:3px;background:var(--ink);box-shadow:0 0 0 1.5px var(--ground)}
+.vnow{position:absolute;left:0;right:0;bottom:0;height:34px;display:flex;align-items:center;gap:10px;padding:0 16px;color:var(--meta);font:500 12px/1.2 var(--f);text-align:left}
+.vnow::after{content:"";position:absolute;left:0;right:0;top:-6px;bottom:-4px}
+.vsc{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:6px}
+.vsc>span,.vsp>span:last-child{min-width:0;text-wrap:balance}
+.tod{flex:none}.tod.night{color:#9DB2FF}.tod.dawn{color:#F2B59B}.tod.day{color:#E9C76A}.tod.evening{color:#F09A6A}.tod.none{color:var(--muted)}
+.app[data-theme=light] .tod.night{color:#3E55B8}.app[data-theme=light] .tod.dawn{color:#A64A1E}.app[data-theme=light] .tod.day{color:#8A6200}.app[data-theme=light] .tod.evening{color:#A64A1E}
+.vsp{flex:0 1 auto;min-width:0;max-width:56%;display:flex;align-items:center;gap:6px;color:var(--ink);font-weight:700;text-align:right}
+.vdot{flex:none;width:8px;height:8px;border-radius:999px}
+.vdot.nar{background:var(--sp-none)}
+.vnow>svg{flex:none;color:var(--muted)}
+.app[data-big="2"] .vnow{font-size:12px}
+/* лист «Кто говорит» */
+.vsheet h2{font:900 24px/1.2 var(--f)}
+.vbig{position:relative;height:10px;margin:2px 0 4px;flex:none}
+.vbig span{position:absolute;inset:0;border-radius:6px}
+.vturns{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.vturns button{width:100%;display:flex;align-items:flex-start;gap:12px;min-height:44px;padding:10px 0 10px 12px;text-align:left;color:var(--ink);position:relative}
+.vturns li{position:relative}
+.vturns li:not(.nar) button::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--vc)}
+.vturns .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.vturns b{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font:700 14px/1.3 var(--f)}
+.vturns b i,.vturns .nar i{flex:none;font:500 12px var(--f);font-style:normal;color:var(--muted)}
+.vturns .t>span{font:400 14px/1.45 var(--f);color:var(--meta)}
+.vturns .nar button{align-items:center;justify-content:space-between;min-height:44px;padding:4px 0 4px 12px;font:500 12px var(--f);color:var(--muted)}
+.vgrp{flex:none;width:32px;height:32px;border-radius:999px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--vc) 22%,var(--surface));color:var(--ink);font:800 13px var(--f)}
+.vnoteq{margin:0}
+.vtoggle>span{display:flex;flex-direction:column;gap:2px;text-align:left}
+.vtoggle{margin:0;width:100%;border:0;height:auto;padding:6px 0;min-height:52px}
+.vtoggle b{font:700 15px var(--f)}
+/* окно иллюстрации у своего стиха */
+.moment{margin:18px 0 20px -20px;width:calc(100% + 28px);display:flex;flex-direction:column;gap:8px}
+.moment button{display:block;width:100%;aspect-ratio:1/1;max-height:440px;overflow:hidden;padding:0;background:color-mix(in srgb,var(--tint) 50%,var(--ground));cursor:zoom-in}
+.moment img{display:block;width:100%;height:100%;object-fit:cover}
+.moment figcaption{padding:0 20px;font:500 12px/1.4 var(--f);color:var(--muted)}
+.app[data-theme=light] .moment button{background:var(--tint-hi)}
+/* «.show button» из главной (список форматов) случайно попадал и в прилипшую шапку (тоже .show): лишняя черта над «Иоанн N» */
+.sticky.show button{gap:0;width:auto;padding:0;border-top:0;justify-content:center;text-align:center}
+.sticky.show .glass{width:44px}
+.sticky.show .vnow{width:100%;gap:10px;padding:0 16px;text-align:left;justify-content:flex-start}

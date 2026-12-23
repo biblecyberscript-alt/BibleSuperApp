@@ -141,12 +141,219 @@
     a('.pnum', up(36), 560, 40); a('.pname', up(22), 540, 110); a('.pwhen', up(14), 500, 180);
   }
 
+  /* ---------- Голоса и сцена: кто сейчас говорит, где мы и какое время суток ----------
+     Разметка редакции по самому тексту (кто произносит прямую речь). Что не названо — рассказчик.
+     «?» — спорное место: в Синодальном переводе нет кавычек, и толкователи расходятся, где кончается речь.
+     «a+b» — в одном стихе говорят двое. Ничего не толкуется: только «кто говорит». */
+  var VSPEC = {
+    1: '15ib 20ib 21px+ib 22px 23ib 25px 26-27ib 29-34ib 36ib 38j+two 39j 41an 42j 43j 45ph 46na+ph 47j 48na+j 49na 50-51j',
+    2: '3mj 4j 5mj 7-8j 10ru 16j 18iu 19j 20iu',
+    3: '2nk 3j 4nk 5-8j 9nk 10-12j 13-21j? 26idis 27-30ib 31-36ib?',
+    4: '7j 9w 10j 11-12w 13-14j 15w 16j 17w+j 18j 19-20w 21-24j 25w 26j 29w 31dis 32j 33dis 34-38j 42sm 48j 49cz 50j 51-52sl',
+    5: '6j 7bo 8j 10iu 11bo 12iu 14j 17j 19-47j',
+    6: '5j 7ph 8-9an 10j 12j 14cr 20j 25cr 26-27j 28cr 29j 30-31cr 32-33j 34cr 35-40j 42iu 43-51j 52iu 53-58j 60dis 61-65j 67j 68-69pt 70j',
+    7: '3-4br 6-8j 11iu 12cr 15iu 16-19j 20cr 21-24j 25-27jer 28-29j 31cr 33-34j 35-36iu 37-38j 40-42cr 45pf 46so 47-49fr 51nk 52pf',
+    8: '4-5kn 7j 10j 11wm+j 12j 13fr 14-18j 19fr+j 21j 22iu 23-24j 25iu+j 26j 28-29j 31-32j 33iu 34-38j 39iu+j 40j 41j+iu 42-47j 48iu 49-51j 52-53iu 54-56j 57iu 58j',
+    9: '2dis 3-5j 7j 8sb 9sb+bl 10sb 11bl 12sb+bl 15fr+bl 16fr 17fr+bl 19iu 20-21par 23par 24iu 25bl 26iu 27bl 28-29iu 30-33bl 34iu 35j 36bl 37j 38bl 39j 40fr 41j',
+    10: '1-5j 7-18j 20-21cr 24iu 25-30j 32j 33iu 34-38j 41cr',
+    11: '3sis 4j 7j 8dis 9-11j 12dis 14-15j 16th 21-22ma 23j 24ma 25-26j 27ma 28ma 32mr 34j+cr 36-37iu 39j+ma 40j 41-42j 43-44j 47-48pf 49-50ca 56cr',
+    12: '5iz 7-8j 13cr 19fr 21gk 23-27j 28j+gl 29cr 30-32j 34cr 35-36j 44-50j',
+    13: '6pt 7j 8pt+j 9pt 10j 12-20j 21j 25bd 26j 27j 31-35j 36pt+j 37pt 38j',
+    14: '1-4j 5th 6-7j 8ph 9-21j 22jd 23-31j',
+    15: '1-27j',
+    16: '1-16j 17-18dis 19-28j 29-30dis 31-33j',
+    17: '1-26j',
+    18: '4j 5arr+j 7j+arr 8j 11j 17pd+pt 20-21j 22sf 23j 25ser+pt 26se 29pil 30iu 31pil+iu 33pil 34j 35pil 36j 37pil+j 38pil 39pil 40cr',
+    19: '3wn 4-5pil 6pri+pil 7iu 9pil 10pil 11j 12iu 14pil 15iu+pil 21pri 22pil 24wn 26-27j 28j 30j',
+    20: '2mm 13an2+mm 15j+mm 16j+mm 17j 19j 21-23j 25dis+th 26j 27j 28th 29j',
+    21: '3pt+dis 5j+dis 6j 7bd 10j 12j 15-17j+pt 18-19j 21pt 22j'
+  };
+  // код → [имя, id персонажа, цвет (--sp-*), множественное число]
+  var VWHO = {
+    j: ['Иисус', 'jesus-christ', 'j'], ib: ['Иоанн Креститель', 'john-baptist', 'ib'], px: ['Посланные из Иерусалима', '', 'au', 1], two: ['Двое учеников', '', 'dis', 1],
+    an: ['Андрей', 'andrew', 'dis'], ph: ['Филипп', 'philip-apostle', 'dis'], na: ['Нафанаил', 'nathanael', 'dis'], mj: ['Матерь Иисуса', 'mary-mother-jesus', 'wom'],
+    ru: ['Распорядитель пира', 'wedding-master', 'ppl'], iu: ['Иудеи', '', 'au', 1], nk: ['Никодим', 'nicodemus', 'au'], idis: ['Ученики Иоанна', '', 'ib', 1],
+    w: ['Самарянка', 'samaritan-woman', 'wom'], sm: ['Самаряне', '', 'ppl', 1], cz: ['Царедворец', 'royal-official-capernaum', 'ppl'], sl: ['Слуги царедворца', '', 'ppl', 1],
+    bo: ['Исцелённый', 'bethesda-paralytic', 'ppl'], cr: ['Народ', '', 'ppl'], pt: ['Пётр', 'peter', 'dis'], dis: ['Ученики', '', 'dis', 1],
+    br: ['Братья Иисуса', '', 'ppl', 1], jer: ['Иерусалимляне', '', 'ppl', 1], fr: ['Фарисеи', '', 'au', 1], so: ['Служители', '', 'au', 1],
+    pf: ['Первосвященники и фарисеи', '', 'au', 1], kn: ['Книжники и фарисеи', '', 'au', 1], wm: ['Женщина', 'woman-adultery', 'wom'],
+    sb: ['Соседи', '', 'ppl', 1], bl: ['Прозревший', 'man-born-blind', 'ppl'], par: ['Родители прозревшего', '', 'ppl', 1], th: ['Фома', 'thomas', 'dis'],
+    sis: ['Марфа и Мария', '', 'wom', 1], ma: ['Марфа', 'martha', 'wom'], mr: ['Мария', 'mary-bethany', 'wom'], ca: ['Каиафа', 'caiaphas', 'au'],
+    iz: ['Иуда Искариот', 'judas-iscariot', 'dis'], gk: ['Еллины', '', 'ppl', 1], gl: ['Голос с неба', '', 'j'], bd: ['Любимый ученик', 'beloved-disciple', 'dis'],
+    jd: ['Иуда (не Искариот)', 'thaddaeus', 'dis'], arr: ['Пришедшие взять Его', '', 'au', 1], pd: ['Придверница', 'high-priest-maid', 'wom'],
+    sf: ['Служитель', 'temple-officer-jesus', 'au'], ser: ['Стоявшие у огня', '', 'ppl', 1], se: ['Раб первосвященника', 'malchus-relative', 'au'],
+    pil: ['Пилат', 'pontius-pilate', 'pil'], wn: ['Воины', '', 'au', 1], pri: ['Первосвященники', '', 'au', 1], mm: ['Мария Магдалина', 'mary-magdalene', 'wom'], an2: ['Ангелы', '', 'j', 1]
+  };
+  var VC = {};
+  // стих главы → { who: [коды], q: спорно }
+  function voicesOf(n) {
+    if (VC[n]) return VC[n];
+    var m = {};
+    (VSPEC[n] || '').split(' ').forEach(function (t) {
+      var x = /^(\d+)(?:-(\d+))?([a-z0-9+]+)(\?)?$/.exec(t); if (!x) return;
+      for (var v = +x[1]; v <= +(x[2] || x[1]); v++) m[v] = { who: x[3].split('+'), q: !!x[4] };
+    });
+    return (VC[n] = m);
+  }
+  function voiceName(s) {
+    if (!s) return 'Рассказ';
+    var a = VWHO[s.who[0]], b = s.who[1] && VWHO[s.who[1]];
+    if (s.q) return a[0] + ' или евангелист';
+    return b ? a[0] + ' и ' + b[0] : a[0];
+  }
+  function voiceVerb(s) { return !s ? '' : s.who.length > 1 || VWHO[s.who[0]][3] ? 'Говорят' : 'Говорит'; }
+  function voiceColor(c) { return 'var(--sp-' + VWHO[c][2] + ')'; }
+  // Где и когда по ходу главы: только то, что сказано в самом тексте. [стих, место, время, свет: night|dawn|day|evening]
+  var SCENE = {
+    1: [[1, 'Пролог', '«В начале»', ''], [19, 'Вифавара у Иордана', '', ''], [29, 'У Иордана', 'на другой день', 'day'], [35, 'У Иордана', 'ещё через день', 'day'], [39, 'Где жил Иисус', 'около десятого часа', 'evening'], [43, 'Перед дорогой в Галилею', 'на другой день', 'day']],
+    2: [[1, 'Кана Галилейская', 'на третий день', ''], [12, 'Капернаум', 'несколько дней', ''], [13, 'Иерусалим, храм', 'близко Пасха', 'day']],
+    3: [[1, 'Иерусалим', 'ночь', 'night'], [22, 'Земля Иудейская', '', ''], [23, 'Енон близ Салима', '', '']],
+    4: [[1, 'Дорога в Галилею', '', ''], [5, 'Сихарь, у колодца', 'шестой час', 'day'], [39, 'Сихарь', 'два дня', ''], [43, 'Дорога в Галилею', '', ''], [46, 'Кана Галилейская', '', '']],
+    5: [[1, 'Иерусалим, у купальни', 'праздник', ''], [9, 'Иерусалим', 'суббота', 'day'], [14, 'Иерусалим, храм', '', '']],
+    6: [[1, 'За морем Галилейским', 'близко Пасха', 'day'], [15, 'Гора', '', ''], [16, 'Берег моря', 'вечер', 'evening'], [17, 'В лодке', 'темнеет', 'night'], [22, 'У моря', 'на другой день', 'day'], [24, 'Капернаум', '', 'day'], [59, 'Синагога в Капернауме', '', 'day']],
+    7: [[1, 'Галилея', '', ''], [10, 'Иерусалим', 'праздник кущей', ''], [14, 'Храм', 'середина праздника', 'day'], [37, 'Храм', 'великий день', 'day'], [45, 'У первосвященников', '', '']],
+    8: [[1, 'Гора Елеонская', '', ''], [2, 'Храм', 'утро', 'dawn'], [20, 'Храм, у сокровищницы', '', ''], [59, 'Выход из храма', '', '']],
+    9: [[1, 'Иерусалим', '', ''], [7, 'Купальня Силоам', '', ''], [8, 'Иерусалим', 'суббота', 'day'], [13, 'Перед фарисеями', 'суббота', 'day'], [35, 'После изгнания', '', '']],
+    10: [[1, 'Иерусалим', '', ''], [22, 'Притвор Соломонов', 'зима', ''], [40, 'За Иорданом', '', '']],
+    11: [[1, 'За Иорданом', '', ''], [17, 'У Вифании', 'четыре дня в гробе', 'day'], [38, 'У гробницы', '', ''], [45, 'Иерусалим, совет', '', ''], [54, 'Город Ефраим', '', ''], [55, 'Иерусалим', 'близко Пасха', '']],
+    12: [[1, 'Вифания', 'за шесть дней до Пасхи', 'evening'], [12, 'Дорога в Иерусалим', 'на другой день', 'day'], [20, 'Иерусалим', 'праздник', 'day']],
+    13: [[1, 'За вечерей', 'перед Пасхой', 'evening'], [30, 'За вечерей', 'ночь', 'night']],
+    14: [[1, 'За вечерей', 'ночь', 'night'], [31, 'Встают из-за стола', 'ночь', 'night']],
+    15: [[1, 'Место не названо', 'та же ночь', 'night']],
+    16: [[1, 'Место не названо', 'та же ночь', 'night']],
+    17: [[1, 'Молитва перед садом', 'та же ночь', 'night']],
+    18: [[1, 'Сад за Кедроном', 'ночь', 'night'], [13, 'Дом Анны', 'ночь', 'night'], [15, 'Двор первосвященника', 'ночь', 'night'], [28, 'Претория', 'утро', 'dawn']],
+    19: [[1, 'Претория', 'утро', 'day'], [13, 'Лифостротон', 'шестой час', 'day'], [17, 'Голгофа', 'пятница', 'day'], [38, 'Сад и гробница', 'перед субботой', 'evening']],
+    20: [[1, 'У гробницы', 'ещё темно', 'dawn'], [19, 'Дом, двери заперты', 'вечер того же дня', 'evening'], [26, 'Тот же дом', 'через восемь дней', ''], [30, 'Слово автора', '', '']],
+    21: [[1, 'Тивериадское море', '', ''], [3, 'В лодке', 'ночь', 'night'], [4, 'Берег', 'утро', 'dawn'], [24, 'Слово о свидетеле', '', '']]
+  };
+  function sceneAt(n, v) { var l = SCENE[n] || [], r = l[0]; l.forEach(function (x) { if (x[0] <= v) r = x; }); return r; }
+  var TOD = {
+    night: '<path d="M20 14.5A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z" fill="currentColor"/>',
+    dawn: '<path d="M4 18h16M7 14.500a5 5 0 0 1 10 0M12 4v3M5.500 8l1.800 1.800M18.500 8l-1.800 1.800" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+    day: '<circle cx="12" cy="12" r="4.500" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2.100 2.100M16.900 16.900L19 19M5 19l2.100-2.100M16.900 7.100L19 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+    evening: '<path d="M4 17h16M7 20.500h10M7 13.500a5 5 0 0 1 10 0z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+    '': '<path d="M12 21s-6-5.400-6-10.500a6 6 0 0 1 12 0C18 15.600 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="10.500" r="2" fill="currentColor"/>'
+  };
+  function todIcon(t) { return '<svg class="tod ' + (t || 'none') + '" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">' + TOD[t || ''] + '</svg>'; }
+  // выбор читателя помним отдельно от остальных настроек
+  var voicesOff = false; try { voicesOff = localStorage.getItem('bsa.voices') === '0'; } catch (e) {}
+  function voicesOn() { return ui.marks && !voicesOff; }
+  function setVoices(on) { voicesOff = !on; try { localStorage.setItem('bsa.voices', on ? '1' : '0'); } catch (e) {} }
+  // ниточка голоса на поле: цвет говорящего; у двоих — сверху один, снизу другой
+  function voiceAttr(v) {
+    if (!voicesOn()) return { cls: '', style: '' };
+    var n = chOf(v.id), num = vOf(v.id), m = voicesOf(n), s = m[num]; if (!s) return { cls: '', style: '' };
+    var nx = m[num + 1], join = nx && nx.who.join() === s.who.join();
+    var c = s.who.length > 1 ? 'linear-gradient(' + voiceColor(s.who[0]) + ' 50%,' + voiceColor(s.who[1]) + ' 50%)' : voiceColor(s.who[0]);
+    return { cls: ' vc' + (join ? ' vj' : '') + (s.q ? ' vq' : ''), style: ' style="--vc:' + c + '"' };
+  }
+  // Полоса под шапкой: вся глава одной строкой — кто говорит и сколько (ширина — по длине стихов)
+  function voiceStrip(n) {
+    var vs = CH[n].verses, m = voicesOf(n), total = 0, len = vs.map(function (v) { total += v.t.length; return v.t.length; });
+    var stops = [], at = 0;
+    vs.forEach(function (v, i) {
+      var s = m[vOf(v.id)], a = (100 * at / total).toFixed(2), b = (100 * (at + len[i]) / total).toFixed(2); at += len[i];
+      var c = s ? voiceColor(s.who[0]) : 'var(--sp-none)', last = stops[stops.length - 1];
+      if (last && last[0] === c) last[2] = b; else stops.push([c, a, b]);
+    });
+    return 'linear-gradient(90deg,' + stops.map(function (x) { return x[0] + ' ' + x[1] + '% ' + x[2] + '%'; }).join(',') + ')';
+  }
+  function voiceBar(n) {
+    return '<div class="vbar"><span class="vline" style="background:' + voiceStrip(n) + '"></span><span class="vcur" id="vcur" aria-hidden="true"><b></b></span></div>' +
+      '<button class="vnow" id="vnow" data-voices="' + n + '" aria-label="Голоса главы: кто где говорит"><span class="vsc" id="vsc"></span><span class="vsp" id="vsp"></span>' + I('down', 14, 'currentColor', 2.4) + '</button>';
+  }
+  // где читатель: стих у линии чтения → подпись и бегунок
+  function wireVoices(sc, n) {
+    var bar = document.getElementById('vnow'); if (!bar) return;
+    var cur = document.getElementById('vcur'), tops = null, ids = null, h = 0, last = -1, raf = 0, ends = [], total = 0;
+    CH[n].verses.forEach(function (v) { total += v.t.length; ends.push(total); });
+    function measure() {
+      var rows = sc.querySelectorAll('#scr .v'), base = sc.getBoundingClientRect().top - sc.scrollTop;
+      tops = []; ids = []; h = sc.scrollHeight;
+      rows.forEach(function (r) { tops.push(r.getBoundingClientRect().top - base); ids.push(vOf(r.dataset.vid)); });
+    }
+    function upd() {
+      raf = 0; if (!bar.isConnected) return;
+      if (!tops || h !== sc.scrollHeight) measure();
+      var line = sc.scrollTop + 210, lo = 0, hi = tops.length - 1;
+      while (lo < hi) { var mid = (lo + hi + 1) >> 1; if (tops[mid] <= line) lo = mid; else hi = mid - 1; }
+      var v = ids[lo] || 1;
+      if (cur) cur.style.transform = 'translateX(' + (100 * (lo ? ends[lo - 1] : 0) / total).toFixed(2) + '%)';
+      if (v === last) return; last = v;
+      var s = voicesOf(n)[v], sp = sceneAt(n, v), where = document.getElementById('vsc'), who = document.getElementById('vsp');
+      where.innerHTML = todIcon(sp[3]) + '<span>' + esc(sp[1] + (sp[2] ? ' · ' + sp[2] : '')) + '</span>';
+      var html = s ? '<span class="vdot" style="background:' + voiceColor(s.who[0]) + '"></span><span>' + esc(voiceName(s)) + '</span>' : '<span class="vdot nar"></span><span>Рассказ</span>';
+      if (who.innerHTML !== html) {
+        who.innerHTML = html;
+        if (who.animate && !reduced() && sc.scrollTop > 550) who.animate([{ opacity: 0, transform: 'translateY(5px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: EASE_IN });
+      }
+    }
+    sc.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+    laterThen(function () { tops = null; upd(); });
+  }
+  // Голоса главы: вся беседа по репликам — кто, с какого стиха и первые слова; нажатие ведёт к стиху
+  function openVoices(n) {
+    var m = voicesOf(n), runs = [], prev = null;
+    CH[n].verses.forEach(function (v) {
+      var num = vOf(v.id), s = m[num], k = s ? s.who.join() + (s.q ? '?' : '') : '';
+      if (prev && prev.k === k) { prev.to = num; return; }
+      prev = { k: k, s: s, from: num, to: num, id: v.id, t: v.t }; runs.push(prev);
+    });
+    function av(c) { var w = VWHO[c]; return w[1] && ENT.entities['person:' + w[1]] ? avatarOf('person:' + w[1], 's32') : '<span class="vgrp">' + esc(w[0].charAt(0)) + '</span>'; }
+    function cut(t) { var q = t.indexOf(': '); if (q > 0 && q < t.length - 8) t = t.slice(q + 2); return t.length > 74 ? t.slice(0, t.lastIndexOf(' ', 72)) + '…' : t; }
+    var who = {}; runs.forEach(function (r) { if (r.s) r.s.who.forEach(function (c) { who[c] = 1; }); });
+    var rows = runs.map(function (r) {
+      var rf = r.from === r.to ? 'ст. ' + r.from : 'ст. ' + r.from + '–' + r.to;
+      if (!r.s) return '<li class="nar"><button data-vgo="' + r.id + '"><span>Рассказ</span><i>' + rf + '</i></button></li>';
+      return '<li style="--vc:' + voiceColor(r.s.who[0]) + '"><button data-vgo="' + r.id + '">' + av(r.s.who[0]) + '<span class="t"><b>' + esc(voiceName(r.s)) + '<i>' + rf + '</i></b><span>' + esc(cut(r.t)) + '</span></span></button></li>';
+    }).join('');
+    var disputed = runs.some(function (r) { return r.s && r.s.q; });
+    openSheet('<div class="pad vsheet" style="' + tintVars(n) + '"><h2>Кто говорит</h2><p class="meta">Иоанн ' + n + ' · голосов: ' + Object.keys(who).length + '. Нажмите на реплику — окажетесь у стиха.</p>' +
+      '<div class="vbig"><span style="background:' + voiceStrip(n) + '"></span></div>' +
+      '<ol class="vturns">' + rows + '</ol>' +
+      (disputed ? '<p class="meta vnoteq">«Или евангелист»: в Синодальном переводе нет кавычек, и толкователи расходятся, где кончается прямая речь.</p>' : '') +
+      '<p class="meta">Разметка голосов и мест — редакции, по словам самого текста; требует проверки.</p>' +
+      '<button class="setrow vtoggle" data-vtoggle="1"><span><b>Не показывать голоса</b><span class="meta">Вернуть можно в «Аа» — настройках чтения</span></span></button></div>', { label: 'Кто говорит в главе ' + n });
+  }
+  app.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-voices]'); if (t) { openVoices(+t.dataset.voices); return; }
+    var g = e.target.closest('[data-vgo]'); if (g) { var id = g.getAttribute('data-vgo'); closeSheet(); ui.gJump = Date.now() + 1500; setTimeout(function () { scrollToVerse(id); }, 40); return; }
+    if (e.target.closest('[data-vtoggle]')) { var sc = document.getElementById('rscroll'), y = sc ? sc.scrollTop : 0; setVoices(false); closeSheet(true); render(); var s2 = document.getElementById('rscroll'); if (s2) s2.scrollTop = y; }
+  });
+
+  /* ---------- «Этот миг — на обложке»: окно иллюстрации у того стиха, который она изображает ----------
+     Кадр выбирает общий помощник frame() по рамкам фигур и лиц, поэтому в окне они не режутся. */
+  var MOMENT = { 1: 36, 2: 9, 4: 7, 5: 9, 6: 19, 7: 14, 8: 6, 9: 7, 10: 7, 11: 44, 12: 14, 13: 5, 14: 5, 15: 5, 16: 21, 18: 18, 19: 18, 20: 11, 21: 9 };
+  function momentHtml(v) {
+    var n = chOf(v.id), num = vOf(v.id);
+    if (MOMENT[n] !== num || !ui.marks || !H.on('bsa.illustrations')) return '';
+    var b = ill(n); if (!b || !b.image) return '';
+    var word = n === 15 || n === 16 ? 'Образ из этих слов' : 'Этот миг';
+    // где важно действие ниже лиц (писал на земле, умывает ноги), кадр задан вручную
+    var pos = n === 8 ? ' data-noart style="object-position:50% 60%"' : n === 13 ? ' data-noart style="object-position:50% 58%"' : '';
+    return '<figure class="moment"><button data-act="viewer" aria-label="Открыть иллюстрацию главы целиком"><img loading="lazy" decoding="async" src="' + b.image + '" alt="Иллюстрация главы ' + n + '"' + pos + '></button><figcaption>' + word + ' — на обложке главы</figcaption></figure>';
+  }
+  function wireMoment(sc) {
+    var f = sc.querySelector('.moment'); if (!f) return;
+    var im = f.querySelector('img'), seen = false;
+    function place() { frame(im); }
+    if (im.complete && im.naturalWidth) laterThen(place); else im.addEventListener('load', place, { once: true });
+    if (!window.IntersectionObserver || reduced() || !f.animate) return;
+    var io = new IntersectionObserver(function (es) {
+      if (seen || !es.some(function (x) { return x.isIntersecting; })) return;
+      seen = true; io.disconnect(); place();
+      im.animate([{ opacity: .25, transform: 'scale(1.06)' }, { opacity: 1, transform: 'none' }], { duration: 450, easing: EASE_IN });
+    }, { root: sc, rootMargin: '0px 0px -30% 0px' });
+    io.observe(f);
+  }
+
   /* ---------- Читалка ---------- */
   // Разметка вкл/выкл: одна кнопка и в обложке, и в шапке при прокрутке (шрифт и тема — в «Слоях»)
   function libBtn() { return '<div class="rbt" style="justify-self:start"><button class="glass" data-act="chpick" aria-label="Библия: книги и главы">' + I('book', 19, 'currentColor', 1.9) + '</button><button class="glass" data-act="search" aria-label="Поиск">' + I('search', 18, 'currentColor', 2) + '</button></div>'; }
   function marksBtn() { return '<button class="glass mk' + (ui.marks ? '' : ' off') + '" data-act="marks2" aria-pressed="' + ui.marks + '" aria-label="Разметка в тексте: ' + (ui.marks ? 'включена' : 'выключена') + '">' + I(ui.marks ? 'eye' : 'eyeoff', 18, 'currentColor', 2) + '</button>'; }
   function renderReader() {
-    var n = ui.ch, h = '<div class="screen reading" style="' + tintVars(n) + '"><div class="sticky" id="sticky"><div class="in">' + libBtn() + '<div class="capsule"><button data-act="read" data-ch="' + (n - 1) + '"' + (n === 1 ? ' disabled' : '') + ' aria-label="Предыдущая глава">' + I('left', 17, 'currentColor', 2) + '</button><button data-act="chpick">Иоанн ' + n + '</button><button data-act="read" data-ch="' + (n + 1) + '"' + (n === LAST ? ' disabled' : '') + ' aria-label="Следующая глава">' + I('right', 17, 'currentColor', 2) + '</button></div>' + marksBtn() + '</div><i class="bar" id="rbar"></i></div><div class="scroll" id="rscroll">';
+    var n = ui.ch, h = '<div class="screen reading" style="' + tintVars(n) + '"><div class="sticky' + (voicesOn() && ui.chTab === 'text' ? ' vx' : '') + '" id="sticky"><div class="in">' + libBtn() + '<div class="capsule"><button data-act="read" data-ch="' + (n - 1) + '"' + (n === 1 ? ' disabled' : '') + ' aria-label="Предыдущая глава">' + I('left', 17, 'currentColor', 2) + '</button><button data-act="chpick">Иоанн ' + n + '</button><button data-act="read" data-ch="' + (n + 1) + '"' + (n === LAST ? ' disabled' : '') + ' aria-label="Следующая глава">' + I('right', 17, 'currentColor', 2) + '</button></div>' + marksBtn() + '</div>' + (voicesOn() && ui.chTab === 'text' ? voiceBar(n) : '<i class="bar" id="rbar"></i>') + '</div><div class="scroll" id="rscroll">';
     h += coverHtml(n) + ribbon(n) + chHead(n) + '<div class="chbody" id="chbody">';
     if (ui.chTab === 'events') h += eventsTab(n);
     else if (ui.chTab === 'plan') h += planTab(n);
@@ -190,7 +397,8 @@
     }
     var kv = ui.marks && H.on('bsa.keyverses') ? H.zone('reader.verse', { verseId: v.id }).filter(function (x) { return x.formatId === 'bsa.keyverses'; })[0] : null;
     var head = sec && ui.marks ? '<h3 class="shd" title="Подзаголовок редакции, не часть текста">' + esc(sec) + (vOf(v.id) === 1 ? '<small>заголовки редакции</small>' : '') + '</h3>' : '';
-    return head + vnote(NOTE_BEFORE[v.id]) + '<div class="v' + (kv ? ' kv' : '') + (gm ? ' hasgm' : '') + '" data-vid="' + v.id + '">' + (kv ? '<button class="kvl" data-act="kv" data-v="' + v.id + '" aria-expanded="false">' + esc(kv.mark.label) + '</button>' : '') + '<p><sup>' + vOf(v.id) + '</sup>' + verseText(v) + '</p>' + gm + (kv ? '<span class="kvw">' + esc(kv.mark.why) + '<em>Черновик редакции BSA — требует проверки служителем</em></span>' : '') + '</div>' + vnote(NOTE_AFTER[v.id]);
+    var vc = voiceAttr(v);
+    return head + momentHtml(v) + vnote(NOTE_BEFORE[v.id]) + '<div class="v' + (kv ? ' kv' : '') + (gm ? ' hasgm' : '') + vc.cls + '" data-vid="' + v.id + '"' + vc.style + '>' + (kv ? '<button class="kvl" data-act="kv" data-v="' + v.id + '" aria-expanded="false">' + esc(kv.mark.label) + '</button>' : '') + '<p><sup>' + vOf(v.id) + '</sup>' + verseText(v) + '</p>' + gm + (kv ? '<span class="kvw">' + esc(kv.mark.why) + '<em>Черновик редакции BSA — требует проверки служителем</em></span>' : '') + '</div>' + vnote(NOTE_AFTER[v.id]);
   }
   function verseText(v, phrase) {
     var t = v.t, marks = [];
@@ -375,7 +583,7 @@
       if (cim) cim.style.transform = t; if (cv) cv.style.transform = t;
     }
     if (!still && cim) { sc.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(depth); }, { passive: true }); depth(); }
-    airStart(cv, n); revealCover(n); finaleWatch(sc); doorPull(sc);
+    airStart(cv, n); revealCover(n); finaleWatch(sc); doorPull(sc); wireVoices(sc, n); wireMoment(sc);
     alignMarks();  // после всех замеров: значки только пишут свои позиции
     // в конце главы идут итог, материал и «дверь»: плашка Путеводителя внизу там лишняя и закрывала бы кнопку следующей главы
     function atEnding() {
@@ -470,7 +678,7 @@
   function trackBookmark(sc) {
     clearTimeout(bmT); bmT = setTimeout(function () {
       if (sc.scrollTop < 300) return;  // у обложки закладку не двигаем: пролистал вверх, чтобы нажать «Слои» — не значит «начать заново»
-      var vs = sc.querySelectorAll('.v'), top = sc.getBoundingClientRect().top + 120;
+      var vs = sc.querySelectorAll('.v'), top = sc.getBoundingClientRect().top + (voicesOn() ? 152 : 120);
       top -= 20; // стих, который «Продолжить» ставит с отступом 130 px, должен остаться тем же
       for (var i = 0; i < vs.length; i++) { if (vs[i].getBoundingClientRect().top >= top) {
         var tv = vOf(vs[i].dataset.vid);
@@ -503,7 +711,7 @@
     laterFlush();
     var sc = document.getElementById('rscroll'), el = sc && sc.querySelector('.v[data-vid="' + vid + '"]'); if (!el) return;
     ui.gJump = Date.now() + 1500;  // переход к стиху — не чтение: плашка Путеводителя не всплывает
-    var y = el.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - 130;
+    var y = el.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - (voicesOn() ? 162 : 130);
     sc.scrollTo({ top: y, behavior: smooth ? 'smooth' : 'auto' });
     el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
   }
