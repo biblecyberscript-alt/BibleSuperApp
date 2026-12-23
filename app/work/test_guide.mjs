@@ -194,7 +194,8 @@ check('Данные: цитаты точны, пределы длины, яко�
   const text = ref => { const [, c, v] = ref.split('.'); return w.BSA_TEXT.chapters[c - 1].verses[v - 1].t; };
   const src = source('formats/research/index.js');
   const grab = name => vm.runInNewContext('(' + src.split('const ' + name + ' = ')[1].split(/;\n/)[0] + ')');
-  const EVENTS = grab('EVENTS'), QUESTIONS = grab('QUESTIONS'), STEPS = grab('STEPS'), facts = grab('facts');
+  const EVENTS = grab('EVENTS'), STEPS = grab('STEPS'), facts = grab('facts'), MORE = [grab('MORE_A'), grab('MORE_B')];
+  const QUESTIONS = Object.assign(grab('QUESTIONS'), ...MORE.map(m => m.questions));
   const inRef = (v, ref) => { const [, c, r] = ref.split('.'), [a, z2] = r.split('-').map(Number), [, vc, vv] = v.split('.'); return vc === c && +vv >= a && +vv <= z2; };
   for (const e of EVENTS) {
     assert.ok(e.key.text.length <= 60, e.id);
@@ -213,6 +214,11 @@ check('Данные: цитаты точны, пределы длины, яко�
     assert.ok(text(f.verseId).includes(f.phrase), 'фраза факта ' + f.factId);
     assert.ok(inRef(f.verseId, EVENTS.find(e => e.id === f.event).ref), 'факт внутри события ' + f.factId);
   }
+  for (const f of MORE.flatMap(m => m.facts)) {
+    assert.ok(text(f.verseId).includes(f.phrase), 'фраза факта ' + f.factId);
+    assert.ok(inRef(f.verseId, EVENTS.find(e => e.id === f.event).ref), 'факт внутри события ' + f.factId);
+  }
+  for (const f of MORE.flatMap(m => m.dossierFacts)) assert.ok(text(f.verseId).includes(f.phrase), 'фраза факта о человеке ' + f.factId);
   const perEvent = {};
   facts.forEach(f => { perEvent[f.event] = (perEvent[f.event] || 0) + 1; });
   assert.ok(Object.values(perEvent).every(x => x >= 1 && x <= 3));
