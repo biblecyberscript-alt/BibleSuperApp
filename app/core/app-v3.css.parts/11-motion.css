@@ -1,1 +1,35 @@
-/* ---------- Движение: переходы экранов, просмотр иллюстрации ---------- */
+/* ---------- Движение: переходы экранов, шторки, «расступание» (перенесено из новой версии; вид — прежний) ---------- */
+.app{--ground-rgb:25,37,42}
+.app[data-theme=light]{--ground-rgb:245,247,248}
+
+/* Переходы экранов (JS: 01-formats-bridge.js). Призрак — старый экран на время перехода: не нажимается, свои анимации доиграны и стоят */
+.tghost,.tdim{position:absolute;inset:0;pointer-events:none}
+.tghost{overflow:hidden;background:var(--ground);z-index:0;contain:strict}
+.tghost *,.tghost *::before,.tghost *::after{pointer-events:none!important;transition:none!important;animation-delay:-60s!important;animation-play-state:paused!important}
+.tdim{background:#000;opacity:0;z-index:1}
+.screen.tin{background-color:var(--ground)}
+/* подсветка активной вкладки — отдельный слой, чтобы переезжать между вкладками */
+.nav button{position:relative;z-index:1}
+.app[data-theme] .nav button.on{background:transparent}
+.npill{position:absolute;left:0;top:50%;height:44px;margin-top:-22px;border-radius:999px;background:rgba(242,246,248,.1);pointer-events:none}
+.app[data-theme=light] .npill{background:rgba(32,40,43,.07)}
+
+/* живой слой обложки главы */
+.cover>.air{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cover.parted>.air{visibility:hidden}
+.viewer:focus{outline:none}
+.vback.still .vtshade,.vback.still .vedge{display:none}
+/* мягкий край нижней части интерфейса: едет вместе с ней, картинка не режется прямой линией */
+.vedge{position:absolute;left:0;right:0;top:-168px;height:171px;pointer-events:none;background:linear-gradient(180deg,rgba(var(--ground-rgb),0),rgba(var(--ground-rgb),.34) 45%,rgba(var(--ground-rgb),.8) 76%,var(--ground) 168px)}
+
+/* окно Путеводителя: выезд и уход */
+.gsh{animation:gshin .36s var(--ease) both}
+.gsh.out{animation:gshout .24s cubic-bezier(.7,0,.84,0) both}
+
+/* стихи и конец главы, которые ещё дорисовываются (01-formats-bridge, «сначала первый экран») */
+.app [data-later] { display: none !important; }
+.sheet.instant,.scrim.instant{transition:none}
+/* фокус, поставленный приложением на заголовок или лист, кольцом не обводим */
+.app .sheet:focus,.app h1[tabindex="-1"]:focus,.app .gsh .gcl:focus{outline:none}
+.app .chbody.later{min-height:100vh}
+@media (prefers-reduced-motion:reduce){.gsh,.gsh.out{animation:none}}
