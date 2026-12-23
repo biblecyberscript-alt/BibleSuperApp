@@ -1536,9 +1536,11 @@ function updatePaths() {   // вызывается каждый кадр: пер
     const dy = other && Math.abs(p[0] - other[0]) < 90 ? (p[1] < other[1] ? -12 : 12) : 0, dx = M.m.kind === 'here' ? 18 : M.m.kind === 'near' ? 8 : 12;
     if (M.m.kind !== 'boat') for (const t of [M.t, M.s]) if (t) { t.setAttribute('x', left ? -dx : dx); t.setAttribute('text-anchor', left ? 'end' : 'start'); t.setAttribute('dy', dy); }
     const plate = M.g.querySelector('.bp-plate');
-    if (plate && M.t) { let b0 = null; for (const t of [M.t, M.s]) if (t) { const b = t.getBBox(); b0 = b0 ? [Math.min(b0[0], b.x), Math.min(b0[1], b.y), Math.max(b0[2], b.x + b.width), Math.max(b0[3], b.y + b.height)] : [b.x, b.y, b.x + b.width, b.y + b.height]; }
+    if (plate && M.t) {
+      if (!M.sz) { let b0 = null; for (const t of [M.t, M.s]) if (t) { const b = t.getBBox(); b0 = b0 ? [Math.min(b0[0], b.x), Math.min(b0[1], b.y - dy), Math.max(b0[2], b.x + b.width), Math.max(b0[3], b.y - dy + b.height)] : [b.x, b.y - dy, b.x + b.width, b.y - dy + b.height]; } if (b0[2] - b0[0] > 0 && document.fonts.status === 'loaded') M.sz = b0; else M.tmp = b0; }   // размер подписи меряется один раз: getBBox каждый кадр тормозит поворот
+      let b0 = M.sz || M.tmp;
       // подпись налезает на соседнюю или уходит за край — другая сторона, затем строкой выше или ниже
-      const w = b0[2] - b0[0], h = b0[3] - b0[1], step = h + 9, y0 = b0[1] - dy, box = (l, d) => [p[0] + (l ? -dx - w : dx) - 6, p[1] + y0 + d - 3, p[0] + (l ? -dx : dx + w) + 6, p[1] + y0 + d + h + 3];
+      const w = b0[2] - b0[0], h = b0[3] - b0[1], step = h + 9, y0 = b0[1], box = (l, d) => [p[0] + (l ? -dx - w : dx) - 6, p[1] + y0 + d - 3, p[0] + (l ? -dx : dx + w) + 6, p[1] + y0 + d + h + 3];
       const free = q => q[0] > 2 && q[2] < W - 2 && !taken.some(r => q[0] < r[2] && q[2] > r[0] && q[1] < r[3] && q[3] > r[1] && !(Math.abs((r[0] + r[2]) / 2 - p[0]) < 1 && Math.abs((r[1] + r[3]) / 2 - p[1]) < 1));
       const best = [[left, dy], [!left, dy], [left, dy - step], [left, dy + step], [!left, dy - step], [!left, dy + step]].find(([l, d]) => free(box(l, d))) || [left, dy];
       for (const t of [M.t, M.s]) if (t) { t.setAttribute('x', best[0] ? -dx : dx); t.setAttribute('text-anchor', best[0] ? 'end' : 'start'); t.setAttribute('dy', best[1]); }
