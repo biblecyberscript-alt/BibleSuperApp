@@ -1475,9 +1475,9 @@ function updateLabels(k) {   // k — доля сближения за кадр:
     const isP = L.type === 'place', it = L.it, shown = grow > 0.85, isSel = selSet.has(L), back = !isP && pickBand && !isSel && !L.ch;
     const key = isP && (L.ch && !pickBand && !(world && it.key !== 'jerusalem') || main(L));   // back: вблизи подписи областей — бледный фон, не вытесняют имена мест
     // точка: вдали только у ключевых городов, на средней высоте у всех, вблизи её сменяют постройки; имя: в полосе мест у всех
-    let dotOn = isP && (Lf < ICON_L + 0.05 || flatPlaces) && (isSel || key || world && L.ch || (shown && !world && !over && (!far || it.far)));
+    let dotOn = !!(isP && (Lf < ICON_L + 0.05 || flatPlaces) && (isSel || key || world && L.ch || (shown && !world && !over && (!far || it.far))));
     const named = !isP || isSel || nameBand || key;
-    let on = (isSel && L.minL < 9) || (shown && named && (key || Lf >= L.minL || L.ch && !world) && Lf <= L.maxL), tx = '', sx = 0, sy = 0, cw = 1;
+    let on = !!((isSel && L.minL < 9) || (shown && named && (key || Lf >= L.minL || L.ch && !world) && Lf <= L.maxL)), tx = '', sx = 0, sy = 0, cw = 1;   // только true/false: toggle('on', undefined) переключает класс, и подписи за кадром всплывали в углу
     if (on || dotOn) {
       const y = groundY(L.x, L.z) + 0.3, c = xf(VP, L.x, y, L.z);
       cw = c[3]; sx = (c[0] * 0.5 + 0.5) * W; sy = (1 - (c[1] * 0.5 + 0.5)) * Hh;
