@@ -195,10 +195,12 @@ mark.ask.g{background:rgba(184,224,38,.32);color:inherit;text-decoration:none;pa
 @keyframes gpaint{to{background-size:100% 100%}}
 .v mark.ask.g.off,.v .e.lit.off{background:transparent;animation:gunpaint .32s linear both}
 @keyframes gunpaint{from{background-color:var(--hl)}to{background-color:transparent}}
-/* боковая кнопка загорается, пока открыто её окно */
-.v .gm::before{content:"";position:absolute;inset:7px;border-radius:999px;background:rgba(184,224,38,.16);box-shadow:0 0 0 1px rgba(184,224,38,.5),0 0 18px rgba(184,224,38,.45);opacity:0;transform:scale(.5);transition:opacity .3s,transform .36s var(--ease);pointer-events:none}
-.v .gm.on::before{opacity:1;transform:none}
-.v .gm>svg,.v .gm>.dot{position:relative}
+/* боковая кнопка загорается, пока открыто её окно, и так же гаснет (.dim). Слой свечения есть только у такой кнопки */
+.v .gm.on::before,.v .gm.dim::before{content:"";position:absolute;inset:7px;border-radius:999px;background:rgba(184,224,38,.16);box-shadow:0 0 0 1px rgba(184,224,38,.5),0 0 18px rgba(184,224,38,.45);pointer-events:none;animation:gglow .36s var(--ease) both}
+.v .gm.dim::before{animation:gdim .3s linear both}
+@keyframes gglow{from{opacity:0;transform:scale(.5)}}
+@keyframes gdim{to{opacity:0}}
+.v .gm.on>svg,.v .gm.on>.dot{position:relative}
 .gm.g svg circle:first-child{transition:fill .3s,stroke .3s}
 .v .gm.route.on{opacity:1;color:var(--lime)}
 .app[data-theme=light] .v .gm.route.on{color:var(--lime-ink)}
@@ -206,7 +208,7 @@ mark.ask.g{background:rgba(184,224,38,.32);color:inherit;text-decoration:none;pa
 .kvl.on{background:linear-gradient(90deg,rgba(184,224,38,.24),rgba(184,224,38,0) 72%);padding-left:8px}
 /* затемнение под окном из стиха: полоса самого стиха остаётся ясной */
 .scrim.spot{-webkit-mask-image:linear-gradient(180deg,#000 calc(var(--hole-a) - 14px),transparent var(--hole-a),transparent var(--hole-b),#000 calc(var(--hole-b) + 14px));mask-image:linear-gradient(180deg,#000 calc(var(--hole-a) - 14px),transparent var(--hole-a),transparent var(--hole-b),#000 calc(var(--hole-b) + 14px))}
-@media (prefers-reduced-motion:reduce){.v mark.ask.g,.v .e.lit{background-size:100% 100%;animation:none}.v .gm::before,.kvl{transition:none}}
+@media (prefers-reduced-motion:reduce){.v mark.ask.g,.v .e.lit{background-size:100% 100%;animation:none}.v .gm.on::before,.v .gm.dim::before{animation:none}.v .gm.dim::before{opacity:0}.kvl{transition:none}}
 /* окно Путеводителя: вид прежний, содержание новое */
 .gsh.sm .gpkw{height:84px}
 .gcl .glab{padding-right:44px}

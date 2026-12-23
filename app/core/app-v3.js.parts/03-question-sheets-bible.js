@@ -187,7 +187,7 @@
     unlit(true);
     var found = [].filter.call(row.querySelectorAll('p .e'), function (e) { return ids.indexOf(e.dataset.id) >= 0; });
     if (found.length) found.forEach(function (e) { e.classList.add('lit'); }); else litWrap(vid);
-    if (btn) btn.classList.add('on');
+    if (btn) { btn.classList.remove('dim'); btn.classList.add('on'); }
     vSheet = { btn: btn };
     var H0 = sc.clientHeight;
     sh.style.maxHeight = Math.max(300, H0 - 104 - row.offsetHeight - 20) + 'px';
@@ -197,7 +197,7 @@
   }
   function verseSheetOff(instant) {
     var s = vSheet; if (!s) return; vSheet = null;
-    if (s.btn) s.btn.classList.remove('on');
+    if (s.btn) { s.btn.classList.remove('on'); s.btn.classList.add('dim'); }
     unlit(instant);
   }
   function openRoute(rid, vid, btn) {
