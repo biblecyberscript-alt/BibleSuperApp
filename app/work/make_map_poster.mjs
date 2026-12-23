@@ -1,5 +1,5 @@
-// Снимок-заставка карты: app/assets/map/overture.webp — левая половина графит, правая пергамент.
-// Это кадр начала пролёта (только рельеф, без подписей): приложение показывает его сразу, пока строится живая карта.
+// Снимок-заставка карты: app/assets/map/overture.webp — три кадра рядом: цветная, тёмная, светлая.
+// Это первый кадр карты («Мир», без подписей): приложение показывает его сразу, пока строится живая карта.
 // Заодно собирает app/map/land-v1.js — картинку ландшафта с функцией BSA_LAND для карточек мест.
 // Запуск из корня репозитория после изменения вида карты:  node app/work/make_map_poster.mjs
 import { createServer } from 'node:http';
@@ -12,7 +12,7 @@ const APP = join(dirname(fileURLToPath(import.meta.url)), '..');
 const T = { '.html': 'text/html', '.js': 'text/javascript', '.webp': 'image/webp', '.woff2': 'font/woff2' };
 const srv = createServer(async (q, r) => { try { const p = decodeURIComponent(new URL(q.url, 'http://x').pathname); const b = await readFile(join(APP, p)); r.writeHead(200, { 'content-type': T[extname(p)] || 'text/html' }).end(b); } catch { r.writeHead(404).end(); } });
 await new Promise(r => srv.listen(0, '127.0.0.1', r));
-const url = `http://127.0.0.1:${srv.address().port}/map/index.html?inapp=1&view=over&still=1&chn=4&pal=`;
+const url = `http://127.0.0.1:${srv.address().port}/map/index.html?inapp=1&grow=1&pal=`;
 // исполняется в приложении (в файл land-v1.js попадает тело этой функции)
 function runtime(D) {
   const RAD = Math.PI / 180, LIME = '#C5F45B';
@@ -61,12 +61,11 @@ function runtime(D) {
       '<linearGradient id="' + id + 'l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#081014" stop-opacity=".82"/><stop offset=".36" stop-color="#081014" stop-opacity=".56"/><stop offset=".68" stop-color="#081014" stop-opacity="0"/></linearGradient>' +
       '<linearGradient id="' + id + 'b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#081014" stop-opacity=".3"/><stop offset=".3" stop-color="#081014" stop-opacity="0"/><stop offset=".62" stop-color="#081014" stop-opacity="0"/><stop offset="1" stop-color="#081014" stop-opacity=".5"/></linearGradient></defs>' +
       '<rect x="' + x0 + '" y="' + z0 + '" width="' + vw + '" height="' + vh + '" fill="#0b1317"/>' +
-      '<g style="filter:' + (o.light ? 'brightness(1.22) saturate(1.02)' : 'brightness(1.08) saturate(1.04)') + '">' + D.parts.map(part).join('') + '</g>';
+      '<g style="filter:' + (o.light ? 'brightness(1.04)' : 'brightness(.92)') + '">' + D.parts.map(part).join('') + '</g>';
     const reg = f.reg && D.rings[f.reg];
     for (const i in D.rings) if (!f.own || f.own !== D.rings[i]) s += line(path(D.rings[i]), 'rgba(246,244,230,.22)', 1);
     if (reg) s += '<path d="' + path(reg) + '" fill="rgba(197,244,91,.11)" fill-rule="evenodd"/>' + line(path(reg), 'rgba(255,250,230,.8)', 1.5);
     if (f.own) s += '<path d="' + path(f.own) + '" fill="rgba(197,244,91,.2)" fill-rule="evenodd"/>' + line(path(f.own), 'rgba(197,244,91,.3)', 6) + line(path(f.own), LIME, 2);
-    for (const n in D.rivers) if (f.line !== D.rivers[n]) s += line(path(D.rivers[n], true), 'rgba(122,206,230,.85)', 1.8);
     if (f.line) s += line(path(f.line, true), 'rgba(197,244,91,.3)', 8) + line(path(f.line, true), LIME, 2.5);
     if (f.at && !f.open) s += '<circle cx="' + f.at[0] + '" cy="' + f.at[1] + '" r="' + f.r + '" fill="rgba(197,244,91,.13)"/>' + line('M' + (f.at[0] - f.r) + ' ' + f.at[1] + 'a' + f.r + ' ' + f.r + ' 0 1 0 ' + 2 * f.r + ' 0a' + f.r + ' ' + f.r + ' 0 1 0 ' + -2 * f.r + ' 0', LIME, 1.5, ' stroke-dasharray="2 6"');
     if (f.pt) { const c = 'cx="' + f.pt[0] + '" cy="' + f.pt[1] + '"'; s += '<circle ' + c + ' r="' + px(21) + '" fill="rgba(197,244,91,.12)"/><circle ' + c + ' r="' + px(13) + '" fill="none" stroke="' + LIME + '" stroke-opacity=".7" stroke-width="' + px(1.5) + '"/><circle ' + c + ' r="' + px(6.5) + '" fill="' + LIME + '" stroke="#0e191d" stroke-width="' + px(3) + '"/>'; }
@@ -75,23 +74,18 @@ function runtime(D) {
   }
   return { svg, has: spec => !!find(spec) };
 }
-const W = 720, H = 844, browser = await chromium.launch(), shots = [];
-for (const pal of ['graphite', 'parchment']) {
-  const page = await browser.newPage({ viewport: { width: 390, height: H }, deviceScaleFactor: 1 });
-  await page.goto(url + pal); await page.waitForTimeout(6000);
-  const to = await page.evaluate(() => BSAMap.state().cam);   // поза обзора на телефоне
-  await page.setViewportSize({ width: W, height: H });
-  await page.addStyleTag({ content: 'body *{visibility:hidden!important}#bsa-map,#bm-gl,.bm-vig{visibility:visible!important}' });
-  await page.waitForTimeout(800);
-  await page.evaluate(p => BSAMap.pose(p), { x: to.x + 4, z: to.z + to.dist * 0.04, dist: to.dist * 1.32, tilt: 6, yaw: 0 });   // начало пролёта (app/97-overture.js)
-  await page.waitForTimeout(2500);
-  shots.push((await page.screenshot()).toString('base64'));
-  await page.close();
-}
+const W = 720, H = 844, PALS = ['color', 'graphite', 'parchment'], browser = await chromium.launch();
+const shots = await Promise.all(PALS.map(async pal => {
+  const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
+  await page.goto(url + pal); await page.waitForFunction(() => window.BSAMap && BSAMap.ready, null, { timeout: 90000 });
+  await page.addStyleTag({ content: 'body *{visibility:hidden!important}#bsa-map,#bm-gl,.bm-flat,.bm-vig{visibility:visible!important}' });
+  await page.waitForTimeout(5000);
+  const png = (await page.screenshot()).toString('base64'); await page.close(); return png;
+}));
 const page = await browser.newPage();
 const data = await page.evaluate(async ({ shots, W, H }) => {
-  const c = Object.assign(document.createElement('canvas'), { width: W * 2, height: H }), g = c.getContext('2d');
-  for (let i = 0; i < 2; i++) { const im = new Image(); im.src = 'data:image/png;base64,' + shots[i]; await im.decode(); g.drawImage(im, W * i, 0, W, H); }
+  const c = Object.assign(document.createElement('canvas'), { width: W * 3, height: H }), g = c.getContext('2d');
+  for (let i = 0; i < 3; i++) { const im = new Image(); im.src = 'data:image/png;base64,' + shots[i]; await im.decode(); g.drawImage(im, W * i, 0, W, H); }
   return c.toDataURL('image/webp', 0.8).split(',')[1];
 }, { shots, W, H });
 await mkdir(join(APP, 'assets/map'), { recursive: true });
@@ -99,12 +93,12 @@ await writeFile(join(APP, 'assets/map/overture.webp'), Buffer.from(data, 'base64
 console.log('app/assets/map/overture.webp', Math.round(data.length * 0.75 / 1024), 'КБ');
 
 // ---------- картинка ландшафта для карточек мест: app/map/land-v1.js ----------
-// Тот же цветной ландшафт, что на верхнем слое карты, снят строго сверху (подробно — Святая земля, мельче — весь охват),
+// Те же цветные гексы, что на карте, сняты строго сверху (подробно — Святая земля, мельче — весь охват),
 // плюс контуры областей и функция BSA_LAND.svg(место) — карточке не нужен ни WebGL, ни живая карта.
 {
   const DETAIL = [-90, 110, -180, 70], DPPK = 6, WIDE = [-440, 400, -410, 430], WPPK = 1.2;
   const page = await browser.newPage({ viewport: { width: 390, height: H } });
-  await page.goto(url.replace('inapp=1&view=over&still=1&chn=4&', '') + 'graphite');
+  await page.goto(url + 'color');
   await page.waitForFunction(() => window.BSAMap && BSAMap.ready, null, { timeout: 90000 });
   await page.waitForTimeout(1500);
   const got = await page.evaluate(async ({ DETAIL, DPPK, WIDE, WPPK }) => {
@@ -112,12 +106,12 @@ console.log('app/assets/map/overture.webp', Math.round(data.length * 0.75 / 1024
     const size = (b, k) => [Math.round((b[1] - b[0]) * k), Math.round((b[3] - b[2]) * k)], d = size(DETAIL, DPPK), w = size(WIDE, WPPK);
     const c = Object.assign(document.createElement('canvas'), { width: Math.max(d[0], w[0]), height: d[1] + w[1] }), g = c.getContext('2d');
     for (const [i, y] of [[0, 0], [1, d[1]]]) { const im = new Image(); im.src = shots[i]; await im.decode(); g.drawImage(im, 0, y); }
-    let img; for (let q = 0.76; ; q -= 0.04) { img = c.toDataURL('image/webp', q); if (img.length * 0.75 < 190 * 1024 || q < 0.4) break; }
+    let img; for (let q = 0.76; ; q -= 0.04) { img = c.toDataURL('image/webp', q); if (img.length * 0.75 < 260 * 1024 || q < 0.4) break; }
     return { data, img, W: c.width, H: c.height, parts: [{ box: WIDE, y: d[1], w: w[0], h: w[1] }, { box: DETAIL, y: 0, w: d[0], h: d[1] }] };
   }, { DETAIL, DPPK, WIDE, WPPK });
   const D = { ...got.data, img: got.img, W: got.W, H: got.H, parts: got.parts };
   const js = `// Сгенерировано app/work/make_map_poster.mjs — руками не править.
-// Превью места для карточки: тот же цветной ландшафт, что на карте, с контуром области или государства и точкой.
+// Превью места для карточки: та же цветная карта с контуром области или государства и точкой.
 // Контракт: BSA_LAND.svg(spec, {w, h, light}) → строка '<svg …>' (растянется на весь контейнер, slice) или '' — если место не найдено.
 //   spec: 'place:capernaum' | 'region:galilee' | 'unit:u-judea' | 'area:jordan' | 'pt:35.285,32.213' (долгота,широта)
 //   w, h — размер шапки в CSS-пикселях (по умолчанию 390×244); light — светлая тема.
@@ -125,6 +119,16 @@ console.log('app/assets/map/overture.webp', Math.round(data.length * 0.75 / 1024
 window.BSA_LAND=(function(D){${runtime.toString().replace(/^function runtime\(D\) \{/, '').replace(/\}$/, '')}})(${JSON.stringify(D)});
 `;
   await writeFile(join(APP, 'map/land-v1.js'), js);
+  // значок формата «Карта»: кусок той же карты у Галилейского моря с лаймовой меткой
+  const icon = await page.evaluate(async src => {
+    const im = new Image(); im.src = src; await im.decode(); const c = Object.assign(document.createElement('canvas'), { width: 192, height: 192 }), g = c.getContext('2d');
+    g.drawImage(im, 395, 205, 430, 430, 0, 0, 192, 192);
+    g.translate(150, 78); g.shadowColor = 'rgba(8,20,24,.55)'; g.shadowBlur = 10; g.shadowOffsetY = 4;
+    g.beginPath(); g.arc(-42, -20, 27, Math.PI * 0.86, Math.PI * 2.14); g.quadraticCurveTo(-26, 14, -42, 30); g.quadraticCurveTo(-58, 14, -67, -9); g.closePath(); g.fillStyle = '#C5F45B'; g.fill();
+    g.shadowColor = 'transparent'; g.beginPath(); g.arc(-42, -20, 11, 0, 7); g.fillStyle = '#16252B'; g.fill();
+    return c.toDataURL('image/webp', 0.88).split(',')[1];
+  }, got.img);
+  await writeFile(join(APP, 'assets/thumbs/map.webp'), Buffer.from(icon, 'base64'));
   console.log('app/map/land-v1.js', Math.round(js.length / 1024), 'КБ, из них картинка', Math.round(got.img.length * 0.75 / 1024), 'КБ');
   await page.close();
 }

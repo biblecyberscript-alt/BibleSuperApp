@@ -1153,7 +1153,8 @@
     openSheet('<div class="pad"><h2>Текст</h2><p style="margin:0;padding:14px 16px;border-radius:18px;background:var(--ground);font:400 ' + ui.fs + 'px/1.55 var(--f);color:var(--text)"><sup class="mono" style="letter-spacing:0;margin-right:6px">14</sup>а кто будет пить воду, которую Я дам ему, тот не будет жаждать вовек…</p>' +
       '<div style="display:flex;flex-direction:column;gap:8px"><span class="meta">Размер</span>' + radio([[13, 'А', '12px'], [14, 'А', '14px'], [16, 'А', '16px'], [18, 'А', '18px'], [20, 'А', '20px'], [22, 'А', '22px'], [24, 'А', '24px'], [26, 'А', '26px']], ui.fs, 'fs') + '<span class="meta" id="fslab" aria-live="polite">' + ({ 13: 'Мелкий', 14: 'Обычный', 16: 'Чуть крупнее', 18: 'Крупный', 20: 'Очень крупный', 22: 'Огромный', 24: 'Огромный+', 26: 'Максимальный' }[ui.fs] || '') + ' · ' + ui.fs + ' px</span></div>' +
       '<div style="display:flex;flex-direction:column;gap:8px"><span class="meta">Тема</span>' + radio([['dark', 'Графит'], ['light', 'Светлая']], ui.theme, 'theme') + '</div>' +
-      '<button class="setrow" style="margin:0;width:100%;border:0;height:auto;padding:6px 0" data-act="marks"><span style="display:flex;flex-direction:column;gap:2px"><b style="font:700 16px var(--f)">Разметка в тексте</b><span class="meta">Подчёркивания и значки на поле</span></span><span class="switch' + (ui.marks ? ' on' : '') + '" role="switch" aria-checked="' + ui.marks + '"></span></button></div>', { instant: instant, label: 'Настройки чтения' });
+      (H.on('bsa.map') ? '<div style="display:flex;flex-direction:column;gap:8px"><span class="meta">Карта</span>' + radio(MAP_PALS, mapPal(), 'mappal') + '</div>' : '') +
+      '<button class="setrow" style="margin:0;width:100%;border:0;height:auto;padding:6px 0" data-act="marks"><span style="display:flex;flex-direction:column;gap:2px"><b style="font:700 16px var(--f)">Разметка в тексте</b><span class="meta">Подчёркивания и значки на поле</span></span><span class="switch' + (ui.marks ? ' on' : '') + '" role="switch" aria-checked="' + ui.marks + '"></span></button></div>', { instant: instant, label: 'Текст, тема и карта' });
   }
 
   /* ---------- «Интерфейс расходится» (общий жест: иллюстрация, карта, вход в игру) ---------- */
@@ -2042,7 +2043,7 @@
       profMine() +
       '<div class="sec-h">Находки</div><ul class="list" style="margin-top:0">' + libs.map(function (l) { return '<li><button class="frow" style="padding:12px 14px" data-act="page" data-id="' + l[0] + '"><span class="thumb" style="width:40px;height:40px;border-radius:12px">' + l[3] + '</span><b style="flex:1;font:700 15px var(--f)">' + l[1] + '</b><span class="meta">' + (l[0] === 'map' || l[0] === 'dossier' ? 'в каталоге ' : '') + l[2] + '</span>' + I('right', 18, 'var(--accent)', 2) + '</button></li>'; }).join('') + '</ul>' +
       '<div class="sec-h">Настройки</div>' +
-      '<button class="setrow" data-act="aa">Текст и тема' + I('right', 18, 'var(--accent)', 2) + '</button>' +
+      '<button class="setrow" data-act="aa">Текст, тема и карта' + I('right', 18, 'var(--accent)', 2) + '</button>' +
       '<button class="setrow" data-act="ws" data-id="mine">Мои форматы' + I('right', 18, 'var(--accent)', 2) + '</button>' +
       '<button class="setrow" data-act="showmode">Режим показа<span class="switch' + (ui.show ? ' on' : '') + '" role="switch" aria-checked="' + ui.show + '"></span></button>' +
       '<button class="setrow" data-act="howto">Как пользоваться BSA' + I('right', 18, 'var(--accent)', 2) + '</button>' +
@@ -2129,45 +2130,27 @@
   // Карта лежит отдельным слоем под приложением и остаётся «тёплой»: второй раз открывается без загрузки.
   // Страница карты в приложении прозрачна; вход и выход — жест «интерфейс расходится» (04-viewer.js).
   // Пока рельеф строится, виден готовый снимок той же карты тем же кадром (assets/map/overture.webp, work/make_map_poster.mjs).
-  var mapHost = null, mapWant = null, mapNow = '', mapReady = false, mapBusy = false, mapChOn = false, mapSplit = 0;
+  var mapHost = null, mapWant = null, mapNow = '', mapReady = false, mapBusy = false, mapSplit = 0;
   var MAP_POSTER = 'assets/map/overture.webp';
   setTimeout(function () { var im = new Image(); im.src = MAP_POSTER; if (im.decode) im.decode().catch(function () {}); }, 900);
-  // места читаемой главы — в порядке появления в тексте, каждый объект карты один раз: [ключ карты, имя]
-  function mapChPlaces(n) {
-    var first = {}, seen = {}, out = [];
-    function vKey(r) { var m = /^JHN\.(\d+)\.(\d+)/.exec(r || ''); return m ? m[1] * 1000 + +m[2] : 1e9; }
-    function see(k, v) { if (!k || k.indexOf('place:') !== 0 || chOf(v) !== n) return; var t = vKey(v); if (!(k in first) || t < first[k]) first[k] = t; }
-    (ENT.mentions || []).forEach(function (m) { see(m.e, m.v); }); chEvents(n).concat(ENT.scenes || []).forEach(function (e) { see(e.place, e.ref); });
-    Object.keys(first).sort(function (a, b) { return first[a] - first[b]; }).forEach(function (k) {
-      var at = atOf(k); if (!at || seen[at]) return; seen[at] = 1; out.push([at, ent(mapEnt(at) || k).name]);
-    });
-    return out;
-  }
-  function mapOver() { return { over: { ch: ui.ch, places: mapChPlaces(ui.ch) } }; }
   function mapPayload(src) {
     var q = new URLSearchParams(String(src).split('?')[1] || '');
     if (q.get('route')) return { route: q.get('route').split(/,(?=(?:place|region|area|unit|pt):)/), names: q.get('names') ? q.get('names').split('|') : null };
     if (q.get('place')) return { place: q.get('place'), name: q.get('name') || '', note: q.get('note') || '' };
     return null;
   }
-  // дороги главы: все маршруты главы отдельными переходами (туда и обратно считаются одним)
-  var mapChMemo = {};
-  function mapChapter(n) {
-    if (n in mapChMemo) return mapChMemo[n];
-    var stops = [], names = [], legs = [], seen = {};
-    function stop(spec, name) { var i = stops.indexOf(spec); if (i < 0) { i = stops.push(spec) - 1; names.push(name); } return i; }
-    (ENT.routes || []).filter(function (r) { return chOf(r.v) === n; }).forEach(function (r) {
-      var key = [r.from, r.to].sort().join('>'); if (seen[key]) return; seen[key] = 1;
-      var f = H.zone('pages', { routeId: r.id }).filter(function (x) { return x.formatId === 'bsa.map' && x.embed; })[0], p = f && mapPayload(f.embed.src);
-      // переход — все его точки по порядку: промежуточная «вода» делает его плаванием
-      if (p && p.route && p.route.length > 1) legs.push(p.route.map(function (spec, i) { return stop(spec, i === 0 ? ent(r.from).name || '' : i === p.route.length - 1 ? ent(r.to).name || '' : (p.names || [])[i] || ''); }));
-    });
-    return (mapChMemo[n] = legs.length ? { route: stops, names: names, legs: legs } : null);
-  }
   function mapPost(msg) { var f = mapHost && mapHost.firstElementChild; if (f && f.contentWindow) f.contentWindow.postMessage({ bsaMapApp: msg }, '*'); }
-  function mapPal() { return ui.theme === 'light' ? 'parchment' : 'graphite'; }
-  function mapShowMsg() { return mapPayload(mapWant.src) || mapOver(); }
-  function mapStamp() { return mapWant.src + '|' + mapWant.sel + (mapPayload(mapWant.src) ? '' : '|' + ui.ch); }
+  // Тема карты своя, не зависит от темы приложения (настройки профиля и меню «…» на карте); панели карты — как тема приложения
+  var MAP_PALS = [['color', 'Цветная'], ['graphite', 'Тёмная'], ['parchment', 'Светлая']];
+  function mapPal() { return MAP_PALS.some(function (x) { return x[0] === ui.mapPal; }) ? ui.mapPal : 'color'; }
+  function mapUi() { return ui.theme === 'light' ? 'light' : 'dark'; }
+  function setMapPal(id) {
+    ui.mapPal = id; saveUi(); if (mapHost) mapHost.dataset.pal = mapPal();
+    mapPost({ pal: mapPal(), ui: mapUi() });
+    app.querySelectorAll('[data-act=mappal]').forEach(function (b) { var on = b.dataset.id === mapPal(); b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+  }
+  function mapShowMsg() { return mapPayload(mapWant.src) || { none: true }; }
+  function mapStamp() { return mapWant.src + '|' + mapWant.sel; }
   function mapMake() {
     if (mapHost) return;
     mapHost = document.createElement('div'); mapHost.className = 'maphost';
@@ -2178,8 +2161,7 @@
   // первая загрузка страницы карты; prewarm — заранее и только в простое
   function mapLoad(src, prewarm) {
     var fr = mapHost.firstElementChild;
-    if (!mapPayload(src)) { var o = mapOver().over; src += (src.indexOf('?') < 0 ? '?' : '&') + 'view=over&chn=' + o.ch + '&chp=' + encodeURIComponent(o.places.map(function (p) { return p[0] + '~' + p[1]; }).join('|')); }
-    fr.setAttribute('src', src + (src.indexOf('?') < 0 ? '?' : '&') + 'inapp=1&mv=19&pal=' + mapPal() + (prewarm ? '&prewarm=1' : ''));
+    fr.setAttribute('src', src + (src.indexOf('?') < 0 ? '?' : '&') + 'inapp=1&mv=20&pal=' + mapPal() + '&ui=' + mapUi() + (prewarm ? '&prewarm=1' : ''));
   }
   // later — первая загрузка ждёт конца жеста: разбор данных занимает главный поток и не должен дёргать движение
   function mapShow(later) {
@@ -2190,7 +2172,7 @@
     mapHost.querySelector('.mapground b').textContent = !sel || ROUTE_BY_ID[sel] ? '' : isM(sel) ? pName(sel) : ent(sel).name || '';
     mapFit(); mapHost.classList.add('on'); app.classList.add('mapunder');
     if (!fr.getAttribute('src')) { if (!later) { mapLoad(mapWant.src); mapNow = key; } return; }
-    mapPost({ active: true, pal: mapPal(), reveal: mapReady });
+    mapPost({ active: true, pal: mapPal(), ui: mapUi() });
     if (mapReady && mapNow !== key) { mapPost({ show: mapShowMsg() }); mapNow = key; }
   }
   // Прогрев: после карточки места, библиотеки или страницы карты приложение строит карту заранее — в простое и не на экране чтения
@@ -2211,7 +2193,7 @@
     setTimeout(function () { var b = app.querySelector('[data-act="page"][data-id="map"]'); if (b && !b.closest('#rscroll') || t && t.dataset.act === 'fmtlib' && t.dataset.id === 'bsa.map') mapPrewarm(); }, 250);
   });
   function mapFit() { if (!mapHost) return; var s = mapHost.style; s.left = app.offsetLeft + 'px'; s.top = app.offsetTop + 'px'; s.width = app.offsetWidth + 'px'; s.height = app.offsetHeight + 'px'; }
-  function mapHide() { if (!mapHost) return; mapHost.classList.remove('on'); app.classList.remove('mapunder'); mapChOn = false; mapNow = mapNow.replace(/#ch$/, ''); mapPost({ active: false }); }
+  function mapHide() { if (!mapHost) return; mapHost.classList.remove('on'); app.classList.remove('mapunder'); mapPost({ active: false }); }
   function mapCurtains(h) {
     if (h.still) return [];
     return [[0, h.splitY, -h.dT], [h.splitY, h.H - h.splitY, h.dB]].map(function (c) {
@@ -2267,10 +2249,6 @@
     var a = t.dataset.act;
     if (a === 'page' && t.dataset.id === 'map') { if (mapGo(t)) { e.stopPropagation(); e.preventDefault(); } }
     else if (a === 'back' && t.closest('.mapscr')) { e.stopPropagation(); mapBack(); }
-    else if (a === 'mapch') {
-      e.stopPropagation(); mapChOn = !mapChOn; t.setAttribute('aria-pressed', mapChOn);
-      mapPost({ show: mapChOn ? mapChapter(ui.ch) : mapShowMsg() });
-    }
   }, true);
   window.addEventListener('message', function (e) {
     var d = e.data || {}, fr = mapHost && mapHost.firstElementChild; if (!fr || e.source !== fr.contentWindow) return;
@@ -2278,16 +2256,13 @@
       mapReady = true; mapHost.classList.add('ready');
       var on = mapHost.classList.contains('on');
       if (on && mapWant && mapNow !== mapStamp()) { mapPost({ show: mapShowMsg() }); mapNow = mapStamp(); }
-      mapPost(on ? { active: true, reveal: true } : { active: false });
+      mapPost(on ? { active: true } : { active: false });
+    } else if (d.type === 'bsa-map-pal') {
+      ui.mapPal = d.pal; saveUi(); mapHost.dataset.pal = mapPal();
     } else if (d.type === 'bsa-map-select' && d.key) {
       if (d.cards) Object.keys(d.cards).forEach(function (k) { MOBJ[k] = d.cards[k]; });
       MOBJ[d.key] = d.card || MOBJ[d.key] || { name: d.name || d.key };
       openPlace(mapId(d.key), null, true);   // Галилея, Иудея, Иордан… — это места Ин: открываются со всеми их блоками
-    } else if (d.type === 'bsa-map-pick' && d.key) {
-      var id = mapId(d.key), fs = plFacts(id) || [], evs = plEvents(id), bits = [];
-      if (fs.length) bits.push(fs.length + ' ' + plural(fs.length, 'факт', 'факта', 'фактов'));
-      if (evs.length) bits.push(evs.length + ' ' + plural(evs.length, 'эпизод', 'эпизода', 'эпизодов'));
-      mapPost({ meta: { key: d.key, text: bits.join(' · ') } });
     }
   });
   // Что показывает живая карта для этого выбора; null — живой карты нет (плоская схема)
@@ -2301,9 +2276,7 @@
     var live = mapLive(sel);
     if (live) {
       mapWant = { sel: String(sel || ''), src: live.embed.src };
-      var stops = mapChapter(ui.ch);
-      return '<div class="screen mapscr"><div class="ptop"><button class="glass" data-act="back" aria-label="Назад">' + I('left', 20, 'currentColor', 2) + '</button>' +
-        (stops ? '<button class="glass mapch" data-act="mapch" aria-pressed="false">' + I('map', 16, 'currentColor', 2) + 'Дороги главы ' + ui.ch + '</button>' : '') + '</div></div>';
+      return '<div class="screen mapscr"><div class="ptop"><button class="glass" data-act="back" aria-label="Назад">' + I('left', 20, 'currentColor', 2) + '</button>' + '</div></div>';
     }
     if (H.on('bsa.dossier')) H.ext('map.layers', { chapterId: 'JHN.' + ui.ch }).forEach(function (layer) { (layer.items || []).forEach(function (pt) { var ll = geo(pt.place); if (!ll) return; pins.push({ id: pt.eventId, ll: [ll[0] + 0.05, ll[1] - 0.04], event: true, on: pt.eventId === sel, ring: H.ext('map.eventParticipants', { eventId: pt.eventId }).map(function (a) { return a.entityId; }).filter(function (p) { return /^person:/.test(p); }), act: 'mapev' }); }); });
     Object.keys(ENT.entities).forEach(function (k) { var e = ENT.entities[k]; if (e.type === 'place' && geo(k)) pins.push({ id: k, ll: geo(k), label: (e.chapters || []).indexOf(ui.ch) >= 0 || k === sel ? e.name : '', on: k === sel, act: 'ent' }); });
@@ -4277,6 +4250,7 @@
       case 'aa': openAa(); break;
       case 'fs': ui.fs = +id; saveUi(); render(); openAa(true); break;
       case 'theme': setTheme(id); break;
+      case 'mappal': setMapPal(id); break;
       case 'marks': ui.marks = !ui.marks; saveUi(); render(); openAa(true); break;
       case 'viewer': openViewer(); break;
       case 'vclose': closeViewer(); break;

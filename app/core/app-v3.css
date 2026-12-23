@@ -1030,14 +1030,15 @@ mark.ask.g{background:rgba(184,224,38,.32);color:inherit;text-decoration:none;pa
 .maphost{position:absolute;overflow:hidden;background:#0D171B;visibility:hidden}
 .maphost.on{visibility:visible}
 .maphost>iframe,.maphost>.mapground{position:absolute;inset:0;width:100%;height:100%;border:0}
-.maphost[data-pal=parchment]{background:#E6DCC3}
+.maphost[data-pal=parchment]{background:#E8DDC4}.maphost[data-pal=color]{background:#2FA3DF}
 .maphost>.mapground{overflow:hidden;background:inherit;pointer-events:none}
 .maphost>.mapground{background:#0B1317}
-.maphost[data-pal=parchment]>.mapground{background:#E6DCC3}
+.maphost[data-pal=parchment]>.mapground{background:#E8DDC4}.maphost[data-pal=color]>.mapground{background:#0F171B}
 /* снимок карты тем же кадром: высота — по экрану, лишнее по ширине обрезано поровну; слева графит, справа пергамент */
 .mapposter{position:absolute;top:0;left:50%;height:100%;aspect-ratio:720/844;translate:-50% 0;overflow:hidden}
-.mapposter img{position:absolute;left:0;top:0;width:200%;max-width:none;height:100%}
-.maphost[data-pal=parchment] .mapposter img{left:-100%}
+.mapposter img{position:absolute;left:0;top:0;width:300%;max-width:none;height:100%}
+.maphost[data-pal=graphite] .mapposter img{left:-100%}
+.maphost[data-pal=parchment] .mapposter img{left:-200%}
 .mapground b{position:absolute;left:16px;right:16px;bottom:132px;font:900 24px/1.15 var(--f);text-align:center;text-wrap:balance;color:#F2F6F8;text-shadow:0 2px 12px rgba(0,0,0,.8)}
 .maphost[data-pal=parchment] .mapground b{color:#2B2016;text-shadow:0 0 12px #FFF9EA}
 .maphost.ready>.mapground{opacity:0;visibility:hidden;transition:opacity .24s linear,visibility 0s .24s}   /* задержка только на уходе: снимок виден с первого кадра */
@@ -1055,8 +1056,6 @@ mark.ask.g{background:rgba(184,224,38,.32);color:inherit;text-decoration:none;pa
 .app.mapunder>.screen{pointer-events:none}
 .app.mapunder>.screen .ptop>*,.app.mapunder>.layer>*{pointer-events:auto}
 .mapcurtain{position:absolute;left:0;right:0;background:var(--ground);pointer-events:none}
-.mapscr .mapch{width:auto;gap:8px;padding:0 16px;font:700 13px var(--f);border-radius:999px;display:inline-flex;align-items:center;margin-left:auto}
-.mapscr .mapch[aria-pressed=true]{background:rgba(16,24,27,.92);color:var(--lime);border:1.5px solid var(--lime)}   /* лаймовая заливка на карте одна — у выбранного масштаба */
 .app[data-theme=light] .mapscr .ptop .glass:not([aria-pressed=true]){background:var(--surface);color:var(--ink);border-color:var(--hair)}
 /* Шапка с цветным ландшафтом карты: имя слева по затемнению, низ растворяется в фоне карточки */
 .phead[data-land] .phland{position:absolute;inset:0;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 62%,rgba(0,0,0,.6) 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 62%,rgba(0,0,0,.6) 80%,transparent 100%)}

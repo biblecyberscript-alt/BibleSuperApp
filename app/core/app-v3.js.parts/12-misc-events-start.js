@@ -79,6 +79,7 @@
       case 'aa': openAa(); break;
       case 'fs': ui.fs = +id; saveUi(); render(); openAa(true); break;
       case 'theme': setTheme(id); break;
+      case 'mappal': setMapPal(id); break;
       case 'marks': ui.marks = !ui.marks; saveUi(); render(); openAa(true); break;
       case 'viewer': openViewer(); break;
       case 'vclose': closeViewer(); break;
