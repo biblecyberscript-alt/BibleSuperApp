@@ -119,7 +119,8 @@
   }
   function openPerson(id, verse) {
     var e = ent(id), b = personBlock(id) || {}, d = pDesc(b);
-    var h = pHead(id, b, { h: 224, base: '--sheet', bw: 200, bh: 192, pad: 0, top: 40, cw: 190, tags: 2 }) +
+    // на узком телефоне фигура и колонка с именем чуть уже, чтобы имя не ложилось на лицо
+    var k = app.clientWidth < 380 ? .84 : 1, h = pHead(id, b, { h: 224, base: '--sheet', bw: 200 * k, bh: 192 * k, pad: 0, top: 40, cw: k < 1 ? 176 : 190, tags: 2 }) +
       '<div class="pbody plbody"><div id="alltags"></div>' + pVoice(id) + pLead(e, b, d) + firstLine(e, id) + pTiles(id, b, true) + pFactsBlock(id, true) + pMentions(id, 2) +
       '<div class="plact"><button class="btn" data-act="page" data-id="person" data-p="' + esc(id) + '">Подробнее</button></div></div>';
     openSheet(h, { label: e.name, x: 1, cls: 'hero', re: function () { openPerson(id, verse); } });

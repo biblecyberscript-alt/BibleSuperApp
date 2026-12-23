@@ -2836,6 +2836,11 @@ input,textarea{caret-color:var(--lime)}
 
 /* Ин 6: идущий по воде не тонет в тени плаката — затемнение начинается ниже, по центру светлое окно */
 .cover.rc.lit6 .shade,.door.lit6 .dface>.shade{background:radial-gradient(34% 17% at 56% 63%,rgba(196,226,255,.16),transparent 72%),linear-gradient(180deg,rgba(var(--ground-rgb),.62) 0,rgba(var(--ground-rgb),.28) 13%,rgba(var(--ground-rgb),0) 22%,rgba(var(--ground-rgb),0) 60%,color-mix(in srgb,var(--tint) 34%,transparent) 70%,color-mix(in srgb,var(--tint) 45%,rgba(var(--ground-rgb),.9)) 82%,var(--ground) 96%)}
+
+/* крупный текст: шапка карточки человека не увеличивается масштабом листа, иначе имя ложится на портрет; подпись в библиотеке не обрезается */
+.app[data-big="1"] .sheet .body .phead.v2{zoom:.8333}
+.app[data-big="2"] .sheet .body .phead.v2{zoom:.7407}
+.lbk .ls{-webkit-line-clamp:3}
 /* ---------- Премиальная доводка главной и Мастерской (по разбору Codex Astra, 2026-12-12) ---------- */
 .flow3,.frow,.wit,.author3,.seg,.wsearch,.fstate{border:1px solid var(--hair);box-shadow:var(--hi)}
 /* Шкала текста: заголовок экрана 28/32, раздел 18/24, карточка 16/21, вторичный 13/18 */
