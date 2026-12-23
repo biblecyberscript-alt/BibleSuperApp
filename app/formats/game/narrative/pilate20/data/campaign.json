@@ -248,11 +248,7 @@
       "max_other_cards_before_next": 12,
       "terminal": false,
       "min_days_before_next": 3,
-      "honest_choice": 0,
-      "labels": [
-        "Отказать",
-        "По рукам"
-      ]
+      "honest_choice": 0
     },
     {
       "id": "P01_B",
@@ -308,11 +304,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "min_days_before_next": 2,
-      "labels": [
-        "Нет",
-        "Пустить"
-      ]
+      "min_days_before_next": 2
     },
     {
       "id": "P01_C",
@@ -358,11 +350,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "min_days_before_next": 3,
-      "labels": [
-        "Отказать",
-        "Уговорились"
-      ]
+      "min_days_before_next": 3
     },
     {
       "id": "P01_D",
@@ -418,11 +406,7 @@
       "max_other_cards_before_next": 12,
       "terminal": false,
       "urgent": true,
-      "min_days_before_next": 2,
-      "labels": [
-        "Отказать",
-        "Платить больше"
-      ]
+      "min_days_before_next": 2
     },
     {
       "id": "P01_E",
@@ -473,11 +457,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "min_days_before_next": 2,
-      "labels": [
-        "Отказать",
-        "Принять"
-      ]
+      "min_days_before_next": 2
     },
     {
       "id": "P01_F",
@@ -528,11 +508,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "min_days_before_next": 2,
-      "labels": [
-        "Не нужно",
-        "Возить масло"
-      ]
+      "min_days_before_next": 2
     },
     {
       "id": "P01_G",
@@ -592,11 +568,7 @@
       "start": false,
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
-      "terminal": false,
-      "labels": [
-        "Ждать",
-        "Разорвать"
-      ]
+      "terminal": false
     },
     {
       "id": "P01_H",
@@ -657,11 +629,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "min_days_before_next": 2,
-      "labels": [
-        "Оставить",
-        "Потребовать"
-      ]
+      "min_days_before_next": 2
     },
     {
       "id": "P01_E1",
@@ -920,11 +888,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "min_days_before_next": 2,
-      "labels": [
-        "Отложить",
-        "Починить"
-      ]
+      "min_days_before_next": 2
     },
     {
       "id": "P02_B",
@@ -980,11 +944,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "min_days_before_next": 5,
-      "labels": [
-        "Залатать",
-        "Укрепить"
-      ]
+      "min_days_before_next": 5
     },
     {
       "id": "P02_C",
@@ -1045,11 +1005,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "min_days_before_next": 6,
-      "labels": [
-        "Отказать",
-        "Согласиться"
-      ]
+      "min_days_before_next": 6
     },
     {
       "id": "P02_D",
@@ -1110,11 +1066,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "min_days_before_next": 2,
-      "labels": [
-        "Не вмешиваться",
-        "Ограничить"
-      ]
+      "min_days_before_next": 2
     },
     {
       "id": "P02_E1",
@@ -1295,11 +1247,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "min_days_before_next": 3,
-      "labels": [
-        "Отказать",
-        "Отдать участок"
-      ]
+      "min_days_before_next": 3
     },
     {
       "id": "P03_B",
@@ -1355,11 +1303,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "min_days_before_next": 2,
-      "labels": [
-        "Не вмешиваться",
-        "Велеть"
-      ]
+      "min_days_before_next": 2
     },
     {
       "id": "P03_C",
@@ -1410,11 +1354,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "min_days_before_next": 3,
-      "labels": [
-        "Отказать",
-        "Разрешить"
-      ]
+      "min_days_before_next": 3
     },
     {
       "id": "P03_D",
@@ -1475,11 +1415,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "min_days_before_next": 3,
-      "labels": [
-        "Отказать",
-        "Разрешить"
-      ]
+      "min_days_before_next": 3
     },
     {
       "id": "P03_E1",
@@ -1665,11 +1601,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "min_days_before_next": 2,
-      "labels": [
-        "Запретить",
-        "Разрешить"
-      ]
+      "min_days_before_next": 2
     },
     {
       "id": "P04_B",
@@ -1730,11 +1662,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "min_days_before_next": 2,
-      "labels": [
-        "Пусть играют",
-        "Запретить"
-      ]
+      "min_days_before_next": 2
     },
     {
       "id": "P04_C",
@@ -1785,11 +1713,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "min_days_before_next": 2,
-      "labels": [
-        "Запретить",
-        "Разрешить"
-      ]
+      "min_days_before_next": 2
     },
     {
       "id": "P04_D",
@@ -1835,11 +1759,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "min_days_before_next": 2,
-      "labels": [
-        "Не нужно",
-        "Сыграть"
-      ]
+      "min_days_before_next": 2
     },
     {
       "id": "P04_E1",
@@ -2020,11 +1940,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "min_days_before_next": 2,
-      "labels": [
-        "Отказать",
-        "Освободить"
-      ]
+      "min_days_before_next": 2
     },
     {
       "id": "P05_B",
@@ -2080,11 +1996,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "min_days_before_next": 2,
-      "labels": [
-        "Не платить",
-        "Заплатить"
-      ]
+      "min_days_before_next": 2
     },
     {
       "id": "P05_C",
@@ -2145,11 +2057,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "min_days_before_next": 2,
-      "labels": [
-        "Отказать",
-        "Позволить"
-      ]
+      "min_days_before_next": 2
     },
     {
       "id": "P05_D",
@@ -2200,11 +2108,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "min_days_before_next": 2,
-      "labels": [
-        "Отказать",
-        "Так и сделать"
-      ]
+      "min_days_before_next": 2
     },
     {
       "id": "P05_E1",
@@ -2390,11 +2294,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "min_days_before_next": 2,
-      "labels": [
-        "Искать дальше",
-        "Рубить"
-      ]
+      "min_days_before_next": 2
     },
     {
       "id": "P06_B",
@@ -2450,11 +2350,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "min_days_before_next": 5,
-      "labels": [
-        "Не платить",
-        "Заплатить"
-      ]
+      "min_days_before_next": 5
     },
     {
       "id": "P06_C",
@@ -2505,11 +2401,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "min_days_before_next": 5,
-      "labels": [
-        "Отказаться",
-        "Начать"
-      ]
+      "min_days_before_next": 5
     },
     {
       "id": "P06_D",
@@ -2565,11 +2457,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "min_days_before_next": 5,
-      "labels": [
-        "Нет",
-        "Платить"
-      ]
+      "min_days_before_next": 5
     },
     {
       "id": "P06_E1",
@@ -2754,11 +2642,7 @@
       "start": true,
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
-      "terminal": false,
-      "labels": [
-        "Отложить",
-        "Проверить"
-      ]
+      "terminal": false
     },
     {
       "id": "P07_B",
@@ -2813,11 +2697,7 @@
       "start": false,
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
-      "terminal": false,
-      "labels": [
-        "Сохранить улики",
-        "Разрешить обмен"
-      ]
+      "terminal": false
     },
     {
       "id": "P07_C",
@@ -2877,11 +2757,7 @@
       "start": false,
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
-      "terminal": false,
-      "labels": [
-        "Принимать без проверки",
-        "Взвешивать серебро"
-      ]
+      "terminal": false
     },
     {
       "id": "P07_D",
@@ -2936,11 +2812,7 @@
       "start": false,
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
-      "terminal": false,
-      "labels": [
-        "Оставить дело",
-        "Проверить таблички"
-      ]
+      "terminal": false
     },
     {
       "id": "P07_E",
@@ -2995,11 +2867,7 @@
       "start": false,
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
-      "terminal": false,
-      "labels": [
-        "Закрыть",
-        "Довести"
-      ]
+      "terminal": false
     },
     {
       "id": "P07_E1",
@@ -3204,11 +3072,7 @@
       "terminal": false,
       "min_days_before_next": 2,
       "honest_choice": 0,
-      "greedy_choice": 1,
-      "labels": [
-        "Отказать",
-        "Назначить"
-      ]
+      "greedy_choice": 1
     },
     {
       "id": "P08_B",
@@ -3260,11 +3124,7 @@
       "max_other_cards_before_next": 12,
       "terminal": false,
       "min_days_before_next": 3,
-      "greedy_choice": 1,
-      "labels": [
-        "Отказать",
-        "Позволить"
-      ]
+      "greedy_choice": 1
     },
     {
       "id": "P08_C",
@@ -3305,11 +3165,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "min_days_before_next": 3,
-      "labels": [
-        "Отказать",
-        "Взять"
-      ]
+      "min_days_before_next": 3
     },
     {
       "id": "P08_D",
@@ -3369,11 +3225,7 @@
       "start": false,
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
-      "terminal": false,
-      "labels": [
-        "Оставить",
-        "Снять"
-      ]
+      "terminal": false
     },
     {
       "id": "P08_F",
@@ -3429,11 +3281,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "honest_choice": 0,
-      "labels": [
-        "Не вмешиваться",
-        "Велеть"
-      ]
+      "honest_choice": 0
     },
     {
       "id": "P08_G",
@@ -3483,11 +3331,7 @@
       "start": false,
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
-      "terminal": false,
-      "labels": [
-        "Рано",
-        "Доверить"
-      ]
+      "terminal": false
     },
     {
       "id": "P08_E1",
@@ -3720,11 +3564,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "min_days_before_next": 5,
-      "labels": [
-        "Отказать",
-        "Доплатить"
-      ]
+      "min_days_before_next": 5
     },
     {
       "id": "P09_B",
@@ -3780,11 +3620,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "min_days_before_next": 3,
-      "labels": [
-        "Лицо Тиберия",
-        "Лицо Корнелия"
-      ]
+      "min_days_before_next": 3
     },
     {
       "id": "P09_C",
@@ -3840,11 +3676,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "min_days_before_next": 5,
-      "labels": [
-        "Запретить",
-        "Позволить"
-      ]
+      "min_days_before_next": 5
     },
     {
       "id": "P09_D",
@@ -3900,11 +3732,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "min_days_before_next": 3,
-      "labels": [
-        "Оставить",
-        "Заменить"
-      ]
+      "min_days_before_next": 3
     },
     {
       "id": "P09_F",
@@ -3965,11 +3793,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "min_days_before_next": 5,
-      "labels": [
-        "Нет",
-        "Предложить"
-      ]
+      "min_days_before_next": 5
     },
     {
       "id": "P09_E1",
@@ -4185,11 +4009,7 @@
       "start": true,
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
-      "terminal": false,
-      "labels": [
-        "Взыскать сейчас",
-        "Простить сбор"
-      ]
+      "terminal": false
     },
     {
       "id": "P10_B",
@@ -4239,11 +4059,7 @@
       "start": false,
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
-      "terminal": false,
-      "labels": [
-        "Отложить их просьбу",
-        "Послать проверяющих"
-      ]
+      "terminal": false
     },
     {
       "id": "P10_C",
@@ -4299,11 +4115,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "honest_choice": 0,
-      "labels": [
-        "Отказать",
-        "Одобрить"
-      ]
+      "honest_choice": 0
     },
     {
       "id": "P10_D",
@@ -4353,11 +4165,7 @@
       "start": false,
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
-      "terminal": false,
-      "labels": [
-        "Отказать",
-        "Позволить"
-      ]
+      "terminal": false
     },
     {
       "id": "P10_F",
@@ -4412,11 +4220,7 @@
       "start": false,
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
-      "terminal": false,
-      "labels": [
-        "Не прощать",
-        "Простить"
-      ]
+      "terminal": false
     },
     {
       "id": "P10_G",
@@ -4476,11 +4280,7 @@
       "start": false,
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
-      "terminal": false,
-      "labels": [
-        "Отказать",
-        "Позволить"
-      ]
+      "terminal": false
     },
     {
       "id": "P10_E1",
@@ -4692,11 +4492,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "min_days_before_next": 4,
-      "labels": [
-        "Отказать",
-        "Оплатить"
-      ]
+      "min_days_before_next": 4
     },
     {
       "id": "P11_B",
@@ -4706,7 +4502,7 @@
       "speaker_role": "архитектор",
       "portrait_key": "rufus_architect",
       "source_heading": "Руф",
-      "text": "Под землёй нашли старую цистерну. Стены целы, только свод осыпался. Починим его и сбережём половину серебра. Или строим новый водовод, как задумали?",
+      "text": "Под землёй нашли старую цистерну. Стены целы, только свод осыпался. Если чинить её вместо нового водовода, сбережём половину серебра. Починим цистерну?",
       "choices": [
         {
           "label": "Нет",
@@ -4757,11 +4553,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "min_days_before_next": 5,
-      "labels": [
-        "Строить водовод",
-        "Чинить цистерну"
-      ]
+      "min_days_before_next": 5
     },
     {
       "id": "P11_C",
@@ -4823,11 +4615,7 @@
       "max_other_cards_before_next": 12,
       "terminal": false,
       "min_days_before_next": 4,
-      "honest_choice": 0,
-      "labels": [
-        "Отказать",
-        "Разрешить"
-      ]
+      "honest_choice": 0
     },
     {
       "id": "P11_D",
@@ -4873,11 +4661,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "min_days_before_next": 3,
-      "labels": [
-        "Нет",
-        "Позволить"
-      ]
+      "min_days_before_next": 3
     },
     {
       "id": "P11_F",
@@ -4938,11 +4722,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "min_days_before_next": 3,
-      "labels": [
-        "Нет",
-        "Выкупить"
-      ]
+      "min_days_before_next": 3
     },
     {
       "id": "P11_E1",
@@ -5158,11 +4938,7 @@
       "start": true,
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
-      "terminal": false,
-      "labels": [
-        "Отказать",
-        "Выдать"
-      ]
+      "terminal": false
     },
     {
       "id": "P12_B",
@@ -5217,11 +4993,7 @@
       "start": false,
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
-      "terminal": false,
-      "labels": [
-        "Выдать сразу",
-        "Изучить записи"
-      ]
+      "terminal": false
     },
     {
       "id": "P12_C",
@@ -5271,11 +5043,7 @@
       "start": false,
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
-      "terminal": false,
-      "labels": [
-        "Отказать",
-        "Позволить"
-      ]
+      "terminal": false
     },
     {
       "id": "P12_D",
@@ -5325,11 +5093,7 @@
       "start": false,
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
-      "terminal": false,
-      "labels": [
-        "Промолчать",
-        "Сообщить"
-      ]
+      "terminal": false
     },
     {
       "id": "P12_E1",
@@ -5480,10 +5244,6 @@
       "max_other_cards_before_next": 12,
       "terminal": false,
       "honest_choice": 0,
-      "labels": [
-        "Отказаться",
-        "Принять"
-      ],
       "requires": [
         "family_rome_plan_known"
       ]
@@ -5543,11 +5303,7 @@
       "max_other_cards_before_next": 12,
       "terminal": false,
       "honest_choice": 0,
-      "greedy_choice": 1,
-      "labels": [
-        "Отказать",
-        "Прекратить"
-      ]
+      "greedy_choice": 1
     },
     {
       "id": "P13_C",
@@ -5598,11 +5354,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "honest_choice": 1,
-      "labels": [
-        "Не начинать",
-        "Проверить"
-      ]
+      "honest_choice": 1
     },
     {
       "id": "P13_D",
@@ -5653,11 +5405,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "honest_choice": 1,
-      "labels": [
-        "Оставить",
-        "Вернуть"
-      ]
+      "honest_choice": 1
     },
     {
       "id": "P13_F",
@@ -5713,11 +5461,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "honest_choice": 1,
-      "labels": [
-        "Оставить",
-        "Открыть"
-      ]
+      "honest_choice": 1
     },
     {
       "id": "P13_E1",
@@ -5930,11 +5674,7 @@
       "start": true,
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
-      "terminal": false,
-      "labels": [
-        "Оставить",
-        "Перевести"
-      ]
+      "terminal": false
     },
     {
       "id": "P14_B",
@@ -5984,11 +5724,7 @@
       "start": false,
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
-      "terminal": false,
-      "labels": [
-        "Нет",
-        "Позволить"
-      ]
+      "terminal": false
     },
     {
       "id": "P14_C",
@@ -6043,11 +5779,7 @@
       "start": false,
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
-      "terminal": false,
-      "labels": [
-        "Нет",
-        "Послать"
-      ]
+      "terminal": false
     },
     {
       "id": "P14_D",
@@ -6098,11 +5830,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "min_days_before_next": 3,
-      "labels": [
-        "Не нужно",
-        "Писать"
-      ]
+      "min_days_before_next": 3
     },
     {
       "id": "P14_E1",
@@ -6272,11 +6000,7 @@
       "start": true,
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
-      "terminal": false,
-      "labels": [
-        "Оставить",
-        "Забрать"
-      ]
+      "terminal": false
     },
     {
       "id": "P15_B",
@@ -6326,11 +6050,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "urgent": true,
-      "labels": [
-        "Не давать",
-        "Дать"
-      ]
+      "urgent": true
     },
     {
       "id": "P15_C",
@@ -6385,11 +6105,7 @@
       "start": false,
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
-      "terminal": false,
-      "labels": [
-        "Отказать",
-        "Согласиться"
-      ]
+      "terminal": false
     },
     {
       "id": "P15_D",
@@ -6444,11 +6160,7 @@
       "start": false,
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
-      "terminal": false,
-      "labels": [
-        "Держать",
-        "Вернуть"
-      ]
+      "terminal": false
     },
     {
       "id": "P15_F",
@@ -6503,11 +6215,7 @@
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
       "terminal": false,
-      "urgent": true,
-      "labels": [
-        "Не продавать",
-        "Продать"
-      ]
+      "urgent": true
     },
     {
       "id": "P15_G",
@@ -6517,7 +6225,7 @@
       "speaker_role": "начальник сборщиков",
       "portrait_key": "levy_supervisor",
       "source_heading": "Начальник сборщиков",
-      "text": "На торгах ослы ушли за бесценок, большинство выкупили сами хозяева. Долги остались, казна в убытке. Больше никогда не забирать ослов за долги?",
+      "text": "На торгах ослы ушли за бесценок, большинство выкупили сами хозяева. Долги остались, казна в убытке. Запретим впредь забирать ослов за долги?",
       "choices": [
         {
           "label": "Нет",
@@ -6557,11 +6265,7 @@
       "start": false,
       "min_other_cards_before_next": 4,
       "max_other_cards_before_next": 12,
-      "terminal": false,
-      "labels": [
-        "Оставить право",
-        "Больше не забирать"
-      ]
+      "terminal": false
     },
     {
       "id": "P15_E1",
@@ -6727,7 +6431,7 @@
       "speaker_role": "повитуха",
       "portrait_key": "rachel_midwife",
       "source_heading": "Рахиль, повитуха",
-      "text": "Господин, выпустите меня! За воротами женщина рожает, у самой гончарной мастерской. Сосед прибежал за мной. Ребёнок не станет ждать рассвета",
+      "text": "Господин, выпустите меня! За воротами женщина рожает, у самой гончарной мастерской. Сосед прибежал за мной. Ребёнок не станет ждать рассвета. Выпустите?",
       "choices": [
         {
           "label": "Нет",
@@ -6774,11 +6478,7 @@
       "max_other_cards_before_next": 2,
       "terminal": false,
       "same_watch": true,
-      "urgent": true,
-      "labels": [
-        "Не выпускать",
-        "Выпустить"
-      ]
+      "urgent": true
     },
     {
       "id": "G01_B",
@@ -6825,11 +6525,7 @@
       "max_other_cards_before_next": 2,
       "terminal": false,
       "same_watch": true,
-      "urgent": true,
-      "labels": [
-        "Не пускать",
-        "Пропустить"
-      ]
+      "urgent": true
     },
     {
       "id": "G01_C",
@@ -6881,11 +6577,7 @@
       "max_other_cards_before_next": 2,
       "terminal": false,
       "same_watch": true,
-      "urgent": true,
-      "labels": [
-        "Нет",
-        "Провести"
-      ]
+      "urgent": true
     },
     {
       "id": "G01_E1",
@@ -7003,11 +6695,7 @@
       "start": true,
       "min_other_cards_before_next": 1,
       "max_other_cards_before_next": 6,
-      "terminal": false,
-      "labels": [
-        "Не пускать",
-        "Проводить"
-      ]
+      "terminal": false
     },
     {
       "id": "G02_B",
@@ -7052,11 +6740,7 @@
       "start": false,
       "min_other_cards_before_next": 1,
       "max_other_cards_before_next": 6,
-      "terminal": false,
-      "labels": [
-        "Отпустить",
-        "Задержать"
-      ]
+      "terminal": false
     },
     {
       "id": "G02_C",
@@ -7096,11 +6780,7 @@
       "start": false,
       "min_other_cards_before_next": 1,
       "max_other_cards_before_next": 6,
-      "terminal": false,
-      "labels": [
-        "Нет",
-        "Сверить"
-      ]
+      "terminal": false
     },
     {
       "id": "G02_D",
@@ -7155,11 +6835,7 @@
       "start": false,
       "min_other_cards_before_next": 1,
       "max_other_cards_before_next": 6,
-      "terminal": false,
-      "labels": [
-        "Оставить под стражей",
-        "Проводить к складу"
-      ]
+      "terminal": false
     },
     {
       "id": "G02_E1",
@@ -7303,11 +6979,7 @@
       "start": true,
       "min_other_cards_before_next": 1,
       "max_other_cards_before_next": 6,
-      "terminal": false,
-      "labels": [
-        "Задержать",
-        "Выпустить"
-      ]
+      "terminal": false
     },
     {
       "id": "G03_B",
@@ -7347,11 +7019,7 @@
       "start": false,
       "min_other_cards_before_next": 1,
       "max_other_cards_before_next": 6,
-      "terminal": false,
-      "labels": [
-        "Отказать",
-        "Послать"
-      ]
+      "terminal": false
     },
     {
       "id": "G03_C",
@@ -7361,7 +7029,7 @@
       "speaker_role": "городской стражник",
       "portrait_key": "guard_g03",
       "source_heading": "Стражник",
-      "text": "У Клеона свежий ожог. Управляющий требует вернуть его. Мы можем передать дело старшему или принять жалобу здесь и до решения оставить Клеона под нашей защитой. Как прикажете?",
+      "text": "У Клеона свежий ожог. Управляющий требует вернуть его. Дело можно передать старшему, а можно принять жалобу здесь. Оставим Клеона под нашей защитой до решения?",
       "choices": [
         {
           "label": "Нет",
@@ -7396,11 +7064,7 @@
       "start": false,
       "min_other_cards_before_next": 1,
       "max_other_cards_before_next": 6,
-      "terminal": false,
-      "labels": [
-        "Передать старшему",
-        "Оставить под защитой"
-      ]
+      "terminal": false
     },
     {
       "id": "G03_D",
@@ -7450,11 +7114,7 @@
       "start": false,
       "min_other_cards_before_next": 1,
       "max_other_cards_before_next": 6,
-      "terminal": false,
-      "labels": [
-        "Нет",
-        "Позволить"
-      ]
+      "terminal": false
     },
     {
       "id": "G03_E1",
@@ -7588,11 +7248,7 @@
       "min_other_cards_before_next": 1,
       "max_other_cards_before_next": 3,
       "terminal": false,
-      "urgent": true,
-      "labels": [
-        "Ждать очереди",
-        "Пропустить"
-      ]
+      "urgent": true
     },
     {
       "id": "G04_B",
@@ -7643,11 +7299,7 @@
       "min_other_cards_before_next": 1,
       "max_other_cards_before_next": 3,
       "terminal": false,
-      "urgent": true,
-      "labels": [
-        "Не объяснять",
-        "Объяснить толпе"
-      ]
+      "urgent": true
     },
     {
       "id": "G04_C",
@@ -7693,11 +7345,7 @@
       "min_other_cards_before_next": 1,
       "max_other_cards_before_next": 3,
       "terminal": false,
-      "urgent": true,
-      "labels": [
-        "Нет",
-        "Разрешить"
-      ]
+      "urgent": true
     },
     {
       "id": "G04_E1",
@@ -7821,11 +7469,7 @@
       "min_other_cards_before_next": 1,
       "max_other_cards_before_next": 2,
       "terminal": false,
-      "urgent": true,
-      "labels": [
-        "Не останавливать",
-        "Остановить"
-      ]
+      "urgent": true
     },
     {
       "id": "G05_B",
@@ -7876,11 +7520,7 @@
       "min_other_cards_before_next": 1,
       "max_other_cards_before_next": 2,
       "terminal": false,
-      "urgent": true,
-      "labels": [
-        "Пусть спорят тут",
-        "Отвести"
-      ]
+      "urgent": true
     },
     {
       "id": "G05_C",
@@ -7926,11 +7566,7 @@
       "min_other_cards_before_next": 1,
       "max_other_cards_before_next": 2,
       "terminal": false,
-      "urgent": true,
-      "labels": [
-        "Нет",
-        "Пустить"
-      ]
+      "urgent": true
     },
     {
       "id": "G05_E1",
@@ -8325,11 +7961,7 @@
       "start": false,
       "min_other_cards_before_next": 2,
       "max_other_cards_before_next": 10,
-      "terminal": false,
-      "labels": [
-        "Доложить старшему",
-        "Простить"
-      ]
+      "terminal": false
     },
     {
       "id": "R02_FORGIVE",

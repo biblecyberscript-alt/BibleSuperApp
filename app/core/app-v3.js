@@ -2542,7 +2542,7 @@
   /* ---------- «Слон в претории» (bsa.game v7-экран, сейчас — «Заместитель Пилата»): свой полный экран. Владелец — сессия формата игры (formats/game).
      Данные — sections[0] формата (formats/game/ENGINE.md), действия — BSA.command('bsa.game','act').
      Два вида сцены: говорит человек — бумажная реплика над картой с портретом; письмо или документ — большой лист, который сам и есть карта.
-     Свайп: карта идёт за пальцем 1:1 и крутится вокруг точки внизу, ответ проявляется по мере движения, над шкалами — куда они пойдут.
+     Свайп как в Reigns: карта идёт за пальцем и крутится вокруг точки внизу, ответ проявляется на самой карте, над шкалами — только масштаб последствий.
      Экран не перерисовывается целиком: spRefresh() меняет только изменившиеся части, поэтому картинки не мигают. */
   var SP = { panel: 0, team: [], key: '', sheet: null, led: null, anim: null, cache: {}, busy: 0 };
   var SP_SC = {
@@ -2579,9 +2579,15 @@
   }
   function spTone(w) { return 't-' + ((w && w.tone) || 'own'); }
   function spCardFace(s) {
-    var w = s.who || {}, main = w.name || w.role || w.label || '', sub = w.name ? w.role : '';
-    return '<div class="spc ' + spTone(w) + (s.tone === 'fall' ? ' pat' : '') + '">' + (w.portrait ? '<img src="' + w.portrait + '" alt="" draggable="false" decoding="async">' : '') +
-      '<div class="pl"><b>' + esc(main) + '</b>' + (sub ? '<span>' + esc(sub) + '</span>' : '') + '</div></div>';
+    var w = s.who || {};
+    return '<div class="spc ' + spTone(w) + (s.tone === 'fall' ? ' pat' : '') + '">' + (w.portrait ? '<img src="' + w.portrait + '" alt="" draggable="false" decoding="async">' : '') + '</div>';
+  }
+  // Имя и роль под картой. Если о человеке уже есть что вспомнить, это кнопка досье.
+  function spCardName(s, dos) {
+    var w = s.who || {}, main = s.kind === 'ledger' ? 'Дом' : w.name || w.role || w.label || '', sub = s.kind === 'ledger' ? SP_MONTH[s.home - 1] + ' месяц' : w.name ? w.role : '';
+    if (!main) return '<div class="sp-name"></div>';
+    var inner = '<b>' + esc(main) + '</b>' + (sub ? '<span>' + esc(sub) + '</span>' : '');
+    return dos ? '<button class="sp-name dos" data-act="spsheet" data-id="p:' + esc(w.key) + '" aria-label="Досье: ' + esc(main) + '">' + inner + '</button>' : '<div class="sp-name">' + inner + '</div>';
   }
   // Письма и документы — сами себе карта; реплики людей — окно над картой с портретом.
   function spSheetKind(s) {
@@ -2673,17 +2679,16 @@
       '<div class="obt">' + (s.noDefer ? '' : '<button class="sec" data-act="spdefer">Отложить</button>') + '<button class="pri" data-act="spsend"' + (team.length ? '' : ' disabled') + '>Отправить</button></div>';
   }
   function spTopHtml(g) {
-    var h = g.hud, an = SP.anim, dp = an && an.purse;
+    var h = g.hud, dp = SP.anim && SP.anim.purse;
     return '<button class="hb" data-act="spmenu" data-id="pause" aria-label="В меню игры (партия сохранится)">' + spSvg(SP_X, '#D9CCB4', 20, 2) + '</button><div class="nm"><b>' + esc(h.name) + '</b><span>Месяц ' + h.shift + (h.turns ? ' · просьба ' + h.turn + ' из ' + h.turns : '') + '</span></div>' +
-      '<button class="hb purse' + (dp > 0 ? ' up' : dp < 0 ? ' down' : '') + '" data-act="spobj" data-id="purse" aria-label="Кошель: ' + h.purse + ' динариев"><span class="chip">' + COINS + '<b>' + h.purse + '</b></span></button>' +
+      '<button class="hb purse' + (dp ? ' chg' : '') + '" data-act="spobj" data-id="purse" aria-label="Кошель: ' + h.purse + ' динариев"><span class="chip">' + COINS + '<b>' + h.purse + '</b></span></button>' +
       '<button class="hb" data-act="spsheet" data-id="people" aria-label="Досье: ваши и встреченные люди"><span class="chip">' + spSvg(SP_IC.people, 'currentColor', 18, 2) + '</span></button>';
   }
-  var SP_ARROW = '<svg width="10" height="8" viewBox="0 0 10 8" aria-hidden="true"><path d="M5 0l5 8H0z"/></svg>';
   function spScaleState(v, edge) { return edge || v <= 0 || v >= 100 ? 'edge' : v <= 15 || v >= 85 ? 'near' : ''; }
   function spScalesHtml(g) {
     return g.hud.scales.map(function (x) {
       var v = Math.max(0, Math.min(100, x.value)), ic = SP_SC[x.id] || SP_SC.pilate;
-      return '<button class="sc ' + spScaleState(v, x.edge) + '" data-act="spschelp" data-id="' + x.id + '" aria-label="' + esc(x.label) + (v <= 15 ? ', почти пусто' : v >= 85 ? ', почти до края' : '') + '"><span class="pv" aria-hidden="true">' + SP_ARROW + '</span><span class="ic">' + spSvg(ic, 'rgba(239,230,216,.24)', 30, 2) + '<span class="fc" style="transform:translateY(' + (100 - v) + '%)"><span style="transform:translateY(-' + (100 - v) + '%)">' + spSvg(ic, 'currentColor', 30, 2) + '</span></span></span><span class="lab">' + esc(x.label) + '</span></button>';
+      return '<button class="sc ' + spScaleState(v, x.edge) + '" data-act="spschelp" data-id="' + x.id + '" aria-label="' + esc(x.label) + (v <= 15 ? ', почти пусто' : v >= 85 ? ', почти до края' : '') + '"><span class="pv" aria-hidden="true"></span><span class="ic">' + spSvg(ic, 'rgba(239,230,216,.24)', 30, 2) + '<span class="fc" style="transform:translateY(' + (100 - v) + '%)"><span style="transform:translateY(-' + (100 - v) + '%)">' + spSvg(ic, 'currentColor', 30, 2) + '</span></span></span><span class="lab">' + esc(x.label) + '</span></button>';
     }).join('');
   }
   // Стол: люди героя и всё, что он хранит о доме.
@@ -2699,29 +2704,30 @@
     if (s.kind === 'finale') return ['', ''];
     return [(s.left && s.left.label) || 'Дальше', (s.right && s.right.label) || 'Дальше'];
   }
-  // Подсказка под картой. На компьютере это кнопки (и стрелки клавиатуры), на телефоне — только подпись в начале партии.
-  function spHint(g, s) {
-    if (s.input === 'order' || s.kind === 'ledger' || s.kind === 'finale') return '';
-    var lb = spLabels(s), same = lb[0] === lb[1];
-    var teach = (s.input === 'swipe' && (g.hintLabels != null ? g.hintLabels : g.log <= 6)) || (s.input === 'tap' && g.log <= 3);
-    var b = function (side, t) { return '<button class="ch ' + side + '" data-side="' + side + '">' + (side === 'left' ? '<i aria-hidden="true">←</i>' : '') + '<span>' + esc(t) + '</span>' + (side === 'right' ? '<i aria-hidden="true">→</i>' : '') + '</button>'; };
-    return '<div class="sp-hint' + (teach ? ' teach' : '') + (same ? ' one' : '') + '">' + (same ? '<span class="sw">Смахните карту в сторону</span>' + b('right', lb[1]) : b('left', lb[0]) + b('right', lb[1])) + '</div>';
+  // Кнопки ответа не видны: их читает диктор, а при фокусе с клавиатуры они появляются поверх низа сцены.
+  function spA11y(s) {
+    if (s.input !== 'swipe' && s.input !== 'tap') return '';
+    var lb = spLabels(s), b = function (side, t) { return '<button type="button" data-side="' + side + '">' + esc(t) + '</button>'; };
+    return '<div class="sp-a11y" role="group" aria-label="Ответы">' + (lb[0] === lb[1] ? b('right', lb[1]) : b('left', lb[0]) + b('right', lb[1])) + '</div>';
   }
+  // Подсказка бывает один раз за всё время: первая карта первой партии, до первого свайпа.
+  function spTeaching(g, s) { return (s.input === 'swipe' || s.input === 'tap') && g.log <= 1 && !BSA.storage.get('bsa.game', 'taught', false); }
   function spMainHtml(g, s) {
-    var lb = spLabels(s);
+    var lb = spLabels(s), teach = spTeaching(g, s);
     var card = function (inner, cls, label) {
-      return '<div class="sp-card' + (cls ? ' ' + cls : '') + '" id="spcard" tabindex="0" role="group" aria-roledescription="карта" aria-label="' + esc(label) + '">' + inner + '<div class="band" aria-hidden="true"><span></span></div></div>';
+      return '<div class="sp-card' + (cls ? ' ' + cls : '') + '" id="spcard" tabindex="0" role="group" aria-roledescription="карта" aria-label="' + esc(label) + '">' + inner + '<div class="bandw" aria-hidden="true"><div class="band"><span></span></div></div></div>';
     };
     var hint = s.input === 'swipe' || s.input === 'tap' ? ' Стрелки влево и вправо: «' + lb[0] + '», «' + lb[1] + '».' : '';
+    var line = teach ? '<p class="sp-teach">Потяните карту в сторону</p>' : '';
     if (spSheetKind(s)) {
       var p = spPaper(s, g);
       return '<div class="sp-big' + (s.kind === 'order' ? ' static' : '') + '"><div class="sp-cw big"><span class="sp-back b1"></span><span class="sp-back b2"></span>' +
-        card('<div class="paper ' + p.cls + '"><div class="pb" id="spwb">' + p.html + '</div></div>', 'big', (s.kind === 'order' ? 'Поручение' : 'Лист') + '.' + (s.kind === 'order' ? '' : hint)) + '</div>' + spHint(g, s) + '</div>';
+        card('<div class="paper ' + p.cls + '"><div class="pb" id="spwb">' + p.html + '</div></div>', 'big', (s.kind === 'order' ? 'Поручение' : 'Лист') + '.' + (s.kind === 'order' ? '' : hint)) + '</div>' + line + spA11y(s) + '</div>';
     }
     var dz = s.who && (g.dossier || []).filter(function (d) { return d.key === s.who.key; })[0];
     return '<div class="sp-wz">' + spWin(s) + '</div><div class="sp-stage"><div class="sp-cw"><span class="sp-back b1"></span><span class="sp-back b2"></span>' +
-      card(s.kind === 'ledger' ? '<div class="spc t-own house">' + spSvg(SP_IC.house, '#F1E6D2', 56, 1.6) + '<div class="pl"><b>Дом</b><span>' + SP_MONTH[s.home - 1] + ' месяц</span></div></div>' : spCardFace(s), '',
-        (s.who ? s.who.label + '.' : '') + hint + (dz && (dz.facts || []).length ? ' Нажмите, чтобы открыть досье.' : '')) + '</div>' + spHint(g, s) + '</div>';
+      card(s.kind === 'ledger' ? '<div class="spc t-own house">' + spSvg(SP_IC.house, '#F1E6D2', 72, 1.5) + '</div>' : spCardFace(s), '',
+        (s.who ? s.who.label + '.' : '') + hint) + '</div>' + spCardName(s, dz && (dz.facts || []).length) + line + spA11y(s) + '</div>';
   }
   // Финал: свой экран без колоды — что стало с людьми, дом, вопросы себе и куда читать дальше.
   function spFinalHtml(g, s) {
@@ -2751,7 +2757,7 @@
   }
   function spFresh(g) {
     var k = spKey(g), fresh = k !== SP.key;
-    if (fresh) { SP.key = k; SP.panel = 0; SP.team = []; SP.led = null; SP.help = null; SP.taught = SP.taught || g.log > 3; }
+    if (fresh) { SP.key = k; SP.panel = 0; SP.team = []; SP.led = null; SP.help = null; }
     return fresh;
   }
   function pageGame() {
@@ -2775,13 +2781,11 @@
     root.className = p.cls;
     function part(sel, key) { var el = root.querySelector(sel); if (el && (p[key] !== was[key] || (key === 'main' && fresh))) { el.innerHTML = p[key]; return true; } return false; }
     part('.sp-top', 'top');
-    var coin = SP.anim && SP.anim.purse, purse = coin && root.querySelector('.sp-top .purse');
-    if (purse) { var dl = document.createElement('i'); dl.className = 'dlt' + (coin > 0 ? '' : ' neg'); dl.textContent = (coin > 0 ? '+' : '−') + Math.abs(coin); dl.setAttribute('aria-hidden', 'true'); purse.appendChild(dl); setTimeout(function () { dl.remove(); }, 1900); }
     var sc = root.querySelector('.sp-sc'), bs = sc.querySelectorAll('.sc');
     if (p.sc && bs.length === g.hud.scales.length) g.hud.scales.forEach(function (x, i) {
       var v = Math.max(0, Math.min(100, x.value)), b = bs[i], fc = b.querySelector('.fc'), d = SP.anim && SP.anim.scales.filter(function (y) { return y.id === x.id; })[0], dd = d ? d.d : 0;
       b.className = 'sc ' + spScaleState(v, x.edge);
-      var set = function () { fc.style.transform = 'translateY(' + (100 - v) + '%)'; fc.firstChild.style.transform = 'translateY(-' + (100 - v) + '%)'; if (dd) { b.classList.add(dd > 0 ? 'up' : 'down'); setTimeout(function () { b.classList.remove('up', 'down'); }, 1600); } };
+      var set = function () { fc.style.transform = 'translateY(' + (100 - v) + '%)'; fc.firstChild.style.transform = 'translateY(-' + (100 - v) + '%)'; if (dd) { b.classList.add('chg'); setTimeout(function () { b.classList.remove('chg'); }, 800); } };
       if (dd) setTimeout(set, spReduced() ? 0 : 240); else set();
     }); else sc.innerHTML = p.sc;
     if (SP.anim) spSay(g);
@@ -2818,7 +2822,7 @@
   function spMenu(g) {
     var prog = g.log > 1 && !g.finished, b = function (id, t, cls) { return '<button class="' + (cls || 'sec') + '" data-act="spmenu" data-id="' + id + '">' + t + '</button>'; };
     var sheets = {
-      help: ['Как играть', ['Проживите три месяца на службе у Пилата. Сохраните порядок в городе, позаботьтесь о семье и решите, какой ценой вы готовы помогать тем, за кого отвечаете.', 'Люди Кесарии приходят с просьбами. Потяните карту в сторону, чтобы увидеть ответ, и отпустите подальше. Пока карта не отпущена, значки над шкалами показывают, что вырастет, а что упадёт.', 'Наверху четыре шкалы: Пилат, казна, порядок, общины. Если любая дойдёт до края, префект отзовёт ваши полномочия. Опасен и пустой край, и полный: слишком большое доверие тоже вызывает зависть.', 'Внизу ваши люди, бенефициарии: солдаты для особых поручений. Когда придёт поручение, выберите того, кто подходит к делу: от исхода зависят шкалы.', 'В конце месяца откроется кошель: жалованье, подарки и что послать семье. Жильё и хлеб семье — всегда. Дрова и лекаря можно оплатить полностью или поменьше.', 'Нажмите на карту, чтобы открыть досье. На компьютере работают стрелки: первое нажатие показывает ответ, второе выбирает.']],
+      help: ['Как играть', ['Проживите три месяца на службе у Пилата. Сохраните порядок в городе, позаботьтесь о семье и решите, какой ценой вы готовы помогать тем, за кого отвечаете.', 'Люди Кесарии приходят с просьбами. Потяните карту в сторону, чтобы увидеть ответ, и отпустите подальше. Пока карта не отпущена, точки над шкалами показывают, какие из них заденет решение: большая точка — сильнее.', 'Наверху четыре шкалы: Пилат, казна, порядок, общины. Если любая дойдёт до края, префект отзовёт ваши полномочия. Опасен и пустой край, и полный: слишком большое доверие тоже вызывает зависть.', 'Внизу ваши люди, бенефициарии: солдаты для особых поручений. Когда придёт поручение, выберите того, кто подходит к делу: от исхода зависят шкалы.', 'В конце месяца откроется кошель: жалованье, подарки и что послать семье. Жильё и хлеб семье — всегда. Дрова и лекаря можно оплатить полностью или поменьше.', 'Можно и без перетягивания: нажмите на левую или правую часть карты, чтобы увидеть ответ, и ещё раз, чтобы выбрать. На компьютере так же работают стрелки. Нажатие на имя под картой открывает досье.']],
       about: ['Об игре', ['Вы играете за вымышленного помощника Понтия Пилата. Его служба, семья и посетители созданы для этой истории. Кесария Приморская, 29 год, реальна.', 'Деньги в игре условные: жалованье и цены придуманы для игры.', 'Иисус в игре не появляется. Весть о Нём доходит до героя слухами и письмами.', 'Игра 16+. Сюжет — Самуил, BSA.']] };
     var sh = SP.msheet && sheets[SP.msheet];
     var pop = '';
@@ -2905,7 +2909,7 @@
     card.dataset.wired = '1';
     if (s.kind === 'ledger') return;
     spDrag(root, card, g);
-    if (s.input === 'swipe' && g.log <= 4 && !SP.taught) spTeach(card);
+    if (spTeaching(g, s)) spTeach(card);
   }
   // Длинный текст не обрезается: сначала чуть меньше кегль, потом прокрутка со стрелкой.
   function spFit(wb) {
@@ -2929,6 +2933,8 @@
       ba.onfinish = function () { back.remove(); };
       card.animate([{ transform: 'translateY(8px) scale(.96) rotateY(-180deg)' }, { transform: 'translateY(-14px) scale(1.02) rotateY(-90deg)', offset: .5 }, { transform: 'none' }], { duration: 480, delay: 60, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'backwards' });
     } else spAnim(card, [{ opacity: 0 }, { opacity: 1 }], { duration: 120 });
+    var nm = root.querySelector('.sp-name');
+    if (nm) spAnim(nm, [{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: 300, fill: 'backwards' });
     var win = root.querySelector('.sp-win .wb');
     if (win) spAnim(win, [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: 180, easing: SP_IN, fill: 'backwards' });
   }
@@ -2971,11 +2977,10 @@
       if (window.requestIdleCallback) requestIdleCallback(run, { timeout: 800 }); else run();
     }, 700);
   }
-  // Первая карта сама покачивается в обе стороны и показывает ответы.
+  // Самая первая карта один раз сама качается в обе стороны и показывает ответы.
   function spTeach(card) {
     setTimeout(function () {
       if (!document.contains(card) || SP.dragging || SP.busy > Date.now() || spReduced() || !card.spShow) return;
-      SP.taught = true;
       var w = card.offsetWidth, step = 0, seq = [[-.2, 'left'], [.2, 'right'], [0, null]];
       (function next() {
         if (!document.contains(card) || card.spTouched) return;
@@ -2991,38 +2996,62 @@
     var s = g.screen, lb = spLabels(s), band = card.querySelector('.band'), bt = band.firstChild;
     var order = s.input === 'order';
     var marks = {}, scs = root.querySelectorAll('.sp-sc .sc'), ids = g.hud.scales.map(function (x) { return x.id; });
-    ['left', 'right'].forEach(function (side) { marks[side] = []; ((s[side] && s[side].hint) || []).forEach(function (h) { var b = scs[ids.indexOf(h.id)]; if (b) marks[side].push({ b: b, pv: b.querySelector('.pv'), size: h.size, dir: h.dir }); }); });
-    var shown = null, w = 0, H0 = 0, pivot = 0;
+    ['left', 'right'].forEach(function (side) { marks[side] = []; ((s[side] && s[side].hint) || []).forEach(function (h) { var b = scs[ids.indexOf(h.id)]; if (b) marks[side].push({ b: b, pv: b.querySelector('.pv'), size: h.size }); }); });
+    var shown = null, w = 0, H0 = 0;
+    // Над шкалой — точка: её размер говорит только о масштабе, не о направлении.
     function preview(side, p) {
-      if (shown && shown !== side) marks[shown].forEach(function (m) { m.pv.style.opacity = ''; m.b.classList.remove('pup', 'pdn', 'big'); });
+      if (shown && shown !== side) marks[shown].forEach(function (m) { m.pv.style.opacity = ''; m.b.classList.remove('big'); });
       shown = side;
       if (!side) return;
-      marks[side].forEach(function (m) { m.pv.style.opacity = Math.min(1, p * 1.6); m.b.classList.toggle('pup', m.dir > 0); m.b.classList.toggle('pdn', m.dir < 0); m.b.classList.toggle('big', m.size > 1); });
+      marks[side].forEach(function (m) { m.pv.style.opacity = Math.min(1, p * 1.6); m.b.classList.toggle('big', m.size > 1); });
     }
     // dx — смещение пальца; точка захвата остаётся под пальцем, карта крутится вокруг низа.
+    // Дальше порога карта упирается: она не уходит за экран, и подпись всегда читается.
     function show(dx, dy, grab) {
       w = w || card.offsetWidth; H0 = H0 || card.offsetHeight;
-      pivot = H0 * (card.classList.contains('big') ? 1.9 : 1.5);
-      var deg = Math.max(-16, Math.min(16, dx / w * (card.classList.contains('big') ? 9 : 15))), rad = deg * Math.PI / 180;
-      var d = pivot - (grab || H0 / 2), tx = dx - d * Math.sin(rad);
+      var big = card.classList.contains('big'), lim = w * (big ? .24 : .32), ax = Math.abs(dx);
+      var vx = ax > lim ? (dx < 0 ? -1 : 1) * (lim + Math.min(w * .08, (ax - lim) * .3)) : dx;
+      var pivot = H0 * (big ? 1.9 : 1.5);
+      var deg = Math.max(-12, Math.min(12, vx / w * (big ? 9 : 14))), rad = deg * Math.PI / 180;
+      var d = pivot - (grab || H0 / 2), tx = vx - d * Math.sin(rad);
       card.style.transformOrigin = '50% ' + pivot + 'px';
       card.style.transform = dx || dy ? 'translate3d(' + tx.toFixed(1) + 'px,' + ((dy || 0) * .12).toFixed(1) + 'px,0) rotate(' + deg.toFixed(2) + 'deg)' : '';
-      var side = dx < 0 ? 'left' : dx > 0 ? 'right' : null, p = Math.max(0, Math.min(1, (Math.abs(dx) - 10) / (w * .22)));
-      if (side) { if (bt.textContent !== lb[side === 'left' ? 0 : 1]) bt.textContent = lb[side === 'left' ? 0 : 1]; band.className = 'band ' + side + (p >= 1 ? ' full' : ''); }
+      var side = dx < 0 ? 'left' : dx > 0 ? 'right' : null, p = Math.max(0, Math.min(1, (ax - 8) / (w * .2)));
+      if (side) { if (bt.textContent !== lb[side === 'left' ? 0 : 1]) bt.textContent = lb[side === 'left' ? 0 : 1]; band.className = 'band ' + side + (ax > w * .28 ? ' full' : ''); }
+      // Полоса отклоняется против карты, поэтому её край остаётся почти горизонтальным.
       band.style.opacity = side ? p : 0;
-      // подпись выбранной стороны горит, вторая гаснет: тень карты не должна путать направление
-      var chosen = p > .05 ? side : null;
-      root.querySelectorAll('.sp-hint .ch').forEach(function (c) { c.classList.toggle('on', c.dataset.side === chosen); c.classList.toggle('off', !!chosen && c.dataset.side !== chosen); });
-      preview(chosen, p);
+      band.style.transform = 'translate3d(0,' + ((p - 1) * 14).toFixed(1) + 'px,0) rotate(' + (-deg * .9).toFixed(2) + 'deg)';
+      preview(p > .05 ? side : null, p);
     }
     card.spShow = show;
-    function settle() {
-      var from = card.style.transform; show(0, 0, 0);
-      if (from && !spReduced() && card.animate) card.animate([{ transform: from }, { transform: 'none' }], { duration: 260, easing: SP_IN });
+    // Плавный переход к положению dx (подсмотр ответа и возврат на место).
+    function glide(dx, ms) {
+      var from = card.style.transform || 'none', op = band.style.opacity || 0, bf = band.style.transform || 'none';
+      show(dx, 0, 0);
+      if (spReduced() || !card.animate) return;
+      card.animate([{ transform: from }, { transform: card.style.transform || 'none' }], { duration: ms, easing: SP_IN });
+      band.animate([{ opacity: op, transform: bf }, { opacity: band.style.opacity, transform: band.style.transform }], { duration: ms, easing: SP_IN });
     }
+    function live(t) { var l = root.querySelector('.sp-live'); if (l) l.textContent = t; }
+    // Нажатие или стрелка сперва только показывают ответ; выбирает второе нажатие на ту же сторону.
+    var peeked = null, peekAt = 0;
+    function settle() { peeked = null; glide(0, 260); }
+    function peek(side) {
+      w = card.offsetWidth; H0 = card.offsetHeight; card.spTouched = true; card.style.transition = '';
+      peeked = side; peekAt = Date.now();
+      glide((side === 'left' ? -1 : 1) * w * (card.classList.contains('big') ? .2 : .26), 240);
+      live('Ответ: ' + lb[side === 'left' ? 0 : 1] + '. Нажмите ещё раз, чтобы выбрать.');
+    }
+    function choose(side) {
+      if (SP.busy > Date.now()) return;
+      if (peeked !== side) peek(side);
+      else if (Date.now() - peekAt > 280) commit(side, 0);  // двойной тап не считается решением
+    }
+    SP.unpeek = function () { if (peeked && document.contains(card) && SP.busy < Date.now()) settle(); };
     function commit(side, vx) {
       if (SP.busy > Date.now()) return;
-      SP.busy = Date.now() + 420; if (s.input === 'swipe') SP.taught = true;
+      SP.busy = Date.now() + 420; peeked = null;
+      if (s.input === 'swipe' || s.input === 'tap') BSA.storage.set('bsa.game', 'taught', true);
       var dir = side === 'left' ? -1 : 1;
       w = w || card.offsetWidth;
       var from = card.style.transform;
@@ -3030,7 +3059,7 @@
       bt.textContent = lb[dir < 0 ? 0 : 1]; band.className = 'band ' + side + ' full'; band.style.opacity = 1;
       if (navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} }
       // Старая карта улетает в отдельном слое, а под ней уже раздаётся следующая.
-      var box = card.getBoundingClientRect(), rb = root.getBoundingClientRect();
+      var rb = root.getBoundingClientRect();
       var fly = document.createElement('div'); fly.className = 'sp-fly'; fly.setAttribute('aria-hidden', 'true');
       var cur = card.style.transform; card.style.transform = '';
       var rest = card.getBoundingClientRect(); card.style.transform = cur;
@@ -3039,7 +3068,7 @@
       root.appendChild(fly);
       card.removeAttribute('id'); card.removeAttribute('tabindex'); card.style.margin = '0';
       fly.appendChild(card);
-      var dist = root.offsetWidth * 1.05 + w * .5, dur = spReduced() ? 120 : Math.max(220, Math.min(360, dist / Math.max(1.5, Math.abs(vx || 0))));
+      var dist = root.offsetWidth * 1.05 + w * .5, dur = spReduced() ? 120 : Math.max(240, Math.min(360, dist / Math.max(1.5, Math.abs(vx || 0))));
       var to = 'translate3d(' + (dir * dist) + 'px,30px,0) rotate(' + (dir * 22) + 'deg)';
       var an = card.animate ? card.animate(spReduced() ? [{ opacity: 1 }, { opacity: 0 }] : [{ transform: from, opacity: 1 }, { opacity: 1, offset: .6 }, { transform: to, opacity: 0 }], { duration: dur, easing: 'cubic-bezier(.3,.6,.4,1)', fill: 'forwards' }) : null;
       var rm = function () { fly.remove(); };
@@ -3050,62 +3079,58 @@
       requestAnimationFrame(function () { setTimeout(function () { spAct(a); }, 0); });
     }
     card.spCommit = commit;
-    function tap() {
-      var dz = s.who && (g.dossier || []).filter(function (d) { return d.key === s.who.key; })[0];
-      if (dz && (dz.facts || []).length) { SP.sheet = 'p:' + s.who.key; SP.fromList = false; spRefresh(); return; }
+    function nudge() {
       if (order || card.classList.contains('big') || !card.animate || spReduced()) return;
       card.animate([{ transform: 'none' }, { transform: 'translateX(-10px) rotate(-1.2deg)' }, { transform: 'translateX(10px) rotate(1.2deg)' }, { transform: 'none' }], { duration: 420, easing: 'ease-in-out' });
     }
     if (order) return;
-    var x0 = null, y0 = 0, dx = 0, lock = null, grab = 0, hist = [], hot = false, raf = 0, last = null;
+    var x0 = null, y0 = 0, dx = 0, mx = 0, base = 0, lock = null, grab = 0, hist = [], hot = false, raf = 0, last = null;
     card.addEventListener('pointerdown', function (e) {
       if (e.button || SP.busy > Date.now() || (e.target.closest && e.target.closest('button'))) return;
       card.spTouched = true; card.style.transition = '';
-      x0 = e.clientX; y0 = e.clientY; dx = 0; lock = null; hot = false; hist = [[e.timeStamp, x0]];
-      w = card.offsetWidth; H0 = card.offsetHeight; grab = e.clientY - card.getBoundingClientRect().top; show(0, 0, grab);
+      w = card.offsetWidth; H0 = card.offsetHeight;
+      base = peeked ? (peeked === 'left' ? -1 : 1) * w * (card.classList.contains('big') ? .2 : .26) : 0;
+      x0 = e.clientX; y0 = e.clientY; dx = base; mx = 0; lock = null; hot = false; hist = [[e.timeStamp, x0]];
+      var r = card.getBoundingClientRect(); grab = peeked ? 0 : e.clientY - r.top;
+      if (!peeked) show(0, 0, grab);
     });
     card.addEventListener('pointermove', function (e) {
       if (x0 == null) return;
-      var mx = e.clientX - x0, my = e.clientY - y0;
+      var my = e.clientY - y0; mx = e.clientX - x0;
       if (lock == null && Math.hypot(mx, my) > 8) { lock = Math.abs(my) < Math.abs(mx) * 0.75 ? 'h' : 'v'; if (lock === 'h') { try { card.setPointerCapture(e.pointerId); } catch (x) {} SP.dragging = true; card.classList.add('drag'); } }
       if (lock !== 'h') return;
-      dx = mx; hist.push([e.timeStamp, e.clientX]); while (hist.length > 2 && e.timeStamp - hist[0][0] > 100) hist.shift();
+      dx = base + mx; hist.push([e.timeStamp, e.clientX]); while (hist.length > 2 && e.timeStamp - hist[0][0] > 100) hist.shift();
       var th = Math.abs(dx) > w * .28; if (th !== hot) { hot = th; if (th && navigator.vibrate) { try { navigator.vibrate(6); } catch (x) {} } }
       last = [dx, my]; if (!raf) raf = requestAnimationFrame(function () { raf = 0; if (x0 != null && last) show(last[0], last[1], grab); });
     });
-    function up(e) {
+    card.addEventListener('pointerup', function (e) {
       if (x0 == null) return;
       var h = hist[0], n = hist[hist.length - 1], vx = n[0] > h[0] && e.timeStamp - n[0] < 80 ? (n[1] - h[1]) / (n[0] - h[0]) : 0;
       x0 = null; SP.dragging = false; card.classList.remove('drag'); if (raf) { cancelAnimationFrame(raf); raf = 0; }
       if (lock === 'h') {
         show(dx, last ? last[1] : 0, grab);
-        if (Math.abs(dx) > w * .28 || (Math.abs(vx) > .45 && Math.abs(dx) > 28 && vx * dx > 0)) commit(dx < 0 ? 'left' : 'right', vx);
+        if ((Math.abs(dx) > w * .28 && (!base || Math.abs(mx) > w * .12)) || (Math.abs(vx) > .45 && Math.abs(mx) > 28 && vx * dx > 0)) { peeked = null; commit(dx < 0 ? 'left' : 'right', vx); }
         else settle();
         return;
       }
-      if (lock == null) { show(0, 0, 0); tap(); }
-    }
-    card.addEventListener('pointerup', up);
+      if (lock == null) { var r = card.getBoundingClientRect(); choose(e.clientX < r.left + r.width / 2 ? 'left' : 'right'); }
+    });
     card.addEventListener('pointercancel', function () { if (x0 == null) return; x0 = null; SP.dragging = false; card.classList.remove('drag'); settle(); });
-    // Клавиатура: первое нажатие показывает ответ, второе выбирает.
-    var peeked = null;
     card.spKey = function (k) {
-      if (k === 'Escape') { if (peeked) { peeked = null; settle(); } return; }
-      if (k === 'Enter' || k === ' ') { if (peeked) commit(peeked, 0); else tap(); return; }
+      if (k === 'Escape') { if (peeked) settle(); return; }
+      if (k === 'Enter' || k === ' ') { if (peeked) commit(peeked, 0); else nudge(); return; }
       var side = k === 'ArrowLeft' ? 'left' : 'right';
-      if (peeked === side) { peeked = null; commit(side, 0); return; }
-      peeked = side; card.spTouched = true; w = card.offsetWidth; H0 = card.offsetHeight;
-      var from = card.style.transform || 'none';
-      show((side === 'left' ? -1 : 1) * w * .24, 0, 0);
-      if (!spReduced() && card.animate) card.animate([{ transform: from }, { transform: card.style.transform }], { duration: 220, easing: SP_IN });
-      var live = root.querySelector('.sp-live'); if (live) live.textContent = 'Ответ: ' + lb[side === 'left' ? 0 : 1] + '. Нажмите ещё раз, чтобы выбрать.';
+      if (peeked === side) commit(side, 0); else peek(side);
     };
-    root.querySelectorAll('.sp-hint .ch').forEach(function (b) {
+    var box = root.querySelector('.sp-main .sp-a11y');
+    if (box) box.querySelectorAll('button').forEach(function (b) {
       var side = b.dataset.side;
       b.addEventListener('click', function () { commit(side, 0); });
-      b.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && x0 == null && SP.busy < Date.now()) { w = card.offsetWidth; var from = card.style.transform || 'none'; show((side === 'left' ? -1 : 1) * w * .14, 0, 0); if (!spReduced() && card.animate) card.animate([{ transform: from }, { transform: card.style.transform }], { duration: 180, easing: SP_IN }); } });
-      b.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && x0 == null && SP.busy < Date.now()) settle(); });
+      b.addEventListener('focus', function () { if (SP.busy < Date.now() && b.matches(':focus-visible')) peek(side); });
+      b.addEventListener('blur', function () { if (peeked === side) settle(); });
     });
+    // Нажатие мимо карты убирает подсмотренный ответ.
+    if (!root.spAway) { root.spAway = true; root.addEventListener('pointerdown', function (e) { if (SP.unpeek && !e.target.closest('.sp-card,.sp-a11y')) SP.unpeek(); }); }
   }
   function spOnKey(e) {
     var top = ui.stack[ui.stack.length - 1]; if (!top || top.id !== 'game') return;
@@ -3135,7 +3160,7 @@
           if (SP.moving && Date.now() - SP.moving < 700) break;
           var gg = spG();
           if (id === 'new' && gg.log > 1 && !gg.finished && !SP.mconf) { SP.mconf = true; render(); break; }
-          spCurtain(true, function () { if (id === 'new') { BSA.command('bsa.game', 'restart', { chapterId: GAME_CH }); SP.key = ''; SP.taught = false; } else SP.key = ''; SP.menu = false; SP.mconf = false; SP.msheet = null; setTimeout(render, 0); });
+          spCurtain(true, function () { if (id === 'new') { BSA.command('bsa.game', 'restart', { chapterId: GAME_CH }); SP.key = ''; } else SP.key = ''; SP.menu = false; SP.mconf = false; SP.msheet = null; setTimeout(render, 0); });
         }
         else if (id === 'pause') { spCurtain(false, function () { SP.menu = true; SP.mconf = false; SP.msheet = null; SP.sheet = null; render(); }); }
         else if (id === 'exit') { var ge = spG(); if (ge && ge.log > 1 && !ge.finished) setTimeout(function () { toast('Игра сохранена — «Продолжить» вернёт на то же место'); }, 0); ui.stack.pop(); render(); }

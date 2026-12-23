@@ -141,10 +141,11 @@
   const FELIX = person('Феликс', 'личный гонец', 'p20/felix_courier');
   const LUCIUS = person('Луций', 'стража ворот', 'lucius', 'army');
   const NEXT = { label: 'Далее', hint: [], money: 0 };
-  function side(ch, label) {
+  // Подпись ответа — направление («Да», «Нет», «Наказать»), а не описание действия: берётся из choices.
+  function side(ch) {
     const hint = ch.effects.filter(e => e.type === 'stat' && e.delta).map(e => ({ id: e.key, size: Math.abs(e.delta) >= 10 ? 2 : 1, dir: e.delta > 0 ? 1 : -1 }));
     const m = moneyChange(ch);
-    return { label: label || ch.label, hint, money: m > 0 ? 1 : m < 0 ? -1 : 0 };
+    return { label: ch.label, hint, money: m > 0 ? 1 : m < 0 ? -1 : 0 };
   }
   const tap = (o) => Object.assign({ input: 'tap', left: NEXT, right: NEXT }, o);
   const fold = (o, label) => Object.assign(tap(o), { left: { label, hint: [], money: 0 }, right: { label, hint: [], money: 0 } });
@@ -202,7 +203,7 @@
       const n = f.node;
       if (isLetter(n)) return letterScreen(f, st);
       if (same(n)) return tap({ kind: 'doc', id: n.id, who: who(n), lines: [{ by: null, text: dot(f.text) }], left: { label: n.choices[0].label, hint: [], money: 0 }, right: { label: n.choices[1].label, hint: [], money: 0 } });
-      return { kind: 'card', input: 'swipe', id: n.id, cont: false, who: who(n), text: dot(echo(n, f.text, F)), ask: null, quote: null, left: side(n.choices[0], n.labels && n.labels[0]), right: side(n.choices[1], n.labels && n.labels[1]), tone: null, prop: null };
+      return { kind: 'card', input: 'swipe', id: n.id, cont: false, who: who(n), text: dot(echo(n, f.text, F)), ask: null, quote: null, left: side(n.choices[0]), right: side(n.choices[1]), tone: null, prop: null };
     }
     if (f.kind === 'ledger') {
       const req = f.remittances.filter(r => r.required), opt = f.remittances.filter(r => !r.required);
@@ -226,7 +227,7 @@
   function letterScreen(f, st) {
     const lines = letterLines(f, st);
     // Последнее письмо — кульминация: оно приходит, когда вещи уже собраны.
-    if (f.node.id === 'F05' && st && st.notes && st.notes.finale) return fold({ kind: 'letter', id: 'F05', hand: 'family', from: 'Письмо от жены', lines: ['Вы уже собрали вещи, когда у ворот остановился последний гонец.'].concat(lines) }, 'Сложить письмо');
+    if (f.node.id === 'F05' && st && st.notes && st.notes.finale) return fold({ kind: 'letter', id: 'F05', hand: 'family', from: 'Письмо от жены', lines: ['Вы уже собрали вещи, когда у ворот остановился последний гонец.'].concat(lines) }, 'Сложить');
     return tap({ kind: 'letter', id: f.node.id, hand: 'family', from: 'Письмо от жены', lines });
   }
   function handed(f) {
@@ -315,8 +316,8 @@
     else st.extra.push(doc({ id: 'fin_pilate', who: SEVERUS, lines: [{ by: null, text: 'Приказ префекта о вашем отстранении остаётся в силе. Сегодня кончается и служба у ворот. Завтра можете отправляться домой.' }].concat(F.lucius_post === 'watch_leader' ? [{ by: null, text: 'Луций просил передать: он запомнит, кто дал ему начать с простой службы.' }] : []) }));
     // Перстень — не серебро: продать его или нет, решает сам игрок, когда денег на Рим не хватает.
     if (F.malch_ring === true && L.wallet < target) st.extra.push({ kind: 'card', input: 'swipe', id: 'ring_sale', cont: false, who: person('Ювелир', 'рынок Кесарии', 'narod'),
-      text: 'За этого орла дам двадцать динариев. Хорошая работа. Кажется, я даже знаю, кто его делал.' + (L.wallet + campaign.ring_value >= target ? ' С ними вам хватит на дорогу.' : ''), ask: null, quote: null,
-      left: { label: 'Оставить перстень', hint: [], money: 0 }, right: { label: 'Продать за ' + campaign.ring_value, hint: [], money: 1 }, tone: null, prop: null });
+      text: 'За этого орла дам двадцать динариев. Хорошая работа. Кажется, я даже знаю, кто его делал.' + (L.wallet + campaign.ring_value >= target ? ' С ними вам хватит на дорогу.' : '') + ' Продадите?', ask: null, quote: null,
+      left: { label: 'Нет', hint: [], money: 0 }, right: { label: 'Да', hint: [], money: 1 }, tone: null, prop: null });
     st.extra.push(homeScreen(st));
   }
   function queueExtras(st) {
@@ -410,7 +411,10 @@
       ['Раб в Риме считался имуществом хозяина. Правила, по которым раб мог искать защиты от жестокости у статуи императора, известны только со II века. История Клеона упрощена.', 'Гай, Институции 1.52–53.'],
       ['Слухи и письма о Иисусе придуманы как голоса современников. Слов от Его лица в игре нет.', '']],
     note: 'Обложка и портреты — художественные образы, не реконструкция одежды и оружия.' };
-  const scr = st => st.extra.length ? st.extra[0] : screenOf(st.frame, st);
+  // Карта без выбора с говорящим человеком отвечает короткой нейтральной репликой вместо «Далее».
+  const nod = x => x.kind === 'doc' && x.who && x.id !== 'fin_news' && x.left && x.left.label === 'Далее'
+    ? fold(x, x.id === 'intro' || x.id === 'lucius_gate' ? 'Хорошо' : 'Понятно') : x;
+  const scr = st => nod(st.extra.length ? st.extra[0] : screenOf(st.frame, st));
   function accepts(scr, a) {
     if (scr.input === 'order') return !!a && a.t === 'send' && Array.isArray(a.team) && a.team.length === 1;
     if (!a || typeof a !== 'object') return false;
@@ -459,8 +463,8 @@
     st.frame = r.done ? Object.assign({}, f, { kind: 'final', wallet: r.value.wallet, target: campaign.rome.target }) : r.value;
     if (f.kind === 'intro') st.extra.push(doc({ id: 'intro2', who: SEVERUS, lines: WARN_SEVERUS, first: true }));
     if (f.kind === 'card' && f.node.id === 'F01') st.extra.push(doc({ id: 'goal', tone: 'name', title: 'Ваша цель', caseTitle: 'Три месяца', lines: [{ by: null, text: GOAL }] }));
-    if (f.kind === 'card' && f.node.id === 'F02') st.extra.push({ kind: 'card', input: 'swipe', id: 'reply_home', cont: false, who: FELIX, text: 'Я выезжаю на рассвете. Ваша жена просила привезти хоть несколько слов от вас. А девочка велела спросить, помните ли вы, что обещали ей у ворот.', ask: null, quote: null,
-      left: { label: 'Написать жене', hint: [], money: 0 }, right: { label: 'Написать Ливии', hint: [], money: 0 }, tone: null, prop: null });
+    if (f.kind === 'card' && f.node.id === 'F02') st.extra.push({ kind: 'card', input: 'swipe', id: 'reply_home', cont: false, who: FELIX, text: 'Я выезжаю на рассвете. Ваша жена просила привезти хоть несколько слов от вас. А девочка велела спросить, помните ли вы, что обещали ей у ворот. Кому напишете?', ask: null, quote: null,
+      left: { label: 'Жене', hint: [], money: 0 }, right: { label: 'Ливии', hint: [], money: 0 }, tone: null, prop: null });
     queueExtras(st);
     return true;
   }
