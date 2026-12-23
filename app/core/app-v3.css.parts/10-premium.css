@@ -14,7 +14,6 @@
 .flow3{margin:16px 16px 0;padding:16px 10px 18px;border-radius:24px}
 .hcar .hdots{background:none;padding:0;left:34px;bottom:14px}
 .hplus{width:52px;height:52px;border-radius:26px;margin-left:-26px;top:-26px;border-width:6px}
-.bn .stn{cursor:pointer}
 .bn.hero .idt>span{font:700 15px/1.2 var(--f);text-transform:none;letter-spacing:0}
 .bn.hero .idt em{font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;font-style:normal;color:var(--meta)}
 /* Обложка главы в светлой теме остаётся тёмной: белая типографика поверх иллюстрации */
@@ -297,9 +296,12 @@ section.flow3{padding-bottom:12px}
 .home-wow .bn.hero .go3 .s{color:#B9C7CE}
 .home-wow .bn.hero .go3 .bar i{background:#C5F45B}
 .home-wow .bn .go{width:54px;height:54px;border-radius:27px;background:#C5F45B;color:#101D21;box-shadow:0 10px 28px -8px rgba(197,244,91,.55)}
-.home-wow .bn .stn{top:98px;left:auto;right:16px}
 .home-wow .bn.txt{padding:0 20px 40px}
 .home-wow .bn.txt.pic{background-color:#0D171B}
+/* маскот Путеводителя — под верхней строкой, чтобы поиск не закрывал лицо; на низком экране — слева от поиска */
+.home-wow .bn.txt .mas{position:absolute;top:86px;right:20px;margin:0}
+.home-wow .bn.txt .mas .mhead{width:80px!important;height:80px!important}
+@media (max-height:800px){.home-wow .bn.txt .mas{top:40px;right:66px}.home-wow .bn.txt .mas .mhead{width:68px!important;height:68px!important}}
 .home-wow .hcar .hdots,.app[data-theme=light] .home-wow .hcar .hdots{left:18px;bottom:14px}
 .app[data-theme=light] .home-wow .hcar .hdots i{background:rgba(246,248,247,.3)}.app[data-theme=light] .home-wow .hcar .hdots i.on{background:#F6F8F7}
 /* переход от героя к светлому фону — ниже текста */
@@ -381,15 +383,15 @@ section.flow3{padding-bottom:12px}
 .wc span{padding:0 1px}
 /* «Первый свет», волна 2 — семь правок Astra (раунд W1: 8,44) */
 /* 01 место над навигацией */
-.home-wow .htr .bn,.home-wow .htr .bn.hero{height:320px}
-.app[data-theme=light] .home-wow .htr .bn,.app[data-theme=light] .home-wow .htr .bn.hero{height:328px}
+.home-wow .htr .bn,.home-wow .htr .bn.hero{height:336px}
+.app[data-theme=light] .home-wow .htr .bn,.app[data-theme=light] .home-wow .htr .bn.hero{height:344px}
 .app[data-theme=light] .home-wow .bn.hero .go3{padding-bottom:44px}
 .app[data-theme=light] .home-wow .hcar .hdots{bottom:30px}
 .home-wow .bn.hero .go3{padding-bottom:32px}
 .wgrid.soon{row-gap:8px}
 .wsep{margin-top:14px}
 .nav{height:56px}
-@media (max-height:800px){.home-wow .htr .bn,.home-wow .htr .bn.hero,.app[data-theme=light] .home-wow .htr .bn,.app[data-theme=light] .home-wow .htr .bn.hero{height:292px}}
+@media (max-height:800px){.home-wow .htr .bn,.home-wow .htr .bn.hero,.app[data-theme=light] .home-wow .htr .bn,.app[data-theme=light] .home-wow .htr .bn.hero{height:300px}}
 /* 02 свет без шва */
 .wglow{top:-96px;height:360px;background:radial-gradient(ellipse 72% 55% at 48% 28%,color-mix(in srgb,var(--gA) 16%,transparent) 0%,transparent 72%),radial-gradient(ellipse 100% 70% at 50% 28%,color-mix(in srgb,var(--gB) 38%,transparent) 0%,transparent 80%);-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 30%,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 30%,#000 62%,transparent 100%)}
 .home-wow:not(.lit) .wglow{opacity:1;--gA:#68D4CB;--gB:#0D171B;background:radial-gradient(ellipse 72% 55% at 48% 28%,color-mix(in srgb,#68D4CB 8%,transparent) 0%,transparent 72%)}
@@ -399,8 +401,6 @@ section.flow3{padding-bottom:12px}
 .home-wow .bn.hero .pic::after{background:linear-gradient(180deg,#0D171B99 0%,#0D171B00 32%,#0D171B33 51%,#0D171BD9 82%,#0D171B 100%)}
 .home-wow .hhd .glass{position:relative;width:40px;height:40px;border-radius:20px}
 .home-wow .hhd .glass::before{content:"";position:absolute;inset:-4px}
-.home-wow .bn .stn{height:28px;top:88px}
-.home-wow .bn .stn::before{content:"";position:absolute;inset:-8px 0}
 /* 04 плитки — одна коллекция */
 .wc.live i{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 6px 14px -6px rgba(0,0,0,.45)}
 .wc.live i::before{background:linear-gradient(180deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,0) 45%)}
@@ -428,7 +428,7 @@ section.flow3{padding-bottom:12px}
 @media (prefers-reduced-motion:reduce){.intro .wc.live,.intro .wc.soon,.intro .bn.hero .go3,.intro .wh,.intro .wsep{animation:none}.intro .wc.live i::after{display:none}}
 /* 03б кадр героя опущен и мягко уходит в темноту сверху — логотип не ложится на лица */
 .home-wow .bn.hero .pic{background:#0D171B}
-.home-wow .bn.hero .pic img{top:20px;height:calc(100% - 20px);-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.3) 34px,#000 104px);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.3) 34px,#000 104px)}
+.home-wow .bn.hero .pic img{-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 24px,#000 68px);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 24px,#000 68px)}
 .home-wow .hpromise{margin:20px 20px 0;letter-spacing:-.01em}
 /* «Первый свет», волна 3 — финальные правки Astra (W2: 8,93) */
 .home-wow .hpromise{margin-top:12px}

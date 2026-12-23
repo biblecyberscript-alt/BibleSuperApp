@@ -362,6 +362,13 @@
   function frame(im) {
     var hs = im.naturalHeight * im.clientWidth / Math.max(1, im.naturalWidth), hc = im.clientHeight, room = hs - hc;
     if (room <= 0) return;
+    var hd = im.dataset.heads && im.closest('.bn.hero') && im.dataset.heads.split(',');
+    if (hd) {  // главная: полоса голов — между верхней строкой (80 px) и подписью над номером главы
+      var gob = im.closest('.bn').querySelector('.gob'), zb = (gob ? gob.offsetTop : hc * 0.6) - 4, h0 = hd[0] * hs, h1 = hd[1] * hs;
+      var zt = Math.max(48, Math.min(80, zb - (h1 - h0)));  // высокая сцена — поднимаемся чуть выше, в середине там свободно
+      im.style.objectPosition = '50% ' + (100 * Math.max(0, Math.min(room, (h0 + h1 - zt - zb) / 2)) / room).toFixed(1) + '%';
+      return;
+    }
     var sf = im.dataset.safe && im.dataset.safe.split(','), off;
     if (sf) { var lo = sf[1] * hs - 0.62 * hc, hi = sf[0] * hs - 0.1 * hc; off = lo <= hi ? (lo + hi) / 2 : hi; }  // safe-зона целиком над подписью, а при нехватке места — макушки видны
     else off = +im.dataset.focus * hs - +im.dataset.t * hc;

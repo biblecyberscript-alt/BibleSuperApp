@@ -497,6 +497,13 @@
   function frame(im) {
     var hs = im.naturalHeight * im.clientWidth / Math.max(1, im.naturalWidth), hc = im.clientHeight, room = hs - hc;
     if (room <= 0) return;
+    var hd = im.dataset.heads && im.closest('.bn.hero') && im.dataset.heads.split(',');
+    if (hd) {  // главная: полоса голов — между верхней строкой (80 px) и подписью над номером главы
+      var gob = im.closest('.bn').querySelector('.gob'), zb = (gob ? gob.offsetTop : hc * 0.6) - 4, h0 = hd[0] * hs, h1 = hd[1] * hs;
+      var zt = Math.max(48, Math.min(80, zb - (h1 - h0)));  // высокая сцена — поднимаемся чуть выше, в середине там свободно
+      im.style.objectPosition = '50% ' + (100 * Math.max(0, Math.min(room, (h0 + h1 - zt - zb) / 2)) / room).toFixed(1) + '%';
+      return;
+    }
     var sf = im.dataset.safe && im.dataset.safe.split(','), off;
     if (sf) { var lo = sf[1] * hs - 0.62 * hc, hi = sf[0] * hs - 0.1 * hc; off = lo <= hi ? (lo + hi) / 2 : hi; }  // safe-зона целиком над подписью, а при нехватке места — макушки видны
     else off = +im.dataset.focus * hs - +im.dataset.t * hc;
@@ -1499,8 +1506,8 @@
     var left = Math.max(1, Math.round(words(n) * (1 - (bm.v - 1) / total) / 150));
     var pct = Math.round(100 * (bm.v - 1) / total), cont = bm.v > 1 || H.readCount();
     var go = '<span class="go3"><span class="t"><span class="m">' + (cont ? 'Продолжить · стих ' + bm.v : 'Начать чтение') + '</span><span class="idt"><b>' + n + '</b><span><em>Глава</em>Евангелие от Иоанна</span></span><span class="s">' + (bm.v > 1 ? 'ещё ' + left + ' мин · ' + pct + '%' : chMeta(n)) + '</span><span class="bar"><i style="width:' + pct + '%"></i></span></span><span class="go">' + I('arrow', 22, 'currentColor', 2.2) + '</span></span>', out = [];
-    out.push('<div class="bn hero' + (img ? '' : ' typo') + '"><button class="pic" data-act="continue" aria-label="' + (cont ? 'Продолжить' : 'Начать') + ' чтение главы ' + n + '">' + (img ? '<img src="' + img + '" alt="" data-focus="' + (b.focus || 0.5) + '" data-safe="' + (b.safe || [b.focus - 0.11, b.focus + 0.11]).join(',') + '">' : '') + '</button>' +
-      (img ? '<button class="stn" data-act="nextstyle" data-ch="' + n + '" aria-label="Стиль иллюстрации: ' + esc(styleName(b)) + ', сменить">' + I('fill', 14) + esc(styleName(b)) + '</button>' : '') + '<button class="gob" data-act="continue">' + go + '</button></div>');
+    out.push('<div class="bn hero' + (img ? '' : ' typo') + '"><button class="pic" data-act="continue" aria-label="' + (cont ? 'Продолжить' : 'Начать') + ' чтение главы ' + n + '">' + (img ? '<img src="' + img + '" alt="" data-focus="' + (b.focus || 0.5) + '" data-safe="' + (b.safe || [b.focus - 0.11, b.focus + 0.11]).join(',') + '"' + (b.heads ? ' data-heads="' + b.heads.join(',') + '"' : '') + '>' : '') + '</button>' +
+      '<button class="gob" data-act="continue">' + go + '</button></div>');
     var vd = VERSE['JHN.4.24'];
     if (vd) out.push('<div class="bn txt pic" style="background-image:linear-gradient(180deg,rgba(25,37,42,0) 28%,rgba(25,37,42,.82) 62%,#19252A 100%),url(assets/home/verse.webp)"><span class="m">Стих дня · ' + ref(vd.id) + '</span><q>' + esc(vd.t) + '</q><button class="cta" data-act="goverse" data-id="' + vd.id + '">Открыть в тексте</button></div>');
     var gb = gz('home.banners')[0];
@@ -1633,7 +1640,7 @@
     else { dir = dir || 1; pick = s.list[(s.k + dir + s.list.length) % s.list.length].id; }
     BSA.settings.set('bsa.illustrations', 'styleId', pick);
     var bb = ill(n); if (!bb) return render();
-    var data = { focus: bb.focus || 0.5 }; if (bb.safe) data.safe = bb.safe.join(',');
+    var data = { focus: bb.focus || 0.5 }; if (bb.safe) data.safe = bb.safe.join(','); if (bb.heads) data.heads = bb.heads.join(',');
     if (ui.tab === 'bible' && !ui.stack.length) {  // в читалке — только картинка и кнопка, без перерисовки и прокрутки
       app.querySelectorAll('.sty').forEach(function (r) { var on = r.dataset.id === pick; r.classList.toggle('on', on); r.setAttribute('aria-pressed', on); r.querySelector('.ck').innerHTML = on ? I('check', 16, 'currentColor', 2.6) : ''; r.querySelector('.t span').textContent = on ? 'Сейчас на обложке' : 'Показать на обложке'; });
       var c = app.querySelector('.cover.rc'), im = c && c.querySelector('img.ill:not(.flowin)'), bt = c && c.querySelector('.sbtn3');
@@ -1645,10 +1652,8 @@
       if (bt) styleBtnSwap(bt, n, bb, styleSet(n), dir);
       return;
     }
-    var hero = ui.tab === 'home' && !ui.stack.length && app.querySelector('.bn.hero'), him = hero && hero.querySelector('.pic img:not(.flowin)'), stn = hero && hero.querySelector('.stn');
-    if (him && stn) {  // на главной — только картинка и подпись героя; свет под сеткой подхватывает новые цвета
-      var name = styleName(bb);
-      stn.innerHTML = I('fill', 14) + esc(name); stn.setAttribute('aria-label', 'Стиль иллюстрации: ' + name + ', сменить'); labelFlow(stn, dir);
+    var hero = ui.tab === 'home' && !ui.stack.length && app.querySelector('.bn.hero'), him = hero && hero.querySelector('.pic img:not(.flowin)');
+    if (him) {  // на главной — только картинка героя; свет под сеткой подхватывает новые цвета
       styleFlow(him, bb.image, data, dir, function () { var sc = document.getElementById('hscroll'); if (sc) chapterLight(sc); });
       return;
     }
