@@ -2296,7 +2296,7 @@
   }
   function mapPayload(src) {
     var q = new URLSearchParams(String(src).split('?')[1] || '');
-    if (q.get('route')) return { route: q.get('route').split(','), names: q.get('names') ? q.get('names').split('|') : null };
+    if (q.get('route')) return { route: q.get('route').split(/,(?=(?:place|region|area|unit|pt):)/), names: q.get('names') ? q.get('names').split('|') : null };
     if (q.get('place')) return { place: q.get('place'), name: q.get('name') || '', note: q.get('note') || '' };
     return null;
   }
@@ -2309,7 +2309,8 @@
     (ENT.routes || []).filter(function (r) { return chOf(r.v) === n; }).forEach(function (r) {
       var key = [r.from, r.to].sort().join('>'); if (seen[key]) return; seen[key] = 1;
       var f = H.zone('pages', { routeId: r.id }).filter(function (x) { return x.formatId === 'bsa.map' && x.embed; })[0], p = f && mapPayload(f.embed.src);
-      if (p && p.route && p.route.length > 1) legs.push([stop(p.route[0], ent(r.from).name || ''), stop(p.route[p.route.length - 1], ent(r.to).name || '')]);
+      // переход — все его точки по порядку: промежуточная «вода» делает его плаванием
+      if (p && p.route && p.route.length > 1) legs.push(p.route.map(function (spec, i) { return stop(spec, i === 0 ? ent(r.from).name || '' : i === p.route.length - 1 ? ent(r.to).name || '' : (p.names || [])[i] || ''); }));
     });
     return (mapChMemo[n] = legs.length ? { route: stops, names: names, legs: legs } : null);
   }
@@ -2320,18 +2321,22 @@
     if (!mapWant) return;
     if (!mapHost) {
       mapHost = document.createElement('div'); mapHost.className = 'maphost';
-      mapHost.innerHTML = '<iframe class="mapfull" title="Карта Евангелий" allow="fullscreen"></iframe><img class="mapground" alt="" draggable="false">';
+      mapHost.innerHTML = '<iframe class="mapfull" title="Карта Евангелий" allow="fullscreen"></iframe><div class="mapground" aria-hidden="true"><img alt="" draggable="false"><b></b><span>Строю карту</span><i></i></div>';
       app.parentNode.insertBefore(mapHost, app);
-      mapHost.lastElementChild.onerror = function () { this.removeAttribute('src'); this.hidden = true; };
+      mapHost.querySelector('.mapground img').onerror = function () { this.removeAttribute('src'); this.hidden = true; };
       window.addEventListener('resize', mapFit);
     }
-    var fr = mapHost.firstElementChild, img = mapHost.lastElementChild, key = mapWant.src + '|' + mapWant.sel;
+    var fr = mapHost.firstElementChild, key = mapWant.src + '|' + mapWant.sel;
+    // пока рельеф строится — чёткая схема этого же места целиком и его имя (не растянутая картинка во весь экран)
+    function ground() {
+      var img = mapHost.querySelector('.mapground img'), sel = mapWant.sel, rt = ROUTE_BY_ID[sel];
+      img.hidden = !mapWant.ground; if (mapWant.ground) img.src = mapWant.ground;
+      mapHost.querySelector('.mapground b').textContent = rt ? '' : isM(sel) ? pName(sel) : sel ? ent(sel).name || '' : 'Земля Евангелий';
+    }
     mapFit(); mapHost.classList.add('on'); app.classList.add('mapunder');
-    if (!fr.getAttribute('src') && later) {
-      if (mapWant.ground) { img.hidden = false; img.src = mapWant.ground; } else img.hidden = true;
-    } else if (!fr.getAttribute('src')) {
+    if (!fr.getAttribute('src') && later) ground(); else if (!fr.getAttribute('src')) {
       var src = mapWant.src, cam = mapCam && mapCam.k && mapCam.k === mapKey(src) ? '&cam=' + mapCam.cam.join(',') : '';
-      if (mapWant.ground) { img.hidden = false; img.src = mapWant.ground; } else img.hidden = true;
+      ground();
       fr.setAttribute('src', src + (src.indexOf('?') < 0 ? '?' : '&') + 'inapp=1&mv=18&pal=' + mapPal() + cam);
       mapNow = key;
     } else {

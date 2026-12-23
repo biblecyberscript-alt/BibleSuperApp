@@ -1288,12 +1288,14 @@ function updateLabels(k) {   // k — доля сближения за кадр:
     if (on) {
       let tgt = null;
       if (!isP) {
-        for (const m of L.type === 'area' ? [0] : [L.m || 0, 0, -1, 1, -2, 2]) { const oy = -L.h / 2 + m * (L.h + 3), q = [sx - L.w / 2 - 3, sy + oy - 1, sx + L.w / 2 + 3, sy + oy + L.h + 1]; if (isSel || !hit(q)) { tgt = [-L.w / 2, oy]; L.m = m; placed.push([...q, sx, sy]); break; } if (back) break; }
+        // имя области не режется краем экрана: пока её центр в кадре, подпись сдвигается внутрь
+        const ox = sx > 0 && sx < W && L.w < W - 12 ? clamp(-L.w / 2, 6 - sx, W - 6 - L.w - sx) : -L.w / 2;
+        for (const m of L.type === 'area' ? [0] : [L.m || 0, 0, -1, 1, -2, 2]) { const oy = -L.h / 2 + m * (L.h + 3), q = [sx + ox - 3, sy + oy - 1, sx + ox + L.w + 3, sy + oy + L.h + 1]; if (isSel || !hit(q)) { tgt = [ox, oy]; L.m = m; placed.push([...q, sx, sy]); break; } if (back) break; }
       } else {   // имя ставится справа; если мешает сосед — с той стороны, что дальше от соседа; зазор между подложками не меньше 4 px
         const r = lerp(L.dw / 2 + 4, Math.max(pxK / cw, 9) * 0.62 + 4, bld), C = [[r, -L.h / 2, 1, 0], [-r - L.w, -L.h / 2, -1, 0], [-L.w / 2, -r - L.h, 0, -1], [-L.w / 2, r * 0.8, 0, 1]];
-        const bx = o => [sx + o[0] - 2, sy + o[1] - 2, sx + o[0] + L.w + 2, sy + o[1] + L.h + 2], keep = C[L.side || 0], q0 = isSel ? null : hit(bx(keep));
+        const bx = o => [sx + o[0] - 2, sy + o[1] - 2, sx + o[0] + L.w + 2, sy + o[1] + L.h + 2], keep = C[L.side || 0], cut = o => sx + o[0] < 3 || sx + o[0] + L.w > W - 3, q0 = cut(keep) ? [0, 0, 0, 0, sx + keep[2], sy + keep[3]] : isSel ? null : hit(bx(keep));   // cut — имя уходит за край экрана
         if (!q0) tgt = keep;
-        else { const dx = sx - q0[4], dy = sy - q0[5]; for (const o of C.filter(o => o !== keep).sort((a, b) => b[2] * dx + b[3] * dy - a[2] * dx - a[3] * dy)) if (!hit(bx(o))) { tgt = o; break; } }
+        else { const dx = sx - q0[4], dy = sy - q0[5]; for (const o of C.filter(o => o !== keep).sort((a, b) => b[2] * dx + b[3] * dy - a[2] * dx - a[3] * dy)) if (!cut(o) && (isSel || !hit(bx(o)))) { tgt = o; break; } if (!tgt && isSel) tgt = keep; }
         if (tgt) { L.side = C.indexOf(tgt); placed.push([...bx(tgt), sx, sy]); }
       }
       if (!tgt) on = false;
@@ -1524,6 +1526,7 @@ function updatePaths() {   // вызывается каждый кадр: пер
   if (!pathEls) buildPathEls();
   for (const L of pathEls.lines) { const P = L.ln.pts.map(p => toScreen(p[0], p[1], p[2])).filter(Boolean), d = smoothD(P); L.casing.setAttribute('d', d); L.stroke.setAttribute('d', d); }
   const scr = pathEls.marks.map(M => toScreen(M.m.x, M.m.z, M.m.i)), ends = pathEls.marks.map((M, k) => M.m.kind === 'start' || M.m.kind === 'end' ? scr[k] : null).filter(Boolean);
+  const taken = scr.filter(Boolean).map(p => [p[0] - 9, p[1] - 9, p[0] + 9, p[1] + 9]);   // точки всех меток и уже поставленные подписи: новая подпись их не накрывает
   pathEls.marks.forEach((M, k) => {
     const p = scr[k]; if (!p) { M.g.style.display = 'none'; return; }
     M.g.style.display = ''; M.g.setAttribute('transform', `translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})`);
@@ -1534,6 +1537,12 @@ function updatePaths() {   // вызывается каждый кадр: пер
     if (M.m.kind !== 'boat') for (const t of [M.t, M.s]) if (t) { t.setAttribute('x', left ? -dx : dx); t.setAttribute('text-anchor', left ? 'end' : 'start'); t.setAttribute('dy', dy); }
     const plate = M.g.querySelector('.bp-plate');
     if (plate && M.t) { let b0 = null; for (const t of [M.t, M.s]) if (t) { const b = t.getBBox(); b0 = b0 ? [Math.min(b0[0], b.x), Math.min(b0[1], b.y), Math.max(b0[2], b.x + b.width), Math.max(b0[3], b.y + b.height)] : [b.x, b.y, b.x + b.width, b.y + b.height]; }
+      // подпись налезает на соседнюю или уходит за край — другая сторона, затем строкой выше или ниже
+      const w = b0[2] - b0[0], h = b0[3] - b0[1], step = h + 9, y0 = b0[1] - dy, box = (l, d) => [p[0] + (l ? -dx - w : dx) - 6, p[1] + y0 + d - 3, p[0] + (l ? -dx : dx + w) + 6, p[1] + y0 + d + h + 3];
+      const free = q => q[0] > 2 && q[2] < W - 2 && !taken.some(r => q[0] < r[2] && q[2] > r[0] && q[1] < r[3] && q[3] > r[1] && !(Math.abs((r[0] + r[2]) / 2 - p[0]) < 1 && Math.abs((r[1] + r[3]) / 2 - p[1]) < 1));
+      const best = [[left, dy], [!left, dy], [left, dy - step], [left, dy + step], [!left, dy - step], [!left, dy + step]].find(([l, d]) => free(box(l, d))) || [left, dy];
+      for (const t of [M.t, M.s]) if (t) { t.setAttribute('x', best[0] ? -dx : dx); t.setAttribute('text-anchor', best[0] ? 'end' : 'start'); t.setAttribute('dy', best[1]); }
+      b0 = [best[0] ? -dx - w : dx, y0 + best[1], best[0] ? -dx : dx + w, y0 + best[1] + h]; taken.push(box(best[0], best[1]));
       plate.setAttribute('x', b0[0] - 6); plate.setAttribute('y', b0[1] - 3); plate.setAttribute('width', b0[2] - b0[0] + 12); plate.setAttribute('height', b0[3] - b0[1] + 6);
       markRects.push([p[0] + b0[0] - 10, p[1] + b0[1] - 6, p[0] + b0[2] + 10, p[1] + b0[3] + 6]); }
     if (M.m.kind !== 'near') markRects.push([p[0] - 14, p[1] - 14, p[0] + 14, p[1] + 14]);   // сама точка метки
@@ -1647,7 +1656,7 @@ function measureUi() {   // зона капсулы/карточки в коор
   const r = dock.getBoundingClientRect(), o = root.getBoundingClientRect();
   if (r.height) root.style.setProperty('--dock-h', Math.round(r.height) + 'px');   // меню «⋯» встаёт над капсулой любой высоты
   uiRects = r.width && r.height ? [[r.left - o.left - 4, r.top - o.top - 6, r.right - o.left + 4, r.bottom - o.top + 4]] : [];
-  if (root.dataset.inapp) uiRects.push([0, 40, 76, 108]);   // кнопка «назад» приложения (16,52, 44×44) invalidate();
+  if (root.dataset.inapp) uiRects.push([0, 40, 76, 108], [o.width - 188, 40, o.width, 108]);   // кнопки приложения сверху: «назад» и «Дороги главы»
 }
 new ResizeObserver(measureUi).observe(dock);
 
@@ -2409,8 +2418,8 @@ function show(opts) {
   if (opts.route) {
     const stops = opts.route.map(resolveSpec).map(x => x && (x.type === 'area' && x.i >= 0 && fine.kind[x.i] !== 0 ? Object.assign({}, x, { sea: fine.wid[x.i] }) : x));
     select(null);
-    // opts.legs — отдельные переходы (пары номеров остановок): дороги главы не склеиваются в один выдуманный путь
-    const legs = opts.legs ? opts.legs.flatMap(([a, b]) => stops[a] && stops[b] ? planRoute([stops[a], stops[b]]) : []) : planRoute(stops.filter(Boolean)), real = stops.filter(s => s && !s.sea), set = pathLines(legs);
+    // opts.legs — отдельные переходы (номера остановок каждого по порядку): дороги главы не склеиваются в один выдуманный путь
+    const legs = opts.legs ? opts.legs.flatMap(leg => planRoute(leg.map(i => stops[i]).filter(Boolean))) : planRoute(stops.filter(Boolean)), real = stops.filter(s => s && !s.sea), set = pathLines(legs);
     if (opts.legs) set.lines = set.lines.filter(l => l.kind !== 'alt');
     real.forEach((s, k) => { if (opts.legs && real.slice(0, k).some(q => Math.hypot(q.x - s.x, q.z - s.z) < 4)) return; set.marks.push({ x: s.x, z: s.z, i: s.i, kind: opts.legs ? 'via' : k === 0 ? 'start' : k === real.length - 1 ? 'end' : 'via', text: (opts.names && opts.names[stops.indexOf(s)]) || s.name }); });
     if (FLAT) {
@@ -2534,14 +2543,14 @@ document.fonts.ready.then(resize);
 canvas.addEventListener('webglcontextlost', e => e.preventDefault()); canvas.addEventListener('webglcontextrestored', () => location.reload());
 
 // ---------- запуск ----------
-if (qs.get('inapp') === '1') root.dataset.inapp = '1';   // внутри приложения: свою «назад» рисует приложение, тему даёт ?pal=
+if (qs.get('inapp') === '1') { root.dataset.inapp = '1'; if (qs.get('place') || qs.get('route')) grow = 1; }   // внутри приложения: свою «назад» рисует приложение, тему даёт ?pal=; открыли место или путь — города и имена на месте сразу
 initLabels(); grids.forEach(classify); grids.forEach(buildGrid); initRoutes(); buildDeco(); resize(); engage(false);
 cam.dist = goal.dist = lvDist(1); clampGoal(); cam.x = goal.x; cam.z = goal.z;
 if (qs.get('level')) { setLevel(+qs.get('level')); Object.assign(cam, goal); }
 if (qs.get('grow')) grow = +qs.get('grow');
 $('bm-loading').classList.add('done');
 const qcam = () => qs.get('cam') && qs.get('cam').split(',').map(Number).filter(Number.isFinite);
-new IntersectionObserver((en, io) => { if (en[0].isIntersecting) { started = true; io.disconnect(); if (qs.get('sel')) { select(...qs.get('sel').split(':')); if (qs.get('sheet')) setSheet(true); } if (qs.get('place')) show({ place: qs.get('place'), name: qs.get('name'), note: qs.get('note'), instant: !PREVIEW, cam: qcam() && qcam().length >= 3 ? qcam() : null }); if (qs.get('route')) show({ route: qs.get('route').split(','), names: qs.get('names') ? qs.get('names').split('|') : null, instant: !PREVIEW, cam: qcam() && qcam().length >= 3 ? qcam() : null }); invalidate(); } }, { threshold: 0.25 }).observe(root);
+new IntersectionObserver((en, io) => { if (en[0].isIntersecting) { started = true; io.disconnect(); if (qs.get('sel')) { select(...qs.get('sel').split(':')); if (qs.get('sheet')) setSheet(true); } if (qs.get('place')) show({ place: qs.get('place'), name: qs.get('name'), note: qs.get('note'), instant: !PREVIEW, cam: qcam() && qcam().length >= 3 ? qcam() : null }); if (qs.get('route')) show({ route: qs.get('route').split(/,(?=(?:place|region|area|unit|pt):)/), names: qs.get('names') ? qs.get('names').split('|') : null, instant: !PREVIEW, cam: qcam() && qcam().length >= 3 ? qcam() : null }); invalidate(); } }, { threshold: 0.25 }).observe(root);
 let inView = false; new IntersectionObserver(en => { inView = en[0].isIntersecting; }).observe(root);
 let asleep = false; setInterval(() => { if (inView && started && !asleep && !REDUCED && !document.hidden && cam.dist < 1300) invalidate(); }, 110);
 if (PREVIEW) started = true;
