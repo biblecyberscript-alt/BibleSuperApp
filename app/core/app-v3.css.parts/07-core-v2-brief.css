@@ -457,3 +457,9 @@ mark.ask.g{background:rgba(184,224,38,.16)}
 /* значки на полях стоят у первой строки стиха, а не у последней: перед стихом нет пустоты */
 .v{align-items:flex-start}
 .v>.gm,.v>.gms,.v>.gap{margin-top:-11px}
+/* библиотека глав: названия помещаются целиком */
+.bl-g{align-items:stretch}
+.bl-g .ct{display:flex}
+.bl-g .ct>button:first-child{height:auto;min-height:72px;padding:8px 8px 9px 10px;justify-content:flex-start;gap:3px}
+.bl-g .ct span{-webkit-line-clamp:3}
+.bl-g .ct>.read::after{right:6px;bottom:4px}

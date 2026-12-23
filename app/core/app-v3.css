@@ -1328,6 +1328,12 @@ mark.ask.g{background:rgba(184,224,38,.16)}
 /* значки на полях стоят у первой строки стиха, а не у последней: перед стихом нет пустоты */
 .v{align-items:flex-start}
 .v>.gm,.v>.gms,.v>.gap{margin-top:-11px}
+/* библиотека глав: названия помещаются целиком */
+.bl-g{align-items:stretch}
+.bl-g .ct{display:flex}
+.bl-g .ct>button:first-child{height:auto;min-height:72px;padding:8px 8px 9px 10px;justify-content:flex-start;gap:3px}
+.bl-g .ct span{-webkit-line-clamp:3}
+.bl-g .ct>.read::after{right:6px;bottom:4px}
 /* ---------- «Слон в претории» v6 — свой полный экран (холст RcoRm5bm57eBCQTNFcVovm, game-ui-handover-v6.md) ---------- */
 /* Игра «Заместитель Пилата», слой 2026-12: пергамент, бронза и вино на тёмном камне. Двигаются только transform и opacity. */
 .sp{--pp:#EFE3C9;--ink:#2A2017;--ink-2:#5A4A38;--ink-3:#6B5842;--cream:#F4E6C6;--br:#C9A368;--br-d:#7A5B2E;--wine:#6E2430;--txt:#EFE6D6;--mute:#C0AF93;--dn:#F08A7A;--cn:#F4E6C6;--dk:#2A2017;--disp:var(--display,var(--f));
