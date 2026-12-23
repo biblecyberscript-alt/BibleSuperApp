@@ -13,7 +13,7 @@
   function pHead(id, b, o) {
     var e = ent(id), col = b.color || ['#3A4A51', '#2B3A41'], st = b.stature || 1;
     return '<div class="phead v2" style="height:' + o.h + 'px"><div class="pbg" style="height:' + (o.h + 48) + 'px;background:' + pGrad(col[0], col[1], o.base, o.hold) + '"><i class="pgl" style="--gl:' + (b.ring || 'rgba(255,255,255,.5)') + '"></i></div>' +
-      (b.image ? bustImg(b.image, e.name, o.bw * st, o.bh * st, o.pad) : noPort(id) ? '<div class="bwrap"><span class="bsil" style="right:' + o.pad + 'px;height:' + Math.round(o.bh * st) + 'px;width:' + Math.round(o.bh * st) + 'px">' + SILH + '</span></div>' : '') +
+      (b.image ? bustImg(b.image, e.name, o.bw * st, o.bh * st, o.pad) : '<div class="bwrap"><span class="bsil" style="right:' + o.pad + 'px;height:' + Math.round(o.bh * st) + 'px;width:' + Math.round(o.bh * st) + 'px">' + SILH + '</span></div>') +
       '<div class="col" style="top:' + o.top + 'px;width:' + o.cw + 'px"><div style="display:flex;flex-direction:column;gap:6px"><h2 style="font-size:' + nameSize(e.name) + 'px">' + esc(e.name) + '</h2><span class="role">' + esc(b.subtitle || e.short || '') + '</span></div>' + tagsHtml(b.tags || [], id, o.tags) + '</div></div>';
   }
   function famIco(c) { return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="' + c + '" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M12 7.5V13M6 16.5V13h12v3.5"/></svg>'; }
@@ -35,7 +35,7 @@
     cats.forEach(function (c) {
       (c.items || []).forEach(function (x) {
         var src = x.sources || [], hist = x.src === 'history' || (!!src.length && !src.some(function (q) { return BIBLE_REF.test(q.ref || ''); }));
-        r.open.push(Object.assign({ cat: x.cat || c.id }, x, { src: hist ? 'history' : 'scripture', verseId: x.verseId || x.ref, ref: '', source: hist ? srcRefs(src) : '' }));
+        r.open.push(Object.assign({ cat: x.cat || c.id }, x, { src: hist ? 'history' : 'scripture', verseId: x.verseId || x.ref, ref: /^JHN\./.test(x.ref || '') ? '' : x.ref || '', source: hist ? srcRefs(src) : '' }));
       });
       (c.locked || []).forEach(function (x) { if (chOpen(chOf(x.ref))) r.locked.push(x); else r.ahead++; });
     });
@@ -47,7 +47,7 @@
     if (!n && !r.locked.length && !r.ahead) return '';
     var total = n + r.locked.length + r.ahead;
     var h = '<section class="plsec pfx"><h3>Факты<span>' + (n < total ? n + ' из ' + total : n) + '</span></h3>' + (n ? factFilter(r.open, { rail: rail }) : '');
-    if (r.locked.length && !rail) h += '<div class="plrows">' + r.locked.map(function (x) { return '<button class="plrow q" data-act="findday" data-id="' + esc(x.factId) + '" data-v="' + x.ref + '"><b>' + esc(ref(x.ref)) + '</b><span>' + esc(x.question) + '<small>Ответ в тексте</small></span></button>'; }).join('') + '</div>';
+    if (r.locked.length && !rail) h += '<div class="plrows">' + r.locked.map(function (x) { return '<button class="plrow q" data-act="findday" data-id="' + esc(x.factId) + '" data-v="' + x.ref + '"><b>' + esc(rangeRef(x.ref)) + '</b><span>' + esc(x.question) + '<small>Ответ в тексте</small></span></button>'; }).join('') + '</div>';
     var found = rail ? r.locked.length : 0, more = function (k, a, b, c) { return k + ' ' + plural(k, a, b, c); };
     if (found) h += '<p class="meta plnone">' + (n ? 'Ещё ' : '') + more(found, 'факт ждёт', 'факта ждут', 'фактов ждут') + ' тебя в тексте</p>';
     if (r.ahead) h += '<p class="meta plnone">' + (n || r.locked.length ? 'И ещё ' : '') + more(r.ahead, 'факт откроется', 'факта откроются', 'фактов откроются') + ' по мере чтения</p>';
@@ -64,10 +64,19 @@
       (le ? '<span class="ev"><span class="c">' + chOf(le.ref) + '</span><span><strong>' + esc(le.title) + '</strong><span class="m">Последнее прочитанное · ' + esc(rangeRef(le.ref)) + '</span></span></span>' : '<span class="evl">Впереди ' + evs.length + ' ' + plural(evs.length, 'событие', 'события', 'событий') + '</span>') + '</button>' : '';
     return pair || chr ? '<div class="ptiles">' + pair + chr + '</div>' : '';
   }
+  // описание, которое повторяет подпись под именем, второй раз не показываем
+  function pLead(e, b, d) { return d && d !== (b.subtitle || e.short) ? '<p class="desc">' + esc(d) + '</p>' : ''; }
+  // Короткая карточка (нет событий, или одно и без фактов) не пустеет: стихи, где о человеке говорится (только из прочитанного)
+  function pMentions(id, n) {
+    var ev = pEvents(id).length; if (ev > 1 || (ev && pFactData(id).open.length)) return '';
+    var ms = plMentions(id), open = ms.filter(function (m) { return chOpen(chOf(m.v)); });
+    if (!open.length) return '';
+    return plSec('В тексте', ms.length + ' ' + plural(ms.length, 'стих', 'стиха', 'стихов'), '<div class="plrows">' + open.slice(0, n).map(function (m) { return '<button class="plrow" data-act="goverse" data-id="' + m.v + '"><b>' + esc(ref(m.v)) + '</b><span>' + esc(verseCut(m.v)) + '</span></button>'; }).join('') + '</div>');
+  }
   function openPerson(id, verse) {
     var e = ent(id), b = personBlock(id) || {}, d = pDesc(b);
     var h = pHead(id, b, { h: 224, base: '--sheet', bw: 200, bh: 192, pad: 0, top: 40, cw: 190, tags: 2 }) +
-      '<div class="pbody plbody"><div id="alltags"></div>' + (d ? '<p class="desc">' + esc(d) + '</p>' : '') + firstLine(e, id) + pTiles(id, b, true) + pFactsBlock(id, true) +
+      '<div class="pbody plbody"><div id="alltags"></div>' + pLead(e, b, d) + firstLine(e, id) + pTiles(id, b, true) + pFactsBlock(id, true) + pMentions(id, 2) +
       '<div class="plact"><button class="btn" data-act="page" data-id="person" data-p="' + esc(id) + '">Подробнее</button></div></div>';
     openSheet(h, { label: e.name, x: 1, cls: 'hero', re: function () { openPerson(id, verse); } });
     var sh = app.querySelector('.sheet'); if (sh) sh.style.background = 'var(--sheet)';
@@ -75,7 +84,7 @@
   function pagePerson(id) {
     var e = ent(id), b = personBlock(id) || {}, d = pDesc(b);
     var body = pHead(id, b, { h: 296, base: '--ground', hold: 62, bw: 250, bh: 224, pad: 4, top: 100, cw: 168, tags: 3 }) +
-      '<div class="pbody hub plbody"><div id="alltags"></div>' + (d ? '<p class="desc">' + esc(d) + '</p>' : '') + firstLine(e, id) + pTiles(id, b, false) + pFactsBlock(id) + (b.nameNote ? '<p class="meta" style="margin:0 4px">' + esc(b.nameNote) + '</p>' : '') + '</div>';
+      '<div class="pbody hub plbody"><div id="alltags"></div>' + pLead(e, b, d) + firstLine(e, id) + pTiles(id, b, false) + pFactsBlock(id) + pMentions(id, 6) + (b.nameNote ? '<p class="meta" style="margin:0 4px">' + esc(b.nameNote) + '</p>' : '') + '</div>';
     return shell(body);
   }
   /* Портрет из списка переезжает в шапку: копия бюста летит от кружка аватара на своё место (только transform). */
@@ -114,7 +123,7 @@
       var op = ui.lgOpen && ui.lgOpen.hero === id ? ui.lgOpen.cat : null;
       body += '<div class="lgrp">' + order.map(function (c) {
         var ls = L.vis.filter(function (l) { return l.cat === c; }), sp = ls.some(function (l) { return l.special; }), on = op === c;
-        return '<button class="lg' + (sp ? ' spc' : '') + '" data-act="lgopen" data-id="' + c + '" aria-expanded="' + on + '"><i class="dot" style="background:' + LCAT[c][1] + '"></i><b>' + esc(LCAT[c][0]) + (sp ? ' <em>особая</em>' : '') + '</b><span class="st">' + (on ? '' : ls.slice(0, 3).map(function (l) { return avatarOf(l.entityId, 's28'); }).join('')) + '</span><span class="n">' + ls.length + '</span>' + I(on ? 'down' : 'right', 16, on ? 'currentColor' : 'var(--accent)', 2.2) + '</button>' +
+        return '<button class="lg' + (sp ? ' lgsp' : '') + '" data-act="lgopen" data-id="' + c + '" aria-expanded="' + on + '"><i class="dot" style="background:' + LCAT[c][1] + '"></i><b>' + esc(LCAT[c][0]) + (sp ? ' <em>особая</em>' : '') + '</b><span class="st">' + (on ? '' : ls.slice(0, 3).map(function (l) { return avatarOf(l.entityId, 's28'); }).join('')) + '</span><span class="n">' + ls.length + '</span>' + I(on ? 'down' : 'right', 16, on ? 'currentColor' : 'var(--accent)', 2.2) + '</button>' +
           (on ? '<div class="lopen">' + ls.map(linkRow).join('') + '</div>' : '');
       }).join('') + '</div>';
     }
@@ -149,7 +158,7 @@
   }
   /* Вход в формат с главной: сначала сам формат (библиотека), настройки — шестерёнкой */
   function gearBtn(fid) { return '<button class="glass" data-act="page" data-id="format" data-p="' + fid + '" aria-label="Настройки формата">' + I('gear', 20, 'currentColor', 2) + '</button>'; }
-  function libTitle(t, sub) { return '<h1 class="ptitle" style="margin-top:110px">' + esc(t) + '</h1>' + (sub ? '<p class="meta" style="margin:4px 20px 0">' + sub + '</p>' : ''); }
+  function libTitle(t, sub) { return '<h1 class="ptitle" style="margin-top:110px">' + esc(t) + '</h1>' + (sub ? '<p class="meta" style="margin:4px 16px 0">' + sub + '</p>' : ''); }
   function pageLib(fid) {
     var st = H.status(fid), f = FMT[fid], body, o = { right: gearBtn(fid) };
     if (fid === 'bsa.dossier') return pageDossier();
@@ -208,6 +217,13 @@
     });
     return { all: all, out: out, locked: all.filter(function (i) { return !i.open; }).length };
   }
+  // Крупный портрет в карточке: фигура стоит на нижней кромке рамки (148 px), макушка и плечи не срезаются; без портрета — силуэт
+  function lbPortrait(k, b) {
+    var f = b.image && !noPort(k) && frameOf(b.image);
+    if (!f) return b.avatar ? '<img class="lba" loading="lazy" decoding="async" src="' + fl(b.avatar) + '" alt="">' : '<span class="lbs">' + SILH + '</span>';
+    var ih = Math.min(138 / (f[3] - f[1]), 158 / ((f[2] - f[0]) * f[7])), iw = ih * f[7];
+    return '<img loading="lazy" decoding="async" src="' + fl(b.image) + '" alt="" style="width:' + iw.toFixed(0) + 'px;height:' + ih.toFixed(0) + 'px;left:calc(50% - ' + (f[4] * iw).toFixed(0) + 'px);top:' + (148 - f[3] * ih).toFixed(0) + 'px">';
+  }
   function lbList(fid) {
     var map = fid === 'bsa.map', r = lbItems(fid), x = lbIdx(), n = r.all.length - r.locked;
     var note = '<p class="meta lbn">Открыто ' + n + ' из ' + r.all.length + (r.locked ? ' · остальное откроется по мере чтения' : '') + '</p>';
@@ -217,7 +233,8 @@
       var av = it.open ? avatarOf(k, 's56') : '<span class="av s56 lk">' + I('lock', 20, 'currentColor', 2) + '</span>';
       if (map) { var ev = x.ev[k] || 0, mn = x.mn[k] || 0, reg = (PL[k.slice(6)] || [0, ''])[1];
         return '<button class="lbr' + (it.open ? '' : ' lock') + '" ' + act + '>' + av + '<span class="t"><b>' + (it.open ? esc(e.name) : 'Место закрыто') + '</b><span>' + (it.open ? esc(e.short || '') : 'Откроется в Ин ' + it.fc) + '</span>' + (it.open ? '<span class="lm">' + esc(reg) + (ev ? ' · ' + ev + ' ' + plural(ev, 'событие', 'события', 'событий') : '') + ' · ' + mn + ' ' + plural(mn, 'упоминание', 'упоминания', 'упоминаний') + '</span>' : '') + '</span>' + I(it.open ? 'right' : 'lock', 16, 'var(--accent)', 2) + '</button>'; }
-      return '<button class="lbk' + (it.open ? '' : ' lock') + '" ' + act + '>' + av + '<b>' + (it.open ? esc(e.name) : 'Закрыто') + '</b><span class="ls">' + (it.open ? esc(lbSub(k, e)) : 'Откроется в Ин ' + it.fc) + '</span>' + (it.open && e.firstRef ? '<span class="lr">Первое упоминание<b>' + esc(ref(e.firstRef)) + '</b></span>' : '') + '</button>';
+      var pb = it.open ? personBlock(k) || {} : {}, col = pb.color || ['#3A4A51', '#22323A'];
+      return '<button class="lbk' + (it.open ? '' : ' lock') + '" ' + act + '><span class="lbp" style="--c0:' + col[0] + ';--c1:' + col[1] + (pb.ring ? ';--ring:' + pb.ring : '') + '">' + (it.open ? lbPortrait(k, pb) : '<span class="lbs">' + SILH + '</span><span class="lbl-k">' + I('lock', 16, 'currentColor', 2.2) + '</span>') + '</span><span class="lbx"><b>' + (it.open ? esc(e.name) : 'Ещё впереди') + '</b><span class="ls">' + (it.open ? esc(lbSub(k, e)) : 'Познакомитесь в Ин ' + it.fc) + '</span>' + (it.open && e.firstRef ? '<span class="lr">С ' + esc(ref(e.firstRef)) + '</span>' : '') + '</span></button>';
     }).join('') + '</div>';
   }
   function lbChips(fid) { var f = lib.f[fid] || 'all'; return LBF[fid].map(function (c) { return '<button data-act="libf" data-id="' + c[0] + '" aria-pressed="' + (c[0] === f) + '"' + (c[0] === f ? ' class="on"' : '') + '>' + c[1] + '</button>'; }).join(''); }

@@ -13,6 +13,7 @@
 .plahead{margin:4px 16px 16px;padding:14px 16px;border-radius:20px;border:1.5px dashed rgba(242,246,248,.16);display:flex;align-items:center;gap:12px}
 .plahead>b{font:900 24px var(--f);color:var(--muted)}.plahead span{display:flex;flex-direction:column;gap:2px}.plahead span b{font:700 15px var(--f)}.plahead span span{font:500 12px var(--f);color:var(--muted)}
 .phead.plpg{height:300px}.phead.plpg .col{top:100px}
+:is(.phead.plpg,.phead:has(.plpath)) .col{width:204px}:is(.phead.plpg,.phead:has(.plpath)) h2{hyphens:manual;overflow-wrap:break-word;text-wrap:balance;line-height:1.08}
 .plpath{width:max-content;max-width:calc(100vw - 40px);position:relative;z-index:2}
 
 /* ---------- Тело карточки и страницы места: разделы без коробок вокруг карточек ---------- */
@@ -34,6 +35,13 @@
 .plrow{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;align-items:baseline;padding:12px 4px;border-bottom:1px solid var(--line);text-align:left;color:var(--ink)}
 .plrow b{font:500 12px/1.5 var(--mono);color:var(--meta)}
 .plrow span{font:400 14px/1.5 var(--f);color:var(--text);text-wrap:pretty}
+.pltl{margin:0;padding:0 4px;list-style:none;display:flex;flex-direction:column}
+.pltl li{position:relative;display:flex;flex-direction:column;gap:4px;padding:0 0 16px 22px}
+.pltl li:last-child{padding-bottom:4px}
+.pltl li::before{content:"";position:absolute;left:0;top:4px;width:9px;height:9px;border-radius:999px;border:2px solid var(--m-place)}
+.pltl li:not(:last-child)::after{content:"";position:absolute;left:5.75px;top:20px;bottom:2px;width:1.5px;background:var(--line-2,rgba(220,228,231,.18))}
+.pltl b{font:700 13px/1.35 var(--f);color:var(--ink)}
+.pltl span{font:400 14px/1.55 var(--f);color:var(--text);text-wrap:pretty;overflow-wrap:break-word}
 .plgos{margin:0;padding:0 4px;font:400 14px/1.55 var(--f);color:var(--text);text-wrap:pretty}
 .plbody .plleg{margin:-4px 4px 0;font:500 12px var(--f);color:var(--muted)}
 .plins .tags{padding:0}
@@ -60,8 +68,16 @@
 .maphost{position:absolute;overflow:hidden;background:#0D171B;visibility:hidden}
 .maphost.on{visibility:visible}
 .maphost>iframe,.maphost>.mapground{position:absolute;inset:0;width:100%;height:100%;border:0}
-.maphost>.mapground{object-fit:cover;pointer-events:none;transition:opacity .42s var(--ease)}
-.maphost.ready>.mapground{opacity:0}
+.maphost>.mapground{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0 24px 12%;background:#0D171B;color:#F2F6F8;text-align:center;pointer-events:none;transition:opacity .26s var(--ease),visibility 0s .26s}
+.mapground img{width:100%;max-width:480px;aspect-ratio:5/4;object-fit:contain;-webkit-mask-image:radial-gradient(closest-side,#000 68%,transparent);mask-image:radial-gradient(closest-side,#000 68%,transparent)}
+.mapground img[hidden]{display:none}
+.mapground b{font:900 24px/1.15 var(--f);text-wrap:balance}
+.mapground span{font:500 13px var(--f);color:rgba(242,246,248,.68)}
+.mapground>i{position:relative;width:120px;height:3px;margin-top:8px;border-radius:2px;background:rgba(242,246,248,.14);overflow:hidden}
+.mapground>i::after{content:"";position:absolute;inset:0;width:40%;border-radius:2px;background:var(--lime);animation:mapwait 1.1s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes mapwait{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+.maphost.ready>.mapground{opacity:0;visibility:hidden}
+@media (prefers-reduced-motion:reduce){.mapground>i{display:none}}
 @media (min-width:900px){.maphost{border-radius:38px}}
 .app.mapunder{background:transparent;pointer-events:none}
 .app.mapunder>*:not(.screen):not(.layer):not(.mapcurtain){pointer-events:auto}
