@@ -1585,7 +1585,7 @@
       function plain() { put(im); im.onload = function () { frame(im); }; im.src = src; if (done) done(); }
       if (!im.animate || !pre.naturalWidth) return plain();
       var still = reduced(), d = dir < 0 ? -1 : 1, ms = still ? 200 : 440;
-      pre.className = im.className + ' flowin'; pre.style.cssText = im.style.cssText; pre.alt = ''; pre.setAttribute('aria-hidden', 'true'); put(pre);
+      pre.className = im.className + ' flowin'; pre.style.cssText = im.style.cssText; pre.alt = ''; pre.setAttribute('aria-hidden', 'true'); Object.keys(im.dataset).forEach(function (k) { pre.dataset[k] = im.dataset[k]; }); put(pre);  // data-t и прочее — чтобы кадр новой картинки совпал с итоговым
       im.after(pre); frame(pre);
       var a = pre.animate(still ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, translate: d * 7 + '% 0', scale: '1.06' }, { opacity: 1, translate: '0% 0', scale: '1' }], { duration: ms, easing: still ? 'linear' : EASE_IN, fill: 'forwards' });
       var out = still ? null : im.animate([{ translate: '0% 0' }, { translate: -d * 3 + '% 0' }], { duration: ms, easing: EASE_IN, fill: 'forwards' });
