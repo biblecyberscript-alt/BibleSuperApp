@@ -255,7 +255,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); font: 500 14px/1.45 v
 .bm[data-band="over"] .lb-place span { font-weight: 700; font-size: 13px; padding: 2px 7px 3px; }
 .bm[data-band="over"] .lb-place.k-capital span { font-weight: 900; font-size: 15px; }
 .bm .lb-place.ch span, .bm .lb-place.ch.sel span { background: rgba(11, 19, 23, .9); color: #d6ff6a; font-weight: 900; box-shadow: inset 0 0 0 1.5px rgba(197, 244, 91, .85), 0 3px 12px rgba(0, 0, 0, .45); }
-.bm[data-pal="parchment"] .lb-place.ch span { background: #fffaee; color: #35500a; box-shadow: inset 0 0 0 1.5px #5f7d0a, 0 2px 8px rgba(80, 56, 30, .25); }
+.bm[data-pal="parchment"] .lb-place.ch span { background: #eef8c8; color: #2c4205; box-shadow: inset 0 0 0 2px #5f7d0a, 0 2px 8px rgba(80, 56, 30, .3); }
 .bm[data-band="over"] .lb-region.minor { font-size: 11px; letter-spacing: .22em; opacity: .62; }
 .bm .lb-region.ch, .bm .lb-area.ch, .bm[data-band] .lb-region.ch { color: #d6ff6a; text-shadow: 0 1px 2px rgba(6, 12, 14, .95), 0 0 12px rgba(6, 12, 14, .9); }
 .bm[data-pal="parchment"][data-band] .lb-region.ch, .bm[data-pal="parchment"] .lb-area.ch { color: #3f5c00; text-shadow: 0 0 4px #fff, 0 0 10px #fff; }
@@ -1617,9 +1617,9 @@ function updateLabels(k) {   // k — доля сближения за кадр:
   const order = [...selSet, ...ranked(rest.filter(l => !bk(l))), ...rest.filter(bk)]; let moving = false;
   for (const L of order) {
     const isP = L.type === 'place', it = L.it, shown = grow > 0.85, isSel = selSet.has(L), back = !isP && pickBand && !isSel;
-    const key = isP && (L.ch && !pickBand || (over ? OVKEY.has(it.key) : world && !flatPlaces && WKEYS.has(it.key)));   // back: вблизи подписи областей — бледный фон, не вытесняют имена мест
+    const key = isP && (L.ch && !pickBand && !(world && it.key !== 'jerusalem') || (over ? OVKEY.has(it.key) : world && !flatPlaces && WKEYS.has(it.key)));   // back: вблизи подписи областей — бледный фон, не вытесняют имена мест
     // точка: вдали только у ключевых городов, на средней высоте у всех, вблизи её сменяют постройки; имя: в полосе мест у всех
-    let dotOn = isP && (Lf < ICON_L + 0.05 || flatPlaces) && (isSel || key || (shown && !world && !over && (!far || it.far)));
+    let dotOn = isP && (Lf < ICON_L + 0.05 || flatPlaces) && (isSel || key || world && L.ch || (shown && !world && !over && (!far || it.far)));
     const named = !isP || isSel || nameBand || key;
     let on = (isSel && L.minL < 9) || (shown && named && (key || Lf >= L.minL) && Lf <= L.maxL), tx = '', sx = 0, sy = 0, cw = 1;
     if (on || dotOn) {
@@ -1629,11 +1629,12 @@ function updateLabels(k) {   // k — доля сближения за кадр:
       if (cw <= 0 || sx < -60 || sx > W + 60 || sy < -40 || sy > Hh + 40) on = dotOn = false;
     }
     if ((on || dotOn) && isP && markRects.some(r => sx > r[0] && sx < r[2] && sy > r[1] && sy < r[3])) on = dotOn = false;   // место под меткой показа: имя уже на метке — своя подпись и точка не дублируют
+    if (dotOn && L.ch) placed.push([sx - 6, sy - 6, sx + 6, sy + 6, sx, sy]);   // точка места главы не должна лежать на чужой подписи
     if (on) {
       let tgt = null;
       if (!isP) {
         // имя области не режется краем экрана: пока её центр в кадре, подпись сдвигается внутрь
-        const ox = sx > 0 && sx < W && L.w < W - 12 ? clamp(-L.w / 2, 6 - sx, W - 6 - L.w - sx) : -L.w / 2;
+        const pad = over ? 30 : 0, ox = sx > -pad && sx < W + pad && L.w < W - 12 ? clamp(-L.w / 2, 6 - sx, W - 6 - L.w - sx) : -L.w / 2;
         for (const m of L.type === 'area' && !(over && L.water) ? [0] : [L.m || 0, 0, -1, 1, -2, 2]) { const oy = -L.h / 2 + m * (L.h + 3), q = [sx + ox - 3, sy + oy - 1, sx + ox + L.w + 3, sy + oy + L.h + 1]; if (isSel || !hit(q)) { tgt = [ox, oy]; L.m = m; placed.push([...q, sx, sy]); break; } if (back) break; }
       } else {   // имя ставится справа; если мешает сосед — с той стороны, что дальше от соседа; зазор между подложками не меньше 4 px
         const r = lerp(L.dw / 2 + 4, Math.max(pxK / cw, 9) * 0.62 + 4, bld), C = [[r, -L.h / 2, 1, 0], [-r - L.w, -L.h / 2, -1, 0], [-L.w / 2, -r - L.h, 0, -1], [-L.w / 2, r * 0.8, 0, 1]];
@@ -2885,12 +2886,14 @@ function setChapter(n, places) {
   tip.textContent = ''; tip.append(el('b', '', 'В главе ' + n));
   const row = el('span', 'bm-chrow');
   for (const c of chList) { const b = el('button', '', c.name); b.type = 'button'; b.addEventListener('click', () => goPlace(c)); row.append(b); }
-  tip.append(row); tip.hidden = !!sel.key; measureUi();
+  tip.append(row); tip.hidden = !!sel.key; measureUi(); measureLabels();
 }
 function goPlace(c) {   // чип главы: выбрать объект и подлететь
   const r = c.r;
   if (r.type === 'pt') { select(null); setPaths({ lines: [], marks: [{ x: r.x, z: r.z, i: r.i, kind: 'here', text: c.name }] }); fly({ x: r.x, z: r.z, dist: distOf(PLACE_L) }, 1000); return; }
   setPaths(null); select(r.type, r.key, null, r.type === 'place');
+  const l = r.type === 'place' && byKey['place:' + r.key];
+  if (l) { const dist = distOf(2.45); fly({ x: l.x, z: l.z + dist * 0.07, dist }, 900); }   // пролёт по времени: на слабом устройстве камера не «ползёт»; место встаёт выше карточки
 }
 function overture(o) {
   select(null); clearRoutes(); setSheet(false); setChapter(o.ch, o.places);

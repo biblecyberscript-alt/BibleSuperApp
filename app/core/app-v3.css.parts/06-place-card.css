@@ -86,5 +86,5 @@
 .app.mapunder>.screen .ptop>*,.app.mapunder>.layer>*{pointer-events:auto}
 .mapcurtain{position:absolute;left:0;right:0;background:var(--ground);pointer-events:none}
 .mapscr .mapch{width:auto;gap:8px;padding:0 16px;font:700 13px var(--f);border-radius:999px;display:inline-flex;align-items:center;margin-left:auto}
-.mapscr .mapch[aria-pressed=true]{background:var(--lime);color:#10181B;border-color:transparent}
+.mapscr .mapch[aria-pressed=true]{background:rgba(16,24,27,.92);color:var(--lime);border:1.5px solid var(--lime)}   /* лаймовая заливка на карте одна — у выбранного масштаба */
 .app[data-theme=light] .mapscr .ptop .glass:not([aria-pressed=true]){background:var(--surface);color:var(--ink);border-color:var(--hair)}
