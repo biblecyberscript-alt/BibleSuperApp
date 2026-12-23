@@ -3547,11 +3547,10 @@
   // Окно не выше, чем нужно, чтобы над ним остался весь стих; на низком экране учёный меньше
   function gFit(w, row) {
     var sc = document.getElementById('rscroll'), d = w.querySelector('.gcl'); if (!sc || !row) return;
-    d.style.maxHeight = ''; w.classList.remove('sm');
-    var free = sc.clientHeight - 104 - row.offsetHeight - 16;
-    if (d.offsetHeight + w.querySelector('.gpkw').offsetHeight - 20 > free) w.classList.add('sm');
-    var m = free - w.querySelector('.gpkw').offsetHeight + 20;
-    if (d.offsetHeight > m) d.style.maxHeight = Math.max(230, m) + 'px';
+    var H0 = sc.clientHeight, small = H0 < 700;
+    w.classList.toggle('sm', small);
+    var free = H0 - 104 - row.offsetHeight - 16 - (small ? 64 : 112);
+    d.style.maxHeight = free < H0 * 0.56 ? Math.max(230, free) + 'px' : '';
     showVerseAbove(row, w.offsetTop - sc.offsetTop);
   }
   function gOpenCloud(kind, id, vid, keepScroll) {
@@ -3659,6 +3658,7 @@
     var sc = document.getElementById('rscroll'); if (!sc || !G() || ui.chTab !== 'text') return;
     var n = ui.ch, chip = document.getElementById('gchip'), ctx = gCtx(n), y0 = sc.scrollTop;
     gFindWatch(sc);
+    setTimeout(function () { if (sc.isConnected) gBook(n); }, 900);  // находки главы — заранее, чтобы окно открывалось сразу
     var inl = gInline(n), st = inl.filter(function (x) { return (x.block || {}).type === 'guideStep' && !x.block.offPlan; })[0], sm = inl.filter(function (x) { return (x.block || {}).type === 'guideSummary'; })[0];
     var hint = st && st.block.hint, hintOk = hint && H.on(hint.formatId);
     function reached(vid) { var r = sc.querySelector('.v[data-vid="' + vid + '"]'); if (!r) return false; return r.getBoundingClientRect().bottom < sc.getBoundingClientRect().top + sc.clientHeight * .5; }
