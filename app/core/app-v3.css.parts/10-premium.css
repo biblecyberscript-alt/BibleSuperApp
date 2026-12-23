@@ -119,6 +119,8 @@
 /* светлая тема: контраст функциональных элементов */
 .app[data-theme=light] .nav button.on svg{stroke:var(--okg)}
 .app[data-theme=light] .ptop:not(.solid) .glass{background:rgba(var(--ground-rgb),.55);color:#FFFFFF;border-color:rgba(255,255,255,.2)}
+/* страница без картинки под кнопкой «назад»: в светлой теме белая стрелка была не видна */
+.app[data-theme=light] .screen:has(.ptitle) .ptop:not(.solid) .glass{background:var(--surface);color:var(--ink);border-color:var(--hair)}
 .app[data-theme=light] .wlist svg[stroke="var(--lime)"],.app[data-theme=light] .wit .shield svg{stroke:var(--okg)}
 /* страница сборки: иллюстрация из каталога */
 .pkhead{position:relative;overflow:hidden;background:var(--pbg,#23383F);color:#F2F6F8;padding:120px 20px 24px}

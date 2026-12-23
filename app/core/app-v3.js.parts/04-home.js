@@ -213,9 +213,10 @@
       var sc = document.getElementById('rscroll'); if (!sc || ui.styleHint || !app.querySelector('.cover.rc .sbtn3')) return true;
       if (sc.scrollTop > 120 || sheetOn || app.querySelector('#layer .sheet,.gmo,.qwin,.viewer')) return false;  // не время (текст, лист, оверлей) — отложить
       ui.styleHint = true; saveUi();
-      var d = document.createElement('div'); d.className = 'shint'; d.setAttribute('role', 'status'); d.setAttribute('aria-live', 'polite'); d.textContent = 'Свайп по картинке — другой стиль';
-      var cov = app.querySelector('.cover.rc .poster'); if (!cov) return true; cov.appendChild(d);
-      setTimeout(function () { d.style.opacity = 0; setTimeout(function () { d.remove(); }, 320); }, 3000);
+      // подсказка живёт внутри самой кнопки стиля: ни картинку, ни плакат главы ничто не накрывает
+      var d = document.createElement('span'); d.className = 'shint'; d.setAttribute('role', 'status'); d.setAttribute('aria-live', 'polite'); d.innerHTML = '<span aria-hidden="true">← свайп →</span><span class="sr-only">Свайп по картинке — другой стиль</span>';
+      var mid = app.querySelector('.cover.rc .sbtn3 .mid'); if (!mid) return true; mid.appendChild(d);
+      setTimeout(function () { d.classList.add('out'); setTimeout(function () { d.remove(); }, 320); }, 2800);
       return true;
     });
   }

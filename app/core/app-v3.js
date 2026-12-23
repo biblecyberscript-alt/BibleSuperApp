@@ -1209,7 +1209,7 @@
       }
       return '<button class="bl-b" data-act="blb" data-id="Ин" aria-expanded="' + on + '"><span class="ab">Ин</span><span class="t"><b>' + nm + '</b><span>' + LAST + ' глава · прочитано ' + H.readCount() + '</span></span>' + I(on ? 'up' : 'down', 16, 'currentColor', 2.2) + '</button>' + (on ? '<div class="chgrid bl-g">' + cells + '</div>' : '');
     }
-    var body = '<h1 class="ptitle" style="margin-top:110px">Библия</h1><p class="meta" style="margin:4px 20px 14px">Синодальный перевод · сейчас доступно Евангелие от Иоанна</p><button class="wsearch" data-act="search" style="margin:0 20px 10px;width:calc(100% - 40px)">' + I('search', 17, 'currentColor', 2) + 'Найти главу, событие, стих</button>';
+    var body = '<h1 class="ptitle" style="margin-top:110px">Библия</h1><p class="meta" style="margin:4px 16px 14px">Синодальный перевод · сейчас доступно Евангелие от Иоанна</p><button class="wsearch" data-act="search" style="margin:0 16px 12px;width:calc(100% - 32px)">' + I('search', 17, 'currentColor', 2) + 'Найти главу, событие, стих</button>';
     ['ot', 'nt'].forEach(function (k) {
       var on = ui.libT === k, l = BIB[k][1].split('|');
       body += '<section class="bl-t"><button class="bl-h" data-act="blt" data-id="' + k + '" aria-expanded="' + on + '"><b>' + BIB[k][0] + '</b><span class="n">' + l.length + ' ' + plural(l.length, 'книга', 'книги', 'книг') + '</span>' + I(on ? 'up' : 'down', 16, 'currentColor', 2.2) + '</button>' + (on ? '<div class="bl-l">' + l.map(book).join('') + '</div>' : '') + '</section>';
@@ -1727,9 +1727,10 @@
       var sc = document.getElementById('rscroll'); if (!sc || ui.styleHint || !app.querySelector('.cover.rc .sbtn3')) return true;
       if (sc.scrollTop > 120 || sheetOn || app.querySelector('#layer .sheet,.gmo,.qwin,.viewer')) return false;  // не время (текст, лист, оверлей) — отложить
       ui.styleHint = true; saveUi();
-      var d = document.createElement('div'); d.className = 'shint'; d.setAttribute('role', 'status'); d.setAttribute('aria-live', 'polite'); d.textContent = 'Свайп по картинке — другой стиль';
-      var cov = app.querySelector('.cover.rc .poster'); if (!cov) return true; cov.appendChild(d);
-      setTimeout(function () { d.style.opacity = 0; setTimeout(function () { d.remove(); }, 320); }, 3000);
+      // подсказка живёт внутри самой кнопки стиля: ни картинку, ни плакат главы ничто не накрывает
+      var d = document.createElement('span'); d.className = 'shint'; d.setAttribute('role', 'status'); d.setAttribute('aria-live', 'polite'); d.innerHTML = '<span aria-hidden="true">← свайп →</span><span class="sr-only">Свайп по картинке — другой стиль</span>';
+      var mid = app.querySelector('.cover.rc .sbtn3 .mid'); if (!mid) return true; mid.appendChild(d);
+      setTimeout(function () { d.classList.add('out'); setTimeout(function () { d.remove(); }, 320); }, 2800);
       return true;
     });
   }
