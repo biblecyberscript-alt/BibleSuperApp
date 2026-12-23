@@ -3321,6 +3321,8 @@
     root.className = p.cls;
     function part(sel, key) { var el = root.querySelector(sel); if (el && (p[key] !== was[key] || (key === 'main' && fresh))) { el.innerHTML = p[key]; return true; } return false; }
     part('.sp-top', 'top');
+    var coin = SP.anim && SP.anim.purse, purse = coin && root.querySelector('.sp-top .purse');
+    if (purse) { var dl = document.createElement('i'); dl.className = 'dlt' + (coin > 0 ? '' : ' neg'); dl.textContent = (coin > 0 ? '+' : '−') + Math.abs(coin); dl.setAttribute('aria-hidden', 'true'); purse.appendChild(dl); setTimeout(function () { dl.remove(); }, 1900); }
     var sc = root.querySelector('.sp-sc'), bs = sc.querySelectorAll('.sc');
     if (p.sc && bs.length === g.hud.scales.length) g.hud.scales.forEach(function (x, i) {
       var v = Math.max(0, Math.min(100, x.value)), b = bs[i], fc = b.querySelector('.fc'), d = SP.anim && SP.anim.scales.filter(function (y) { return y.id === x.id; })[0], dd = d ? d.d : 0;
@@ -3554,7 +3556,10 @@
       var side = dx < 0 ? 'left' : dx > 0 ? 'right' : null, p = Math.max(0, Math.min(1, (Math.abs(dx) - 10) / (w * .22)));
       if (side) { if (bt.textContent !== lb[side === 'left' ? 0 : 1]) bt.textContent = lb[side === 'left' ? 0 : 1]; band.className = 'band ' + side + (p >= 1 ? ' full' : ''); }
       band.style.opacity = side ? p : 0;
-      preview(p > .05 ? side : null, p);
+      // подпись выбранной стороны горит, вторая гаснет: тень карты не должна путать направление
+      var chosen = p > .05 ? side : null;
+      root.querySelectorAll('.sp-hint .ch').forEach(function (c) { c.classList.toggle('on', c.dataset.side === chosen); c.classList.toggle('off', !!chosen && c.dataset.side !== chosen); });
+      preview(chosen, p);
     }
     card.spShow = show;
     function settle() {
