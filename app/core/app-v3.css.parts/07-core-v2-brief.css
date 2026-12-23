@@ -414,7 +414,7 @@ mark.ask.g{background:rgba(184,224,38,.16)}
 /* ux8: спокойный экран чтения */
 .gcx{position:absolute;top:2px;right:2px;width:44px;height:44px;border-radius:999px;font:400 28px/44px var(--f);color:var(--g-cloud-ink);text-align:center;padding:0;z-index:2}
 .gcl .gq,.gcl .gft{padding-right:40px}
-.gchip.cov{opacity:0;pointer-events:none}
+.gchip.cov,.gchip.fin{opacity:0;pointer-events:none}
 .gbub.wait{display:none}
 @media (prefers-reduced-motion:reduce){.gbub,.gchip{transition:none}}
 .toast.shint{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 96px)}

@@ -180,8 +180,12 @@
   }
   // у конца главы плашка не закрывает «дверь» и «Читать главу N»
   function pqEnd() {
-    var sc = document.getElementById('rscroll'), end = document.getElementById('end'), q = app.querySelector('.gpq');
-    if (q && sc && end) q.classList.toggle('off', sc.scrollTop + sc.clientHeight > end.offsetTop - 80);
+    var sc = document.getElementById('rscroll'), end = document.getElementById('end'), q = app.querySelector('.gpq'), c = document.getElementById('gchip');
+    if (!sc || (!q && !c)) return;
+    var f = sc.querySelector('.gfn'), seen = false;  // плашки не закрывают «Находки главы»
+    if (f) { var fr = f.getBoundingClientRect(), sr = sc.getBoundingClientRect(); seen = fr.top < sr.bottom - 150 && fr.bottom > sr.bottom - 150; }
+    if (c) c.classList.toggle('fin', seen);
+    if (q && end) q.classList.toggle('off', seen || sc.scrollTop + sc.clientHeight > end.offsetTop - 80);
   }
   // Читалка: следит за прокруткой — зацепка уходит, прогресс шага, подсказка у своего стиха, итог у последнего стиха
   function gWireReader() {
@@ -202,13 +206,12 @@
       b.classList.remove('wait'); y0 = sc.scrollTop; setTimeout(bubClose, 9000); return true;
     });
     function chipCover() { var c = document.getElementById('gchip'); if (c) c.classList.toggle('cov', sc.scrollTop < 120); }
-    chipCover();
+    chipCover(); pqEnd();
     sc.addEventListener('scroll', function () {
-      chipCover(); if (hintQ.length) hintPump();
+      chipCover(); pqEnd(); if (hintQ.length) hintPump();
       var bub = document.getElementById('gbub'); if (bub && !bub.classList.contains('wait') && Math.abs(sc.scrollTop - y0) > 160) bubClose();
       if (st && sm) { var a = sc.querySelector('.v[data-vid="' + st.before + '"]'), z = sc.querySelector('.v[data-vid="' + sm.after + '"]'), pr = document.getElementById('gprog'); if (a && z && pr) { var p = (sc.scrollTop + sc.clientHeight * .6 - a.offsetTop) / Math.max(1, z.offsetTop - a.offsetTop); pr.style.width = Math.max(0, Math.min(1, p)) * 100 + '%'; } }
       if (hintOk && !gHintDone[hint.formatId] && !hintBusy() && !document.getElementById('gbub') && st.block.n > 1 && vis(hint.verseId, .6)) { gHintDone[hint.formatId] = 1; gHint(hint); }
-      pqEnd();
       if (ctx.mode === 'step' && sm && Date.now() > (ui.gJump || 0) && reached(sm.after)) gStepEnd(n);
       if (gPill && Math.abs(sc.scrollTop - (gPill.y || (gPill.y = sc.scrollTop))) > 1400) { gPillOff(); gPill = null; }
     }, { passive: true });
