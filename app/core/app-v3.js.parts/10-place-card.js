@@ -66,6 +66,82 @@
     var name = ent(id).name;
     return Object.keys(ENT.entities).filter(function (k) { if (k === id || k.indexOf('place:') !== 0) return false; var b = placeBlock(k); return b && b.region === name && b.sub !== name; });
   }
+  /* ---------- Цветной ландшафт в шапках и кружках мест: та же земля и те же краски, что на карте (map/land-v1.js) ---------- */
+  var LAND = window.BSA_LAND || null, LAND_TH = {}, LAND_GEO = {}, landImg = false;
+  // картинка рельефа — одна на всю страницу: из каждого SVG убираем её копию и ссылаемся на общую
+  function landShared(s) {
+    var m = /<image id="(land\d+i)" href="(data:[^"]+)" width="([\d.]+)" height="([\d.]+)"\/>/.exec(s);
+    if (!m) return s;
+    if (!landImg) {
+      landImg = true; var box = document.createElement('div');
+      box.innerHTML = '<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true"><defs><image id="bsa-land" href="' + m[2] + '" width="' + m[3] + '" height="' + m[4] + '"/></defs></svg>';
+      document.body.appendChild(box.firstChild);
+      var im = new Image(); im.src = m[2]; if (im.decode) im.decode().catch(function () {});
+    }
+    return s.replace(m[0], '').split('href="#' + m[1] + '"').join('href="#bsa-land"');
+  }
+  // где это на карте (км): точка или границы контура — берём из самого SVG
+  function landGeo(spec) {
+    if (spec in LAND_GEO) return LAND_GEO[spec];
+    var s = LAND.svg(spec, { w: 100, h: 100 }), r = null, m = /<circle cx="([-\d.]+)" cy="([-\d.]+)" r="[\d.]+" fill="rgba\(197,244,91,\.12\)"/.exec(s);
+    if (m) r = { b: [+m[1], +m[1], +m[2], +m[2]], pt: true };
+    else if ((m = /<path d="([^"]+)" fill="rgba\(197,244,91,\.2\)"/.exec(s) || /<path d="([^"]+)" fill="none" stroke="rgba\(197,244,91,\.3\)" stroke-width="8"/.exec(s))) {
+      var n = m[1].match(/-?\d+(\.\d+)?/g).map(Number), b = [1e9, -1e9, 1e9, -1e9];
+      for (var i = 0; i + 1 < n.length; i += 2) { b[0] = Math.min(b[0], n[i]); b[1] = Math.max(b[1], n[i]); b[2] = Math.min(b[2], n[i + 1]); b[3] = Math.max(b[3], n[i + 1]); }
+      r = { b: b };
+    } else if ((m = /<circle cx="([-\d.]+)" cy="([-\d.]+)" r="([\d.]+)" fill="rgba\(197,244,91,\.13\)"/.exec(s))) r = { b: [+m[1] - +m[3], +m[1] + +m[3], +m[2] - +m[3], +m[2] + +m[3]] };
+    return (LAND_GEO[spec] = r);
+  }
+  // свой кадр: окно карты и затемнения поверх него
+  function landFrame(s, x0, z0, vw, vh) {
+    var v = [x0, z0, vw, vh].map(function (n) { return n.toFixed(2); });
+    return s.replace(/viewBox="[^"]*"/, 'viewBox="' + v.join(' ') + '"').replace(/<rect x="[^"]*" y="[^"]*" width="[^"]*" height="[^"]*"/g, '<rect x="' + v[0] + '" y="' + v[1] + '" width="' + v[2] + '" height="' + v[3] + '"');
+  }
+  function landDot(p, k, r, fill) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (r * k).toFixed(2) + '" fill="' + fill + '" stroke="#0e191d" stroke-width="' + (2.5 * k).toFixed(2) + '"/>'; }
+  // шапка: адрес превью карты (?place=… или ?route=a,b,c) → SVG-ландшафт; '' — нарисовать нечем
+  function landHead(live, hh) {
+    var m = /[?&](place|route)=([^&]*)/.exec(live || ''); if (!LAND || !m) return '';
+    var list = m[2].split(',').map(decodeURIComponent).filter(function (x) { return LAND.has(x); }); if (!list.length) return '';
+    var o = { w: Math.min(app.clientWidth || 390, 640), h: hh, light: ui.theme === 'light' };
+    if (m[1] === 'place' || list.length < 2) return landShared(LAND.svg(list[0], o));
+    // маршрут: та же земля, путь пунктиром от начала (светлая точка) к цели (лаймовая)
+    var pts = list.map(function (s) { var g = landGeo(s); return g && [+((g.b[0] + g.b[1]) / 2).toFixed(1), +((g.b[2] + g.b[3]) / 2).toFixed(1)]; }).filter(Boolean);
+    if (pts.length < 2) return landShared(LAND.svg(list[0], o));
+    var xs = pts.map(function (p) { return p[0]; }), ys = pts.map(function (p) { return p[1]; }), x1 = Math.min.apply(null, xs), x2 = Math.max.apply(null, xs), y1 = Math.min.apply(null, ys), y2 = Math.max.apply(null, ys), asp = o.w / o.h;
+    var vw = Math.min(720, Math.max((x2 - x1) / 0.36, (y2 - y1) / 0.62 * asp, 56)), vh = vw / asp;
+    var x0 = Math.max(-385, Math.min(345 - vw, (x1 + x2) / 2 - vw * 0.71)), z0 = Math.max(-355, Math.min(375 - vh, (y1 + y2) / 2 - vh * 0.5)), k = vw / o.w;
+    var d = 'M' + pts[0].join(' '); for (var i = 1; i < pts.length; i++) { var a = pts[i - 1], b = pts[i]; d += 'Q' + ((a[0] + b[0]) / 2 + (b[1] - a[1]) * 0.14).toFixed(1) + ' ' + ((a[1] + b[1]) / 2 - (b[0] - a[0]) * 0.14).toFixed(1) + ' ' + b.join(' '); }
+    var way = function (col, w, dash) { return '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>'; };
+    var s = landFrame(landShared(LAND.svg('area:mediterranean', o)), x0, z0, vw, vh), over = way('rgba(9,18,22,.7)', 6) + way('#C5F45B', 2.6, '7 6') +
+      pts.map(function (p, i) { return i === 0 ? landDot(p, k, 6, '#F6F4E6') : i === pts.length - 1 ? '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (13 * k).toFixed(2) + '" fill="rgba(197,244,91,.22)"/>' + landDot(p, k, 7, '#C5F45B') : landDot(p, k, 3.5, '#F6F4E6'); }).join('');
+    var at = s.lastIndexOf('</svg>'); return s.slice(0, at) + over + s.slice(at);
+  }
+  // кружок места в списках: тот же кусок земли, место по центру
+  function landThumb(spec) {
+    if (!LAND || !spec || !LAND.has(spec)) return '';
+    var light = ui.theme === 'light', key = spec + (light ? '|l' : ''); if (key in LAND_TH) return LAND_TH[key];
+    var g = landGeo(spec), s = landShared(LAND.svg(spec, { w: 56, h: 56, light: light }))
+      .replace(/<defs>[\s\S]*?<\/defs>/, '').replace(/<rect [^>]*fill="url\(#[^"]+\)"\/>/g, '').replace(/<path d="[^"]*" fill="none" stroke="rgba\(246,244,230,\.22\)"[^>]*\/>/g, '').replace(/<circle [^>]*\/>/g, '');
+    if (g) {
+      var b = g.b, c = [(b[0] + b[1]) / 2, (b[2] + b[3]) / 2], v = g.pt ? 54 : Math.min(560, Math.max(36, Math.max(b[1] - b[0], b[3] - b[2]) * 1.3));
+      s = landFrame(s, c[0] - v / 2, c[1] - v / 2, v, v);
+      if (g.pt) { var at = s.lastIndexOf('</svg>'); s = s.slice(0, at) + landDot(c, v / 56, 5.5, '#C5F45B') + s.slice(at); }
+    }
+    return (LAND_TH[key] = s);
+  }
+  // место с ландшафтом: вместо плоских картинок assets/map/*.webp — spec для land-v1.js
+  var placeBlockBase = placeBlock, avatarBase = avatarOf;
+  placeBlock = function (id) {
+    var b = placeBlockBase(id), m = b && LAND && /[?&]place=([^&]*)/.exec(b.embed || ''), sp = m ? decodeURIComponent(m[1]) : '';
+    return sp && LAND.has(sp) ? Object.assign({}, b, { land: sp, flat: '', image: null }) : b;
+  };
+  avatarOf = function (id, cls) {
+    if (LAND && ent(id).type === 'place') { var b = placeBlock(id), s = b && b.land ? landThumb(b.land) : ''; if (s) return '<span class="av land ' + (cls || '') + '">' + s + '</span>'; }
+    return avatarBase(id, cls);
+  };
+  // картинка рельефа готовится заранее, в простое — тогда первая шапка появляется сразу вместе с карточкой
+  if (LAND) setTimeout(function () { (window.requestIdleCallback || setTimeout)(function () { landShared(LAND.svg('area:mediterranean', { w: 8, h: 8 })); }); }, 500);
+
   // Факты о месте: категории (когда появятся данные) или факты Путеводителя как «из Писания»
   function plFacts(id) {
     if (isM(id)) return mFacts(String(id).slice(4));
@@ -77,7 +153,7 @@
     return items.length ? items : null;
   }
   function plHead(id, b, base, chip) {
-    var e = isM(id) ? { name: pName(id), short: '' } : ent(id), h = flatHead(b.flatSvg || b.flat, b.color, chip || '', e.name, b.tagSet ? b.tagSet.type + (b.tagSet.role && b.tagSet.role.length ? ' · ' + b.tagSet.role.join(', ').toLowerCase() : '') : (b.subtitle || e.short || 'Место'), b.flatEmbed, b.backdrop, { 'предположительно': 'Место установлено предположительно', 'по преданию': 'Место известно по преданию' }[b.certainty] || '');
+    var e = isM(id) ? { name: pName(id), short: '' } : ent(id), h = flatHead(b.flatSvg || b.flat, b.color, chip || '', e.name, b.tagSet ? b.tagSet.type + (b.tagSet.role && b.tagSet.role.length ? ' · ' + b.tagSet.role.join(', ').toLowerCase() : '') : (b.subtitle || e.short || 'Место'), b.flatEmbed, b.backdrop, { 'предположительно': 'Место установлено предположительно', 'по преданию': 'Место известно по преданию' }[b.certainty] || '', base === '--ground' ? 300 : 240);
     if (base === '--ground') h = h.replace('var(--sheet) 100%', 'var(--ground) 100%').replace('<div class="phead"', '<div class="phead plpg"');
     var path = plPath(id, b); if (path) h = h.replace('<div style="display:flex;flex-direction:column;gap:4px"><h2', path + '<div style="display:flex;flex-direction:column;gap:4px"><h2');
     return h;
@@ -110,16 +186,16 @@
   function plPlain(id, b, chip) { var path = plPath(id, b); return '<div class="pad plplain">' + (chip ? '<span class="chip">' + chip + '</span>' : '') + path + '<h2 style="font-size:' + nameSize(pName(id)) + 'px">' + esc(pName(id)) + '</h2><span class="role">' + esc(b.tagSet ? b.tagSet.type : b.subtitle || 'Место') + '</span>' + ({ 'предположительно': '<span class="meta">Место установлено предположительно</span>', 'по преданию': '<span class="meta">Место известно по преданию</span>' }[b.certainty] || '') + '</div>'; }
   function openPlace(id, verse, onMap) {
     var e = { name: pName(id) }, b = pBlock(id);
-    var h = onMap || isM(id) ? plPlain(id, b, verse ? esc(ref(verse)) : '') : (b.flatSvg || b.flat) ? plHead(id, b, '--sheet', verse ? esc(ref(verse)) : '') :
+    var h = onMap || isM(id) ? plPlain(id, b, verse ? esc(ref(verse)) : '') : (b.land || b.flatSvg || b.flat) ? plHead(id, b, '--sheet', verse ? esc(ref(verse)) : '') :
       '<div class="pad"><span class="mono">' + esc(b.subtitle || e.short || 'Место') + '</span><h2 style="font-size:' + nameSize(e.name) + 'px">' + esc(e.name) + '</h2></div>';
     h += '<div class="pbody" style="padding-top:12px">' + (b.desc && b.desc !== (b.subtitle || e.short) ? '<p class="desc">' + esc(b.desc) + '</p>' + (srcNote(id) || PLNOTE) : '') + plTiles(id, false, true) +
       '<div class="two">' + (H.on('bsa.map') && !onMap ? '<button class="btn nbtn" data-act="page" data-id="map" data-p="' + esc(id) + '">' + I('map', 18, 'currentColor', 2) + 'На карте</button>' : '') + '<button class="btn nbtn" data-act="page" data-id="place" data-p="' + esc(id) + '"' + (onMap ? ' style="grid-column:1/-1"' : '') + '>Подробнее о месте</button></div></div>';
-    openSheet(h, { label: e.name, x: 1, cls: onMap || isM(id) || !(b.flatSvg || b.flat) ? '' : 'hero', re: function () { openPlace(id, verse, onMap); } });
+    openSheet(h, { label: e.name, x: 1, cls: onMap || isM(id) || !(b.land || b.flatSvg || b.flat) ? '' : 'hero', re: function () { openPlace(id, verse, onMap); } });
     var sh = app.querySelector('.sheet'); if (sh) sh.style.background = 'var(--sheet)';
   }
   function pagePlace(id) {
     var e = { name: pName(id) }, b = pBlock(id);
-    var body = (b.flatSvg || b.flat || b.flatEmbed ? plHead(id, b, '--ground') : '<div style="height:96px"></div>' + plPlain(id, b)) + '<div class="pbody hub" style="padding-top:12px">' + (b.desc ? '<p class="desc">' + esc(b.desc) + '</p>' + (srcNote(id) || PLNOTE) : '') + plTiles(id, false) + '</div>';
+    var body = (b.land || b.flatSvg || b.flat || b.flatEmbed ? plHead(id, b, '--ground') : '<div style="height:96px"></div>' + plPlain(id, b)) + '<div class="pbody hub" style="padding-top:12px">' + (b.desc ? '<p class="desc">' + esc(b.desc) + '</p>' + (srcNote(id) || PLNOTE) : '') + plTiles(id, false) + '</div>';
     return shell(body, { right: H.on('bsa.map') ? '<button class="glass" data-act="page" data-id="map" data-p="' + esc(id) + '" aria-label="На карте">' + I('map', 20, 'currentColor', 2) + '</button>' : '' });
   }
   function pagePlChron(id) {
