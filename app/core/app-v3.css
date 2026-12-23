@@ -1294,6 +1294,40 @@ mark.ask.g{background:rgba(184,224,38,.16)}
 .sqex{display:flex;flex-wrap:wrap;gap:8px;padding:2px 18px 8px}
 .sqex button{height:36px;padding:0 14px;border-radius:18px;background:var(--surface);border:1px solid var(--line);color:var(--ink);font:500 14px var(--f);white-space:nowrap}
 .sqex button:active{transform:scale(.97)}
+
+/* ---------- Подсветка обложки: у каждой главы свой оттенок (--tint тёмный, --tint-hi светлый, таблица TINT в 02-cover-reader.js).
+   Низ картинки светится и без шва переходит в страницу; раскладка обложки и кнопок прежняя ---------- */
+.screen.reading{--page:var(--ground)}
+.cover.rc{background:color-mix(in srgb,var(--tint) 60%,var(--ground))}
+.cover.rc:not(.typo)>img.ill{height:calc(100% - 2px);transform-origin:50% 0}
+.cover.rc .shade{background:linear-gradient(180deg,rgba(25,37,42,.5),rgba(25,37,42,0) 20%,rgba(25,37,42,0) 50%,color-mix(in srgb,var(--tint) 50%,transparent) 70%,color-mix(in srgb,var(--tint) 62%,rgba(25,37,42,.94)) 83%,var(--ground) 99%)}
+.cover.rc:not(.typo) .shade::after,.door:not(.typo) .shade::after{content:"";position:absolute;left:-14%;right:-14%;bottom:2%;height:200px;background:radial-gradient(closest-side,color-mix(in srgb,var(--tint-hi) 30%,transparent),color-mix(in srgb,var(--tint-hi) 11%,transparent) 55%,transparent);pointer-events:none}
+.cover.rc.typo{background:linear-gradient(180deg,var(--tint),var(--ground) 98%)}
+/* светлая тема: картинка уходит в свет своего оттенка и в белую страницу — без тёмной полосы */
+.app[data-theme=light] .cover.rc{background:var(--page)}
+.app[data-theme=light] .cover.rc:not(.typo) .shade{background:linear-gradient(180deg,rgba(25,37,42,.45),rgba(25,37,42,0) 20%,rgba(25,37,42,0) 62%,color-mix(in srgb,var(--tint-hi) 55%,transparent) 79%,color-mix(in srgb,var(--tint-hi) 42%,var(--page)) 89%,var(--page) 98%)}
+.app[data-theme=light] .cover.rc:not(.typo) .shade::after{display:none}
+.app[data-theme=light] .cover.rc.typo{background:linear-gradient(180deg,var(--tint-hi),var(--page) 98%)}
+/* «дверь» следующей главы — в оттенке той главы, куда ведёт */
+.door .shade{background:linear-gradient(180deg,var(--ground) 0%,rgba(25,37,42,0) 24%,rgba(25,37,42,0) 50%,color-mix(in srgb,var(--tint) 52%,transparent) 68%,color-mix(in srgb,var(--tint) 55%,rgba(25,37,42,.93)) 82%,var(--ground) 99%)}
+.door.typo{background:linear-gradient(180deg,var(--ground),color-mix(in srgb,var(--tint) 55%,var(--ground)) 40%,var(--ground))}
+.app[data-theme=light] .door:not(.typo){background:transparent}
+.app[data-theme=light] .door:not(.typo)>img,.app[data-theme=light] .door:not(.typo) .shade{left:8px;right:8px;width:calc(100% - 16px);border-radius:28px}
+.app[data-theme=light] .door:not(.typo) .shade{overflow:hidden;background:linear-gradient(180deg,rgba(25,37,42,.62) 0%,rgba(25,37,42,0) 20%,rgba(25,37,42,0) 50%,color-mix(in srgb,var(--tint) 62%,transparent) 70%,color-mix(in srgb,var(--tint) 70%,rgba(13,23,27,.95)) 100%)}
+/* линия прогресса — тем же светом */
+.sticky .bar,.cprog{background:var(--tint-hi,var(--ink))}
+.app[data-theme=light] :is(.sticky .bar,.cprog){background:var(--tint,#20282B)}
+/* «дверь» целиком помещается между шапкой и меню: кнопка «Читать главу N» не прячется под меню */
+.door{--dh:clamp(300px,calc(100dvh - 366px),520px)}
+.door:not(.typo){padding-top:var(--dh)}
+.door:not(.typo)>img,.door:not(.typo) .shade{height:var(--dh)}
+.door:not(.typo) .id{top:calc(var(--dh) - 100px)}
+.door .row button{white-space:nowrap}
+.door .row .mid{font-size:13px}
+@media (max-height:700px){.door:not(.typo) .first{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}}
+/* значки на полях стоят у первой строки стиха, а не у последней: перед стихом нет пустоты */
+.v{align-items:flex-start}
+.v>.gm,.v>.gms,.v>.gap{margin-top:-11px}
 /* ---------- «Слон в претории» v6 — свой полный экран (холст RcoRm5bm57eBCQTNFcVovm, game-ui-handover-v6.md) ---------- */
 /* Игра «Заместитель Пилата», слой 2026-12: пергамент, бронза и вино на тёмном камне. Двигаются только transform и opacity. */
 .sp{--pp:#EFE3C9;--ink:#2A2017;--ink-2:#5A4A38;--ink-3:#6B5842;--cream:#F4E6C6;--br:#C9A368;--br-d:#7A5B2E;--wine:#6E2430;--txt:#EFE6D6;--mute:#C0AF93;--dn:#F08A7A;--cn:#F4E6C6;--dk:#2A2017;--disp:var(--display,var(--f));
