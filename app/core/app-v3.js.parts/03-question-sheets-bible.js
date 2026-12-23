@@ -1,63 +1,9 @@
-  /* ---------- Вопрос → ответ → источники → ачивка ---------- */
-  var ask = null;
+  /* ---------- Вопрос и факт у стиха: одна шторка Путеводителя (11-guide.js) ---------- */
   function openAsk(fid, vid) {
-    closeAsk(true);
-    var g = gutterMarks(chOf(vid)).filter(function (x) { return x.mark.id === fid; })[0]; if (!g) return;
-    ask = { fid: fid, vid: vid, g: g, stage: 'q', was: H.isOpen('fact', fid) };
-    var row = app.querySelector('.v[data-vid="' + vid + '"]'); if (!row) return;
-    row.querySelector('p').innerHTML = '<sup>' + vOf(vid) + '</sup>' + verseText(VERSE[vid], g.mark.phrase);
-    var btn = row.querySelector('.gm'); if (btn) { btn.classList.add('open'); btn.innerHTML = '<span class="dot">' + I('qmark', 18, 'currentColor', 2) + '</span>'; }
-    drawAsk();
+    var m = gMarkBy(fid, vid); if (!m) return;
+    gOpenCloud(m.kind === 'question' ? 'q' : 'f', fid, vid);
   }
-  function drawAsk() {
-    var sc = document.getElementById('rscroll'); if (!ask || !sc) return;
-    sc.querySelectorAll('.qwin,.owl,.stem').forEach(function (x) { x.remove(); });
-    var row = sc.querySelector('.v[data-vid="' + ask.vid + '"]'), scr = document.getElementById('scr');
-    var y = scr.offsetTop + row.offsetTop + row.offsetHeight;
-    var m = ask.g.mark, a = m.answer || {}, h = '';
-    if (ask.stage === 'q') h = '<span class="lbl">Вопрос · ' + ref(ask.vid) + '</span><span class="q">' + esc(m.question) + '</span><div class="row"><button class="btn dark sm" data-act="askgo">Узнать</button><button class="later" data-act="askclose">Позже</button></div>';
-    else if (ask.stage === 'a' || ask.stage === 's') {
-      h = '<span class="lbl">Ответ · ' + ref(ask.vid) + '</span><h3>' + esc(a.title) + '</h3>' + (a.body || []).map(function (p) { return '<p>' + lr(esc(p)) + '</p>'; }).join('');
-      var src = a.sources || [];
-      if (src.length) h += '<button class="divider" data-act="srctoggle" aria-expanded="' + (ask.stage === 's') + '">Источники' + (ask.stage === 's' ? '' : ' · ' + src.length) + I(ask.stage === 's' ? 'up' : 'down', 16, 'currentColor', 2.2) + '</button>';
-      if (ask.stage === 's') h += src.map(function (s, i) { return '<button class="src" data-act="src" data-id="' + i + '">' + I(s.external ? 'doc' : 'book', 20, '#19252A') + '<span class="t"><b>' + esc(s.ref) + '</b><span>' + esc(s.title) + '</span></span>' + I('right', 16, '#3A4448', 2) + '</button>'; }).join('');
-      h += '<div class="row"><button class="btn dark sm" data-act="askdone">Понятно</button></div>';
-    } else if (ask.stage === 'x') {
-      var s = (a.sources || [])[ask.src] || {};
-      h = '<div class="top"><button data-act="srcback">' + I('left', 18, 'currentColor', 2) + 'К ответу</button><button class="x" data-act="askdone" aria-label="Закрыть">' + I('close', 16, 'currentColor', 2.2) + '</button></div><span class="lbl">Источник' + (s.external ? '' : ' · Синодальный перевод') + '</span><h3>' + esc(s.ref) + '</h3>';
-      if (s.john) h += '<p><sup>' + vOf(s.john) + '</sup>' + esc(VERSE[s.john].t) + '</p><button class="btn dark sm" data-act="srcgo" data-id="' + s.john + '">Открыть ' + esc(ref(s.john)) + I('arrow', 16, 'currentColor', 2.2) + '</button>';
-      else h += (s.text || []).map(function (t) { return '<p>' + (t[0] ? '<sup>' + esc(t[0]) + '</sup>' : '') + esc(t[1]) + '</p>'; }).join('') + (s.external ? '' : '<p style="font-size:13px;color:#4F6673">Книга появится в приложении вместе со всей Библией.</p>');
-    }
-    var top = y + 46;
-    sc.insertAdjacentHTML('beforeend', '<span class="stem" style="right:30px;top:' + (y - 2) + 'px;height:16px"></span><div class="qwin" role="dialog" aria-label="Вопрос к стиху" style="top:' + top + 'px">' + h + '</div><span class="owl" style="right:28px;top:' + (top + 12) + 'px">' + MASCOT(46) + '</span>');
-    var q = sc.querySelector('.qwin'), want = Math.min(top - 150, top + q.offsetHeight + 120 - sc.clientHeight);
-    if (want > sc.scrollTop) sc.scrollTo({ top: want, behavior: 'smooth' });
-  }
-  function closeAsk(instant) {
-    if (!ask) return;
-    var sc = document.getElementById('rscroll'), a = ask; ask = null;
-    if (sc) sc.querySelectorAll('.qwin,.owl,.stem').forEach(function (x) { x.remove(); });
-    var row = app.querySelector('.v[data-vid="' + a.vid + '"]'); if (!row) return;
-    var btn = row.querySelector('.gm'), done = H.isOpen('fact', a.fid);
-    if (btn) { btn.className = 'gm' + (done ? ' done' : ' new'); btn.innerHTML = I(done ? 'qok' : 'q', 19); }
-    var mk = row.querySelector('mark.ask');
-    if (mk) { if (instant && !a.ok) row.querySelector('p').innerHTML = '<sup>' + vOf(a.vid) + '</sup>' + verseText(VERSE[a.vid]); else requestAnimationFrame(function () { mk.classList.add('fade'); }); }
-  }
-  function askDone() {
-    var a = ask; if (!a) return;
-    a.ok = true; closeAsk(false);
-    if (!a.was && H.isOpen('fact', a.fid)) showAchievement(a.fid, a.gained);
-  }
-  function showAchievement(fid, gained) {
-    var t = H.zone('reader.toast', { factId: fid })[0], x = t ? (t.block || t) : null, c = x && x.collection;
-    var old = app.querySelector('.ach'); if (old) old.remove();
-    var ring = c ? segRing(c.total, c.open, 35, 76, 4, 'var(--lime)', 'rgba(242,246,248,.18)', true) + '<img loading="lazy" decoding="async" src="' + c.image + '" alt="">' : '<span style="position:absolute;inset:9px;border-radius:29px;background:#2B3A41;display:flex;align-items:center;justify-content:center">' + MASCOT(44) + '</span>';
-    var d = document.createElement('button');
-    d.className = 'ach'; d.setAttribute('data-act', 'page'); d.setAttribute('data-id', 'research'); d.setAttribute('role', 'status');
-    d.innerHTML = '<span class="ring">' + ring + '</span><span class="t"><b>Факт открыт</b><span class="s">' + (c ? esc(c.title) + ' · <b style="font:inherit;color:var(--ink)">' + c.open + '</b> из ' + c.total : 'В библиотеке фактов') + '</span></span>' + (gained ? '<span class="plus">' + starIc(15, 'var(--lime)') + '+' + gained + '</span>' : '');
-    app.appendChild(d);
-    setTimeout(function () { d.classList.add('out'); setTimeout(function () { d.remove(); }, 420); }, 3400);
-  }
+  function closeAsk() { if (gOpenNow) gCloseCloud(); }
 
   /* ---------- Шторки ---------- */
   var sheetOnClose = null, sheetRe = null;  // sheetRe — как открыть эту шторку заново (страница, открытая из шторки, по «назад» возвращает в неё)

@@ -252,7 +252,7 @@
       h += '<section class="end" id="end"><div class="ok">' + I('check', 20, 'currentColor', 2.4) + '</div><h2>' + (H.isRead(n) ? 'Глава ' + n + ' прочитана' : 'Конец главы ' + n) + '</h2>' + pathDots(n) +
         (evs.length ? '<ul class="endev">' + evs.map(function (e) { return '<li><button data-act="goverse" data-id="' + e.ref.split('-')[0] + '"><b>' + esc(e.title) + '</b><span>' + esc(rangeRef(e.ref)) + '</span></button></li>'; }).join('') + '</ul>' : '') + '</section>';
     }
-    h += foundRow(n) + meetBtn(n) + '<div id="jend"></div>';
+    h += (ge ? '' : foundRow(n)) + meetBtn(n) + '<div id="jend"></div>';  // находки главы — один блок: у Путеводителя он свой
     return h + (n === LAST ? finaleHtml() : doorHtml(n));
   }
   // «Дверь»: верхняя часть — ровно та обложка, с которой начнётся следующая глава
