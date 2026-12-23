@@ -1,0 +1,8 @@
+import { createServer } from 'node:http';import { readFile, mkdir } from 'node:fs/promises';import { extname, join, normalize } from 'node:path';import {createRequire} from 'node:module';
+export const {chromium}=createRequire(import.meta.url)('playwright');
+const T={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript','.css':'text/css; charset=utf-8','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.json':'application/json','.svg':'image/svg+xml','.woff2':'font/woff2','.webm':'video/webm','.mp4':'video/mp4','.bin':'application/octet-stream'};
+export const serve=(root)=>new Promise(res=>{const s=createServer(async(q,r)=>{const p=normalize(decodeURIComponent(new URL(q.url,'http://x').pathname)).replace(/^\/+/,'')||'index.html';try{const d=await readFile(join(root,p));const m=/bytes=(\d+)-(\d*)/.exec(q.headers.range||'');const h={'content-type':T[extname(p)]||'application/octet-stream','accept-ranges':'bytes'};if(m){const a=+m[1],e=m[2]?+m[2]:d.length-1;r.writeHead(206,{...h,'content-range':`bytes ${a}-${e}/${d.length}`}).end(d.subarray(a,e+1))}else r.writeHead(200,h).end(d)}catch{r.writeHead(404).end()}}).listen(0,'127.0.0.1',()=>res('http://127.0.0.1:'+s.address().port+'/'))});
+export const W=ms=>`await new Promise(r=>setTimeout(r,${ms}));`;
+export const ON="BSA_UI.ui.onboarded=true;";
+export const RD=(c=4,x='')=>ON+`BSA_UI.goRead(${c});`+W(300)+x;
+export const G="BSA_UI.ui.onboarded=true;BSA.command('bsa.research','onboard',{answers:{read:'some',like:'who',time:'5'}});BSA_UI.gReset();BSA.progress.markRead('JHN.1');BSA.progress.markRead('JHN.2');BSA.progress.markRead('JHN.3');BSA_UI.gReset();";
