@@ -255,7 +255,7 @@
      Любой <img src="assets/ill/…"> с object-fit:cover ставится сам (наблюдатель ниже), до первой отрисовки.
      data-inset="сверху,снизу" — доли кадра, закрытые интерфейсом; data-noart — не трогать. */
   // поля кадра, закрытые интерфейсом (доли высоты: сверху, снизу)
-  var ART_INSET = [['.cover.rc>img', .12, .2], ['.door>img', .1, .2], ['.bn.hero .pic>img', .12, .36], ['.bpv .bpi>img', 0, .14], ['.wfeat>img', 0, .3]];
+  var ART_INSET = [['.cover.rc>img', .12, .2], ['.door>img', .1, .2], ['.bpv .bpi>img', 0, .14], ['.wfeat>img', 0, .3]];
   function artAxis(d, f, b0, b1, t0, t1, i0, i1) {   // d — размер картинки, f — кадра; возвращает сдвиг в px
     var room = d - f, o; if (room <= .5) return 0;
     var lo = b1 * d - f + i1, hi = b0 * d - i0;

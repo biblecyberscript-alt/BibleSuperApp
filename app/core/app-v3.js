@@ -390,7 +390,7 @@
      Любой <img src="assets/ill/…"> с object-fit:cover ставится сам (наблюдатель ниже), до первой отрисовки.
      data-inset="сверху,снизу" — доли кадра, закрытые интерфейсом; data-noart — не трогать. */
   // поля кадра, закрытые интерфейсом (доли высоты: сверху, снизу)
-  var ART_INSET = [['.cover.rc>img', .12, .2], ['.door>img', .1, .2], ['.bn.hero .pic>img', .12, .36], ['.bpv .bpi>img', 0, .14], ['.wfeat>img', 0, .3]];
+  var ART_INSET = [['.cover.rc>img', .12, .2], ['.door>img', .1, .2], ['.bpv .bpi>img', 0, .14], ['.wfeat>img', 0, .3]];
   function artAxis(d, f, b0, b1, t0, t1, i0, i1) {   // d — размер картинки, f — кадра; возвращает сдвиг в px
     var room = d - f, o; if (room <= .5) return 0;
     var lo = b1 * d - f + i1, hi = b0 * d - i0;
@@ -1151,47 +1151,84 @@
   function closeViewer() { if (viewer) viewer.close(); }
   function dropViewer() { if (viewer) viewer.drop(); }
   app.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('img[data-act="viewer"]')) { e.preventDefault(); openViewer(); } });
-  /* ---------- Главная ---------- */
-  /* ---------- Бриф ядра v2 (2026-11-28): масштаб экосистемы — лаунчер форматов, баннеры, лента читалки, каталог ---------- */
+  /* ---------- Главная «Первый свет»: карусель крупных баннеров и лаунчер форматов ---------- */
   // Живые форматы лаунчера и ~15 идей «скоро» (демо-каталог без пакетов; список ждёт утверждения Самуила)
   var LIVE2 = [['bsa.map', 'fmap', 'Карта'], ['bsa.dossier', 'fperson', 'Персонажи'], ['bsa.research', 'fguide', 'Путеводитель'], ['bsa.illustrations', 'fill', 'Иллюстрации']];
   var SOON2 = [['faudio', 'Вслух'], ['fchrono', 'Хронология'], ['flex', 'Оригинал'], ['fmusic', 'Музыка'], ['fquiz', 'Квиз'], ['fnotes', 'Заметки'], ['fcards', 'Открытки'], ['ffeast', 'Праздники'], ['ftree', 'Родословие'], ['ftr', 'Переводы'], ['fpod', 'Подкаст'], ['ffriend', 'Вдвоём'], ['fjournal', 'Дневник'], ['fcomic', 'Комиксы'], ['fmem', 'Запомнить']];
   function soonMsg(n) { return 'В полной версии: «' + n + '» — формат от сообщества.'; }
-  function fold() { return '<i class="fold"><b></b><b></b><b></b><b></b></i>'; }
-  // Главная «Первый свет»: сетка всех форматов 5×N — первый ряд действующие (художественные плитки), ниже идеи сообщества
-  var SOFT = { 'Путеводитель': 'Путе&shy;водитель', 'Иллюстрации': 'Иллю&shy;страции', 'Хронология': 'Хроно&shy;логия', 'Родословие': 'Родо&shy;словие', 'Праздники': 'Празд&shy;ники', 'Ключевые стихи': 'Ключевые стихи' };
-  var SOON_TONE = { faudio: 'c', fchrono: 'c', flex: 'c', fmusic: 'w', fquiz: 'v', fnotes: 'c', fcards: 'w', ffeast: 'w', ftree: 'c', ftr: 'c', fpod: 'v', ffriend: 'v', fjournal: 'w', fcomic: 'w', fmem: 'c' };
-  function launcher() {
-    var act = LIVE2.slice(); if (H.status('bsa.keyverses').installed) act.push(['bsa.keyverses', 'star', 'Ключевые стихи']);
-    var lab = function (t) { return SOFT[t] || esc(t); }, k = 0, cell = function (cls, attrs, ic, t) { var c = k % 5, r = Math.floor(k / 5); k++; return '<button class="wc ' + cls + '" style="--c:' + c + ';--r:' + r + '" ' + attrs + '><i>' + ic + '</i><span>' + lab(t) + '</span></button>'; };
-    var live = act.map(function (x) { return cell('live' + (H.status(x[0]).enabled ? '' : ' off'), 'data-act="fmtlib" data-id="' + x[0] + '"', FMT[x[0]] ? fthumb(x[0]) : I(x[1], 24), x[2]); });
-    live.push(cell('live' + (H.status('bsa.game').enabled ? '' : ' off'), 'data-act="fmtlib" data-id="bsa.game"', '<img src="assets/thumbs/game.webp" alt="">', 'Игры'));
-    k = Math.ceil(k / 5) * 5;
-    var soon = SOON2.map(function (x) { return cell('soon t-' + (SOON_TONE[x[0]] || 'c'), 'data-act="toast" data-msg="' + esc(soonMsg(x[1])) + '"', I(x[0], 23, 'currentColor', 1.75), x[1]); });
-    var on = act.filter(function (x) { return H.status(x[0]).enabled; }).length + (H.status('bsa.game').enabled ? 1 : 0), all = act.length + 1 + SOON2.length;
-    return '<section class="wow" aria-label="Форматы"><div class="wglow" aria-hidden="true"></div><div class="wh"><b>Форматы</b><span class="cnt"><em>' + on + '</em> из ' + all + '</span><button class="wplus" data-act="ws" data-id="shop" aria-label="Мастерская: добавить формат">' + I('plus', 18, 'currentColor', 2.4) + '</button></div>' +
-      '<div class="wgrid">' + live.join('') + '</div><div class="wsep"><span>Скоро в Мастерской</span><i></i><em>' + SOON2.length + '</em></div><div class="wgrid soon">' + soon.join('') + '</div></section>';
+  // Имя главы: из данных путеводителя; свой список — на случай, если названия там нет
+  var CH_NAMES = ['Слово и первые ученики', 'Вино и храм', 'Ночной разговор', 'Через Самарию', 'Исцеление у Вифезды', 'Хлеб с неба', 'Праздник и споры', 'Свет и свобода', 'Слепорождённый и свет', 'Пастырь и дверь', 'Друг Лазарь', 'Помазание и вход в Иерусалим', 'Вечеря и умывание ног', 'Путь, Отец и Утешитель', 'Лоза, ветви и друзья', 'Печаль станет радостью', 'Молитва Иисуса', 'Арест и два суда', 'Приговор и крест', 'Пустой гроб и встречи', 'Завтрак у моря'];
+  function chName(n) { var m = (window.BSA_CHAPTER_META || {})[n]; return (m && m.title) || CH_NAMES[n - 1] || 'Глава ' + n; }
+  function chWhen(n) { var m = (window.BSA_CHAPTER_META || {})[n]; return (m && m.when) || chMeta(n); }
+  // Стих дня: случайный по дате из ключевых стихов (в течение дня не меняется)
+  function verseOfDay(date) {
+    var kv = window.BSA_KEYVERSES || {}, list = [];
+    Object.keys(kv).forEach(function (n) { kv[n].forEach(function (k) { var id = 'JHN.' + n + '.' + k[0], v = VERSE[id]; if (v && v.t.length <= 150 && !/[:,;]$/.test(v.t)) list.push(v); }); });
+    if (!list.length) return VERSE['JHN.3.16'];
+    var d = date || new Date(), s = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+    s = Math.imul(s ^ (s >>> 7), 2654435761) >>> 0;
+    return list[(s >>> 8) % list.length];
   }
+  // Один баннер: картинка на всю плоскость, подпись внизу, одна кнопка во всю ширину
+  function banner(cls, art, cap, extra) { return '<article class="hm-bn ' + cls + '">' + art + (extra || '') + '<div class="hm-cap">' + cap + '</div></article>'; }
+  function cta(attrs, label, main) { return '<button class="hm-cta' + (main ? ' main' : '') + '" ' + attrs + '><span>' + label + '</span>' + I('arrow', 18, 'currentColor', 2.4) + '</button>'; }
   function banners(n) {
-    var b = H.on('bsa.illustrations') ? ill(n) : null, img = b && b.image, bm = ui.bm && ui.bm.ch === n ? ui.bm : { ch: n, v: 1 }, total = CH[n].verses.length;
+    var b = H.on('bsa.illustrations') ? ill(n) : null, img = b && b.image, bm = ui.bm && ui.bm.ch === n ? ui.bm : { ch: n, v: 1 }, total = CH[n].verses.length, out = [];
+    var started = bm.v > 1, cont = started || H.readCount(), pct = Math.round(100 * (bm.v - 1) / total);
     var left = Math.max(1, Math.round(words(n) * (1 - (bm.v - 1) / total) / 150));
-    var pct = Math.round(100 * (bm.v - 1) / total), cont = bm.v > 1 || H.readCount();
-    var go = '<span class="go3"><span class="t"><span class="m">' + (cont ? 'Продолжить · стих ' + bm.v : 'Начать чтение') + '</span><span class="idt"><b>' + n + '</b><span><em>Глава</em>Евангелие от Иоанна</span></span><span class="s">' + (bm.v > 1 ? 'ещё ' + left + ' мин · ' + pct + '%' : chMeta(n)) + '</span><span class="bar"><i style="width:' + pct + '%"></i></span></span><span class="go">' + I('arrow', 22, 'currentColor', 2.2) + '</span></span>', out = [];
-    out.push('<div class="bn hero' + (img ? '' : ' typo') + '"><button class="pic" data-act="continue" aria-label="' + (cont ? 'Продолжить' : 'Начать') + ' чтение главы ' + n + '">' + (img ? '<img src="' + img + '" alt="" data-focus="' + (b.focus || 0.5) + '" data-safe="' + (b.safe || [b.focus - 0.11, b.focus + 0.11]).join(',') + '">' : '') + '</button>' +
-      (img ? '<button class="stn" data-act="nextstyle" data-ch="' + n + '" aria-label="Стиль иллюстрации: ' + esc(styleName(b)) + ', сменить">' + I('fill', 14) + esc(styleName(b)) + '</button>' : '') + '<button class="gob" data-act="continue">' + go + '</button></div>');
-    var vd = VERSE['JHN.4.24'];
-    if (vd) out.push('<div class="bn txt pic" style="background-image:linear-gradient(180deg,rgba(13,23,27,0) 28%,rgba(13,23,27,.82) 62%,#0D171B 100%),url(assets/home/verse.webp)"><span class="m">Стих дня · ' + ref(vd.id) + '</span><q>' + esc(vd.t) + '</q><button class="cta" data-act="goverse" data-id="' + vd.id + '">Открыть в тексте</button></div>');
+    out.push(banner('hm-hero' + (img ? '' : ' typo'),
+      '<button class="hm-art" data-act="continue" tabindex="-1" aria-hidden="true">' + (img ? '<img src="' + img + '" alt="" data-inset="0.12,0.42">' : '<span class="hm-bignum">' + n + '</span>') + '</button>',
+      '<p class="hm-kick">' + (started ? 'Закладка · стих ' + bm.v + ' · ещё ' + left + ' мин' : cont ? 'Следующая глава · ' + chMeta(n) : 'Начало книги · ' + chMeta(n)) + '</p>' +
+      '<div class="hm-id"><b class="hm-num">' + n + '</b><h2><em>Евангелие от Иоанна</em>' + esc(chName(n)) + '</h2></div>' +
+      '<p class="hm-when">' + esc(chWhen(n)) + '</p>' + (started ? '<span class="hm-bar" role="progressbar" aria-label="Прочитано в главе" aria-valuenow="' + pct + '"><i style="transform:scaleX(' + pct / 100 + ')"></i></span>' : '') +
+      cta('data-act="continue"', started ? 'Продолжить чтение' : cont ? 'Читать главу ' + n : 'Начать читать', true),
+      img ? '<button class="hm-style" data-act="nextstyle" data-ch="' + n + '" aria-label="Стиль иллюстрации: ' + esc(styleName(b)) + ', сменить">' + I('style', 15) + esc(styleName(b)) + '</button>' : ''));
+    var vd = verseOfDay(), vc = chOf(vd.id);
+    out.push(banner('hm-verse', '<div class="hm-art"><img src="assets/home/verse.webp" alt="" loading="lazy"></div>',
+      '<p class="hm-kick">Стих дня · ' + ref(vd.id) + ' · ' + esc(chName(vc)) + '</p><blockquote' + (vd.t.length > 100 ? ' class="long"' : '') + '>«' + esc(vd.t) + '»</blockquote>' + cta('data-act="goverse" data-id="' + vd.id + '"', 'Открыть в тексте')));
     var gb = gz('home.banners')[0];
-    if (gb) out.push('<div class="bn txt pic" style="background-image:linear-gradient(180deg,rgba(13,23,27,0) 28%,rgba(13,23,27,.82) 62%,#0D171B 100%),url(assets/home/guide.webp)"><span class="mas">' + MASCOT(104, 'joy') + '</span><span class="m">Путеводитель</span><b>' + esc(gb.title) + '</b><span class="s">' + esc(gb.subtitle || '') + '</span><button class="cta" data-act="open" data-open="' + esc(gb.open) + '" data-params="' + esc(JSON.stringify(gb.params || {})) + '">' + esc(gb.cta || 'Открыть') + '</button></div>');
-    out.push('<div class="bn txt pic" style="background-image:linear-gradient(180deg,rgba(13,23,27,0) 28%,rgba(13,23,27,.82) 62%,#0D171B 100%),url(assets/home/chrono.webp)"><span class="m">Скоро в Мастерской</span><b>Хронология</b><span class="s">События четырёх Евангелий на одной линии · ждут 1,2 тыс.</span><button class="cta" data-act="ws" data-id="shop">Смотреть идеи</button></div>');
+    if (gb) out.push(banner('hm-guide', '<div class="hm-art"><img src="assets/home/guide.webp" alt="" loading="lazy"></div>',
+      '<p class="hm-kick">Путеводитель</p><h3>' + esc(gb.title) + '</h3><p class="hm-sub">' + esc(gb.subtitle || '') + '</p>' + cta('data-act="open" data-open="' + esc(gb.open) + '" data-params="' + esc(JSON.stringify(gb.params || {})) + '"', esc(gb.cta || 'Открыть')),
+      '<span class="hm-mas" aria-hidden="true">' + MASCOT(96, 'joy') + '</span>'));
+    if (H.on('bsa.game')) out.push(banner('hm-game', '<div class="hm-art"><img src="formats/game/assets/cover.webp" alt="" loading="lazy"></div>',
+      '<p class="hm-kick">Игра по Ин 18 · 16+</p><h3>Заместитель Пилата</h3><p class="hm-sub">Кесария, 29 год. У каждого решения есть цена</p>' + cta('data-act="fmtopen" data-id="bsa.game"', 'Играть')));
+    else out.push(banner('hm-ws', '<div class="hm-art"><img src="assets/home/chrono.webp" alt="" loading="lazy"></div>',
+      '<p class="hm-kick">Мастерская сообщества</p><h3>Новые слои к тексту</h3><p class="hm-sub">Форматы от команды и читателей</p>' + cta('data-act="ws" data-id="shop"', 'Открыть Мастерскую')));
     return out;
+  }
+  // Живые плитки показывают, что формат даёт прямо сейчас, а не только своё имя
+  var SOFT = { 'Путеводитель': 'Путе&shy;водитель', 'Иллюстрации': 'Иллю&shy;страции', 'Ключевые стихи': 'Ключевые стихи' };
+  function liveStatus(fid, n) {
+    var st = H.status(fid); if (!st.enabled) return st.wanted ? 'ждёт' : 'выключен';
+    if (fid === 'bsa.map' || fid === 'bsa.dossier') {
+      var t = chapterTabs(n).filter(function (x) { return x.id === (fid === 'bsa.map' ? 'places' : 'people'); })[0], k = t ? t.items.length : 0;
+      return !k ? 'вся книга' : fid === 'bsa.map' ? k + ' ' + plural(k, 'место', 'места', 'мест') : k + ' ' + plural(k, 'человек', 'человека', 'человек');
+    }
+    if (fid === 'bsa.research') { var p = gPlan(), c = p && p.chapters && p.chapters[n - 1], ev = (c && c.events) || []; return ev.length ? ev.filter(function (e) { return e.state === 'done'; }).length + ' из ' + ev.length : H.readCount() + ' из ' + LAST; }
+    if (fid === 'bsa.illustrations') { var b = ill(n); return b ? styleName(b).split(' ')[0] : 'обложки'; }
+    if (fid === 'bsa.keyverses') { var q = ((window.BSA_KEYVERSES || {})[n] || []).length; return q + ' ' + plural(q, 'стих', 'стиха', 'стихов'); }
+    return 'Ин 18 · 16+';
+  }
+  function liveIcon(fid, ic) {
+    if (fid === 'bsa.game') return '<img src="assets/thumbs/game.webp" alt="">';
+    if (fid === 'bsa.map') return '<img src="assets/thumbs/map.svg" alt="">';
+    if (fid === 'bsa.keyverses') return I('star', 28, 'currentColor', 1.8);
+    return FMT[fid] ? fthumb(fid) : I(ic, 24);
+  }
+  function launcher(n) {
+    var act = LIVE2.concat([['bsa.game', 'fgame', 'Игры']]); if (H.status('bsa.keyverses').installed) act.push(['bsa.keyverses', 'star', 'Ключевые стихи']);
+    var k = 0, live = act.map(function (x) { var on = H.status(x[0]).enabled; return '<button class="hm-tile' + (on ? '' : ' off') + '" style="--i:' + (k++) + '" data-act="' + (x[0] === 'bsa.game' && !on ? 'fmtopen' : 'fmtlib') + '" data-id="' + x[0] + '"><i class="f-' + x[0].slice(4) + '">' + liveIcon(x[0], x[1]) + '</i><b>' + (SOFT[x[2]] || x[2]) + '</b><span>' + esc(liveStatus(x[0], n)) + '</span></button>'; });
+    var soon = SOON2.slice(0, 5).map(function (x, i) { return '<button class="hm-tile soon" style="--i:' + (5 + i) + '" data-act="toast" data-msg="' + esc(soonMsg(x[1])) + '"><i>' + I(x[0], 21, 'currentColor', 1.6) + '</i><b>' + x[1] + '</b></button>'; });
+    return '<section class="hm-fmt" aria-labelledby="hmFmt"><div class="hm-h"><h2 id="hmFmt">Форматы к главе ' + n + '</h2><button data-act="ws" data-id="mine">Настроить</button></div><div class="hm-grid">' + live.join('') + '</div>' +
+      '<h3 class="hm-soonh">Скоро от сообщества</h3><div class="hm-grid soon">' + soon.join('') + '</div>' +
+      '<button class="hm-more" data-act="ws" data-id="shop"><span>Ещё ' + (SOON2.length - 5) + ' в Мастерской</span>' + I('right', 17, 'currentColor', 2) + '</button></section>';
   }
   function renderHome() {
     var n = (ui.bm && ui.bm.ch) || ui.ch, bs = banners(n);
     var intro = !ui.homeSeen; ui.homeSeen = true;
-    return '<div class="screen home-wow' + (intro ? ' intro' : '') + '"><div class="scroll" id="hscroll"><header class="hhd"><img src="assets/brand/logo.webp" alt="Bible Super App"><button class="glass" data-act="search" aria-label="Поиск">' + I('search', 18, 'currentColor', 2) + '</button></header>' +
-      '<div class="hcar"><div class="htr" id="htr">' + bs.join('') + '</div><div class="hdots" id="hdots" aria-hidden="true">' + bs.map(function (x, i) { return '<i class="' + (i ? '' : 'on') + '"></i>'; }).join('') + '</div></div>' +
-      '<div class="hfade" aria-hidden="true"></div>' + launcher() + '<p class="hpromise">Текст Библии неизменен. Форматы работают вокруг него.</p>' + '<div class="pad-nav"></div></div></div>';
+    return '<div class="screen hm' + (intro ? ' intro' : '') + '"><div class="scroll" id="hscroll"><header class="hm-head"><img src="assets/brand/logo.webp" alt="Bible Super App"><button class="hm-search" data-act="search" aria-label="Поиск">' + I('search', 19, 'currentColor', 2) + '</button></header>' +
+      '<div class="hm-car"><div class="hm-tr" id="htr">' + bs.join('') + '</div></div><div class="hm-dots" id="hdots">' + bs.map(function (x, i) { return '<button class="' + (i ? '' : 'on') + '" data-i="' + i + '" aria-label="Баннер ' + (i + 1) + ' из ' + bs.length + '"></button>'; }).join('') + '</div>' +
+      launcher(n) + '<p class="hm-promise">Текст Библии неизменен. Форматы работают вокруг него.</p><div class="pad-nav"></div></div></div>';
   }
   // Карусель: листается пальцем (scroll-snap) и мышью (перетаскивание), точки следят за прокруткой, клик по точке листает
   function wireCar(tr, dots, onIdx) {
@@ -1202,7 +1239,7 @@
     function go(i, smooth) { tr.scrollTo({ left: pos(Math.max(0, Math.min(items.length - 1, i))), behavior: smooth ? 'smooth' : 'auto' }); }
     function upd() { var k = idx(); ds.forEach(function (d, i) { d.classList.toggle('on', i === k); }); if (onIdx) onIdx(k); }
     tr.addEventListener('scroll', upd, { passive: true });
-    if (dots) dots.addEventListener('click', function (e) { var best = 0, m = 1e9; ds.forEach(function (d, i) { var r = d.getBoundingClientRect(), dd = Math.abs(e.clientX - (r.left + r.width / 2)); if (dd < m) { m = dd; best = i; } }); go(best, true); });
+    if (dots) dots.addEventListener('click', function (e) { var bt = e.target.closest('button[data-i]'); if (bt) return go(+bt.dataset.i, true); var best = 0, m = 1e9; ds.forEach(function (d, i) { var r = d.getBoundingClientRect(), dd = Math.abs(e.clientX - (r.left + r.width / 2)); if (dd < m) { m = dd; best = i; } }); go(best, true); });
     var x0 = null, s0 = 0, i0 = 0, moved = false, just = false;
     tr.addEventListener('click', function (ev) { if (just) { ev.stopPropagation(); ev.preventDefault(); } }, true);
     tr.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse' && e.button === 0) { x0 = e.clientX; s0 = tr.scrollLeft; i0 = idx(); moved = false; } });
@@ -1225,23 +1262,6 @@
     var sc = document.getElementById('hscroll'); if (!sc) return;
     sc.addEventListener('scroll', function () { var nav = document.getElementById('nav'), dy = sc.scrollTop - (sc._y || 0); if (nav && Date.now() < navCalm) { sc._y = sc.scrollTop; return; } if (nav && Math.abs(dy) > 6) { nav.classList.toggle('hide', dy > 0 && sc.scrollTop > 80); sc._y = sc.scrollTop; navBack(); } }, { passive: true });
     wireCar(document.getElementById('htr'), document.getElementById('hdots'));
-    chapterLight(sc);
-  }
-  // Свет главы: два цвета из обложки (тёплый — из светлых участков, глубокий — из низа) продолжаются под сеткой форматов
-  var LIGHT = {};
-  function chapterLight(sc) {
-    var img = sc.querySelector('.bn.hero .pic img'), box = sc.closest('.screen'); if (!img || !box) return;
-    function put(c) { box.style.setProperty('--gA', c[0]); box.style.setProperty('--gB', c[1]); box.classList.add('lit'); }
-    if (LIGHT[img.src]) return put(LIGHT[img.src]);
-    function go() {
-      try {
-        var cv = document.createElement('canvas'), w = 12, h = 16; cv.width = w; cv.height = h; var x = cv.getContext('2d'); x.drawImage(img, 0, 0, w, h);
-        var d = x.getImageData(0, 0, w, h).data, best = null, bl = -1, lo = [0, 0, 0], n = 0;
-        for (var i = 0; i < d.length; i += 4) { var r = d[i], g = d[i + 1], b = d[i + 2], l = r + g + b, sat = Math.max(r, g, b) - Math.min(r, g, b); if (l + sat * 2 > bl && l < 700) { bl = l + sat * 2; best = [r, g, b]; } if (i / 4 >= w * h * 0.6) { lo[0] += r; lo[1] += g; lo[2] += b; n++; } }
-        var c = ['rgb(' + best.join(',') + ')', 'rgb(' + lo.map(function (v) { return Math.round(v / n); }).join(',') + ')']; LIGHT[img.src] = c; put(c);
-      } catch (e) {}
-    }
-    if (img.complete && img.naturalWidth) go(); else img.addEventListener('load', go, { once: true });
   }
 
   /* Стили иллюстрации: какие стили дают главе свою картинку (картинка «<глава>-<стиль>.webp»), без своего списка в интерфейсе */
