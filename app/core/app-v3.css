@@ -714,20 +714,38 @@ mark.ask.fade{background:rgba(242,246,248,.05);color:inherit;text-decoration-col
 .ob-dots li{width:6px;height:6px;border-radius:999px;background:var(--line-2);transition:transform .25s var(--ease),background-color .25s}
 .ob-dots li.was{background:var(--meta)}
 .ob-dots li.on{background:var(--ink);transform:scale(1.5)}
-.ob-stage{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:safe center;gap:14px;padding:10px 16px 8px;overflow-y:auto;scrollbar-width:none}
-.ob-art{position:relative;flex:none;height:clamp(116px,26cqh,240px);border-radius:20px;overflow:hidden}
-.onb[data-step="5"] .ob-art{height:clamp(130px,32cqh,330px)}
-.onb:not(.has-map):not(.has-ill) .ob-art{display:none}
-.ob-art>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transform:scale(1.03);transition:opacity .32s cubic-bezier(.16,1,.3,1),transform .45s cubic-bezier(.16,1,.3,1)}
+.ob-stage{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding:6px 16px 8px;overflow:hidden auto;scrollbar-width:none}
+.ob-top,.ob-foot{position:relative;z-index:2}
+/* мир вокруг стиха: картина сверху; верх уходит под панель, низ — под стих (он несёт свою подложку) */
+.ob-world{position:absolute;left:0;right:0;top:0;height:64%;max-width:none!important;overflow:hidden;pointer-events:none}
+/* камера спускается: сначала небо и город, потом — двое у колодца */
+.ob-world img{position:absolute;left:0;bottom:0;width:100%;height:122%;object-fit:cover;transform:translateY(12%) scale(1.07);transition:transform 1.2s cubic-bezier(.16,1,.3,1),opacity .45s var(--ease)}
+.ob-world img.sleep{filter:grayscale(1) brightness(.54) contrast(.9);opacity:.96}
+.app[data-theme=light] .ob-world img.sleep{filter:grayscale(1) brightness(1.25) contrast(.75)}
+.ob-world::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--ground) 0,rgba(var(--ground-rgb),.72) 92px,rgba(var(--ground-rgb),0) 180px,rgba(var(--ground-rgb),0) 62%,var(--ground) 100%)}
+.onb[data-step="1"] .ob-world img{transform:translateY(8%) scale(1.05)}.onb[data-step="1"] .ob-world img.sleep{opacity:.72}
+.onb[data-step="2"] .ob-world img{transform:scale(1.025)}.onb[data-step="2"] .ob-world img.sleep{opacity:.3}
+.onb:is([data-step="3"],[data-step="4"]) .ob-world img{transform:scale(1.01)}.onb:is([data-step="3"],[data-step="4"]) .ob-world img.sleep{opacity:.55}
+.onb[data-step="5"] .ob-world img{transform:none}.onb[data-step="5"] .ob-world img.sleep{opacity:0}
+.onb[data-step="5"]:not(.has-ill) .ob-world img.sleep{opacity:.96}
+.ob-art{position:relative;flex:1 1 0;min-height:128px}
+.onb:not(.has-map) .ob-art{visibility:hidden}
+.onb[data-step="5"] .ob-art{display:none}
+.ob-art>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:20px;overflow:hidden;opacity:0;transform:scale(1.03);transition:opacity .3s,transform .45s cubic-bezier(.16,1,.3,1)}
+.ob-verse{position:relative;z-index:0;flex:none;padding:0 4px}
+/* подложка стиха едет вместе с ним; тени вместо высоты, чтобы не удлинять прокрутку */
+.ob-verse::before{content:"";position:absolute;z-index:-1;left:-100vw;right:-100vw;top:-56px;bottom:-24px;background:linear-gradient(180deg,rgba(var(--ground-rgb),0),var(--ground) 56px);box-shadow:0 100px var(--ground),0 200px var(--ground),0 300px var(--ground),0 400px var(--ground),0 500px var(--ground),0 600px var(--ground),0 700px var(--ground);pointer-events:none}
+.onb.has-map .ob-verse::before{top:-12px;background:linear-gradient(180deg,rgba(var(--ground-rgb),0),var(--ground) 12px)}
+.ob-w{animation:obWord .5s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*38ms + 120ms)}
+@keyframes obWord{from{opacity:0;translate:0 7px}}
 .ob-eye{display:flex;align-items:center;gap:10px;margin-bottom:18px;font:500 12px/16px var(--f);color:var(--meta)}
 .ob-eye img{width:40px;height:auto}
-.onb.has-map .ob-eye,.onb.has-ill .ob-eye{display:none}
+.onb.has-map .ob-eye{display:none}
+.app[data-theme=light] .ob-eye img{filter:brightness(0) opacity(.82)}
 .ob-map{background:var(--surface)}
 .ob-map img{width:100%;height:100%;object-fit:contain}
 .ob-map span{position:absolute;left:10px;bottom:10px;padding:5px 10px;border-radius:999px;background:var(--ground);font:500 12px/16px var(--f);color:var(--ink)}
-.ob-ill img{width:100%;height:100%;object-fit:cover}
-.onb.has-map .ob-map,.onb.has-ill .ob-ill{opacity:1;transform:none}
-.ob-verse{flex:none;padding:0 4px}
+.onb.has-map .ob-map{opacity:1;transform:none}
 .ob-verse p{margin:0;font:400 18px/29px var(--f);color:var(--ink)}
 .onb.big .ob-verse p{font-size:22px;line-height:34px}
 .onb[data-step="0"] .ob-verse p,.onb[data-step="1"] .ob-verse p{font-size:26px;line-height:39px;letter-spacing:-.005em}
@@ -736,9 +754,12 @@ mark.ask.fade{background:rgba(242,246,248,.05);color:inherit;text-decoration-col
 .ob-verse .ws-m::after{transition:transform .5s cubic-bezier(.16,1,.3,1)}
 .ob-verse .ob-qm{opacity:0;transform:scale(.6);transition:opacity .25s,transform .35s cubic-bezier(.16,1,.3,1)}
 .onb.has-quest .ob-qm{opacity:1;transform:none}
-.ob-under{display:grid;flex:none;padding-bottom:8px}
+.ob-under{position:relative;z-index:1;display:grid;flex:none;padding-bottom:8px}
 .ob-under>div{grid-area:1/1;align-self:start;opacity:0;transform:translateY(12px);visibility:hidden;transition:opacity .25s,transform .4s cubic-bezier(.16,1,.3,1),visibility 0s .25s}
 .onb[data-step="2"].has-person .ob-person,.onb[data-step="3"].has-person .ob-person,.onb[data-step="4"].has-quest .ob-q,.onb[data-step="5"] .ob-layers{opacity:1;transform:none;visibility:visible;transition-delay:.08s,.08s,0s}
+/* место под стихом занимает только то, что сейчас видно — остальное отдано картине */
+.onb:not([data-step="2"],[data-step="3"]) .ob-person,.onb:not([data-step="4"]) .ob-q,.onb:not([data-step="5"]) .ob-layers{position:absolute;left:0;right:0;top:0}
+.onb:is([data-step="0"],[data-step="1"]) .ob-under{display:none}
 .ob-person{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:20px;background:var(--surface)}
 .ob-person img{width:52px;height:52px;border-radius:999px;object-fit:cover;background:var(--surface-2)}
 .ob-person b{display:block;font:700 15px/20px var(--f);color:var(--ink)}
@@ -767,8 +788,8 @@ mark.ask.fade{background:rgba(242,246,248,.05);color:inherit;text-decoration-col
 .onb.ob-ghost{z-index:120;pointer-events:none;animation:obOut .44s cubic-bezier(.7,0,.84,0) both}
 .ob-ghost .ob-in{animation:none}
 @keyframes obOut{to{opacity:0;transform:translateY(-24px)}}
-@container (max-height:700px){.onb h1{font-size:20px;line-height:26px}.ob-verse p{font-size:16px;line-height:25px}.onb[data-step] .ob-verse p{font-size:18px;line-height:28px}.onb[data-step="3"] .ob-verse p,.onb[data-step="4"] .ob-verse p,.onb[data-step="5"] .ob-verse p{font-size:16px;line-height:25px}.ob-who{margin-bottom:5px}.onb.big .ob-verse p{font-size:19px;line-height:28px}.ob-art,.onb[data-step="5"] .ob-art{height:112px}.onb[data-step="4"] .ob-art{display:none}.ob-top{padding-top:36px}.ob-foot{gap:10px;padding-bottom:16px}.ob-person img{width:44px;height:44px}.ob-logo img{width:52px}.ob-layers button{height:42px}}
-@media (prefers-reduced-motion:reduce){.ob-art>div,.ob-under>div,.ob-verse .ws-m::after,.ob-verse .ob-qm{transform:none;transition:opacity .15s}.ob-verse .ws-m:not(.on)::after{opacity:0}.ob-in,.ob-q.answered .ob-a{animation:none}.onb.ob-ghost{animation:obOut .15s linear both}}
+@container (max-height:700px){.onb h1{font-size:20px;line-height:26px}.ob-verse p{font-size:16px;line-height:25px}.onb[data-step] .ob-verse p{font-size:18px;line-height:28px}.onb[data-step="3"] .ob-verse p,.onb[data-step="4"] .ob-verse p,.onb[data-step="5"] .ob-verse p{font-size:16px;line-height:25px}.ob-who{margin-bottom:5px}.onb.big .ob-verse p{font-size:19px;line-height:28px}.onb[data-step="3"] .ob-under{display:none}.ob-world::after{background:linear-gradient(180deg,var(--ground) 0,rgba(var(--ground-rgb),.6) 64px,rgba(var(--ground-rgb),0) 120px,rgba(var(--ground-rgb),0) 62%,var(--ground) 100%)}.onb[data-step="4"] .ob-art{display:none}.ob-art{min-height:150px}.ob-eye{margin-bottom:10px}.ob-top{padding-top:30px}.ob-stage{gap:10px}.ob-foot{gap:10px;padding-bottom:16px}.ob-person img{width:44px;height:44px}.ob-layers button{height:44px}}
+@media (prefers-reduced-motion:reduce){.ob-w{animation:none}.ob-world img{transform:none!important;transition:opacity .15s}.ob-art>div,.ob-under>div,.ob-verse .ws-m::after,.ob-verse .ob-qm{transform:none;transition:opacity .15s}.ob-verse .ws-m:not(.on)::after{opacity:0}.ob-in,.ob-q.answered .ob-a{animation:none}.onb.ob-ghost{animation:obOut .15s linear both}}
 .onb:focus{outline:none}
 
 /* ---------- Профиль: путь по книге ---------- */
@@ -1018,9 +1039,8 @@ mark.ask.fade{background:rgba(242,246,248,.05);color:inherit;text-decoration-col
 .screen:has(>.scroll>.ws-fhero,>.scroll>.ws-phead)>.fixbtn{padding-left:max(16px,calc((100% - 608px)/2));padding-right:max(16px,calc((100% - 608px)/2))}
 .ws-fhero,.ws-phead{border-radius:0 0 28px 28px}
 .ws-fhero{height:420px}
-.onb>*{width:100%;max-width:600px;margin-left:auto;margin-right:auto;box-sizing:border-box}
-.onb .ob-art{height:clamp(200px,34cqh,380px)}
-.onb[data-step="5"] .ob-art{height:clamp(220px,36cqh,400px)}
+.onb>:is(.ob-top,.ob-stage,.ob-foot){padding-left:max(20px,calc((100% - 600px)/2));padding-right:max(20px,calc((100% - 600px)/2))}
+.ob-world{height:68%}
 .onb .ob-verse p,.onb[data-step] .ob-verse p{font-size:24px;line-height:37px}
 .onb[data-step="0"] .ob-verse p,.onb[data-step="1"] .ob-verse p,.onb[data-step="2"] .ob-verse p{font-size:32px;line-height:48px}
 }
@@ -1127,7 +1147,7 @@ mark.ask.fade{background:rgba(242,246,248,.05);color:inherit;text-decoration-col
 .app[data-theme=light] .nav{background:rgba(255,255,255,.92)}
 .app[data-theme=light] .btn{color:var(--on-lime)}
 /* светлая тема: поверхности на картинке остаются графитовыми (тёмный герой), остальное — светлое */
-.app[data-theme=light] :is(.cover:not(.typo),.dface,.home-cover,.viewer,.vback,.ach,.pstrip,.onb,.coach,.bn.hero,.hm-bn){--ground:#0D171B;--ground-rgb:13,23,27;--ground-top:#17272E;--surface:#17272E;--surface-2:#23383F;--ink:#F6F8F7;--text:#E3EAEC;--meta:#A6B6C0;--muted:#A6B6C0;--accent:#8FA5AE;--track:rgba(246,248,247,.2);color:var(--ink)}
+.app[data-theme=light] :is(.cover:not(.typo),.dface,.home-cover,.viewer,.vback,.ach,.pstrip,.coach,.bn.hero,.hm-bn){--ground:#0D171B;--ground-rgb:13,23,27;--ground-top:#17272E;--surface:#17272E;--surface-2:#23383F;--ink:#F6F8F7;--text:#E3EAEC;--meta:#A6B6C0;--muted:#A6B6C0;--accent:#8FA5AE;--track:rgba(246,248,247,.2);color:var(--ink)}
 .app[data-theme=light] .phead{--ink:#F2F6F8;--meta:#B5C3C9;--muted:#9FB0B7;color:var(--ink)}
 .app[data-theme=light] .ach{background:rgba(23,39,46,.96)}
 .app[data-theme=light] :is(.cover.typo,.door.typo) .tabs button:not(.on){color:#3A4448}
@@ -1196,7 +1216,7 @@ mark.ask.fade{background:rgba(242,246,248,.05);color:inherit;text-decoration-col
 .phead .bwrap.seen .ph{display:none}
 
 /* Встреча и тёмные обложки остаются графитовыми — свои линии и мягкие поверхности */
-.app[data-theme=light] :is(.onb,.hm-bn){--line:rgba(242,246,248,.1);--line-2:rgba(242,246,248,.2);--m-person:#E3B76B;--m-place:#5FC2C9}
+.app[data-theme=light] .hm-bn{--line:rgba(242,246,248,.1);--line-2:rgba(242,246,248,.2);--m-person:#E3B76B;--m-place:#5FC2C9}
 /* ---------- Карточка факта (08-fact-card.js): шесть направлений — свой знак, тон и сцена ---------- */
 .app{--dir-power:#C0B4FA;--dir-life:#F0A985;--dir-faith:#EAC27B;--dir-nature:#94D7AE;--dir-word:#95C2F0;--dir-people:#EAB0D1}
 .app[data-theme=light]{--dir-power:#5443AE;--dir-life:#9A4421;--dir-faith:#7A4F08;--dir-nature:#1D6843;--dir-word:#1F5892;--dir-people:#91346A}

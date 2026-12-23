@@ -274,19 +274,39 @@
     var v = VERSE['JHN.4.9'], t = esc(v.t).replace('Женщина Самарянская', '<span class="ws-m ob-p">Женщина Самарянская</span>').replace('Самарянки?', '<span class="ws-m place ob-pl">Самарянки?</span>');
     var st = styleSet(4), pic = st && st.list.length ? (st.list.filter(function (s) { return s.id === 'anime'; })[0] || st.list[0]).image : 'assets/ill/jhn4-anime.webp';
     d.innerHTML = '<div class="ob-top"><button class="ob-aa" data-act="onbfs" aria-pressed="false" aria-label="Крупный текст">Аа</button><ol class="ob-dots" aria-hidden="true">' + OB.map(function () { return '<li></li>'; }).join('') + '</ol><button class="ob-skip" data-act="onb" data-id="skip">Пропустить</button></div>' +
-      '<div class="ob-stage"><div class="ob-art"><div class="ob-map"><img src="assets/map/flat/place-jacobs-well.webp" alt="Самария на карте, отмечен колодец Иакова"><span>Сихарь · колодец Иакова</span></div><div class="ob-ill"><img src="' + pic + '" alt="Картина к главе 4: разговор у колодца"></div></div>' +
+      // мир вокруг стиха: картина главы сначала спит, и с каждым шагом в неё приходит цвет
+      '<div class="ob-world" role="img" aria-label="Картина к главе 4: разговор у колодца"><img src="' + pic + '" alt="" data-inset="0.28,0.2" decoding="async"><img class="sleep" src="' + pic + '" alt="" data-inset="0.28,0.2" decoding="async"></div>' +
+      '<div class="ob-stage"><div class="ob-art"><div class="ob-map"><img src="assets/map/flat/place-jacobs-well.webp" alt="Самария на карте, отмечен колодец Иакова"><span>Сихарь · колодец Иакова</span></div></div>' +
       '<div class="ob-verse"><span class="ob-eye"><img src="assets/brand/logo-mark.webp" alt="">Евангелие от Иоанна · глава 4</span><p><sup>4:9</sup>' + t + '<span class="ws-q ob-qm" aria-hidden="true">?</span></p></div>' +
       '<div class="ob-under"><div class="ob-person"><img src="assets/chars/samaritan-woman.webp" alt=""><span><b>Самарянка</b><span>Пришла к колодцу за водой и оставила водонос (4:7, 4:28)</span></span></div>' +
       '<div class="ob-q"><span class="ob-who">' + MASCOT(30) + 'Путеводитель спрашивает</span><p>' + OBQ.q + '</p><div>' + OBQ.o.map(function (o, i) { return '<button data-obq="' + i + '">' + o + '</button>'; }).join('') + '</div><p class="ob-a" aria-live="polite">' + OBQ.a + ' <em>' + OBQ.s + '</em></p></div>' +
       '<div class="ob-layers" role="group" aria-label="Слои">' + LIVE2.map(function (x) { return '<button data-act="onbsel" data-id="' + x[0] + '"><i>' + I(x[1], 20, 'currentColor', 1.9) + '</i><span>' + x[2] + '</span><em>' + I('check', 14, 'currentColor', 2.8) + '</em></button>'; }).join('') + '</div></div></div>' +
       '<div class="ob-foot"><div aria-live="polite"><h1></h1><p></p></div><button class="btn w ob-go" data-act="onb"></button></div>';
+    // первый кадр: стих складывается слово в слово
+    var line = d.querySelector('.ob-verse p'), n = 0;
+    [].slice.call(line.childNodes).forEach(function (node) {
+      if (node.nodeType === 1) { node.classList.add('ob-w'); node.style.setProperty('--i', n++); return; }
+      var frag = document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach(function (w) {
+        if (!w) return; if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
+        var sp = document.createElement('span'); sp.className = 'ob-w'; sp.style.setProperty('--i', n++); sp.textContent = w; frag.appendChild(sp);
+      });
+      line.replaceChild(frag, node);
+    });
+    artScan(d);
+  }
+  // слой вырастает из своего слова в стихе
+  function obGrow(d, word, box) {
+    if (!box || !box.animate || reduced()) return;
+    var w = d.querySelector(word).getClientRects()[0], r = box.getBoundingClientRect(); if (!w || !r.width) return;
+    box.animate([{ opacity: 0, transform: 'translate(' + (w.left + w.width / 2 - r.left - r.width / 2) + 'px,' + (w.top + w.height / 2 - r.top - r.height / 2) + 'px) scale(.2)' }, { opacity: .15, offset: .4 }, { opacity: 1, transform: 'none' }], { duration: 450, delay: 90, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
   }
   function showOnboarding() {
     var d = app.querySelector('.onb');
     if (!d) { d = document.createElement('div'); d.className = 'onb'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'Знакомство с BSA'); app.appendChild(d); }
     if (!d.querySelector('.ob-stage')) obBuild(d);
     var s = OB[onb], sel = obSel(), big = ui.fs >= 18;
-    var ve = d.querySelector('.ob-verse'), y0 = d.dataset.step != null ? ve.getBoundingClientRect().top : null;
+    var ve = d.querySelector('.ob-verse'), was = d.dataset.step != null ? +d.dataset.step : -1, y0 = was >= 0 ? ve.getBoundingClientRect().top : null;
     d.dataset.step = onb;
     var layer = function (k, from) { return onb >= from && (onb < 5 || sel.indexOf(k) >= 0); };
     var on = { mark: layer('bsa.dossier', 1), place: layer('bsa.map', 1), person: layer('bsa.dossier', 2), map: layer('bsa.map', 3), quest: layer('bsa.research', 4), ill: layer('bsa.illustrations', 5) };
@@ -303,6 +323,10 @@
     d.querySelector('.ob-stage').scrollTop = 0;
     var dy = y0 == null ? 0 : y0 - ve.getBoundingClientRect().top;
     if (Math.abs(dy) > 2 && ve.animate && !reduced()) ve.animate([{ transform: 'translateY(' + dy + 'px)' }, { transform: 'none' }], { duration: 420, easing: EASE_IN });
+    if (was >= 0 && was < onb) {
+      if (onb === 2 && on.person) obGrow(d, '.ob-p', d.querySelector('.ob-person'));
+      if (onb === 3 && on.map) obGrow(d, '.ob-pl', d.querySelector('.ob-map'));
+    }
     d.setAttribute('aria-label', 'Знакомство с BSA, шаг ' + (onb + 1) + ' из ' + OB.length);
     if (!d.contains(document.activeElement)) { d.tabIndex = -1; d.focus({ preventScroll: true }); }
   }
@@ -311,7 +335,7 @@
     var t = e.target.closest && e.target.closest('[data-obq]'); if (!t) return;
     var q = t.closest('.ob-q'); q.classList.add('answered');
     [].forEach.call(q.querySelectorAll('[data-obq]'), function (b) { var x = b === t; b.classList.toggle('on', x); b.setAttribute('aria-pressed', x); });
-    var st = q.closest('.ob-stage'); setTimeout(function () { st.scrollTo({ top: st.scrollHeight, behavior: 'smooth' }); }, 60);
+    var st = q.closest('.ob-stage'); setTimeout(function () { st.scrollTo({ top: st.scrollHeight, behavior: reduced() ? 'auto' : 'smooth' }); }, 60);
   });
   // Переход на главную без разрыва: копия встречи уходит поверх уже нарисованного экрана
   app.addEventListener('click', function (e) {
