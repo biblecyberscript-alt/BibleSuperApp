@@ -77,7 +77,7 @@
     for (var i = 1; i <= LAST; i++) {
       var b = pics ? ill(i) : null, done = H.isRead(i), now = i === n && !done;
       h += '<button class="hm-ch' + (done ? ' done' : '') + (now ? ' now' : '') + '" data-act="read" data-ch="' + i + '" aria-label="Глава ' + i + ': ' + esc(chName(i)) + (done ? ', прочитана' : now ? ', сейчас' : '') + '"' + (now ? ' aria-current="true"' : '') + '>' +
-        '<span class="pic" style="' + tintVars(i) + '">' + (b && b.image ? thumbHtml(b.image) : '') + '<em>' + i + '</em>' + (done ? '<i>' + I('check', 11, 'currentColor', 3.4) + '</i>' : '') + '</span><b>' + esc(chName(i)) + '</b></button>';
+        '<span class="pic" style="' + tintVars(i) + '">' + (b && b.image ? thumbHtml(b.image) : '') + '<em>' + i + '</em>' + (done ? '<i>' + I('check', 11, 'currentColor', 3.4) + '</i>' : '') + '</span><b>' + hyName(chName(i)) + '</b></button>';
     }
     return '<section class="hm-path" aria-labelledby="hmPath"><div class="hm-h"><h2 id="hmPath">' + (title || 'Путь по книге') + '</h2><span>' + (read ? 'Прочитано ' + read + ' из ' + LAST : LAST + ' глава') + '</span></div><div class="hm-rail" id="hrail">' + h + '</div></section>';
   }
@@ -279,7 +279,7 @@
     var h = it.map(function (x) { var on = ui.chTab === x[0]; return '<button class="' + (on ? 'on' : '') + '" data-act="chtab" data-id="' + x[0] + '" aria-pressed="' + on + '"><i>' + I(x[1], 19) + (x[3] ? '<em>' + x[3] + '</em>' : '') + '</i><span>' + x[2] + '</span></button>'; }).join('');
     function tb(id, ic, nm) { var on = ui.chTab === id; return '<button class="' + (on ? 'on' : '') + '" data-act="chtab" data-id="' + id + '" aria-pressed="' + on + '"><i>' + I(ic, 19) + '</i><span>' + nm + '</span></button>'; }
     if (G()) h += tb('plan', 'fguide', 'План');
-    if (H.on('bsa.illustrations') && ill(n) && ill(n).image) h += tb('ill', 'fill', 'Иллюстрации');
+    if (H.on('bsa.illustrations') && ill(n) && ill(n).image) h += tb('ill', 'fill', 'Картины');
     h += SOON2.slice(0, 3).map(function (x) { return '<button class="soon" data-act="toast" data-msg="' + esc(soonMsg(x[1])) + '"><i>' + I(x[0], 19) + '</i><span>' + x[1] + '</span></button>'; }).join('');
     h += '<button class="soon" data-act="ws" data-id="shop"><i>' + I('plus', 19) + '</i><span>Ещё ' + (SOON2.length - 3) + '</span></button>';
     return '<nav class="rib" aria-label="Форматы главы"><div class="tr" id="ribtr">' + h + '</div><div class="trk" id="ribth"></div></nav>';

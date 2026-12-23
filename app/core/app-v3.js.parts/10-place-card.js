@@ -133,7 +133,7 @@
       var who = le && H.on('bsa.dossier') ? (le.participants || []).filter(function (p) { return p.indexOf('person:') === 0; }).slice(0, 3) : [];
       return plSec('Хроника', evs.length + ' ' + plural(evs.length, 'эпизод', 'эпизода', 'эпизодов'),
         '<button class="plchr" data-act="page" data-id="plchron" data-p="' + esc(id) + '"><span class="bars">' + bars(id, evs) + '</span>' +
-        (le ? '<span class="ev"><span class="c">' + chOf(le.ref) + '</span><span class="t"><b>' + esc(le.title) + '</b><small>Последнее прочитанное · ' + esc(rangeRef(le.ref)) + '</small></span>' + (who.length ? '<span class="stk">' + who.map(function (p) { return '<span class="sav">' + avatarOf(p, 's28') + '</span>'; }).join('') + '</span>' : '') + I('right', 16, 'var(--meta)', 2.2) + '</span>' :
+        (le ? '<span class="ev"><span class="c">' + chOf(le.ref) + '</span><span class="t"><b>' + esc(le.title) + '</b><small>' + (H.isRead(chOf(le.ref)) ? 'Последнее прочитанное' : 'В этой главе') + ' · ' + esc(rangeRef(le.ref)) + '</small></span>' + (who.length ? '<span class="stk">' + who.map(function (p) { return '<span class="sav">' + avatarOf(p, 's28') + '</span>'; }).join('') + '</span>' : '') + I('right', 16, 'var(--meta)', 2.2) + '</span>' :
           '<span class="ev"><span class="c">' + I('lock', 16, 'currentColor', 2) + '</span><span class="t"><b>Всё ещё впереди</b><small>Эпизоды откроются по мере чтения</small></span>' + I('right', 16, 'var(--meta)', 2.2) + '</span>') + '</button>');
     }
     if (isM(id)) return plRefs(id, short);

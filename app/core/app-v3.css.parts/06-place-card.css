@@ -16,6 +16,7 @@
 .phead.plh{height:auto;min-height:240px}.phead.plh .col{position:relative;left:auto;top:auto;margin:0 0 0 20px;padding:28px 0 18px}
 .phead.plh.plpg{height:auto;min-height:300px}.phead.plh.plpg .col{top:auto;padding-top:100px}
 :is(.phead.plpg,.phead:has(.plpath)) .col{width:204px}:is(.phead.plpg,.phead:has(.plpath)) h2{hyphens:manual;overflow-wrap:break-word;text-wrap:balance;line-height:1.08}
+.phead.plh .role{max-width:148px}
 .plpath{width:max-content;max-width:calc(100vw - 40px);position:relative;z-index:2}
 
 /* ---------- Тело карточки и страницы места: разделы без коробок вокруг карточек ---------- */

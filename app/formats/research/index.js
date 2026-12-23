@@ -532,7 +532,7 @@
       {"factId": "isaiah-seal", "about": "person:isaiah", "cat": "life", "certainty": "disputed", "dir": "people", "verseId": "JHN.12.39", "phrase": "как еще сказал Исаия", "title": "Оттиск с именем Исаии", "body": ["У Храмовой горы нашли оттиск печати VIII–VII веков до н. э. с именем Исаии. Был ли это сам пророк, исследователи спорят."], "sources": [{"ref": "Ин 12:39", "title": "Исаия", "john": "JHN.12.39"}, {"ref": "Раскопки Э. Мазар в Офеле, булла", "title": "Печать Йешаяху", "external": true}]}
     ],
     questions: {
-      "q:5-19": {"verseId": "JHN.5.19", "lines": "если не увидит Отца творящего", "text": "Чему ты научился, просто глядя на старших?", "options": ["Какому-то делу", "Обращению с людьми"], "reply": {"text": "Иисус говорит, что Сын делает то, что видит у Отца (5:19). А Марк пишет, что земляки знали самого Иисуса как плотника.", "refs": ["JHN.5.19"], "source": "Мк 6:3"}},
+      "q:5-19": {"verseId": "JHN.5.19", "lines": "если не увидит Отца творящего", "text": "Что удаётся перенять, просто глядя на старших?", "options": ["Какому-то делу", "Обращению с людьми"], "reply": {"text": "Иисус говорит, что Сын делает то, что видит у Отца (5:19). А Марк пишет, что земляки знали самого Иисуса как плотника.", "refs": ["JHN.5.19"], "source": "Мк 6:3"}},
       "q:5-39": {"verseId": "JHN.5.39", "lines": "Исследуйте Писания", "text": "Когда ты что-то долго изучаешь, что там ищешь?", "options": ["Ответы", "Новые вопросы"], "reply": {"text": "Собеседники изучали Писания и думали найти в них жизнь. Иисус говорит, что эти Писания свидетельствуют о Нём (5:39).", "refs": ["JHN.5.39"]}},
       "q:10-41": {"verseId": "JHN.10.41", "lines": "все, что сказал Иоанн о Нем, было истинно", "text": "Чьи слова ты запоминаешь надолго?", "options": ["Того, кто умеет удивить", "Того, чьи слова сходятся с делом"], "reply": {"text": "Об Иоанне вспоминают: чудес он не творил, но всё, что говорил об Иисусе, было истинно (10:41).", "refs": ["JHN.10.41"]}}
     }
@@ -969,13 +969,14 @@
   /* ---------- Состояние (только на устройстве) ---------- */
   const get = (field, fallback) => { const v = BSA.storage.get(id, field, null); return v == null ? fallback : v; };
   const put = (field, value) => BSA.storage.set(id, field, value);
-  const profile = () => get('profile', {onboarded: false, answers: {read: null, like: null, time: null}, lastRead: null});
+  const profile = () => { const p = get('profile', null) || {}; return Object.assign({onboarded: false, lastRead: null}, p, {answers: Object.assign({read: null, like: null, time: null}, p.answers)}); };
   const seen = () => get('seen', {reveal: {}, hints: {}, scene: {}});
   const answers = () => get('answers', {});
   const mascotMode = () => BSA.settings.get(id, 'mascot', 'steps');
+  const steps = () => { const s = get('steps', []); return Array.isArray(s) ? s : []; };
   const readChapters = () => BSA.state.readChapters.map(chapterNum);
   function doneSteps() {
-    const own = get('steps', []), read = readChapters();
+    const own = steps(), read = readChapters();
     return allSteps().filter(s => own.includes(s.id) || read.includes(s.chapter)).map(s => s.id);
   }
   const opened = () => BSA.discoveries.list(id, 'fact').map(d => d.id);
@@ -998,7 +999,7 @@
   function markStep(sid) {
     const s = stepById(sid);
     if (!s) return false;
-    const own = get('steps', []);
+    const own = steps();
     if (!own.includes(sid)) { own.push(sid); put('steps', own); }
     if (stepsOf(s.chapter).every(x => doneSteps().includes(x.id))) BSA.progress.markRead('JHN.' + s.chapter);
     openImages();

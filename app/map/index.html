@@ -398,10 +398,10 @@ html:has(.bm[data-flat="1"]), html:has(.bm[data-flat="1"]) body { background: tr
 .bm #bm-more[aria-expanded="true"] { background: #f2f6f8; color: #19252a; }
 .bm[data-pal="parchment"] #bm-more[aria-expanded="true"] { background: #20282b; color: #f6f1e7; }
 .bm-rail { flex: 1; min-width: 0; display: flex; gap: 2px; padding: 0; }
-.bm .bm-rail button { flex: 1; min-width: 0; height: 44px; display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 22px; font: 500 13px/1 var(--f-display); color: var(--mut); transition: background .2s, color .2s; }
+.bm .bm-rail button { flex: 1 1 auto; min-width: 0; padding: 0 6px; white-space: nowrap; height: 44px; display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 22px; font: 500 13px/1 var(--f-display); color: var(--mut); transition: background .2s, color .2s; }
 .bm .bm-rail button svg { width: 16px; height: 16px; flex: none; }
 .bm .bm-rail button:hover { color: var(--fg); }
-.bm .bm-rail button[aria-checked="true"] { background: var(--on-bg); color: var(--on-fg); font-weight: 900; }
+.bm .bm-rail button[aria-checked="true"] { background: var(--on-bg); color: var(--on-fg); font-weight: 700; }
 .bm .bm-lv { display: none; flex: none; height: 36px; align-items: center; gap: 6px; padding: 0 12px 0 10px; border-radius: 18px; border: 1px solid var(--cap-line); font: 500 13px/1 var(--f-display); color: var(--fg); }
 .bm .bm-lv svg { width: 16px; height: 16px; }
 .bm .bm-go { display: none; margin-left: auto; flex: none; height: 44px; padding: 0 18px; border-radius: 22px; background: #b8e026; color: #19252a; font: 900 14px/1 var(--f-display); }
@@ -2989,7 +2989,7 @@ function resize() {
   clampGoal(); invalidate();
 }
 new ResizeObserver(resize).observe(root);
-document.fonts.ready.then(resize);
+document.fonts.ready.then(resize); document.fonts.addEventListener('loadingdone', () => { measureLabels(); invalidate(); });   // начертание догрузилось позже — имена меряем заново, иначе края областей режутся
 // shortcut: при потере WebGL-контекста перезагружаем страницу; заменить на пересоздание буферов, если на лендинге это будет мешать
 canvas.addEventListener('webglcontextlost', e => e.preventDefault()); canvas.addEventListener('webglcontextrestored', () => location.reload());
 
