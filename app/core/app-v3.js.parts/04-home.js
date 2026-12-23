@@ -10,7 +10,7 @@
   // Стих дня: случайный по дате из ключевых стихов (в течение дня не меняется)
   function verseOfDay(date) {
     var kv = window.BSA_KEYVERSES || {}, list = [];
-    Object.keys(kv).forEach(function (n) { kv[n].forEach(function (k) { var id = 'JHN.' + n + '.' + k[0], v = VERSE[id]; if (v && v.t.length <= 150 && !/[:,;]$/.test(v.t)) list.push(v); }); });
+    Object.keys(kv).forEach(function (n) { kv[n].forEach(function (k) { var id = 'JHN.' + n + '.' + k[0], v = VERSE[id]; if (v && v.t.length <= 150 && !/[:,;]$|\[/.test(v.t)) list.push(v); }); });
     if (!list.length) return VERSE['JHN.3.16'];
     var d = date || new Date(), s = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
     s = Math.imul(s ^ (s >>> 7), 2654435761) >>> 0;
@@ -23,17 +23,21 @@
     var b = H.on('bsa.illustrations') ? ill(n) : null, img = b && b.image, bm = ui.bm && ui.bm.ch === n ? ui.bm : { ch: n, v: 1 }, total = CH[n].verses.length, out = [];
     var started = bm.v > 1, cont = started || H.readCount(), pct = Math.round(100 * (bm.v - 1) / total);
     var left = Math.max(1, Math.round(words(n) * (1 - (bm.v - 1) / total) / 150));
-    out.push(banner('hm-hero' + (img ? '' : ' typo'),
-      '<button class="hm-art" data-act="continue" tabindex="-1" aria-hidden="true">' + (img ? '<img src="' + img + '" alt="" data-inset="0.12,0.42">' : '<span class="hm-bignum">' + n + '</span>') + '</button>',
-      '<p class="hm-kick">' + (started ? 'Закладка · стих ' + bm.v + ' · ещё ' + left + ' мин' : cont ? 'Следующая глава · ' + chMeta(n) : 'Начало книги · ' + chMeta(n)) + '</p>' +
-      '<div class="hm-id"><b class="hm-num">' + n + '</b><h2><em>Евангелие от Иоанна</em>' + esc(chName(n)) + '</h2></div>' +
-      '<p class="hm-when">' + esc(chWhen(n)) + '</p>' + (started ? '<span class="hm-bar" role="progressbar" aria-label="Прочитано в главе" aria-valuenow="' + pct + '"><i style="transform:scaleX(' + pct / 100 + ')"></i></span>' : '') +
-      cta('data-act="continue"', started ? 'Продолжить чтение' : cont ? 'Читать главу ' + n : 'Начать читать', true),
+    var done = !started && H.readCount() >= LAST, fin = done && G();
+    if (done) { n = LAST; b = H.on('bsa.illustrations') ? ill(n) : null; img = b && b.image; }
+    var go = !done ? cta('data-act="continue"', started ? 'Продолжить чтение' : cont ? 'Читать главу ' + n : 'Начать читать', true)
+      : fin ? cta('data-act="open" data-open="page:research" data-params="' + esc(JSON.stringify({ page: 'scene', scene: 'finale' })) + '"', 'Оглянуться на книгу', true)
+      : cta('data-act="read" data-ch="1"', 'Читать снова с главы 1', true);
+    out.push(banner('hm-hero' + (img ? '' : ' typo') + (done ? ' hm-done' : ''),
+      '<button class="hm-art" data-act="' + (done ? 'read' : 'continue') + '" data-ch="1" tabindex="-1" aria-hidden="true">' + (img ? '<img src="' + img + '" alt="" data-inset="0.12,0.42">' : '<span class="hm-bignum">' + n + '</span>') + '</button>',
+      '<p class="hm-kick">' + (done ? 'Вся книга позади' : started ? 'Закладка · стих ' + bm.v + ' · ещё ' + left + ' мин' : cont ? 'Следующая глава · ' + chMeta(n) : 'Начало книги · ' + chMeta(n)) + '</p>' +
+      '<div class="hm-id"><b class="hm-num">' + n + '</b><h2><em>Евангелие от Иоанна</em>' + (done ? 'Все главы прочитаны' : esc(chName(n))) + '</h2></div>' +
+      '<p class="hm-when">' + (done ? 'Последняя: ' + esc(chName(LAST)) : esc(chWhen(n))) + '</p>' + (started ? '<span class="hm-bar" role="progressbar" aria-label="Прочитано в главе" aria-valuenow="' + pct + '"><i style="transform:scaleX(' + pct / 100 + ')"></i></span>' : '') + go,
       img ? '<button class="hm-style" data-act="nextstyle" data-ch="' + n + '" aria-label="Стиль иллюстрации: ' + esc(styleName(b)) + ', сменить">' + I('style', 15) + esc(styleName(b)) + '</button>' : ''));
     var vd = verseOfDay(), vc = chOf(vd.id);
     out.push(banner('hm-verse', '<div class="hm-art"><img src="assets/home/verse.webp" alt="" loading="lazy"></div>',
       '<p class="hm-kick">Стих дня · ' + ref(vd.id) + ' · ' + esc(chName(vc)) + '</p><blockquote' + (vd.t.length > 100 ? ' class="long"' : '') + '>«' + esc(vd.t) + '»</blockquote>' + cta('data-act="goverse" data-id="' + vd.id + '"', 'Открыть в тексте')));
-    var gb = gz('home.banners')[0];
+    var gb = !done && gz('home.banners')[0];
     if (gb) out.push(banner('hm-guide', '<div class="hm-art"><img src="assets/home/guide.webp" alt="" loading="lazy"></div>',
       '<p class="hm-kick">Путеводитель</p><h3>' + esc(gb.title) + '</h3><p class="hm-sub">' + esc(gb.subtitle || '') + '</p>' + cta('data-act="open" data-open="' + esc(gb.open) + '" data-params="' + esc(JSON.stringify(gb.params || {})) + '"', esc(gb.cta || 'Открыть')),
       '<span class="hm-mas" aria-hidden="true">' + MASCOT(96, 'joy') + '</span>'));
@@ -65,17 +69,56 @@
   function launcher(n) {
     var act = LIVE2.concat([['bsa.game', 'fgame', 'Игры']]); if (H.status('bsa.keyverses').installed) act.push(['bsa.keyverses', 'star', 'Ключевые стихи']);
     var k = 0, live = act.map(function (x) { var on = H.status(x[0]).enabled; return '<button class="hm-tile' + (on ? '' : ' off') + '" style="--i:' + (k++) + '" data-act="' + (x[0] === 'bsa.game' && !on ? 'fmtopen' : 'fmtlib') + '" data-id="' + x[0] + '"><i class="f-' + x[0].slice(4) + '">' + liveIcon(x[0], x[1]) + '</i><b>' + (SOFT[x[2]] || x[2]) + '</b><span>' + esc(liveStatus(x[0], n)) + '</span></button>'; });
-    var soon = SOON2.slice(0, 5).map(function (x, i) { return '<button class="hm-tile soon" style="--i:' + (5 + i) + '" data-act="toast" data-msg="' + esc(soonMsg(x[1])) + '"><i>' + I(x[0], 21, 'currentColor', 1.6) + '</i><b>' + x[1] + '</b></button>'; });
-    return '<section class="hm-fmt" aria-labelledby="hmFmt"><div class="hm-h"><h2 id="hmFmt">Форматы к главе ' + n + '</h2><button data-act="ws" data-id="mine">Настроить</button></div><div class="hm-grid">' + live.join('') + '</div>' +
-      '<h3 class="hm-soonh">Скоро от сообщества</h3><div class="hm-grid soon">' + soon.join('') + '</div>' +
-      '<button class="hm-more" data-act="ws" data-id="shop"><span>Ещё ' + (SOON2.length - 5) + ' в Мастерской</span>' + I('right', 17, 'currentColor', 2) + '</button></section>';
+    return '<section class="hm-fmt" aria-labelledby="hmFmt"><div class="hm-h"><h2 id="hmFmt">Форматы к главе ' + n + '</h2><button data-act="ws" data-id="mine">Настроить</button></div><div class="hm-grid">' + live.join('') + '</div></section>';
+  }
+  /* Путь по книге: 21 обложка подряд. Прочитанные отмечены, текущая — в рамке, нажатие открывает главу */
+  function bookPath(n) {
+    var read = H.readCount(), pics = H.on('bsa.illustrations'), h = '';
+    for (var i = 1; i <= LAST; i++) {
+      var b = pics ? ill(i) : null, done = H.isRead(i), now = i === n && !done;
+      h += '<button class="hm-ch' + (done ? ' done' : '') + (now ? ' now' : '') + '" data-act="read" data-ch="' + i + '" aria-label="Глава ' + i + ': ' + esc(chName(i)) + (done ? ', прочитана' : now ? ', сейчас' : '') + '"' + (now ? ' aria-current="true"' : '') + '>' +
+        '<span class="pic" style="' + tintVars(i) + '">' + (b && b.image ? thumbHtml(b.image) : '') + '<em>' + i + '</em>' + (done ? '<i>' + I('check', 11, 'currentColor', 3.4) + '</i>' : '') + '</span><b>' + esc(chName(i)) + '</b></button>';
+    }
+    return '<section class="hm-path" aria-labelledby="hmPath"><div class="hm-h"><h2 id="hmPath">Путь по книге</h2><span>' + (read ? 'Прочитано ' + read + ' из ' + LAST : LAST + ' глава') + '</span></div><div class="hm-rail" id="hrail">' + h + '</div></section>';
+  }
+  /* Глава вблизи: вопрос путеводителя, место и человек главы, за чем следить. Только то, что есть в данных; всё нажимается */
+  function chLead(tab, skip) {
+    return ((tab && tab.items) || []).filter(function (x) { return x.entityId !== skip && ent(x.entityId).type !== 'group'; })
+      .map(function (x, i) { return [x, (x.verses || []).length, i]; }).sort(function (a, b) { return b[1] - a[1] || a[2] - b[2]; }).map(function (x) { return x[0]; });
+  }
+  function nearWho(x, kind) {
+    if (!x) return '';
+    var id = x.entityId, e = ent(id), pic = '', v = (x.verses || [])[0];
+    if (kind === 'place') { var pl = placeBlock(id), src = pl && fl(pl.flat || pl.avatar || pl.image); if (src) pic = '<img src="' + src + '" alt="" loading="lazy" decoding="async">'; else pic = I('pin', 34, 'currentColor', 1.6); }
+    else { var p = personBlock(id), im = p && (p.image || p.avatar); pic = im ? '<img src="' + fl(im) + '" alt="" loading="lazy" decoding="async">' : SILH; }
+    return '<button class="hm-who ' + kind + '" data-act="ent" data-id="' + esc(id) + '"><span class="pic">' + pic + '</span><span class="t"><em>' + (kind === 'place' ? 'Место' : 'Человек') + '</em><b>' + esc(e.name) + '</b>' + (v ? '<span>' + ref(v) + '</span>' : '') + '</span></button>';
+  }
+  function nearChapter(n) {
+    var tabs = chapterTabs(n), get = function (id) { return tabs.filter(function (t) { return t.id === id; })[0]; };
+    var places = chLead(get('places')), people = chLead(get('people'), 'person:jesus-christ');
+    var withPic = people.filter(function (x) { var p = personBlock(x.entityId); return p && (p.image || p.avatar); });
+    var placePic = places.filter(function (x) { var p = placeBlock(x.entityId); return p && (p.flat || p.avatar || p.image); });
+    var book = G() ? gBook(n) : null, h = '';
+    var q = book && (book.questions.filter(function (x) { return !x.answered; })[0] || book.questions[0]);
+    if (q) h += '<button class="hm-q" data-act="hmg" data-g="q" data-id="' + esc(q.id) + '" data-v="' + q.verseId + '"><span class="who">' + MASCOT(36) + '<em><b>Путеводитель спрашивает</b>' + ref(q.verseId) + '</em></span><span class="tx">' + esc(q.text) + '</span><span class="go">' + (q.answered ? 'Ответ записан · открыть' : 'Ответить в тексте') + I('arrow', 16, 'currentColor', 2.4) + '</span></button>';
+    var who = nearWho(placePic[0] || places[0], 'place') + nearWho(withPic[0] || people[0], 'person');
+    if (who) h += '<div class="hm-whos">' + who + '</div>';
+    var watch = book ? book.watch.map(function (id) { return book.stops.filter(function (s) { return s.id === id; })[0]; }).filter(Boolean) : [];
+    if (watch.length) h += '<div class="hm-watch"><h3>За чем следить</h3>' + watch.map(function (s) {
+      return '<button data-act="hmg" data-g="f" data-id="' + esc(s.id) + '" data-v="' + s.verseId + '">' + gSign(s.dir, 20) + '<span><b>' + esc(s.title) + '</b><em>' + esc(FDIR[s.dir] ? FDIR[s.dir].name : '') + ' · ' + ref(s.verseId) + '</em></span>' + (s.open ? '<i aria-label="найдено">' + I('check', 14, 'currentColor', 3) + '</i>' : I('right', 16, 'currentColor', 2)) + '</button>';
+    }).join('') + '</div>';
+    return h ? '<section class="hm-near" aria-labelledby="hmNear"><div class="hm-h"><h2 id="hmNear">Глава ' + n + ' вблизи</h2></div>' + h + '</section>' : '';
+  }
+  function soonStrip() {
+    return '<button class="hm-soon" data-act="wsideas"><span class="ics" aria-hidden="true">' + ['faudio', 'fchrono', 'fcards', 'flex'].map(function (k) { return '<i style="--c:' + SOONINFO[k][4] + '">' + I(k, 18, 'currentColor', 1.8) + '</i>'; }).join('') + '</span>' +
+      '<span class="t"><b>' + SOON2.length + ' идей от сообщества</b><span>Отметьте, какие нужны вам</span></span>' + I('right', 18, 'currentColor', 2) + '</button>';
   }
   function renderHome() {
     var n = (ui.bm && ui.bm.ch) || ui.ch, bs = banners(n);
     var intro = !ui.homeSeen; ui.homeSeen = true;
     return '<div class="screen hm' + (intro ? ' intro' : '') + '"><div class="scroll" id="hscroll"><header class="hm-head"><img src="assets/brand/logo.webp" alt="Bible Super App"><button class="hm-search" data-act="search" aria-label="Поиск">' + I('search', 19, 'currentColor', 2) + '</button></header>' +
       '<div class="hm-car"><div class="hm-tr" id="htr">' + bs.join('') + '</div></div><div class="hm-dots" id="hdots">' + bs.map(function (x, i) { return '<button class="' + (i ? '' : 'on') + '" data-i="' + i + '" aria-label="Баннер ' + (i + 1) + ' из ' + bs.length + '"></button>'; }).join('') + '</div>' +
-      launcher(n) + '<p class="hm-promise">Текст Библии неизменен. Форматы работают вокруг него.</p><div class="pad-nav"></div></div></div>';
+      '<div class="hm-low"><div>' + launcher(n) + bookPath(n) + '</div><div>' + nearChapter(n) + soonStrip() + '</div></div><p class="hm-promise">Текст Библии неизменен. Форматы работают вокруг него.</p><div class="pad-nav"></div></div></div>';
   }
   // Карусель: листается пальцем (scroll-snap) и мышью (перетаскивание), точки следят за прокруткой, клик по точке листает
   function wireCar(tr, dots, onIdx) {
@@ -109,6 +152,8 @@
     var sc = document.getElementById('hscroll'); if (!sc) return;
     sc.addEventListener('scroll', function () { var nav = document.getElementById('nav'), dy = sc.scrollTop - (sc._y || 0); if (nav && Date.now() < navCalm) { sc._y = sc.scrollTop; return; } if (nav && Math.abs(dy) > 6) { nav.classList.toggle('hide', dy > 0 && sc.scrollTop > 80); sc._y = sc.scrollTop; navBack(); } }, { passive: true });
     wireCar(document.getElementById('htr'), document.getElementById('hdots'));
+    var rail = document.getElementById('hrail'), now = rail && rail.querySelector('.now');
+    if (now) rail.scrollLeft = now.offsetLeft - 16;
   }
 
   /* Стили иллюстрации: какие стили дают главе свою картинку (картинка «<глава>-<стиль>.webp»), без своего списка в интерфейсе */
@@ -315,7 +360,7 @@
 
   /* Шторка «Слои»: что подключено к тексту главы */
   function openLayers() {
-    var rows = LIVE2.concat([['bsa.game', 'fgame', 'Игровой режим']], H.status('bsa.keyverses').installed ? [['bsa.keyverses', 'star', 'Ключевые стихи']] : []).map(function (x) {
+    var rows = LIVE2.concat([['bsa.game', 'fgame', 'Игры']], H.status('bsa.keyverses').installed ? [['bsa.keyverses', 'star', 'Ключевые стихи']] : []).map(function (x) {
       var st = H.status(x[0]), f = FMT[x[0]];
       return '<button class="lrow" data-act="lswitch" data-id="' + x[0] + '"><span class="li">' + I(x[1], 20) + '</span><span class="t"><b>' + x[2] + '</b><span>' + esc(!st.enabled && st.wanted ? 'Ждёт: ' + (st.blockedBy || []).map(function (b) { return b.label; }).join(', ') : f.sub()) + '</span></span><span class="switch' + (st.wanted ? ' on' : '') + '" role="switch" aria-checked="' + !!st.wanted + '"></span></button>';
     }).join('');

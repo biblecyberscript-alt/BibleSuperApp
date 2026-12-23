@@ -6,7 +6,7 @@
     'bsa.dossier': { name: 'Персонажи', sub: function () { return 'Люди и их связи'; }, icon: 'person', thumb: 'assets/chars/jesus-christ.webp', page: 'dossier' },
     'bsa.research': { name: 'Путеводитель', sub: function () { var p = gPlan(); return p ? 'План · ' + H.readCount() + ' из ' + LAST : 'План чтения с маскотом'; }, icon: 'mascot', page: 'research' },
     'bsa.keyverses': { name: 'Ключевые стихи', sub: function () { return 'Главные стихи глав выделены в тексте'; }, icon: 'star', page: 'keyverses' },
-    'bsa.game': { name: 'Игровой режим', sub: function () { return 'Заместитель Пилата · игра 16+'; }, icon: 'game', page: 'game', thumb: 'assets/thumbs/game.webp', cover: 'formats/game/assets/cover.webp' }
+    'bsa.game': { name: 'Заместитель Пилата', sub: function () { return 'Игра по Ин 18 · 16+'; }, icon: 'game', page: 'game', thumb: 'assets/thumbs/game.webp', cover: 'formats/game/assets/cover.webp' }
   };
   function fthumb(fid) { var f = FMT[fid], b = fid === 'bsa.illustrations' && ill(ui.ch); if (b && b.image) return '<img loading="lazy" decoding="async" src="' + b.image + '" alt="">'; if (f.icon === 'mascot') return MASCOT(40, 'calm'); if (f.thumb) return '<img loading="lazy" decoding="async" src="' + f.thumb + '" alt="">'; return I(f.icon, 24, 'var(--ink)'); }
   function ill(n) { var row = H.zone('chapter.header', { chapterId: 'JHN.' + n }).filter(function (x) { return (x.block || {}).type === 'illustration'; })[0]; return row ? row.block : null; }
