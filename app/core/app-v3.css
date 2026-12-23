@@ -1890,7 +1890,7 @@ mark.ask.g{background:color-mix(in srgb,var(--lime) 16%,transparent)}
 }
 @media (min-width:700px) and (max-width:1079px){
   .cover.rc:not(.typo)>img.ill,.cover.rc:not(.typo)>.air,.dface>img{left:auto;right:0;width:60%}
-  .cover.rc:not(.typo) .shade,.dface>.shade{background:linear-gradient(90deg,color-mix(in srgb,var(--tint) 70%,var(--ground)) 40%,transparent 62%),linear-gradient(180deg,rgba(var(--ground-rgb),.5),transparent 22%,transparent 68%,var(--ground) 97%)}
+  .cover.rc:not(.typo) .shade,.dface>.shade{background:linear-gradient(180deg,rgba(var(--ground-rgb),.4),transparent 22%,transparent 60%,var(--ground) 98%),linear-gradient(90deg,color-mix(in srgb,var(--tint) 70%,var(--ground)) 40%,transparent 62%)}
   .poster{right:auto;width:38%;left:32px;bottom:110px}
   .pnum{font-size:148px}.pname{font-size:26px}.pwhen{font-size:14px}
 }
