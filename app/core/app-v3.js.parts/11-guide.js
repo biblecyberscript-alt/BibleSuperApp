@@ -129,10 +129,9 @@
     if (w) {  // уже открыта — меняется только содержимое
       d = w.querySelector('.gcl'); d.innerHTML = html; d.scrollTop = 0;
       if (d.animate && !reduced()) d.firstElementChild.animate([{ opacity: 0, transform: 'translateX(14px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: EASE_IN });
-      w.querySelector('.gpkw').innerHTML = MPEEK(gFace(kind, m));
     } else {
       w = document.createElement('div'); w.className = 'gsh';
-      w.innerHTML = '<div class="gpkw">' + MPEEK(gFace(kind, m)) + '</div><div class="gcl gsheet" role="dialog" tabindex="-1">' + html + '</div>';
+      w.innerHTML = '<div class="gcl gsheet" role="dialog" tabindex="-1">' + html + '</div>';
       (app.querySelector('.screen') || app).appendChild(w); d = w.querySelector('.gcl'); gSwipe(d);
     }
     d.setAttribute('aria-label', label); gChipUnder(true);
@@ -140,7 +139,9 @@
     d.focus({ preventScroll: true });
   }
   function gChipUnder(on) { var c = document.getElementById('gchip'); if (c) c.classList.toggle('under', on); }
-  function gFace(kind, m) { return kind === 'q' ? (m.answered ? 'joy' : 'think') : 'fact'; }
+  // Маскот стоит внутри шторки и не закрывает стихи; поза — по тому, о чём находка
+  var GPOSE = { power: 'calm', life: 'fact', faith: 'fact', nature: 'hello', word: 'read', people: 'calm' };
+  function gMas(pose, cls) { return '<span class="gmas' + (cls ? ' ' + cls : '') + '">' + MPEEK(pose) + '</span>'; }
   // Открыли остановку или ответили — счётчики чипа и находки в конце главы обновляются на месте
   function gRefresh(n) {
     var b = gBook(n); if (!b) return;
@@ -170,7 +171,7 @@
   function gHead(cls) { return '<button class="gcx" data-act="g" data-g="close" aria-label="Закрыть">' + I('close', 18, 'currentColor', 2.4) + '</button>'; }
   function gQuestionHtml(m, vid) {
     var a = m.answered, ao = a && a.option;
-    var h = '<div class="gbody gqs"><span class="gkick">Вопрос к стиху ' + gref(vid) + '</span><p class="gq">' + esc(m.text) + '</p><div class="gopts">' +
+    var h = '<div class="gbody gqs"><span class="gkick">Вопрос к стиху ' + gref(vid) + '</span><div class="gask">' + gMas(a ? 'joy' : 'think') + '<p class="gq">' + esc(m.text) + '</p></div><div class="gopts">' +
       m.options.map(function (o) { return '<button class="gopt' + (ao === o.id ? ' on' : '') + '" data-act="g" data-g="ans" data-id="' + esc(m.id) + '" data-o="' + o.id + '" aria-pressed="' + (ao === o.id) + '"><i aria-hidden="true">' + GOK + '</i>' + esc(o.label) + '</button>'; }).join('') +
       (m.own ? '<button class="gopt own' + (ao === 'own' ? ' on' : '') + '" data-act="g" data-g="own"' + (ao === 'own' ? ' hidden' : '') + '>Своими словами</button><div class="gown"' + (ao === 'own' ? '' : ' hidden') + '><textarea rows="3" maxlength="500" placeholder="Твой ответ виден только тебе" aria-label="Ответ своими словами">' + esc(ao === 'own' ? a.text || '' : '') + '</textarea><button class="btn sm quiet" data-act="g" data-g="ans" data-id="' + esc(m.id) + '" data-o="own">Сохранить</button></div>' : '') + '</div>';
     if (a) h += '<p class="gsaved" role="status">' + GOK + 'Записано в дневник</p>' + (m.reply ? '<div class="grep"><b>Пометка на полях</b><p>' + gText(m.reply) + '</p></div>' : '');
@@ -180,7 +181,7 @@
     var n = chOf(vid), s = gStop(n, m.id), dir = s ? s.dir : 'word', d = FDIR[dir], cert = s && fcCert(s);
     var v = 0; if (s) gBook(n).stops.some(function (x) { if (x.id === s.id) return true; if (x.dir === dir) v++; return false; });
     var src = (m.sources || []).filter(function (x) { return x.ref || x.title; });
-    return '<div class="gbody fcsheet fc-' + dir + '">' + fcPic(dir, v % 3) + '<div class="fc-b"><div class="fc-h"><span class="fc-mark">' + factIcon(dir, 20) + '</span><span class="fc-dir">' + d.name + '<em>стих ' + gref(m.origin ? m.origin.verseId : vid) + '</em></span></div>' +
+    return '<div class="gbody fcsheet fc-' + dir + '">' + fcPic(dir, v % 3) + '<div class="fc-b"><div class="fc-h"><span class="fc-mark">' + factIcon(dir, 20) + '</span><span class="fc-dir">' + d.name + '<em>стих ' + gref(m.origin ? m.origin.verseId : vid) + '</em></span>' + gMas(m.fresh ? 'joy' : GPOSE[dir] || 'fact', m.fresh ? 'hop' : '') + '</div>' +
       '<h2 class="fc-t">' + esc(m.title) + '</h2>' + (m.body || []).map(function (p) { return '<p class="fc-s">' + lr(esc(p)) + '</p>'; }).join('') +
       (cert ? '<p class="fc-note"><b>' + cert[0].charAt(0).toUpperCase() + cert[0].slice(1) + '.</b> ' + cert[1] + '</p>' : '') +
       (src.length ? '<details class="gsrc" ontoggle="if(this.open)this.scrollIntoView({block:\'nearest\'})"><summary>Источники · ' + src.length + I('down', 14, 'currentColor', 2.4) + '</summary><div class="fc-sources"><ul>' + src.map(function (x) { return '<li><b>' + esc(x.ref || '') + '</b>' + (x.title ? '<span>' + esc(x.title) + '</span>' : '') + (x.text ? '<blockquote>' + x.text.map(function (t) { return '<p><sup>' + esc(t[0]) + '</sup>' + esc(t[1]) + '</p>'; }).join('') + '</blockquote>' : '') + '</li>'; }).join('') + '</ul></div></details>' : '') +
@@ -189,6 +190,7 @@
   }
   function gSwipe(d) {
     var y0 = null;
+    d.addEventListener('click', function (e) { var g = e.target.closest && e.target.closest('.gmas'); if (g) { g.classList.remove('nod', 'hop'); void g.offsetWidth; g.classList.add('nod'); } });
     d.addEventListener('touchstart', function (e) { var b = d.querySelector('.gbody'); y0 = b && b.scrollTop > 0 ? null : e.touches[0].clientY; }, { passive: true });
     d.addEventListener('touchend', function (e) { if (y0 != null && e.changedTouches[0].clientY - y0 > 70) gCloseCloud(); y0 = null; }, { passive: true });
   }
@@ -301,10 +303,12 @@
       var f = gFactObj(s), full = gAllMarks(b.n).filter(function (g) { return g.mark.id === s.id; })[0];
       f.body = full ? full.mark.body : [s.short]; return f;
     }), { size: 'row' }) + '</div>';
-    var twins = {}; shut.forEach(function (s) { twins[s.verseId] = (twins[s.verseId] || 0) + 1; });  // две находки на одном стихе подписываем направлением
+    // две находки на одном стихе подписываем направлением, а если и оно одно — названием
+    var twins = {}; shut.forEach(function (s) { twins[s.verseId] = (twins[s.verseId] || 0) + 1; twins[s.verseId + s.dir] = (twins[s.verseId + s.dir] || 0) + 1; });
     if (shut.length) h += '<h3>' + (open.length ? 'Ещё не открыты' : 'Ждут в тексте') + '</h3><p class="ghint">Нажми — окажешься у нужного стиха.</p><ul class="gmiss">' + shut.map(function (s) {
       var two = twins[s.verseId] > 1;
-      return '<li' + (two ? ' class="gtwin"' : '') + '><button class="fc-' + s.dir + '" data-act="g" data-g="goto" data-k="f" data-id="' + esc(s.id) + '" data-v="' + s.verseId + '" aria-label="Стих ' + gref(s.verseId) + ': ' + FDIR[s.dir].name + '">' + factIcon(s.dir, 18) + '<b>' + gref(s.verseId) + '</b>' + (two ? '<em>' + FDIR[s.dir].short + '</em>' : '') + '</button></li>';
+      var name = twins[s.verseId + s.dir] > 1 && s.title ? s.title : FDIR[s.dir].short;
+      return '<li' + (two ? ' class="gtwin"' : '') + '><button class="fc-' + s.dir + '" data-act="g" data-g="goto" data-k="f" data-id="' + esc(s.id) + '" data-v="' + s.verseId + '" aria-label="Стих ' + gref(s.verseId) + ': ' + FDIR[s.dir].name + '">' + factIcon(s.dir, 18) + '<b>' + gref(s.verseId) + '</b>' + (two ? '<em>' + esc(name) + '</em>' : '') + '</button></li>';
     }).join('') + '</ul>';
     if (b.questions.length) h += '<h3>Вопросы · ' + ans + ' из ' + b.questions.length + '</h3><ul class="gqlist">' + b.questions.map(function (q) {
       var a = q.answered, t = a ? (a.option === 'own' ? a.text : a.label) : '';
@@ -425,11 +429,13 @@
   /* --- Хроника: ответы скрыты, только найденные факты --- */
   function pageGChron() {
     var c = gpage({ page: 'chronicle' }); if (!c) return titled('Хроника', '');
-    var chs = c.chapters || [];
-    var body = '<header class="gdh"><h1>Хроника</h1><p>События пройденных шагов по порядку</p></header>';
+    var chs = c.chapters || [], evn = chs.reduce(function (x, ch) { return x + ch.events.length; }, 0);
+    var body = '<header class="gdh gchrh"><div><h1>Хроника</h1><p>' + (chs.length ? chs.length + ' ' + plural(chs.length, 'глава', 'главы', 'глав') + ' · ' + evn + ' ' + plural(evn, 'событие', 'события', 'событий') + ', от последних к первым' : 'События пройденных шагов') + '</p></div>' + (chs.length ? gMas('read') : '') + '</header>';
     if (!chs.length) body += '<div class="gempty2">' + MPEEK('read') + '<p>Здесь появятся события, когда пройдёшь первый шаг.</p></div>';
     body += '<div class="grail chron">' + chs.map(function (ch) {
-      return '<div class="gchap"><span class="c">' + ch.chapter + '</span><b>' + esc(ch.title || 'Глава ' + ch.chapter) + '</b></div>' + ch.events.map(function (e) {
+      var art = gImg(ch.chapter);
+      return '<button class="gchap' + (art ? ' art' : '') + '" data-act="g" data-g="chapter" data-id="' + ch.chapter + '"' + (art ? '' : ' style="' + tintVars(ch.chapter) + '"') + '>' + (art ? '<img loading="lazy" decoding="async" data-inset="0,.34" src="' + esc(art.image) + '" alt="">' : '') +
+        '<span><i>' + ch.chapter + '</i><b>' + esc(ch.title || 'Глава ' + ch.chapter) + '</b></span></button>' + ch.events.map(function (e) {
         var ppl = H.on('bsa.dossier') ? (e.people || []).filter(function (p) { return ent(p).type === 'person'; }) : [];
         return '<div class="gnode done"><span class="gdot">' + I('check', 11, 'currentColor', 3.4) + '</span><span class="x"><b>' + esc(e.title) + '</b><span class="meta">' + esc(e.label) + (e.place && H.on('bsa.map') ? ' · ' + esc(ent(e.place).name) : '') + '</span>' +
           (e.thought ? '<p class="gcth">' + lr(esc(e.thought.text || e.thought)) + '</p>' : '') +
@@ -438,7 +444,20 @@
           (ppl.length ? '<span class="stack sm">' + ppl.slice(0, 4).map(function (p) { return avatarOf(p, 's28'); }).join('') + '</span>' : '') + '</span></div>';
       }).join('');
     }).join('') + '</div>';
+    requestAnimationFrame(gCrops);
     return gPage('gdiary', body, gMenuBtn());
+  }
+  // Кадры из иллюстраций главы: без срезанных лиц; повторная сцена той же главы — крупный план
+  function gCrops() {
+    app.querySelectorAll('.gchap.art img').forEach(function (im) { frame(im); });
+    app.querySelectorAll('.gqpic img').forEach(function (im) {
+      var k = +im.dataset.k || 0, a = window.BSA_ART && BSA_ART.of(im.getAttribute('src')), w = im.parentNode.clientWidth, h = im.parentNode.clientHeight;
+      if (!k || !a || !w) { frame(im); return; }
+      var t = a.tight, b = a.box, z = k % 2 ? 1.9 : 1.5, sc = Math.max(w / 720, h / 1600) * z, dw = 720 * sc, dh = 1600 * sc;
+      var cx = k % 2 ? (t[0] + t[2]) / 2 : b[0] + (b[2] - b[0]) * (k % 4 === 2 ? .3 : .7), cy = k % 2 ? (t[1] + t[3]) / 2 : (t[3] + b[3]) / 2;
+      var x = Math.min(0, Math.max(w - dw, w / 2 - cx * dw)), y = Math.min(0, Math.max(h - dh, h * .34 - cy * dh));
+      im.style.cssText = 'width:' + dw.toFixed(1) + 'px;height:' + dh.toFixed(1) + 'px;transform:translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+    });
   }
   function gFactSheet(fid, vid) {
     var n = chOf(vid), s = gStop(n, fid), m = gMarkBy(fid, (s && s.verseId) || vid); if (!s || !m) return;
@@ -473,7 +492,14 @@
       return '<li><button class="' + (t.met ? 'met' : '') + '" data-act="g" data-g="image" data-id="' + t.id + '" aria-label="Образ «' + esc(t.title) + '»: ' + t.met + ' из ' + t.total + '"><span class="gim-r" style="--p:' + Math.round(100 * t.met / t.total) + '">' + GIMGS(t.form, 22) + '</span><span>' + t.met + '/' + t.total + '</span></button></li>';
     }).join('') + '</ul></section>';
     h += '<section class="gleaf"><h2>Твои записи</h2>' + (notes.length ? '<ul class="gnotes">' + notes.slice(-3).reverse().map(gNoteHtml).join('') + '</ul>' + (notes.length > 3 ? '<button class="gto" data-act="g" data-g="plan">Все записи · ' + notes.length + GARR + '</button>' : '') : '<p class="gctx">Здесь соберутся ответы, которые ты запишешь по ходу чтения.</p>') + '</section></div>';
-    if (sq.options.length) h += '<h2 class="gfq" id="gfq1">' + esc(sq.question) + '</h2><div class="gscenes gfsc" role="group" aria-labelledby="gfq1">' + sq.options.map(function (o) { var on = sq.chosen === o.id; return '<button class="gmco q' + (on ? ' on' : '') + '" data-act="g" data-g="finscene" data-id="' + esc(o.id) + '" aria-pressed="' + on + '">' + '<span class="gq" style="' + tintVars(o.chapter) + '"><i>' + o.chapter + '</i><q>' + esc(o.quote) + '</q></span><b>' + esc(o.title) + '</b><span>' + esc(o.label) + '</span></button>'; }).join('') + '</div>';
+    var seen = {};
+    if (sq.options.length) h += '<h2 class="gfq" id="gfq1">' + esc(sq.question) + '</h2><div class="gscenes gfsc" role="group" aria-labelledby="gfq1">' + sq.options.map(function (o) {
+      var on = sq.chosen === o.id, art = gImg(o.chapter), k = seen[o.chapter] || 0; seen[o.chapter] = k + 1;
+      var pic = art ? '<span class="gqpic"><img loading="lazy" decoding="async" data-k="' + k + '" data-inset="0,.4" src="' + esc(art.image) + '" alt=""><q>' + esc(o.quote) + '</q></span>'
+        : '<span class="gqpic flat" style="' + tintVars(o.chapter) + '"><q>' + esc(o.quote) + '</q></span>';
+      return '<button class="gmco q' + (on ? ' on' : '') + '" data-act="g" data-g="finscene" data-id="' + esc(o.id) + '" aria-pressed="' + on + '">' + pic + '<b>' + esc(o.title) + '</b><span>' + esc(o.label) + '</span></button>';
+    }).join('') + '</div>';
+    if (sq.options.length) requestAnimationFrame(gCrops);
     h += '<h2 class="gfq">' + esc(aq.question) + '</h2><div class="gown gfown"><textarea id="gfinq" rows="3" maxlength="500" placeholder="Можно записать здесь — видно только тебе" aria-label="' + esc(aq.question) + '">' + esc(aq.value) + '</textarea><button class="btn sm quiet" data-act="g" data-g="finsave">Сохранить</button></div>';
     var main = s.actions[0], icons = { map: 'map', persons: 'person', chronicle: 'fchrono' };
     h += '<div class="gfacts"><button class="btn w gmain" data-act="open" data-open="' + esc(main.open) + '" data-params="' + esc(JSON.stringify(main.params || {})) + '">' + esc(main.label) + '</button>' +
@@ -500,7 +526,7 @@
         var kb2 = t.matches(':focus-visible');
         gcmd('answer', { questionId: id, option: t.dataset.o, text: txt || undefined }); gReset(); if (gOpenNow) gRefresh(chOf(gOpenNow.vid));
         var cl = app.querySelector('.gsh:not(.out) .gcl'), m = gOpenNow && gMarkBy(id, gOpenNow.vid);
-        if (cl && m) { var bd = cl.querySelector('.gbody'), y = bd ? bd.scrollTop : 0; cl.innerHTML = gQuestionHtml(m, gOpenNow.vid); cl.querySelector('.gbody').scrollTop = y; var pw = app.querySelector('.gsh:not(.out) .gpkw'); if (pw) pw.innerHTML = MPEEK('joy'); (kb2 && cl.querySelector('.gopt.on') || cl).focus({ preventScroll: true }); }
+        if (cl && m) { var bd = cl.querySelector('.gbody'), y = bd ? bd.scrollTop : 0; cl.innerHTML = gQuestionHtml(m, gOpenNow.vid); cl.querySelector('.gbody').scrollTop = y; var gm = cl.querySelector('.gmas'); if (gm) gm.classList.add('hop'); (kb2 && cl.querySelector('.gopt.on') || cl).focus({ preventScroll: true }); }
         break;
       case 'ref': if (gOpenNow) { gPillOn(); gCloseCloud(true); scrollToVerse(t.dataset.v, true); } break;
       case 'back': var pp = gPill; gPillOff(); gPill = null; if (pp) { scrollToVerse(pp.vid, true); setTimeout(function () { gOpenCloud(pp.kind, pp.id, pp.vid, true); }, 380); } break;
