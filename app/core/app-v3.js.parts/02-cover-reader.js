@@ -147,6 +147,46 @@
     marks.forEach(function (m) { if (m.s < pos) return; out += esc(t.slice(pos, m.s)) + m.open + esc(t.slice(m.s, m.e)) + m.close; pos = m.e; });
     return out + esc(t.slice(pos));
   }
+  /* ---------- Подсветка стиха под окном: слова закрашиваются слева направо, при закрытии плавно гаснут ---------- */
+  function litWrap(vid, phrase) {  // phrase — нужные слова; нет такой фразы — весь стих
+    var p = app.querySelector('.v[data-vid="' + vid + '"] > p'), v = VERSE[vid]; if (!p || !v) return;
+    var h = phrase && v.t.indexOf(phrase) >= 0 ? verseText(v, phrase) : '<mark class="ask">' + verseText(v) + '</mark>';
+    p.innerHTML = '<sup>' + vOf(vid) + '</sup>' + h.replace('<mark class="ask">', '<mark class="ask g">');
+  }
+  function unlit(instant, only) {
+    (only || app).querySelectorAll('mark.g:not(.off),.e.lit:not(.off)').forEach(function (m) {
+      var v = m.closest('.v'); if (!v) return;
+      function back() { if (m.isConnected) v.querySelector('p').innerHTML = '<sup>' + vOf(v.dataset.vid) + '</sup>' + verseText(VERSE[v.dataset.vid]); }
+      if (instant || reduced()) back(); else { m.classList.add('off'); setTimeout(back, 340); }
+    });
+  }
+  // Стих целиком в видимой части: ниже шапки и выше того, что выехало снизу (overlayTop — от верха прокрутки)
+  function showVerseAbove(row, overlayTop) {
+    var sc = document.getElementById('rscroll'); if (!sc || !row) return 0;
+    var rt = row.getBoundingClientRect().top - sc.getBoundingClientRect().top, hb = row.offsetHeight, top = 104, vis = overlayTop - 12;
+    if (rt >= top && rt + hb <= vis) return rt;
+    var want = Math.max(top, Math.min(rt, vis - hb)), to = Math.max(0, Math.min(sc.scrollHeight - sc.clientHeight, sc.scrollTop + rt - want));
+    want = rt + sc.scrollTop - to;
+    ui.gJump = Date.now() + 1500;  // сдвиг ради окна — не чтение
+    sc.scrollTo({ top: to, behavior: reduced() ? 'auto' : 'smooth' });
+    return want;
+  }
+  // Ключевой стих: пометка раскрывается под стихом, слова подсвечиваются, ярлык горит
+  function kvToggle(bt) {
+    var row = bt.closest('.v'); if (!row) return;
+    var w = row.querySelector('.kvw'), open = bt.getAttribute('aria-expanded') !== 'true';
+    bt.setAttribute('aria-expanded', open); bt.classList.toggle('on', open);
+    if (w.getAnimations) w.getAnimations().forEach(function (a) { a.cancel(); });
+    if (open) {
+      row.classList.add('kvo'); litWrap(row.dataset.vid);
+      if (w.animate && !reduced()) w.animate([{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: 80, easing: EASE_IN, fill: 'backwards' });
+      var sc = document.getElementById('rscroll'); if (sc) showVerseAbove(row, sc.clientHeight - 90);
+    } else {
+      unlit(false, row);
+      if (!w.animate || reduced()) row.classList.remove('kvo');
+      else w.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: 'linear' }).onfinish = function () { row.classList.remove('kvo'); };
+    }
+  }
   function entityTab(n, tabId) {
     var t = chapterTabs(n).filter(function (x) { return x.id === tabId; })[0]; if (!t) return '';
     function first(it) { return it.verses.slice().sort(function (a, b) { return vOf(a) - vOf(b); })[0]; }
@@ -163,6 +203,7 @@
     var h = '<div class="cut">· · ·</div>' + meetBtn(n);
     if (n === LAST) {
       h += '<section class="end"><div class="ok" style="width:52px;height:52px;border-radius:26px;background:var(--lime);color:var(--ground)">' + I('check', 24, 'currentColor', 2.6) + '</div><h2 style="font-size:26px;text-transform:uppercase">' + (H.readCount() === LAST ? 'Евангелие от Иоанна<br>пройдено' : 'Конец<br>Евангелия') + '</h2><p>' + H.readCount() + ' из ' + LAST + ' · ' + line + '</p>' + pathDots(n, H.readCount() === LAST) + '</section>';
+      if (G()) h += '<div class="gend gend-last">' + gFindBlock(n) + '</div>';
       var gs = H.status('bsa.game');
       h += '<button class="card" style="margin-top:24px" data-act="page" data-id="game"><span class="thumb" style="background:rgba(184,224,38,.14)">' + I('game', 26, 'var(--lime)') + '</span><span class="t"><span class="mono" style="color:var(--lime)">' + (gs.enabled ? 'Открыто' : 'Игра') + '</span><b style="font:700 17px var(--f)">Заместитель Пилата</b><span class="meta">Решения и их последствия по событиям Евангелия</span></span>' + I('right', 18, 'var(--accent)', 2) + '</button>';
       h += '<div class="door" style="height:auto;background:none;margin-top:8px"><div class="row" style="position:static"><button data-act="read" data-ch="' + (n - 1) + '">' + I('left', 18, 'currentColor', 2) + 'Глава ' + (n - 1) + '</button><button class="mid" data-act="chpick">Евангелие от Иоанна' + I('down', 15, 'currentColor', 2.2) + '</button><span></span></div></div>';
