@@ -1,14 +1,14 @@
   /* ---------- Форматы: данные для интерфейса ---------- */
   var OFFICIAL = ['bsa.illustrations', 'bsa.map', 'bsa.dossier', 'bsa.research', 'bsa.game'];
   var FMT = {
-    'bsa.illustrations': { name: 'Иллюстрации', sub: function () { var b = ill(ui.ch); return b ? 'Стиль: ' + styleName(b) : 'Обложки глав'; }, icon: 'image', thumb: 'assets/thumbs/ill.webp', page: 'illustrations' },
+    'bsa.illustrations': { name: 'Иллюстрации', sub: function () { var b = ill(ui.ch); return b ? 'Стиль: ' + styleName(b) : 'Обложки глав'; }, icon: 'image', page: 'illustrations' },
     'bsa.map': { name: 'Карта', sub: function () { return 'Места и маршруты в тексте'; }, icon: 'map', thumb: 'assets/thumbs/map.svg', cover: 'assets/thumbs/map-cover.webp', page: 'map' },
     'bsa.dossier': { name: 'Персонажи', sub: function () { return 'Люди и их связи'; }, icon: 'person', thumb: 'assets/chars/jesus-christ.webp', page: 'dossier' },
     'bsa.research': { name: 'Путеводитель', sub: function () { var p = gPlan(); return p ? 'План · ' + H.readCount() + ' из ' + LAST : 'План чтения с маскотом'; }, icon: 'mascot', page: 'research' },
     'bsa.keyverses': { name: 'Ключевые стихи', sub: function () { return 'Главные стихи глав выделены в тексте'; }, icon: 'star', page: 'keyverses' },
     'bsa.game': { name: 'Игровой режим', sub: function () { return 'Заместитель Пилата · игра 16+'; }, icon: 'game', page: 'game', thumb: 'assets/thumbs/game.webp', cover: 'formats/game/assets/cover.webp' }
   };
-  function fthumb(fid) { var f = FMT[fid]; if (f.icon === 'mascot') return MASCOT(40, 'calm'); if (f.icon === 'owl') return OWL(34); if (f.thumb) return '<img loading="lazy" decoding="async" src="' + f.thumb + '" alt="">'; return I(f.icon, 24, 'var(--ink)'); }
+  function fthumb(fid) { var f = FMT[fid], b = fid === 'bsa.illustrations' && ill(ui.ch); if (b && b.image) return '<img loading="lazy" decoding="async" src="' + b.image + '" alt="">'; if (f.icon === 'mascot') return MASCOT(40, 'calm'); if (f.icon === 'owl') return OWL(34); if (f.thumb) return '<img loading="lazy" decoding="async" src="' + f.thumb + '" alt="">'; return I(f.icon, 24, 'var(--ink)'); }
   function ill(n) { var row = H.zone('chapter.header', { chapterId: 'JHN.' + n }).filter(function (x) { return (x.block || {}).type === 'illustration'; })[0]; return row ? row.block : null; }
   function styleName(b) { return ((b.styles || []).filter(function (s) { return s.id === b.styleId; })[0] || {}).name || ''; }
   function chapterTabs(n) {
@@ -239,7 +239,7 @@
     if (top && top.id === 'plfacts') plSwipe();
     if (top && top.id === 'game') spWire();
     revealImgs(app);
-    app.querySelectorAll('img[data-focus]').forEach(function (im) { if (im.complete) frame(im); else im.onload = function () { frame(im); }; });
+    artScan(app);
     if (!ui.onboarded) showOnboarding();
     if (coach) coachDraw();
     renderPresenter();
@@ -249,16 +249,58 @@
     else if (tk.kind === 'chtab') fadeBelow();
     else if (trans) { if (trans.gh) { putGhost(trans.gh); app.appendChild(trans.dim); } playTrans(trans, performance.now() - trans.t0); }
   }
-  // Сюжет иллюстрации (data-focus — доля высоты картинки) ставится на долю data-t высоты кадра
-  function frame(im, sample) {   // sample — уже загруженная картинка того же стиля, чтобы не ждать загрузки самой im
-    var sz = sample || im, hs = sz.naturalHeight * im.clientWidth / Math.max(1, sz.naturalWidth), hc = im.clientHeight, room = hs - hc;
-    if (room <= 0) return;
-    var sf = im.dataset.safe && im.dataset.safe.split(','), off;
-    if (sf) { var lo = sf[1] * hs - 0.62 * hc, hi = sf[0] * hs - 0.1 * hc; off = lo <= hi ? (lo + hi) / 2 : hi; }  // safe-зона целиком над подписью, а при нехватке места — макушки видны
-    else off = +im.dataset.focus * hs - +im.dataset.t * hc;
-    off = Math.max(0, Math.min(room, off));
-    im.style.objectPosition = '50% ' + (100 * off / room).toFixed(1) + '%';
+  /* ---------- Картинка главы в любой рамке ----------
+     Все картинки глав 720×1600, рамки сюжета — window.BSA_ART (formats/illustrations). Правило:
+     «все фигуры» (box) видны целиком, если позволяют пропорции кадра; иначе по центру лица (tight).
+     Любой <img src="assets/ill/…"> с object-fit:cover ставится сам (наблюдатель ниже), до первой отрисовки.
+     data-inset="сверху,снизу" — доли кадра, закрытые интерфейсом; data-noart — не трогать. */
+  // поля кадра, закрытые интерфейсом (доли высоты: сверху, снизу)
+  var ART_INSET = [['.cover.rc>img', .12, .2], ['.door>img', .1, .2], ['.bpv .bpi>img', 0, .14], ['.wfeat>img', 0, .3]];
+  function artAxis(d, f, b0, b1, t0, t1, i0, i1) {   // d — размер картинки, f — кадра; возвращает сдвиг в px
+    var room = d - f, o; if (room <= .5) return 0;
+    var lo = b1 * d - f + i1, hi = b0 * d - i0;
+    if (lo <= hi) o = Math.max(lo, Math.min(hi, (b0 + b1) / 2 * d - (i0 + f - i1) / 2));         // сюжет целиком в свободной части
+    else if ((b1 - b0) * d <= f) o = Math.max(b1 * d - f, Math.min(b0 * d, hi));                  // целиком в кадре, верх — под верхним полем
+    else if ((t1 - t0) * d <= f - i0 - i1) o = (t0 + t1) / 2 * d - (i0 + f - i1) / 2;            // не помещается: лица по центру
+    else o = (t1 - t0) * d <= f ? (t0 + t1) / 2 * d - f / 2 : t0 * d;
+    return Math.max(0, Math.min(room, o));
   }
+  function artPos(src, w, h, i0, i1) {
+    var art = window.BSA_ART, a = art && art.of(src); if (!a || !w || !h) return null;
+    var s = Math.max(w / art.w, h / art.h), dw = art.w * s, dh = art.h * s;
+    var ox = artAxis(dw, w, a.box[0], a.box[2], a.tight[0], a.tight[2], 0, 0), oy = artAxis(dh, h, a.box[1], a.box[3], a.tight[1], a.tight[3], (i0 || 0) * h, (i1 || 0) * h);
+    return { ox: ox, oy: oy, dw: dw, dh: dh, x: dw - w > .5 ? 100 * ox / (dw - w) : 50, y: dh - h > .5 ? 100 * oy / (dh - h) : 50, box: a.box, tight: a.tight };
+  }
+  function frame(im) {
+    if (im.hasAttribute('data-noart')) return;
+    var w = im.clientWidth, h = im.clientHeight, ins = null, at = im.getAttribute('data-inset');
+    if (at) ins = [''].concat(at.split(',').map(Number)); else ART_INSET.some(function (r) { if (im.matches(r[0])) { ins = r; return true; } return false; });
+    var p = artPos(im.getAttribute('src'), w, h, ins ? ins[1] : 0, ins ? ins[2] : 0); if (!p) return;
+    im.style.objectPosition = p.x.toFixed(2) + '% ' + p.y.toFixed(2) + '%';
+    // совсем мелкий кадр (превью до 72 px): приблизить лица, если родитель обрезает ровно по картинке
+    var par = im.parentElement, k = 1;
+    if (Math.max(w, h) <= 72 && par && Math.abs(par.clientWidth - w) < 3 && getComputedStyle(par).overflow === 'hidden') {
+      var t = p.tight; k = Math.max(1, Math.min(2.4, w / ((t[2] - t[0]) * p.dw), h / ((t[3] - t[1]) * p.dh)));
+      if (k > 1.05) {
+        var qx = (t[0] + t[2]) / 2 * p.dw - p.ox, qy = (t[1] + t[3]) / 2 * p.dh - p.oy;
+        var px = Math.max(0, Math.min(w, (w / 2 - k * qx) / (1 - k))), py = Math.max(0, Math.min(h, (h / 2 - k * qy) / (1 - k)));
+        im.style.transformOrigin = px.toFixed(1) + 'px ' + py.toFixed(1) + 'px'; im.style.transform = 'scale(' + k.toFixed(2) + ')';
+      }
+    }
+  }
+  var artRO = window.ResizeObserver ? new ResizeObserver(function (es) { es.forEach(function (e) { frame(e.target); }); }) : null;
+  function artScan(root) {
+    var list = root.tagName === 'IMG' ? [root] : [].slice.call(root.querySelectorAll ? root.querySelectorAll('img') : []);
+    list.forEach(function (im) {
+      if ((im.getAttribute('src') || '').indexOf('assets/ill/') < 0 || im.closest('.vback,.viewer')) return;
+      if (!im._art) { im._art = 1; if (artRO) artRO.observe(im); }
+      frame(im);
+    });
+  }
+  if (window.MutationObserver) new MutationObserver(function (ms) {
+    ms.forEach(function (m) { if (m.type === 'attributes') artScan(m.target); else [].forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1) artScan(n); }); });
+  }).observe(app, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
+  if (window.BSA_ART) { window.BSA_ART.pos = artPos; window.BSA_ART.place = frame; window.BSA_ART.scan = artScan; }
   function renderNav() {
     var t = ui.stack.length && !ui.stack[ui.stack.length - 1].keepNav ? '' : ui.tab;
     function b(id, ic, label) { return '<button data-act="tab" data-id="' + id + '" class="' + (t === id ? 'on' : '') + '" aria-label="' + label + '"' + (t === id ? ' aria-current="page"' : '') + '>' + I(ic, t === id ? 20 : 22) + (t === id ? '<span>' + label + '</span>' : '') + '</button>'; }

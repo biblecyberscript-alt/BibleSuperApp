@@ -4,7 +4,7 @@
 .app[data-theme=light] .nav{background:rgba(255,255,255,.92)}
 .app[data-theme=light] .btn{color:var(--on-lime)}
 /* светлая тема: поверхности на картинке остаются графитовыми (тёмный герой), остальное — светлое */
-.app[data-theme=light] :is(.cover:not(.typo),.door:not(.typo),.home-cover,.viewer,.vback,.ach,.pstrip,.onb,.coach,.bn.hero,.home-wow .htr .bn){--ground:#0D171B;--ground-rgb:13,23,27;--ground-top:#17272E;--surface:#17272E;--surface-2:#23383F;--ink:#F6F8F7;--text:#E3EAEC;--meta:#A6B6C0;--muted:#A6B6C0;--accent:#8FA5AE;--track:rgba(246,248,247,.2);color:var(--ink)}
+.app[data-theme=light] :is(.cover:not(.typo),.door:not(.typo),.home-cover,.viewer,.vback,.ach,.pstrip,.onb,.coach,.bn.hero,.hm-bn){--ground:#0D171B;--ground-rgb:13,23,27;--ground-top:#17272E;--surface:#17272E;--surface-2:#23383F;--ink:#F6F8F7;--text:#E3EAEC;--meta:#A6B6C0;--muted:#A6B6C0;--accent:#8FA5AE;--track:rgba(246,248,247,.2);color:var(--ink)}
 .app[data-theme=light] .phead{--ink:#F2F6F8;--meta:#B5C3C9;--muted:#9FB0B7;color:var(--ink)}
 .app[data-theme=light] .ach{background:rgba(23,39,46,.96)}
 .app[data-theme=light] :is(.cover.typo,.door.typo) .tabs button:not(.on){color:#3A4448}
@@ -72,3 +72,9 @@
 .phead .bust.seen,.phead img.flat.seen{animation:none;opacity:1}
 .phead .bwrap.seen .ph{display:none}
 
+/* Встреча и тёмные обложки остаются графитовыми — свои линии и мягкие поверхности */
+.app[data-theme=light] :is(.onb,.hm-bn){--line:rgba(242,246,248,.1);--line-2:rgba(242,246,248,.2);--m-person:#E3B76B;--m-place:#5FC2C9}
+.app[data-theme=light] .pf-ch{background:#24343B}
+.app[data-theme=light] .pf-ch:not(:has(img)){background:var(--surface-2)}
+.app[data-theme=light] .pf-ch img{opacity:.5}
+.app[data-theme=light] .pf-ch.done img,.app[data-theme=light] .pf-ch.now img{opacity:1}
