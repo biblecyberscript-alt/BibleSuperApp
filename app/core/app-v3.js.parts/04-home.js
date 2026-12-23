@@ -271,7 +271,10 @@
     return '<div class="trows">' + evs.map(function (e) {
       var who = (e.participants || []).filter(function (x) { return x !== 'person:jesus-christ'; });
       var sub = [e.place ? ent(e.place).name : '', namesOf(who.length ? who : e.participants, 1)].filter(Boolean).join(' · ');
-      return trow({ act: 'goverse', id: e.ref.split('-')[0], cls: 'ev', thumb: placeThumb(e.place), title: e.title, sub: sub, tail: esc(shortRef(e.ref)) });
+      var row = trow({ act: 'goverse', id: e.ref.split('-')[0], cls: 'ev', thumb: e.place ? '' : placeThumb(e.place), title: e.title, sub: sub, tail: esc(shortRef(e.ref)) });
+      if (!e.place) return row;
+      // картинка места — отдельная кнопка: по ней на карту (без Карты — в карточку места), по строке — к стиху
+      return '<div class="trowx"><button class="tmap" ' + (H.on('bsa.map') ? 'data-act="page" data-id="map" data-p="' : 'data-act="ent" data-id="') + esc(e.place) + '" aria-label="' + esc(ent(e.place).name) + ': на карте">' + placeThumb(e.place) + '</button>' + row + '</div>';
     }).join('') + '</div>';
   }
   // План главы: события, образы и новые персонажи по порядку стихов

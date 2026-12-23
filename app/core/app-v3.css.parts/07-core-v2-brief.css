@@ -446,6 +446,10 @@ mark.ask.g{background:color-mix(in srgb,var(--lime) 16%,transparent)}
 .trows{display:flex;flex-direction:column;padding:6px 16px 0}
 .trow{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:10px 4px;text-align:left;color:var(--ink);border-bottom:1px solid var(--line)}
 .trow:last-child{border-bottom:0}
+.trowx{display:flex;align-items:center;gap:14px;padding-left:4px;border-bottom:1px solid var(--line)}
+.trowx:last-child{border-bottom:0}
+.trowx>.trow{flex:1;min-width:0;border-bottom:0;padding-left:0}
+.tmap{flex:none;display:flex;padding:0;border-radius:14px;background:none}
 .trow .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
 .trow b{font:700 15px/1.3 var(--f)}
 .trow .t>span{font:400 13px/1.35 var(--f);color:var(--muted)}

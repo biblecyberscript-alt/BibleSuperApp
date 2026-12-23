@@ -145,9 +145,9 @@ STEPS = {
  'fbA_home_b2': ON + "BSA_UI.ui.tab='home'; BSA_UI.render(); var t=document.getElementById('htr'); t.scrollLeft=t.firstChild.offsetWidth+8;" + W.format(600),
  'fbA_home_ch19': ON + "BSA_UI.ui.bm={ch:19,v:12}; BSA_UI.ui.tab='home'; BSA_UI.render();" + W.format(500),
  'fbA_home_ch1': ON + "BSA_UI.ui.bm={ch:1,v:5}; BSA_UI.ui.tab='home'; BSA_UI.render();" + W.format(500),
- 'fbA_ws': ON + "BSA_UI.ui.tab='workshop'; BSA_UI.ui.wsTab='shop'; BSA_UI.render(); document.querySelector('.wauth').scrollIntoView();" + W.format(300),
- 'fbA_ws_light': ON + "BSA_UI.ui.theme='light'; BSA_UI.ui.tab='workshop'; BSA_UI.ui.wsTab='shop'; BSA_UI.render(); document.querySelector('.wauth').scrollIntoView();" + W.format(300),
- 'fbA_plus': ON + "BSA_UI.ui.tab='home'; BSA_UI.render(); document.querySelector('.wplus').click();" + W.format(300),
+ 'fbA_ws': ON + "BSA_UI.ui.tab='workshop'; BSA_UI.ui.wsTab='shop'; BSA_UI.render(); document.querySelector('.ws-auth').scrollIntoView();" + W.format(300),
+ 'fbA_ws_light': ON + "BSA_UI.ui.theme='light'; BSA_UI.ui.tab='workshop'; BSA_UI.ui.wsTab='shop'; BSA_UI.render(); document.querySelector('.ws-auth').scrollIntoView();" + W.format(300),
+ 'fbA_plus': ON + "BSA_UI.ui.tab='home'; BSA_UI.render(); document.querySelector('[data-act=ws][data-id=shop]').click();" + W.format(300),
  'fbA_lib_map': ON + "BSA_UI.ui.tab='home'; BSA_UI.render(); document.querySelector('[data-act=fmtlib][data-id=\"bsa.map\"]').click();" + W.format(400),
  'fbA_lib_people': ON + "BSA_UI.ui.tab='home'; BSA_UI.render(); document.querySelector('[data-act=fmtlib][data-id=\"bsa.dossier\"]').click();" + W.format(400),
  'fbA_lib_plans': ON + "BSA_UI.ui.tab='home'; BSA_UI.render(); document.querySelector('[data-act=fmtlib][data-id=\"bsa.research\"]').click();" + W.format(400),
@@ -231,7 +231,7 @@ def _sq(q): return ON + "BSA_UI.ui.tab='home'; BSA_UI.render(); document.querySe
 STEPS.update({
  'ux11_search1': _sq('Бог так возлюбил мир'), 'ux11_search2': _sq('ин 3 16'), 'ux11_search3': _sq('3,16'),
  'ux11_events': rd(4, "document.querySelector('[data-act=chtab][data-id=events]').click();" + W.format(400)),
- 'ux11_evmap': rd(4, "document.querySelector('[data-act=chtab][data-id=events]').click();" + W.format(300) + "document.querySelector('.cev .plc').click();" + W.format(2500)),
+ 'ux11_evmap': rd(4, "document.querySelector('[data-act=chtab][data-id=events]').click();" + W.format(300) + "document.querySelector('.trowx .tmap').click();" + W.format(2500)),
  'ux11_place': ON + "BSA_UI.goRead(4);" + W.format(300) + "BSA_UI.openPlace('place:sychar');" + W.format(300),
  'ux11_cover': ON + "BSA_UI.goRead(4);" + W.format(900),
  'ux11_cover_light': ON + "BSA_UI.ui.theme='light';BSA_UI.goRead(4);" + W.format(900),
@@ -302,7 +302,7 @@ STEPS.update({
 
 F7C = lambda s: "document.querySelector('" + s + "').click();" + W.format(350)
 STEPS.update({
- 'f7_page_before': ON + "BSA_UI.ui.tab='workshop';BSA_UI.ui.wsTab='shop';BSA_UI.render();" + F7C('.wit[data-id=\"bsa.keyverses\"]'),
+ 'f7_page_before': ON + "BSA_UI.ui.tab='workshop';BSA_UI.ui.wsTab='shop';BSA_UI.render();" + F7C('.ws-row .ws-open[data-p=\"bsa.keyverses\"]'),
  'f7_layers': ON + KVON + "BSA_UI.goRead(3);" + W.format(300) + F7C('[data-act=layers]'),
  'f7_delete_armed': ON + KVON + "BSA_UI.ui.stack=[{id:'format',params:{id:'bsa.keyverses'}}];BSA_UI.render();" + F7C('[data-act=fdel]'),
  'f7_deleted': ON + KVON + "BSA_UI.ui.stack=[{id:'format',params:{id:'bsa.keyverses'}}];BSA_UI.render();" + F7C('[data-act=fdel]') + F7C('[data-act=fdel]'),
