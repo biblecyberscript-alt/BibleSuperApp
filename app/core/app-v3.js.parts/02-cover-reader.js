@@ -281,23 +281,26 @@
 
   /* ---------- Финал книги (после Ин 21) ---------- */
   function finaleHtml() {
-    var read = H.readCount(), tiles = '', places = {}, answers = 0;
+    var read = H.readCount(), tiles = '', places = {}, mine = [];
     for (var i = 1; i <= LAST; i++) {
       var b = H.on('bsa.illustrations') ? ill(i) : null, img = b && b.image, done = H.isRead(i);
       tiles += '<button class="' + (done ? 'on' : '') + '" style="' + tintVars(i) + '" data-act="read" data-ch="' + i + '" aria-label="Глава ' + i + (chName(i) ? ': ' + esc(chName(i)) : '') + (done ? ', прочитана' : ', ещё не прочитана') + '">' + (img ? thumbHtml(img) : '') + '<b>' + i + '</b></button>';
       if (done) CH[i].verses.forEach(function (v) { (MENT[v.id] || []).forEach(function (m) { if (ent(m.e).type === 'place') places[m.e] = 1; }); });
-      if (G()) answers += gMarks(i).filter(function (g) { return g.mark.kind === 'question' && g.mark.answered; }).length;
+      if (G()) gMarks(i).forEach(function (g) { if (g.mark.kind === 'question' && g.mark.answered) mine.push(g); });
     }
-    var facts = BSA.discoveries.list('bsa.research', 'fact').length, pl = Object.keys(places).length;
+    var facts = BSA.discoveries.list('bsa.research', 'fact').length, pl = Object.keys(places).length, answers = mine.length;
+    // вершина книги — собственные слова читателя: до трёх ответов из начала, середины и конца пути
+    var pick = mine.length > 3 ? [mine[0], mine[Math.floor(mine.length / 2)], mine[mine.length - 1]] : mine;
+    var said = pick.length ? '<div class="myans fmine"><h4>Твои ответы по дороге</h4>' + pick.map(function (g) { var a = g.mark.answered; return '<button data-act="goverse" data-id="' + g.verseId + '"><b>' + esc(g.mark.text) + '</b><span>' + esc(a.text || a.label || '') + ' · ' + esc(ref(g.verseId)) + '</span></button>'; }).join('') + '</div>' : '';
     var stats = [[read, plural(read, 'глава', 'главы', 'глав')], [facts, plural(facts, 'факт', 'факта', 'фактов')], [pl, plural(pl, 'место', 'места', 'мест')], [answers, plural(answers, 'ответ', 'ответа', 'ответов')]];
     var last = VERSE['JHN.21.25'];
     function way(act, attr, ic, title, sub) { return '<button class="trow" data-act="' + act + '"' + attr + '>' + tileIc(ic) + '<span class="t"><b>' + title + '</b><span>' + sub + '</span></span><span class="tail">' + I('right', 18, 'currentColor', 2) + '</span></button>'; }
     return '<section class="fin" id="door" aria-label="Конец Евангелия от Иоанна">' +
       '<div class="fmos">' + tiles + '</div>' +
-      '<h2>' + (read === LAST ? 'Книга прочитана' : 'Конец Евангелия') + '</h2>' +
+      (read === LAST ? '<h2 class="whole">Книга прочитана</h2>' : '<h2>Конец Евангелия</h2>') +
       '<p class="fsub">' + (read === LAST ? 'Двадцать одна глава Евангелия от Иоанна позади.' : 'Прочитано ' + read + ' из ' + LAST + '. Тёмные плитки — главы, где ты ещё не был.') + '</p>' +
-      '<div class="found four">' + stats.map(function (s) { return '<span><b>' + s[0] + '</b>' + s[1] + '</span>'; }).join('') + '</div>' +
       (last ? '<blockquote>' + esc(last.t) + '<cite>Ин 21:25</cite></blockquote>' : '') +
+      '<div class="found four">' + stats.map(function (s) { return '<span><b>' + s[0] + '</b>' + s[1] + '</span>'; }).join('') + '</div>' + said +
       '<div class="trows">' + (H.on('bsa.map') ? way('page', ' data-id="map" data-p=""', 'map', 'Карта', 'Все места книги') : '') +
       (H.on('bsa.dossier') ? way('fmtlib', ' data-id="bsa.dossier"', 'person', 'Люди', 'Кто встретился в двадцати одной главе') : '') +
       (G() ? way('rguide', '', 'doc', 'Путеводитель', 'План книги и твои находки') : '') +

@@ -1852,7 +1852,9 @@ mark.ask.g{background:color-mix(in srgb,var(--lime) 16%,transparent)}
 .fmos button.on b{color:var(--tint-hi)}
 .fin h2{margin:4px 20px 0;font:700 24px/1.2 var(--display);text-align:center;text-wrap:balance}
 .fsub{margin:-8px 28px 0;text-align:center;font:400 14px/1.5 var(--f);color:var(--meta)}
-.fin blockquote{margin:8px 24px 4px;text-align:center;font:400 16px/1.65 var(--f);color:var(--text)}
+.fin blockquote{margin:8px 24px 4px;text-align:center;font:400 18px/1.6 var(--f);color:var(--ink);text-wrap:balance}
+.fin h2.whole{margin-top:14px;font-size:38px;line-height:1.08}
+.fin .fmine{margin:0 16px}
 .fin cite{display:block;margin-top:10px;font:500 12px var(--mono);font-style:normal;color:var(--muted)}
 .fin .trows{padding-top:0}
 .fin .drow{margin-top:-6px}
