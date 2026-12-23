@@ -462,11 +462,6 @@
   function tintVars(n) { var t = TINT[n] || TINT[1]; return '--tint:' + t[0] + ';--tint-hi:' + t[1]; }
   // мягкий перенос: длинное слово не должно рваться посреди слога
   function hyName(s) { return esc(s).replace('Слепорождённый', 'Слепо\u00ADрождённый'); }
-  function chName(n) {
-    var m = (window.BSA_CHAPTER_META || {})[n] || {}; if (m.title) return m.title;
-    var p = G() ? gPlan() : null, c = p && p.chapters && p.chapters[n - 1]; return (c && c.title) || '';
-  }
-  function chWhen(n) { return ((window.BSA_CHAPTER_META || {})[n] || {}).when || chMeta(n); }
   // Макушки главных лиц ставим под верхними кнопками (около 125 px от верха обложки): тогда низ картинки свободен для плаката.
   // Ин 6: безопасная зона начинается с лодки, а идущий по воде ниже — берём чуть ниже, чтобы он не ушёл в тень
   function coverFocus(b) {
