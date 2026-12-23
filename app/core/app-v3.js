@@ -312,7 +312,8 @@
   function laterStart() {
     var list = laterList(); if (!list.length) return;
     list.forEach(function (x) { x.setAttribute('data-later', ''); });
-    var L = later = { list: list, i: 0, after: [] };
+    var body = document.getElementById('chbody'); if (body) body.classList.add('later');  // место под экран прокрутки есть сразу
+    var L = later = { list: list, i: 0, after: [], body: body };
     L.timer = setTimeout(function () { if (later === L) laterFlush(); }, 1500);  // запас, если кадры не идут (вкладка скрыта)
     function step() {
       requestAnimationFrame(function () { setTimeout(function () {
@@ -325,7 +326,7 @@
     }
     step();
   }
-  function laterDrop() { if (later) { clearTimeout(later.timer); later = null; } }
+  function laterDrop() { if (later) { clearTimeout(later.timer); if (later.body) later.body.classList.remove('later'); later = null; } }
   function laterFlush() {
     var L = later; if (!L) return;
     laterDrop();
@@ -957,6 +958,7 @@
     if (id === ui.chTab) return;
     var sc = document.getElementById('rscroll'), rib = app.querySelector('.rib'), y = sc ? sc.scrollTop : 0, x = (document.getElementById('ribtr') || {}).scrollLeft;
     var top = rib ? rib.offsetTop - 56 : 0;
+    if (ui.chTab === 'text' && y > 700 && ui.gIntro) ui.gIntro[ui.ch] = 1;  // уже читал дальше — плашка Путеводителя остаётся кружком
     // куда встать после перерисовки, решаем здесь — значит, старые запомненные места не нужны и длинный текст можно дорисовать следом
     var k = 'bible:' + ui.ch + ':' + id; delete scrollMem[k]; delete ancMem[k];
     ui.chTab = id; render();

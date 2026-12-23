@@ -416,6 +416,7 @@
     if (id === ui.chTab) return;
     var sc = document.getElementById('rscroll'), rib = app.querySelector('.rib'), y = sc ? sc.scrollTop : 0, x = (document.getElementById('ribtr') || {}).scrollLeft;
     var top = rib ? rib.offsetTop - 56 : 0;
+    if (ui.chTab === 'text' && y > 700 && ui.gIntro) ui.gIntro[ui.ch] = 1;  // уже читал дальше — плашка Путеводителя остаётся кружком
     // куда встать после перерисовки, решаем здесь — значит, старые запомненные места не нужны и длинный текст можно дорисовать следом
     var k = 'bible:' + ui.ch + ':' + id; delete scrollMem[k]; delete ancMem[k];
     ui.chTab = id; render();

@@ -178,7 +178,8 @@
   function laterStart() {
     var list = laterList(); if (!list.length) return;
     list.forEach(function (x) { x.setAttribute('data-later', ''); });
-    var L = later = { list: list, i: 0, after: [] };
+    var body = document.getElementById('chbody'); if (body) body.classList.add('later');  // место под экран прокрутки есть сразу
+    var L = later = { list: list, i: 0, after: [], body: body };
     L.timer = setTimeout(function () { if (later === L) laterFlush(); }, 1500);  // запас, если кадры не идут (вкладка скрыта)
     function step() {
       requestAnimationFrame(function () { setTimeout(function () {
@@ -191,7 +192,7 @@
     }
     step();
   }
-  function laterDrop() { if (later) { clearTimeout(later.timer); later = null; } }
+  function laterDrop() { if (later) { clearTimeout(later.timer); if (later.body) later.body.classList.remove('later'); later = null; } }
   function laterFlush() {
     var L = later; if (!L) return;
     laterDrop();

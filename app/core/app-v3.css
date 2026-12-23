@@ -2797,3 +2797,4 @@ section.flow3{padding-bottom:12px}
 .sheet.instant,.scrim.instant{transition:none}
 /* фокус, поставленный приложением на заголовок или лист, кольцом не обводим */
 .app .sheet:focus,.app h1[tabindex="-1"]:focus,.app .pname:focus{outline:none}
+.app .chbody.later{min-height:100vh}
