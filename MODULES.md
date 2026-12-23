@@ -23,7 +23,7 @@
 | Профиль, страницы форматов, витрина, карта-страница, древо | `07-profile-pages.js` | `01-home…` | `briefs/ux-brief.md` |
 | Карточка персонажа, библиотеки, факты, иллюстрации | `08-person-card.js` | `04-person-card.css` | `briefs/person-card-brief.md`; холст https://claude.ai/artifact/6AeEX4BaWqYNnmS9GYWK7t |
 | Карточка места | `10-place-card.js` | `06-place-card.css` | `briefs/place-card-brief.md` (читать раздел «ИТОГ» и «Дополнение 2026-12-01»); холст https://claude.ai/artifact/PAVMYJrmToQZEcrn9cTTJy |
-| Шесть направлений фактов (знак, цвет, узор) | `08-fact-card.js` | `04-fact-card.css` | ландшафт превью: `app/map/land-v1.js` (`BSA_LAND.svg`), собирает `app/work/make_map_poster.mjs` |
+| Шесть направлений фактов (знак, цвет, узор) | `08-fact-card.js` | `04-fact-card.css` | ландшафт превью: `app/map/land-v1.js` (`BSA_LAND.svg`), собирает `app/work/make_map_poster.mjs` (он же — заставку карты и значок `thumbs/map.webp`) |
 | Просмотр иллюстрации и «пиксели света» | `04-viewer.js` (частицы — `dust()` в `02-cover-reader.js`) | `11-motion.css` | интерфейс уходит вверх и вниз и возвращается; подсветка обложки тает вместе с ним; переходы экранов и шторок тоже в `11-motion.css` |
 | Путеводитель (экраны) | `11-guide.js` | `05-guide.css` | `formats/research/guide/ui-rules.md`; холст https://claude.ai/artifact/9AX8hahYYFSbBBXVZMfjot |
 | Экран игры | `09-game-screen.js` | `08-game-screen.css` | `formats/game/ui/design-brief.md`, `formats/game/ENGINE.md`; холст https://claude.ai/artifact/RcoRm5bm57eBCQTNFcVovm |
