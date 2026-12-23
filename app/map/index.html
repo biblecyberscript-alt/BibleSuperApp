@@ -1191,11 +1191,11 @@ function* tileCover() {   // R — тон поля, G — межи, B — кро
 }
 // ---------- селения: знаки из маленьких объёмов ----------
 const SIGN_R = { capital: 1.5, city: 1.15, village: 0.72, fortress: 0.7, site: 0.3, summit: 0 };
-const signR = p => p.key === 'jerusalem' ? 1.75 : SIGN_R[p.kind] ?? 0.6;
-const signK = () => clamp(Math.pow(cam.dist / 100, 0.66), 0.6, 2.1);   // знак чуть растёт вместе с высотой: на экране почти одного размера
+const signR = p => p.key === 'jerusalem' ? 2.05 : SIGN_R[p.kind] ?? 0.6;
+const signK = () => clamp(Math.pow(cam.dist / 66, 0.6), 0.9, 2.6);   // знак чуть растёт вместе с высотой: на экране почти одного размера
 const signShow = L => ss(2.33, 2.62, L);
-function capSigns() {   // соседние селения не слипаются: каждому — не больше половины расстояния до соседа
-  for (const p of D.places) { let nn = 1e9; for (const q of D.places) if (q !== p && signR(q)) nn = Math.min(nn, Math.hypot(q.x - p.x, q.y - p.y)); p.kmax = signR(p) ? clamp(nn * 0.5 / signR(p), 0.55, 2.1) : 2.1; }
+function capSigns() {   // соседние селения не слипаются: расстояние до соседа делится между знаками по их величине (крупному — больше)
+  for (const p of D.places) { let k = 2.6; if (signR(p)) for (const q of D.places) if (q !== p && signR(q)) k = Math.min(k, Math.hypot(q.x - p.x, q.y - p.y) * 1.12 / (signR(p) + signR(q))); p.kmax = clamp(k, 0.62, 2.6); }
 }
 const landAt = (x, z) => { const i = fine.nearest(x, -z); return i >= 0 && fine.kind[i] === 0; };
 const C = h => hex(h), STONE = [C('#eadfc4'), C('#dccba4'), C('#cfba91'), C('#f3ecda')], WALL = C('#c9b187'), TOWER = C('#dac69d'), HALL = C('#f6f0e0'), GOLD = C('#e2b557'), WOOD = C('#7a5434'), SAIL = C('#f4eee0'), PAVE = C('#d9ccae');
@@ -1217,13 +1217,15 @@ function buildTowns() {
       for (let k = 0; k < n; k++) { const a = P[k], b = P[(k + 1) % n], len = Math.hypot(b[0] - a[0], b[1] - a[1]); box(a[0], a[1], 0.19, h * 1.55, 0.19, Math.atan2(b[1] - a[1], b[0] - a[0]), TOWER); if (k !== skip) for (const t of [0.27, 0.73]) box(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, len * 0.5, h, 0.1, Math.atan2(b[1] - a[1], b[0] - a[0]), WALL); }
     };
     const fill = (n, rad, s, skip) => { for (let k = 0, m = 0; k < n * 3 && m < n; k++) { const a = k * 2.39996 + r() * 0.4, q = rad * Math.sqrt((k + 0.5) / (n * 1.25)); if (q > rad) break; const x = Math.cos(a) * q, z = Math.sin(a) * q; if (skip && skip(x, z)) continue; house(x, z, s, yaw + (r() - 0.5) * 0.5 + (r() < 0.3 ? 1.57 : 0)); m++; } };
-    if (p.key === 'jerusalem') {   // стена, город на западе, на востоке — большая храмовая площадь с притворами и святилищем (фасад на восток, светлый камень с золотом)
-      const t = rot(0.62, -0.1), P = (x, z) => { const q = rot(x, z); return [t[0] + q[0], t[1] + q[1]]; }, W2 = 0.52, H2 = 0.72;
-      box(t[0], t[1], W2 * 2, 0.16, H2 * 2, yaw, PAVE);
-      for (const [x, z, w, d] of [[0, -H2, W2 * 2, 0.09], [0, H2, W2 * 2, 0.09], [-W2, 0, 0.09, H2 * 2], [W2, 0, 0.09, H2 * 2]]) { const q = P(x, z); box(q[0], q[1], w, 0.16, d, yaw, HALL, 0.16); }
-      { const a = P(-0.1, -0.05), b = P(0.12, -0.05), c = P(-0.1, -0.05); box(a[0], a[1], 0.26, 0.56, 0.3, yaw, HALL, 0.16); box(b[0], b[1], 0.14, 0.64, 0.44, yaw, HALL, 0.16); box(c[0], c[1], 0.27, 0.06, 0.31, yaw, GOLD, 0.72); box(b[0], b[1], 0.15, 0.05, 0.45, yaw, GOLD, 0.8); }
-      wall(13, R * 0.98, 0.26, 3);
-      fill(46, R * 0.86, 0.23, (x, z) => { const u = (x - t[0]) * cy + (z - t[1]) * sy, v = -(x - t[0]) * sy + (z - t[1]) * cy; return Math.abs(u) < W2 + 0.18 && Math.abs(v) < H2 + 0.18; });
+    if (p.key === 'jerusalem') {   // стена; на востоке — большая храмовая площадь с притворами и святилищем (фасад на восток, белый камень с золотом) и крепость Антония у её северо-западного угла; на западе — три высокие башни у дворца Ирода
+      const t = rot(0.68, -0.06), P = (x, z) => { const q = rot(x, z); return [t[0] + q[0], t[1] + q[1]]; }, W2 = 0.62, H2 = 0.86;
+      box(t[0], t[1], W2 * 2, 0.3, H2 * 2, yaw, PAVE);
+      for (const [x, z, w, d] of [[0, -H2, W2 * 2, 0.12], [0, H2, W2 * 2, 0.12], [-W2, 0, 0.12, H2 * 2], [W2, 0, 0.12, H2 * 2]]) { const q = P(x, z); box(q[0], q[1], w, 0.2, d, yaw, HALL, 0.3); }
+      { const a = P(-0.14, -0.05), b = P(0.12, -0.05); box(a[0], a[1], 0.32, 0.72, 0.36, yaw, HALL, 0.3); box(b[0], b[1], 0.18, 0.86, 0.56, yaw, HALL, 0.3); box(a[0], a[1], 0.34, 0.1, 0.38, yaw, GOLD, 1.02); box(b[0], b[1], 0.2, 0.09, 0.58, yaw, GOLD, 1.16); }
+      { const q = P(-W2, -H2); box(q[0], q[1], 0.42, 0.62, 0.34, yaw, TOWER); for (const [x, z] of [[-0.2, -0.16], [0.2, -0.16], [-0.2, 0.16], [0.2, 0.16]]) { const c = P(-W2 + x, -H2 + z); box(c[0], c[1], 0.13, 0.82, 0.13, yaw, TOWER); } }
+      for (const [z, h] of [[-0.3, 1.04], [0.02, 0.9], [0.32, 0.78]]) { const q = rot(-R * 0.84, z); box(q[0], q[1], 0.24, h, 0.24, yaw, TOWER); box(q[0], q[1], 0.3, 0.12, 0.3, yaw, HALL, h); }
+      wall(14, R * 0.98, 0.34, 3);
+      fill(70, R * 0.86, 0.22, (x, z) => { const u = (x - t[0]) * cy + (z - t[1]) * sy, v = -(x - t[0]) * sy + (z - t[1]) * cy; return (Math.abs(u) < W2 + 0.2 && Math.abs(v) < H2 + 0.2) || (x < -R * 0.66 && Math.abs(z) < 0.55); });
     } else if (p.kind === 'capital' || p.kind === 'city') {
       box(0, 0, 0.44, 0.34, 0.34, yaw, HALL); box(0.02, -0.02, 0.28, 0.1, 0.2, yaw, HALL, 0.34);
       wall(p.kind === 'capital' ? 11 : 9, R * 0.92, 0.2, 2);
