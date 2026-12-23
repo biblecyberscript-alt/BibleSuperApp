@@ -57,6 +57,18 @@
 /* в ленте длинный текст не растягивает соседей: семь строк и многоточие, нажатие открывает всё */
 .fcrail .fc-card .fc-s{display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
 
+/* кнопки направлений над списком */
+.fcf{display:flex;flex-direction:column;gap:10px;min-width:0}
+.fcd[hidden]{display:none}
+.fcf-chips{display:flex;gap:6px;overflow-x:auto;padding:2px 16px;scrollbar-width:none}
+.fcf-chips button{flex:none;position:relative;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px 0 10px;border-radius:999px;background:var(--surface);color:var(--ink);font:600 13px var(--f);white-space:nowrap}
+.fcf-chips button::after{content:"";position:absolute;inset:-4px 0}
+.fcf-chips button svg{color:var(--d,var(--meta))}
+.fcf-chips button[data-fcfd=all]{padding-left:14px}
+.fcf-chips button i{font:500 12px var(--f);font-style:normal;color:var(--muted)}
+.fcf-chips button[aria-pressed=true]{background:var(--ink);color:var(--ground)}
+.fcf-chips button[aria-pressed=true] :is(svg,i){color:inherit;opacity:.75}
+
 /* sheet: полное чтение с источниками */
 .fcsheet{flex:none;display:flex;flex-direction:column;background:var(--sheet)}
 .fcsheet .fc-pic{aspect-ratio:12/5;width:100%;max-height:280px}
@@ -76,5 +88,6 @@
 .fc-sources blockquote p{margin:0 0 4px;font:400 14px/1.55 var(--f);color:var(--text)}
 .fc-sources blockquote sup{margin-right:4px;color:var(--muted)}
 .fc-sources a{align-self:flex-start;min-height:32px;display:inline-flex;align-items:center;font-weight:600;color:var(--d)}
-.fc-actions{display:flex;gap:10px;margin-top:20px}.fc-actions .btn{flex:1;white-space:nowrap}
+.fc-actions{display:flex;gap:8px;margin-top:20px}.fc-actions .btn{flex:1;white-space:nowrap}.fc-actions .btn.quiet{flex:none;padding:0 18px}
+.btn.quiet,.app[data-theme=light] .btn.quiet{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
 

@@ -13,6 +13,8 @@
      factCards(list, o) — список: соседние карточки одного направления берут разные сцены.
      factList(list, o)  — то же в сетке .fclist (телефон — столбик, планшет — две колонки, низы ровные).
      factRail(list, o)  — горизонтальная лента с равными низами.
+     factFilter(list, o) — список (o.rail — лентой) по порядку направлений; если фактов больше четырёх — кнопки направлений,
+                           они прячут лишние карточки на месте, без перерисовки.
      factDir(f) → 'power'…; FDIR[dir] → { name, short }; factIcon(dir, size) → SVG знака.
      openFactSheet(f, o) — полное чтение шторкой; нажатие на row/card делает это само. */
   // знаки направлений — в том же рисунке, что и остальные значки приложения (IC из 00: 24×24, обводка)
@@ -72,17 +74,36 @@
   function factCards(list, o) { var vs = fcVariants(list); return list.map(function (f, i) { return factCard(f, Object.assign({}, o, { v: vs[i] })); }).join(''); }
   function factList(list, o) { return '<div class="fclist' + (o && o.size === 'row' ? ' rows' : '') + '">' + factCards(list, o) + '</div>'; }
   function factRail(list, o) { return '<div class="fcrail">' + factCards(list, o) + '</div>'; }
+  function factFilter(list, o) {
+    o = o || {}; var n = {};
+    var sorted = list.slice().sort(function (a, b) { return FDIRS.indexOf(factDir(a)) - FDIRS.indexOf(factDir(b)); });
+    sorted.forEach(function (f) { var d = factDir(f); n[d] = (n[d] || 0) + 1; });
+    var dirs = FDIRS.filter(function (d) { return n[d]; }), body = o.rail && sorted.length > 1 ? factRail(sorted, o) : factList(sorted, o);
+    if (sorted.length <= 4 || dirs.length < 2) return '<div class="fcf">' + body + '</div>';
+    return '<div class="fcf"><div class="fcf-chips" role="group" aria-label="Направление фактов"><button data-fcfd="all" aria-pressed="true">Все<i>' + sorted.length + '</i></button>' +
+      dirs.map(function (d) { return '<button class="fc-' + d + '" data-fcfd="' + d + '" aria-pressed="false">' + factIcon(d, 16) + FDIR[d].short + '<i>' + n[d] + '</i></button>'; }).join('') + '</div>' + body + '</div>';
+  }
+  function fcPick(btn) {
+    var root = btn.closest('.fcf'), d = btn.getAttribute('data-fcfd');
+    root.querySelectorAll('[data-fcfd]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+    root.querySelectorAll('.fcd').forEach(function (c) { c.hidden = d !== 'all' && !c.classList.contains('fc-' + d); });
+    var r = root.querySelector('.fcrail'); if (r) r.scrollLeft = 0;
+    var box = root.querySelector('.fcrail, .fclist');
+    if (box.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) box.animate([{ opacity: .25, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.16,1,.3,1)' });
+  }
   function fcSheetHtml(key, back) {
     var r = FCREG[key], f = r.f, dir = factDir(f), d = FDIR[dir], hist = f.src === 'history', cert = fcCert(f), verse = fcVerse(f), label = fcLabel(f), paras = fcParas(f);
     var list = (f.sources || []).filter(function (s) { return s.ref || s.title; });
+    // из Писания без отдельных источников: стих уже стоит на кнопке «Читать» — списком не повторяем
+    var repeat = !list.length && !hist && !f.source && verse && (!label || label === ref(verse));
     var srcs = list.length ? list.map(function (s) {
       return '<li><b>' + esc(s.ref || '') + '</b>' + (s.title ? '<span>' + esc(s.title) + '</span>' : '') + (s.text ? '<blockquote>' + s.text.map(function (x) { return '<p><sup>' + esc(x[0]) + '</sup>' + esc(x[1]) + '</p>'; }).join('') + '</blockquote>' : '') + (/^https?:/.test(s.url || '') ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">Открыть источник</a>' : '') + '</li>';
     }).join('') : f.source ? '<li><b>' + lr(esc(f.source)) + '</b></li>' : label ? '<li><b>' + lr(esc(label)) + '</b></li>' : '';
     return '<div class="fcsheet fc-' + dir + '">' + fcPic(dir, r.v) + '<div class="fc-b"><div class="fc-h"><span class="fc-mark">' + factIcon(dir, 20) + '</span><span class="fc-dir">' + d.name + (r.who ? '<em>' + esc(r.who) + '</em>' : '') + '</span></div>' +
       '<h2 class="fc-t">' + esc(f.title) + '</h2>' + paras.filter(function (p) { return p !== f.title; }).map(function (p) { return '<p class="fc-s">' + lr(esc(p)) + '</p>'; }).join('') +
       (cert ? '<p class="fc-note"><b>' + cert[0].charAt(0).toUpperCase() + cert[0].slice(1) + '.</b> ' + cert[1] + '</p>' : '') +
-      (srcs ? '<div class="fc-sources"><h4>' + (hist ? 'Из истории' : 'Из Писания') + '</h4><ul>' + srcs + '</ul></div>' : '') +
-      (verse || back ? '<div class="fc-actions">' + (back ? '<button class="btn alt" data-fcback>' + I('left', 18, 'currentColor', 2) + 'Назад</button>' : '') + (verse ? '<button class="btn" data-act="goverse" data-id="' + esc(verse) + '">Читать ' + esc(ref(verse)) + '</button>' : '') + '</div>' : '') +
+      (srcs && !repeat ? '<div class="fc-sources"><h4>' + (hist ? 'Из истории' : 'Из Писания') + '</h4><ul>' + srcs + '</ul></div>' : '') +
+      (verse || back ? '<div class="fc-actions">' + (back ? '<button class="btn quiet" data-fcback>' + I('left', 18, 'currentColor', 2) + 'Назад</button>' : '') + (verse ? '<button class="btn" data-act="goverse" data-id="' + esc(verse) + '">Читать ' + esc(ref(verse)) + '</button>' : '') + '</div>' : '') +
       '</div></div>';
   }
   var fcBack = null;
@@ -94,8 +115,9 @@
     openSheet(fcSheetHtml(key, fcBack), { label: FCREG[key].f.title, x: 1, cls: 'hero fcs', re: function () { openFactSheet(key); } });
   }
   app.addEventListener('click', function (e) {
+    var c = e.target.closest('[data-fcfd]'); if (c) { fcPick(c); return; }
     var t = e.target.closest('[data-fc]'); if (t) { openFactSheet(t.getAttribute('data-fc')); return; }
     if (e.target.closest('[data-fcback]') && fcBack) { var b = fcBack; fcBack = null; b(); }
   });
-  window.BSA_FACT = { card: factCard, cards: factCards, list: factList, rail: factRail, dir: factDir, icon: factIcon, dirs: FDIR, open: openFactSheet };
+  window.BSA_FACT = { card: factCard, cards: factCards, list: factList, rail: factRail, filter: factFilter, dir: factDir, icon: factIcon, dirs: FDIR, open: openFactSheet };
 
