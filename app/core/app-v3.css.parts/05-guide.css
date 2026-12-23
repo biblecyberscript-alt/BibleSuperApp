@@ -214,7 +214,7 @@ mark.ask.g{background:color-mix(in srgb,var(--lime) 20%,transparent);color:inher
 .ghero-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ghero-t{position:absolute;left:18px;right:18px;bottom:14px;display:flex;flex-direction:column;color:#F6F8F7;text-shadow:0 1px 14px rgba(0,0,0,.55)}
 .ghero-t .gnum{font:800 76px/.95 var(--display);letter-spacing:-.04em}
-.gname{margin-top:8px;font:800 20px/1.2 var(--display);text-wrap:balance;hyphens:auto}
+.gname{margin-top:8px;font:800 20px/1.2 var(--display);text-wrap:balance;hyphens:manual;overflow-wrap:break-word}
 .ghero-t .gwh{margin-top:6px;font:500 13px/1.35 var(--f);color:#D5DEE1}
 .ghero-b{padding:16px 14px 14px;display:flex;flex-direction:column;gap:14px}
 .ghero-b h2{margin:0;font:800 22px/1.2 var(--display)}
@@ -344,6 +344,11 @@ mark.ask.g{background:color-mix(in srgb,var(--lime) 20%,transparent);color:inher
 .gmco .gpic{width:100%;height:100px;min-height:0;margin-bottom:2px}
 .gmco b{padding:0 6px;font:700 14px/1.3 var(--f)}.gmco>span:last-child{padding:0 6px;font:500 12px var(--f);color:var(--muted)}
 .gmco.on{box-shadow:inset 0 0 0 2px var(--ink)}
+/* сцены для финала: своя фраза вместо одной и той же обложки главы */
+.gmco.q{width:176px}
+.gmco .gq{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:132px;padding:12px;border-radius:15px;background:var(--tint);color:#F6F8F7}
+.gmco .gq i{font:800 22px/1 var(--display);font-style:normal}
+.gmco .gq q{font:600 13px/1.4 var(--f);quotes:'«' '»'}
 .gfown{align-items:stretch}.gfown .btn{align-self:flex-start}
 .gfacts{display:flex;flex-direction:column;margin-top:28px}
 .gfacts .gmain{margin-bottom:10px}

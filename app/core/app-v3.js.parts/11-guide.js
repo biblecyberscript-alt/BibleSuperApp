@@ -226,7 +226,7 @@
     gcmd('stepDone', { stepId: b.stepId }); gReset();
     hintAdd(function () { gPlaque(b); return true; });
   }
-  function gCnt() { var r = H.readCount(); return 'Прочитано ' + r + ' из ' + LAST + ' глав · осталось ' + (LAST - r); }
+  function gCnt() { var r = H.readCount(); return 'Прочитано ' + r + ' из ' + LAST + ' ' + plural(LAST, 'главы', 'глав', 'глав') + ' · осталось ' + (LAST - r); }
   function gPlaque(b) {
     var o = app.querySelector('.gpq'); if (o) o.remove(); var c = document.getElementById('gchip'); if (c) c.remove();
     var nx = b.next, d = document.createElement('div'); d.className = 'gpq'; d.setAttribute('role', 'status');
@@ -344,7 +344,7 @@
     }
     var n = d.current || 1, c = d.chapters[n - 1], art = gImg(n), nx = d.next;
     return '<article class="ghero" style="' + tintVars(n) + '"><button class="ghero-art' + (art ? '' : ' typo') + '" data-act="g" data-g="chapter" data-id="' + n + '" aria-label="Записи главы ' + n + ': ' + esc(c.title) + '">' + (art ? '<img decoding="async" src="' + art.image + '" alt=""' + coverAttrs(art) + '>' : '') + '<span class="shade"></span>' +
-      '<span class="ghero-t"><b class="gnum">' + n + '</b><span class="gname">' + esc(c.title) + '</span><span class="gwh">' + esc(c.when) + '</span></span></button>' +
+      '<span class="ghero-t"><b class="gnum">' + n + '</b><span class="gname">' + hyName(c.title).replace(/ (и|а|в|о|у|с|к) /g, ' $1&nbsp;') + '</span><span class="gwh">' + esc(c.when) + '</span></span></button>' +
       '<div class="ghero-b">' + gSix(c.dirs, d.focus) + (nx ? '<button class="btn w" data-act="open" data-open="' + esc(nx.open) + '" data-params="' + esc(JSON.stringify(nx.params || {})) + '">' + esc(nx.cta) + ' · ~' + nx.minutes + ' мин' + GARR + '</button><p class="gnxt">' + esc(nx.label) + (nx.title !== nx.label ? ' · ' + esc(nx.title) : '') + '</p>' : '') + '</div></article>';
   }
   function gChapRow(c, d) {
@@ -361,9 +361,9 @@
     var d = gpage({ page: 'diary' }); if (!d) return titled('Путеводитель', '<div class="empty">Включи формат «Путеводитель» в Мастерской</div>');
     var seenImg = (gPlan() || {}).pendingImages || [], fresh = {}; seenImg.forEach(function (x) { fresh[x.id] = 1; });
     var h = '<header class="gdh"><h1>Полевой дневник</h1><p>Евангелие от Иоанна · прочитано ' + d.read + ' из ' + LAST + '</p>' +
-      '<div class="gseg" role="img" aria-label="Прочитано ' + d.read + ' из ' + LAST + ' глав">' + d.chapters.map(function (c) { return '<i class="' + (c.read ? 'on' : c.n === d.current ? 'now' : '') + '"></i>'; }).join('') + '</div></header>';
+      '<div class="gseg" role="img" aria-label="Прочитано ' + d.read + ' из ' + LAST + ' ' + plural(LAST, 'главы', 'глав', 'глав') + '">' + d.chapters.map(function (c) { return '<i class="' + (c.read ? 'on' : c.n === d.current ? 'now' : '') + '"></i>'; }).join('') + '</div></header>';
     h += gHero(d);
-    h += '<section class="gsec"><div class="gsh2"><h2>Пять образов</h2><span>' + d.images.reduce(function (a, t) { return a + t.met; }, 0) + ' мест найдено</span></div><ul class="gimrow">' + d.images.map(function (t) {
+    h += '<section class="gsec"><div class="gsh2"><h2>Пять образов</h2><span>' + d.images.reduce(function (a, t) { return a + t.met; }, 0) + ' из ' + d.images.reduce(function (a, t) { return a + t.total; }, 0) + ' мест</span></div><ul class="gimrow">' + d.images.map(function (t) {
       return '<li><button class="' + (t.met ? 'met' : '') + '" data-act="g" data-g="image" data-id="' + t.id + '" aria-label="Образ «' + esc(t.title) + '»: ' + t.met + ' из ' + t.total + ' мест' + (fresh[t.id] ? ', новое' : '') + '"><span class="gim-r" style="--p:' + Math.round(100 * t.met / t.total) + '">' + GIMGS(t.form, 26) + (fresh[t.id] ? '<em></em>' : '') + '</span><b>' + esc(t.title === 'Пастух и дверь' ? 'Пастух' : t.title) + '</b><span>' + t.met + ' из ' + t.total + '</span></button></li>';
     }).join('') + '</ul></section>';
     h += '<section class="gsec"><div class="gsh2"><h2>Раскоп</h2><span>' + d.found + ' из ' + d.total + ' находок</span></div>' + d.areas.map(function (a) {
@@ -433,7 +433,7 @@
   }
   function pageFinale(s) {
     var sq = s.questions[0], aq = s.questions[1], d = gpage({ page: 'diary' }), notes = d.notes;
-    var h = '<header class="gfh">' + MPEEK('read') + '<h1>' + esc(s.title) + '</h1><p>' + esc(d.read >= LAST ? s.text.text : 'Прочитано ' + d.read + ' из ' + LAST + ' глав. Вот что уже собрано.') + '</p></header>';
+    var h = '<header class="gfh">' + MPEEK('read') + '<h1>' + esc(s.title) + '</h1><p>' + esc(d.read >= LAST ? s.text.text : 'Прочитано ' + d.read + ' из ' + LAST + ' ' + plural(LAST, 'главы', 'глав', 'глав') + '. Вот что уже собрано.') + '</p></header>';
     h += '<div class="gspread"><section class="gleaf"><h2>Находки</h2>' + gTally(d.found, d.total, 'по всей книге') + '<ul class="gbars">' + FDIRS.map(function (k) {
       var x = d.dirs[k] || { n: 0, m: 0 };
       return '<li class="fc-' + k + '">' + gSign(k, 18) + '<span>' + FDIR[k].name + '</span><i><u style="transform:scaleX(' + (x.m ? x.n / x.m : 0).toFixed(3) + ')"></u></i><b>' + x.n + '</b></li>';
@@ -441,7 +441,7 @@
       return '<li><button class="' + (t.met ? 'met' : '') + '" data-act="g" data-g="image" data-id="' + t.id + '" aria-label="Образ «' + esc(t.title) + '»: ' + t.met + ' из ' + t.total + '"><span class="gim-r" style="--p:' + Math.round(100 * t.met / t.total) + '">' + GIMGS(t.form, 22) + '</span><span>' + t.met + '/' + t.total + '</span></button></li>';
     }).join('') + '</ul></section>';
     h += '<section class="gleaf"><h2>Твои записи</h2>' + (notes.length ? '<ul class="gnotes">' + notes.slice(-3).reverse().map(gNoteHtml).join('') + '</ul>' + (notes.length > 3 ? '<button class="gto" data-act="g" data-g="plan">Все записи · ' + notes.length + GARR + '</button>' : '') : '<p class="gctx">Здесь соберутся ответы, которые ты запишешь по ходу чтения.</p>') + '</section></div>';
-    if (sq.options.length) h += '<h2 class="gfq" id="gfq1">' + esc(sq.question) + '</h2><div class="gscenes gfsc" role="group" aria-labelledby="gfq1">' + sq.options.map(function (o) { var on = sq.chosen === o.id; return '<button class="gmco' + (on ? ' on' : '') + '" data-act="g" data-g="finscene" data-id="' + esc(o.id) + '" aria-pressed="' + on + '">' + gThumb(o.chapter) + '<b>' + esc(o.title) + '</b><span>' + esc(o.label) + '</span></button>'; }).join('') + '</div>';
+    if (sq.options.length) h += '<h2 class="gfq" id="gfq1">' + esc(sq.question) + '</h2><div class="gscenes gfsc" role="group" aria-labelledby="gfq1">' + sq.options.map(function (o) { var on = sq.chosen === o.id; return '<button class="gmco q' + (on ? ' on' : '') + '" data-act="g" data-g="finscene" data-id="' + esc(o.id) + '" aria-pressed="' + on + '">' + '<span class="gq" style="' + tintVars(o.chapter) + '"><i>' + o.chapter + '</i><q>' + esc(o.quote) + '</q></span><b>' + esc(o.title) + '</b><span>' + esc(o.label) + '</span></button>'; }).join('') + '</div>';
     h += '<h2 class="gfq">' + esc(aq.question) + '</h2><div class="gown gfown"><textarea id="gfinq" rows="3" maxlength="500" placeholder="Можно записать здесь — видно только тебе" aria-label="' + esc(aq.question) + '">' + esc(aq.value) + '</textarea><button class="btn sm quiet" data-act="g" data-g="finsave">Сохранить</button></div>';
     var main = s.actions[0], icons = { map: 'map', persons: 'person', chronicle: 'fchrono' };
     h += '<div class="gfacts"><button class="btn w gmain" data-act="open" data-open="' + esc(main.open) + '" data-params="' + esc(JSON.stringify(main.params || {})) + '">' + esc(main.label) + '</button>' +

@@ -1244,7 +1244,7 @@
   }
   function finale() {
     const done = doneSteps(), saved = get('finale', {});
-    const scenes = EVENTS.filter(e => done.includes(e.step)).map(e => ({id: e.id, title: e.title, label: refLabel(e.ref), chapter: e.chapter}));
+    const scenes = EVENTS.filter(e => done.includes(e.step)).map(e => ({id: e.id, title: e.title, label: refLabel(e.ref), chapter: e.chapter, quote: e.key.text}));
     const chosen = EVENTS.find(e => e.id === saved.scene && done.includes(e.step)) || null;
     const verse = chosen ? chosen.ref.split('-')[0] : 'JHN.1.1';
     const actions = [{id: 'reread', label: chosen ? 'Перечитать эту сцену' : 'Открыть первую главу', open: 'chapter:JHN.' + chapterNum(verse), params: {verseId: verse}}];
