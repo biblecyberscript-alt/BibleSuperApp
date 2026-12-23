@@ -81,7 +81,7 @@ const run = () => page.evaluate(async keys => {
   const out = [];
   for (const key of keys) {
     const sheet = await open(key), a = look(sheet);
-    const id = [...sheet.querySelectorAll('.two [data-act=page][data-id=place]')].pop().dataset.p;
+    const id = sheet.querySelector('.pbody[data-place]').dataset.place;
     const name = window.__cards[key].name;
     sheet.closest('.layer').innerHTML = '';
     U.ui.stack = [{ id: 'place', params: { id } }]; U.render();

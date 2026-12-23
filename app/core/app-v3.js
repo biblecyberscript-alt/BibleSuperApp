@@ -3506,14 +3506,14 @@
     var path = plPath(id, b); if (path) h = h.replace('<div style="display:flex;flex-direction:column;gap:4px"><h2', path + '<div style="display:flex;flex-direction:column;gap:4px"><h2');
     return h;
   }
-  function plTiles(id, one, prev) {
+  function plTiles(id, one) {
     var evs = plChron(id), le = lastEvent(evs), fs = plFacts(id), ins = plInside(id), t = [];
     var hd = function (ico, title, cnt) { return '<span class="hd"><span class="ic">' + ico + '</span><b>' + title + '</b>' + (cnt !== '' ? '<span class="c">' + cnt + I('right', 14, 'var(--accent)', 2.2) + '</span>' : '') + '</span>'; };
     if (!evs.length) {   // эпизодов у Иоанна нет: стихи, где место названо, или честная строка
       var ms = isM(id) ? [] : plMentions(id), msOpen = ms.filter(function (m) { return chOpen(chOf(m.v)); }), mb = isM(id) ? mBlock(id) : null;
-      if (ms.length) t.push('<div class="ptile wide plbib">' + hd(chrIco('#5FC2C9'), 'В тексте', '') + (msOpen.length ? msOpen.slice(0, prev ? 2 : 4).map(function (m) { return '<button class="plref" data-act="goverse" data-id="' + m.v + '"><b>' + esc(ref(m.v)) + '</b>' + esc(verseCut(m.v)) + '</button>'; }).join('') : '<span class="evl">Первое упоминание — Ин ' + chOf(ms[0].v) + '. Откроется по мере чтения</span>') + '</div>');
+      if (ms.length) t.push('<div class="ptile wide plbib">' + hd(chrIco('#5FC2C9'), 'В тексте', '') + (msOpen.length ? msOpen.slice(0, 4).map(function (m) { return '<button class="plref" data-act="goverse" data-id="' + m.v + '"><b>' + esc(ref(m.v)) + '</b>' + esc(verseCut(m.v)) + '</button>'; }).join('') : '<span class="evl">Первое упоминание — Ин ' + chOf(ms[0].v) + '. Откроется по мере чтения</span>') + '</div>');
       else if (mb && !mb.refs.length && !mb.gospel) t.push('<div class="ptile wide">' + hd(chrIco('#5FC2C9'), 'Хроника', '') + '<span class="evl">В Библии это место по имени не названо</span></div>');
-      else if (prev) t.push('<div class="ptile wide">' + hd(chrIco('#5FC2C9'), 'Хроника', '') + '<span class="evl">' + (mb && mb.refs.length ? 'В Евангелии от Иоанна событий здесь нет. В других книгах: ' + mb.refs.slice(0, 3).map(function (r) { return esc(r.r); }).join('; ') : 'В Евангелии от Иоанна событий здесь нет') + '</span></div>');
+      else if (!mb) t.push('<div class="ptile wide">' + hd(chrIco('#5FC2C9'), 'Хроника', '') + '<span class="evl">В Евангелии от Иоанна событий здесь нет</span></div>');
     }
     if (evs.length) {
       var who = le ? (le.participants || []).filter(function (p) { return p.indexOf('person:') === 0; }) : [];
@@ -3527,13 +3527,13 @@
         (cats.length && !one ? '<span class="plcats">' + cats.map(function (c) { return '<span class="plc" style="--c:' + PCAT[c][1] + '">' + factPattern(c, 'sm') + '<span class="pi" style="background:' + PCAT[c][1] + '2E">' + pcIco(c, 16) + '</span><b>' + PCAT[c][0] + '</b><span class="fig">' + byc[c].map(function (f) { return '<i class="' + (f.src === 'history' ? 'h' : 's') + '" style="--c:' + PCAT[c][1] + '"></i>'; }).join('') + '</span></span>'; }).join('') + '</span><span class="plleg"><span><i class="s"></i>из Писания</span><span><i class="h"></i>из истории</span></span>' :
           '<span class="evl">' + fs.length + ' ' + plural(fs.length, 'факт', 'факта', 'фактов') + (cats.length ? ' · ' + cats.map(function (c) { return PCS[c].toLowerCase(); }).join(', ') : '') + '</span>') + '</button>');
     }
-    if (isM(id) && !one && !prev) {   // объект карты: что внутри (области, города) и что о нём в Библии
+    if (isM(id) && !one) {   // объект карты: что внутри (области, города) и что о нём в Библии
       var b = mBlock(id), mi = (b.inside || []).map(function (x) { return [mapId(x[0]), x[1]]; }), mOpen = mi.filter(function (x) { return isM(x[0]) || chOpen(plFirst(x[0])); }), mMore = mi.length - mOpen.length;
       if (mi.length) t.push('<div class="ptile wide plins">' + hd(I('pin', 14, 'var(--m-place)', 2.2), b.mtype === 'unit' ? 'Области и места' : b.mtype === 'place' ? 'Внутри города' : 'Внутри области', '') + '<span class="tags">' + mOpen.map(function (x) { return plOpenTag(x[0], x[1]); }).join('') + (mMore ? '<span class="tag more">ещё ' + mMore + '</span>' : '') + '</span></div>');
       if (b.gospel || b.refs.length) t.push('<div class="ptile wide plbib">' + hd(I('book', 14, 'var(--lime)', 2.2), 'В Библии', '') + (b.gospel ? '<p class="plgos">' + esc(b.gospel) + '</p>' : '') + b.refs.map(function (r) { return '<span class="plref"><b>' + esc(r.r) + '</b>' + esc(r.t) + '</span>'; }).join('') + (b.refs.length ? '<span class="plleg">Синодальный перевод</span>' : '') + '</div>');
     }
     var insOpen = ins.filter(function (k) { return chOpen(plFirst(k)); }), insMore = ins.length - insOpen.length;
-    if (ins.length && !one && !prev) t.push('<div class="ptile wide plins">' + hd(I('pin', 14, 'var(--m-place)', 2.2), placeBlock(id) && placeBlock(id).tagSet && placeBlock(id).tagSet.type === 'Город' ? 'Внутри города' : 'Внутри области', '') + '<span class="tags">' + insOpen.map(function (k) { return (ent(k).type === 'place' ? '<button class="tag" data-act="ent" data-id="' + esc(k) + '">' : '<span class="tag">') + esc(plName(k)) + (INNER_BY[k] && INNER_BY[k].certainty && INNER_BY[k].certainty !== 'точно' ? ' <i class="cert">?</i>' : '') + (ent(k).type === 'place' ? '</button>' : '</span>'); }).join('') + (insMore ? '<span class="tag more">ещё ' + insMore + '</span>' : '') + '</span></div>');
+    if (ins.length && !one) t.push('<div class="ptile wide plins">' + hd(I('pin', 14, 'var(--m-place)', 2.2), placeBlock(id) && placeBlock(id).tagSet && placeBlock(id).tagSet.type === 'Город' ? 'Внутри города' : 'Внутри области', '') + '<span class="tags">' + insOpen.map(function (k) { return (ent(k).type === 'place' ? '<button class="tag" data-act="ent" data-id="' + esc(k) + '">' : '<span class="tag">') + esc(plName(k)) + (INNER_BY[k] && INNER_BY[k].certainty && INNER_BY[k].certainty !== 'точно' ? ' <i class="cert">?</i>' : '') + (ent(k).type === 'place' ? '</button>' : '</span>'); }).join('') + (insMore ? '<span class="tag more">ещё ' + insMore + '</span>' : '') + '</span></div>');
     return t.length ? '<div class="ptiles' + (one ? ' g2' : '') + '">' + t.join('') + '</div>' : '';
   }
   function plPlain(id, b, chip) { var path = plPath(id, b); return '<div class="pad plplain">' + (chip ? '<span class="chip">' + chip + '</span>' : '') + path + '<h2 style="font-size:' + nameSize(pName(id)) + 'px">' + esc(pName(id)) + '</h2><span class="role">' + esc(b.tagSet ? b.tagSet.type : b.subtitle || 'Место') + '</span>' + ({ 'предположительно': '<span class="meta">Место установлено предположительно</span>', 'по преданию': '<span class="meta">Место известно по преданию</span>' }[b.certainty] || '') + '</div>'; }
@@ -3541,8 +3541,9 @@
     var e = { name: pName(id) }, b = pBlock(id);
     var h = onMap || isM(id) ? plPlain(id, b, verse ? esc(ref(verse)) : '') : (b.land || b.flatSvg || b.flat) ? plHead(id, b, '--sheet', verse ? esc(ref(verse)) : '') :
       '<div class="pad"><span class="mono">' + esc(b.subtitle || e.short || 'Место') + '</span><h2 style="font-size:' + nameSize(e.name) + 'px">' + esc(e.name) + '</h2></div>';
-    h += '<div class="pbody" style="padding-top:12px">' + (b.desc && b.desc !== (b.subtitle || e.short) ? '<p class="desc">' + esc(b.desc) + '</p>' + (srcNote(id) || PLNOTE) : '') + plTiles(id, false, true) +
-      '<div class="two">' + (H.on('bsa.map') && !onMap ? '<button class="btn nbtn" data-act="page" data-id="map" data-p="' + esc(id) + '">' + I('map', 18, 'currentColor', 2) + 'На карте</button>' : '') + '<button class="btn nbtn" data-act="page" data-id="place" data-p="' + esc(id) + '"' + (onMap ? ' style="grid-column:1/-1"' : '') + '>Подробнее о месте</button></div></div>';
+    // в шторке всё то же, что на странице места; единственная кнопка — «На карте» (если открыто с самой карты, она не нужна)
+    h += '<div class="pbody" data-place="' + esc(id) + '" style="padding-top:12px">' + (b.desc && b.desc !== (b.subtitle || e.short) ? '<p class="desc">' + esc(b.desc) + '</p>' + (srcNote(id) || PLNOTE) : '') + plTiles(id, false) +
+      (H.on('bsa.map') && !onMap ? '<button class="btn nbtn w" data-act="page" data-id="map" data-p="' + esc(id) + '">' + I('map', 18, 'currentColor', 2) + 'На карте</button>' : '') + '</div>';
     openSheet(h, { label: e.name, x: 1, cls: onMap || isM(id) || !(b.land || b.flatSvg || b.flat) ? '' : 'hero', re: function () { openPlace(id, verse, onMap); } });
     var sh = app.querySelector('.sheet'); if (sh) sh.style.background = 'var(--sheet)';
   }
