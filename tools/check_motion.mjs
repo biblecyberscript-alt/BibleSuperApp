@@ -8,6 +8,9 @@
 //   node tools/check_motion.mjs --frames ПАПКА      покадровые снимки каждого перехода (каждые 60 мс)
 //   node tools/check_motion.mjs --reduced           то же с «уменьшить движение»: ещё и длина самой долгой анимации
 //   node tools/check_motion.mjs --profile diary     на что уходит время одного перехода (стили, раскладка, функции)
+//   node tools/check_motion.mjs --eye               «глазами»: настоящее нажатие мышью и кадры, которые выдал браузер
+//       (снимки трассировки композитора): «нажатие → первый кадр движения» и «самый долгий промежуток во время движения».
+//       Сочетается с --vs, --only, --runs; --strip ПАПКА сохраняет сами кадры (имя = миллисекунды после нажатия)
 //   --runs N (3) · --jobs N (2) · --cpu N (4) · --dpr N (2) · --json ФАЙЛ
 // Кадр = пауза между соседними requestAnimationFrame, пока идёт переход; longtask — задача дольше 50 мс.
 // Замеры зависят от загрузки машины: сравнивайте «до» и «после» через --vs. Нужен Playwright.
@@ -64,6 +67,11 @@ const scenarios = {
   question: ['Вопрос Путеводителя', read(16) + toEl('.gm.g[data-g=q]'), 'click(".gm.g[data-g=q]")'],
   next: ['«Дальше»', read(9) + toEl('.gm.g[data-g=f]') + 'click(".gm.g[data-g=f]");await W(900);', 'click(".gsh:not(.out) .gnext")'],
   diary: ['Полевой дневник', reader8 + read(9) + 'await W(1500);', 'U.openTarget("page:research",{})'],
+  diary_tap: ['Дневник кнопкой из профиля', reader8 + 'U.ui.tab="profile";U.render();await W(900);q("[data-act=open][data-open=\\"page:research\\"]").scrollIntoView({block:"center"});await W(500);', 'click("[data-act=open][data-open=\\"page:research\\"]")'],
+  page_back: ['Страница: назад', read(4) + 'click(".cover [data-act=search]");await W(700);', 'click("[data-act=back]")'],
+  view_swipe: ['Из прокрученной: обложка', read(4) + scrollTo(200), 'click(".cover img.ill")'],
+  map_open: ['Карта: открыть', home + 'await W(300);', 'click("[data-act=page][data-id=map]")'],
+  map_back: ['Карта: назад', home + 'await W(300);click("[data-act=page][data-id=map]");await W(2500);', 'click(".mapscr [data-act=back]")'],
   diary_ch: ['Лист главы дневника', diary + '{const e=q(".gch[data-id=\\"3\\"]");e.scrollIntoView({block:"center"});}await W(350);', `click('.gch[data-id="3"]')`],
   nav_bible: ['Меню: Библия', home, 'click("#nav [data-id=bible]")'],
   nav_ws: ['Меню: Мастерская', home, 'click("#nav [data-id=workshop]")'],
@@ -72,6 +80,91 @@ const scenarios = {
   layers: ['Слои', read(4), 'click(".cover [data-act=layers]")'],
   theme: ['Смена темы', read(4) + 'click(".cover [data-act=layers]");await W(400);click("#layer [data-act=aa]");await W(500);', `click('#layer [data-act=theme][data-id=light]')`]
 };
+
+/* ---------- «Глазами»: настоящее нажатие и кадры композитора ---------- */
+// куда нажимать: тот же элемент, что в сценарии (click("…")); для вызовов из кода — подсказка здесь
+const tapOf = name => { const m = /^click\((['"`])([\s\S]*)\1\)$/.exec(scenarios[name][2]); return m ? new Function('return ' + m[1] + m[2] + m[1])() : null; };
+let judge = null;
+// доля изменившихся точек кадра относительно первого (base) и предыдущего заметно отличавшегося
+async function diffFrames(browser, list) {
+  if (!judge) { judge = await browser.newPage(); }
+  return judge.evaluate(async list => {
+    const c = new OffscreenCanvas(195, 422), x = c.getContext('2d', { willReadFrequently: true });
+    const read = async b64 => { const im = await createImageBitmap(await (await fetch('data:image/jpeg;base64,' + b64)).blob()); x.drawImage(im, 0, 0, 195, 422); return x.getImageData(0, 0, 195, 422).data; };
+    const part = (a, b) => { let n = 0; for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 14) n++; return n / (a.length / 4); };
+    let base = null, prev = null; const out = [];
+    for (const b64 of list) { const d = await read(b64); if (!base) base = prev = d; out.push({ base: part(base, d), step: part(prev, d) }); prev = d; }
+    return out;
+  }, list);
+}
+async function eye(url, name, strip) {
+  const [, setup] = scenarios[name], sel = tapOf(name);
+  if (!sel) return null;
+  const { ctx, page, errors } = await open(url);
+  try {
+    await page.evaluate(() => document.fonts.ready);
+    await run(page, setup);
+    await page.waitForTimeout(700);
+    const at = await page.evaluate(sel => { const e = document.querySelector(sel); if (!e) return null; const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = Math.min(r.top + r.height / 2, innerHeight - 30), t = document.elementFromPoint(x, y);
+      return { x, y, hit: !!t && (t === e || e.contains(t)) }; }, sel);
+    if (!at) throw new Error('нет ' + sel);
+    if (!at.hit) throw new Error('нажатие не попадает в ' + sel);
+    const cdp = await ctx.newCDPSession(page);
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU });
+    const events = []; cdp.on('Tracing.dataCollected', e => events.push(...e.value));
+    await cdp.send('Tracing.start', { categories: 'disabled-by-default-devtools.screenshot,blink.user_timing', transferMode: 'ReportEvents' });
+    await page.evaluate(() => new Promise(done => {
+      addEventListener('pointerup', e => performance.mark('tap', { startTime: e.timeStamp }), { capture: true, once: true });
+      // точка в углу заставляет браузер выдать кадр «до нажатия»
+      const dot = document.body.appendChild(document.createElement('i')); dot.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;background:#f0f;z-index:99999';
+      dot.animate([{ opacity: 1 }, { opacity: 0 }], 200).onfinish = () => { dot.remove(); setTimeout(done, 120); };
+    }));
+    await page.mouse.click(at.x, at.y);
+    await page.waitForTimeout(Math.max(1400, WINDOW));
+    const end = new Promise(ok => cdp.once('Tracing.tracingComplete', ok)); await cdp.send('Tracing.end'); await end;
+    const tap = events.find(e => e.name === 'tap'); if (!tap) throw new Error('нажатие не дошло');
+    const shots = events.filter(e => e.name === 'Screenshot').sort((a, b) => a.ts - b.ts);
+    const i0 = shots.findLastIndex(s => s.ts <= tap.ts);
+    const list = shots.slice(Math.max(0, i0)), times = list.map(s => (s.ts - tap.ts) / 1000);
+    const d = await diffFrames(browser, list.map(s => s.args.snapshot));
+    if (strip) { await mkdir(join(strip, name), { recursive: true }); for (let i = 0; i < list.length; i++) await writeFile(join(strip, name, String(Math.round(times[i] + 1000)).padStart(5, '0') + '.jpg'), Buffer.from(list[i].args.snapshot, 'base64')); }
+    // первый кадр движения: заметно (≥1,5 % точек) отличается от кадра до нажатия
+    const k = d.findIndex((x, i) => times[i] > 0 && x.base > .015);
+    if (k < 0) return { first: NaN, gap: NaN, error: errors[0] || 'движения не видно' };
+    // конец движения — последний крупный шаг (≥2 % точек); внутри ищем самый долгий промежуток без нового кадра
+    let last = k; d.forEach((x, i) => { if (i > k && x.step > .02 && times[i] < 1300) last = i; });
+    let gap = 0, gapAt = 0, prev = times[k];
+    for (let i = k + 1; i <= last; i++) if (d[i].step > .002) { if (times[i] - prev > gap) { gap = times[i] - prev; gapAt = prev; } prev = times[i]; }
+    return { first: times[k], gap, gapAt, end: times[last], frames: last - k + 1, error: errors[0] };
+  } catch (e) { return { first: NaN, gap: NaN, error: String(e.message || e).split('\n')[0] }; }
+  finally { await ctx.close(); }
+}
+async function eyes() {
+  const targets = [await serve(APP)];
+  if (VS) targets.unshift(await serve(resolve(VS)));
+  const res = {}, strip = opt('strip', null);
+  for (let i = 0; i < RUNS; i++) for (const n of names) for (let k = 0; k < targets.length; k++) {
+    const r = await eye(targets[k].url, n, strip && i === 0 ? join(strip, VS && k === 0 ? 'do' : 'posle') : null);
+    if (r) ((res[n] ||= [])[k] ||= []).push(r);
+  }
+  const pad = (s, w) => String(s).padEnd(w), num = v => (Number.isFinite(v) ? String(Math.round(v)) : '—').padStart(5);
+  const med = (list, f) => median(list.map(r => Number.isFinite(r[f]) ? r[f] : 9999));
+  console.log('мс, медиана из ' + RUNS + ', CPU×' + CPU + '. «старт» — нажатие → первый кадр движения; «пауза» — самый долгий промежуток между кадрами во время движения; «конец» — движение улеглось');
+  console.log(pad('Переход', 28) + (VS ? 'до: старт пауза конец │ после: ' : '') + 'старт пауза конец');
+  const out = {};
+  let slow = 0;
+  for (const n of names) {
+    if (!res[n]) continue;
+    const rows = res[n].map(l => ({ first: med(l, 'first'), gap: med(l, 'gap'), gapAt: med(l, 'gapAt'), end: med(l, 'end'), error: l.find(r => r.error)?.error }));
+    const cell = r => num(r.first) + num(r.gap) + num(r.end);
+    const now = rows[rows.length - 1]; out[n] = { title: scenarios[n][0], runs: rows };
+    if (now.first > 50) slow++;
+    console.log(pad(scenarios[n][0], 28) + (VS ? '    ' + cell(rows[0]) + ' │       ' : '') + cell(now) + (now.first > 50 ? '  ✗' : '') + (rows.map(r => r.error).find(Boolean) ? '  ОШИБКА: ' + rows.map(r => r.error).find(Boolean) : ''));
+  }
+  console.log(`Переходов: ${Object.keys(out).length}, со стартом позже 50 мс: ${slow}.`);
+  if (opt('json')) await writeFile(opt('json'), JSON.stringify(out, null, 1));
+  targets.forEach(t => t.server.close());
+}
 
 const only = opt('only', '');
 const names = only ? only.split(',') : Object.keys(scenarios);
@@ -172,7 +265,7 @@ async function leaks() {
     await page.waitForTimeout(3000);
     await cdp.send('HeapProfiler.collectGarbage'); await cdp.send('HeapProfiler.collectGarbage');
     const m = Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(x => [x.name, x.value]));
-    const d = await page.evaluate(() => ({ anim: document.getAnimations().length, canvas: document.querySelectorAll('canvas').length, timers: __timers.size, global: __listeners, dom: document.getElementsByTagName('*').length, ghosts: document.querySelectorAll('.tghost,.tdim,.gsh.out').length }));
+    const d = await page.evaluate(() => ({ anim: document.getAnimations().length, canvas: document.querySelectorAll('canvas').length, timers: __timers.size, global: __listeners, dom: document.getElementsByTagName('*').length, ghosts: document.querySelectorAll('.tghost,.screen.ghost,.tdim,.gsh.out').length }));
     const r = { этап: label, 'куча МБ': +(m.JSHeapUsedSize / 1048576).toFixed(1), 'узлы DOM': m.Nodes, слушатели: m.JSEventListeners, 'слушатели окна': d.global, таймеры: d.timers, анимации: d.anim, canvas: d.canvas, 'элементов': d.dom, 'призраки': d.ghosts };
     return r;
   };
@@ -252,5 +345,5 @@ async function frames(dir) {
   t.server.close();
 }
 
-await (flag('leaks') ? leaks() : opt('frames') ? frames(opt('frames')) : opt('profile') ? profile(opt('profile')) : main());
+await (flag('eye') ? eyes() : flag('leaks') ? leaks() : opt('frames') ? frames(opt('frames')) : opt('profile') ? profile(opt('profile')) : main());
 await browser.close();

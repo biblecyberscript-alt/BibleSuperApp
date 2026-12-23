@@ -89,8 +89,10 @@
      Рендер
      ===================================================================== */
   /* ---------- Переходы между экранами ----------
-     render() остаётся синхронным: старый .screen переносится (не копируется) в инертный «призрак» в конце .app,
-     новый экран уже на месте и доступен коду сразу; анимируем обоих через WAAPI и призрак удаляем.
+     render() остаётся синхронным: старый .screen никуда не переносится — остаётся на месте инертным «призраком»
+     (класс ghost, без id и data-act), новый встаёт перед ним в документе и сразу доступен коду; анимируем обоих
+     через WAAPI и призрак удаляем. Нажатие, которое меняет экран, сначала трогает его с места (lead, ниже),
+     а сборку нового отдаёт следующему кадру: движение идёт на композиторе и не замирает, пока экран собирается.
      Вид перехода выводится из того, что изменилось; transition(kind, fn, dir) задаёт его явно:
      'push' | 'pop' | 'tab' | 'chapter' | 'fade' | 'chtab' | 'none' */
   var EASE_IN = 'cubic-bezier(.16,1,.3,1)', EASE_OUT = 'cubic-bezier(.7,0,.84,0)', EASE_MOVE = 'cubic-bezier(.65,0,.35,1)';
@@ -118,9 +120,9 @@
   function neuter(root) {
     [root].concat([].slice.call(root.querySelectorAll('[id],[data-act]'))).forEach(function (el) { if (!el.ownerSVGElement) el.removeAttribute('id'); el.removeAttribute('data-act'); });
   }
-  // Призрак виден долю секунды и только в пределах экрана. Всё остальное из него убираем: иначе браузер при переносе
-  // заново оформляет всю главу (или весь дневник) ради того, что никто не увидит. Выше экрана — пустой блок той же
-  // высоты (прокрутка не сдвигается), ниже — долой. Сначала все замеры, потом все правки.
+  // Призрак виден долю секунды и только в пределах экрана (им пользуется ещё «дверь», openDoor): всё, что за его краями,
+  // убираем — меньше оформлять и красить. Выше экрана — пустой блок той же высоты (прокрутка не сдвигается), ниже — долой.
+  // Сначала все замеры, потом все правки.
   function pruneScreen(scr) {
     var sc = scr.querySelector(':scope > .scroll'); if (!sc || sc.scrollHeight < sc.clientHeight * 1.5) return;
     var box = sc.getBoundingClientRect(), top = box.top - 60, bot = box.bottom + 60, hollow = [], cut = [];
@@ -136,21 +138,25 @@
     hollow.forEach(function (x) { var c = x[0]; if (c.ownerSVGElement) return; c.textContent = ''; c.style.boxSizing = 'border-box'; c.style.height = c.style.minHeight = x[1] + 'px'; c.style.visibility = 'hidden'; });
     cut.forEach(function (c) { c.style.display = 'none'; c.textContent = ''; });
   }
-  // меню остаётся на месте, а уходящий экран переезжает в призрак без него — затухание под меню сохраняем классом
+  // меню остаётся на месте, а уходящий экран становится призраком без него — затухание под меню сохраняем классом
   function underNav(g) { if (app.querySelector(':scope > .nav:not(.hide)')) g.classList.add('undernav'); }
+  // Уходящий экран остаётся там же, где стоял: ни переноса, ни нового оформления, ни потери прокрутки.
+  // Меню и лист, которые уходят вместе с ним, переезжают внутрь него (они маленькие)
   function takeGhost(kind, keepNav) {
-    var scr = app.querySelector(':scope > .screen'); if (!scr || scr.querySelector('iframe')) return null;  // iframe при переносе перезагрузился бы
-    pruneScreen(scr);
-    var g = document.createElement('div'); g.className = 'tghost'; g.setAttribute('aria-hidden', 'true'); g.inert = true;
-    var pos = scrollsOf(scr), nav = !keepNav && app.querySelector(':scope > .nav'), sheet = kind !== 'pop' && goneSheet;
-    if (keepNav) underNav(g);
-    g.appendChild(scr); if (nav) g.appendChild(nav);
-    if (sheet) { var l = document.createElement('div'); l.className = 'layer'; sheet.forEach(function (n) { n.querySelectorAll('iframe').forEach(function (f) { f.remove(); }); pos = pos.concat(scrollsOf(n)); l.appendChild(n); }); g.appendChild(l); }
-    neuter(g);
-    g.addEventListener('scroll', function (e) { e.stopPropagation(); }, true);  // старые обработчики прокрутки молчат: закладка и меню не сдвинутся
-    return { el: g, pos: pos };
+    var scr = app.querySelector(':scope > .screen:not(.ghost)'); if (!scr || scr.querySelector('iframe') || scr.classList.contains('mapscr')) return null;  // карте и превью нужен живой экран
+    var nav = !keepNav && app.querySelector(':scope > .nav'), sheet = kind !== 'pop' && goneSheet, pos = [];
+    underNav(scr);
+    airStop();
+    // движения внутри уходящего экрана замирают на конечном кадре; то, что повёл сам переход (lead), не трогаем
+    if (scr.getAnimations) scr.getAnimations({ subtree: true }).forEach(function (a) { if (a.bsaLead) return; try { if (isFinite(a.effect.getComputedTiming().endTime)) a.finish(); else a.pause(); } catch (e) {} });
+    scr.classList.add('ghost'); scr.setAttribute('aria-hidden', 'true'); scr.inert = true;
+    if (nav) scr.appendChild(nav);
+    if (sheet) { var l = document.createElement('div'); l.className = 'layer'; sheet.forEach(function (n) { n.querySelectorAll('iframe').forEach(function (f) { f.remove(); }); pos = pos.concat(scrollsOf(n)); l.appendChild(n); }); scr.appendChild(l); }
+    neuter(scr);
+    scr.addEventListener('scroll', function (e) { e.stopPropagation(); }, true);  // старые обработчики прокрутки молчат: закладка и меню не сдвинутся
+    return { el: scr, pos: pos };
   }
-  function putGhost(gh) { app.appendChild(gh.el); gh.pos.forEach(function (p) { p[0].scrollTop = p[1]; p[0].scrollLeft = p[2]; }); }
+  function putScrolls(pos) { pos.forEach(function (p) { p[0].scrollTop = p[1]; p[0].scrollLeft = p[2]; }); }
   function finishTrans() {
     var t = trans; if (!t) return; trans = null; clearTimeout(t.timer);
     t.anims.forEach(function (a) { a.onfinish = null; a.cancel(); });
@@ -169,7 +175,7 @@
   // что можно отложить: в тексте главы — стихи после восьмого и конец главы, в дневнике — разделы под первой карточкой
   function laterList() {
     var scr = document.getElementById('scr'), list = [], el;
-    if (!scr) return [].slice.call(app.querySelectorAll('.screen.gdiary .gsec'));
+    if (!scr) return [].slice.call(app.querySelectorAll(':scope > .screen.gdiary:not(.ghost) .gsec'));
     var first = appH > 900 ? 16 : 8;  // на высоком экране (планшет) первый экран длиннее
     var vs = scr.querySelectorAll(':scope > .v'); if (vs.length <= first + 4) return list;
     for (el = vs[first - 1].nextElementSibling; el; el = el.nextElementSibling) list.push(el);
@@ -204,9 +210,92 @@
   function laterThen(fn) { if (later) later.after.push(fn); }
   ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function (t) { window.addEventListener(t, function () { if (later) laterFlush(); }, { capture: true, passive: true }); });
 
+  /* ---------- Движение с первого кадра ----------
+     Сборка целого экрана на слабом телефоне — 100–200 мс одной задачей. Поэтому нажатие сперва трогает с места то,
+     что уже на экране (только transform/opacity — их ведёт композитор), а render() идёт следующим кадром. Пока он
+     собирает новый экран, уходящий продолжает ехать; дальше переход подхватывает его с того же места.
+     Медленное начало кривой тут не годится: нужно, чтобы движение было видно сразу и не останавливалось. */
+  var LEAD = 'cubic-bezier(.2,.5,.45,1)', EASE_GO = 'cubic-bezier(.3,.5,.2,1)';
+  var pend = null, leading = null;
+  function lead(kind, dir) {
+    var scr = app.querySelector(':scope > .screen:not(.ghost)'); if (!scr || !scr.animate) return null;
+    var w = appWidth(), list = [], layer = sheetOn && app.querySelector(':scope > #layer');
+    function go(el, frames, dur, ease) { var a = el.animate(frames, { duration: dur, easing: ease || LEAD, fill: 'forwards' }); a.bsaLead = 1; list.push(a); return a; }
+    function px(v) { return Math.round(v) + 'px 0px'; }
+    var out = null;   // главное движение уходящего экрана и его непрозрачность в конце — чтобы переход продолжил с того же места
+    function screen(dx, o, dur, ease) {
+      var fr = [{ translate: '0px 0px', opacity: 1 }, { translate: px(dx), opacity: o }];
+      out = { a: go(scr, fr, dur, ease), o: o };
+      if (layer && layer.firstChild) go(layer, fr, dur, ease);  // открытый лист уходит вместе с экраном
+    }
+    if (kind === 'chapter') screen(-dir * w * .16, 1, 1000);
+    else if (kind === 'push') screen(-w * .07, .55, 1000);
+    else if (kind === 'pop') screen(w * .16, .6, 900);
+    else if (kind === 'tab') screen(-dir * 14, 0, 380, 'cubic-bezier(.3,.3,.6,1)');   // «сквозь фон»: гаснет, следом проявится новая
+    else if (kind === 'chtab') {
+      var h = scr.querySelector('.chh'); if (!h) return null;
+      for (var el = h.nextElementSibling; el; el = el.nextElementSibling) go(el, [{ opacity: 1 }, { opacity: .1 }], 260, 'cubic-bezier(.3,.3,.6,1)');
+    } else if (kind === 'door') {   // «дверь» приподнимается, страница вокруг гаснет
+      var face = scr.querySelector('#door.door .dface'); if (!face) return null;
+      go(face, [{ translate: '0px 0px' }, { translate: '0px -22px' }], 700);
+      var body = scr.querySelector('.scr'); if (body) go(body, [{ opacity: 1 }, { opacity: .25 }], 500);
+      var end = scr.querySelector('#end'); if (end) go(end, [{ opacity: 1 }, { opacity: .25 }], 500);
+    }
+    return list.length ? (leading = { el: scr, list: list, out: out }) : null;
+  }
+  // где сейчас уходящий экран (для того, кто подхватывает движение)
+  function leadState() {
+    var L = leading; if (!L || !L.out || !L.el.isConnected) return null;
+    var p = L.out.a.effect.getComputedTiming().progress; if (p == null) p = 1;
+    return { o: +(1 + (L.out.o - 1) * p).toFixed(3) };
+  }
+  // подсветка меню и переключателей трогается в тот же кадр, не дожидаясь нового экрана
+  function tapMark(el) {
+    var nav = el.closest('.nav');
+    if (nav) {
+      var pill = nav.querySelector('.npill'), on = nav.querySelector('button.on');
+      if (pill && on && on !== el && !reduced()) {
+        var dx = el.offsetLeft + (el.offsetWidth - on.offsetWidth) / 2 - on.offsetLeft;
+        pill.animate([{ translate: '0px 0px' }, { translate: Math.round(dx) + 'px 0px' }], { duration: 320, easing: EASE_GO, fill: 'forwards' });
+      }
+    } else if (el.parentElement && el.classList.contains('on') === false && el.parentElement.querySelector(':scope > .on')) {
+      [].forEach.call(el.parentElement.children, function (x) { x.classList.toggle('on', x === el); });
+    }
+  }
+  // сделать fn сразу после первого кадра движения
+  function soon(kind, dir, fn) {
+    flush();
+    var L = !reduced() && !document.hidden && lead(kind, dir);
+    if (!L) return fn();
+    var p = pend = { run: function () {
+      if (pend !== p) return;
+      pend = null; clearTimeout(p.guard); leading = L;
+      try { fn(); } finally {
+        leading = null;
+        // экран не сменился (или остался жить) — возвращаем как было
+        if (L.el.isConnected && !L.el.classList.contains('ghost') && !L.el.closest('.tghost')) L.list.forEach(function (a) { a.cancel(); });
+      }
+    } };
+    requestAnimationFrame(function () { setTimeout(p.run, 0); });
+    p.guard = setTimeout(p.run, 250);   // кадры не идут — не ждём
+  }
+  function flush() { if (pend) pend.run(); }
+  // Второе нажатие, пока первое ещё не выполнено: сначала выполняем первое, затем отдаём нажатие тому, что встало на это место
+  window.addEventListener('click', function (e) {
+    if (!pend) return;
+    var t = e.target; flush();
+    if (t.isConnected && !t.closest('.ghost,.tghost')) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    if (!e.clientX && !e.clientY) return;
+    finishTrans();
+    var n = document.elementFromPoint(e.clientX, e.clientY), a = n && n.closest && n.closest('[data-act]');
+    if (a && app.contains(a)) a.click();
+  }, true);
+  window.addEventListener('keydown', function () { flush(); }, true);
+
   // Анимации перехода вешаются на то, что сейчас в документе; at — сколько уже прошло (повторный render того же экрана не обрывает движение)
   function playTrans(t, at) {
-    var scr = app.querySelector(':scope > .screen'), nav = app.querySelector(':scope > .nav'), k = t.kind, d = t.dir, g = t.gh && t.gh.el, w = appWidth(), long = 0;
+    var scr = app.querySelector(':scope > .screen:not(.ghost)'), nav = app.querySelector(':scope > .nav'), k = t.kind, d = t.dir, g = t.gh && t.gh.el, w = appWidth(), long = 0, o0 = t.o0;
     if (!scr) return finishTrans();
     t.anims = []; t.touched = [];
     function touch(el, z) { el.style.willChange = 'transform,opacity'; if (z != null) el.style.zIndex = z; t.touched.push(el); }
@@ -216,8 +305,9 @@
     scr.classList.add('tin'); touch(scr, 0);
     if (reduced()) { scr.style.zIndex = 2; run(scr, [{ opacity: 0 }, { opacity: 1 }], 150, 'linear'); }
     else if (k === 'chapter') {   // соседние главы едут лентой, без наложения текста на текст
-      run(scr, [{ transform: x(d * 100 + '%') }, { transform: x('0') }], 380, EASE_MOVE);
-      if (g) run(g, [{ transform: x('0') }, { transform: x(-d * 100 + '%') }], 380, EASE_MOVE);
+      var ce = t.led ? EASE_GO : EASE_MOVE;   // уходящая страница уже в пути — продолжаем без остановки
+      run(scr, [{ transform: x(d * 100 + '%') }, { transform: x('0') }], 380, ce);
+      if (g) run(g, [{ transform: x('0') }, { transform: x(-d * 100 + '%') }], 380, ce);
     } else if (k === 'push') {
       scr.style.zIndex = 2;
       run(scr, [{ transform: x(d * 28 + '%') }, { transform: x('0') }], 360, EASE_IN); run(scr, [{ opacity: 0 }, { opacity: 1 }], 100, 'linear');
@@ -225,16 +315,16 @@
     } else if (k === 'pop') {
       if (g) {
         g.style.zIndex = 2;
-        run(g, [{ transform: x('0') }, { transform: x('28%') }], 260, EASE_OUT); run(g, [{ opacity: 1 }, { opacity: 0 }], 110, 'linear', 50);
+        run(g, [{ transform: x('0') }, { transform: x('28%') }], 260, t.led ? EASE_GO : EASE_OUT); run(g, [{ opacity: o0 }, { opacity: 0 }], 110, 'linear', t.led ? 0 : 50);
         run(t.dim, [{ opacity: .4 }, { opacity: 0 }], 320, EASE_IN);
         if (nav && g.querySelector('.nav') == null && !t.navStays) { nav.style.zIndex = 0; t.touched.push(nav); run(nav, [{ translate: -w * .08 + 'px 0' }, { translate: '0px 0' }], 320, EASE_IN); }
       }
       run(scr, g ? [{ transform: x('-8%') }, { transform: x('0') }] : [{ opacity: 0 }, { opacity: 1 }], 320, EASE_IN);
     } else if (k === 'tab') {
       scr.style.zIndex = 2;   // «сквозь фон»: старая вкладка гаснет, следом проявляется новая со сдвигом по направлению
-      if (g) run(g, [{ opacity: 1 }, { opacity: 0 }], 90, 'linear');
-      run(scr, [{ transform: x(d * 12 + 'px') }, { transform: x('0') }], 260, EASE_IN, 40);
-      run(scr, [{ opacity: 0 }, { opacity: 1 }], 180, 'linear', 60);
+      if (g) run(g, [{ opacity: o0 }, { opacity: 0 }], Math.round(30 + 60 * o0), 'linear');
+      run(scr, [{ transform: x(d * 12 + 'px') }, { transform: x('0') }], 260, EASE_IN, t.led ? 10 : 40);
+      run(scr, [{ opacity: 0 }, { opacity: 1 }], 180, 'linear', t.led ? Math.round(60 * o0) : 60);
     } else { scr.style.zIndex = 2; run(scr, [{ opacity: 0 }, { opacity: 1 }], 220, 'linear'); }
     var done = function () { if (trans === t) finishTrans(); };
     var len = function (a) { var o = a.effect.getTiming(); return o.duration + o.delay; }, last = t.anims.reduce(function (m, a) { return len(a) > len(m) ? a : m; }, t.anims[0]);
@@ -294,7 +384,7 @@
     focusOn(scr.querySelector('[data-act=back]') || scr.querySelector('h1'));
   }
   var scrollMem = {}, ancMem = {};
-  var navCalm = 0;
+  var navCalm = 0, navHtml = '';
   function render() { navCalm = Date.now() + 600; laterDrop();
     var top = ui.stack[ui.stack.length - 1];
     var old = app.querySelector('.screen .scroll');
@@ -317,13 +407,15 @@
       finishTrans();
       var mapNext = html.indexOf('class="mapfull"') >= 0;
       if (tk.kind !== 'chtab' && html.indexOf('class="onb') < 0) {
-        var keep = !top && !!nav0, gh = mapNext ? null : takeGhost(tk.kind, keep);
-        made = { kind: mapNext ? 'fade' : tk.kind, dir: tk.dir || 1, gh: gh, navStays: keep, anims: [], touched: [], t0: 0 };
+        var led = leadState(), keep = !top && !!nav0, gh = mapNext ? null : takeGhost(tk.kind, keep);
+        made = { kind: mapNext ? 'fade' : tk.kind, dir: tk.dir || 1, gh: gh, navStays: keep, anims: [], touched: [], t0: 0, led: !!(gh && led), o0: gh && led ? led.o : 1 };
         if (gh) { made.dim = document.createElement('i'); made.dim.className = 'tdim'; made.dim.setAttribute('aria-hidden', 'true'); }
       }
-    } else if (trans) { if (trans.gh) { trans.gh.el.remove(); trans.dim.remove(); } trans.anims.forEach(function (a) { a.onfinish = null; a.cancel(); }); }
+    } else if (trans) trans.anims.forEach(function (a) { a.onfinish = null; a.cancel(); });
     goneSheet = null;
-    app.innerHTML = html + (top ? '' : renderNav()) + '<div class="layer" id="layer"></div>';
+    var going = made ? made.gh : tk.kind === 'none' && trans ? trans.gh : null;
+    swapScreen(html, top ? '' : renderNav(), going);
+    if (going) putScrolls(going.pos);
     var sc = app.querySelector('.screen .scroll');
     if (sc) { sc.dataset.key = key; if (scrollMem[key]) sc.scrollTop = scrollMem[key]; }  // у нового блока прокрутка и так 0, лишняя запись заставила бы пересчитать раскладку
     if (fresh && !scrollMem[key] && !ancMem[key] && (top ? top.id === 'research' : ui.tab === 'bible' && ui.chTab === 'text')) laterStart();
@@ -342,11 +434,25 @@
     renderPresenter();
     anc = ancMem[key]; var ae = sc && anc && sc.querySelector('.v[data-vid="' + anc.id + '"]'); if (ae) sc.scrollTop += ae.getBoundingClientRect().top - sc.getBoundingClientRect().top - anc.d;
     navPlace(nav0, tk.kind !== 'none');
-    if (fkey && !hadFocus.isConnected) focusAfter(tk.kind, fkey, top);
-    else if (fkey && made && made.gh && made.gh.el.contains(hadFocus)) focusAfter(tk.kind, fkey, top);
-    if (made) { trans = made; if (made.gh) { putGhost(made.gh); app.appendChild(made.dim); } made.t0 = performance.now(); playTrans(made, 0); }
+    if (fkey && (!hadFocus.isConnected || going && going.el.contains(hadFocus))) focusAfter(tk.kind, fkey, top);
+    if (made) { trans = made; if (made.dim) app.appendChild(made.dim); made.t0 = performance.now(); playTrans(made, 0); }
     else if (tk.kind === 'chtab') fadeBelow();
-    else if (trans) { if (trans.gh) { putGhost(trans.gh); app.appendChild(trans.dim); } playTrans(trans, performance.now() - trans.t0); }
+    else if (trans) playTrans(trans, performance.now() - trans.t0);
+  }
+  // Меняем только то, что изменилось: экран — всегда, меню — если стало другим, слой листов — если в нём что-то было.
+  // Призрак и его затемнение остаются на своих местах
+  function swapScreen(html, nav, going) {
+    var keepNav = null, keepLayer = null;
+    [].slice.call(app.children).forEach(function (c) {
+      if (going && (c === going.el || trans && c === trans.dim)) return;
+      if (c.id === 'nav' && nav && nav === navHtml && !keepNav) { keepNav = c; c.classList.remove('hide'); return; }
+      if (c.id === 'layer' && !c.firstChild && !c.className.replace('layer', '') && !keepLayer) { keepLayer = c; return; }
+      c.remove();
+    });
+    navHtml = nav;
+    app.insertAdjacentHTML('afterbegin', html);
+    if (!keepLayer) app.insertAdjacentHTML('beforeend', '<div class="layer" id="layer"></div>');
+    if (nav && !keepNav) (keepLayer || app.querySelector(':scope > #layer')).insertAdjacentHTML('beforebegin', nav);
   }
   /* ---------- Картинка главы в любой рамке ----------
      Все картинки глав 720×1600, рамки сюжета — window.BSA_ART (formats/illustrations). Правило:

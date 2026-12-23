@@ -62,6 +62,35 @@
     var t = e.target.closest('[data-act]'); if (!t) { if (!ui.vHint && e.target.closest('.scr .v')) { ui.vHint = true; saveUi(); toast('Удерживайте стих — копировать или поделиться'); } return; }
     var a = t.dataset.act, id = t.dataset.id;
     if (t.tagName === 'A') e.preventDefault();
+    var nk = navHint(a, t, id);
+    if (nk) { tapMark(t); soon(nk.kind, nk.dir || 1, function () { act(a, id, t); }); }
+    else act(a, id, t);
+  });
+  // Какой переход вызовет нажатие (null — экран не меняется): по нему движение начинается раньше сборки (01, soon).
+  // Ошибиться не страшно: переход всё равно выводится из того, что получилось, а лишний разбег отменяется
+  function navHint(a, t, id) {
+    var deep = ui.stack.length, inBook = ui.tab === 'bible' && !deep;
+    function side(tab) { return TABS.indexOf(tab) > TABS.indexOf(ui.tab) ? 1 : -1; }
+    function toTab(tab) { return tab !== ui.tab ? { kind: 'tab', dir: side(tab) } : deep ? { kind: 'pop' } : null; }
+    function read(n) { if (!(n >= 1 && n <= LAST)) return null; if (inBook) return n === ui.ch && ui.chTab === 'text' ? null : n === ui.ch ? { kind: 'chtab' } : { kind: 'chapter', dir: n > ui.ch ? 1 : -1 }; return toTab('bible'); }
+    var push = { kind: 'push' };
+    switch (a) {
+      case 'tab': return toTab(id);
+      case 'ws': case 'wsideas': return toTab('workshop');
+      case 'back': return deep ? { kind: 'pop' } : null;
+      case 'read': return read(+t.dataset.ch);
+      case 'door': return inBook ? { kind: 'door' } : null;
+      case 'continue': case 'bmback': return ui.bm ? read(ui.bm.ch) : null;
+      case 'goverse': return read(chOf(id));
+      case 'findday': case 'hmg': return read(chOf(t.dataset.v));
+      case 'chpick': case 'search': case 'fmtlib': case 'vmore': case 'fmtopen': case 'rguide': return push;
+      case 'page': return t.dataset.id === 'map' ? null : push;
+      case 'open': var o = /^chapter:JHN\.(\d+)/.exec(t.dataset.open || ''); return o ? read(+o[1]) : /^page:/.test(t.dataset.open || '') ? push : null;
+      case 'chtab': return id !== ui.chTab && inBook ? { kind: 'chtab' } : null;
+    }
+    return null;
+  }
+  function act(a, id, t) {
     switch (a) {
       case 'g': guideAct(t.dataset.g, t); break;
       case 'tab': closeSheet(true); closeAsk(true); ui.stack = []; tabBack = jumpBack = null; ui.tab = id; saveUi(); render(); break;
@@ -165,7 +194,7 @@
         else if (id === 'enableAll') D.enableAll(); else if (id === 'disableAll') D.disableAll();
         render(); break;
     }
-  });
+  }
   // Живая карта в превью: проявить, когда карта сообщит об отрисовке (в полную карту ведёт кнопка «На карте»)
   window.addEventListener('message', function (e) {
     var t = e.data && e.data.type, fr = Array.prototype.filter.call(app.querySelectorAll('iframe.live, iframe.lv'), function (f) { return f.contentWindow === e.source; })[0];

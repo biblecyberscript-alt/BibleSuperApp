@@ -2952,9 +2952,11 @@ section.flow3{padding-bottom:12px}
 
 /* ---------- Движение: переходы экранов, «расступание» иллюстрации (2026-12-22) ---------- */
 
-/* Переходы экранов (JS: 01-formats-bridge.js). Призрак — старый экран на время перехода: не нажимается, свои анимации доиграны и стоят */
+/* Переходы экранов (JS: 01-formats-bridge.js). Призрак (.screen.ghost) — старый экран на время перехода: стоит на месте,
+   не нажимается (inert), свои анимации доиграны. .tghost — такой же призрак-обёртка у «двери» (02-cover-reader) */
 .tghost,.tdim{position:absolute;inset:0;pointer-events:none}
 .tghost{overflow:hidden;background:var(--ground);z-index:0;contain:strict}
+.app>.screen.ghost{overflow:hidden;background-color:var(--ground);z-index:0;contain:strict;pointer-events:none}
 .tghost *,.tghost *::before,.tghost *::after{pointer-events:none!important;transition:none!important;animation-delay:-60s!important;animation-play-state:paused!important}
 .tdim{background:#000;opacity:0;z-index:1}
 .screen.tin{background-color:var(--ground)}
@@ -2963,8 +2965,8 @@ section.flow3{padding-bottom:12px}
 .npill{position:absolute;left:0;top:50%;height:42px;margin-top:-21px;border-radius:999px;background:rgba(246,248,247,.1);pointer-events:none}
 .nav{gap:3px}
 /* Подложка под нижним меню: текст уходит в фон, а не просвечивает; прячется вместе с меню и когда интерфейс расходится */
-.screen:has(~.nav)::after,.tghost.undernav>.screen::after{content:"";position:absolute;left:0;right:0;bottom:0;height:100px;z-index:33;pointer-events:none;background:linear-gradient(180deg,rgba(var(--ground-rgb),0),rgba(var(--ground-rgb),.66) 14px,rgba(var(--ground-rgb),.94) 27px,var(--ground) 46px);transition:opacity .25s linear}
-.screen:has(~.nav.hide)::after,.screen[inert]::after{opacity:0}
+.screen:has(~.nav)::after,.screen.ghost.undernav::after,.tghost.undernav>.screen::after{content:"";position:absolute;left:0;right:0;bottom:0;height:100px;z-index:33;pointer-events:none;background:linear-gradient(180deg,rgba(var(--ground-rgb),0),rgba(var(--ground-rgb),.66) 14px,rgba(var(--ground-rgb),.94) 27px,var(--ground) 46px);transition:opacity .25s linear}
+.screen:has(~.nav.hide)::after,.screen[inert]:not(.ghost)::after{opacity:0}
 .app:has(>.viewer) .screen::after{opacity:0}
 .vback.still .vtshade,.vback.still .vedge{display:none}
 /* мягкий край нижней части интерфейса: едет вместе с ней, картинка не режется прямой линией */
