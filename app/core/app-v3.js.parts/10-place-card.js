@@ -35,7 +35,7 @@
     (c.ids || []).forEach(function (i) { if (C.regions[i]) own[i] = 1; });
     if (area) Object.keys(own).forEach(function (i) { C.regions[i].forEach(function (r) { for (var j = 0; j < r.length; j += 2) { box[0] = Math.min(box[0], r[j]); box[1] = Math.max(box[1], r[j]); box[2] = Math.min(box[2], r[j + 1]); box[3] = Math.max(box[3], r[j + 1]); } }); });
     if (box[0] > box[1]) box = [c.x, c.x, -c.y, -c.y];
-    var k = Math.min(2.2, 180 / Math.max(box[1] - box[0], box[3] - box[2], 1)), tx = 196 - (box[0] + box[1]) / 2 * k, ty = 128 - (box[2] + box[3]) / 2 * k, n = ++mapSvgN;
+    var k = area ? Math.min(2.2, 180 / Math.max(box[1] - box[0], box[3] - box[2], 1)) : 3.4, tx = 196 - (box[0] + box[1]) / 2 * k, ty = 128 - (box[2] + box[3]) / 2 * k, n = ++mapSvgN;
     function d(rings) { return rings.map(function (r) { var o = ''; for (var j = 0; j < r.length; j += 2) o += (j ? 'L' : 'M') + (r[j] * k + tx).toFixed(1) + ' ' + (r[j + 1] * k + ty).toFixed(1); return o + 'Z'; }).join(''); }
     var out = '<svg viewBox="0 0 300 240" aria-hidden="true"><defs><radialGradient id="msg' + n + '" gradientUnits="userSpaceOnUse" cx="190" cy="128" r="165"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="msm' + n + '" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="240"><rect width="300" height="240" fill="url(#msg' + n + ')"/></mask></defs><g mask="url(#msm' + n + ')" stroke-linejoin="round">' +
       '<path d="' + d(C.coast) + '" fill="rgba(10,18,22,.34)" fill-rule="evenodd" stroke="rgba(214,232,236,.55)" stroke-width="1.2"/>';
@@ -64,17 +64,17 @@
     }
     var all = Object.keys(MOBJ).map(function (key) { return [key, MOBJ[key]]; }).filter(function (q) { return q[1] && q[1].x != null && q[1].y != null && q[1].name !== c.name; });
     function far(o) { return Math.hypot(o.x - c.x, o.y - c.y); }
-    all.filter(function (q) { return /^area:(galilee-sea|dead-sea)$/.test(q[0]); }).forEach(function (q) { put(q[1].name, q[1].x * k + tx, -q[1].y * k + ty, 10, '#CDEBF5', true); });
+    all.filter(function (q) { return /^area:(galilee-sea|dead-sea)$/.test(q[0]); }).forEach(function (q) { put(q[1].name, q[1].x * k + tx, -q[1].y * k + ty, 11, '#CDEBF5', true); });
     if (c.jordan && c.jordan.length) {
       var pts = []; c.jordan.forEach(function (r) { for (var j = 0; j < r.length; j += 2) pts.push([r[j] * k + tx, r[j + 1] * k + ty]); });
       pts = pts.filter(function (p) { return p[0] > x0 + 20 && p[0] < x1 - 40 && p[1] > y0 + 10 && p[1] < y1 - 10; });
-      if (pts.length) { var m = pts[pts.length >> 1]; put('Иордан', m[0] + 22, m[1], 10, '#AFE6F6', true); }
+      if (pts.length) { var m = pts[pts.length >> 1]; put('Иордан', m[0] + 22, m[1], 11, '#AFE6F6', true); }
     }
     var places = all.filter(function (q) { return q[0].indexOf('place:') === 0 && (!area || (c.ids || []).some(function (i) { return (q[1].ids || []).indexOf(i) >= 0; })); })
       .map(function (q) { return q[1]; }).sort(function (a, b) { return (a.kindOf === 'Селение') - (b.kindOf === 'Селение') || far(a) - far(b); });
-    var n = 0; places.some(function (o) { if (put(o.name, o.x * k + tx, -o.y * k + ty, 10, '#EAF1F2', false, true)) n++; return n >= 3; });
+    var n = 0; places.some(function (o) { if (put(o.name, o.x * k + tx, -o.y * k + ty, 11, '#EAF1F2', false, true)) n++; return n >= 3; });
     var m2 = 0; all.filter(function (q) { return q[0].indexOf('region:') === 0 && !(c.ids || []).some(function (i) { return (q[1].ids || []).indexOf(i) >= 0; }); })
-      .map(function (q) { return q[1]; }).sort(function (a, b) { return far(a) - far(b); }).some(function (o) { if (put(o.short || o.name, o.x * k + tx, -o.y * k + ty, 9, 'rgba(226,236,238,.82)')) m2++; return m2 >= 2; });
+      .map(function (q) { return q[1]; }).sort(function (a, b) { return far(a) - far(b); }).some(function (o) { if (put(o.short || o.name, o.x * k + tx, -o.y * k + ty, 10, 'rgba(226,236,238,.82)')) m2++; return m2 >= 2; });
     return out;
   }
   function mBlock(id) {
@@ -239,7 +239,10 @@
     tell();
   }
   function openPlace(id, verse, onMap) {
-    var e = { name: pName(id) }, b = pBlock(id), pic = b.flatSvg || b.flat;
+    var e = { name: pName(id) }, b = pBlock(id);
+    // лист открыт с карты: в шапке — схема из тех же контуров, с соседними городами и рекой, а не готовая картинка без подписей
+    if (onMap) { var mk = Object.keys(MOBJ).filter(function (k) { return mapId(k) === id; })[0], sc = mk && mapScheme(MOBJ[mk]); if (sc) b = Object.assign({}, b, { flatSvg: sc }); }
+    var pic = b.flatSvg || b.flat;
     var h = pic ? plHead(id, b, '--sheet', verse ? esc(ref(verse)) : '', onMap || isM(id)) : plPlain(id, b, verse ? esc(ref(verse)) : '');
     var canMap = H.on('bsa.map') && !onMap;
     h += '<div class="pbody plbody">' + plDesc(id, b) + plFactsBlock(id, true) + plChronBlock(id, true) + plBible(id, true) +
