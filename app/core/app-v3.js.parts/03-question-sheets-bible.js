@@ -7,7 +7,10 @@
 
   /* ---------- Шторки ---------- */
   var sheetOnClose = null, sheetRe = null;  // sheetRe — как открыть эту шторку заново (страница, открытая из шторки, по «назад» возвращает в неё)
+  var sheetFrom = null;  // кнопка, с которой открыт лист: на неё вернём фокус
   function openSheet(html, opt) {
+    var act = document.activeElement, fkey = focusKey(act);
+    if (fkey && !(act.closest && act.closest('#layer'))) sheetFrom = fkey;
     opt = opt || {}; closeSheet(true); sheetOn = true; hSync(); app.querySelectorAll('.shint').forEach(function (x) { x.remove(); });
     var layer = document.getElementById('layer');
     layer.innerHTML = '<div class="scrim" data-act="sclose" aria-hidden="true"></div><section class="sheet' + (opt.cls ? ' ' + opt.cls : '') + '" role="dialog" aria-modal="true"' + (opt.label ? ' aria-label="' + esc(opt.label) + '"' : '') + ' style="' + (opt.top ? 'top:' + opt.top + 'px;max-height:none' : '') + '"><span class="grab"></span><button class="sr-only" data-act="sclose">Закрыть</button>' + (opt.x !== false ? '<button class="sx" data-act="sclose" aria-label="Закрыть">' + I('close', 18, 'currentColor', 2.4) + '</button>' : '') + '<div class="body">' + html + '</div></section>';
@@ -19,6 +22,7 @@
       requestAnimationFrame(function () { requestAnimationFrame(function () { sh.classList.remove('instant'); sc.classList.remove('instant'); }); });
     } else requestAnimationFrame(function () { requestAnimationFrame(function () { sh.classList.add('in'); sc.classList.add('in'); }); });
     dragSheet(sh, sc);
+    if (fkey) { sh.tabIndex = -1; if (!(opt.instant && focusOn(sh.querySelector(fkey)))) sh.focus({ preventScroll: true }); }
   }
   // Тянуть шторку вниз: идёт за пальцем 1:1, вверх — с сопротивлением; закрывает расстояние или быстрый взмах.
   // Прокрутка содержимого жест не начинает: тянется только за верх шторки или когда всё внутри прокручено до начала.
@@ -80,6 +84,8 @@
     app.querySelectorAll('.e.on, .v.sel').forEach(function (x) { x.classList.remove('on'); x.classList.remove('sel'); });
     if (instant) { goneSheet = [].slice.call(layer.children); setTimeout(function () { goneSheet = null; }, 0); layer.innerHTML = ''; if (cb) cb(); return; }
     sh.classList.remove('in'); sc.classList.remove('in'); sh.classList.add('out'); sc.classList.add('out');
+    if (sheetFrom && sh.contains(document.activeElement)) focusOn(app.querySelector(':scope > .screen ' + sheetFrom));
+    sheetFrom = null;
     setTimeout(function () { if (layer.contains(sh)) layer.innerHTML = ''; if (cb) cb(); }, 260);
   }
   function nameSize(name) { var t = String(name), w = t.split(/\s+/).reduce(function (m, x) { return Math.max(m, x.length); }, 0); return t.length > 26 ? 18 : t.length > 16 ? 20 : w <= 9 ? 28 : w <= 12 ? 24 : 20; }
