@@ -200,7 +200,7 @@
   app.addEventListener('click', function (e) { if (Date.now() - swAt < 400 && e.target.closest('.cover.rc')) { swAt = 0; e.stopPropagation(); e.preventDefault(); } }, true);
   // Очередь подсказок читалки: видна одна из — облако, подсказка стиля, плашка шага, чип-подсказка, зацепка. Задача возвращает true (показала/снята) или false (ещё рано)
   var hintQ = [], hintT = null;
-  function hintBusy() { return !!app.querySelector('.gcl,.gbub:not(.wait):not(.out),.shint,.gpq,.gchip.hint'); }
+  function hintBusy() { return !!app.querySelector('.gcl,.gbub:not(.wait):not(.out),.shint,.gn,.gchip.hint'); }
   function hintAdd(fn) { hintQ.push(fn); hintPump(); }
   function hintPump() {
     clearTimeout(hintT); hintT = null;
