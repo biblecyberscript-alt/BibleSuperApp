@@ -4170,6 +4170,17 @@
     return m ? 'Названо в тексте: ' + ref(m.v) : '';
   }
   function mapFrame() { return document.querySelector('.maphost > iframe'); }
+  // Место нажали на самой карте, а в читаемой главе его нет: под именем — первый открытый эпизод Иоанна с этим местом (без спойлеров и без выдумок)
+  function mapWhy(spec) {
+    var k = mapEnt(spec); if (!k) return '';
+    if (mapLine(spec, '', ui.ch)) return mapLine(spec, '', ui.ch);
+    var ev = plChron(k).filter(function (x) { return chOpen(chOf(x.ref)) && x.title && x.title.charAt(0) !== '«'; })[0];
+    return ev ? 'Ин ' + chOf(ev.ref) + ': ' + ev.title : '';
+  }
+  window.addEventListener('message', function (e) {
+    var d = e.data || {}, fr = mapFrame(); if (d.type !== 'bsa-map-pick' || !d.key || !fr || e.source !== fr.contentWindow) return;
+    var t = mapWhy(d.key); if (t) fr.contentWindow.postMessage({ bsaMapApp: { why: { key: d.key, text: t } } }, '*');
+  });
   window.addEventListener('message', function (e) {
     var d = e.data || {}, fr = mapFrame(); if (d.type !== 'bsa-map-lines' || !fr || e.source !== fr.contentWindow) return;
     var out = {}; (d.places || []).forEach(function (p) { var t = mapLine(p[0], p[1], d.ch); if (t) out[p[0]] = t; });
