@@ -106,7 +106,7 @@
 .lg .dot{width:10px;height:10px;border-radius:999px}
 .lg b{font:700 15px var(--f)}
 .lg b em{font:500 12px var(--f);font-style:normal;color:#B3A6F0;border:1px solid rgba(179,166,240,.45);border-radius:8px;padding:1px 6px;margin-left:6px;vertical-align:2px}
-.lg.spc{border-top:1px dashed rgba(179,166,240,.3)}
+.lg.lgsp{border-top:1px dashed rgba(179,166,240,.3)}
 .lg .st{display:flex}.lg .st .av{margin-left:-8px;box-shadow:0 0 0 2px var(--ground)}
 .lg .n{font:400 12px var(--mono);color:var(--muted)}
 .lg.fcg{grid-template-columns:1fr 72px auto 16px}
