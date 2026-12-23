@@ -1622,9 +1622,14 @@ function updateLabels(k) {   // k — доля сближения за кадр:
   const hit = b => placed.find(q => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]);
   const bk = l => pickBand && l.type !== 'place' && !selSet.has(l), rest = labels.filter(l => !selSet.has(l));
   const world = Lf < UNIT_L, over = !world && !nameBand && !flatPlaces && !PREVIEW && !JOURNEY;   // обзор земли Евангелий: имена главных мест видны сразу
-  const rank = l => l.ch ? l.chAt / 100 : over ? (l.it.key === 'jerusalem' || l.it.key === 'nazareth' || l.it.key === 'jordan' ? 1 : l.type === 'region' ? (l.minor ? 5 : 2) : l.type === 'area' ? (l.water ? 3 : 4.5) : 4) : world ? (l.type === 'unit' ? 1 : l.type === 'place' ? 3 : 2) : 4;
+  const rank = l => l.ch ? l.chAt / 100 + (l.type === 'place' ? 0 : 0.5) : over ? (l.it.key === 'jerusalem' || l.it.key === 'nazareth' || l.it.key === 'jordan' ? 1 : l.type === 'region' ? (l.minor ? 5 : 2) : l.type === 'area' ? (l.water ? 3 : 4.5) : 4) : world ? (l.type === 'unit' ? 1 : l.type === 'place' ? 3 : 2) : 4;
   const ranked = list => list.sort((a, b) => rank(a) - rank(b) || a.prio - b.prio);
   const order = [...selSet, ...ranked(rest.filter(l => !bk(l))), ...rest.filter(bk)]; let moving = false;
+  // на дальних картах точки главных мест и мест главы занимают своё место первыми: чужое имя на них не ложится
+  if ((over || world) && grow > 0.85) for (const L of labels) if (L.type === 'place' && (L.ch || over && OVKEY.has(L.it.key) || world && WKEYS.has(L.it.key))) {
+    const c = xf(VP, L.x, (L.i >= 0 ? hEff(L.i) : SEA_Y) + 0.4, L.z), sx = (c[0] * 0.5 + 0.5) * W, sy = (1 - (c[1] * 0.5 + 0.5)) * Hh;
+    if (c[3] > 0) placed.push([sx - 5, sy - 5, sx + 5, sy + 5, sx, sy]);
+  }
   for (const L of order) {
     const isP = L.type === 'place', it = L.it, shown = grow > 0.85, isSel = selSet.has(L), back = !isP && pickBand && !isSel;
     const key = isP && (L.ch && !pickBand && !(world && it.key !== 'jerusalem') || (over ? OVKEY.has(it.key) : world && !flatPlaces && WKEYS.has(it.key)));   // back: вблизи подписи областей — бледный фон, не вытесняют имена мест
@@ -1639,7 +1644,6 @@ function updateLabels(k) {   // k — доля сближения за кадр:
       if (cw <= 0 || sx < -60 || sx > W + 60 || sy < -40 || sy > Hh + 40) on = dotOn = false;
     }
     if ((on || dotOn) && isP && markRects.some(r => sx > r[0] && sx < r[2] && sy > r[1] && sy < r[3])) on = dotOn = false;   // место под меткой показа: имя уже на метке — своя подпись и точка не дублируют
-    if (dotOn && L.ch) placed.push([sx - 6, sy - 6, sx + 6, sy + 6, sx, sy]);   // точка места главы не должна лежать на чужой подписи
     if (on) {
       let tgt = null;
       if (!isP) {
