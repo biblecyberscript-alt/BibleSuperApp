@@ -586,6 +586,7 @@
   function coverHtml(n, mode) {
     var b = H.on('bsa.illustrations') ? ill(n) : null, img = b && b.image, tabs = chapterTabs(n);
     var cls = mode === 'home' ? 'cover home-cover' : 'cover rc';
+    if (n === 6 && img) cls += ' lit6';  // идущий по воде стоит в нижней части кадра: тень там тоньше
     var h = '<section class="' + cls + (img ? '' : ' typo') + '" aria-label="Обложка главы ' + n + '"' + (mode === 'home' ? '' : ' style="' + tintVars(n) + '"') + '>';
     if (img && mode === 'home') h += '<img class="ill" fetchpriority="high" src="' + img + '" alt="Иллюстрация к главе ' + n + '" data-act="viewer" tabindex="0" data-focus="' + (b.focus || 0.5) + '" data-t="0.26">';
     else if (img) h += '<img class="ill" fetchpriority="high" src="' + img + '" alt="Иллюстрация к главе ' + n + '" data-act="viewer" tabindex="0"' + coverAttrs(b) + '>';
@@ -980,6 +981,64 @@
     var last = -99;
     jobs.forEach(function (j) { var abs = Math.max(j.abs, last + 27); last = abs; j.b.style.top = Math.round(abs - j.at - 22) + 'px'; });
   }
+  /* ---------- Картинка места в списках главы: свой рисунок у каждого места, а не одинаковые серые контуры ----------
+     Три слоя на 48×48: небо (тон), дальний план (полупрозрачный), главный предмет. Узнаётся по предмету: кувшины — Кана, лодка — Вифсаида. */
+  var PART = {
+    hill: '<path d="M0 34Q12 22 24 30T48 27V48H0Z" opacity=".35"/>',
+    flat: '<path d="M0 36H48V48H0Z" opacity=".35"/>',
+    waves: '<path d="M4 34q5-4 10 0t10 0t10 0t10 0M6 41q5-4 10 0t10 0t10 0t8 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+    house: '<path d="M12 36V23h12v13ZM25 36V17h11v19Z"/><path d="M16 36v-6h4v6ZM29 22h3v4h-3Z" fill="var(--pb)"/>',
+    walls: '<path d="M6 38V24h4v-4h4v4h4v-4h4v4h4v-4h4v4h4v-4h4v4h4v14Z"/><path d="M20 38v-6a4 4 0 0 1 8 0v6Z" fill="var(--pb)"/>',
+    jars: '<path d="M11 22h8v3q4 3 3 9q-1 5-7 5t-7-5q-1-6 3-9ZM29 17h8v3q5 4 4 11q-1 8-8 8t-8-8q-1-7 4-11Z"/>',
+    boat: '<path d="M7 28h34q-3 9-12 9H18q-8 0-11-9ZM23 9v18h-2V9ZM25 11l11 13H25Z"/>',
+    nets: '<path d="M10 14l28 22M38 14L10 36M17 12l26 20M31 12L5 32M5 25h38" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+    lake: '<ellipse cx="24" cy="25" rx="14" ry="17"/><path d="M17 20q3-3 6 0t6 0M18 28q3-3 6 0t6 0" fill="none" stroke="var(--pb)" stroke-width="2" stroke-linecap="round"/>',
+    river: '<path d="M22 6q14 8 2 17t2 19h-9q-12-10 0-19t-2-17Z"/>',
+    well: '<ellipse cx="24" cy="30" rx="13" ry="5"/><path d="M11 30v8q13 8 26 0v-8q-13 8-26 0ZM13 28V13h3v15ZM32 28V13h3v15ZM11 11h26v3H11Z"/><path d="M23 14h2v8h-2ZM20 21h8v5h-8Z"/>',
+    pool: '<path d="M8 12h32v3H8ZM10 15h4v15h-4ZM22 15h4v15h-4ZM34 15h4v15h-4Z"/><path d="M6 36q6-4 12 0t12 0t12 0M10 42q6-4 12 0t12 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+    spring: '<path d="M24 8q10 13 10 20a10 10 0 0 1-20 0q0-7 10-20Z"/>',
+    peak: '<path d="M4 38L19 14l8 12 5-7 12 19Z"/>',
+    twin: '<path d="M2 38L15 16l9 15 9-19 13 26Z"/>',
+    olive: '<circle cx="18" cy="19" r="8"/><circle cx="29" cy="16" r="9"/><circle cx="32" cy="24" r="7"/><path d="M22 24q4 8 0 16h6q-3-9 2-15Z"/>',
+    temple: '<path d="M9 38V34h30v4ZM13 34V18h4v16ZM22 34V18h4v16ZM31 34V18h4v16ZM9 18v-4h30v4ZM11 14l13-7 13 7Z"/>',
+    portico: '<path d="M6 12h36v4H6ZM9 16h3v22H9ZM18 16h3v22h-3ZM27 16h3v22h-3ZM36 16h3v22h-3Z"/>',
+    scroll: '<path d="M12 12h24v4H12ZM12 32h24v4H12ZM14 16h20v16H14Z"/><path d="M18 21h12M18 26h9" stroke="var(--pb)" stroke-width="2.2" stroke-linecap="round"/>',
+    gate: '<path d="M9 40V18a15 15 0 0 1 30 0v22h-8V20a7 7 0 0 0-14 0v20Z"/>',
+    tomb: '<path d="M7 40q0-27 17-27t17 27Z" opacity=".5"/><circle cx="28" cy="30" r="10"/><path d="M13 40V30q0-6 6-6v16Z" fill="#10181B"/>',
+    fire: '<path d="M24 9q11 11 8 20q-2 7-8 7t-8-7q-1-6 4-10q0 5 3 6q-2-9 1-16Z"/><path d="M12 40l24-5M12 35l24 5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
+    seat: '<path d="M13 12h22v5H13ZM15 17h4v13h-4ZM29 17h4v13h-4ZM11 30h26v4H11ZM8 38h32v3H8Z"/>',
+    pave: '<path d="M8 22l8-7 8 7-8 7ZM24 22l8-7 8 7-8 7ZM16 33l8-7 8 7-8 7Z"/>',
+    skull: '<path d="M2 40q22-22 44 0Z" opacity=".55"/><path d="M15 27V13h2.500v14ZM23 27V8h2.500v19ZM31 27V13h2.500v14ZM11 17h10v2.500H11ZM19 13h10.500v2.500H19ZM27 17h10v2.500H27Z"/>',
+    coins: '<circle cx="18" cy="31" r="9"/><circle cx="31" cy="22" r="9" opacity=".75"/><circle cx="18" cy="31" r="4" fill="var(--pb)"/><circle cx="31" cy="22" r="4" fill="var(--pb)"/>',
+    palm: '<path d="M23 20q3 10 1 20h4q2-11-1-20ZM25 19q-10-9-17-1q9-2 15 3ZM25 19q9-10 17-2q-10-2-15 4ZM24 19q-4-11 4-13q-2 6 0 12Z"/>',
+    wheat: '<path d="M23 42V20h2v22Z"/><path d="M24 8q6 5 0 12q-6-7 0-12ZM15 16q8 0 8 10q-9-1-8-10ZM33 16q-8 0-8 10q9-1 8-10Z"/>',
+    sun: '<circle cx="35" cy="14" r="6"/>',
+    dune: '<path d="M0 36q14-14 28-4t20-2v18H0Z"/>'
+  };
+  // место → [тон неба, предмет, дальний план]
+  var PSCN = {
+    jerusalem: ['gold', 'walls', 'hill'], 'jerusalem-temple': ['gold', 'temple', 'flat'], 'temple-treasury': ['gold', 'coins', 'flat'], 'solomons-portico': ['gold', 'portico', 'flat'],
+    bethesda: ['aqua', 'pool'], siloam: ['aqua', 'spring', 'hill'], 'sheep-gate': ['gold', 'gate', 'flat'], praetorium: ['rose', 'seat', 'flat'], gabbatha: ['rose', 'pave'],
+    golgotha: ['rose', 'skull'], 'jesus-tomb': ['dawn', 'tomb', 'hill'], 'lazarus-tomb': ['olive', 'tomb', 'hill'], 'kidron-garden': ['olive', 'olive', 'flat'], 'mt-olives': ['olive', 'olive', 'hill'],
+    kidron: ['aqua', 'river', 'hill'], 'high-priest-courtyard': ['night', 'fire', 'flat'], zion: ['gold', 'peak', 'flat'],
+    cana: ['wine', 'jars', 'flat'], capernaum: ['sea', 'nets', 'flat'], 'capernaum-synagogue': ['sea', 'scroll', 'flat'], bethsaida: ['sea', 'boat', 'waves'], 'galilee-sea': ['sea', 'lake'],
+    tiberias: ['sea', 'portico', 'waves'], 'tiberias-outskirts': ['olive', 'wheat', 'hill'], nazareth: ['olive', 'house', 'hill'], bethany: ['olive', 'palm', 'hill'], bethlehem: ['gold', 'wheat', 'hill'],
+    bethabara: ['aqua', 'river', 'flat'], jordan: ['aqua', 'river', 'flat'], aenon: ['aqua', 'spring', 'flat'], salim: ['aqua', 'house', 'waves'], sychar: ['sand', 'house', 'hill'], 'jacobs-well': ['sand', 'well', 'flat'],
+    'mt-gerizim': ['sand', 'twin'], samaria: ['sand', 'olive', 'hill'], judea: ['gold', 'dune', 'sun'], galilee: ['olive', 'lake', 'hill'], ephraim: ['sand', 'house', 'dune'], arimathea: ['gold', 'house', 'hill']
+  };
+  function placeArt(id) {
+    var s = PSCN[String(id).slice(6)] || ['sand', 'house', 'hill'];
+    return '<span class="plart pl-' + s[0] + '" aria-hidden="true"><svg viewBox="0 0 48 48" fill="currentColor">' + (s[2] ? PART[s[2]] : '') + PART[s[1]] + '</svg></span>';
+  }
+  // списки «Места» и «События»: вместо одинаковых контуров области — свой рисунок
+  function paintPlaces() {
+    if (ui.chTab !== 'places' && ui.chTab !== 'events') return;
+    app.querySelectorAll('#chbody .trow[data-id^="place:"] > .av, #chbody .pthumb[data-id]').forEach(function (el) {
+      var host = el.classList.contains('pthumb') ? el : el.parentNode, id = host.getAttribute('data-p') || host.getAttribute('data-id');
+      if (!/^place:/.test(id || '')) return;
+      if (el === host) el.innerHTML = placeArt(id); else el.outerHTML = placeArt(id);
+    });
+  }
   /* Списки вкладок: одна строка на всё — картинка, имя и роль, стих справа */
   function trow(o) {
     return '<button class="trow ' + (o.cls || '') + '" data-act="' + o.act + '" data-id="' + esc(o.id) + '"' + (o.attr || '') + '>' + o.thumb + '<span class="t"><b>' + esc(o.title) + '</b>' + (o.sub ? '<span>' + esc(o.sub) + '</span>' : '') + '</span>' + (o.tail ? '<span class="tail">' + o.tail + '</span>' : '') + '</button>';
@@ -1031,7 +1090,7 @@
   // «Дверь»: верхняя часть — ровно та обложка, с которой начнётся следующая глава
   function doorHtml(n) {
     var m = n + 1, b = H.on('bsa.illustrations') ? ill(m) : null, img = b && b.image;
-    return '<section class="door' + (img ? '' : ' typo') + '" id="door" aria-label="Следующая глава: ' + m + '">' +
+    return '<section class="door' + (img ? '' : ' typo') + (m === 6 ? ' lit6' : '') + '" id="door" aria-label="Следующая глава: ' + m + '">' +
       '<div class="drow">' + (n > 1 ? '<button data-act="read" data-ch="' + (n - 1) + '">' + I('left', 18, 'currentColor', 2) + 'Глава ' + (n - 1) + '</button>' : '<span></span>') + '<button class="mid" data-act="chpick">Все главы' + I('down', 15, 'currentColor', 2.2) + '</button></div>' +
       '<button class="dface" data-act="door" data-ch="' + m + '" style="' + tintVars(m) + '" aria-label="Читать главу ' + m + (chName(m) ? ': ' + esc(chName(m)) : '') + '">' + (img ? '<img class="ill" loading="lazy" decoding="async" src="' + img + '" alt=""' + coverAttrs(b) + '>' : '') + '<span class="shade"></span>' + posterHtml(m, 'span') + '<span class="dtop"></span></button>' +
       '<p class="first"><span class="mono">Далее</span>«' + esc(CH[m].verses[0].t) + '»</p>' +
@@ -1122,7 +1181,7 @@
   }
   var navHold = false;
   function afterReader() {
-    preloadChapter(ui.ch); wireRibbon();
+    preloadChapter(ui.ch); wireRibbon(); paintPlaces();
     var sc = document.getElementById('rscroll'); if (!sc) return;
     var st = document.getElementById('sticky'), bar = document.getElementById('rbar'), cbar = document.getElementById('cbar'), n = ui.ch;
     var marked = H.isRead(n), body = document.getElementById('chbody');

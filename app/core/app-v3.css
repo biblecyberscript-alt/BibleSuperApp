@@ -2769,6 +2769,18 @@ input,textarea{caret-color:var(--lime)}
 .app:has(.screen.reading.atfin)>.nav{transform:translateY(130%);opacity:0;pointer-events:none}
 .screen.atfin .gchip,.screen.atfin .gpq,.screen.atfin .bmchip{opacity:0;pointer-events:none;visibility:hidden}
 .screen.atfin::after{opacity:0!important}
+
+/* рисунки мест в списках главы: небо-тон и предмет */
+.plart{display:block;flex:none;width:48px;height:48px;border-radius:14px;overflow:hidden;color:var(--pf);background:var(--pb)}
+.plart svg{display:block;width:48px;height:48px}
+.plart [fill="var(--pb)"]{fill:var(--pb)}
+.pl-gold{--pb:#4A3A17;--pf:#F1CE7A}.pl-aqua{--pb:#123F48;--pf:#8EDBD6}.pl-sea{--pb:#14355C;--pf:#9CCBF2}.pl-olive{--pb:#2C3F1E;--pf:#B9D889}
+.pl-sand{--pb:#4B3424;--pf:#EFBE93}.pl-rose{--pb:#4A2A2E;--pf:#F0AEA6}.pl-wine{--pb:#46223F;--pf:#E9A9D2}.pl-night{--pb:#202B55;--pf:#F4B46C}.pl-dawn{--pb:#3C3060;--pf:#D7C4FF}
+.app[data-theme=light] .pl-gold{--pb:#F6E3B2;--pf:#7A5200}.app[data-theme=light] .pl-aqua{--pb:#CBECEA;--pf:#0F5F64}.app[data-theme=light] .pl-sea{--pb:#D2E5F8;--pf:#1E4F86}.app[data-theme=light] .pl-olive{--pb:#DDEBC4;--pf:#47631A}
+.app[data-theme=light] .pl-sand{--pb:#F4DCC6;--pf:#874515}.app[data-theme=light] .pl-rose{--pb:#F5D8D4;--pf:#93372E}.app[data-theme=light] .pl-wine{--pb:#F1D6E8;--pf:#83286A}.app[data-theme=light] .pl-night{--pb:#D9DEF5;--pf:#8A4300}.app[data-theme=light] .pl-dawn{--pb:#E4DAFA;--pf:#4B3590}
+
+/* Ин 6: идущий по воде не тонет в тени плаката — затемнение начинается ниже, по центру светлое окно */
+.cover.rc.lit6 .shade,.door.lit6 .dface>.shade{background:radial-gradient(34% 17% at 56% 63%,rgba(196,226,255,.16),transparent 72%),linear-gradient(180deg,rgba(var(--ground-rgb),.62) 0,rgba(var(--ground-rgb),.28) 13%,rgba(var(--ground-rgb),0) 22%,rgba(var(--ground-rgb),0) 60%,color-mix(in srgb,var(--tint) 34%,transparent) 70%,color-mix(in srgb,var(--tint) 45%,rgba(var(--ground-rgb),.9)) 82%,var(--ground) 96%)}
 /* ---------- Премиальная доводка главной и Мастерской (по разбору Codex Astra, 2026-12-12) ---------- */
 .flow3,.frow,.wit,.author3,.seg,.wsearch,.fstate{border:1px solid var(--hair);box-shadow:var(--hi)}
 /* Шкала текста: заголовок экрана 28/32, раздел 18/24, карточка 16/21, вторичный 13/18 */
