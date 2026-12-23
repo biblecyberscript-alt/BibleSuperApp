@@ -503,7 +503,7 @@
     var b = H.on('bsa.illustrations') ? ill(n) : null, img = b && b.image, tabs = chapterTabs(n);
     var cls = mode === 'home' ? 'cover home-cover' : 'cover rc';
     var h = '<section class="' + cls + (img ? '' : ' typo') + '" aria-label="Обложка главы ' + n + '">';
-    if (img) h += '<img class="ill" src="' + img + '" alt="Иллюстрация к главе ' + n + '" data-act="viewer" data-focus="' + (b.focus || 0.5) + '" data-t="' + (mode === 'home' ? 0.26 : 0.43) + '">';
+    if (img) h += '<img class="ill" src="' + img + '" alt="Иллюстрация к главе ' + n + '" data-act="viewer" tabindex="0" data-focus="' + (b.focus || 0.5) + '" data-t="' + (mode === 'home' ? 0.26 : 0.43) + '">';
     if (mode !== 'home') h += '<canvas class="air" aria-hidden="true"></canvas>';
     h += '<div class="shade"></div>';
     if (mode === 'home') {
@@ -747,7 +747,7 @@
   function hSync() { clearTimeout(hT); hT = setTimeout(hDo, 40); }
   function hDo() {
     if (hBusy) return;
-    var want = ui.stack.length + (sheetOn ? 1 : 0) + (tabBack ? 1 : 0) + (jumpBack ? 1 : 0);
+    var want = ui.stack.length + (sheetOn ? 1 : 0) + (tabBack ? 1 : 0) + (jumpBack ? 1 : 0) + (viewer && !viewer.closing ? 1 : 0);
     try {
       if (want > hN) { while (hN < want) history.pushState({ bsa: ++hN }, ''); }
       else if (want < hN) { var k = hN - want; hN = want; history.go(-k); }
@@ -759,7 +759,9 @@
     if (to > hN) { hN = to; hSync(); return; }
     hN = to; hBusy = true;
     try {
-      var want = ui.stack.length + (sheetOn ? 1 : 0) + (tabBack ? 1 : 0) + (jumpBack ? 1 : 0), jb = null, re = null;
+      var vw = viewer && !viewer.closing ? 1 : 0;
+      var want = ui.stack.length + (sheetOn ? 1 : 0) + (tabBack ? 1 : 0) + (jumpBack ? 1 : 0) + vw, jb = null, re = null;
+      if (vw && want > to) { closeViewer(); if (--want <= to) return; }  // «Назад» из открытой иллюстрации — без перерисовки
       for (; want > to; want--) {
         re = null;
         if (sheetOn) { closeSheet(true); }
@@ -1180,32 +1182,217 @@
   }
 
   /* ---------- Полная иллюстрация ---------- */
-  function openViewer() {
-    var b = ill(ui.ch); if (!b || !b.image) return;
-    var styles = b.styles || [], cur = Math.max(0, styles.map(function (s) { return s.id; }).indexOf(b.styleId));
-    var d = document.createElement('div'); d.className = 'viewer'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Иллюстрация главы ' + ui.ch);
-    function draw(showLabel) {
-      var bb = ill(ui.ch), name = styleName(bb), len = name.length, fs = len <= 9 ? 38 : len <= 14 ? 30 : 26;
-      d.innerHTML = '<img src="' + bb.image + '" alt="Иллюстрация к главе ' + ui.ch + ', стиль ' + esc(name) + '"><div class="vshade"></div>' +
-        '<button class="glass back" data-act="vclose" aria-label="К главе ' + ui.ch + '">' + I('left', 20, 'currentColor', 2) + '</button>' +
-        '<button class="glass vshare" data-act="vimg" aria-label="Поделиться картинкой">' + I('share', 20, 'currentColor', 2) + '</button>' +
-        '<div class="vtitle"><span class="mono">Евангелие от Иоанна</span><b>Глава ' + ui.ch + '</b></div>' +
-        '<div class="slabel' + (showLabel ? ' show' : '') + '"><b style="font-size:' + fs + 'px">' + esc(name) + '</b><span class="mono">СТИЛЬ ' + (cur + 1) + ' / ' + styles.length + '</span></div>' +
-        '<button class="sbtn" data-act="vnext" aria-label="Следующий стиль иллюстрации">' + segRing(styles.length, cur, 40, 92, 4, 'var(--lime)', 'rgba(242,246,248,.35)') + '<span class="c">' + I('style', 30) + '</span></button>';
-    }
-    var hideT = null;
-    d.next = function (dir) {
-      cur = (cur + (dir || 1) + styles.length) % styles.length;
-      BSA.settings.set('bsa.illustrations', 'styleId', styles[cur].id);
-      draw(true); clearTimeout(hideT); hideT = setTimeout(function () { var l = d.querySelector('.slabel'); if (l) l.classList.remove('show'); }, 2000);
-    };
-    var x0 = null; d.addEventListener('pointerdown', function (e) { x0 = e.clientX; }); d.addEventListener('pointerup', function (e) { if (x0 != null && Math.abs(e.clientX - x0) > 60 && !e.target.closest('button')) d.next(e.clientX < x0 ? 1 : -1); x0 = null; });
-    draw(false); app.appendChild(d); viewer = d;
-  }
-  var viewer = null;
-  function closeViewer() { if (viewer) { viewer.remove(); viewer = null; render(); } }
-  function dropViewer() { if (viewer) { viewer.remove(); viewer = null; } }
+  var viewer = null, byKeys = false;
+  // фокус-кольцо показываем только тем, кто ходит клавиатурой: после касания и мыши его не должно быть
+  window.addEventListener('keydown', function () { byKeys = true; }, true);
+  window.addEventListener('pointerdown', function () { byKeys = false; }, true);
+  function openViewer(opts) {
+    var n = ui.ch, b = ill(n), now = !!(opts && opts.instant); if (!b || !b.image || viewer) return;
+    finishTrans(); closeAsk(true); if (sheetOn) closeSheet(true);
+    var set = styleSet(n), list = set && set.list.length ? set.list : [{ id: b.styleId, name: styleName(b), image: b.image }], cur = set && set.list.length ? set.k : 0, count = list.length;
+    var R = app.getBoundingClientRect(), W = R.width, H = R.height;
+    var cover = app.querySelector(':scope > .screen .cover.rc'), cim = cover && cover.querySelector('img.ill'), cr = cim && cover.getBoundingClientRect();
+    if (!cim || cr.bottom - R.top < 160 || !cim.naturalWidth) { cover = cim = null; }  // обложки не видно — расходимся посередине
+    var still = reduced(), back = document.createElement('div'), d = document.createElement('div');
+    var ret = document.activeElement && document.activeElement !== document.body && app.contains(document.activeElement) ? document.activeElement : null;
 
+    // соседи по ленте не видны: декодируются в фоне и не задерживают первый кадр
+    function img(k) { var i = (k + count) % count, mid = k === cur, im = new Image(); im.decoding = mid ? 'sync' : 'async'; im.alt = ''; im.draggable = false; im.src = list[i].image; return im; }
+    // где лежит картинка на весь экран и где — в обложке (координаты экрана приложения)
+    // На высоком телефоне картинка занимает весь экран. Если экран широкий (телефон боком, планшет) и при этом фигуры
+    // не помещаются по высоте, картинка уменьшается до них, а по бокам остаётся фон: никого не обрезаем
+    function fullBox(im) {
+      var nw = im.naturalWidth || 720, nh = im.naturalHeight || 1600, cover = Math.max(W / nw, H / nh), s = cover;
+      var m = window.BSA_ART && BSA_ART.of(im.getAttribute('src')), f = m && m.box;
+      if (f) s = Math.max(Math.min(W / nw, H / nh), Math.min(cover, H / ((f[3] - f[1]) * nh * 1.12), W / ((f[2] - f[0]) * nw * 0.96)));
+      var w = nw * s, h = nh * s, roomy = s > cover - 0.001;
+      var y = roomy ? (H - h) * 0.3 : h <= H ? (H - h) / 2 : Math.max(H - h, Math.min(0, H / 2 - (f[1] + f[3]) / 2 * h));
+      var x = w <= W || roomy ? (W - w) / 2 : Math.max(W - w, Math.min(0, W / 2 - (f[0] + f[2]) / 2 * w));
+      return { w: w, h: h, x: x, y: y };
+    }
+    function coverBox(sample) {
+      var r = cim.getBoundingClientRect(), a = app.getBoundingClientRect(), nw = sample.naturalWidth || 720, nh = sample.naturalHeight || 1600, s = Math.max(r.width / nw, r.height / nh);
+      var pos = (cim.style.objectPosition || getComputedStyle(cim).objectPosition || '50% 26%').split(' ').map(parseFloat);
+      return { w: nw * s, x: r.left - a.left + (r.width - nw * s) * pos[0] / 100, y: r.top - a.top + (r.height - nh * s) * pos[1] / 100 };
+    }
+
+    back.className = 'vback' + (still ? ' still' : '');
+    back.innerHTML = '<div class="vw1"><div class="vw2"><div class="vpic"><div class="vflip"><div class="vstrip"></div></div></div><i class="vtshade"></i></div></div><i class="vedge"></i>';
+    var w1 = back.querySelector('.vw1'), w2 = back.querySelector('.vw2'), pic = back.querySelector('.vpic'), flip = back.querySelector('.vflip'), strip = back.querySelector('.vstrip');
+    var ims = [img(cur - 1), img(cur), img(cur + 1)], box = fullBox(cim || ims[1]);
+    function place() {
+      box = fullBox(ims[1]);
+      ims.forEach(function (im, i) { var b = i === 1 ? box : fullBox(im); im.style.cssText = 'left:' + (b.x + (i - 1) * W) + 'px;top:' + b.y + 'px;width:' + b.w + 'px;height:' + b.h + 'px'; im.className = i === 1 ? 'cur' : 'side'; });
+      ims[1].alt = 'Иллюстрация к главе ' + n + ', стиль ' + list[cur].name;
+    }
+    function addSides() { if (count > 1 && !ims[0].parentNode) { strip.insertBefore(ims[0], ims[1]); strip.appendChild(ims[2]); [ims[0], ims[2]].forEach(function (im) { if (im.decode) im.decode().catch(function () {}); }); } }
+    strip.appendChild(ims[1]); place();
+    // путь картинки из обложки на весь экран. Окно раскрывается быстрее, чем едет сама картинка (особенно из прокрученной читалки),
+    // поэтому средний кадр ставит её с опережением: нижний край картинки не отстаёт от нижней кромки окна
+    function fromCover(splitY, dB) {
+      var c = coverBox(ims[1]), k = c.w / box.w, b0 = c.y + box.h * k, b1 = box.y + box.h;
+      var p = Math.max(0.01, Math.min(0.99, (H - splitY) / dB)), q = Math.max(p, Math.min(1, (H - b0) / (b1 - b0 || 1)));
+      function at(q) { return 'translate3d(' + (c.x - box.x) * (1 - q) + 'px,' + (c.y - box.y) * (1 - q) + 'px,0) scale(' + (k + (1 - k) * q) + ')'; }
+      return [{ transform: at(0), offset: 0 }, { transform: at(q), offset: p }, { transform: at(1), offset: 1 }];
+    }
+
+    d.className = 'viewer'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Иллюстрация главы ' + n);
+    d.innerHTML = '<div class="vsh"><div class="vshade"></div></div>' +
+      '<div class="vtop"><button class="glass back" data-act="vclose" aria-label="К главе ' + n + '">' + I('left', 20, 'currentColor', 2) + '</button>' +
+      '<div class="vtitle"><span class="mono">Евангелие от Иоанна</span><b>Глава ' + n + '</b></div>' +
+      '<button class="glass vshare" data-act="vimg" aria-label="Поделиться картинкой">' + I('share', 20, 'currentColor', 2) + '</button></div>' +
+      '<div class="vbot"><div class="slabel" aria-live="polite"><b></b><span class="mono"></span></div>' +
+      (count > 1 ? '<button class="sbtn" data-act="vnext" aria-label="Следующий стиль иллюстрации"></button>' : '') + '</div>';
+    var label = d.querySelector('.slabel'), sbtn = d.querySelector('.sbtn');
+    function caption(i) {
+      var name = list[i].name, len = name.length;
+      label.firstChild.textContent = name; label.firstChild.style.fontSize = (len <= 9 ? 38 : len <= 14 ? 28 : 24) + 'px';
+      label.lastChild.textContent = count > 1 ? 'Стиль ' + (i + 1) + ' из ' + count : 'Иллюстрация главы';
+      if (sbtn) sbtn.innerHTML = segRing(count, i, 40, 92, 4, 'var(--lime)', 'rgba(242,246,248,.35)') + '<span class="c">' + I('style', 30) + '</span>';
+    }
+    caption(cur);
+
+    // — расхождение —
+    var coverTop = cim ? cr.top - R.top : 0, splitY = cim ? cr.bottom - R.top : Math.round(H * 0.5);
+    var h = part(app, splitY, { through: cover ? [cover] : [], skip: cover ? [cim, cover.querySelector('.shade'), cover.querySelector('canvas')].filter(Boolean) : [], down: cover ? [cover.querySelector('.poster')].filter(Boolean) : [], duration: 520, total: 680 });
+    var y0a = cim ? Math.min(0, coverTop) : splitY, y0b = cim ? y0a : splitY - h.dT, y1a = splitY, y1b = splitY + h.dB, anchor = null;
+    function ty(v) { return 'translate3d(0,' + v + 'px,0)'; }
+    app.insertBefore(back, app.firstChild); app.appendChild(d);
+    if (still) {
+      w1.style.transform = ty(-H); w2.style.transform = ty(H);
+      h.add(back, [{ opacity: 0 }, { opacity: 1 }]); h.add(d, [{ opacity: 0 }, { opacity: 1 }]);
+    } else {
+      // окно картинки: верхняя и нижняя кромки идут вместе с кусками интерфейса, сама картинка стоит в экранных координатах
+      h.add(w1, [{ transform: ty(y1a - 2 * H) }, { transform: ty(y1b - 2 * H) }], 520);
+      h.add(w2, [{ transform: ty(y0a - y1a + 2 * H) }, { transform: ty(y0b - y1b + 2 * H) }], 520);
+      h.add(pic, [{ transform: ty(-y0a) }, { transform: ty(-y0b) }], 520);
+      anchor = h.add(flip, cim ? fromCover(splitY, h.dB) : [{ transform: 'translate3d(' + -W * 0.04 + 'px,' + -H * 0.04 + 'px,0) scale(1.08)' }, { transform: 'translate3d(0px,0px,0) scale(1)' }], 520);
+      var tsh = back.querySelector('.vtshade'), edge = back.querySelector('.vedge');
+      if (cim) h.add(tsh, [{ opacity: 1 }, { opacity: 0 }], 360, 'linear'); else tsh.style.display = 'none';
+      // мягкий край нижней части: едет вместе с ней всю дорогу и гаснет только у самого низа экрана
+      h.add(edge, [{ transform: ty(splitY) }, { transform: ty(splitY + h.dB) }], 520);
+      h.add(edge, [{ opacity: 1 }, { opacity: 1, offset: .62 }, { opacity: 0 }], 520, 'linear');
+      if (cover) cover.classList.add('parted');
+      var from = function (el, y, delay, dur) { if (el) h.add(el, [{ translate: '0px ' + y + 'px', opacity: 0 }, { translate: '0px 0px', opacity: 1 }], dur || 240, EASE_IN, delay); };
+      from(d.querySelector('.back'), -100, 400); from(d.querySelector('.vtitle'), -100, 420); from(d.querySelector('.vshare'), -100, 440);
+      from(label, 140, 410); from(sbtn, 140, 440);
+      h.add(d.querySelector('.vshade'), [{ opacity: 0 }, { opacity: 1 }], 320, 'linear', 360);
+    }
+    if (now) h.seek(h.T); else h.play(1);
+    setTimeout(function () { if (viewer === d) addSides(); }, h.T + 60);  // в документ — когда движение кончилось
+
+    // — смена стиля: лента из трёх картинок едет за пальцем и доводится —
+    var slide = null, stale = false;
+    function sides(on) { if (on) addSides(); back.classList.toggle('sw', on); }
+    function move(x) { strip.style.transform = x ? 'translate3d(' + x + 'px,0,0)' : ''; }
+    function settle(x0, x1, done) {
+      if (slide) slide.cancel();
+      sides(true); move(x1);
+      slide = strip.animate([{ transform: 'translate3d(' + x0 + 'px,0,0)' }, { transform: 'translate3d(' + x1 + 'px,0,0)' }], { duration: still ? 1 : 340, easing: EASE_IN });
+      slide.onfinish = function () { slide = null; if (done) done(); move(0); sides(false); };
+    }
+    var pending = 0;
+    function commit() {
+      var dir = pending; if (!dir) return; pending = 0;
+      cur = (cur + dir + count) % count;
+      if (dir > 0) { var old = ims.shift(); old.src = list[(cur + 1) % count].image; ims.push(old); }
+      else { var last = ims.pop(); last.src = list[(cur - 1 + count) % count].image; ims.unshift(last); }
+      strip.textContent = ''; ims.forEach(function (im) { strip.appendChild(im); }); place();
+      var next = dir > 0 ? ims[2] : ims[0]; if (next.decode) next.decode().catch(function () {});
+      if (ui.tab === 'bible' && !ui.stack.length) nextStyle(n, list[cur].id, dir, ims[1]);  // обложка под нами обновляется на месте
+      else { BSA.settings.set('bsa.illustrations', 'styleId', list[cur].id); stale = true; }
+    }
+    var labelT = null;
+    function relabel(i) {
+      clearTimeout(labelT);
+      if (still || !label.animate) return caption(i);
+      label.animate([{ translate: '0px 0px', opacity: 1 }, { translate: '0px 24px', opacity: 0 }], { duration: 140, easing: EASE_OUT, fill: 'forwards' });
+      labelT = setTimeout(function () {
+        caption(i); label.getAnimations().forEach(function (a) { if (h.anims.indexOf(a) < 0) a.cancel(); });
+        label.animate([{ translate: '0px 24px', opacity: 0 }, { translate: '0px 0px', opacity: 1 }], { duration: 260, easing: EASE_IN });
+      }, 140);
+    }
+    function step(dir, x) {
+      if (count < 2 || d.closing) return;
+      if (slide) { slide.cancel(); slide = null; commit(); x = 0; }  // быстрые тапы: прошлый сдвиг засчитываем сразу
+      pending = dir;
+      relabel((cur + dir + count) % count);
+      settle(x || 0, -dir * W, commit);
+    }
+    d.next = function (dir) { step(dir || 1); };
+
+    // — жесты —
+    var g = null;
+    d.addEventListener('pointerdown', function (e) {
+      // передумали: касание картинки, пока она закрывается, разворачивает жест обратно с того же места
+      if (d.closing) { if (!e.button && !e.target.closest('button')) { d.closing = false; d.classList.remove('bare'); hSync(); h.play(1); } return; }
+      if (g || e.button || e.target.closest('button')) return;
+      if (slide) { slide.cancel(); slide = null; commit(); move(0); sides(false); }
+      g = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, lock: '', dx: 0, dy: 0, vx: 0, vy: 0, px: e.clientX, py: e.clientY, pt: e.timeStamp };
+      try { d.setPointerCapture(e.pointerId); } catch (x) {}
+    });
+    d.addEventListener('pointermove', function (e) {
+      if (!g || e.pointerId !== g.id) return;
+      g.dx = e.clientX - g.x; g.dy = e.clientY - g.y;
+      var dt = e.timeStamp - g.pt; if (dt > 0) { g.vx = (e.clientX - g.px) / dt; g.vy = (e.clientY - g.py) / dt; g.px = e.clientX; g.py = e.clientY; g.pt = e.timeStamp; }
+      if (!g.lock && Math.max(Math.abs(g.dx), Math.abs(g.dy)) > 8) g.lock = Math.abs(g.dx) > Math.abs(g.dy) ? 'x' : g.dy > 0 ? 'y' : 'no';
+      if (g.lock === 'x') { sides(true); move(count > 1 ? g.dx : g.dx * 0.25); }
+      else if (g.lock === 'y' && !still) {  // тянем вниз — сначала уходят кнопки, дальше интерфейс возвращается под пальцем
+        var out = Math.max(0, Math.min(1, g.dy / 70)), k = Math.max(0, Math.min(1, (g.dy - 40) / (H * 0.6)));
+        h.seek(k ? h.D * moveTime(1 - k) : h.T - (h.T - h.D) * out);
+      }
+    });
+    function up(e) {
+      if (!g || e.pointerId !== g.id) return;
+      var s = g; g = null; var cancel = e.type === 'pointercancel', idle = e.timeStamp - s.pt > 90;
+      if (idle) s.vx = s.vy = 0;
+      if (s.lock === 'x') {
+        if (!cancel && count > 1 && (Math.abs(s.dx) > W * 0.22 || Math.abs(s.vx) > 0.45)) step((Math.abs(s.vx) > 0.45 ? s.vx : s.dx) < 0 ? 1 : -1, s.dx);
+        else settle(count > 1 ? s.dx : s.dx * 0.25, 0);
+      } else if (s.lock === 'y') {
+        if (!cancel && (s.dy > 120 || s.vy > 0.55)) closeViewer(); else if (!still) h.play(1);
+      } else if (!cancel && !s.lock && e.timeStamp - s.t < 500 && (still || h.time() >= h.T - 1)) d.classList.toggle('bare');  // пока раскрывается — тап ничего не прячет
+    }
+    d.addEventListener('pointerup', up); d.addEventListener('pointercancel', up);
+    d.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); });
+
+    function cleanup() {
+      h.drop(); d.remove(); back.remove(); if (cover) cover.classList.remove('parted');
+      if (viewer === d) viewer = null;
+    }
+    d.close = function () {
+      if (d.closing) return;
+      d.closing = true; hSync(); clearTimeout(labelT);
+      if (slide) { slide.cancel(); slide = null; commit(); move(0); sides(false); }
+      if (anchor && cim) anchor.effect.setKeyframes(fromCover(splitY, h.dB));
+      if (d.classList.contains('bare') && h.time() > h.D) h.seek(h.D);  // кнопки уже спрятаны — не ждём их ухода
+      h.join(function () {
+        cleanup();
+        if (stale) render();
+        var f = ret && ret.isConnected ? ret : cim ? app.querySelector('.cover.rc img.ill') : null;
+        if (f && byKeys) f.focus({ preventScroll: true });
+      });
+    };
+    d.drop = cleanup;
+    viewer = d; hSync();
+    d.tabIndex = -1;
+    (byKeys ? d.querySelector('.back') : d).focus({ preventScroll: true });
+  }
+  // Поворот или новый размер окна при открытой картинке: собираем заново в тех же координатах, без анимации
+  var vsT = null;
+  window.addEventListener('resize', function () {
+    if (!viewer || viewer.closing) return;
+    clearTimeout(vsT); vsT = setTimeout(function () {
+      if (!viewer || viewer.closing) return;
+      var bare = viewer.classList.contains('bare');
+      viewer.drop(); app.querySelectorAll(':scope > .screen .cover.rc img[data-focus]').forEach(function (im) { frame(im); });
+      openViewer({ instant: true });
+      if (bare && viewer) viewer.classList.add('bare');
+    }, 140);
+  });
+  function closeViewer() { if (viewer) viewer.close(); }
+  function dropViewer() { if (viewer) viewer.drop(); }
+  app.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('img[data-act="viewer"]')) { e.preventDefault(); openViewer(); } });
   /* ---------- Главная ---------- */
   /* ---------- Бриф ядра v2 (2026-11-28): масштаб экосистемы — лаунчер форматов, баннеры, лента читалки, каталог ---------- */
   // Живые форматы лаунчера и ~15 идей «скоро» (демо-каталог без пакетов; список ждёт утверждения Самуила)
@@ -1285,7 +1472,7 @@
   // Свет главы: два цвета из обложки (тёплый — из светлых участков, глубокий — из низа) продолжаются под сеткой форматов
   var LIGHT = {};
   function chapterLight(sc) {
-    var img = sc.querySelector('.bn.hero .pic img'), box = sc.closest('.screen'); if (!img || !box) return;
+    var img = sc.querySelector('.bn.hero .pic img:not(.flowin)'), box = sc.closest('.screen'); if (!img || !box) return;
     function put(c) { box.style.setProperty('--gA', c[0]); box.style.setProperty('--gB', c[1]); box.classList.add('lit'); }
     if (LIGHT[img.src]) return put(LIGHT[img.src]);
     function go() {
@@ -1316,41 +1503,73 @@
     var nmx = esc((s.list[s.k] || {}).name || styleName(b));
     return '<div class="sbtn3" role="group" aria-label="Стиль иллюстрации"><button class="ar" data-act="nextstyle" data-ch="' + n + '" data-dir="-1" aria-label="Предыдущий стиль">' + I('left', 14, 'currentColor', 2.4) + '</button><button class="mid" data-act="nextstyle" data-ch="' + n + '" aria-label="Стиль иллюстрации: ' + nmx + '. Следующий"><span class="sw">' + s.list.slice(0, 4).map(function (x) { return '<img src="' + x.image + '" alt="">'; }).join('') + '</span><span class="nm">' + nmx + '</span><span class="ct" aria-hidden="true">' + s.list.map(function (x, i) { return '<i' + (i === s.k ? ' class="on"' : '') + '></i>'; }).join('') + '</span></button><button class="ar" data-act="nextstyle" data-ch="' + n + '" data-dir="1" aria-label="Следующий стиль">' + I('right', 14, 'currentColor', 2.4) + '</button></div>';
   }
-  // Смена обложки: старая картинка рассыпается плитками 6×12 по диагонали, под ней проявляется новая (≤450 мс, transform/opacity)
-  function tileSwap(c, im, swap) {
-    var old = c.querySelector('.tiles'); if (old) old.remove();
-    var cw = im.clientWidth, ch = im.clientHeight, nw = im.naturalWidth, nh = im.naturalHeight;
-    if ((window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || !cw || !nw) return swap();
-    var sc = Math.max(cw / nw, ch / nh), dw = nw * sc, dh = nh * sc, pos = (im.style.objectPosition || '50% 26%').split(' ').map(parseFloat);
-    var ox = (cw - dw) * pos[0] / 100, oy = (ch - dh) * pos[1] / 100, R = 12, C = 6, tw = cw / C, th = ch / R, h = '';
-    for (var r = 0; r < R; r++) for (var k = 0; k < C; k++) h += '<i style="left:' + (k * tw).toFixed(1) + 'px;top:' + (r * th).toFixed(1) + 'px;width:' + (tw + 1).toFixed(1) + 'px;height:' + (th + 1).toFixed(1) + 'px;background-position:' + (ox - k * tw).toFixed(1) + 'px ' + (oy - r * th).toFixed(1) + 'px;animation-delay:' + (r + k) * 13 + 'ms"></i>';
-    var ov = document.createElement('div'); ov.className = 'tiles'; ov.setAttribute('aria-hidden', 'true');
-    ov.style.setProperty('--o', 'url("' + im.src + '")'); ov.style.setProperty('--bs', dw.toFixed(1) + 'px ' + dh.toFixed(1) + 'px'); ov.innerHTML = h;
-    im.after(ov); swap(); im.classList.remove('tin'); void im.offsetWidth; im.classList.add('tin');
-    setTimeout(function () { ov.remove(); im.classList.remove('tin'); }, 460);
+  // Перетекание стиля: новая картинка, уже распакованная, мягко входит поверх старой со стороны свайпа,
+  // старая чуть уходит навстречу. Быстрые повторные нажатия: прошлое перетекание доводится сразу, рисуется последнее
+  function styleFlow(im, src, data, dir, done) {
+    if (!im || !src) return;
+    var job = im._flow = {}, pre = new Image();
+    pre.src = src;
+    function run() {
+      if (im._flow !== job || !im.isConnected) return;
+      if (im._end) im._end();
+      function put(x) { Object.keys(data).forEach(function (k) { x.dataset[k] = data[k]; }); }
+      function plain() { put(im); im.onload = function () { frame(im); }; im.src = src; if (done) done(); }
+      if (!im.animate || !pre.naturalWidth) return plain();
+      var still = reduced(), d = dir < 0 ? -1 : 1, ms = still ? 200 : 440;
+      pre.className = im.className + ' flowin'; pre.style.cssText = im.style.cssText; pre.alt = ''; pre.setAttribute('aria-hidden', 'true'); put(pre);
+      im.after(pre); frame(pre);
+      var a = pre.animate(still ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, translate: d * 7 + '% 0', scale: '1.06' }, { opacity: 1, translate: '0% 0', scale: '1' }], { duration: ms, easing: still ? 'linear' : EASE_IN, fill: 'forwards' });
+      var out = still ? null : im.animate([{ translate: '0% 0' }, { translate: -d * 3 + '% 0' }], { duration: ms, easing: EASE_IN, fill: 'forwards' });
+      var timer = setTimeout(end, ms + 250);
+      a.onfinish = end;
+      function end() {
+        if (im._end !== end) return;
+        im._end = null; clearTimeout(timer); a.onfinish = null;
+        plain(); if (out) out.cancel();
+        var gone = function () { pre.remove(); };
+        if (im.decode) im.decode().then(function () { frame(im); gone(); }, gone); else gone();
+      }
+      im._end = end;
+    }
+    if (pre.decode) pre.decode().then(run, run); else pre.onload = pre.onerror = run;
+  }
+  // подпись стиля входит с той же стороны, что и картинка
+  function labelFlow(el, dir) {
+    if (el && el.animate) el.animate(reduced() ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, translate: (dir < 0 ? -8 : 8) + 'px 0' }, { opacity: 1, translate: '0px 0' }], { duration: 360, easing: EASE_IN });
   }
   // Кнопка стиля: меняем текст на месте, ширина плавно подстраивается (~250 мс)
-  function styleBtnSwap(bt, n, b, s) {
+  function styleBtnSwap(bt, n, b, s, dir) {
     var w0 = bt.offsetWidth, nm = bt.querySelector('.nm'), ct = bt.querySelector('.ct'), name = (s.list[s.k] || {}).name || styleName(b);
     if (!nm || !ct) { bt.outerHTML = styleBtn(n, b, s); return; }
     nm.textContent = name; [].forEach.call(ct.children, function (d, i) { d.classList.toggle('on', i === s.k); }); bt.querySelector('.mid').setAttribute('aria-label', 'Стиль иллюстрации: ' + name + '. Следующий');
-    var w1 = bt.offsetWidth; if (!bt.animate || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || w0 === w1) return;
-    bt.animate([{ width: w0 + 'px' }, { width: w1 + 'px' }], { duration: 250, easing: 'cubic-bezier(.2,.7,.2,1)' });
-    nm.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250, easing: 'ease-out' });
+    labelFlow(nm, dir);
+    var w1 = bt.offsetWidth; if (!bt.animate || reduced() || w0 === w1) return;
+    bt.animate([{ width: w0 + 'px' }, { width: w1 + 'px' }], { duration: 300, easing: EASE_IN });
   }
-  function nextStyle(n, pick, dir) {
+  function nextStyle(n, pick, dir, ready) {   // ready — картинка уже на экране (смена из открытой иллюстрации)
     var s = styleSet(n); if (!s || !s.list.length) return;
     if (!ui.styleHint) { ui.styleHint = true; saveUi(); }
-    pick = pick || s.list[(s.k + (dir || 1) + s.list.length) % s.list.length].id;
+    if (pick) { var to = s.list.map(function (x) { return x.id; }).indexOf(pick); if (to === s.k) return; dir = to < s.k ? -1 : 1; }
+    else { dir = dir || 1; pick = s.list[(s.k + dir + s.list.length) % s.list.length].id; }
     BSA.settings.set('bsa.illustrations', 'styleId', pick);
+    var bb = ill(n); if (!bb) return render();
+    var data = { focus: bb.focus || 0.5 }; if (bb.safe) data.safe = bb.safe.join(',');
     if (ui.tab === 'bible' && !ui.stack.length) {  // в читалке — только картинка и кнопка, без перерисовки и прокрутки
       app.querySelectorAll('.sty').forEach(function (r) { var on = r.dataset.id === pick; r.classList.toggle('on', on); r.setAttribute('aria-pressed', on); r.querySelector('.ck').innerHTML = on ? I('check', 16, 'currentColor', 2.6) : ''; r.querySelector('.t span').textContent = on ? 'Сейчас на обложке' : 'Показать на обложке'; });
-      var c = app.querySelector('.cover.rc'), b = ill(n), im = c && c.querySelector('img.ill'), bt = c && c.querySelector('.sbtn3');
-      if (im && b) {
-        var pre = new Image(), swap = function () { im.src = b.image; im.dataset.focus = b.focus || 0.5; im.onload = function () { frame(im); }; };
-        pre.onload = pre.onerror = function () { tileSwap(c, im, swap); }; pre.src = b.image;
+      var c = app.querySelector('.cover.rc'), im = c && c.querySelector('img.ill:not(.flowin)'), bt = c && c.querySelector('.sbtn3');
+      delete data.safe;
+      if (im) {
+        if (ready) { if (im._end) im._end(); im._flow = null; im.dataset.focus = data.focus; im.onload = function () { frame(im); }; im.src = bb.image; if (im.complete) frame(im); }
+        else styleFlow(im, bb.image, data, dir);
       }
-      if (bt) styleBtnSwap(bt, n, b, styleSet(n));
+      if (bt) styleBtnSwap(bt, n, bb, styleSet(n), dir);
+      return;
+    }
+    var hero = ui.tab === 'home' && !ui.stack.length && app.querySelector('.bn.hero'), him = hero && hero.querySelector('.pic img:not(.flowin)'), stn = hero && hero.querySelector('.stn');
+    if (him && stn) {  // на главной — только картинка и подпись героя; свет под сеткой подхватывает новые цвета
+      var name = styleName(bb);
+      stn.innerHTML = I('fill', 14) + esc(name); stn.setAttribute('aria-label', 'Стиль иллюстрации: ' + name + ', сменить'); labelFlow(stn, dir);
+      styleFlow(him, bb.image, data, dir, function () { var sc = document.getElementById('hscroll'); if (sc) chapterLight(sc); });
       return;
     }
     render();

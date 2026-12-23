@@ -128,12 +128,6 @@
 .rbt{justify-self:end;display:flex;gap:6px}
 .rbt .glass{width:auto;min-width:40px;padding:0 10px;gap:4px;font:700 14px var(--f)}
 .rbt .glass em{font:500 11px var(--mono);font-style:normal;color:var(--meta)}
-.cover .tiles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.cover .tiles i{position:absolute;background:var(--o) no-repeat;background-size:var(--bs);animation:tileOut .23s cubic-bezier(.4,0,.2,1) both}
-@keyframes tileOut{to{transform:scale(.3);opacity:0}}
-.cover img.ill.tin{animation:tileIn .45s cubic-bezier(.2,.7,.2,1)}
-@keyframes tileIn{from{transform:scale(1.05)}}
-@media (prefers-reduced-motion:reduce){.cover .tiles{display:none}.cover img.ill.tin{animation:none}}
 .sbtn3{overflow:hidden;height:38px;border-radius:999px;background:rgba(15,23,26,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(242,246,248,.14);display:flex;align-items:center;padding:0;color:#F2F6F8;font:700 13px var(--f);white-space:nowrap}
 .sbtn3 button{display:flex;align-items:center;gap:7px;height:40px;margin:-1px 0;color:inherit;font:inherit;cursor:pointer}
 .sbtn3 .ar{width:40px;justify-content:center;flex:none;opacity:.8}

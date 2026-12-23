@@ -18,6 +18,9 @@
 .cover>.air{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .cover.parted>.air{visibility:hidden}
 .viewer:focus{outline:none}
+.app[data-theme=light] :is(.viewer,.vback){--ground:#19252A;--ground-rgb:25,37,42}
+/* перетекающая картинка нового стиля: без своих анимаций появления */
+img.flowin{animation:none!important;transition:none!important;pointer-events:none}
 .vback.still .vtshade,.vback.still .vedge{display:none}
 /* мягкий край нижней части интерфейса: едет вместе с ней, картинка не режется прямой линией */
 .vedge{position:absolute;left:0;right:0;top:-168px;height:171px;pointer-events:none;background:linear-gradient(180deg,rgba(var(--ground-rgb),0),rgba(var(--ground-rgb),.34) 45%,rgba(var(--ground-rgb),.8) 76%,var(--ground) 168px)}

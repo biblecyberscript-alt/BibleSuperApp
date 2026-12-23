@@ -77,7 +77,7 @@
   // Свет главы: два цвета из обложки (тёплый — из светлых участков, глубокий — из низа) продолжаются под сеткой форматов
   var LIGHT = {};
   function chapterLight(sc) {
-    var img = sc.querySelector('.bn.hero .pic img'), box = sc.closest('.screen'); if (!img || !box) return;
+    var img = sc.querySelector('.bn.hero .pic img:not(.flowin)'), box = sc.closest('.screen'); if (!img || !box) return;
     function put(c) { box.style.setProperty('--gA', c[0]); box.style.setProperty('--gB', c[1]); box.classList.add('lit'); }
     if (LIGHT[img.src]) return put(LIGHT[img.src]);
     function go() {
@@ -108,41 +108,73 @@
     var nmx = esc((s.list[s.k] || {}).name || styleName(b));
     return '<div class="sbtn3" role="group" aria-label="Стиль иллюстрации"><button class="ar" data-act="nextstyle" data-ch="' + n + '" data-dir="-1" aria-label="Предыдущий стиль">' + I('left', 14, 'currentColor', 2.4) + '</button><button class="mid" data-act="nextstyle" data-ch="' + n + '" aria-label="Стиль иллюстрации: ' + nmx + '. Следующий"><span class="sw">' + s.list.slice(0, 4).map(function (x) { return '<img src="' + x.image + '" alt="">'; }).join('') + '</span><span class="nm">' + nmx + '</span><span class="ct" aria-hidden="true">' + s.list.map(function (x, i) { return '<i' + (i === s.k ? ' class="on"' : '') + '></i>'; }).join('') + '</span></button><button class="ar" data-act="nextstyle" data-ch="' + n + '" data-dir="1" aria-label="Следующий стиль">' + I('right', 14, 'currentColor', 2.4) + '</button></div>';
   }
-  // Смена обложки: старая картинка рассыпается плитками 6×12 по диагонали, под ней проявляется новая (≤450 мс, transform/opacity)
-  function tileSwap(c, im, swap) {
-    var old = c.querySelector('.tiles'); if (old) old.remove();
-    var cw = im.clientWidth, ch = im.clientHeight, nw = im.naturalWidth, nh = im.naturalHeight;
-    if ((window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || !cw || !nw) return swap();
-    var sc = Math.max(cw / nw, ch / nh), dw = nw * sc, dh = nh * sc, pos = (im.style.objectPosition || '50% 26%').split(' ').map(parseFloat);
-    var ox = (cw - dw) * pos[0] / 100, oy = (ch - dh) * pos[1] / 100, R = 12, C = 6, tw = cw / C, th = ch / R, h = '';
-    for (var r = 0; r < R; r++) for (var k = 0; k < C; k++) h += '<i style="left:' + (k * tw).toFixed(1) + 'px;top:' + (r * th).toFixed(1) + 'px;width:' + (tw + 1).toFixed(1) + 'px;height:' + (th + 1).toFixed(1) + 'px;background-position:' + (ox - k * tw).toFixed(1) + 'px ' + (oy - r * th).toFixed(1) + 'px;animation-delay:' + (r + k) * 13 + 'ms"></i>';
-    var ov = document.createElement('div'); ov.className = 'tiles'; ov.setAttribute('aria-hidden', 'true');
-    ov.style.setProperty('--o', 'url("' + im.src + '")'); ov.style.setProperty('--bs', dw.toFixed(1) + 'px ' + dh.toFixed(1) + 'px'); ov.innerHTML = h;
-    im.after(ov); swap(); im.classList.remove('tin'); void im.offsetWidth; im.classList.add('tin');
-    setTimeout(function () { ov.remove(); im.classList.remove('tin'); }, 460);
+  // Перетекание стиля: новая картинка, уже распакованная, мягко входит поверх старой со стороны свайпа,
+  // старая чуть уходит навстречу. Быстрые повторные нажатия: прошлое перетекание доводится сразу, рисуется последнее
+  function styleFlow(im, src, data, dir, done) {
+    if (!im || !src) return;
+    var job = im._flow = {}, pre = new Image();
+    pre.src = src;
+    function run() {
+      if (im._flow !== job || !im.isConnected) return;
+      if (im._end) im._end();
+      function put(x) { Object.keys(data).forEach(function (k) { x.dataset[k] = data[k]; }); }
+      function plain() { put(im); im.onload = function () { frame(im); }; im.src = src; if (done) done(); }
+      if (!im.animate || !pre.naturalWidth) return plain();
+      var still = reduced(), d = dir < 0 ? -1 : 1, ms = still ? 200 : 440;
+      pre.className = im.className + ' flowin'; pre.style.cssText = im.style.cssText; pre.alt = ''; pre.setAttribute('aria-hidden', 'true'); put(pre);
+      im.after(pre); frame(pre);
+      var a = pre.animate(still ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, translate: d * 7 + '% 0', scale: '1.06' }, { opacity: 1, translate: '0% 0', scale: '1' }], { duration: ms, easing: still ? 'linear' : EASE_IN, fill: 'forwards' });
+      var out = still ? null : im.animate([{ translate: '0% 0' }, { translate: -d * 3 + '% 0' }], { duration: ms, easing: EASE_IN, fill: 'forwards' });
+      var timer = setTimeout(end, ms + 250);
+      a.onfinish = end;
+      function end() {
+        if (im._end !== end) return;
+        im._end = null; clearTimeout(timer); a.onfinish = null;
+        plain(); if (out) out.cancel();
+        var gone = function () { pre.remove(); };
+        if (im.decode) im.decode().then(function () { frame(im); gone(); }, gone); else gone();
+      }
+      im._end = end;
+    }
+    if (pre.decode) pre.decode().then(run, run); else pre.onload = pre.onerror = run;
+  }
+  // подпись стиля входит с той же стороны, что и картинка
+  function labelFlow(el, dir) {
+    if (el && el.animate) el.animate(reduced() ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, translate: (dir < 0 ? -8 : 8) + 'px 0' }, { opacity: 1, translate: '0px 0' }], { duration: 360, easing: EASE_IN });
   }
   // Кнопка стиля: меняем текст на месте, ширина плавно подстраивается (~250 мс)
-  function styleBtnSwap(bt, n, b, s) {
+  function styleBtnSwap(bt, n, b, s, dir) {
     var w0 = bt.offsetWidth, nm = bt.querySelector('.nm'), ct = bt.querySelector('.ct'), name = (s.list[s.k] || {}).name || styleName(b);
     if (!nm || !ct) { bt.outerHTML = styleBtn(n, b, s); return; }
     nm.textContent = name; [].forEach.call(ct.children, function (d, i) { d.classList.toggle('on', i === s.k); }); bt.querySelector('.mid').setAttribute('aria-label', 'Стиль иллюстрации: ' + name + '. Следующий');
-    var w1 = bt.offsetWidth; if (!bt.animate || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || w0 === w1) return;
-    bt.animate([{ width: w0 + 'px' }, { width: w1 + 'px' }], { duration: 250, easing: 'cubic-bezier(.2,.7,.2,1)' });
-    nm.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250, easing: 'ease-out' });
+    labelFlow(nm, dir);
+    var w1 = bt.offsetWidth; if (!bt.animate || reduced() || w0 === w1) return;
+    bt.animate([{ width: w0 + 'px' }, { width: w1 + 'px' }], { duration: 300, easing: EASE_IN });
   }
-  function nextStyle(n, pick, dir) {
+  function nextStyle(n, pick, dir, ready) {   // ready — картинка уже на экране (смена из открытой иллюстрации)
     var s = styleSet(n); if (!s || !s.list.length) return;
     if (!ui.styleHint) { ui.styleHint = true; saveUi(); }
-    pick = pick || s.list[(s.k + (dir || 1) + s.list.length) % s.list.length].id;
+    if (pick) { var to = s.list.map(function (x) { return x.id; }).indexOf(pick); if (to === s.k) return; dir = to < s.k ? -1 : 1; }
+    else { dir = dir || 1; pick = s.list[(s.k + dir + s.list.length) % s.list.length].id; }
     BSA.settings.set('bsa.illustrations', 'styleId', pick);
+    var bb = ill(n); if (!bb) return render();
+    var data = { focus: bb.focus || 0.5 }; if (bb.safe) data.safe = bb.safe.join(',');
     if (ui.tab === 'bible' && !ui.stack.length) {  // в читалке — только картинка и кнопка, без перерисовки и прокрутки
       app.querySelectorAll('.sty').forEach(function (r) { var on = r.dataset.id === pick; r.classList.toggle('on', on); r.setAttribute('aria-pressed', on); r.querySelector('.ck').innerHTML = on ? I('check', 16, 'currentColor', 2.6) : ''; r.querySelector('.t span').textContent = on ? 'Сейчас на обложке' : 'Показать на обложке'; });
-      var c = app.querySelector('.cover.rc'), b = ill(n), im = c && c.querySelector('img.ill'), bt = c && c.querySelector('.sbtn3');
-      if (im && b) {
-        var pre = new Image(), swap = function () { im.src = b.image; im.dataset.focus = b.focus || 0.5; im.onload = function () { frame(im); }; };
-        pre.onload = pre.onerror = function () { tileSwap(c, im, swap); }; pre.src = b.image;
+      var c = app.querySelector('.cover.rc'), im = c && c.querySelector('img.ill:not(.flowin)'), bt = c && c.querySelector('.sbtn3');
+      delete data.safe;
+      if (im) {
+        if (ready) { if (im._end) im._end(); im._flow = null; im.dataset.focus = data.focus; im.onload = function () { frame(im); }; im.src = bb.image; if (im.complete) frame(im); }
+        else styleFlow(im, bb.image, data, dir);
       }
-      if (bt) styleBtnSwap(bt, n, b, styleSet(n));
+      if (bt) styleBtnSwap(bt, n, bb, styleSet(n), dir);
+      return;
+    }
+    var hero = ui.tab === 'home' && !ui.stack.length && app.querySelector('.bn.hero'), him = hero && hero.querySelector('.pic img:not(.flowin)'), stn = hero && hero.querySelector('.stn');
+    if (him && stn) {  // на главной — только картинка и подпись героя; свет под сеткой подхватывает новые цвета
+      var name = styleName(bb);
+      stn.innerHTML = I('fill', 14) + esc(name); stn.setAttribute('aria-label', 'Стиль иллюстрации: ' + name + ', сменить'); labelFlow(stn, dir);
+      styleFlow(him, bb.image, data, dir, function () { var sc = document.getElementById('hscroll'); if (sc) chapterLight(sc); });
       return;
     }
     render();
