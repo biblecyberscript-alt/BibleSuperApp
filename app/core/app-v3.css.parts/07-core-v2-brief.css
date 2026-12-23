@@ -142,8 +142,8 @@
 .sbtn3 .sw{width:26px;height:26px;border-radius:999px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;flex:none}
 .sbtn3 .sw img{width:100%;height:100%;object-fit:cover}
 .sbtn3 .ct{display:flex;gap:3px}
-.sbtn3 .ct i{width:4px;height:4px;border-radius:2px;background:rgba(242,246,248,.4)}
-.sbtn3 .ct i.on{background:#F2F6F8}
+.sbtn3 .ct i{width:4px;height:4px;border-radius:2px;background:rgba(242,246,248,.4);transition:background .36s var(--ease),transform .36s var(--ease)}
+.sbtn3 .ct i.on{background:#F2F6F8;transform:scale(1.5)}
 .rib{position:relative;z-index:3;margin-top:-40px}
 .rib .tr{display:flex;gap:6px;overflow-x:auto;padding:6px 40px 2px 12px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 84%,transparent);mask-image:linear-gradient(90deg,#000 84%,transparent)}
 .rib .tr::-webkit-scrollbar{display:none}
@@ -414,7 +414,7 @@ mark.ask.g{background:rgba(184,224,38,.16)}
 /* ux8: спокойный экран чтения */
 .gcx{position:absolute;top:2px;right:2px;width:44px;height:44px;border-radius:999px;font:400 28px/44px var(--f);color:var(--g-cloud-ink);text-align:center;padding:0;z-index:2}
 .gcl .gq,.gcl .gft{padding-right:40px}
-.gchip.cov{opacity:0;pointer-events:none}
+.gchip.cov,.gchip.fin{opacity:0;pointer-events:none}
 .gbub.wait{display:none}
 @media (prefers-reduced-motion:reduce){.gbub,.gchip{transition:none}}
 .toast.shint{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 96px)}
@@ -423,3 +423,43 @@ mark.ask.g{background:rgba(184,224,38,.16)}
 .sqex{display:flex;flex-wrap:wrap;gap:8px;padding:2px 18px 8px}
 .sqex button{height:36px;padding:0 14px;border-radius:18px;background:var(--surface);border:1px solid var(--line);color:var(--ink);font:500 14px var(--f);white-space:nowrap}
 .sqex button:active{transform:scale(.97)}
+
+/* ---------- Подсветка обложки: у каждой главы свой оттенок (--tint тёмный, --tint-hi светлый, таблица TINT в 02-cover-reader.js).
+   Низ картинки светится и без шва переходит в страницу; раскладка обложки и кнопок прежняя ---------- */
+.screen.reading{--page:var(--ground)}
+.cover.rc{background:color-mix(in srgb,var(--tint) 60%,var(--ground))}
+.cover.rc:not(.typo)>img.ill{height:calc(100% - 2px);transform-origin:50% 0}
+.cover.rc .shade{background:linear-gradient(180deg,rgba(25,37,42,.5),rgba(25,37,42,0) 20%,rgba(25,37,42,0) 50%,color-mix(in srgb,var(--tint) 50%,transparent) 70%,color-mix(in srgb,var(--tint) 62%,rgba(25,37,42,.94)) 83%,var(--ground) 99%)}
+.cover.rc:not(.typo) .shade::after,.door:not(.typo) .shade::after{content:"";position:absolute;left:-14%;right:-14%;bottom:2%;height:200px;background:radial-gradient(closest-side,color-mix(in srgb,var(--tint-hi) 30%,transparent),color-mix(in srgb,var(--tint-hi) 11%,transparent) 55%,transparent);pointer-events:none}
+.cover.rc.typo{background:linear-gradient(180deg,var(--tint),var(--ground) 98%)}
+/* светлая тема: картинка уходит в свет своего оттенка и в белую страницу — без тёмной полосы */
+.app[data-theme=light] .cover.rc{background:var(--page)}
+.app[data-theme=light] .cover.rc:not(.typo) .shade{background:linear-gradient(180deg,rgba(25,37,42,.45),rgba(25,37,42,0) 20%,rgba(25,37,42,0) 62%,color-mix(in srgb,var(--tint-hi) 55%,transparent) 79%,color-mix(in srgb,var(--tint-hi) 42%,var(--page)) 89%,var(--page) 98%)}
+.app[data-theme=light] .cover.rc:not(.typo) .shade::after{display:none}
+.app[data-theme=light] .cover.rc.typo{background:linear-gradient(180deg,var(--tint-hi),var(--page) 98%)}
+/* «дверь» следующей главы — в оттенке той главы, куда ведёт */
+.door .shade{background:linear-gradient(180deg,var(--ground) 0%,rgba(25,37,42,0) 24%,rgba(25,37,42,0) 50%,color-mix(in srgb,var(--tint) 52%,transparent) 68%,color-mix(in srgb,var(--tint) 55%,rgba(25,37,42,.93)) 82%,var(--ground) 99%)}
+.door.typo{background:linear-gradient(180deg,var(--ground),color-mix(in srgb,var(--tint) 55%,var(--ground)) 40%,var(--ground))}
+.app[data-theme=light] .door:not(.typo){background:transparent}
+.app[data-theme=light] .door:not(.typo)>img,.app[data-theme=light] .door:not(.typo) .shade{left:8px;right:8px;width:calc(100% - 16px);border-radius:28px}
+.app[data-theme=light] .door:not(.typo) .shade{overflow:hidden;background:linear-gradient(180deg,rgba(25,37,42,.62) 0%,rgba(25,37,42,0) 20%,rgba(25,37,42,0) 50%,color-mix(in srgb,var(--tint) 62%,transparent) 70%,color-mix(in srgb,var(--tint) 70%,rgba(13,23,27,.95)) 100%)}
+/* линия прогресса — тем же светом */
+.sticky .bar,.cprog{background:var(--tint-hi,var(--ink))}
+.app[data-theme=light] :is(.sticky .bar,.cprog){background:var(--tint,#20282B)}
+/* «дверь» целиком помещается между шапкой и меню: кнопка «Читать главу N» не прячется под меню */
+.door{--dh:clamp(300px,calc(100dvh - 366px),520px)}
+.door:not(.typo){padding-top:var(--dh)}
+.door:not(.typo)>img,.door:not(.typo) .shade{height:var(--dh)}
+.door:not(.typo) .id{top:calc(var(--dh) - 100px)}
+.door .row button{white-space:nowrap}
+.door .row .mid{font-size:13px}
+@media (max-height:700px){.door:not(.typo) .first{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}}
+/* значки на полях стоят у первой строки стиха, а не у последней: перед стихом нет пустоты */
+.v{align-items:flex-start}
+.v>.gm,.v>.gms,.v>.gap{margin-top:-11px}
+/* библиотека глав: названия помещаются целиком */
+.bl-g{align-items:stretch}
+.bl-g .ct{display:flex}
+.bl-g .ct>button:first-child{height:auto;min-height:72px;padding:8px 8px 9px 10px;justify-content:flex-start;gap:3px}
+.bl-g .ct span{-webkit-line-clamp:3}
+.bl-g .ct>.read::after{right:6px;bottom:4px}
