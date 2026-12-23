@@ -523,7 +523,7 @@
     function count(kind) { var all = ms.filter(function (g) { return g.mark.kind === kind; }); return { all: all.length, got: all.filter(function (g) { return gDone(g.mark); }).length }; }
     var f = count('fact'), q = count('question');
     if (f.all) cells.push([f.got + ' из ' + f.all, 'фактов главы открыто']);
-    if (q.all) cells.push([q.got + ' из ' + q.all, 'вопросов с твоим ответом']);
+    if (q.all) cells.push([q.got + ' из ' + q.all, 'вопросов с вашим ответом']);
     cells.push([H.sparks(), '★ за находки']);
     return '<div class="found">' + cells.map(function (c) { return '<span><b>' + c[0] + '</b>' + c[1] + '</span>'; }).join('') + '</div>';
   }
@@ -583,7 +583,7 @@
       '<div class="found four">' + stats.map(function (s) { return '<span><b>' + s[0] + '</b>' + s[1] + '</span>'; }).join('') + '</div>' + said +
       '<div class="trows">' + (H.on('bsa.map') ? way('page', ' data-id="map" data-p=""', 'map', 'Карта', 'Все места книги') : '') +
       (H.on('bsa.dossier') ? way('fmtlib', ' data-id="bsa.dossier"', 'person', 'Люди', 'Кто встретился в двадцати одной главе') : '') +
-      (G() ? way('rguide', '', 'doc', 'Путеводитель', 'План книги и твои находки') : '') +
+      (G() ? way('rguide', '', 'doc', 'Путеводитель', 'План книги и ваши находки') : '') +
       way('page', ' data-id="game"', 'game', 'Заместитель Пилата', 'Решения по событиям Евангелия') + '</div>' +
       '<div class="drow"><button data-act="read" data-ch="' + (LAST - 1) + '">' + I('left', 18, 'currentColor', 2) + 'Глава ' + (LAST - 1) + '</button><button class="mid" data-act="read" data-ch="1">Сначала · глава 1</button></div></section>';
   }
