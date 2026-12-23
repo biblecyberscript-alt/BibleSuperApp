@@ -4904,20 +4904,7 @@
           (ppl.length ? '<span class="stack sm">' + ppl.slice(0, 4).map(function (p) { return avatarOf(p, 's28'); }).join('') + '</span>' : '') + '</span></div>';
       }).join('');
     }).join('') + '</div>';
-    requestAnimationFrame(gCrops);
     return gPage('gdiary', body, gMenuBtn());
-  }
-  // Кадры из иллюстраций главы: без срезанных лиц; повторная сцена той же главы — крупный план
-  function gCrops() {
-    app.querySelectorAll('.gchap.art img').forEach(function (im) { frame(im); });
-    app.querySelectorAll('.gqpic img').forEach(function (im) {
-      var k = +im.dataset.k || 0, a = window.BSA_ART && BSA_ART.of(im.getAttribute('src')), w = im.parentNode.clientWidth, h = im.parentNode.clientHeight;
-      if (!k || !a || !w) { frame(im); return; }
-      var t = a.tight, b = a.box, z = k % 2 ? 1.9 : 1.5, sc = Math.max(w / 720, h / 1600) * z, dw = 720 * sc, dh = 1600 * sc;
-      var cx = k % 2 ? (t[0] + t[2]) / 2 : b[0] + (b[2] - b[0]) * (k % 4 === 2 ? .3 : .7), cy = k % 2 ? (t[1] + t[3]) / 2 : (t[3] + b[3]) / 2;
-      var x = Math.min(0, Math.max(w - dw, w / 2 - cx * dw)), y = Math.min(0, Math.max(h - dh, h * .34 - cy * dh));
-      im.style.cssText = 'width:' + dw.toFixed(1) + 'px;height:' + dh.toFixed(1) + 'px;transform:translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
-    });
   }
   function gFactSheet(fid, vid) {
     var n = chOf(vid), s = gStop(n, fid), m = gMarkBy(fid, (s && s.verseId) || vid); if (!s || !m) return;
@@ -4952,14 +4939,21 @@
       return '<li><button class="' + (t.met ? 'met' : '') + '" data-act="g" data-g="image" data-id="' + t.id + '" aria-label="Образ «' + esc(t.title) + '»: ' + t.met + ' из ' + t.total + '"><span class="gim-r" style="--p:' + Math.round(100 * t.met / t.total) + '">' + GIMGS(t.form, 22) + '</span><span>' + t.met + '/' + t.total + '</span></button></li>';
     }).join('') + '</ul></section>';
     h += '<section class="gleaf"><h2>Твои записи</h2>' + (notes.length ? '<ul class="gnotes">' + notes.slice(-3).reverse().map(gNoteHtml).join('') + '</ul>' + (notes.length > 3 ? '<button class="gto" data-act="g" data-g="plan">Все записи · ' + notes.length + GARR + '</button>' : '') : '<p class="gctx">Здесь соберутся ответы, которые ты запишешь по ходу чтения.</p>') + '</section></div>';
-    var seen = {};
-    if (sq.options.length) h += '<h2 class="gfq" id="gfq1">' + esc(sq.question) + '</h2><div class="gscenes gfsc" role="group" aria-labelledby="gfq1">' + sq.options.map(function (o) {
-      var on = sq.chosen === o.id, art = gImg(o.chapter), k = seen[o.chapter] || 0; seen[o.chapter] = k + 1;
-      var pic = art ? '<span class="gqpic"><img loading="lazy" decoding="async" data-k="' + k + '" data-inset="0,.4" src="' + esc(art.image) + '" alt=""><q>' + esc(o.quote) + '</q></span>'
-        : '<span class="gqpic flat" style="' + tintVars(o.chapter) + '"><q>' + esc(o.quote) + '</q></span>';
-      return '<button class="gmco q' + (on ? ' on' : '') + '" data-act="g" data-g="finscene" data-id="' + esc(o.id) + '" aria-pressed="' + on + '">' + pic + '<b>' + esc(o.title) + '</b><span>' + esc(o.label) + '</span></button>';
-    }).join('') + '</div>';
-    if (sq.options.length) requestAnimationFrame(gCrops);
+    // сцены сгруппированы по главам: картинка главы одна и целиком, поэтому лица в ней не режутся
+    if (sq.options.length) {
+      var byCh = [], at = {};
+      sq.options.forEach(function (o) { if (!at[o.chapter]) byCh.push(at[o.chapter] = { n: o.chapter, list: [] }); at[o.chapter].list.push(o); });
+      h += '<h2 class="gfq" id="gfq1">' + esc(sq.question) + '</h2><div class="gscenes gfsc" role="group" aria-labelledby="gfq1">' + byCh.map(function (c) {
+        var art = gImg(c.n), cur = c.list.filter(function (o) { return o.id === sq.chosen; })[0];
+        return '<section class="gchs' + (cur ? ' cur' : '') + '" aria-label="Глава ' + c.n + '"><div class="gqpic' + (art ? '' : ' flat') + '" style="' + tintVars(c.n) + '">' +
+          (art ? '<img loading="lazy" decoding="async" data-inset="0,.4" src="' + esc(art.image) + '" alt="">' : '') +
+          '<span><i>' + c.n + '</i><q>' + esc((cur || c.list[0]).quote) + '</q></span></div>' + c.list.map(function (o) {
+            var on = sq.chosen === o.id;
+            return '<button class="gmco' + (on ? ' on' : '') + '" data-act="g" data-g="finscene" data-id="' + esc(o.id) + '" data-q="' + esc(o.quote) + '" aria-pressed="' + on + '"><i aria-hidden="true">' + GOK + '</i><span><b>' + esc(o.title) + '</b><span>' + esc(o.label) + '</span></span></button>';
+          }).join('') + '</section>';
+      }).join('') + '</div>';
+      requestAnimationFrame(function () { var c = app.querySelector('.gchs.cur'); if (c) c.parentNode.scrollLeft = c.offsetLeft - c.parentNode.offsetLeft - 16; });
+    }
     h += '<h2 class="gfq">' + esc(aq.question) + '</h2><div class="gown gfown"><textarea id="gfinq" rows="3" maxlength="500" placeholder="Можно записать здесь — видно только тебе" aria-label="' + esc(aq.question) + '">' + esc(aq.value) + '</textarea><button class="btn sm quiet" data-act="g" data-g="finsave">Сохранить</button></div>';
     var main = s.actions[0], icons = { map: 'map', persons: 'person', chronicle: 'fchrono' };
     h += '<div class="gfacts"><button class="btn w gmain" data-act="open" data-open="' + esc(main.open) + '" data-params="' + esc(JSON.stringify(main.params || {})) + '">' + esc(main.label) + '</button>' +
@@ -5018,7 +5012,7 @@
       case 'onbback': if (ui.gOnb && ui.gOnb.i > 0) { ui.gOnb.i--; render(); } else { ui.gOnb = null; ui.stack.pop(); render(); } break;
       case 'onbskip': gcmd('skipOnboard'); ui.gOnb = null; gReset(); ui.stack[ui.stack.length - 1] = { id: 'research', params: {} }; render(); break;
       // выбор сцены и заметка — без перерисовки, чтобы не сбивать прокрутку и набранный текст
-      case 'finscene': gcmd('reflect', { scene: id }); var fs = gpage({ page: 'scene', scene: 'finale' }), rr = fs.actions[0], rb = app.querySelector('.gfin .gmain'); app.querySelectorAll('.gfsc .gmco').forEach(function (x) { var on = x.dataset.id === id; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); }); if (rb) { rb.textContent = rr.label; rb.dataset.open = rr.open; rb.dataset.params = JSON.stringify(rr.params); } break;
+      case 'finscene': gcmd('reflect', { scene: id }); var fs = gpage({ page: 'scene', scene: 'finale' }), rr = fs.actions[0], rb = app.querySelector('.gfin .gmain'); app.querySelectorAll('.gfsc .gmco').forEach(function (x) { var on = x.dataset.id === id; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); if (on) { var q = x.parentNode.querySelector('q'); if (q) q.textContent = x.dataset.q; } }); if (rb) { rb.textContent = rr.label; rb.dataset.open = rr.open; rb.dataset.params = JSON.stringify(rr.params); } break;
       case 'finsave': var ta = document.getElementById('gfinq'); if (ta) { gcmd('reflect', { question: ta.value.trim() }); toast('Сохранено на этом устройстве'); } break;
       case 'plbook': ui.plBook = !ui.plBook; render(); break;
       case 'plsrc': plSrcSheet(); break;
