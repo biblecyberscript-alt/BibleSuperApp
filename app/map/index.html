@@ -1200,8 +1200,8 @@ function frame(now) {
   if (busy || dirty) { dirty = false; if (busy) raf = requestAnimationFrame(frame); }
 }
 // качество во время движения: если кадры идут медленно, холст 3D рисуется мельче и возвращается к полной чёткости, как только камера встала
-let curQ = 1, motionQ = 1, moveT = -1e9, slowN = 0, fastN = 0, prevNow = 0; const camSeen = [0, 0, 0, 0, 0];
-function setQuality(q) { curQ = q; canvas.width = Math.round(W * DPR * q); canvas.height = Math.round(Hh * DPR * q); }
+let warm = false, curQ = 1, motionQ = 1, moveT = -1e9, slowN = 0, fastN = 0, prevNow = 0; const camSeen = [0, 0, 0, 0, 0];
+function setQuality(q) { curQ = q; AT.drawn = ''; canvas.width = Math.round(W * DPR * q); canvas.height = Math.round(Hh * DPR * q); }
 function adapt(now) {
   const v = [cam.x, cam.z, cam.dist, cam.tilt, cam.yaw], moved = v.some((n, i) => Math.abs(n - camSeen[i]) > 1e-3);
   v.forEach((n, i) => camSeen[i] = n);
@@ -1213,7 +1213,7 @@ function adapt(now) {
     }
     moveT = now; prevNow = now;
   }
-  const q = now - moveT < 140 ? motionQ : 1; if (q !== curQ) setQuality(q);
+  const q = !warm ? 0.5 : now - moveT < 140 ? motionQ : 1; if (q !== curQ) setQuality(q);   // самый первый кадр — вполовину: живая карта появляется раньше, чёткость — следующим кадром
 }
 
 const plist = [];   // выбранные места: {key, x, z, amt, on} — гекс поднимается и опускается плавно
@@ -1228,6 +1228,10 @@ function render() {
   updateCamera();
   if (flatAmt() >= 1) return;   // контурный слой целиком закрывает 3D — гексы не рисуем (батарея)
   const atl = AT.ready ? AT.amt : 0;
+  // гладкий рельеф неподвижен: если для 3D ничего не изменилось (едут только подписи), холст не перерисовывается — прошлый кадр остаётся на экране
+  const same = atl >= 1 ? [VP.join(), canvas.width, canvas.height, TH.dark, sel.mask, sel.type, sel.key, selAmt, modeAmt, watAmt, focAmt, areaAmt, hoverMask, hoverWater].join() : '';
+  if (same && same === AT.drawn) return;
+  AT.drawn = same;
   const L = levelF(cam.dist), pal = palette(L), bg = atl >= 1 ? atlasPal().bgf : pal.bg, ext = extOf(cam.dist), flat = ext < 0.001 && selAmt * modeAmt < 0.004 && !plist.length;
   const selK = selAmt * lerp(0.42 * (1 - ss(2.75, 2.95, L)), 1, modeAmt);   // территория выбранного места подсвечивается слабее области и гаснет у самой земли
   gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(bg[0], bg[1], bg[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -2963,7 +2967,7 @@ function buildSchema(req) {
 function resize() {
   const r = root.getBoundingClientRect(); W = Math.max(1, r.width); Hh = Math.max(1, r.height);
   DPR = Math.min(devicePixelRatio || 1, matchMedia('(pointer: coarse)').matches ? 1.5 : 2);
-  canvas.width = Math.round(W * DPR); canvas.height = Math.round(Hh * DPR); curQ = 1;
+  canvas.width = Math.round(W * DPR); canvas.height = Math.round(Hh * DPR); curQ = 1; AT.drawn = '';
   measureLabels();
   const dk = DESK.matches; if (dk !== isDesk) { isDesk = dk; root.dataset.desk = dk ? '1' : '0'; setSheet(sheetOpen); } else applyShift();
   measureUi();
@@ -3023,7 +3027,7 @@ if (root.dataset.inapp && window.parent !== window) {
 }
 boot().then(() => {
   $('bm-loading').classList.add('done'); start(); invalidate();
-  let n = 0; const up = () => { if ((started || asleep) && ++n > 2) { if (root.dataset.inapp && window.parent !== window) window.parent.postMessage({ type: 'bsa-map-ready' }, '*'); return bootHex(); } invalidate(); requestAnimationFrame(up); }; requestAnimationFrame(up);
+  let n = 0; const up = () => { if ((started || asleep) && ++n > 1) { if (root.dataset.inapp && window.parent !== window) window.parent.postMessage({ type: 'bsa-map-ready' }, '*'); warm = true; invalidate(); return bootHex(); } invalidate(); requestAnimationFrame(up); }; requestAnimationFrame(up);
 }).catch(e => { console.error(e); $('bm-loading').textContent = 'Не удалось построить карту'; });
 window.BSAMap = { get info() { return mapInfo; }, pose: p => { stopFlight(); Object.assign(goal, p); Object.assign(cam, p); invalidate(); }, setPalette, palettes: Object.keys(PALETTES), schema: buildSchema, journey, select, setLevel, setSheet, show, route: stops => planRoute(stops.map(resolveSpec).filter(Boolean)), redraw: invalidate, view: (x, z, dist) => { Object.assign(goal, { x, z, dist }); clampGoal(); Object.assign(cam, goal); invalidate(); }, state: () => ({ cam: { ...cam }, level: levelF(cam.dist), sel: { type: sel.type, key: sel.key, mask: sel.mask, water: sel.water, items: sel.items.length, area: !!sel.area }, band: band(), routeCells: routeN, routes: routeInfo, desk: isDesk, lod: lod && lod.s, deco: deco && [deco.builtN, deco.natureN], sheet: sheetOpen }) };
 })();
