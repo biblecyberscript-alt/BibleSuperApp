@@ -460,6 +460,7 @@ html:has(.bm[data-flat="1"]), html:has(.bm[data-flat="1"]) body { background: tr
 .bm-sheet { z-index: 5; }
 /* ПК: капсула узкая по центру; поиск и меню над ней */
 .bm[data-desk="1"] .bm-dock { left: 50%; right: auto; width: 440px; transform: translateX(-50%); }
+@media (min-width: 700px) { .bm[data-inapp]:not([data-desk="1"]) .bm-dock { left: 50%; right: auto; width: 560px; transform: translateX(-50%); } }   /* планшет: капсула не растягивается во всю ширину */
 .bm[data-desk="1"] .bm-search { left: 50%; right: auto; width: 440px; transform: translateX(-50%); }
 .bm[data-desk="1"] .bm-menu { right: calc(50% - 220px); }
 .bm[data-desk="1"] .bm-readout { bottom: 96px; }
