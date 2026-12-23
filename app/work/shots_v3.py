@@ -48,7 +48,7 @@ STEPS = {
  'viewer2': rd(4, "document.querySelector('[data-act=viewer]').click();" + W.format(200) + "document.querySelector('[data-act=vnext]').click();" + W.format(500)),
  'ch5': rd(5),
  'workshop': ON + "BSA_UI.ui.tab='workshop'; BSA_UI.ui.wsTab='mine'; BSA_UI.render();",
- 'vitrine': ON + "BSA_UI.ui.tab='workshop'; BSA_UI.ui.wsTab='shop'; BSA_UI.render(); document.querySelector('.pack3').click();" + W.format(400),
+ 'vitrine': ON + "BSA_UI.ui.tab='workshop'; BSA_UI.ui.wsTab='shop'; BSA_UI.render(); document.querySelector('.ws-pack').click();" + W.format(400),
  'format': ON + "BSA_UI.ui.tab='workshop'; BSA_UI.ui.stack=[{id:'format',params:{id:'bsa.research'}}]; BSA_UI.render();",
  'profile': ON + "BSA_UI.ui.tab='profile'; BSA_UI.render();",
  'search': ON + "BSA_UI.ui.tab='home'; BSA_UI.render(); document.querySelector('[data-act=search]').click();" + W.format(200) + "var i=document.getElementById('sq'); i.value='самар'; i.dispatchEvent(new Event('input',{bubbles:true}));" + W.format(300),
