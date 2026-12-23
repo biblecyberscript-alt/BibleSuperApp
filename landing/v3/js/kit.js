@@ -14,10 +14,12 @@ export const damp = (a, b, k, dt) => lerp(a, b, 1 - Math.exp(-k * dt));
 // ---------- картинки и видео ----------
 const texCache = new Map(); let maxAniso = 4, renderer = null;
 export const setRenderer = r => { renderer = r; maxAniso = Math.min(8, r.capabilities.getMaxAnisotropy()); };
+let sl; const slate = () => { if (!sl) { sl = document.createElement('canvas'); sl.width = sl.height = 4; const x = sl.getContext('2d'); x.fillStyle = '#1b282e'; x.fillRect(0, 0, 4, 4); } return sl; };
 export function tex(name) {   // цвета экрана показываем как есть, без пересчёта света
   if (texCache.has(name)) return texCache.get(name);
   const t = new T.Texture(); t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; t.anisotropy = maxAniso; t.userData = { ready: false };
-  t.promise = (async () => { const im = new Image(); im.src = 'img/' + name + '.webp'; await im.decode(); t.image = im; t.needsUpdate = true; t.userData.ready = true; if (renderer) renderer.initTexture(t); })().catch(e => console.warn('нет картинки', name, e));
+  t.image = slate(); t.needsUpdate = true;   // пока картинка едет — спокойный графит, а не чёрная дыра
+  t.promise = (async () => { const im = new Image(); im.src = 'img/' + name + '.webp'; await im.decode(); t.dispose(); t.image = im; t.needsUpdate = true; t.userData.ready = true; if (renderer) renderer.initTexture(t); })().catch(e => console.warn('нет картинки', name, e));
   texCache.set(name, t); return t;
 }
 const vids = new Map();
@@ -26,7 +28,8 @@ export function video(name) {   // запись настоящего прило�
   const v = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.preload = 'auto'; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
   for (const [e, m] of [['mp4', 'video/mp4'], ['webm', 'video/webm']]) { const s = document.createElement('source'); s.src = `vid/${name}.${e}`; s.type = m; v.append(s); }
   const t = new T.VideoTexture(v); t.generateMipmaps = false; t.minFilter = t.magFilter = T.LinearFilter; t.anisotropy = 1;
-  const o = { v, t, name, want: false, get ready() { return v.readyState >= 2; }, play(from) { if (from != null && !o.want) try { v.currentTime = from; } catch (_) {} o.want = true; o.seen = performance.now(); if (v.paused) v.play().catch(() => {}); } };
+  const o = { v, t, name, want: false, got: false, get ready() { return this.got && v.readyState >= 2; }, play(from) { if (from != null && !o.want) try { v.currentTime = from; } catch (_) {} o.want = true; o.seen = performance.now(); if (v.paused) v.play().catch(() => {}); } };
+  if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(() => { o.got = true; }); else v.addEventListener('timeupdate', () => { o.got = true; });   // первый кадр уже нарисован
   vids.set(name, o); v.load(); return o;
 }
 export function restVideos() { const n = performance.now(); for (const o of vids.values()) if (o.want && n - o.seen > 250) { o.want = false; o.v.pause(); } }
