@@ -73,6 +73,8 @@ mark.ask.g{background:color-mix(in srgb,var(--lime) 20%,transparent);color:inher
 .gcl .fcsheet{display:block;background:var(--sheet)}
 .gcl .fcsheet .fc-pic{aspect-ratio:16/5;width:100%}
 .gcl .fcsheet .fc-b{padding:0 20px 12px}
+/* низкий экран: картинка находки ниже, чтобы текст было видно сразу */
+@media (max-height:700px){.gcl .fcsheet .fc-pic{aspect-ratio:auto;height:60px}.gcl .fcsheet .fc-h .gmas{height:70px}}
 .gcl .fcsheet h2.fc-t{margin:12px 0 0;font:900 20px/1.25 var(--f);text-wrap:balance}
 .gsrc{margin-top:8px}
 .gsrc summary{display:inline-flex;align-items:center;gap:6px;min-height:40px;font:600 13px var(--f);color:var(--d);cursor:pointer;list-style:none}
