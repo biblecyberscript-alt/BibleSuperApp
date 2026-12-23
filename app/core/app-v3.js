@@ -1832,7 +1832,7 @@
     }
     var th = myThoughts(), f = findsByDir(), F = window.BSA_FACT;
     var h = '<div class="screen pf"><div class="scroll"><header class="ws-head"><h1>Профиль</h1></header>' +
-      '<section class="pf-path" aria-label="Путь по книге"><div class="pf-count"><b>' + read + '</b><span>из ' + LAST + ' глав Евангелия от Иоанна<br>' + (read ? 'прочитано' : 'ещё впереди') + '</span></div><div class="pf-grid">' + tiles + '</div>' +
+      '<section class="pf-path" aria-label="Путь по книге"><div class="pf-count">' + (read ? '<b>' + read + '</b><span>из ' + LAST + ' глав Евангелия от Иоанна<br>прочитано</span>' : '<b>' + LAST + '</b><span>глава Евангелия от Иоанна.<br>Каждая откроется обложкой здесь</span>') + '</div><div class="pf-grid">' + tiles + '</div>' +
       '<button class="pf-go" data-act="continue">' + (read || (ui.bm && ui.bm.v > 1) ? 'Продолжить: глава ' + cur : 'Начать с главы 1') + I('arrow', 18, 'currentColor', 2.4) + '</button></section>';
     h += '<div class="ws-h"><h2>Мои мысли</h2>' + (th.length ? '<span>' + th.length + ' ' + plural(th.length, 'ответ', 'ответа', 'ответов') + ' в путеводителе</span>' : '') + '</div>';
     h += th.length ? '<ul class="pf-th">' + th.slice(0, 4).map(function (a) { return '<li><button data-act="goverse" data-id="' + a.verseId + '"><span>' + esc(a.question) + '</span><b>' + esc(a.label) + '</b><em>' + esc(ref(a.verseId)) + '</em></button></li>'; }).join('') + '</ul>'
@@ -2955,7 +2955,7 @@
     }
     function erows(l) { return '<div class="elist" style="padding-top:0">' + l.slice(0, 6).map(function (k) { return '<button class="erow" data-act="ent" data-id="' + esc(k) + '">' + avatarOf(k) + '<span class="t"><b>' + hl(ent(k).name) + '</b><span>' + esc(ent(k).short || '') + '</span></span></button>'; }).join('') + '</div>'; }
     var fm = q.length > 1 ? fmtFind(q) : [];
-    var body = '<div class="search"><label>' + I('search', 20, 'currentColor', 2) + '<input id="sq" type="search" placeholder="Слово, имя, место или формат" value="' + esc(sq) + '" aria-label="Поиск" autocomplete="off" enterkeyhint="search">' + (sq ? '<button type="button" class="sclear" data-sq="clear" aria-label="Очистить">' + I('close', 14, 'currentColor', 2.6) + '</button>' : '') + '</label><button class="scancel" data-act="back">Отмена</button></div>';
+    var body = '<div class="search"><label>' + I('search', 20, 'currentColor', 2) + '<input id="sq" type="search" placeholder="Слово, имя или место" value="' + esc(sq) + '" aria-label="Поиск" autocomplete="off" enterkeyhint="search">' + (sq ? '<button type="button" class="sclear" data-sq="clear" aria-label="Очистить">' + I('close', 14, 'currentColor', 2.6) + '</button>' : '') + '</label><button class="scancel" data-act="back">Отмена</button></div>';
     if (found.length) body += '<div class="sec-h">Главы и события <span class="meta">' + found.length + '</span></div><div class="elist" style="padding-top:0">' + found.slice(0, 8).map(function (x) { return '<button class="erow" data-act="' + (x.a || 'goverse') + '" data-id="' + x.v + '"' + (x.c ? ' data-ch="' + x.c + '"' : '') + '><span class="evi">' + I('book', 20) + '</span><span class="t"><b>' + hl(x.t) + '</b><span>' + esc(x.s) + '</span></span></button>'; }).join('') + '</div>';
     if (people.length) body += '<div class="sec-h">Персонажи</div>' + erows(people);
     if (places.length) body += '<div class="sec-h">Места</div>' + erows(places);

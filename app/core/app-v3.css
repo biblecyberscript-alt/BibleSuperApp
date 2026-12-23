@@ -420,7 +420,7 @@ mark.ask.fade{background:rgba(242,246,248,.05);color:inherit;text-decoration-col
 .hm-game .hm-art>img{height:76%;object-position:50% 42%;mix-blend-mode:multiply}
 .hm-game::after{background:linear-gradient(180deg,rgba(13,23,27,.5) 0%,rgba(42,15,17,0) 24%,rgba(42,15,17,0) 46%,rgba(42,15,17,.92) 66%,#2A0F11 100%)}
 .hm-dots{position:relative;z-index:3;display:flex;justify-content:center;height:24px;margin-top:-28px}
-.hm-dots button{width:22px;height:24px;display:flex;align-items:center;justify-content:center}
+.hm-dots button{width:24px;height:24px;display:flex;align-items:center;justify-content:center}
 .hm-dots button::before{content:"";width:6px;height:6px;border-radius:999px;background:rgba(246,248,247,.36);transition:transform .18s var(--ease),background-color .18s}
 .hm-dots button.on::before{background:#F6F8F7;transform:scale(1.4)}
 .app[data-theme=light] .hm-car{border-radius:0 0 28px 28px}

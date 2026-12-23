@@ -30,7 +30,7 @@
     }
     var th = myThoughts(), f = findsByDir(), F = window.BSA_FACT;
     var h = '<div class="screen pf"><div class="scroll"><header class="ws-head"><h1>Профиль</h1></header>' +
-      '<section class="pf-path" aria-label="Путь по книге"><div class="pf-count"><b>' + read + '</b><span>из ' + LAST + ' глав Евангелия от Иоанна<br>' + (read ? 'прочитано' : 'ещё впереди') + '</span></div><div class="pf-grid">' + tiles + '</div>' +
+      '<section class="pf-path" aria-label="Путь по книге"><div class="pf-count">' + (read ? '<b>' + read + '</b><span>из ' + LAST + ' глав Евангелия от Иоанна<br>прочитано</span>' : '<b>' + LAST + '</b><span>глава Евангелия от Иоанна.<br>Каждая откроется обложкой здесь</span>') + '</div><div class="pf-grid">' + tiles + '</div>' +
       '<button class="pf-go" data-act="continue">' + (read || (ui.bm && ui.bm.v > 1) ? 'Продолжить: глава ' + cur : 'Начать с главы 1') + I('arrow', 18, 'currentColor', 2.4) + '</button></section>';
     h += '<div class="ws-h"><h2>Мои мысли</h2>' + (th.length ? '<span>' + th.length + ' ' + plural(th.length, 'ответ', 'ответа', 'ответов') + ' в путеводителе</span>' : '') + '</div>';
     h += th.length ? '<ul class="pf-th">' + th.slice(0, 4).map(function (a) { return '<li><button data-act="goverse" data-id="' + a.verseId + '"><span>' + esc(a.question) + '</span><b>' + esc(a.label) + '</b><em>' + esc(ref(a.verseId)) + '</em></button></li>'; }).join('') + '</ul>'
