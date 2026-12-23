@@ -41,6 +41,15 @@ function runtime(D) {
     }
     return null;
   }
+  // границы области, в которой лежит место (или самого контура): ближе этого кадр не подходит
+  function area(spec) {
+    const f = find(spec); if (!f) return null;
+    if (f.own) return { b: bbox(f.own), d: path(f.own) };
+    if (f.line) return { b: bbox(f.line) };
+    if (f.at) return { b: [f.at[0] - f.r, f.at[0] + f.r, f.at[1] - f.r, f.at[1] + f.r] };
+    const r = f.reg && D.rings[f.reg], p = f.pt, b = r ? bbox(r) : [p[0] - 45, p[0] + 45, p[1] - 45, p[1] + 45];
+    return { b: [Math.min(b[0], p[0]), Math.max(b[1], p[0]), Math.min(b[2], p[1]), Math.max(b[3], p[1])], d: r ? path(r) : '', pt: p };
+  }
   function svg(spec, o) {
     const f = find(spec); if (!f) return '';
     o = o || {}; const W = o.w || 390, H = o.h || 244, asp = W / H, id = 'land' + ++uid;
@@ -48,11 +57,17 @@ function runtime(D) {
     let vw, vh, x0, z0;
     const b = f.own ? bbox(f.own) : f.line ? bbox(f.line) : f.at ? [f.at[0] - f.r, f.at[0] + f.r, f.at[1] - f.r, f.at[1] + f.r] : null;
     if (b) {
-      vw = Math.max((b[1] - b[0]) / 0.54, (b[3] - b[2]) / 0.74 * asp, 80); vh = vw / asp;
+      vw = Math.max((b[1] - b[0]) / 0.54, (b[3] - b[2]) / 0.74 * asp, 170); vh = vw / asp;
       vw = Math.min(vw, 720); vh = vw / asp;
       x0 = (b[0] + b[1]) / 2 - vw * 0.69; z0 = (b[2] + b[3]) / 2 - vh * 0.5;
       x0 = Math.max(-385, Math.min(345 - vw, x0)); z0 = Math.max(-355, Math.min(375 - vh, z0));   // не заезжать за край карты
-    } else { vw = 92; vh = vw / asp; x0 = f.pt[0] - vw * 0.7; z0 = f.pt[1] - vh * 0.46; }
+    } else {   // точка: видна вся её область; у огромных областей — край не дальше 420 км
+      const a = area(spec).b, p = f.pt, fit = Math.max((a[1] - a[0]) / 0.56, (a[3] - a[2]) / 0.78 * asp, 170);
+      vw = Math.min(420, fit); vh = vw / asp;
+      x0 = (a[0] + a[1]) / 2 - vw * 0.68; z0 = (a[2] + a[3]) / 2 - vh * 0.46;
+      x0 = Math.min(p[0] - vw * 0.42, Math.max(p[0] - vw * 0.9, x0)); z0 = Math.min(p[1] - vh * 0.16, Math.max(p[1] - vh * 0.72, z0));
+      x0 = Math.max(-385, Math.min(345 - vw, x0)); z0 = Math.max(-355, Math.min(375 - vh, z0));
+    }
     const k = W / vw, px = v => +(v / k).toFixed(3);   // px → км этого окна
     const line = (d, col, w, extra) => '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + w + '" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"' + (extra || '') + '/>';
     const part = p => '<svg x="' + p.box[0] + '" y="' + p.box[2] + '" width="' + (p.box[1] - p.box[0]) + '" height="' + (p.box[3] - p.box[2]) + '" viewBox="0 ' + p.y + ' ' + p.w + ' ' + p.h + '" preserveAspectRatio="none"><use href="#' + id + 'i"/></svg>';
@@ -72,7 +87,7 @@ function runtime(D) {
     const full = 'x="' + x0 + '" y="' + z0 + '" width="' + vw + '" height="' + vh + '"';
     return s + '<rect ' + full + ' fill="url(#' + id + 'l)"/><rect ' + full + ' fill="url(#' + id + 'b)"/></svg>';
   }
-  return { svg, has: spec => !!find(spec) };
+  return { svg, area, has: spec => !!find(spec) };
 }
 const W = 720, H = 844, PALS = ['color', 'graphite', 'parchment'], browser = await chromium.launch();
 const shots = await Promise.all(PALS.map(async pal => {

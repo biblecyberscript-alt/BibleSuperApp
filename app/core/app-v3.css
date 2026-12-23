@@ -733,30 +733,31 @@ mark.ask.g{background:rgba(184,224,38,.32);color:inherit;text-decoration:none;pa
 .gn.in{opacity:1;transform:none}
 .gn.out{opacity:0;transform:translateY(160%);transition:transform .32s cubic-bezier(.5,0,.8,.4),opacity .3s;pointer-events:none}
 .gn.drag{transition:none}
-.gn-c{display:flex;align-items:center;gap:12px;width:100%;padding:10px 16px 10px 10px;border-radius:26px;background:var(--gn-bg);box-shadow:inset 0 0 0 1px var(--gn-line),0 14px 30px rgba(0,0,0,.55);text-align:left;color:var(--gn-ink);touch-action:none;user-select:none;-webkit-user-select:none}
+.gn-c{display:flex;align-items:center;gap:16px;width:100%;min-height:94px;padding:12px 18px 12px 12px;border-radius:30px;background:var(--gn-bg);box-shadow:inset 0 0 0 1px var(--gn-line),0 14px 30px rgba(0,0,0,.55);text-align:left;color:var(--gn-ink);touch-action:none;user-select:none;-webkit-user-select:none}
 .gn-ar{position:relative;flex:none;width:70px;height:70px}
-.gn-ar svg{display:block;width:70px;height:70px;transform:rotate(-90deg);fill:none;stroke-width:4.8}
+.gn-ar>svg{display:block;width:70px;height:70px;transform:rotate(-90deg);fill:none;stroke-width:4.8}
 .gn-ar .tr{stroke:var(--gn-track)}
 .gn-ar .fl{stroke:var(--gn-lime);stroke-dasharray:204.8;transition:stroke-dashoffset 1s .9s}
 .gn-ar .nt{stroke:var(--gn-bg);stroke-width:5.6;stroke-dasharray:.8 4.32;stroke-dashoffset:-4.32}
 .gn-ar img{position:absolute;left:7px;top:7px;width:56px;height:56px;border-radius:50%;object-fit:cover;background:var(--gn-head);opacity:0;transform:scale(.4);transition:transform .45s cubic-bezier(.3,1.6,.5,1) .15s,opacity .2s .15s}
-.gn-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.gn-t{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:4px}
 .gn-t>*{opacity:0;transform:translateY(8px);transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1)}
 .gn-t b{font:900 17px/1.1 var(--f)}
 .gn-t em{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;font:500 13px/1.25 var(--f);font-style:normal;color:var(--gn-meta)}
-.gn-ab{display:block;height:6px;margin-top:4px;border-radius:9px;background:var(--gn-track);overflow:hidden}
-.gn-ab i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--gn-lime2),var(--gn-lime));box-shadow:0 0 8px rgba(184,224,38,.8);transition:transform .9s cubic-bezier(.3,.7,.2,1) .9s}
-.gn-t small{font:600 11px/1.2 var(--mono);letter-spacing:.02em;color:var(--gn-dim)}
-.gn-p{flex:none;align-self:flex-start;padding:5px 9px;border-radius:99px;background:rgba(184,224,38,.14);color:var(--gn-lime);font:800 13px/1 var(--f);white-space:nowrap;opacity:0;transform:scale(.3);transition:transform .4s cubic-bezier(.3,1.8,.5,1),opacity .2s}
-.gn.in :is(.gn-ar img,.gn-t>*,.gn-p){opacity:1;transform:none}
-.gn.in .gn-t>:nth-child(1){transition-delay:.3s}.gn.in .gn-t>:nth-child(2){transition-delay:.42s}.gn.in .gn-t>:nth-child(3){transition-delay:.54s}.gn.in .gn-t>:nth-child(4){transition-delay:.62s}
+/* знак направления у находки — на кольце, внизу справа */
+.gn-d svg{display:block}
+.gn-d{position:absolute;right:-3px;bottom:-1px;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--d);color:#15201f;box-shadow:0 0 0 3px var(--gn-bg);opacity:0;transform:scale(.3);transition:transform .4s cubic-bezier(.3,1.8,.5,1) .5s,opacity .2s .5s}
+.gn-t small{margin-top:2px;font:600 11px/1.2 var(--mono);letter-spacing:.02em;color:var(--gn-lime)}
+.gn-p{flex:none;align-self:center;padding:9px 12px;border-radius:99px;background:rgba(184,224,38,.14);color:var(--gn-lime);font:800 13px/1 var(--f);white-space:nowrap;opacity:0;transform:scale(.3);transition:transform .4s cubic-bezier(.3,1.8,.5,1),opacity .2s}
+.gn.in :is(.gn-ar img,.gn-d,.gn-t>*,.gn-p){opacity:1;transform:none}
+.gn.in .gn-t>:nth-child(1){transition-delay:.3s}.gn.in .gn-t>:nth-child(2){transition-delay:.42s}.gn.in .gn-t>:nth-child(3){transition-delay:.54s}
 .gn.in .gn-p{transition-delay:1.25s}
 .app[data-theme=light] .gn{--gn-bg:#FFFFFF;--gn-ink:#19252A;--gn-meta:#3A4448;--gn-dim:#56656C;--gn-line:rgba(32,40,43,.14);--gn-track:rgba(32,40,43,.12);--gn-head:#DDE5E8;--gn-lime:#5E8410;--gn-lime2:#7FAE17}
 .app[data-theme=light] .gn-c{box-shadow:inset 0 0 0 1px var(--gn-line),0 14px 30px rgba(32,40,43,.24)}
 .app[data-theme=light] .gn-p{background:var(--lime);color:#19252A}
 .app:has(.gn:not(.out)) .gpill{bottom:208px}
 .app:has(.gn:not(.out)) :is(.gchip,.bmchip,.mtchip){opacity:0;pointer-events:none}  /* карточка на их месте: не выглядывают из-под неё */
-@media (prefers-reduced-motion:reduce){.gn,.gn.out{transform:none;transition:opacity .3s}.gn :is(.gn-ar img,.gn-t>*,.gn-p){opacity:1;transform:none;transition:none}.gn .gn-ar .fl,.gn .gn-ab i{transition:none}}
+@media (prefers-reduced-motion:reduce){.gn,.gn.out{transform:none;transition:opacity .3s}.gn :is(.gn-ar img,.gn-d,.gn-t>*,.gn-p){opacity:1;transform:none;transition:none}.gn .gn-ar .fl{transition:none}}
 .gchip .gl{height:40px;padding:0 14px;border-radius:999px;background:var(--lime);color:var(--ground);font:700 14px var(--f);white-space:nowrap}
 .gchip.quiet{background:rgba(15,23,26,.86);border-color:rgba(242,246,248,.06)}
 .gchip.quiet .t{font:500 13px/1.35 var(--f);color:var(--meta)}
@@ -917,9 +918,34 @@ mark.ask.g{background:rgba(184,224,38,.32);color:inherit;text-decoration:none;pa
 .gsh.sm .gpkw{height:84px}
 .gcl .glab{padding-right:44px}
 .gdir{display:flex;align-items:center;gap:10px;padding-right:44px}
-.gdir i{flex:none;width:34px;height:34px;border-radius:999px;background:#19252A;display:flex;align-items:center;justify-content:center;font-style:normal}
+.gdir i{flex:none;width:42px;height:42px;border-radius:14px;background:var(--gd);color:#15201f;display:flex;align-items:center;justify-content:center;font-style:normal}
 .gdir span{display:flex;flex-direction:column;font:500 12px/1.3 var(--f);color:var(--g-cloud-meta)}
-.gdir b{font:700 14px/1.25 var(--f);color:var(--g-cloud-ink)}
+/* .gdir b — название направления тем же тоном, но тёмным: читается на светлом */
+.gdir b{font:800 15px/1.25 var(--f);color:color-mix(in srgb,var(--gd) 42%,#14191B)}
+/* Цвет окна: сверху тон направления (у вопроса — лайм), к тексту сходит на нет; рядом тонкий узор направления */
+.gsh .gcl.gsheet{background:linear-gradient(180deg,color-mix(in srgb,var(--gd) 58%,#EEF2F4) 0,color-mix(in srgb,var(--gd) 24%,#EEF2F4) 92px,#EEF2F4 190px)}
+.gsh .gcl.gsheet>:not(.fpat):not(.gcx):not(.sr){position:relative;z-index:1}
+.gcl .gpat{--c:color-mix(in srgb,var(--gd) 60%,#14191B)!important;right:0;top:0;width:62%;height:112px;opacity:.3;-webkit-mask-image:linear-gradient(215deg,#000 10%,transparent 72%);mask-image:linear-gradient(215deg,#000 10%,transparent 72%)}
+.gcl .gcx{z-index:2}
+.v mark.ask.g{--hl:color-mix(in srgb,var(--gd,#B8E026) 32%,transparent)!important}
+.v .gm.g.on svg circle:first-child{fill:var(--gd,var(--lime));stroke:var(--gd,var(--lime))}
+.v .gm.g.on::before,.v .gm.g.dim::before{background:color-mix(in srgb,var(--gd,#B8E026) 18%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--gd,#B8E026) 50%,transparent),0 0 18px color-mix(in srgb,var(--gd,#B8E026) 45%,transparent)}
+/* Маскот: выскакивает из-за края и один раз качает головой */
+.gsh .gpkw{animation:none;transform-origin:50% 100%;opacity:0;transform:translateY(70%)}
+.gsh .gpkw.in{animation:gpop .62s .12s cubic-bezier(.2,.9,.3,1) both}
+@keyframes gpop{0%{opacity:0;transform:translateY(70%) rotate(0)}18%{opacity:1}55%{opacity:1;transform:translateY(-6%) rotate(-3.5deg)}78%{transform:translateY(1.5%) rotate(1.8deg)}100%{opacity:1;transform:none}}
+.gmc>.gpk.top,.gfn-m .gpk,.fmasc .gpk,.gsc>.gpk.big{transform-origin:50% 100%;animation:gpop .7s .16s cubic-bezier(.2,.9,.3,1) both}
+/* находки главы: маскот справа стоит на линии знаков */
+.gfn-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:-2px}
+.gfn-top>div{display:flex;flex-direction:column;gap:14px;min-width:0}
+.gfn-m{flex:none;height:112px;margin:-6px 4px -14px 0;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}
+.gfn-m .gpk{height:100%;width:auto}
+/* страница формата: маскот приветствует на обложке */
+.fmasc{position:absolute;inset:0;overflow:hidden}
+.fmasc .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fmasc::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 58%,rgba(197,244,91,.34),transparent 56%)}
+.fmasc .gpk{position:absolute;z-index:1;left:50%;bottom:58px;height:200px;width:auto;margin-left:-91px;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent);filter:drop-shadow(0 14px 24px rgba(0,0,0,.45))}
+@media (prefers-reduced-motion:reduce){.gsh .gpkw,.gsh .gpkw.in,.gmc>.gpk.top,.gfn-m .gpk,.fmasc .gpk,.gsc>.gpk.big{animation:none;opacity:1;transform:none}}
 .gcert{margin:0;padding:10px 12px;border-radius:14px;background:var(--g-chip);font:400 13px/1.45 var(--f);color:var(--g-cloud-sub)}
 .gcert b{color:var(--g-cloud-ink)}
 .gcl .gsaved{margin:0;display:flex;align-items:center;gap:6px;font:600 13px var(--f);color:var(--g-cloud-meta)}
@@ -938,26 +964,31 @@ mark.ask.g{background:rgba(184,224,38,.32);color:inherit;text-decoration:none;pa
 .gfn-d{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;min-height:44px;padding:2px 0;color:var(--ink);border-radius:14px}
 .gfn-d i{width:40px;height:40px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-style:normal;color:var(--d);background:color-mix(in srgb,var(--d) 14%,transparent)}
 .gfn-d.has i{box-shadow:inset 0 0 0 1.5px var(--d)}
-.app[data-theme=light] .gfn-d i,.app[data-theme=light] .gfn-t i{color:color-mix(in srgb,var(--d) 56%,#20282B)}
+.app[data-theme=light] .gfn-d i,.app[data-theme=light] .gfn-t em{color:color-mix(in srgb,var(--d) 56%,#20282B)}
 .gfn-d b{font:800 15px/1.1 var(--f);font-variant-numeric:tabular-nums}
 .gfn-d b small{font:500 12px var(--f);color:var(--muted)}
 .gfn-d span{font:500 12px/1.2 var(--f);color:var(--meta);white-space:nowrap}
 .gfn-d.none{opacity:.45}
 .gfn-car{display:flex;align-items:stretch;gap:10px;overflow-x:auto;margin:0 -20px;padding:2px 20px 4px;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none;overscroll-behavior-x:contain}
 .gfn-car::-webkit-scrollbar{display:none}
-.gfn-t{flex:none;width:clamp(148px,44%,200px);min-height:176px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px;border-radius:20px;background:var(--surface);border:1.5px solid transparent;text-align:left;color:var(--ink);transition:border-color .25s,transform .25s var(--ease)}
+.gfn-t{flex:none;width:clamp(148px,44%,200px);min-height:176px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px;border-radius:20px;position:relative;overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,var(--d) 40%,var(--surface)) 0,color-mix(in srgb,var(--d) 15%,var(--surface)) 100%);border:1.5px solid color-mix(in srgb,var(--d) 34%,transparent);text-align:left;color:var(--ink);transition:border-color .25s,transform .25s var(--ease)}
+.gfn-t>:not(.fpat){position:relative;z-index:1}
+.gfn-t .gpt{right:0;top:0;width:100%;height:92px;opacity:.26;-webkit-mask-image:linear-gradient(215deg,#000 10%,transparent 74%);mask-image:linear-gradient(215deg,#000 10%,transparent 74%)}
 .gfn-t:active{transform:scale(.97)}
-.gfn-t i{width:48px;height:48px;margin-bottom:6px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-style:normal;color:var(--d);background:color-mix(in srgb,var(--d) 16%,transparent)}
-.gfn-t em{font:500 12px/1.25 var(--f);font-style:normal;color:var(--meta)}
+.gfn-t i{width:48px;height:48px;margin-bottom:6px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-style:normal;color:#15201f;background:var(--d)}
+.gfn-t em{font:700 12px/1.25 var(--f);font-style:normal;color:color-mix(in srgb,var(--d) 62%,var(--ink))}
 .gfn-t b{font:700 max(16px,calc(var(--fs)*1.1))/1.28 var(--f);overflow-wrap:break-word;hyphens:auto}
-.gfn-t span{margin-top:auto;padding-top:4px;font:500 12px var(--f);color:var(--muted)}
-.gfn-t:not(.open){background:transparent;border:1.5px dashed var(--line-2)}
-.gfn-t:not(.open) i{opacity:.6}
+.gfn-t span{margin-top:auto;padding-top:4px;font:500 12px var(--f);color:var(--meta)}
+/* ещё не открыта: тот же цвет, но тише, и пунктир */
+.gfn-t:not(.open){background:color-mix(in srgb,var(--d) 11%,transparent);border:1.5px dashed color-mix(in srgb,var(--d) 52%,transparent)}
+.gfn-t:not(.open) i{color:var(--d);background:color-mix(in srgb,var(--d) 22%,transparent)}
+.app[data-theme=light] .gfn-t:not(.open) i{color:color-mix(in srgb,var(--d) 56%,#20282B)}
+.gfn-t:not(.open) .gpt{opacity:.14}
 .gfn-t:not(.open) b{color:var(--meta);font-weight:600}
 .gfn-t[aria-expanded=true]{border-color:var(--d);border-style:solid}
 .gfn-acc{overflow:hidden;margin-top:-4px}
 .gfn-acc:empty{margin-top:-14px}
-.gfn-p{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:16px;border-radius:20px;background:var(--surface);border-top:2px solid var(--d)}
+.gfn-p{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:16px;border-radius:20px;background:linear-gradient(180deg,color-mix(in srgb,var(--d) 24%,var(--surface)) 0,var(--surface) 130px);border-top:2px solid var(--d)}
 .gfn-p h4{margin:0;font:800 max(18px,calc(var(--fs)*1.25))/1.25 var(--f);color:var(--ink)}
 .gfn-p p{margin:0;font:400 max(15px,var(--fs))/1.55 var(--f);color:var(--text)}
 .gfn-p p.gfn-cert{font-size:max(13px,calc(var(--fs)*.9));color:var(--meta)}
@@ -975,6 +1006,7 @@ mark.ask.g{background:rgba(184,224,38,.32);color:inherit;text-decoration:none;pa
 .gchip.under{opacity:0;transform:translateY(12px);pointer-events:none}
 .app[data-theme=light] .gsh .gcl.gsheet{box-shadow:0 -8px 30px rgba(32,40,43,.2)}
 .app[data-theme=light] .gto{color:var(--lime-ink)}
+.app[data-theme=light] .fcov:has(.fmasc) .grad{background:linear-gradient(180deg,rgba(25,37,42,.4) 0%,rgba(25,37,42,0) 25%,rgba(245,247,248,0) 58%,var(--ground) 84%)}
 /* ---------- Карточка места ---------- */
 .plpath{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-bottom:-4px}
 .plpath button,.plpath span{height:28px;padding:0 10px;border-radius:999px;background:rgba(15,23,26,.32);color:#F2F6F8;font:600 12px var(--f);display:inline-flex;align-items:center}

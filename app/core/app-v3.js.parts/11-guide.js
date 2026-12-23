@@ -10,6 +10,20 @@
   var MPOSE = { calm: 'w6-lean', think: 'w2-think', fact: 'w3-point', joy: 'w5-joy', hello: 'w1-hello', read: 'w4-book' };
   function MASCOT(s) { return '<span class="mascot mhead" style="width:' + s + 'px;height:' + s + 'px"><img src="' + GMA + 'icon-head.webp" alt="" decoding="async"></span>'; }
   function MPEEK(face, cls) { return '<img class="gpk' + (cls ? ' ' + cls : '') + '" src="' + GMA + (MPOSE[face] || MPOSE.calm) + '.webp" alt="" aria-hidden="true" decoding="async">'; }
+  // Позы готовятся заранее, в простое: иначе при первом открытии окна картинка ещё грузится и маскот опаздывает к выезду
+  var gPoses = null;
+  function gWarm() {
+    if (gPoses || !G()) return; gPoses = [];
+    (window.requestIdleCallback || setTimeout)(function () { ['w3-point', 'w2-think', 'w5-joy', 'w4-book', 'w1-hello', 'w6-lean'].forEach(function (n) { var im = new Image(); im.src = GMA + n + '.webp'; if (im.decode) im.decode().catch(function () {}); gPoses.push(im); }); });
+  }
+  // Маскот выходит из-за края, когда его картинка готова
+  function gPeekIn(box) {
+    var im = box.querySelector('img'), done = false; if (!im) return;
+    function go() { if (!done) { done = true; box.classList.add('in'); } }
+    if (im.decode) im.decode().then(go, go); else if (im.complete) go(); else im.onload = go;
+    setTimeout(go, 1800);
+  }
+  setTimeout(gWarm, 1500);
   function MFIG(name) { return '<img class="gfig" src="' + GMA + name + '.webp" alt="" aria-hidden="true" decoding="async">'; }
   // Значки образов: плоское «оригами» — тёмная фигура и тень на половине
   var GIMG = {
@@ -98,24 +112,28 @@
     var d = document.createElement('div'); d.className = 'gcl gsheet'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', kind === 'q' ? 'Вопрос' : 'Факт');
     d.innerHTML = kind === 'q' ? gQuestionHtml(m, vid) : gFactHtml(m, vid);
     var host = app.querySelector('.screen') || app, w = document.createElement('div'); w.className = 'gsh';
+    // цвет окна: у факта — цвет его направления, у вопроса — лайм маскота
+    var st0 = kind === 'f' && gStop(chOf(vid), id), dir = st0 && factDir(st0);
+    w.dataset.kind = kind; w.style.setProperty('--gd', dir ? FDIR[dir].color : '#B8E026'); row.style.setProperty('--gd', dir ? FDIR[dir].color : '#B8E026');
     var pk = document.createElement('div'); pk.className = 'gpkw'; pk.innerHTML = MPEEK(kind === 'q' ? (m.answered ? 'joy' : 'think') : 'fact');
     w.appendChild(pk); w.appendChild(d); host.appendChild(w);
     if (fresh) gNoteFact(id, vid);  // окно уже на экране: карточка дождётся, пока его закроют
-    if (prevW) { w.style.animation = pk.style.animation = 'none'; if (d.animate && !reduced() && d.firstElementChild) d.firstElementChild.animate([{ opacity: 0, transform: 'translateX(14px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: EASE_IN }); }
+    gPeekIn(pk);
+    if (prevW) { w.style.animation = 'none'; if (d.animate && !reduced() && d.firstElementChild) d.firstElementChild.animate([{ opacity: 0, transform: 'translateX(14px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: EASE_IN }); }
     if (!keepScroll) gFit(w, row);
     gSwipe(d);
   }
   function gQuestionHtml(m, vid) {
     var a = m.answered, h = '<p class="gq">' + esc(m.text) + '</p>';
     var ao = a && a.option;
-    h = '<span class="glab">Вопрос к стиху ' + gref(vid) + '</span>' + h;
+    h = '<span class="gdir"><i>' + GQ + '</i><span><b>Вопрос</b>' + esc(ref(vid)) + '</span></span>' + h;
     h += '<div class="gopts">' + m.options.map(function (o) { return '<button class="gopt' + (ao === o.id ? ' on' : '') + '" data-act="g" data-g="ans" data-id="' + esc(m.id) + '" data-o="' + o.id + '" aria-pressed="' + (ao === o.id) + '">' + esc(o.label) + '</button>'; }).join('') + (m.own ? '<button class="gopt own' + (ao === 'own' ? ' on' : '') + '" data-act="g" data-g="own"' + (ao === 'own' ? ' hidden' : '') + '>Своими словами</button><div class="gown"' + (ao === 'own' ? '' : ' hidden') + '><textarea rows="3" maxlength="500" placeholder="Твой ответ виден только тебе" aria-label="Ответ своими словами">' + esc(ao === 'own' ? a.text || '' : '') + '</textarea><button class="btn sm" data-act="g" data-g="ans" data-id="' + esc(m.id) + '" data-o="own">Сохранить</button></div>' : '') + '</div>';
     if (a) h += '<p class="gsaved" role="status">' + I('check', 14, 'currentColor', 3) + 'Записано в дневник</p>' + (m.reply ? '<div class="gnote"><b>Пометка на полях</b><p class="grep">' + gText(m.reply) + '</p></div>' : '');
     return h + '<button class="gcx" data-act="g" data-g="close" aria-label="Закрыть">×</button><button class="sr" data-act="g" data-g="close">Закрыть</button>';
   }
   function gFactHtml(m, vid) {
     var s = gStop(chOf(vid), m.id), dir = s && factDir(s), at = esc(ref((s && s.origin) || vid));
-    var h = (dir ? '<span class="gdir"><i style="color:' + FDIR[dir].color + '">' + factIcon(dir, 18, 'currentColor') + '</i><span><b>' + FDIR[dir].name + '</b>' + at + '</span></span>' : '<span class="glab">Факт · ' + at + '</span>') +
+    var h = (dir ? factPattern(dir, 'gpat') + '<span class="gdir"><i>' + factIcon(dir, 20, 'currentColor') + '</i><span><b>' + FDIR[dir].name + '</b>' + at + '</span></span>' : '<span class="glab">Факт · ' + at + '</span>') +
       '<b class="gft">' + esc(m.title) + '</b>' + (m.body || []).map(function (p) { return '<p class="gfb">' + lr(esc(p)) + '</p>'; }).join('') + (s && GCERT[s.certainty] ? '<p class="gcert">' + GCERT[s.certainty] + '</p>' : '');
     if ((m.sources || []).length) h += '<details class="gsrc" ontoggle="if(this.open)this.scrollIntoView(false)"><summary>Источники · ' + m.sources.length + '</summary>' + m.sources.map(function (s) { return '<div><b>' + esc(s.ref) + '</b>' + (s.title ? ' · ' + esc(s.title) : '') + (s.text ? s.text.map(function (x) { return '<p><sup>' + esc(x[0]) + '</sup>' + esc(x[1]) + '</p>'; }).join('') : '') + '</div>'; }).join('') + '</details>';
     if (m.event) h += '<button class="gev" data-act="g" data-g="chron"><i></i>К событию «' + esc(m.event.title) + '» в хронике</button>';
@@ -171,7 +189,7 @@
 
   /* ---------- Уведомление путеводителя: одна карточка на все события (образец — лендинг v2, «.hq-ach») ----------
      gNote({ key, title, name, done, total, label, go, badge }): ставит в очередь. Показывается по одной, не чаще раза в 4 с,
-     ждёт, пока закроются окна. done из total — настоящая доля: кольцо и полоска дорастают от прежнего значения к новому. */
+     ждёт, пока закроются окна. done из total — настоящая доля: кольцо дорастает от прежнего значения к новому. */
   var gnQ = [], gnCur = null, gnAt = 0, gnT = 0, GN_C = 204.8;  // GN_C — длина окружности кольца (r = 32.6)
   function gNote(o) {
     // несколько событий одного рода, пока карточка ждёт, — одна карточка с «+N»
@@ -195,15 +213,14 @@
     var ring = function (cls, extra) { return '<circle class="' + cls + '" cx="35" cy="35" r="32.6"' + (extra || '') + '/>'; };
     var el = document.createElement('div'); el.className = 'gn'; el.setAttribute('role', 'status'); app.appendChild(el);
     el.innerHTML = '<button class="gn-c" aria-label="' + esc([o.title, o.name.replace(/[.?!…]+$/, ''), o.label, o.act || 'Открыть'].join('. ')) + '">' +
-      '<span class="gn-ar" aria-hidden="true"><svg viewBox="0 0 70 70">' + ring('tr') + ring('fl', ' style="stroke-dashoffset:' + (GN_C * (1 - from)).toFixed(1) + '"') + ring('nt') + '</svg><img src="' + GMA + 'icon-head.webp" alt="" decoding="async"></span>' +
-      '<span class="gn-t"><b>' + esc(o.title) + '</b><em>' + esc(o.name) + '</em><span class="gn-ab"><i style="transform:translateX(' + ((from - 1) * 100).toFixed(2) + '%)"></i></span><small>' + esc(o.label) + '</small></span>' +
+      '<span class="gn-ar" aria-hidden="true"><svg viewBox="0 0 70 70">' + ring('tr') + ring('fl', ' style="stroke-dashoffset:' + (GN_C * (1 - from)).toFixed(1) + '"') + ring('nt') + '</svg><img src="' + GMA + 'icon-head.webp" alt="" decoding="async">' + (o.dir ? '<i class="gn-d" style="--d:' + FDIR[o.dir].color + '">' + factIcon(o.dir, 15, 'currentColor') + '</i>' : '') + '</span>' +
+      '<span class="gn-t"><b>' + esc(o.title) + '</b><em>' + esc(o.name) + '</em><small>' + esc(o.label) + '</small></span>' +
       '<span class="gn-p">' + esc(o.badge || '+' + n) + '</span></button>';
     var c = gnCur = { el: el, t: 0 }, b = el.firstChild, y0 = null, moved = false;
     gnAt = Date.now();
     void el.offsetWidth;  // начальное положение записано — дальше всё едет переходами
     el.classList.add('in');
     el.querySelector('.fl').style.strokeDashoffset = (GN_C * (1 - to)).toFixed(1);
-    el.querySelector('.gn-ab i').style.transform = 'translateX(' + ((to - 1) * 100).toFixed(2) + '%)';
     function wait(ms) { clearTimeout(c.t); c.t = setTimeout(function () { if (gnCur === c) gnClose(); }, ms); }
     wait(4800);
     // смахнуть вниз — закрыть; нажать — открыть то, о чём карточка
@@ -234,7 +251,7 @@
   function gNoteFact(id, vid) {
     gBookCache = {};
     var n = chOf(vid), b = gBook(n), s = b && gStop(n, id); if (!s) return;
-    gNote({ key: 'fact:' + n, title: 'Факт открыт', name: s.title + ' · Ин ' + n, done: b.found, total: b.total,
+    gNote({ key: 'fact:' + n, dir: factDir(s), title: 'Факт открыт', name: s.title, done: b.found, total: b.total,
       label: b.found + ' из ' + b.total + ' ' + gOf(b.total, 'находки', 'находок') + ' главы', go: function () { gNoteGo('f', id, vid); } });
   }
   function gNoteQuestion(id, vid) {
@@ -342,10 +359,10 @@
     }).join('');
     var tiles = b.stops.map(function (s) {
       var d = factDir(s) || 'word', at = gref(s.verseId);
-      return '<button class="gfn-t' + (s.open ? ' open' : '') + '" style="--d:' + FDIR[d].color + '" data-act="g" data-g="fnd" data-id="' + esc(s.id) + '" data-ch="' + n + '" data-dir="' + d + '" aria-expanded="' + (on === s.id) + '" aria-controls="gfn-acc"><i>' + factIcon(d, 28, 'currentColor') + '</i><em>' + FDIR[d].name + '</em><b>' + (s.open ? esc(s.title) : 'Ждёт у стиха ' + at) + '</b><span>' + (s.open ? 'Стих ' + at : 'Ещё не открыта') + '</span></button>';
+      return '<button class="gfn-t' + (s.open ? ' open' : '') + '" style="--d:' + FDIR[d].color + '" data-act="g" data-g="fnd" data-id="' + esc(s.id) + '" data-ch="' + n + '" data-dir="' + d + '" aria-expanded="' + (on === s.id) + '" aria-controls="gfn-acc">' + factPattern(d, 'gpt') + '<i>' + factIcon(d, 28, 'currentColor') + '</i><em>' + FDIR[d].name + '</em><b>' + (s.open ? esc(s.title) : 'Ждёт у стиха ' + at) + '</b><span>' + (s.open ? 'Стих ' + at : 'Ещё не открыта') + '</span></button>';
     }).join('');
     var sum = b.found ? '<b>' + b.found + '</b><span>из ' + b.total + ' найдено</span>' : '<b>' + b.total + '</b><span>' + plural(b.total, 'находка ждёт', 'находки ждут', 'находок ждут') + ' в тексте</span>';
-    return '<div class="gfn" data-ch="' + n + '"><h3>Находки главы</h3><p class="gfn-sum">' + sum + '</p><div class="gfn-six">' + six + '</div><div class="gfn-car" role="group" aria-label="Находки: листается вбок">' + tiles + '</div><div class="gfn-acc" id="gfn-acc">' + (on ? gFnPanel(n, on) : '') + '</div></div>';
+    return '<div class="gfn" data-ch="' + n + '"><div class="gfn-top"><div><h3>Находки главы</h3><p class="gfn-sum">' + sum + '</p></div><span class="gfn-m">' + MPEEK(b.found ? 'joy' : 'read') + '</span></div><div class="gfn-six">' + six + '</div><div class="gfn-car" role="group" aria-label="Находки: листается вбок">' + tiles + '</div><div class="gfn-acc" id="gfn-acc">' + (on ? gFnPanel(n, on) : '') + '</div></div>';
   }
   // Блок строится, когда читатель подходит к концу главы: переход между главами не тратит на это время
   function gFindSlot(n) { return '<div class="gfn" data-ch="' + n + '" data-lazy></div>'; }
@@ -420,7 +437,7 @@
     else if (p.mascot && p.mascot.text && !ui.gWelcome) { ui.gWelcome = 1; gThought({ text: p.mascot.text, refs: p.mascot.refs }, 'О плане'); }
   }
   function gThought(t, label) {
-    var d = gMoment('<div class="gmc glass"><span class="glab">' + esc(label || 'О главе целиком') + '</span><p class="gth big">' + gTextPlain(t) + '</p><div class="two"><button class="btn" data-act="g" data-g="mclose">Понятно</button></div></div>');
+    var d = gMoment('<div class="gmc glass pk">' + MPEEK('fact', 'top') + '<span class="glab">' + esc(label || 'О главе целиком') + '</span><p class="gth big">' + gTextPlain(t) + '</p><div class="two"><button class="btn" data-act="g" data-g="mclose">Понятно</button></div></div>');
     d.classList.add('soft');
   }
 
@@ -491,7 +508,7 @@
         var was = (gMarkBy(id, gOpenNow.vid) || {}).answered;
         gcmd('answer', { questionId: id, option: t.dataset.o, text: txt || undefined }); gMarkCache = {};
         if (!was) gNoteQuestion(id, gOpenNow.vid);
-        var cl = app.querySelector('.gcl:not(.gone)'), m = gMarkBy(id, gOpenNow.vid); if (cl && m) { cl.innerHTML = gQuestionHtml(m, gOpenNow.vid); var pw = app.querySelector('.gsh:not(.out) .gpkw'); if (pw) pw.innerHTML = MPEEK('joy'); var rw = app.querySelector('.v[data-vid="' + gOpenNow.vid + '"]'); gFit(cl.parentNode, rw); }
+        var cl = app.querySelector('.gcl:not(.gone)'), m = gMarkBy(id, gOpenNow.vid); if (cl && m) { cl.innerHTML = gQuestionHtml(m, gOpenNow.vid); var pw = app.querySelector('.gsh:not(.out) .gpkw'); if (pw) { pw.classList.remove('in'); pw.innerHTML = MPEEK('joy'); void pw.offsetWidth; gPeekIn(pw); } var rw = app.querySelector('.v[data-vid="' + gOpenNow.vid + '"]'); gFit(cl.parentNode, rw); }
         gRefresh(chOf(gOpenNow.vid));
         break;
       case 'ref': if (gOpenNow) { gPillOn(); gCloseCloud(true); scrollToVerse(t.dataset.v, true); } break;

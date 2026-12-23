@@ -108,23 +108,52 @@
     return s.replace(/viewBox="[^"]*"/, 'viewBox="' + v.join(' ') + '"').replace(/<rect x="[^"]*" y="[^"]*" width="[^"]*" height="[^"]*"/g, '<rect x="' + v[0] + '" y="' + v[1] + '" width="' + v[2] + '" height="' + v[3] + '"');
   }
   function landDot(p, k, r, fill) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (r * k).toFixed(2) + '" fill="' + fill + '" stroke="#0e191d" stroke-width="' + (2.5 * k).toFixed(2) + '"/>'; }
+  // подписи соседних областей и трёх известных городов: по ним видно, где это
+  var LANDMARKS = [['region:galilee', 'Галилея'], ['region:samaria', 'Самария'], ['region:judea', 'Иудея'], ['region:perea', 'Перея'], ['region:decapolis', 'Десятиградие'], ['region:idumea', 'Идумея'], ['region:phoenicia', 'Финикия'], ['region:gaulanitis', 'Гавланитида'], ['region:syria', 'Сирия'], ['place:jerusalem', 'Иерусалим'], ['place:capernaum', 'Капернаум'], ['place:caesarea-maritima', 'Кесария']];
+  function landText(x, y, k, t, size, extra) { return '<text x="' + x.toFixed(2) + '" y="' + y.toFixed(2) + '" font-family="Roboto,sans-serif" font-size="' + (size * k).toFixed(2) + '" fill="#F6F8F7" stroke="#0b1518" stroke-opacity=".75" stroke-width="' + (3 * k).toFixed(2) + '" stroke-linejoin="round" style="paint-order:stroke"' + (extra || '') + '>' + esc(t) + '</text>'; }
+  // names — подписи точек пути [[точка, имя]…]; skip — само место
+  function landLabels(s, w, skip, pts, names) {
+    var v = /viewBox="([^"]*)"/.exec(s)[1].split(' ').map(Number), k = v[2] / w, busy = [], out = '';
+    var box = function (x, y, t, size) { return [x, y - size * k, x + t.length * size * 0.66 * k, y + 3 * k]; };
+    var free = function (b) { return b[0] > v[0] + v[2] * 0.4 && b[2] < v[0] + v[2] * 0.985 && b[1] > v[1] + v[3] * 0.26 && b[3] < v[1] + v[3] * 0.76 && !busy.some(function (q) { return b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]; }); };
+    pts.forEach(function (p) { busy.push([p[0] - 15 * k, p[1] - 15 * k, p[0] + 15 * k, p[1] + 15 * k]); });
+    (names || []).forEach(function (n) {
+      var p = n[0], b, ok = [[11, 4], [-11 - n[1].length * 7.3, 4], [-n[1].length * 3.6, 24], [-n[1].length * 3.6, -14]].some(function (d) { b = box(p[0] + d[0] * k, p[1] + d[1] * k, n[1], 11.5); var own = busy.splice(0, pts.length), r = free(b); busy = own.concat(busy); return r; });
+      if (ok) { busy.push(b); out += landText(b[0], b[3] - 3 * k, k, n[1], 11.5, ' font-weight="700"'); }
+    });
+    LANDMARKS.forEach(function (m) {
+      if (m[0] === skip || (names || []).some(function (n) { return n[1] === m[1]; })) return;
+      var a = LAND.area(m[0]), city = !!(a && a.pt), t = city ? m[1] : m[1].toUpperCase(), b; if (!a) return;
+      if (city) { b = box(a.pt[0] + 7 * k, a.pt[1] + 4 * k, t, 10.5); if (!free([a.pt[0] - 4 * k, b[1], b[2], b[3]])) return; out += '<circle cx="' + a.pt[0] + '" cy="' + a.pt[1] + '" r="' + (2.8 * k).toFixed(2) + '" fill="#F6F8F7" stroke="#0b1518" stroke-width="' + (1.4 * k).toFixed(2) + '"/>' + landText(b[0], b[3] - 3 * k, k, t, 10.5, ' font-weight="500"'); }
+      else { var W = t.length * 9.5 * 0.78 * k; b = [(a.b[0] + a.b[1]) / 2 - W / 2, (a.b[2] + a.b[3]) / 2 - 9 * k, (a.b[0] + a.b[1]) / 2 + W / 2, (a.b[2] + a.b[3]) / 2 + 3 * k]; if (!free(b)) return; out += landText(b[0], b[3] - 3 * k, k, t, 9.5, ' font-weight="700" letter-spacing="' + (1.1 * k).toFixed(2) + '" opacity=".82"'); }
+      busy.push(b);
+    });
+    return out;
+  }
+  function landAdd(s, x) { var at = s.lastIndexOf('</svg>'); return s.slice(0, at) + x + s.slice(at); }
   // шапка: адрес превью карты (?place=… или ?route=a,b,c) → SVG-ландшафт; '' — нарисовать нечем
   function landHead(live, hh) {
     var m = /[?&](place|route)=([^&]*)/.exec(live || ''); if (!LAND || !m) return '';
     var list = m[2].split(',').map(decodeURIComponent).filter(function (x) { return LAND.has(x); }); if (!list.length) return '';
     var o = { w: Math.min(app.clientWidth || 390, 640), h: hh, light: ui.theme === 'light' };
-    if (m[1] === 'place' || list.length < 2) return landShared(LAND.svg(list[0], o));
+    if (m[1] === 'place' || list.length < 2) { var one = landShared(LAND.svg(list[0], o)), oa = LAND.area(list[0]); return landAdd(one, landLabels(one, o.w, list[0], oa && oa.pt ? [oa.pt] : [])); }
     // маршрут: та же земля, путь пунктиром от начала (светлая точка) к цели (лаймовая)
     var pts = list.map(function (s) { var g = landGeo(s); return g && [+((g.b[0] + g.b[1]) / 2).toFixed(1), +((g.b[2] + g.b[3]) / 2).toFixed(1)]; }).filter(Boolean);
     if (pts.length < 2) return landShared(LAND.svg(list[0], o));
-    var xs = pts.map(function (p) { return p[0]; }), ys = pts.map(function (p) { return p[1]; }), x1 = Math.min.apply(null, xs), x2 = Math.max.apply(null, xs), y1 = Math.min.apply(null, ys), y2 = Math.max.apply(null, ys), asp = o.w / o.h;
-    var vw = Math.min(720, Math.max((x2 - x1) / 0.36, (y2 - y1) / 0.62 * asp, 56)), vh = vw / asp;
-    var x0 = Math.max(-385, Math.min(345 - vw, (x1 + x2) / 2 - vw * 0.71)), z0 = Math.max(-355, Math.min(375 - vh, (y1 + y2) / 2 - vh * 0.5)), k = vw / o.w;
+    // кадр держит целиком области, по которым идёт путь
+    var ar = list.map(function (q) { return LAND.area(q); }).filter(function (a) { return a && a.b[1] - a.b[0] < 260 && a.b[3] - a.b[2] < 260; });
+    var xs = pts.map(function (p) { return p[0]; }), ys = pts.map(function (p) { return p[1]; }); ar.forEach(function (a) { xs.push(a.b[0], a.b[1]); ys.push(a.b[2], a.b[3]); });
+    var x1 = Math.min.apply(null, xs), x2 = Math.max.apply(null, xs), y1 = Math.min.apply(null, ys), y2 = Math.max.apply(null, ys), asp = o.w / o.h;
+    var vw = Math.min(720, Math.max((x2 - x1) / 0.52, (y2 - y1) / 0.78 * asp, 170)), vh = vw / asp;
+    var x0 = Math.max(-385, Math.min(345 - vw, (x1 + x2) / 2 - vw * 0.7)), z0 = Math.max(-355, Math.min(375 - vh, (y1 + y2) / 2 - vh * 0.47)), k = vw / o.w;
     var d = 'M' + pts[0].join(' '); for (var i = 1; i < pts.length; i++) { var a = pts[i - 1], b = pts[i]; d += 'Q' + ((a[0] + b[0]) / 2 + (b[1] - a[1]) * 0.14).toFixed(1) + ' ' + ((a[1] + b[1]) / 2 - (b[0] - a[0]) * 0.14).toFixed(1) + ' ' + b.join(' '); }
     var way = function (col, w, dash) { return '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>'; };
-    var s = landFrame(landShared(LAND.svg('area:mediterranean', o)), x0, z0, vw, vh), over = way('rgba(9,18,22,.7)', 6) + way('#C5F45B', 2.6, '7 6') +
+    var s = landFrame(landShared(LAND.svg('area:mediterranean', o)), x0, z0, vw, vh), seen = {}, over = ar.map(function (a) { if (!a.d || seen[a.d]) return ''; seen[a.d] = 1; return '<path d="' + a.d + '" fill="rgba(197,244,91,.1)" fill-rule="evenodd" stroke="rgba(255,250,230,.72)" stroke-width="1.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>'; }).join('') + way('rgba(9,18,22,.7)', 6) + way('#C5F45B', 2.6, '7 6') +
       pts.map(function (p, i) { return i === 0 ? landDot(p, k, 6, '#F6F4E6') : i === pts.length - 1 ? '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (13 * k).toFixed(2) + '" fill="rgba(197,244,91,.22)"/>' + landDot(p, k, 7, '#C5F45B') : landDot(p, k, 3.5, '#F6F4E6'); }).join('');
-    var at = s.lastIndexOf('</svg>'); return s.slice(0, at) + over + s.slice(at);
+    var nm = /[?&]names=([^&]*)/.exec(live), nl = nm ? decodeURIComponent(nm[1]).split('|') : [];
+    if (nl.length !== pts.length) nl = list.map(function (q) { var e = mapEnt(q); return e ? ent(e).name : ''; });
+    var ends = [pts.length - 1, 0].filter(function (i) { return nl[i]; }).map(function (i) { return [pts[i], nl[i]]; });
+    return landAdd(s, over + landLabels(s, o.w, '', pts, ends));
   }
   // кружок места в списках: тот же кусок земли, место по центру
   function landThumb(spec) {
@@ -133,9 +162,10 @@
     var raw = LAND.svg(spec, { w: 56, h: 56, light: light }), g = landGeo(spec, raw), s = landShared(raw)
       .replace(/<defs>[\s\S]*?<\/defs>/, '').replace(/<rect [^>]*fill="url\(#[^"]+\)"\/>/g, '').replace(/<path d="[^"]*" fill="none" stroke="rgba\(246,244,230,\.22\)"[^>]*\/>/g, '').replace(/<circle [^>]*\/>/g, '');
     if (g) {
-      var b = g.b, c = [(b[0] + b[1]) / 2, (b[2] + b[3]) / 2], v = g.pt ? 54 : Math.min(560, Math.max(36, Math.max(b[1] - b[0], b[3] - b[2]) * 1.3));
+      var b = g.b, c = [(b[0] + b[1]) / 2, (b[2] + b[3]) / 2], a = LAND.area(spec), ab = a ? a.b : b, v = g.pt ? Math.min(240, Math.max(110, (ab[1] - ab[0]) * 1.1, (ab[3] - ab[2]) * 1.1)) : Math.min(560, Math.max(90, Math.max(b[1] - b[0], b[3] - b[2]) * 1.3));
+      if (g.pt && v < 240) c = [Math.min(c[0] + v * 0.3, Math.max(c[0] - v * 0.3, (ab[0] + ab[1]) / 2)), Math.min(c[1] + v * 0.3, Math.max(c[1] - v * 0.3, (ab[2] + ab[3]) / 2))];
       s = landFrame(s, c[0] - v / 2, c[1] - v / 2, v, v);
-      if (g.pt) { var at = s.lastIndexOf('</svg>'); s = s.slice(0, at) + landDot(c, v / 56, 5.5, '#C5F45B') + s.slice(at); }
+      if (g.pt) { var at = s.lastIndexOf('</svg>'); s = s.slice(0, at) + landDot([b[0], b[2]], v / 56, 5.5, '#C5F45B') + s.slice(at); }
     }
     return (LAND_TH[key] = s);
   }
