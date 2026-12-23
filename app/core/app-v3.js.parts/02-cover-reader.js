@@ -305,7 +305,7 @@
       '<div class="trows">' + (H.on('bsa.map') ? way('page', ' data-id="map" data-p=""', 'map', 'Карта', 'Все места книги') : '') +
       (H.on('bsa.dossier') ? way('fmtlib', ' data-id="bsa.dossier"', 'person', 'Люди', 'Кто встретился в двадцати одной главе') : '') +
       (G() ? way('rguide', '', 'doc', 'Путеводитель', 'План книги и твои находки') : '') +
-      way('page', ' data-id="game"', 'game', 'Игровой режим', 'Решения по событиям Евангелия') + '</div>' +
+      way('page', ' data-id="game"', 'game', 'Заместитель Пилата', 'Решения по событиям Евангелия') + '</div>' +
       '<div class="drow"><button data-act="read" data-ch="' + (LAST - 1) + '">' + I('left', 18, 'currentColor', 2) + 'Глава ' + (LAST - 1) + '</button><button class="mid" data-act="read" data-ch="1">Сначала · глава 1</button></div></section>';
   }
   // Мозаика складывается один раз, когда доехала до экрана
