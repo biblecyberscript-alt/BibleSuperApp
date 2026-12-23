@@ -4,6 +4,7 @@
 - `src/game20.js` — только переходник: кадр симулятора → экран `sections[0]` (контракт ниже, `v: 20`). Журнал хода: `[{t:'seed',seed}, действия…]`, зерно ставится при первом действии.
 - Экраны: `doc` (вступление, эпилоги, «дежурство», приказ о разжаловании `tone:'name'`), `letter` (письма жены, `hand:'family'`), `card` (решение), `ledger` (`family:true`, обязательное «Семье на жильё» в `rent`, пересылки — `items`, копилка `rome` после F03), `finale`.
 - Шкалы: `pilate`, `treasury`, `order`, `communities`. Должности: `deputy` → стол `praetorium`, `gate` → стол `gate`.
+- С версии сценария 5 (2026-12-22): на финале `screen.news`, `screen.reflect`, `screen.home`; `sections[0].truth` — страница «Что здесь правда»; команда `peek` отдаёт портреты следующих экранов для предзагрузки. Заметки игрока — `BSA.storage('bsa.game','notes')`. Тексты карт меняются сразу в `data/campaign.json` и `source/*.md` (сверяет `narrative/pilate20/check.mjs`).
 - Проверка: `node test_engine20.mjs 2000` — сверка с sim.mjs по 5 стилям. Прежние сборки: `build7.mjs` (v7), бэкап `src/index_v7_backup.js`.
 
 ---
