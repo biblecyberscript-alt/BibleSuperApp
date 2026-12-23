@@ -504,3 +504,4 @@ thumb.png
 assets/thumbs/map.svg
 assets/thumbs/map-cover.webp
 assets/thumbs/game.webp
+assets/facts/scenes.webp

@@ -1948,10 +1948,153 @@
   // Камера живого превью (x,z,dist) — полная карта стартует в том же кадре, если открыта для того же места/маршрута
   var mapCam = null;
   function mapKey(src) { var m = /[?&]((?:place|route)=[^&]*)/.exec(src || ''); return m ? decodeURIComponent(m[1]) : ''; }
+  /* ---------- Живая карта под интерфейсом ---------- */
+  // Карта лежит отдельным слоем под приложением и остаётся «тёплой»: второй раз открывается без загрузки.
+  // Страница карты в приложении прозрачна; вход и выход — жест «интерфейс расходится» (04-viewer.js).
+  var mapHost = null, mapWant = null, mapNow = '', mapReady = false, mapBusy = false, mapChOn = false, mapSplit = 0;
+  function mapGround(sel) {
+    var id = ROUTE_BY_ID[sel] ? ROUTE_BY_ID[sel].to : sel;
+    return /^place:/.test(id || '') ? 'assets/map/flat/place-' + id.slice(6) + '.webp' : '';
+  }
+  function mapPayload(src) {
+    var q = new URLSearchParams(String(src).split('?')[1] || '');
+    if (q.get('route')) return { route: q.get('route').split(','), names: q.get('names') ? q.get('names').split('|') : null };
+    if (q.get('place')) return { place: q.get('place'), name: q.get('name') || '', note: q.get('note') || '' };
+    return null;
+  }
+  // дороги главы: все маршруты главы отдельными переходами (туда и обратно считаются одним)
+  var mapChMemo = {};
+  function mapChapter(n) {
+    if (n in mapChMemo) return mapChMemo[n];
+    var stops = [], names = [], legs = [], seen = {};
+    function stop(spec, name) { var i = stops.indexOf(spec); if (i < 0) { i = stops.push(spec) - 1; names.push(name); } return i; }
+    (ENT.routes || []).filter(function (r) { return chOf(r.v) === n; }).forEach(function (r) {
+      var key = [r.from, r.to].sort().join('>'); if (seen[key]) return; seen[key] = 1;
+      var f = H.zone('pages', { routeId: r.id }).filter(function (x) { return x.formatId === 'bsa.map' && x.embed; })[0], p = f && mapPayload(f.embed.src);
+      if (p && p.route && p.route.length > 1) legs.push([stop(p.route[0], ent(r.from).name || ''), stop(p.route[p.route.length - 1], ent(r.to).name || '')]);
+    });
+    return (mapChMemo[n] = legs.length ? { route: stops, names: names, legs: legs } : null);
+  }
+  function mapPost(msg) { var f = mapHost && mapHost.firstElementChild; if (f && f.contentWindow) f.contentWindow.postMessage({ bsaMapApp: msg }, '*'); }
+  function mapPal() { return ui.theme === 'light' ? 'parchment' : 'graphite'; }
+  // later — первая загрузка ждёт конца жеста: сборка рельефа занимает главный поток и не должна дёргать движение
+  function mapShow(later) {
+    if (!mapWant) return;
+    if (!mapHost) {
+      mapHost = document.createElement('div'); mapHost.className = 'maphost';
+      mapHost.innerHTML = '<iframe class="mapfull" title="Карта Евангелий" allow="fullscreen"></iframe><img class="mapground" alt="" draggable="false">';
+      app.parentNode.insertBefore(mapHost, app);
+      mapHost.lastElementChild.onerror = function () { this.removeAttribute('src'); this.hidden = true; };
+      window.addEventListener('resize', mapFit);
+    }
+    var fr = mapHost.firstElementChild, img = mapHost.lastElementChild, key = mapWant.src + '|' + mapWant.sel;
+    mapFit(); mapHost.classList.add('on'); app.classList.add('mapunder');
+    if (!fr.getAttribute('src') && later) {
+      if (mapWant.ground) { img.hidden = false; img.src = mapWant.ground; } else img.hidden = true;
+    } else if (!fr.getAttribute('src')) {
+      var src = mapWant.src, cam = mapCam && mapCam.k && mapCam.k === mapKey(src) ? '&cam=' + mapCam.cam.join(',') : '';
+      if (mapWant.ground) { img.hidden = false; img.src = mapWant.ground; } else img.hidden = true;
+      fr.setAttribute('src', src + (src.indexOf('?') < 0 ? '?' : '&') + 'inapp=1&mv=18&pal=' + mapPal() + cam);
+      mapNow = key;
+    } else {
+      mapPost({ active: true, pal: mapPal() });
+      if (mapNow !== key && mapReady) { mapPost({ show: mapPayload(mapWant.src) || { none: true } }); mapNow = key; }
+    }
+  }
+  function mapFit() { if (!mapHost) return; var s = mapHost.style; s.left = app.offsetLeft + 'px'; s.top = app.offsetTop + 'px'; s.width = app.offsetWidth + 'px'; s.height = app.offsetHeight + 'px'; }
+  function mapHide() { if (!mapHost) return; mapHost.classList.remove('on'); app.classList.remove('mapunder'); mapChOn = false; mapNow = mapNow.replace(/#ch$/, ''); mapPost({ active: false }); }
+  function mapCurtains(h) {
+    if (h.still) return [];
+    return [[0, h.splitY, -h.dT], [h.splitY, h.H - h.splitY, h.dB]].map(function (c) {
+      var i = document.createElement('i'); i.className = 'mapcurtain'; i.setAttribute('aria-hidden', 'true'); i.style.top = c[0] + 'px'; i.style.height = c[1] + 'px';
+      app.insertBefore(i, app.firstChild); h.add(i, [{ translate: '0px 0px' }, { translate: '0px ' + c[2] + 'px' }], h.D); return i;
+    });
+  }
+  function mapPart(y) {
+    var scrim = [].slice.call(app.querySelectorAll(':scope > .layer .scrim'));
+    var h = part(app, y, { skip: scrim, duration: 520 });
+    scrim.forEach(function (el) { h.add(el, [{ opacity: 1 }, { opacity: 0 }], 520, 'linear'); });
+    return h;
+  }
+  // открыть: интерфейс расходится вверх и вниз, под ним — карта
+  function mapGo(t) {
+    var p = t.dataset.p || '';
+    if (!mapLive(p)) return false;
+    if (mapBusy) return true;
+    var rs = sheetOn ? sheetRe : null, live = mapLive(p);
+    finishTrans(); closeAsk(true);
+    mapWant = { sel: p, src: live.embed.src, ground: mapGround(p) };
+    var R = app.getBoundingClientRect(); mapSplit = Math.round(R.height * .44);
+    mapBusy = true; mapShow(true);
+    var h = mapPart(mapSplit), cur = mapCurtains(h);
+    if (h.still) h.add(app, [{ opacity: 1 }, { opacity: 0 }]);
+    h.play(1, function () {
+      h.drop(); cur.forEach(function (c) { c.remove(); });
+      closeSheet(true); ui.stack.push({ id: 'map', params: { id: p }, reSheet: rs }); mapBusy = false; transition('none');
+      var top = app.querySelector('.mapscr .ptop'); if (top && top.animate && !h.still) top.animate([{ translate: '0 -100px', opacity: 0 }, { translate: '0 0', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    });
+    return true;
+  }
+  // закрыть: тот же жест в обратную сторону — интерфейс возвращается поверх карты
+  function mapBack() {
+    if (mapBusy) return;
+    mapBusy = true;
+    var bk = ui.stack.pop(); transition('none');
+    if (bk && bk.reSheet) bk.reSheet();
+    var sh = app.querySelector(':scope > .layer .sheet'); if (sh) { sh.style.transition = 'none'; sh.classList.add('in'); app.querySelector(':scope > .layer .scrim').classList.add('in'); sh.offsetWidth; sh.style.transition = ''; }
+    app.classList.add('mapunder');
+    var h = mapPart(mapSplit || Math.round(app.clientHeight * .44)), cur = mapCurtains(h);
+    var done = function () { cur.forEach(function (c) { c.remove(); }); mapBusy = false; mapSync(); };
+    if (h.still) { done(); h.drop(); return; }
+    h.seek(h.T); h.join(done);
+  }
+  function mapSync() {
+    if (mapBusy) return;
+    if (app.querySelector(':scope > .screen.mapscr')) mapShow(); else mapHide();
+  }
+  new MutationObserver(mapSync).observe(app, { childList: true });
+  app.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-act]'); if (!t || !app.contains(t)) return;
+    var a = t.dataset.act;
+    if (a === 'page' && t.dataset.id === 'map') { if (mapGo(t)) { e.stopPropagation(); e.preventDefault(); } }
+    else if (a === 'back' && t.closest('.mapscr')) { e.stopPropagation(); mapBack(); }
+    else if (a === 'mapch') {
+      e.stopPropagation(); mapChOn = !mapChOn; t.setAttribute('aria-pressed', mapChOn);
+      mapPost({ show: mapChOn ? mapChapter(ui.ch) : mapPayload(mapWant.src) || { none: true } });
+    }
+  }, true);
+  window.addEventListener('message', function (e) {
+    var d = e.data || {}, fr = mapHost && mapHost.firstElementChild; if (!fr || e.source !== fr.contentWindow) return;
+    if (d.type === 'bsa-map-ready') {
+      mapReady = true; mapHost.classList.add('ready');
+      if (mapWant && mapNow !== mapWant.src + '|' + mapWant.sel) { mapPost({ show: mapPayload(mapWant.src) || { none: true } }); mapNow = mapWant.src + '|' + mapWant.sel; }
+      if (!mapHost.classList.contains('on')) mapPost({ active: false });
+    } else if (d.type === 'bsa-map-select' && d.key) {
+      if (d.cards) Object.keys(d.cards).forEach(function (k) { MOBJ[k] = d.cards[k]; });
+      MOBJ[d.key] = d.card || MOBJ[d.key] || { name: d.name || d.key };
+      openPlace(mapId(d.key), null, true);
+    } else if (d.type === 'bsa-map-pick' && d.key) {
+      var id = mapId(d.key), fs = plFacts(id) || [], evs = plChron(id), bits = [];
+      if (fs.length) bits.push(fs.length + ' ' + plural(fs.length, 'факт', 'факта', 'фактов'));
+      if (evs.length) bits.push(evs.length + ' ' + plural(evs.length, 'эпизод', 'эпизода', 'эпизодов'));
+      mapPost({ meta: { key: d.key, text: bits.join(' · ') } });
+    }
+  });
+  // Что показывает живая карта для этого выбора; null — живой карты нет (плоская схема)
+  function mapLive(sel) {
+    var selEv = (ENT.events || []).some(function (e) { return e.id === sel; }), rt = ROUTE_BY_ID[sel];
+    if (selEv || !H.on('bsa.map')) return null;
+    return isM(sel) ? { embed: { src: 'map/index.html?place=' + encodeURIComponent(String(sel).slice(4)), title: 'Земля Евангелий' } } : H.zone('pages', rt ? { routeId: sel } : sel ? { entityId: sel } : {}).filter(function (f) { return f.formatId === 'bsa.map' && f.embed; })[0] || null;
+  }
   function pageMap(sel) {
     var pins = [], selEv = (ENT.events || []).filter(function (e) { return e.id === sel; })[0], rt = ROUTE_BY_ID[sel];
-    var live = selEv || !H.on('bsa.map') ? null : isM(sel) ? { embed: { src: 'map/index.html?place=' + encodeURIComponent(String(sel).slice(4)), title: 'Земля Евангелий' } } : H.zone('pages', rt ? { routeId: sel } : sel ? { entityId: sel } : {}).filter(function (f) { return f.formatId === 'bsa.map' && f.embed; })[0];
-    if (live) return '<div class="screen"><iframe src="' + esc(live.embed.src + (live.embed.src.indexOf('?') < 0 ? '?' : '&') + 'inapp=1&mv=17&pal=' + (ui.theme === 'light' ? 'parchment' : 'graphite') + (mapCam && mapCam.k && mapCam.k === mapKey(live.embed.src) ? '&cam=' + mapCam.cam.join(',') : '')) + '" title="' + esc(live.embed.title || 'Карта') + '" allow="fullscreen" class="mapfull" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#0D171B"></iframe><div class="ptop"><button class="glass" data-act="back" aria-label="Назад">' + I('left', 20, 'currentColor', 2) + '</button></div></div>';
+    var live = mapLive(sel);
+    if (live) {
+      mapWant = { sel: String(sel || ''), src: live.embed.src, ground: mapGround(sel) };
+      var stops = mapChapter(ui.ch);
+      return '<div class="screen mapscr"><div class="ptop"><button class="glass" data-act="back" aria-label="Назад">' + I('left', 20, 'currentColor', 2) + '</button>' +
+        (stops ? '<button class="glass mapch" data-act="mapch" aria-pressed="false">' + I('map', 16, 'currentColor', 2) + 'Дороги главы ' + ui.ch + '</button>' : '') + '</div></div>';
+    }
     if (H.on('bsa.dossier')) H.ext('map.layers', { chapterId: 'JHN.' + ui.ch }).forEach(function (layer) { (layer.items || []).forEach(function (pt) { var ll = geo(pt.place); if (!ll) return; pins.push({ id: pt.eventId, ll: [ll[0] + 0.05, ll[1] - 0.04], event: true, on: pt.eventId === sel, ring: H.ext('map.eventParticipants', { eventId: pt.eventId }).map(function (a) { return a.entityId; }).filter(function (p) { return /^person:/.test(p); }), act: 'mapev' }); }); });
     Object.keys(ENT.entities).forEach(function (k) { var e = ENT.entities[k]; if (e.type === 'place' && geo(k)) pins.push({ id: k, ll: geo(k), label: (e.chapters || []).indexOf(ui.ch) >= 0 || k === sel ? e.name : '', on: k === sel, act: 'ent' }); });
     var body = '<div style="position:relative;height:560px">' + mapSvg({ pins: pins, h: 560, route: rt ? [rt.from].concat(rt.via || [], rt.to) : null }) + '<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--ground-rgb),.6) 0%,rgba(var(--ground-rgb),0) 20%,rgba(var(--ground-rgb),0) 80%,var(--ground) 100%);pointer-events:none"></div></div>';
@@ -1961,15 +2104,15 @@
   }
   // Древо родства: ряды по поколениям (gen от героя), родитель → ребёнок уступом, супруги линией, «названные» пунктиром.
   // Широкий ряд свёрнут: видны герой, его линия (предки, потомки и их вторые родители), супруги, остальное — «ещё N».
-  var famCnt = { n: 0, hid: 0 }, famHinted = false;
+  var famCnt = { n: 0, hid: 0 }, famSeen = '';
   function famTree(t, heroId) {
-    var COL = 78, ROW = 136, AV = 48, HA = 60, MAX = 6, PAD = 12;
+    var COL = 82, AV = 48, HA = 60, MAX = 6, PAD = 6;
     var N = {}; t.nodes.forEach(function (n) { N[n.entityId] = n; });
     var par = {}, kids = {}, sp = {}, sib = {};
     function push(o, k, v) { (o[k] = o[k] || []).push(v); }
     t.edges.forEach(function (e) { if (!N[e.from] || !N[e.to]) return; if (e.kind === 'parent') { push(par, e.to, e); push(kids, e.from, e); } else if (e.kind === 'spouse') { push(sp, e.from, e.to); push(sp, e.to, e.from); } else { push(sib, e.from, e); push(sib, e.to, e); } });
     // брат/сестра без своего родителя в древе вешается на родителей того, с кем связан
-    t.nodes.forEach(function (n) { var id = n.entityId; if (par[id]) return; (sib[id] || []).forEach(function (e) { var o = e.from === id ? e.to : e.from; (par[o] || []).forEach(function (pe) { if ((!pe.soft || e.soft) && !(par[id] || []).some(function (x) { return x.from === pe.from; })) { var ne = { from: pe.from, to: id, kind: 'parent', soft: e.soft || pe.soft }; push(par, id, ne); push(kids, pe.from, ne); } }); }); });
+    t.nodes.forEach(function (n) { var id = n.entityId; if (par[id]) return; (sib[id] || []).forEach(function (e) { if (e.soft) return; var o = e.from === id ? e.to : e.from; (par[o] || []).forEach(function (pe) { if ((!pe.soft || e.soft) && !(par[id] || []).some(function (x) { return x.from === pe.from; })) { var ne = { from: pe.from, to: id, kind: 'parent', soft: e.soft || pe.soft }; push(par, id, ne); push(kids, pe.from, ne); } }); }); });
     var anc = {}, desc = {}; (function up(id) { (par[id] || []).forEach(function (e) { if (!anc[e.from]) { anc[e.from] = 1; up(e.from); } }); })(heroId);
     (function down(id) { (kids[id] || []).forEach(function (e) { if (!desc[e.to]) { desc[e.to] = 1; down(e.to); } }); })(heroId);
     function score(id) { if (id === heroId) return 9; if (anc[id]) return 8; if (desc[id] && kids[id]) return 7; if ((kids[id] || []).some(function (e) { return desc[e.to] && kids[e.to]; })) return 6; if ((sp[heroId] || []).indexOf(id) >= 0) return 5; if (desc[id]) return 4; if ((kids[id] || []).some(function (e) { return desc[e.to]; })) return 3; return 0; }
@@ -1982,7 +2125,9 @@
       var k = {}; ids.forEach(function (id) { k[id] = key(id); });
       ids.forEach(function (id) { if (k[id] == null) { var s2 = (sp[id] || []).filter(function (o) { return k[o] != null; })[0]; k[id] = s2 ? k[s2] + 0.4 : 1e6; } });
       ids.sort(function (a, b) { return k[a] - k[b] || score(b) - score(a); });
-      var last = -1e9; ids.forEach(function (id) { var x = Math.max(k[id] >= 1e6 ? last + COL : k[id], last + COL); X[id] = x; last = x; });
+      // супруги стоят рядом: линия брака не проходит сквозь чужое лицо
+      if (g) { var pairs = []; ids.forEach(function (id) { if (pairs.indexOf(id) >= 0) return; pairs.push(id); (function mates(a) { (sp[a] || []).forEach(function (o) { if (ids.indexOf(o) >= 0 && pairs.indexOf(o) < 0) { pairs.push(o); mates(o); } }); })(id); }); ids = pairs; }
+      var last = -1e9; ids.forEach(function (id) { var x = Math.max(k[id] >= 1e6 || (g && (sp[id] || []).some(function (o) { return X[o] === last; })) ? last + COL : k[id], last + COL); X[id] = x; last = x; });
       // ряд сдвигается так, чтобы в среднем стоять под (над) своими родителями (детьми)
       if (g) { var kk = ids.filter(function (id) { return k[id] < 1e6; }); if (kk.length) { var sh = kk.reduce(function (a, id) { return a + k[id] - X[id]; }, 0) / kk.length; ids.forEach(function (id) { X[id] += sh; }); last += sh; } }
       if (hidden[g]) X['+' + g] = last + COL;
@@ -1996,22 +2141,8 @@
     [1, 2].forEach(function (g) { place(g, function (id) { return avg((par[id] || []).map(function (e) { return e.from; })); }); });
     var gens = Object.keys(rows).map(Number).sort(function (a, b) { return a - b; }), g0 = gens[0];
     var minX = Math.min.apply(null, Object.keys(X).map(function (k) { return X[k]; })), maxX = Math.max.apply(null, Object.keys(X).map(function (k) { return X[k]; }));
-    var off = PAD + COL / 2 - minX, W = maxX - minX + COL + PAD * 2, Hh = (gens[gens.length - 1] - g0 + 1) * ROW;
-    function cx(id) { return X[id] + off; } function top(id) { return (N[id].gen - g0) * ROW + 10 + (id === heroId ? 0 : (HA - AV) / 2); } function av(id) { return id === heroId ? HA : AV; }
-    var svg = '', ST = 'stroke="currentColor" stroke-opacity=".45" stroke-width="1.5" fill="none"';
-    function dash(s) { return s ? ' stroke-dasharray="4 4"' : ''; }
-    // супруги
-    var seen = {}; Object.keys(sp).forEach(function (a) { sp[a].forEach(function (b) { var k2 = [a, b].sort().join('|'); if (seen[k2] || !vis(a) || !vis(b)) return; seen[k2] = 1; var y = top(heroId === a || heroId === b ? heroId : a) + HA / 2 - (heroId === a || heroId === b ? 0 : (HA - AV) / 2); y = (N[a].gen - g0) * ROW + 10 + HA / 2; svg += '<path d="M' + cx(a) + ' ' + y + 'H' + cx(b) + '" ' + ST + '/>'; }); });
-    // родитель → ребёнок
-    Object.keys(par).forEach(function (c) { if (!vis(c)) return; var all = par[c].filter(function (e) { return vis(e.from); }), ps = all.filter(function (e) { return !/pharaoh-daughter-moses$/.test(e.from); }), my = top(c) - 14;
-      // приёмная мать — отдельная пунктирная линия из-под подписи, не сдвигает линию родителей
-      all.filter(function (e) { return ps.indexOf(e) < 0; }).forEach(function (e) { svg += '<path d="M' + cx(e.from) + ' ' + Math.min(top(e.from) + av(e.from) + 66, my - 6) + 'V' + my + 'H' + cx(c) + 'V' + top(c) + '" ' + ST + dash(true) + '/>'; });
-      if (!ps.length) return; var soft = ps.every(function (e) { return e.soft; }), ox, oy;
-      if (ps.length > 1) { ox = ps.reduce(function (a, e) { return a + cx(e.from); }, 0) / ps.length; oy = (N[ps[0].from].gen - g0) * ROW + 10 + HA / 2; }
-      else { ox = cx(ps[0].from); oy = Math.min(top(ps[0].from) + av(ps[0].from) + 66, my - 6); }
-      svg += '<path d="M' + ox + ' ' + oy + 'V' + my + 'H' + cx(c) + 'V' + top(c) + '" ' + ST + dash(soft) + '/>'; });
-    // братья и сёстры без общего родителя — скобка сверху
-    var bs = {}; Object.keys(sib).forEach(function (a) { sib[a].forEach(function (e) { var b = e.from === a ? e.to : e.from, k2 = [a, b].sort().join('|'); if (bs[k2] || !vis(a) || !vis(b) || par[a] || par[b]) return; bs[k2] = 1; var y = top(a) - 10; svg += '<path d="M' + cx(a) + ' ' + top(a) + 'V' + y + 'H' + cx(b) + 'V' + top(b) + '" ' + ST + dash(e.soft) + '/>'; }); });
+    var off = PAD + COL / 2 - minX, W = Math.round(maxX - minX + COL + PAD * 2);
+    function cx(id) { return Math.round(X[id] + off); } function av(id) { return id === heroId ? HA : AV; }
     // Подпись родства от героя: путь шагами U (к родителю), D (к ребёнку), B (брат/сестра), S (супруг); если путь идёт по «названной» связи — бережные слова вместо «?»
     var KT = { U: ['отец', 'мать', 'родитель'], D: ['сын', 'дочь', 'ребёнок'], B: ['брат', 'сестра', 'брат/сестра'], S: ['муж', 'жена', 'супруг(а)'], UU: ['дед', 'бабушка', 'дед/бабушка'], DD: ['внук', 'внучка', 'внук/внучка'], UB: ['дядя', 'тётя', 'дядя/тётя'], BD: ['племянник', 'племянница', 'племянник(ца)'], UBD: ['двоюр. брат', 'двоюр. сестра', 'двоюр. брат/сестра'], UUU: ['прадед', 'прабабушка', 'прадед/прабабка'], DSD: ['внук', 'внучка', 'внук/внучка'], DDD: ['правнук', 'правнучка', 'правнук/правнучка'], DS: ['зять', 'невестка', 'супруг(а) ребёнка'], BDD: ['внучатый племянник', 'внучатая племянница', 'внучатый племянник(ца)'] };
     var SW = { BS: ['брата', 'сестры'], DDS: ['внука', 'внучки'], UUS: ['деда', 'бабушки'], UBS: ['дяди', 'тёти'], BDS: ['племянника', 'племянницы'], US: ['отца', 'матери'] }, spSoft = {}; t.edges.forEach(function (e) { if (e.kind === 'spouse') spSoft[e.from + '|' + e.to] = spSoft[e.to + '|' + e.from] = e.soft; });
@@ -2055,22 +2186,202 @@
       if (p === 'S') return w + ', по чтению';
       return w;
     }
-    // в семье Иисуса пояснение после запятой в имени повторяло бы подпись родства (и обрезалось) — в древе только имя
+    // в семье Иисуса пояснение после запятой в имени повторяло бы подпись родства — в древе только имя
     function famName(id, hero) { var n = ent(id).name || N[id].title; return !hero && /-brother-jesus$|mary-mother-jesus$|joseph-husband-mary$/.test(id) ? n.split(',')[0] : n; }
-    var h = '<div class="ftree"><div class="fin" style="width:' + W + 'px;height:' + Hh + 'px"><svg width="' + W + '" height="' + Hh + '" aria-hidden="true">' + svg + '</svg>';
-    Object.keys(X).forEach(function (id) {
-      if (id.charAt(0) === '+') { var g = +id.slice(1); h += '<button class="fmore" data-act="famrow" data-id="' + g + '" style="left:' + (X[id] + off - 26) + 'px;top:' + ((g - g0) * ROW + 10 + (HA - 52) / 2) + 'px">+' + hidden[g] + '</button>'; return; }
-      var hero = id === heroId;
-      h += '<button class="fnode' + (hero ? ' hero' : '') + '" ' + (hero ? 'aria-current="true"' : 'data-act="page" data-id="person" data-p="' + esc(id) + '"') + ' style="left:' + (cx(id) - COL / 2) + 'px;top:' + top(id) + 'px;width:' + COL + 'px">' + avatarOf(id, hero ? 'fh' : 's48') + '<span>' + esc(famName(id, hero)) + '</span>' + (hero ? '' : '<em>' + esc(kin(id)) + '</em>') + '</button>';
+    // высота подписи под лицом: имена и родство переносятся целиком, поэтому высоту ряда считаем по тексту
+    function lines(t, n) { var c = 0, k = 1; String(t).split(/\s+/).forEach(function (w) { if (c && c + 1 + w.length > n) { k++; c = w.length; } else c += (c ? 1 : 0) + w.length; while (c > n) { k++; c -= n; } }); return t ? k : 0; }
+    var ids = Object.keys(X).filter(function (x) { return x.charAt(0) !== '+'; }), KIN = {}, TXT = {};
+    ids.forEach(function (id) { KIN[id] = id === heroId ? '' : kin(id); TXT[id] = lines(famName(id, id === heroId), 11) * 15 + (KIN[id] ? lines(KIN[id], 11) * 14 + 2 : 0); });
+    // «названы братьями»: связь только между самими братьями и Иисусом, без линии к Марии и Иосифу
+    var bg = N['person:jesus-christ'] ? N['person:jesus-christ'].gen : 0;
+    var named = ids.filter(function (id) { return (sib[id] || []).some(function (e) { return e.soft && vis(e.from === id ? e.to : e.from); }) && N[id].gen === bg; });
+    var labH = {}, rowY = {}, y = 8;
+    gens.forEach(function (g) {
+      labH[g] = Math.max.apply(null, ids.filter(function (id) { return N[id].gen === g; }).map(function (id) { return TXT[id]; }).concat(14));
+      rowY[g] = y; y += HA + 6 + labH[g] + (g === bg && named.length > 1 ? 40 : 0) + 40;
     });
-    var ids = Object.keys(X).filter(function (x) { return x.charAt(0) !== '+'; }), hid = Object.keys(hidden).reduce(function (a, g) { return a + hidden[g]; }, 0);
+    var Hh = y - 26;
+    function top(id) { return rowY[N[id].gen] + (id === heroId ? 0 : (HA - AV) / 2); }
+    function mid(g) { return rowY[g] + HA / 2; }
+    function bottom(id) { return top(id) + av(id) + 6 + TXT[id] + 6; }
+    var svg = '';
+    function path(d, kind) { svg += '<path d="' + d + '" class="' + (kind || 'l') + '"' + (kind ? '' : ' pathLength="1"') + '/>'; }
+    // вниз от (ox, oy), по горизонтали на высоте my, вниз к (tx, ty); углы скруглены
+    function elbow(ox, oy, tx, ty, my) {
+      var dx = tx - ox, r = Math.min(8, Math.abs(dx) / 2), sg = dx < 0 ? -1 : 1;
+      if (Math.abs(dx) < 2) return 'M' + ox + ' ' + oy + 'V' + ty;
+      return 'M' + ox + ' ' + oy + 'V' + (my - r) + 'Q' + ox + ' ' + my + ' ' + (ox + sg * r) + ' ' + my + 'H' + (tx - sg * r) + 'Q' + tx + ' ' + my + ' ' + tx + ' ' + (my + r) + 'V' + ty;
+    }
+    // супруги
+    var seen = {}; Object.keys(sp).forEach(function (a) { sp[a].forEach(function (b) { var k2 = [a, b].sort().join('|'); if (seen[k2] || !vis(a) || !vis(b)) return; seen[k2] = 1; var l = Math.min(cx(a), cx(b)), r = Math.max(cx(a), cx(b)); path('M' + l + ' ' + mid(N[a].gen) + 'H' + r); }); });
+    // родитель → ребёнок: прямое родство — сплошной линией, названное — своим пунктиром от того, кто так назван
+    Object.keys(par).forEach(function (c) {
+      if (!vis(c)) return; var all = par[c].filter(function (e) { return vis(e.from); }); if (!all.length) return;
+      var hard = all.filter(function (e) { return !e.soft; }), soft = all.filter(function (e) { return e.soft; }), my = rowY[N[c].gen] - 19, tx = cx(c), ty = top(c) - 3;
+      var couple = hard.length > 1 && (sp[hard[0].from] || []).indexOf(hard[1].from) >= 0;
+      if (couple) { var ox = Math.round((cx(hard[0].from) + cx(hard[1].from)) / 2); path(elbow(ox, mid(N[hard[0].from].gen), tx, ty, my)); }
+      else hard.forEach(function (e) { path(elbow(cx(e.from), Math.min(bottom(e.from), my - 4), tx, ty, my)); });
+      // пунктир идёт чуть выше, чтобы не сливаться со сплошной линией других родителей
+      var sy = hard.length && !couple ? my - 9 : my;
+      soft.forEach(function (e) { path(elbow(cx(e.from), Math.min(bottom(e.from), sy - 4), tx, ty, sy), 'd'); });
+    });
+    // родные братья и сёстры без общего родителя в древе — скобка сверху
+    var bs = {}; Object.keys(sib).forEach(function (a) { sib[a].forEach(function (e) { var b = e.from === a ? e.to : e.from, k2 = [a, b].sort().join('|'); if (e.soft || bs[k2] || !vis(a) || !vis(b) || par[a] || par[b]) return; bs[k2] = 1; var yy = top(a) - 12; path('M' + cx(a) + ' ' + top(a) + 'V' + yy + 'H' + cx(b) + 'V' + top(b), 'l'); }); });
+    var tag = '';
+    if (named.length > 1) {
+      var yb = rowY[bg] + HA + 6 + labH[bg] + 20, xs = named.map(cx), x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs);
+      named.forEach(function (id) { path('M' + cx(id) + ' ' + Math.min(bottom(id), yb - 8) + 'V' + yb, 'b'); });
+      path('M' + x0 + ' ' + yb + 'H' + x1, 'b');
+      tag = '<span class="fbro" style="left:' + Math.round((x0 + x1) / 2) + 'px;top:' + (yb + 8) + 'px">названы братьями</span>';
+    }
+    var key = heroId + '|' + t.nodes.length, fresh = famSeen !== key; famSeen = key;
+    var h = '<div class="ftree' + (fresh ? ' draw' : '') + '"><div class="fin" style="width:' + W + 'px;height:' + Hh + 'px"><svg width="' + W + '" height="' + Hh + '" aria-hidden="true">' + svg + '</svg>' + tag;
+    Object.keys(X).forEach(function (id) {
+      if (id.charAt(0) === '+') { var g = +id.slice(1); h += '<button class="fmore" data-act="famrow" data-id="' + g + '" style="left:' + Math.round(X[id] + off - 26) + 'px;top:' + (rowY[g] + (HA - 52) / 2) + 'px" aria-label="Показать ещё ' + hidden[g] + '">+' + hidden[g] + '</button>'; return; }
+      var hero = id === heroId;
+      h += '<button class="fnode' + (hero ? ' hero' : '') + '" ' + (hero ? 'aria-current="true"' : 'data-act="page" data-id="person" data-p="' + esc(id) + '"') + ' style="left:' + (cx(id) - COL / 2) + 'px;top:' + top(id) + 'px;width:' + COL + 'px;--i:' + (N[id].gen - g0) + '">' + avatarOf(id, hero ? 'fh' : 's48') + '<span>' + esc(famName(id, hero)) + '</span>' + (hero ? '' : '<em>' + esc(KIN[id]) + '</em>') + '</button>';
+    });
+    var hid = Object.keys(hidden).reduce(function (a, g) { return a + hidden[g]; }, 0);
     famCnt = { n: ids.length - 1, hid: hid };
-    var sc = window.innerWidth >= 700 ? 1.35 : 1, hint = !famHinted && W * sc > (window.innerWidth || 390) - 8; if (hint) famHinted = true;
-    return h + '</div></div>' + (hint ? '<p class="meta fhint">листайте вбок →</p>' : '') + '<p class="meta fleg"><span><i></i>сплошная линия: прямое родство по тексту</span><span><i class="d"></i>пунктир: родство по родословию, приёмное или такое, степень которого понимают по-разному</span>' + (hid ? '<span>«+' + hid + '»: ещё ' + hid + ' скрыто, нажмите круг «+» в ряду</span>' : '') + '</p>';
+    var hx = cx(heroId), prev = ui.famX && ui.famX.key === key ? ui.famX.x : null;
+    setTimeout(function () { famPan(W, hx, prev, key); }, 0);
+    var hasDash = /class="d"/.test(svg), leg = '<span><i></i>прямое родство по тексту</span>' + (hasDash ? '<span><i class="d"></i>по родословию, приёмное или «назван отцом»</span>' : '') + (named.length > 1 ? '<span><i class="b"></i>названы братьями: степень родства традиции понимают по-разному</span>' : '') + (hid ? '<span>Ещё ' + hid + ' скрыто: круг «+» в ряду</span>' : '');
+    return h + '</div></div><p class="meta fleg">' + leg + '</p>';
   }
+  // Герой встаёт по центру, края тают только там, куда ещё можно прокрутить
+  function famPan(W, hx, prev, key) {
+    var el = app.querySelector('.screen:last-of-type .ftree') || app.querySelector('.ftree'); if (!el) return;
+    var fin = el.firstElementChild, base = el.clientWidth >= 600 ? 1.3 : 1, fit = el.clientWidth / W, k = fit >= base ? base : fit >= base * .84 ? fit : base;
+    fin.style.zoom = k;
+    el.scrollLeft = prev != null ? prev : Math.round(hx * k - el.clientWidth / 2);
+    var mark = function () { var m = el.scrollWidth - el.clientWidth; el.classList.toggle('more-l', el.scrollLeft > 4); el.classList.toggle('more-r', el.scrollLeft < m - 4); ui.famX = { key: key, x: el.scrollLeft }; };
+    el.addEventListener('scroll', mark, { passive: true }); mark();
+  }
+  /* ---------- Карточка факта: один компонент на всё приложение (путеводитель, люди, места, карта) ----------
+     factCard(f, o) → HTML.
+       f: { title,
+            short | text — коротко (строка); body — полный текст (строка или массив абзацев),
+            dir: power|life|faith|nature|word|people (без него берётся из старого cat),
+            src: 'history' | 'scripture',
+            certainty: 'disputed'|'спорно' | 'likely'|'вероятно'|'предположительно' | 'tradition'|'по преданию' (иначе «точно», без пометки),
+            verseId: 'JHN.4.9' (кнопка стиха), ref: подпись ссылки («Мф 8:5») или id стиха,
+            source: строка источника; sources: [{ref, title, url, text: [[стих, текст]]}] }
+       o: { size: 'card' (по умолчанию: сцена сверху, в широком месте — сбоку) | 'row' (компактно, для списков) | 'sheet' (всё, с источниками),
+            v: 0..2 — вариант сцены (без него берётся по заголовку), who: подпись рядом с направлением (имя человека, места),
+            cls: добавочный класс, open: false — не открывать шторку по нажатию }
+     factCards(list, o) — список: соседние карточки одного направления берут разные сцены.
+     factList(list, o)  — то же в сетке .fclist (телефон — столбик, планшет — две колонки, низы ровные).
+     factRail(list, o)  — горизонтальная лента с равными низами.
+     factFilter(list, o) — список (o.rail — лентой) по порядку направлений; если фактов больше четырёх — кнопки направлений,
+                           они прячут лишние карточки на месте, без перерисовки.
+     factDir(f) → 'power'…; FDIR[dir] → { name, short }; factIcon(dir, size) → SVG знака.
+     openFactSheet(f, o) — полное чтение шторкой; нажатие на row/card делает это само. */
+  // знаки направлений — в том же рисунке, что и остальные значки приложения (IC из 00: 24×24, обводка)
+  IC.dirPower = '<path d="M12 4v16M7.5 20h9M5 7h14M5 7l-2.6 6h5.2zM19 7l-2.6 6h5.2z"/><path d="M2.4 13a2.6 2.6 0 0 0 5.2 0M16.4 13a2.6 2.6 0 0 0 5.2 0"/>';
+  IC.dirLife = '<path d="M9 3h6M10 3v3.2C7.2 7.8 5.8 10.2 5.8 13c0 3.4 2 6.4 4 8h4.4c2-1.6 4-4.6 4-8 0-2.8-1.4-5.2-4.2-6.8V3M6 13.5h12M10 5.5C8 5.2 7 6.8 7.2 9M14 5.5c2-.3 3 1.3 2.8 3.5"/>';
+  IC.dirFaith = '<path d="M3 14c0-2 3-3.5 7-3.5 2.8 0 5 .7 6.4 1.9L21 11.5l-.3 2-3.5 2.2C16 18 13.4 19 10 19c-4 0-7-2-7-5zM7 21h7"/><path d="M19.2 8.8c-1.6-.9-1.8-2.9.1-5.6 1.9 2.7 1.7 4.7-.1 5.6zM8 13.5h4"/>';
+  IC.dirNature = '<path d="M2.5 19.5 9 9.5l4 6 2.5-3.5 6 7.5zM6.8 12.9 9 14.5l2.2-1.7"/><circle cx="17" cy="6" r="2.3"/>';
+  IC.dirWord = '<path d="M8 16V6.5A2.5 2.5 0 0 0 5.5 4h11A2.5 2.5 0 0 1 19 6.5V18a2 2 0 0 1-2 2H6a2.5 2.5 0 0 1-2.5-2.5V16H14v1.5a2.5 2.5 0 0 0 2.5 2.5M5.5 4A2.5 2.5 0 0 0 3 6.5V8h5M11.5 8.5h4M11.5 12h4"/>';
+  IC.dirPeople = '<circle cx="11" cy="4.5" r="2"/><path d="M10.5 8.5 9 14.5l-2.5 6M9.2 14l4 3 .8 4M10.5 8.5l3 3 3 1M10.2 9 7 11v3M18.5 7.5V21"/>';
+  var FDIRS = ['power', 'life', 'faith', 'nature', 'word', 'people'];
+  var FDIR = {
+    power: { name: 'Власть и закон', short: 'Власть', icon: 'dirPower' }, life: { name: 'Быт и ремёсла', short: 'Быт', icon: 'dirLife' },
+    faith: { name: 'Вера и обычаи', short: 'Вера', icon: 'dirFaith' }, nature: { name: 'Земля и природа', short: 'Природа', icon: 'dirNature' },
+    word: { name: 'Слова и рукописи', short: 'Слова', icon: 'dirWord' }, people: { name: 'Люди и судьбы', short: 'Люди', icon: 'dirPeople' }
+  };
+  var FOLD = { events: 'people', mission: 'faith', legacy: 'word' };
+  // Фокус кадра для квадратной миниатюры (доля ширины полосы): порядок сцен — как в work/make_fact_scenes.py
+  var FFOCUS = { power: [.62, .12, .5], life: [.6, .45, .5], faith: [.33, .62, .75], nature: [.82, .4, .72], word: [.35, .22, .5], people: [.5, .48, .3] };
+  var FCREG = {}, FC_SPRITE = 'assets/facts/scenes.webp';
+  setTimeout(function () { var im = new Image(); im.src = FC_SPRITE; if (im.decode) im.decode().catch(function () {}); }, 600);
+  function factDir(f) { var d = f.dir || f.cat; d = FOLD[d] || d; return FDIR[d] ? d : 'word'; }
+  function factIcon(dir, s) { return I(FDIR[dir].icon, s || 20, 'currentColor', 1.8); }
+  function fcHash(s) { var h = 5381, i = s.length; while (i) h = (h * 33) ^ s.charCodeAt(--i); return (h >>> 0).toString(36); }
+  function fcParas(f) { var b = f.body && f.body.length ? [].concat(f.body) : [f.short || f.text || '']; return b.filter(Boolean); }
+  function fcCert(f) {
+    var c = f.certainty;
+    return c === 'disputed' || c === 'спорно' ? ['исследователи спорят', 'Источники расходятся или читаются по-разному.'] :
+      c === 'likely' || c === 'вероятно' || c === 'предположительно' ? ['вероятно', 'Это вероятное объяснение, а не установленный факт.'] :
+      c === 'tradition' || c === 'по преданию' ? ['по преданию', 'Так рассказывает предание; в самом тексте этого нет.'] : null;
+  }
+  function fcVerse(f) { var v = f.verseId || (/^JHN\.\d+\.\d+/.test(f.ref || '') ? f.ref : ''); return v ? String(v).split('-')[0] : ''; }
+  function fcLabel(f) { var r = String(f.ref || ''); if (/^JHN\./.test(r)) return rangeRef(r); return r || (fcVerse(f) ? ref(fcVerse(f)) : ''); }
+  function fcSource(f) { return f.source || (f.sources && f.sources.length ? f.sources.map(function (s) { return s.ref || s.title; }).filter(Boolean).join('; ') : ''); }
+  function fcPic(dir, v) { return '<span class="fc-pic" style="--y:' + ((FDIRS.indexOf(dir) * 3 + v) * 100 / 17).toFixed(3) + '%;--fx:' + FFOCUS[dir][v] + '" aria-hidden="true"><i></i></span>'; }
+  function factCard(f, o) {
+    o = o || {}; var size = o.size || 'card', dir = factDir(f), d = FDIR[dir];
+    var v = o.v != null ? o.v % 3 : parseInt(fcHash(String(f.title)), 36) % 3;
+    var key = fcHash(String(f.title) + '|' + fcParas(f).join('')); FCREG[key] = { f: f, v: v, who: o.who || '' };
+    var hist = f.src === 'history', cert = fcCert(f), verse = fcVerse(f), label = fcLabel(f), source = fcSource(f);
+    var head = '<span class="fc-dir">' + d.name + (o.who ? '<em>' + esc(o.who) + '</em>' : '') + '</span>';
+    var title = o.open === false ? esc(f.title) : '<button data-fc="' + key + '">' + esc(f.title) + '</button>';
+    var cls = 'fcd fc-' + size + ' fc-' + dir + (String(f.title).length > 58 ? ' fc-long' : '') + (o.cls ? ' ' + o.cls : '');
+    if (size === 'sheet') return fcSheetHtml(key);
+    var short = f.short || f.text || fcParas(f)[0] || '';
+    if (size === 'row') return '<article class="' + cls + '"><div class="fc-in"><span class="fc-th">' + fcPic(dir, v) + '<span class="fc-mark">' + factIcon(dir, 16) + '</span></span><div class="fc-b">' + head + '<h3 class="fc-t">' + title + '</h3>' + (short ? '<p class="fc-s">' + esc(short) + '</p>' : '') + '</div></div></article>';
+    // подпись источника: история — кто и где; Писание — кнопка стиха (или ссылка словами)
+    var src = hist ? (source ? lr(esc(source)) : 'Из истории') : verse ? 'Из Писания' : lr(esc(label || source || 'Из Писания'));
+    var foot = (cert ? '<span class="fc-cert">' + cert[0] + '</span>' : '') + '<span class="fc-src">' + src + '</span>' +
+      (verse ? '<button class="fc-verse" data-act="goverse" data-id="' + esc(verse) + '" aria-label="Открыть в тексте: ' + esc(label || ref(verse)) + '">' + esc(hist || !label ? ref(verse) : label) + I('right', 12, 'currentColor', 2.4) + '</button>' : '');
+    return '<article class="' + cls + '"><div class="fc-in">' + fcPic(dir, v) + '<div class="fc-b"><div class="fc-h"><span class="fc-mark">' + factIcon(dir, 20) + '</span>' + head + '</div>' +
+      '<h3 class="fc-t">' + title + '</h3>' + (short && short !== f.title ? '<p class="fc-s">' + lr(esc(short)) + '</p>' : '') + '<footer class="fc-foot">' + foot + '</footer></div></div></article>';
+  }
+  function fcVariants(list) {
+    var seen = {};
+    return list.map(function (f) { var d = factDir(f); if (!(d in seen)) seen[d] = parseInt(fcHash(String(list[0] && list[0].title)), 36) % 3; return seen[d]++ % 3; });
+  }
+  function factCards(list, o) { var vs = fcVariants(list); return list.map(function (f, i) { return factCard(f, Object.assign({}, o, { v: vs[i] })); }).join(''); }
+  function factList(list, o) { return '<div class="fclist' + (o && o.size === 'row' ? ' rows' : '') + '">' + factCards(list, o) + '</div>'; }
+  function factRail(list, o) { return '<div class="fcrail">' + factCards(list, o) + '</div>'; }
+  function factFilter(list, o) {
+    o = o || {}; var n = {};
+    var sorted = list.slice().sort(function (a, b) { return FDIRS.indexOf(factDir(a)) - FDIRS.indexOf(factDir(b)); });
+    sorted.forEach(function (f) { var d = factDir(f); n[d] = (n[d] || 0) + 1; });
+    var dirs = FDIRS.filter(function (d) { return n[d]; }), body = o.rail && sorted.length > 1 ? factRail(sorted, o) : factList(sorted, o);
+    if (sorted.length <= 4 || dirs.length < 2) return '<div class="fcf">' + body + '</div>';
+    return '<div class="fcf"><div class="fcf-chips" role="group" aria-label="Направление фактов"><button data-fcfd="all" aria-pressed="true">Все<i>' + sorted.length + '</i></button>' +
+      dirs.map(function (d) { return '<button class="fc-' + d + '" data-fcfd="' + d + '" aria-pressed="false">' + factIcon(d, 16) + FDIR[d].short + '<i>' + n[d] + '</i></button>'; }).join('') + '</div>' + body + '</div>';
+  }
+  function fcPick(btn) {
+    var root = btn.closest('.fcf'), d = btn.getAttribute('data-fcfd');
+    root.querySelectorAll('[data-fcfd]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+    root.querySelectorAll('.fcd').forEach(function (c) { c.hidden = d !== 'all' && !c.classList.contains('fc-' + d); });
+    var r = root.querySelector('.fcrail'); if (r) r.scrollLeft = 0;
+    var box = root.querySelector('.fcrail, .fclist');
+    if (box.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) box.animate([{ opacity: .25, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.16,1,.3,1)' });
+  }
+  function fcSheetHtml(key, back) {
+    var r = FCREG[key], f = r.f, dir = factDir(f), d = FDIR[dir], hist = f.src === 'history', cert = fcCert(f), verse = fcVerse(f), label = fcLabel(f), paras = fcParas(f);
+    var list = (f.sources || []).filter(function (s) { return s.ref || s.title; });
+    // из Писания без отдельных источников: стих уже стоит на кнопке «Читать» — списком не повторяем
+    var repeat = !list.length && !hist && !f.source && verse && (!label || label === ref(verse));
+    var srcs = list.length ? list.map(function (s) {
+      return '<li><b>' + esc(s.ref || '') + '</b>' + (s.title ? '<span>' + esc(s.title) + '</span>' : '') + (s.text ? '<blockquote>' + s.text.map(function (x) { return '<p><sup>' + esc(x[0]) + '</sup>' + esc(x[1]) + '</p>'; }).join('') + '</blockquote>' : '') + (/^https?:/.test(s.url || '') ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">Открыть источник</a>' : '') + '</li>';
+    }).join('') : f.source ? '<li><b>' + lr(esc(f.source)) + '</b></li>' : label ? '<li><b>' + lr(esc(label)) + '</b></li>' : '';
+    return '<div class="fcsheet fc-' + dir + '">' + fcPic(dir, r.v) + '<div class="fc-b"><div class="fc-h"><span class="fc-mark">' + factIcon(dir, 20) + '</span><span class="fc-dir">' + d.name + (r.who ? '<em>' + esc(r.who) + '</em>' : '') + '</span></div>' +
+      '<h2 class="fc-t">' + esc(f.title) + '</h2>' + paras.filter(function (p) { return p !== f.title; }).map(function (p) { return '<p class="fc-s">' + lr(esc(p)) + '</p>'; }).join('') +
+      (cert ? '<p class="fc-note"><b>' + cert[0].charAt(0).toUpperCase() + cert[0].slice(1) + '.</b> ' + cert[1] + '</p>' : '') +
+      (srcs && !repeat ? '<div class="fc-sources"><h4>' + (hist ? 'Из истории' : 'Из Писания') + '</h4><ul>' + srcs + '</ul></div>' : '') +
+      (verse || back ? '<div class="fc-actions">' + (back ? '<button class="btn quiet" data-fcback>' + I('left', 18, 'currentColor', 2) + 'Назад</button>' : '') + (verse ? '<button class="btn" data-act="goverse" data-id="' + esc(verse) + '">Читать ' + esc(ref(verse)) + '</button>' : '') + '</div>' : '') +
+      '</div></div>';
+  }
+  var fcBack = null;
+  function openFactSheet(f, o) {
+    var html = typeof f === 'string' ? '' : factCard(f, Object.assign({}, o, { size: 'row' }));
+    var key = typeof f === 'string' ? f : (/data-fc="([^"]+)"/.exec(html) || [])[1] || fcHash(String(f.title) + '|' + fcParas(f).join(''));
+    if (!FCREG[key]) return;
+    if (!(sheetOn && app.querySelector('.sheet .fcsheet'))) fcBack = sheetOn ? sheetRe : null;
+    openSheet(fcSheetHtml(key, fcBack), { label: FCREG[key].f.title, x: 1, cls: 'hero fcs', re: function () { openFactSheet(key); } });
+  }
+  app.addEventListener('click', function (e) {
+    var c = e.target.closest('[data-fcfd]'); if (c) { fcPick(c); return; }
+    var t = e.target.closest('[data-fc]'); if (t) { openFactSheet(t.getAttribute('data-fc')); return; }
+    if (e.target.closest('[data-fcback]') && fcBack) { var b = fcBack; fcBack = null; b(); }
+  });
+  window.BSA_FACT = { card: factCard, cards: factCards, list: factList, rail: factRail, filter: factFilter, dir: factDir, icon: factIcon, dirs: FDIR, open: openFactSheet };
+
   /* ---------- Карточка персонажа v2 (холст 6AeEX4BaWqYNnmS9GYWK7t) ---------- */
   var LCAT = { family: ['Семья', '#E3B76B'], companions: ['Спутники', '#8FD3A8'], ministers: ['Служители', '#8FB7E3'], met: ['Встречи', '#A9B6BC'], adversaries: ['Противники', '#D9897D'], twelve: ['Двенадцать', '#7FCFD6'], army: ['Войско', '#B3A6F0'], court: ['Двор', '#E0A6C8'] };
-  var FCAT = { events: 'События', mission: 'Служение и миссия', life: 'Жизнь и быт', legacy: 'Имя и наследие' };
   // Без спойлеров: глава открыта, если прочитана или читается сейчас; 0 — фон из других книг
   function chOpen(n) { return !n || H.isRead(n) || n === ui.ch; }
   function chOf(r) { var m = /^JHN\.(\d+)/.exec(r || ''); return m ? +m[1] : 0; }
@@ -2090,15 +2401,6 @@
   function famIco(c) { return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="' + c + '" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M12 7.5V13M6 16.5V13h12v3.5"/></svg>'; }
   function lnkIco(c) { return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="' + c + '" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c2.8 0 5 2.2 5 5"/></svg>'; }
   function chrIco(c) { return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="' + c + '" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 12h18"/><circle cx="8" cy="12" r="2.5"/><circle cx="16" cy="12" r="2.5"/></svg>'; }
-  // Значок фактов: круг из 4 дуг, лайм — доля открытого в категории
-  function factIco(cats) {
-    var C = 2 * Math.PI * 9.5, seg = C / 4 - 2, h = '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><g fill="none" stroke="#3A4A51" stroke-width="3">';
-    var rot = [-84, 6, 96, 186];
-    rot.forEach(function (r) { h += '<circle cx="12" cy="12" r="9.5" stroke-dasharray="' + seg.toFixed(2) + ' ' + (C - seg).toFixed(2) + '" transform="rotate(' + r + ' 12 12)"/>'; });
-    h += '</g><g fill="none" stroke="#B8E026" stroke-width="3">';
-    cats.forEach(function (c, i) { var p = c.total ? c.open / c.total : 0; if (p > 0) h += '<circle cx="12" cy="12" r="9.5" stroke-dasharray="' + (seg * p).toFixed(2) + ' ' + (C - seg * p).toFixed(2) + '" transform="rotate(' + rot[i] + ' 12 12)"/>'; });
-    return h + '</g></svg>';
-  }
   function bars(id, evs) {
     var cnt = {}, mx = 1; evs.forEach(function (ev) { var c = chOf(ev.ref); cnt[c] = (cnt[c] || 0) + 1; mx = Math.max(mx, cnt[c]); });
     var s = ''; for (var i = 1; i <= LAST; i++) { var n = cnt[i] || 0; s += '<i class="' + (i === ui.ch ? 'cur' : H.isRead(i) ? 'on' : '') + '" style="height:' + (n ? 25 + Math.round(70 * (n - 1) / Math.max(1, mx - 1)) : 8) + '%"></i>'; }
@@ -2107,38 +2409,75 @@
   function lastEvent(evs) { var r = evs.filter(function (ev) { return chOpen(chOf(ev.ref)); }); return r[r.length - 1]; }
   function stackAv(list, n) { return list.slice(0, n).map(function (l) { return '<span class="sav">' + avatarOf(l.entityId, 's32') + '</span>'; }).join('') + (list.length > n ? '<span class="plus">+' + (list.length - n) + '</span>' : ''); }
   function catCounts(vis) { var c = {}; vis.forEach(function (l) { c[l.cat] = (c[l.cat] || 0) + 1; }); return Object.keys(c).sort(function (a, b) { return c[b] - c[a]; }).slice(0, 3).map(function (k) { return '<span><i style="background:' + (LCAT[k] || ['', '#9FB0B7'])[1] + '"></i><small>' + (LCAT[k] || ['Прочее'])[0] + '</small>' + c[k] + '</span>'; }).join(''); }
+  // Факты о человеке для общей карточки факта: открытые — карточками, ещё не найденные в прочитанном — вопросами, остальные — числом
+  var BIBLE_REF = /^(Быт|Исх|Лев|Чис|Втор|Нав|Суд|Руф|[1-4] ?Цар|[12] ?Пар|Ездр|Неем|Есф|Иов|Пс|Притч|Еккл|Песн|Ис|Иер|Плач|Иез|Дан|Ос|Иоил|Ам|Авд|Ион|Мих|Наум|Авв|Соф|Агг|Зах|Мал|Мф|Мк|Лк|Ин|Деян|Иак|[12] ?Пет|[1-3] ?Ин|Иуд|Рим|[12] ?Кор|Гал|Еф|Флп|Кол|[12] ?Фес|[12] ?Тим|Тит|Флм|Евр|Откр)\.?\s?\d/;
+  function pFactData(id) {
+    var f = pFacts(id), r = { open: [], locked: [], ahead: 0 }; if (!f) return r;
+    var cats = f.categories || [{ id: null, items: f.items, locked: f.locked }];
+    cats.forEach(function (c) {
+      (c.items || []).forEach(function (x) {
+        var src = x.sources || [], hist = x.src === 'history' || (!!src.length && !src.some(function (q) { return BIBLE_REF.test(q.ref || ''); }));
+        r.open.push(Object.assign({ cat: x.cat || c.id }, x, { src: hist ? 'history' : 'scripture', verseId: x.verseId || x.ref, ref: '', source: hist ? srcRefs(src) : '' }));
+      });
+      (c.locked || []).forEach(function (x) { if (chOpen(chOf(x.ref))) r.locked.push(x); else r.ahead++; });
+    });
+    r.open.sort(function (a, b) { return vKey(a.verseId) - vKey(b.verseId); });
+    return r;
+  }
+  function pFactsBlock(id, rail) {
+    var r = pFactData(id), n = r.open.length;
+    if (!n && !r.locked.length && !r.ahead) return '';
+    var total = n + r.locked.length + r.ahead;
+    var h = '<section class="plsec pfx"><h3>Факты<span>' + (n < total ? n + ' из ' + total : n) + '</span></h3>' + (n ? factFilter(r.open, { rail: rail }) : '');
+    if (r.locked.length && !rail) h += '<div class="plrows">' + r.locked.map(function (x) { return '<button class="plrow q" data-act="findday" data-id="' + esc(x.factId) + '" data-v="' + x.ref + '"><b>' + esc(ref(x.ref)) + '</b><span>' + esc(x.question) + '<small>Ответ в тексте</small></span></button>'; }).join('') + '</div>';
+    var found = rail ? r.locked.length : 0, more = function (k, a, b, c) { return k + ' ' + plural(k, a, b, c); };
+    if (found) h += '<p class="meta plnone">' + (n ? 'Ещё ' : '') + more(found, 'факт ждёт', 'факта ждут', 'фактов ждут') + ' тебя в тексте</p>';
+    if (r.ahead) h += '<p class="meta plnone">' + (n || r.locked.length ? 'И ещё ' : '') + more(r.ahead, 'факт откроется', 'факта откроются', 'фактов откроются') + ' по мере чтения</p>';
+    return h + '</section>';
+  }
   // Плитки хаба: one — превью (по одной строке), иначе хаб досье
-  var SHOW_FACTS = false;  // «Факты» в карточке персонажа скрыты по правке Самуила (2026-11-30); код и данные остаются — вернуть: true
   function pTiles(id, b, one) {
-    var wideChr = one && !SHOW_FACTS, L = pLinks(b), fam = L.vis.filter(function (l) { return inCat(l, 'family'); }), evs = pEvents(id), le = lastEvent(evs), f = pFacts(id), t = [];
-    var hd = function (ico, title, c, cnt, arrow) { return '<span class="hd">' + (ico ? '<span class="ic">' + ico + '</span>' : '') + '<b>' + title + '</b>' + (cnt !== '' ? '<span class="c">' + cnt + (arrow ? I('right', 14, 'var(--accent)', 2.2) : '') + '</span>' : '') + '</span>'; };
-    if (fam.length || b.familyTree) t.push(['fam', '<button class="ptile" data-act="page" data-id="pfamily" data-p="' + esc(id) + '">' + hd(famIco('#E3B76B'), 'Семья', '', fam.length || '') + (fam.length ? '<span class="stk">' + stackAv(fam, 3) + '</span>' : '<span class="evl">Родословное древо</span>') + '</button>']);
-    if (L.vis.length) t.push(['lnk', '<button class="ptile" data-act="page" data-id="plinks" data-p="' + esc(id) + '">' + hd(lnkIco('#8FD3A8'), one ? 'Связи' : 'Библейские связи', '', '') + '<span class="num3">' + catCounts(L.vis) + '</span></button>']);
-    if (wideChr) one = false;
-    if (evs.length) t.push(['chr', '<button class="ptile' + (one ? '' : ' wide') + (wideChr ? ' span' : '') + '" data-act="page" data-id="pchron" data-p="' + esc(id) + '">' + hd(chrIco('#5FC2C9'), 'Хроника', '', one ? '' : evs.length + ' ' + plural(evs.length, 'событие', 'события', 'событий'), !one) + '<span class="bars' + (one ? ' sm' : '') + '">' + bars(id, evs) + '</span>' +
-      (le ? (one ? '<span class="evl">' + esc(le.title) + ' · Ин ' + chOf(le.ref) + '</span>' : '<span class="ev"><span class="c">' + chOf(le.ref) + '</span><span><strong>' + esc(le.title) + '</strong><span class="m">Последнее прочитанное · ' + esc(rangeRef(le.ref)) + '</span></span></span>') : '<span class="evl">Впереди ' + evs.length + ' ' + plural(evs.length, 'событие', 'события', 'событий') + '</span>') + '</button>']);
-    if (wideChr) one = true;
-    if (f && SHOW_FACTS) { var cats = f.categories; t.push(['fct', '<button class="ptile' + (one ? '' : ' wide') + '" data-act="page" data-id="pfacts" data-p="' + esc(id) + '"><span class="hd">' + factIco(cats) + '<b>Факты</b>' + (one ? '' : '<span class="c">' + f.counter.open + ' из ' + f.counter.total + I('right', 14, 'var(--accent)', 2.2) + '</span>') + '</span>' +
-      (one ? '<span class="fn">' + f.counter.open + ' <i>из ' + f.counter.total + '</i></span><span class="bar"><i style="width:' + Math.round(100 * f.counter.open / f.counter.total) + '%"></i></span>' :
-        '<span class="fc">' + cats.filter(function (c) { return c.total; }).map(function (c) { return '<span class="f"><span class="t">' + esc(c.id === 'mission' ? 'Служение' : c.title || FCAT[c.id]) + '<i>' + c.open + '/' + c.total + '</i></span><span class="bar"><i style="width:' + Math.round(100 * c.open / c.total) + '%"></i></span></span>'; }).join('') + '</span>') + '</button>']); }
-    if (one) return t.length ? '<div class="ptiles g2">' + t.map(function (x) { return x[1]; }).join('') + '</div>' : '';
-    var pair = t.filter(function (x) { return x[0] === 'fam' || x[0] === 'lnk'; }), rest = t.filter(function (x) { return x[0] !== 'fam' && x[0] !== 'lnk'; });
-    return '<div class="ptiles">' + (pair.length ? '<div class="g2">' + pair.map(function (x) { return x[1]; }).join('') + '</div>' : '') + rest.map(function (x) { return x[1]; }).join('') + '</div>';
+    var L = pLinks(b), fam = L.vis.filter(function (l) { return inCat(l, 'family'); }), evs = pEvents(id), le = lastEvent(evs), t = [];
+    var hd = function (ico, title, cnt, arrow) { return '<span class="hd">' + (ico ? '<span class="ic">' + ico + '</span>' : '') + '<b>' + title + '</b>' + (cnt !== '' ? '<span class="c">' + cnt + (arrow ? I('right', 14, 'var(--accent)', 2.2) : '') + '</span>' : '') + '</span>'; };
+    if (fam.length || b.familyTree) t.push('<button class="ptile" data-act="page" data-id="pfamily" data-p="' + esc(id) + '">' + hd(famIco('var(--m-person)'), 'Семья', fam.length || '') + (fam.length ? '<span class="stk">' + stackAv(fam, 3) + '</span>' : '<span class="evl">Родословное древо</span>') + '</button>');
+    if (L.vis.length) t.push('<button class="ptile" data-act="page" data-id="plinks" data-p="' + esc(id) + '">' + hd(lnkIco('var(--r-ally)'), 'Связи', L.vis.length) + '<span class="num3">' + catCounts(L.vis) + '</span></button>');
+    var pair = t.length ? '<div class="g2' + (t.length === 1 ? ' solo' : '') + '">' + t.join('') + '</div>' : '';
+    var chr = evs.length ? '<button class="ptile wide" data-act="page" data-id="pchron" data-p="' + esc(id) + '">' + hd(chrIco('var(--m-place)'), 'Хроника', evs.length + ' ' + plural(evs.length, 'событие', 'события', 'событий'), true) + '<span class="bars' + (one ? ' sm' : '') + '">' + bars(id, evs) + '</span>' +
+      (le ? '<span class="ev"><span class="c">' + chOf(le.ref) + '</span><span><strong>' + esc(le.title) + '</strong><span class="m">Последнее прочитанное · ' + esc(rangeRef(le.ref)) + '</span></span></span>' : '<span class="evl">Впереди ' + evs.length + ' ' + plural(evs.length, 'событие', 'события', 'событий') + '</span>') + '</button>' : '';
+    return pair || chr ? '<div class="ptiles">' + pair + chr + '</div>' : '';
   }
   function openPerson(id, verse) {
     var e = ent(id), b = personBlock(id) || {}, d = pDesc(b);
     var h = pHead(id, b, { h: 224, base: '--sheet', bw: 200, bh: 192, pad: 0, top: 40, cw: 190, tags: 2 }) +
-      '<div class="pbody"><div id="alltags"></div>' + (d ? '<p class="desc">' + esc(d) + '</p>' : '') + firstLine(e, id) + pTiles(id, b, true) +
-      '<button class="btn w" data-act="page" data-id="person" data-p="' + esc(id) + '">Подробнее</button></div>';
+      '<div class="pbody plbody"><div id="alltags"></div>' + (d ? '<p class="desc">' + esc(d) + '</p>' : '') + firstLine(e, id) + pTiles(id, b, true) + pFactsBlock(id, true) +
+      '<div class="plact"><button class="btn" data-act="page" data-id="person" data-p="' + esc(id) + '">Подробнее</button></div></div>';
     openSheet(h, { label: e.name, x: 1, cls: 'hero', re: function () { openPerson(id, verse); } });
     var sh = app.querySelector('.sheet'); if (sh) sh.style.background = 'var(--sheet)';
   }
   function pagePerson(id) {
     var e = ent(id), b = personBlock(id) || {}, d = pDesc(b);
     var body = pHead(id, b, { h: 296, base: '--ground', hold: 62, bw: 250, bh: 224, pad: 4, top: 100, cw: 168, tags: 3 }) +
-      '<div class="pbody hub"><div id="alltags"></div>' + (d ? '<p class="desc">' + esc(d) + '</p>' : '') + firstLine(e, id) + pTiles(id, b, false) + (b.nameNote ? '<p class="meta" style="margin:0 4px">' + esc(b.nameNote) + '</p>' : '') + '</div>';
+      '<div class="pbody hub plbody"><div id="alltags"></div>' + (d ? '<p class="desc">' + esc(d) + '</p>' : '') + firstLine(e, id) + pTiles(id, b, false) + pFactsBlock(id) + (b.nameNote ? '<p class="meta" style="margin:0 4px">' + esc(b.nameNote) + '</p>' : '') + '</div>';
     return shell(body);
   }
+  /* Портрет из списка переезжает в шапку: копия бюста летит от кружка аватара на своё место (только transform). */
+  function flyBust(from) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var sc = app.querySelector('.screen:not(.ghost .screen) .phead.v2'); sc = sc && sc.closest('.screen'); var im = sc && sc.querySelector('.phead.v2 img.bust');
+    if (!im || !im.complete || !im.naturalWidth) return;
+    var fr = frameOf(im.getAttribute('src')); if (!fr) return;
+    var a = app.getBoundingClientRect(), s = sc.getBoundingClientRect(), r = im.getBoundingClientRect(), w = r.width, h = r.height, x = r.left - s.left, y = r.top - s.top;
+    var k = from.width / (fr[6] * h), fx = fr[4] * w, fy = fr[5] * h, dx = from.left + from.width / 2 - a.left - (x + fx), dy = from.top + from.height / 2 - a.top - (y + fy);
+    var c = im.cloneNode(); c.className = 'bfly'; c.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h + 'px;transform-origin:' + fx + 'px ' + fy + 'px';
+    app.appendChild(c); im.style.visibility = 'hidden';
+    var done = function () { if (!c.parentNode) return; c.remove(); im.style.visibility = ''; im.classList.add('seen'); };
+    var an = c.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + k + ')', opacity: .6 }, { opacity: 1, offset: .35 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'both' });
+    an.onfinish = done; an.oncancel = done; setTimeout(done, 700);
+  }
+  app.addEventListener('click', function (e) {
+    var t = e.target.closest('.lbk[data-id=person]'), av = t && t.querySelector('.av'); if (!av) return;
+    var from = av.getBoundingClientRect(); setTimeout(function () { flyBust(from); }, 0);
+  }, true);
   // Шапка подстраниц досье: аватар героя, раздел и подпись
   function pTop(id, title, sub) { return '<div class="ptop2">' + (isM(id) ? '<span class="av s40" style="display:flex;align-items:center;justify-content:center;background:var(--surface-2)">' + I('pin', 20, 'var(--m-place)', 2) + '</span>' : avatarOf(id, 's40')) + '<span><b>' + esc(title) + '</b><span>' + esc(sub) + '</span></span></div>'; }
   function linkRow(l) {
@@ -2152,7 +2491,7 @@
     if (n < 5) {
       body += '<div class="lgrp">' + order.map(function (c) { return '<div class="lsub">' + esc(LCAT[c][0]) + '</div>' + L.vis.filter(function (l) { return l.cat === c; }).map(linkRow).join(''); }).join('') + '</div>';
       var pl = []; pEvents(id).forEach(function (ev) { if (ev.place && chOpen(chOf(ev.ref)) && !pl.some(function (x) { return x[0] === ev.place; })) pl.push([ev.place, ev.ref]); });
-      if (pl.length) body += '<div class="lsub" style="padding-top:26px">ГДЕ ЭТО БЫЛО</div>' + pl.map(function (x) { var p = ent(x[0]); return '<button class="lrow pl" data-act="ent" data-id="' + esc(x[0]) + '"><span class="ic">' + I('pin', 20, 'var(--m-place)') + '</span><span><b>' + esc(p.name) + '</b><small>' + esc((p.short ? p.short + ' · ' : '') + rangeRef(x[1])) + '</small></span></button>'; }).join('');
+      if (pl.length) body += '<div class="lsub" style="padding-top:26px">Где это было</div>' + pl.map(function (x) { var p = ent(x[0]); return '<button class="lrow pl" data-act="ent" data-id="' + esc(x[0]) + '"><span class="ic">' + I('pin', 20, 'var(--m-place)') + '</span><span><b>' + esc(p.name) + '</b><small>' + esc((p.short ? p.short + ' · ' : '') + rangeRef(x[1])) + '</small></span></button>'; }).join('');
     } else {
       var op = ui.lgOpen && ui.lgOpen.hero === id ? ui.lgOpen.cat : null;
       body += '<div class="lgrp">' + order.map(function (c) {
@@ -2178,16 +2517,8 @@
     return shell(body);
   }
   function pageFactsP(id) {
-    var e = ent(id), f = pFacts(id); if (!f) return shell(pTop(id, 'Факты', e.name));
-    var op = ui.fcOpen && ui.fcOpen.hero === id ? ui.fcOpen.cat : (f.categories.filter(function (c) { return c.total; })[0] || {}).id;
-    var body = pTop(id, 'Факты', e.name + ' · ' + f.counter.open + ' из ' + f.counter.total);
-    body += '<div class="lgrp">' + f.categories.filter(function (c) { return c.total; }).map(function (c) {
-      var on = op === c.id;
-      return '<button class="lg fcg" data-act="fcopen" data-id="' + c.id + '" aria-expanded="' + on + '"><b>' + esc(c.title || FCAT[c.id]) + '</b><span class="fbar"><span class="bar"><i style="width:' + Math.round(100 * c.open / c.total) + '%"></i></span></span><span class="n">' + c.open + '/' + c.total + '</span>' + I(on ? 'down' : 'right', 16, on ? 'currentColor' : 'var(--accent)', 2.2) + '</button>' +
-        (on ? '<div class="lopen facts">' + (c.items || []).map(function (x) { return '<div class="fact"><b>' + esc(x.title) + '</b><p>' + lr(esc(x.short)) + '</p><span class="mono num">' + lr(esc(ref(x.ref)) + (srcRefs((x.sources || []).filter(function (q) { return q.ref !== ref(x.ref); })) ? ' · Источник: ' + esc(srcRefs((x.sources || []).filter(function (q) { return q.ref !== ref(x.ref); }))) : '')) + '</span></div>'; }).join('') +
-          (c.locked || []).map(function (x) { return '<button class="fact lock" data-act="findday" data-id="' + esc(x.factId) + '" data-v="' + x.ref + '"><span class="q">' + OWL(30) + '</span><span class="t"><b>' + esc(x.question) + '</b><span class="mono">Ответ в тексте · ' + esc(ref(x.ref)) + '</span></span>' + I('right', 18, 'var(--accent)', 2) + '</button>'; }).join('') + '</div>' : '');
-    }).join('') + '</div>';
-    return shell(body);
+    var e = ent(id);
+    return shell(pTop(id, 'Факты', e.name) + '<div class="pbody plbody">' + (pFactsBlock(id) || '<div class="empty">Фактов пока нет</div>') + '</div>');
   }
   function pageFamily(id) {
     var e = ent(id), b = personBlock(id) || {}, L = pLinks(b), fam = L.vis.filter(function (l) { return inCat(l, 'family'); }), inTree = {};
@@ -2195,7 +2526,7 @@
     if (b.familyTree) { b.familyTree.nodes.forEach(function (x) { inTree[x.entityId] = 1; }); tr = famTree(b.familyTree, id); n = famCnt.n; k = famCnt.hid; }
     var body = pTop(id, 'Семья', e.name + (n ? ' · ' + n + ' ' + plural(n, 'человек', 'человека', 'человек') + (k ? ' (+' + k + ')' : '') : '')) + (tr ? '<div class="sec-h" style="margin:8px 20px 4px">Родословное древо</div>' + tr : '');
     var rest = fam.filter(function (l) { return !inTree[l.entityId]; });
-    if (rest.length) body += '<div class="lgrp">' + (b.familyTree ? '<div class="lsub">ЕЩЁ РОДСТВО</div>' : '') + rest.map(function (l) { return linkRow(l.famVerb ? Object.assign({}, l, { verb: l.famVerb }) : l); }).join('') + '</div>';
+    if (rest.length) body += '<div class="lgrp">' + (b.familyTree ? '<div class="lsub">Ещё родство</div>' : '') + rest.map(function (l) { return linkRow(l.famVerb ? Object.assign({}, l, { verb: l.famVerb }) : l); }).join('') + '</div>';
     return shell(body);
   }
   /* Вход в формат с главной: сначала сам формат (библиотека), настройки — шестерёнкой */
@@ -2970,10 +3301,6 @@
   }
 
   /* ---------- Карточка места (холст PAVMYJrmToQZEcrn9cTTJy, place-card-brief.md «ИТОГ») ---------- */
-  var PCAT = { power: ['Власть и политика', '#A596E0'], faith: ['Вера и обычаи', '#D9AE5E'], life: ['Занятия и быт', '#D08A6E'], nature: ['Природа и климат', '#7DBB93'] };
-  var PCS = { power: 'Власть', faith: 'Вера', life: 'Быт', nature: 'Природа' };
-  var PCI = { power: '<path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3 10h18L12 4z"/>', faith: '<path d="M12 3c2 2.5 3 4.5 3 6.5a3 3 0 0 1-6 0C9 7.5 10 5.5 12 3z"/><path d="M7 15h10l-1.5 6h-7z"/>', life: '<path d="M9 3h6M10 3v3c-3 1.5-4.5 4.5-4 8 .5 4 3 7 6 7s5.5-3 6-7c.5-3.5-1-6.5-4-8V3"/>', nature: '<path d="M5 20c0-9 6-15 15-15-.5 9-6 15-15 15z"/><path d="M5 20l9-9"/>' };
-  function pcIco(c, sz, col) { return I('x', sz, col || PCAT[c][1], 2).replace('</svg>', (PCI[c] || '') + '</svg>'); }
   // Место «внутри» открыто, когда прочитана глава его первого упоминания (без спойлеров)
   var MOBJ = {};  // ключ карты «тип:ключ» → карточка из сообщения bsa-map-select {name, kind, sub, desc, certainty, color, tags, gospel, refs, path, inside}
   function isM(id) { return String(id).indexOf('map:') === 0; }
@@ -3009,7 +3336,7 @@
   function pName(id) { return isM(id) ? (MOBJ[String(id).slice(4)] || {}).name || 'Место' : ent(id).name; }
   function plOpenTag(id, label) { return '<button class="tag" data-act="' + (isM(id) ? 'mplace" data-id="' + esc(String(id).slice(4)) : 'ent" data-id="' + esc(id)) + '">' + esc(label) + '</button>'; }
   // Факты карты для объектов вне Ин (data/place-facts-v1.js): тот же вид, что у фактов Путеводителя
-  function mFacts(key) { var a = (window.BSA_PLACE_FACTS || {})[key]; return a && a.length ? a.map(function (x) { return { cat: x.cat, dir: x.dir, title: x.text, short: x.note || '', ref: x.label || '', verseId: /^JHN\.\d+\.\d+/.test(x.ref || '') ? x.ref.split('-')[0] : null, source: x.source, src: x.src === 'history' ? 'history' : 'scripture' }; }) : null; }
+  function mFacts(key) { var a = (window.BSA_PLACE_FACTS || {})[key]; return a && a.length ? a.map(function (x) { return { dir: x.dir, cat: x.cat, certainty: x.certainty, title: x.text, short: x.note || '', ref: x.label || '', verseId: /^JHN\.\d+\.\d+/.test(x.ref || '') ? x.ref.split('-')[0] : null, source: x.source, src: x.src === 'history' ? 'history' : 'scripture' }; }) : null; }
   function plFirst(k) { var x = INNER_BY[k]; if (x && x.firstRef) return chOf(x.firstRef); var m = 99; (ENT.mentions || []).forEach(function (r) { if (r.e === k) m = Math.min(m, chOf(r.v)); }); return m === 99 ? 0 : m; }
   function placeByName(name) { var r = null; Object.keys(ENT.entities).forEach(function (k) { if (!r && k.indexOf('place:') === 0 && ENT.entities[k].name === name) r = k; }); return r; }
   // Путь вверх: государство/единица › область (если это не само место)
@@ -3022,14 +3349,22 @@
     }
     return out.length ? '<div class="plpath">' + out.map(function (x, i) { return (i ? '<i>›</i>' : '') + (x[1] ? '<button data-act="page" data-id="place" data-p="' + esc(x[1]) + '">' + esc(x[0]) + '</button>' : '<span>' + esc(x[0]) + '</span>'); }).join('') + '</div>' : '';
   }
-  // События места: само место или места его области. Хроника = события (events) и сцены места (scenes: что здесь происходит или говорится)
-  var CHRON = null;
-  function chronAll() { var vk = function (e) { return chOf(e.ref) * 1000 + vOf(e.ref); }; return CHRON || (CHRON = (ENT.events || []).concat(ENT.scenes || []).sort(function (a, b) { return vk(a) - vk(b); })); }
-  function plEvents(id) {
-    if (isM(id)) { var set = {}; mEntIn(id).forEach(function (k) { set[k] = 1; plInside(k).forEach(function (q) { set[q] = 1; }); }); return chronAll().filter(function (ev) { return set[ev.place] || set[INNER.ev[ev.id]]; }); }
+  // События места: само место или места его области
+  function plAt(id, list) {
+    if (isM(id)) { var set = {}; mEntIn(id).forEach(function (k) { set[k] = 1; plInside(k).forEach(function (q) { set[q] = 1; }); }); return list.filter(function (ev) { return set[ev.place] || set[INNER.ev[ev.id]]; }); }
     var inside = {}; plInside(id).forEach(function (k) { inside[k] = 1; });
-    return chronAll().filter(function (ev) { return ev.place === id || inside[ev.place] || inside[INNER.ev[ev.id]] || INNER.ev[ev.id] === id; });
+    return list.filter(function (ev) { return ev.place === id || inside[ev.place] || inside[INNER.ev[ev.id]] || INNER.ev[ev.id] === id; });
   }
+  function plEvents(id) { return plAt(id, ENT.events || []); }
+  function vKey(r) { var m = /^JHN\.(\d+)\.(\d+)/.exec(r || ''); return m ? m[1] * 1000 + +m[2] : 1e9; }
+  // Хроника: события и сцены (ENT.scenes — то, что происходит там, где нет отдельного события), по порядку текста
+  function plChron(id) {
+    var ev = plEvents(id), sc = plAt(id, ENT.scenes || []).map(function (s) { return { id: s.id, ref: s.ref, place: s.place, participants: s.participants || [], title: s.title || s.text || verseCut(s.ref.split('-')[0]) }; });
+    return ev.concat(sc).sort(function (a, b) { return vKey(a.ref) - vKey(b.ref); });
+  }
+  function verseCut(vid) { var t = verseQuote(vid, true).slice(1, -1); return t.length > 110 ? '«' + t.slice(0, 108).replace(/\s+\S*$/, '') + '…»' : '«' + t + '»'; }
+  // Стихи, где место только названо (когда ни событий, ни сцен нет)
+  function plMentions(id) { var seen = {}; return (ENT.mentions || []).filter(function (m) { return m.e === id && !seen[m.v] && (seen[m.v] = 1); }).sort(function (a, b) { return vKey(a.v) - vKey(b.v); }); }
   var INNER = window.BSA_INNER || { inner: [], ev: {} }, INNER_BY = {}; INNER.inner.forEach(function (x) { INNER_BY[x.id] = x; });
   function plName(k) { return (INNER_BY[k] && INNER_BY[k].name) || ent(k).name; }
   function plInside(id) {
@@ -3054,85 +3389,86 @@
     var path = plPath(id, b); if (path) h = h.replace('<div style="display:flex;flex-direction:column;gap:4px"><h2', path + '<div style="display:flex;flex-direction:column;gap:4px"><h2');
     return h;
   }
-  function plTiles(id, one, prev) {
-    var evs = plEvents(id), le = lastEvent(evs), fs = plFacts(id), ins = plInside(id), t = [];
-    var hd = function (ico, title, cnt) { return '<span class="hd"><span class="ic">' + ico + '</span><b>' + title + '</b>' + (cnt !== '' ? '<span class="c">' + cnt + I('right', 14, 'var(--accent)', 2.2) + '</span>' : '') + '</span>'; };
-    if (!evs.length && prev) t.push('<div class="ptile wide">' + hd(chrIco('#5FC2C9'), 'Хроника', '') + '<span class="evl">В прочитанных главах событий здесь нет</span></div>');
+  function plSec(title, count, body, cls) { return body ? '<section class="plsec' + (cls ? ' ' + cls : '') + '"><h3>' + title + (count ? '<span>' + count + '</span>' : '') + '</h3>' + body + '</section>' : ''; }
+  // Хроника в карточке: есть события — полоса глав и последнее прочитанное; только названо — стихи строками
+  function plChronBlock(id) {
+    var evs = plChron(id), le = lastEvent(evs);
     if (evs.length) {
-      var who = le ? (le.participants || []).filter(function (p) { return p.indexOf('person:') === 0; }) : [];
-      t.push('<button class="ptile' + (one ? '' : ' wide') + '" data-act="page" data-id="plchron" data-p="' + esc(id) + '">' + hd(chrIco('#5FC2C9'), 'Хроника', one ? '' : 'Ин') + '<span class="bars' + (one ? ' sm' : '') + '">' + bars(id, evs) + '</span>' +
-        (le && one ? '<span class="evl">' + esc(le.title) + ' · Ин ' + chOf(le.ref) + '</span>' : le ? '<span class="ev">' + (who.length && H.on('bsa.dossier') ? '<span class="stk">' + who.slice(0, 2).map(function (p) { return '<span class="sav">' + avatarOf(p, 's28') + '</span>'; }).join('') + '</span>' : '<span class="c">' + chOf(le.ref) + '</span>') + '<span><strong>' + esc(le.title) + '</strong><span class="m">Последнее прочитанное · ' + esc(rangeRef(le.ref)) + '</span></span></span>' : '<span class="evl">В прочитанных главах событий здесь пока нет</span>') + '</button>');
+      var who = le && H.on('bsa.dossier') ? (le.participants || []).filter(function (p) { return p.indexOf('person:') === 0; }).slice(0, 3) : [];
+      return plSec('Хроника', evs.length + ' ' + plural(evs.length, 'эпизод', 'эпизода', 'эпизодов'),
+        '<button class="plchr" data-act="page" data-id="plchron" data-p="' + esc(id) + '"><span class="bars">' + bars(id, evs) + '</span>' +
+        (le ? '<span class="ev"><span class="c">' + chOf(le.ref) + '</span><span class="t"><b>' + esc(le.title) + '</b><small>Последнее прочитанное · ' + esc(rangeRef(le.ref)) + '</small></span>' + (who.length ? '<span class="stk">' + who.map(function (p) { return '<span class="sav">' + avatarOf(p, 's28') + '</span>'; }).join('') + '</span>' : '') + I('right', 16, 'var(--meta)', 2.2) + '</span>' :
+          '<span class="ev"><span class="c">' + I('lock', 16, 'currentColor', 2) + '</span><span class="t"><b>Всё ещё впереди</b><small>Эпизоды откроются по мере чтения</small></span>' + I('right', 16, 'var(--meta)', 2.2) + '</span>') + '</button>');
     }
-    if (fs) {
-      var byc = {}; fs.forEach(function (f) { (byc[f.cat || 'none'] = byc[f.cat || 'none'] || []).push(f); });
-      var cats = Object.keys(PCAT).filter(function (c) { return byc[c]; });
-      t.push('<button class="ptile' + (one ? '' : ' wide') + '" data-act="page" data-id="plfacts" data-p="' + esc(id) + '">' + hd(I('info', 14, 'var(--lime)', 2.2), 'Факты о локации', fs.length) +
-        (cats.length && !one ? '<span class="plcats">' + cats.map(function (c) { return '<span class="plc"><span class="pi" style="background:' + PCAT[c][1] + '2E">' + pcIco(c, 16) + '</span><b>' + PCAT[c][0] + '</b><span class="fig">' + byc[c].map(function (f) { return '<i class="' + (f.src === 'history' ? 'h' : 's') + '" style="--c:' + PCAT[c][1] + '"></i>'; }).join('') + '</span></span>'; }).join('') + '</span><span class="plleg"><span><i class="s"></i>из Писания</span><span><i class="h"></i>из истории</span></span>' :
-          '<span class="evl">' + fs.length + ' ' + plural(fs.length, 'факт', 'факта', 'фактов') + (cats.length ? ' · ' + cats.map(function (c) { return PCS[c].toLowerCase(); }).join(', ') : '') + '</span>') + '</button>');
-    }
-    if (isM(id) && !one && !prev) {   // объект карты: что внутри (области, города) и что о нём в Библии
-      var b = mBlock(id), mi = (b.inside || []).map(function (x) { return [mapId(x[0]), x[1]]; }), mOpen = mi.filter(function (x) { return isM(x[0]) || chOpen(plFirst(x[0])); }), mMore = mi.length - mOpen.length;
-      if (mi.length) t.push('<div class="ptile wide plins">' + hd(I('pin', 14, 'var(--m-place)', 2.2), b.mtype === 'unit' ? 'Области и места' : b.mtype === 'place' ? 'Внутри города' : 'Внутри области', '') + '<span class="tags">' + mOpen.map(function (x) { return plOpenTag(x[0], x[1]); }).join('') + (mMore ? '<span class="tag more">ещё ' + mMore + '</span>' : '') + '</span></div>');
-      if (b.gospel || b.refs.length) t.push('<div class="ptile wide plbib">' + hd(I('book', 14, 'var(--lime)', 2.2), 'В Библии', '') + (b.gospel ? '<p class="plgos">' + esc(b.gospel) + '</p>' : '') + b.refs.map(function (r) { return '<span class="plref"><b>' + esc(r.r) + '</b>' + esc(r.t) + '</span>'; }).join('') + (b.refs.length ? '<span class="plleg">Синодальный перевод</span>' : '') + '</div>');
-    }
-    var insOpen = ins.filter(function (k) { return chOpen(plFirst(k)); }), insMore = ins.length - insOpen.length;
-    if (ins.length && !one && !prev) t.push('<div class="ptile wide plins">' + hd(I('pin', 14, 'var(--m-place)', 2.2), placeBlock(id) && placeBlock(id).tagSet && placeBlock(id).tagSet.type === 'Город' ? 'Внутри города' : 'Внутри области', '') + '<span class="tags">' + insOpen.map(function (k) { return (ent(k).type === 'place' ? '<button class="tag" data-act="ent" data-id="' + esc(k) + '">' : '<span class="tag">') + esc(plName(k)) + (INNER_BY[k] && INNER_BY[k].certainty && INNER_BY[k].certainty !== 'точно' ? ' <i class="cert">?</i>' : '') + (ent(k).type === 'place' ? '</button>' : '</span>'); }).join('') + (insMore ? '<span class="tag more">ещё ' + insMore + '</span>' : '') + '</span></div>');
-    return t.length ? '<div class="ptiles' + (one ? ' g2' : '') + '">' + t.join('') + '</div>' : '';
+    if (isM(id)) return '';
+    var ms = plMentions(id), open = ms.filter(function (m) { return chOpen(chOf(m.v)); });
+    if (!ms.length) return '';
+    return plSec('В тексте', ms.length + ' ' + plural(ms.length, 'упоминание', 'упоминания', 'упоминаний'),
+      open.length ? '<div class="plrows">' + open.slice(0, 4).map(function (m) { return '<button class="plrow" data-act="goverse" data-id="' + m.v + '"><b>' + esc(ref(m.v)) + '</b><span>' + esc(verseCut(m.v)) + '</span></button>'; }).join('') + '</div>' :
+        '<p class="meta plnone">Первое упоминание — в Ин ' + chOf(ms[0].v) + '. Откроется по мере чтения.</p>');
   }
-  function plPlain(id, b, chip) { var path = plPath(id, b); return '<div class="pad plplain">' + (chip ? '<span class="chip">' + chip + '</span>' : '') + path + '<h2 style="font-size:' + nameSize(pName(id)) + 'px">' + esc(pName(id)) + '</h2><span class="role">' + esc(b.tagSet ? b.tagSet.type : b.subtitle || 'Место') + '</span>' + ({ 'предположительно': '<span class="meta">Место установлено предположительно</span>', 'по преданию': '<span class="meta">Место известно по преданию</span>' }[b.certainty] || '') + '</div>'; }
+  // Что сказано в Библии об объекте карты (стихи с карты)
+  function plBible(id, short) {
+    if (!isM(id)) return '';
+    var b = mBlock(id), refs = short ? b.refs.slice(0, 2) : b.refs;
+    if (!b.gospel && !refs.length) return '';
+    return plSec('В Библии', '', (b.gospel ? '<p class="plgos">' + lr(esc(b.gospel)) + '</p>' : '') + (refs.length ? '<div class="plrows">' + refs.map(function (r) { return '<div class="plrow"><b>' + lr(esc(r.r)) + '</b><span>' + esc(r.t) + '</span></div>'; }).join('') + '</div><p class="plleg">Синодальный перевод</p>' : ''));
+  }
+  function plFactsBlock(id, rail) {
+    var fs = plFacts(id); if (!fs) return '';
+    return plSec('Факты о месте', fs.length, factFilter(fs, { rail: rail }), 'fx');
+  }
+  function plInsideBlock(id) {
+    if (isM(id)) {
+      var b = mBlock(id), mi = (b.inside || []).map(function (x) { return [mapId(x[0]), x[1]]; }), mOpen = mi.filter(function (x) { return isM(x[0]) || chOpen(plFirst(x[0])); }), mMore = mi.length - mOpen.length;
+      return mi.length ? plSec(b.mtype === 'unit' ? 'Области и места' : b.mtype === 'place' ? 'Внутри города' : 'Внутри области', mi.length, '<div class="tags">' + mOpen.map(function (x) { return plOpenTag(x[0], x[1]); }).join('') + (mMore ? '<span class="tag more">ещё ' + mMore + '</span>' : '') + '</div>', 'plins') : '';
+    }
+    var ins = plInside(id), insOpen = ins.filter(function (k) { return chOpen(plFirst(k)); }), insMore = ins.length - insOpen.length;
+    return ins.length ? plSec(placeBlock(id) && placeBlock(id).tagSet && placeBlock(id).tagSet.type === 'Город' ? 'Внутри города' : 'Внутри области', ins.length, '<div class="tags">' + insOpen.map(function (k) { return (ent(k).type === 'place' ? '<button class="tag" data-act="ent" data-id="' + esc(k) + '">' : '<span class="tag">') + esc(plName(k)) + (INNER_BY[k] && INNER_BY[k].certainty && INNER_BY[k].certainty !== 'точно' ? ' <i class="cert">?</i>' : '') + (ent(k).type === 'place' ? '</button>' : '</span>'); }).join('') + (insMore ? '<span class="tag more">ещё ' + insMore + '</span>' : '') + '</div>', 'plins') : '';
+  }
+  // Шапка без картинки (объект карты): полоса цвета государства с карты, имя и тип
+  function plPlain(id, b, chip) {
+    var path = plPath(id, b), c = mCol(b.color) || ['#24383F', '#1B2D34'];
+    return '<div class="plplain" style="--c0:' + c[0] + ';--c1:' + c[1] + '">' + (chip ? '<span class="chip">' + chip + '</span>' : '') + path + '<h2 style="font-size:' + nameSize(pName(id)) + 'px">' + esc(pName(id)) + '</h2><span class="role">' + esc(b.tagSet ? b.tagSet.type : b.subtitle || 'Место') + '</span>' + ({ 'предположительно': '<span class="cert">Место установлено предположительно</span>', 'по преданию': '<span class="cert">Место известно по преданию</span>' }[b.certainty] || '') + '</div>';
+  }
+  function plDesc(id, b) { var e = isM(id) ? { short: '' } : ent(id); return b.desc && b.desc !== (b.subtitle || e.short) ? '<p class="desc">' + lr(esc(b.desc)) + '</p>' + (srcNote(id) || PLNOTE) : ''; }
   function openPlace(id, verse, onMap) {
-    var e = { name: pName(id) }, b = pBlock(id);
-    var h = onMap || isM(id) ? plPlain(id, b, verse ? esc(ref(verse)) : '') : (b.flatSvg || b.flat) ? plHead(id, b, '--sheet', verse ? esc(ref(verse)) : '') :
-      '<div class="pad"><span class="mono">' + esc(b.subtitle || e.short || 'Место') + '</span><h2 style="font-size:' + nameSize(e.name) + 'px">' + esc(e.name) + '</h2></div>';
-    h += '<div class="pbody" style="padding-top:12px">' + (b.desc && b.desc !== (b.subtitle || e.short) ? '<p class="desc">' + esc(b.desc) + '</p>' + (srcNote(id) || PLNOTE) : '') + plTiles(id, false, true) +
-      '<div class="two">' + (H.on('bsa.map') && !onMap ? '<button class="btn nbtn" data-act="page" data-id="map" data-p="' + esc(id) + '">' + I('map', 18, 'currentColor', 2) + 'На карте</button>' : '') + '<button class="btn nbtn" data-act="page" data-id="place" data-p="' + esc(id) + '"' + (onMap ? ' style="grid-column:1/-1"' : '') + '>Подробнее о месте</button></div></div>';
-    openSheet(h, { label: e.name, x: 1, cls: onMap || isM(id) || !(b.flatSvg || b.flat) ? '' : 'hero', re: function () { openPlace(id, verse, onMap); } });
+    var e = { name: pName(id) }, b = pBlock(id), pic = !(onMap || isM(id)) && (b.flatSvg || b.flat);
+    var h = pic ? plHead(id, b, '--sheet', verse ? esc(ref(verse)) : '') : plPlain(id, b, verse ? esc(ref(verse)) : '');
+    var canMap = H.on('bsa.map') && !onMap;
+    h += '<div class="pbody plbody">' + plDesc(id, b) + plFactsBlock(id, true) + plChronBlock(id) + plBible(id, true) +
+      '<div class="plact">' + (canMap ? '<button class="btn quiet" data-act="page" data-id="map" data-p="' + esc(id) + '">' + I('map', 18, 'currentColor', 2) + 'На карте</button>' : '') + '<button class="btn" data-act="page" data-id="place" data-p="' + esc(id) + '">Подробнее</button></div></div>';
+    openSheet(h, { label: e.name, x: 1, cls: pic ? 'hero' : 'hero plm', re: function () { openPlace(id, verse, onMap); } });
     var sh = app.querySelector('.sheet'); if (sh) sh.style.background = 'var(--sheet)';
   }
   function pagePlace(id) {
-    var e = { name: pName(id) }, b = pBlock(id);
-    var body = (b.flatSvg || b.flat || b.flatEmbed ? plHead(id, b, '--ground') : '<div style="height:96px"></div>' + plPlain(id, b)) + '<div class="pbody hub" style="padding-top:12px">' + (b.desc ? '<p class="desc">' + esc(b.desc) + '</p>' + (srcNote(id) || PLNOTE) : '') + plTiles(id, false) + '</div>';
-    return shell(body, { right: H.on('bsa.map') ? '<button class="glass" data-act="page" data-id="map" data-p="' + esc(id) + '" aria-label="На карте">' + I('map', 20, 'currentColor', 2) + '</button>' : '' });
+    var b = pBlock(id), pic = b.flatSvg || b.flat || b.flatEmbed;
+    var body = (pic ? plHead(id, b, '--ground') : plPlain(id, b)) + '<div class="pbody hub plbody">' + plDesc(id, b) +
+      (H.on('bsa.map') ? '<button class="btn w" data-act="page" data-id="map" data-p="' + esc(id) + '">' + I('map', 18, 'currentColor', 2) + 'Показать на карте</button>' : '') +
+      plFactsBlock(id) + plChronBlock(id) + plInsideBlock(id) + plBible(id) + '</div>';
+    return shell(body);
   }
   function pagePlChron(id) {
-    var e = { name: pName(id) }, evs = plEvents(id), open = evs.filter(function (ev) { return chOpen(chOf(ev.ref)); });
+    var e = { name: pName(id) }, evs = plChron(id), open = evs.filter(function (ev) { return chOpen(chOf(ev.ref)); });
     var body = pTop(id, 'Хроника', e.name);
     body += '<button class="plbook" data-act="g" data-g="plbook" aria-expanded="' + !!ui.plBook + '"><b>Евангелие от Иоанна</b>' + I(ui.plBook ? 'up' : 'down', 18, 'currentColor', 2.2) + '</button>';
     if (ui.plBook) body += '<div class="plbooks"><span class="lsub">Книги, где есть ' + esc(e.name) + '</span><button class="on" data-act="g" data-g="plbook"><b>Евангелие от Иоанна</b><span>' + evs.length + '</span></button>' + ['Евангелие от Матфея', 'Евангелие от Марка', 'Евангелие от Луки'].map(function (x) { return '<span class="off"><b>' + x + '</b><span>скоро</span></span>'; }).join('') + '</div>';
-    body += '<div class="cdash"><span class="bars big">' + bars(id, evs) + '</span><span class="cnum"><span>ИН 1</span><span>5</span><span>10</span><span>15</span><span>21</span></span><span class="clg"><span><i style="background:#5FC2C9"></i>прочитано</span><span><i style="background:var(--ink)"></i>сейчас</span><span><i style="background:#3A4A51"></i>впереди</span></span></div>';
+    body += '<div class="cdash"><span class="bars big">' + bars(id, evs) + '</span><span class="cnum"><span>Ин 1</span><span>5</span><span>10</span><span>15</span><span>21</span></span><span class="clg"><span><i style="background:#5FC2C9"></i>прочитано</span><span><i style="background:var(--ink)"></i>сейчас</span><span><i style="background:#3A4A51"></i>впереди</span></span></div>';
     var last = 0; body += '<div class="rail">' + open.map(function (ev) {
       var c = chOf(ev.ref), s = '';
       if (c !== last) { last = c; s += '<div class="chap' + (c === ui.ch && !H.isRead(c) ? ' now' : '') + '"><span class="c">' + c + '</span><b>Глава ' + c + (c === ui.ch && !H.isRead(c) ? ' · сейчас' : '') + '</b></div>'; }
       var who = (ev.participants || []).filter(function (p) { return p.indexOf('person:') === 0; });
       return s + '<button class="cev" data-act="goverse" data-id="' + ev.ref.split('-')[0] + '"><span class="n"><i></i></span><span class="x"><b>' + esc(ev.title) + '</b><span class="m">' + esc(rangeRef(ev.ref) + (INNER.ev[ev.id] && INNER.ev[ev.id] !== id ? ' · ' + plName(INNER.ev[ev.id]) : ev.place && ev.place !== id ? ' · ' + ent(ev.place).name : '')) + '</span>' + (who.length && H.on('bsa.dossier') ? '<span class="mini">' + who.slice(0, 5).map(function (p) { return avatarOf(p, 's22'); }).join('') + '</span>' : '') + '</span></button>';
     }).join('') + '</div>';
-    var ahead = evs.length - open.length; if (ahead) body += '<div class="plahead"><b>' + ahead + '</b><span><b>' + plural(ahead, 'событие', 'события', 'событий') + ' впереди</b><span>откроются в процессе чтения</span></span></div>';
+    var ahead = evs.length - open.length; if (ahead) body += '<div class="plahead"><b>' + ahead + '</b><span><b>' + plural(ahead, 'эпизод', 'эпизода', 'эпизодов') + ' впереди</b><span>откроются в процессе чтения</span></span></div>';
     return shell(body);
   }
   function pagePlFacts(id) {
-    var e = { name: pName(id) }, all = plFacts(id) || [], src = ui.plSrc || 'all';
-    var fs = all.filter(function (f) { return src === 'all' || (src === 'history' ? f.src === 'history' : f.src !== 'history'); });
-    var cats = Object.keys(PCAT).filter(function (c) { return fs.some(function (f) { return f.cat === c; }); }), cat = cats.indexOf(ui.plCat) >= 0 ? ui.plCat : cats[0];
-    var list = cat ? fs.filter(function (f) { return f.cat === cat; }) : fs, i = Math.max(0, Math.min(list.length - 1, ui.plFi || 0)), f = list[i];
-    var body = pTop(id, 'Факты о локации', e.name) + '<button class="plsrc" data-act="g" data-g="plsrc"><i class="s"></i><i class="h"></i><b>' + { all: 'Всё вместе', scripture: 'Из Писания', history: 'Из истории' }[src] + '</b><span>· сменить</span>' + I('down', 14, 'currentColor', 2) + '</button>';
-    if (cats.length) body += '<div class="pltabs">' + cats.map(function (c) { var n = fs.filter(function (f) { return f.cat === c; }).length; return '<button class="' + (c === cat ? 'on' : '') + '" style="--c:' + PCAT[c][1] + '" data-act="g" data-g="plcat" data-id="' + c + '" aria-label="' + PCAT[c][0] + ', ' + n + '">' + pcIco(c, 18) + '<b>' + PCS[c] + '</b><i>' + n + '</i></button>'; }).join('') + '</div>';
-    if (!f) return shell(body + '<div class="empty">Фактов пока нет</div>');
-    var col = (PCAT[f.cat] || ['Факт', '#8FA3AB'])[1];
-    body += '<div class="plfact" id="plfact" style="--c:' + col + '"><span class="plwm" aria-hidden="true">' + (f.cat ? pcIco(f.cat, 150, col) : '') + '</span><div class="plfh"><span class="pi">' + (f.cat ? pcIco(f.cat, 20, col) : I('info', 18, col, 2)) + '</span><span><span class="glab" style="color:' + col + '">' + esc((PCAT[f.cat] || ['Факт'])[0]) + '</span><span class="plsr"><i class="' + (f.src === 'history' ? 'h' : 's') + '"></i>' + (f.src === 'history' ? 'Факт из истории' : 'Факт из Писания') + '</span></span></div>' +
-      '<b class="plft">' + esc(f.title) + '</b>' + (f.short ? '<p class="plfs">' + lr(esc(f.short)) + '</p>' : '') + (f.verseId ? '<button class="plfr" data-act="goverse" data-id="' + f.verseId + '"><i class="s"></i>' + esc(f.ref || rangeRef(f.verseId)) + ' · открыть в тексте ›</button>' : f.ref ? '<span class="plfr"><i class="s"></i>' + lr(esc(f.ref)) + '</span>' : f.source ? '<button class="plfr" data-act="toast" data-msg="' + esc('Источник: ' + f.source) + '"><i class="h" style="border:1.4px solid currentColor;border-radius:50%;box-sizing:border-box"></i>' + esc(f.source) + ' · об источнике ›</button>' : '') + '</div>';
-    body += '<div class="plnav"><button data-act="g" data-g="plfi" data-id="' + (i - 1) + '"' + (i ? '' : ' disabled') + ' aria-label="Предыдущий факт">' + I('left', 18, 'currentColor', 2) + '</button><span><b>Факт ' + (i + 1) + ' из ' + list.length + '</b><span class="dots">' + list.map(function (x, k) { return '<i class="' + (k === i ? 'on' : '') + '" style="--c:' + col + '"></i>'; }).join('') + '</span></span><button data-act="g" data-g="plfi" data-id="' + (i + 1) + '"' + (i < list.length - 1 ? '' : ' disabled') + ' aria-label="Следующий факт">' + I('right', 18, 'currentColor', 2) + '</button></div>';
-    return shell(body);
+    var e = { name: pName(id) }, all = plFacts(id) || [];
+    return shell(pTop(id, 'Факты о месте', e.name) + (all.length ? '<div class="plfx">' + factFilter(all) + '</div>' : '<div class="empty">Фактов пока нет</div>'));
   }
-  function plSwipe() {
-    var c = document.getElementById('plfact'); if (!c) return; var x0 = null;
-    c.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-    c.addEventListener('touchend', function (e) { if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) { ui.plFi = (ui.plFi || 0) + (dx < 0 ? 1 : -1); render(); } });
-  }
-  function plSrcSheet() {
-    var opts = [['scripture', 'Из Писания', 'Только то, что сказано в Библии, со стихом'], ['history', 'Из истории', 'Что известно из историков и археологии'], ['all', 'Всё вместе', 'Оба вида фактов, с пометкой источника']];
-    openSheet('<div class="pad"><h2 style="font-size:24px">Какие факты показывать</h2>' + opts.map(function (o) { return '<button class="setrow" data-act="g" data-g="plsrcset" data-id="' + o[0] + '" style="flex-direction:column;align-items:flex-start;gap:2px"><b>' + o[1] + ((ui.plSrc || 'all') === o[0] ? ' ✓' : '') + '</b><span class="meta">' + o[2] + '</span></button>'; }).join('') + '</div>', { label: 'Факты' });
-  }
-
+  function plSwipe() {}      // листания по одной карточке больше нет (вызовы остались в 01 и 11)
+  function plSrcSheet() {}
   /* ---------- Путеводитель (bsa.research): экраны по холсту 9AX8hahYYFSbBBXVZMfjot и guide/ui-rules.md ---------- */
   var GR = 'bsa.research';
   function G() { return H.on(GR); }

@@ -146,10 +146,153 @@
   // Камера живого превью (x,z,dist) — полная карта стартует в том же кадре, если открыта для того же места/маршрута
   var mapCam = null;
   function mapKey(src) { var m = /[?&]((?:place|route)=[^&]*)/.exec(src || ''); return m ? decodeURIComponent(m[1]) : ''; }
+  /* ---------- Живая карта под интерфейсом ---------- */
+  // Карта лежит отдельным слоем под приложением и остаётся «тёплой»: второй раз открывается без загрузки.
+  // Страница карты в приложении прозрачна; вход и выход — жест «интерфейс расходится» (04-viewer.js).
+  var mapHost = null, mapWant = null, mapNow = '', mapReady = false, mapBusy = false, mapChOn = false, mapSplit = 0;
+  function mapGround(sel) {
+    var id = ROUTE_BY_ID[sel] ? ROUTE_BY_ID[sel].to : sel;
+    return /^place:/.test(id || '') ? 'assets/map/flat/place-' + id.slice(6) + '.webp' : '';
+  }
+  function mapPayload(src) {
+    var q = new URLSearchParams(String(src).split('?')[1] || '');
+    if (q.get('route')) return { route: q.get('route').split(','), names: q.get('names') ? q.get('names').split('|') : null };
+    if (q.get('place')) return { place: q.get('place'), name: q.get('name') || '', note: q.get('note') || '' };
+    return null;
+  }
+  // дороги главы: все маршруты главы отдельными переходами (туда и обратно считаются одним)
+  var mapChMemo = {};
+  function mapChapter(n) {
+    if (n in mapChMemo) return mapChMemo[n];
+    var stops = [], names = [], legs = [], seen = {};
+    function stop(spec, name) { var i = stops.indexOf(spec); if (i < 0) { i = stops.push(spec) - 1; names.push(name); } return i; }
+    (ENT.routes || []).filter(function (r) { return chOf(r.v) === n; }).forEach(function (r) {
+      var key = [r.from, r.to].sort().join('>'); if (seen[key]) return; seen[key] = 1;
+      var f = H.zone('pages', { routeId: r.id }).filter(function (x) { return x.formatId === 'bsa.map' && x.embed; })[0], p = f && mapPayload(f.embed.src);
+      if (p && p.route && p.route.length > 1) legs.push([stop(p.route[0], ent(r.from).name || ''), stop(p.route[p.route.length - 1], ent(r.to).name || '')]);
+    });
+    return (mapChMemo[n] = legs.length ? { route: stops, names: names, legs: legs } : null);
+  }
+  function mapPost(msg) { var f = mapHost && mapHost.firstElementChild; if (f && f.contentWindow) f.contentWindow.postMessage({ bsaMapApp: msg }, '*'); }
+  function mapPal() { return ui.theme === 'light' ? 'parchment' : 'graphite'; }
+  // later — первая загрузка ждёт конца жеста: сборка рельефа занимает главный поток и не должна дёргать движение
+  function mapShow(later) {
+    if (!mapWant) return;
+    if (!mapHost) {
+      mapHost = document.createElement('div'); mapHost.className = 'maphost';
+      mapHost.innerHTML = '<iframe class="mapfull" title="Карта Евангелий" allow="fullscreen"></iframe><img class="mapground" alt="" draggable="false">';
+      app.parentNode.insertBefore(mapHost, app);
+      mapHost.lastElementChild.onerror = function () { this.removeAttribute('src'); this.hidden = true; };
+      window.addEventListener('resize', mapFit);
+    }
+    var fr = mapHost.firstElementChild, img = mapHost.lastElementChild, key = mapWant.src + '|' + mapWant.sel;
+    mapFit(); mapHost.classList.add('on'); app.classList.add('mapunder');
+    if (!fr.getAttribute('src') && later) {
+      if (mapWant.ground) { img.hidden = false; img.src = mapWant.ground; } else img.hidden = true;
+    } else if (!fr.getAttribute('src')) {
+      var src = mapWant.src, cam = mapCam && mapCam.k && mapCam.k === mapKey(src) ? '&cam=' + mapCam.cam.join(',') : '';
+      if (mapWant.ground) { img.hidden = false; img.src = mapWant.ground; } else img.hidden = true;
+      fr.setAttribute('src', src + (src.indexOf('?') < 0 ? '?' : '&') + 'inapp=1&mv=18&pal=' + mapPal() + cam);
+      mapNow = key;
+    } else {
+      mapPost({ active: true, pal: mapPal() });
+      if (mapNow !== key && mapReady) { mapPost({ show: mapPayload(mapWant.src) || { none: true } }); mapNow = key; }
+    }
+  }
+  function mapFit() { if (!mapHost) return; var s = mapHost.style; s.left = app.offsetLeft + 'px'; s.top = app.offsetTop + 'px'; s.width = app.offsetWidth + 'px'; s.height = app.offsetHeight + 'px'; }
+  function mapHide() { if (!mapHost) return; mapHost.classList.remove('on'); app.classList.remove('mapunder'); mapChOn = false; mapNow = mapNow.replace(/#ch$/, ''); mapPost({ active: false }); }
+  function mapCurtains(h) {
+    if (h.still) return [];
+    return [[0, h.splitY, -h.dT], [h.splitY, h.H - h.splitY, h.dB]].map(function (c) {
+      var i = document.createElement('i'); i.className = 'mapcurtain'; i.setAttribute('aria-hidden', 'true'); i.style.top = c[0] + 'px'; i.style.height = c[1] + 'px';
+      app.insertBefore(i, app.firstChild); h.add(i, [{ translate: '0px 0px' }, { translate: '0px ' + c[2] + 'px' }], h.D); return i;
+    });
+  }
+  function mapPart(y) {
+    var scrim = [].slice.call(app.querySelectorAll(':scope > .layer .scrim'));
+    var h = part(app, y, { skip: scrim, duration: 520 });
+    scrim.forEach(function (el) { h.add(el, [{ opacity: 1 }, { opacity: 0 }], 520, 'linear'); });
+    return h;
+  }
+  // открыть: интерфейс расходится вверх и вниз, под ним — карта
+  function mapGo(t) {
+    var p = t.dataset.p || '';
+    if (!mapLive(p)) return false;
+    if (mapBusy) return true;
+    var rs = sheetOn ? sheetRe : null, live = mapLive(p);
+    finishTrans(); closeAsk(true);
+    mapWant = { sel: p, src: live.embed.src, ground: mapGround(p) };
+    var R = app.getBoundingClientRect(); mapSplit = Math.round(R.height * .44);
+    mapBusy = true; mapShow(true);
+    var h = mapPart(mapSplit), cur = mapCurtains(h);
+    if (h.still) h.add(app, [{ opacity: 1 }, { opacity: 0 }]);
+    h.play(1, function () {
+      h.drop(); cur.forEach(function (c) { c.remove(); });
+      closeSheet(true); ui.stack.push({ id: 'map', params: { id: p }, reSheet: rs }); mapBusy = false; transition('none');
+      var top = app.querySelector('.mapscr .ptop'); if (top && top.animate && !h.still) top.animate([{ translate: '0 -100px', opacity: 0 }, { translate: '0 0', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    });
+    return true;
+  }
+  // закрыть: тот же жест в обратную сторону — интерфейс возвращается поверх карты
+  function mapBack() {
+    if (mapBusy) return;
+    mapBusy = true;
+    var bk = ui.stack.pop(); transition('none');
+    if (bk && bk.reSheet) bk.reSheet();
+    var sh = app.querySelector(':scope > .layer .sheet'); if (sh) { sh.style.transition = 'none'; sh.classList.add('in'); app.querySelector(':scope > .layer .scrim').classList.add('in'); sh.offsetWidth; sh.style.transition = ''; }
+    app.classList.add('mapunder');
+    var h = mapPart(mapSplit || Math.round(app.clientHeight * .44)), cur = mapCurtains(h);
+    var done = function () { cur.forEach(function (c) { c.remove(); }); mapBusy = false; mapSync(); };
+    if (h.still) { done(); h.drop(); return; }
+    h.seek(h.T); h.join(done);
+  }
+  function mapSync() {
+    if (mapBusy) return;
+    if (app.querySelector(':scope > .screen.mapscr')) mapShow(); else mapHide();
+  }
+  new MutationObserver(mapSync).observe(app, { childList: true });
+  app.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-act]'); if (!t || !app.contains(t)) return;
+    var a = t.dataset.act;
+    if (a === 'page' && t.dataset.id === 'map') { if (mapGo(t)) { e.stopPropagation(); e.preventDefault(); } }
+    else if (a === 'back' && t.closest('.mapscr')) { e.stopPropagation(); mapBack(); }
+    else if (a === 'mapch') {
+      e.stopPropagation(); mapChOn = !mapChOn; t.setAttribute('aria-pressed', mapChOn);
+      mapPost({ show: mapChOn ? mapChapter(ui.ch) : mapPayload(mapWant.src) || { none: true } });
+    }
+  }, true);
+  window.addEventListener('message', function (e) {
+    var d = e.data || {}, fr = mapHost && mapHost.firstElementChild; if (!fr || e.source !== fr.contentWindow) return;
+    if (d.type === 'bsa-map-ready') {
+      mapReady = true; mapHost.classList.add('ready');
+      if (mapWant && mapNow !== mapWant.src + '|' + mapWant.sel) { mapPost({ show: mapPayload(mapWant.src) || { none: true } }); mapNow = mapWant.src + '|' + mapWant.sel; }
+      if (!mapHost.classList.contains('on')) mapPost({ active: false });
+    } else if (d.type === 'bsa-map-select' && d.key) {
+      if (d.cards) Object.keys(d.cards).forEach(function (k) { MOBJ[k] = d.cards[k]; });
+      MOBJ[d.key] = d.card || MOBJ[d.key] || { name: d.name || d.key };
+      openPlace(mapId(d.key), null, true);
+    } else if (d.type === 'bsa-map-pick' && d.key) {
+      var id = mapId(d.key), fs = plFacts(id) || [], evs = plChron(id), bits = [];
+      if (fs.length) bits.push(fs.length + ' ' + plural(fs.length, 'факт', 'факта', 'фактов'));
+      if (evs.length) bits.push(evs.length + ' ' + plural(evs.length, 'эпизод', 'эпизода', 'эпизодов'));
+      mapPost({ meta: { key: d.key, text: bits.join(' · ') } });
+    }
+  });
+  // Что показывает живая карта для этого выбора; null — живой карты нет (плоская схема)
+  function mapLive(sel) {
+    var selEv = (ENT.events || []).some(function (e) { return e.id === sel; }), rt = ROUTE_BY_ID[sel];
+    if (selEv || !H.on('bsa.map')) return null;
+    return isM(sel) ? { embed: { src: 'map/index.html?place=' + encodeURIComponent(String(sel).slice(4)), title: 'Земля Евангелий' } } : H.zone('pages', rt ? { routeId: sel } : sel ? { entityId: sel } : {}).filter(function (f) { return f.formatId === 'bsa.map' && f.embed; })[0] || null;
+  }
   function pageMap(sel) {
     var pins = [], selEv = (ENT.events || []).filter(function (e) { return e.id === sel; })[0], rt = ROUTE_BY_ID[sel];
-    var live = selEv || !H.on('bsa.map') ? null : isM(sel) ? { embed: { src: 'map/index.html?place=' + encodeURIComponent(String(sel).slice(4)), title: 'Земля Евангелий' } } : H.zone('pages', rt ? { routeId: sel } : sel ? { entityId: sel } : {}).filter(function (f) { return f.formatId === 'bsa.map' && f.embed; })[0];
-    if (live) return '<div class="screen"><iframe src="' + esc(live.embed.src + (live.embed.src.indexOf('?') < 0 ? '?' : '&') + 'inapp=1&mv=17&pal=' + (ui.theme === 'light' ? 'parchment' : 'graphite') + (mapCam && mapCam.k && mapCam.k === mapKey(live.embed.src) ? '&cam=' + mapCam.cam.join(',') : '')) + '" title="' + esc(live.embed.title || 'Карта') + '" allow="fullscreen" class="mapfull" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#0D171B"></iframe><div class="ptop"><button class="glass" data-act="back" aria-label="Назад">' + I('left', 20, 'currentColor', 2) + '</button></div></div>';
+    var live = mapLive(sel);
+    if (live) {
+      mapWant = { sel: String(sel || ''), src: live.embed.src, ground: mapGround(sel) };
+      var stops = mapChapter(ui.ch);
+      return '<div class="screen mapscr"><div class="ptop"><button class="glass" data-act="back" aria-label="Назад">' + I('left', 20, 'currentColor', 2) + '</button>' +
+        (stops ? '<button class="glass mapch" data-act="mapch" aria-pressed="false">' + I('map', 16, 'currentColor', 2) + 'Дороги главы ' + ui.ch + '</button>' : '') + '</div></div>';
+    }
     if (H.on('bsa.dossier')) H.ext('map.layers', { chapterId: 'JHN.' + ui.ch }).forEach(function (layer) { (layer.items || []).forEach(function (pt) { var ll = geo(pt.place); if (!ll) return; pins.push({ id: pt.eventId, ll: [ll[0] + 0.05, ll[1] - 0.04], event: true, on: pt.eventId === sel, ring: H.ext('map.eventParticipants', { eventId: pt.eventId }).map(function (a) { return a.entityId; }).filter(function (p) { return /^person:/.test(p); }), act: 'mapev' }); }); });
     Object.keys(ENT.entities).forEach(function (k) { var e = ENT.entities[k]; if (e.type === 'place' && geo(k)) pins.push({ id: k, ll: geo(k), label: (e.chapters || []).indexOf(ui.ch) >= 0 || k === sel ? e.name : '', on: k === sel, act: 'ent' }); });
     var body = '<div style="position:relative;height:560px">' + mapSvg({ pins: pins, h: 560, route: rt ? [rt.from].concat(rt.via || [], rt.to) : null }) + '<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--ground-rgb),.6) 0%,rgba(var(--ground-rgb),0) 20%,rgba(var(--ground-rgb),0) 80%,var(--ground) 100%);pointer-events:none"></div></div>';
@@ -159,15 +302,15 @@
   }
   // Древо родства: ряды по поколениям (gen от героя), родитель → ребёнок уступом, супруги линией, «названные» пунктиром.
   // Широкий ряд свёрнут: видны герой, его линия (предки, потомки и их вторые родители), супруги, остальное — «ещё N».
-  var famCnt = { n: 0, hid: 0 }, famHinted = false;
+  var famCnt = { n: 0, hid: 0 }, famSeen = '';
   function famTree(t, heroId) {
-    var COL = 78, ROW = 136, AV = 48, HA = 60, MAX = 6, PAD = 12;
+    var COL = 82, AV = 48, HA = 60, MAX = 6, PAD = 6;
     var N = {}; t.nodes.forEach(function (n) { N[n.entityId] = n; });
     var par = {}, kids = {}, sp = {}, sib = {};
     function push(o, k, v) { (o[k] = o[k] || []).push(v); }
     t.edges.forEach(function (e) { if (!N[e.from] || !N[e.to]) return; if (e.kind === 'parent') { push(par, e.to, e); push(kids, e.from, e); } else if (e.kind === 'spouse') { push(sp, e.from, e.to); push(sp, e.to, e.from); } else { push(sib, e.from, e); push(sib, e.to, e); } });
     // брат/сестра без своего родителя в древе вешается на родителей того, с кем связан
-    t.nodes.forEach(function (n) { var id = n.entityId; if (par[id]) return; (sib[id] || []).forEach(function (e) { var o = e.from === id ? e.to : e.from; (par[o] || []).forEach(function (pe) { if ((!pe.soft || e.soft) && !(par[id] || []).some(function (x) { return x.from === pe.from; })) { var ne = { from: pe.from, to: id, kind: 'parent', soft: e.soft || pe.soft }; push(par, id, ne); push(kids, pe.from, ne); } }); }); });
+    t.nodes.forEach(function (n) { var id = n.entityId; if (par[id]) return; (sib[id] || []).forEach(function (e) { if (e.soft) return; var o = e.from === id ? e.to : e.from; (par[o] || []).forEach(function (pe) { if ((!pe.soft || e.soft) && !(par[id] || []).some(function (x) { return x.from === pe.from; })) { var ne = { from: pe.from, to: id, kind: 'parent', soft: e.soft || pe.soft }; push(par, id, ne); push(kids, pe.from, ne); } }); }); });
     var anc = {}, desc = {}; (function up(id) { (par[id] || []).forEach(function (e) { if (!anc[e.from]) { anc[e.from] = 1; up(e.from); } }); })(heroId);
     (function down(id) { (kids[id] || []).forEach(function (e) { if (!desc[e.to]) { desc[e.to] = 1; down(e.to); } }); })(heroId);
     function score(id) { if (id === heroId) return 9; if (anc[id]) return 8; if (desc[id] && kids[id]) return 7; if ((kids[id] || []).some(function (e) { return desc[e.to] && kids[e.to]; })) return 6; if ((sp[heroId] || []).indexOf(id) >= 0) return 5; if (desc[id]) return 4; if ((kids[id] || []).some(function (e) { return desc[e.to]; })) return 3; return 0; }
@@ -180,7 +323,9 @@
       var k = {}; ids.forEach(function (id) { k[id] = key(id); });
       ids.forEach(function (id) { if (k[id] == null) { var s2 = (sp[id] || []).filter(function (o) { return k[o] != null; })[0]; k[id] = s2 ? k[s2] + 0.4 : 1e6; } });
       ids.sort(function (a, b) { return k[a] - k[b] || score(b) - score(a); });
-      var last = -1e9; ids.forEach(function (id) { var x = Math.max(k[id] >= 1e6 ? last + COL : k[id], last + COL); X[id] = x; last = x; });
+      // супруги стоят рядом: линия брака не проходит сквозь чужое лицо
+      if (g) { var pairs = []; ids.forEach(function (id) { if (pairs.indexOf(id) >= 0) return; pairs.push(id); (function mates(a) { (sp[a] || []).forEach(function (o) { if (ids.indexOf(o) >= 0 && pairs.indexOf(o) < 0) { pairs.push(o); mates(o); } }); })(id); }); ids = pairs; }
+      var last = -1e9; ids.forEach(function (id) { var x = Math.max(k[id] >= 1e6 || (g && (sp[id] || []).some(function (o) { return X[o] === last; })) ? last + COL : k[id], last + COL); X[id] = x; last = x; });
       // ряд сдвигается так, чтобы в среднем стоять под (над) своими родителями (детьми)
       if (g) { var kk = ids.filter(function (id) { return k[id] < 1e6; }); if (kk.length) { var sh = kk.reduce(function (a, id) { return a + k[id] - X[id]; }, 0) / kk.length; ids.forEach(function (id) { X[id] += sh; }); last += sh; } }
       if (hidden[g]) X['+' + g] = last + COL;
@@ -194,22 +339,8 @@
     [1, 2].forEach(function (g) { place(g, function (id) { return avg((par[id] || []).map(function (e) { return e.from; })); }); });
     var gens = Object.keys(rows).map(Number).sort(function (a, b) { return a - b; }), g0 = gens[0];
     var minX = Math.min.apply(null, Object.keys(X).map(function (k) { return X[k]; })), maxX = Math.max.apply(null, Object.keys(X).map(function (k) { return X[k]; }));
-    var off = PAD + COL / 2 - minX, W = maxX - minX + COL + PAD * 2, Hh = (gens[gens.length - 1] - g0 + 1) * ROW;
-    function cx(id) { return X[id] + off; } function top(id) { return (N[id].gen - g0) * ROW + 10 + (id === heroId ? 0 : (HA - AV) / 2); } function av(id) { return id === heroId ? HA : AV; }
-    var svg = '', ST = 'stroke="currentColor" stroke-opacity=".45" stroke-width="1.5" fill="none"';
-    function dash(s) { return s ? ' stroke-dasharray="4 4"' : ''; }
-    // супруги
-    var seen = {}; Object.keys(sp).forEach(function (a) { sp[a].forEach(function (b) { var k2 = [a, b].sort().join('|'); if (seen[k2] || !vis(a) || !vis(b)) return; seen[k2] = 1; var y = top(heroId === a || heroId === b ? heroId : a) + HA / 2 - (heroId === a || heroId === b ? 0 : (HA - AV) / 2); y = (N[a].gen - g0) * ROW + 10 + HA / 2; svg += '<path d="M' + cx(a) + ' ' + y + 'H' + cx(b) + '" ' + ST + '/>'; }); });
-    // родитель → ребёнок
-    Object.keys(par).forEach(function (c) { if (!vis(c)) return; var all = par[c].filter(function (e) { return vis(e.from); }), ps = all.filter(function (e) { return !/pharaoh-daughter-moses$/.test(e.from); }), my = top(c) - 14;
-      // приёмная мать — отдельная пунктирная линия из-под подписи, не сдвигает линию родителей
-      all.filter(function (e) { return ps.indexOf(e) < 0; }).forEach(function (e) { svg += '<path d="M' + cx(e.from) + ' ' + Math.min(top(e.from) + av(e.from) + 66, my - 6) + 'V' + my + 'H' + cx(c) + 'V' + top(c) + '" ' + ST + dash(true) + '/>'; });
-      if (!ps.length) return; var soft = ps.every(function (e) { return e.soft; }), ox, oy;
-      if (ps.length > 1) { ox = ps.reduce(function (a, e) { return a + cx(e.from); }, 0) / ps.length; oy = (N[ps[0].from].gen - g0) * ROW + 10 + HA / 2; }
-      else { ox = cx(ps[0].from); oy = Math.min(top(ps[0].from) + av(ps[0].from) + 66, my - 6); }
-      svg += '<path d="M' + ox + ' ' + oy + 'V' + my + 'H' + cx(c) + 'V' + top(c) + '" ' + ST + dash(soft) + '/>'; });
-    // братья и сёстры без общего родителя — скобка сверху
-    var bs = {}; Object.keys(sib).forEach(function (a) { sib[a].forEach(function (e) { var b = e.from === a ? e.to : e.from, k2 = [a, b].sort().join('|'); if (bs[k2] || !vis(a) || !vis(b) || par[a] || par[b]) return; bs[k2] = 1; var y = top(a) - 10; svg += '<path d="M' + cx(a) + ' ' + top(a) + 'V' + y + 'H' + cx(b) + 'V' + top(b) + '" ' + ST + dash(e.soft) + '/>'; }); });
+    var off = PAD + COL / 2 - minX, W = Math.round(maxX - minX + COL + PAD * 2);
+    function cx(id) { return Math.round(X[id] + off); } function av(id) { return id === heroId ? HA : AV; }
     // Подпись родства от героя: путь шагами U (к родителю), D (к ребёнку), B (брат/сестра), S (супруг); если путь идёт по «названной» связи — бережные слова вместо «?»
     var KT = { U: ['отец', 'мать', 'родитель'], D: ['сын', 'дочь', 'ребёнок'], B: ['брат', 'сестра', 'брат/сестра'], S: ['муж', 'жена', 'супруг(а)'], UU: ['дед', 'бабушка', 'дед/бабушка'], DD: ['внук', 'внучка', 'внук/внучка'], UB: ['дядя', 'тётя', 'дядя/тётя'], BD: ['племянник', 'племянница', 'племянник(ца)'], UBD: ['двоюр. брат', 'двоюр. сестра', 'двоюр. брат/сестра'], UUU: ['прадед', 'прабабушка', 'прадед/прабабка'], DSD: ['внук', 'внучка', 'внук/внучка'], DDD: ['правнук', 'правнучка', 'правнук/правнучка'], DS: ['зять', 'невестка', 'супруг(а) ребёнка'], BDD: ['внучатый племянник', 'внучатая племянница', 'внучатый племянник(ца)'] };
     var SW = { BS: ['брата', 'сестры'], DDS: ['внука', 'внучки'], UUS: ['деда', 'бабушки'], UBS: ['дяди', 'тёти'], BDS: ['племянника', 'племянницы'], US: ['отца', 'матери'] }, spSoft = {}; t.edges.forEach(function (e) { if (e.kind === 'spouse') spSoft[e.from + '|' + e.to] = spSoft[e.to + '|' + e.from] = e.soft; });
@@ -253,16 +384,74 @@
       if (p === 'S') return w + ', по чтению';
       return w;
     }
-    // в семье Иисуса пояснение после запятой в имени повторяло бы подпись родства (и обрезалось) — в древе только имя
+    // в семье Иисуса пояснение после запятой в имени повторяло бы подпись родства — в древе только имя
     function famName(id, hero) { var n = ent(id).name || N[id].title; return !hero && /-brother-jesus$|mary-mother-jesus$|joseph-husband-mary$/.test(id) ? n.split(',')[0] : n; }
-    var h = '<div class="ftree"><div class="fin" style="width:' + W + 'px;height:' + Hh + 'px"><svg width="' + W + '" height="' + Hh + '" aria-hidden="true">' + svg + '</svg>';
-    Object.keys(X).forEach(function (id) {
-      if (id.charAt(0) === '+') { var g = +id.slice(1); h += '<button class="fmore" data-act="famrow" data-id="' + g + '" style="left:' + (X[id] + off - 26) + 'px;top:' + ((g - g0) * ROW + 10 + (HA - 52) / 2) + 'px">+' + hidden[g] + '</button>'; return; }
-      var hero = id === heroId;
-      h += '<button class="fnode' + (hero ? ' hero' : '') + '" ' + (hero ? 'aria-current="true"' : 'data-act="page" data-id="person" data-p="' + esc(id) + '"') + ' style="left:' + (cx(id) - COL / 2) + 'px;top:' + top(id) + 'px;width:' + COL + 'px">' + avatarOf(id, hero ? 'fh' : 's48') + '<span>' + esc(famName(id, hero)) + '</span>' + (hero ? '' : '<em>' + esc(kin(id)) + '</em>') + '</button>';
+    // высота подписи под лицом: имена и родство переносятся целиком, поэтому высоту ряда считаем по тексту
+    function lines(t, n) { var c = 0, k = 1; String(t).split(/\s+/).forEach(function (w) { if (c && c + 1 + w.length > n) { k++; c = w.length; } else c += (c ? 1 : 0) + w.length; while (c > n) { k++; c -= n; } }); return t ? k : 0; }
+    var ids = Object.keys(X).filter(function (x) { return x.charAt(0) !== '+'; }), KIN = {}, TXT = {};
+    ids.forEach(function (id) { KIN[id] = id === heroId ? '' : kin(id); TXT[id] = lines(famName(id, id === heroId), 11) * 15 + (KIN[id] ? lines(KIN[id], 11) * 14 + 2 : 0); });
+    // «названы братьями»: связь только между самими братьями и Иисусом, без линии к Марии и Иосифу
+    var bg = N['person:jesus-christ'] ? N['person:jesus-christ'].gen : 0;
+    var named = ids.filter(function (id) { return (sib[id] || []).some(function (e) { return e.soft && vis(e.from === id ? e.to : e.from); }) && N[id].gen === bg; });
+    var labH = {}, rowY = {}, y = 8;
+    gens.forEach(function (g) {
+      labH[g] = Math.max.apply(null, ids.filter(function (id) { return N[id].gen === g; }).map(function (id) { return TXT[id]; }).concat(14));
+      rowY[g] = y; y += HA + 6 + labH[g] + (g === bg && named.length > 1 ? 40 : 0) + 40;
     });
-    var ids = Object.keys(X).filter(function (x) { return x.charAt(0) !== '+'; }), hid = Object.keys(hidden).reduce(function (a, g) { return a + hidden[g]; }, 0);
+    var Hh = y - 26;
+    function top(id) { return rowY[N[id].gen] + (id === heroId ? 0 : (HA - AV) / 2); }
+    function mid(g) { return rowY[g] + HA / 2; }
+    function bottom(id) { return top(id) + av(id) + 6 + TXT[id] + 6; }
+    var svg = '';
+    function path(d, kind) { svg += '<path d="' + d + '" class="' + (kind || 'l') + '"' + (kind ? '' : ' pathLength="1"') + '/>'; }
+    // вниз от (ox, oy), по горизонтали на высоте my, вниз к (tx, ty); углы скруглены
+    function elbow(ox, oy, tx, ty, my) {
+      var dx = tx - ox, r = Math.min(8, Math.abs(dx) / 2), sg = dx < 0 ? -1 : 1;
+      if (Math.abs(dx) < 2) return 'M' + ox + ' ' + oy + 'V' + ty;
+      return 'M' + ox + ' ' + oy + 'V' + (my - r) + 'Q' + ox + ' ' + my + ' ' + (ox + sg * r) + ' ' + my + 'H' + (tx - sg * r) + 'Q' + tx + ' ' + my + ' ' + tx + ' ' + (my + r) + 'V' + ty;
+    }
+    // супруги
+    var seen = {}; Object.keys(sp).forEach(function (a) { sp[a].forEach(function (b) { var k2 = [a, b].sort().join('|'); if (seen[k2] || !vis(a) || !vis(b)) return; seen[k2] = 1; var l = Math.min(cx(a), cx(b)), r = Math.max(cx(a), cx(b)); path('M' + l + ' ' + mid(N[a].gen) + 'H' + r); }); });
+    // родитель → ребёнок: прямое родство — сплошной линией, названное — своим пунктиром от того, кто так назван
+    Object.keys(par).forEach(function (c) {
+      if (!vis(c)) return; var all = par[c].filter(function (e) { return vis(e.from); }); if (!all.length) return;
+      var hard = all.filter(function (e) { return !e.soft; }), soft = all.filter(function (e) { return e.soft; }), my = rowY[N[c].gen] - 19, tx = cx(c), ty = top(c) - 3;
+      var couple = hard.length > 1 && (sp[hard[0].from] || []).indexOf(hard[1].from) >= 0;
+      if (couple) { var ox = Math.round((cx(hard[0].from) + cx(hard[1].from)) / 2); path(elbow(ox, mid(N[hard[0].from].gen), tx, ty, my)); }
+      else hard.forEach(function (e) { path(elbow(cx(e.from), Math.min(bottom(e.from), my - 4), tx, ty, my)); });
+      // пунктир идёт чуть выше, чтобы не сливаться со сплошной линией других родителей
+      var sy = hard.length && !couple ? my - 9 : my;
+      soft.forEach(function (e) { path(elbow(cx(e.from), Math.min(bottom(e.from), sy - 4), tx, ty, sy), 'd'); });
+    });
+    // родные братья и сёстры без общего родителя в древе — скобка сверху
+    var bs = {}; Object.keys(sib).forEach(function (a) { sib[a].forEach(function (e) { var b = e.from === a ? e.to : e.from, k2 = [a, b].sort().join('|'); if (e.soft || bs[k2] || !vis(a) || !vis(b) || par[a] || par[b]) return; bs[k2] = 1; var yy = top(a) - 12; path('M' + cx(a) + ' ' + top(a) + 'V' + yy + 'H' + cx(b) + 'V' + top(b), 'l'); }); });
+    var tag = '';
+    if (named.length > 1) {
+      var yb = rowY[bg] + HA + 6 + labH[bg] + 20, xs = named.map(cx), x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs);
+      named.forEach(function (id) { path('M' + cx(id) + ' ' + Math.min(bottom(id), yb - 8) + 'V' + yb, 'b'); });
+      path('M' + x0 + ' ' + yb + 'H' + x1, 'b');
+      tag = '<span class="fbro" style="left:' + Math.round((x0 + x1) / 2) + 'px;top:' + (yb + 8) + 'px">названы братьями</span>';
+    }
+    var key = heroId + '|' + t.nodes.length, fresh = famSeen !== key; famSeen = key;
+    var h = '<div class="ftree' + (fresh ? ' draw' : '') + '"><div class="fin" style="width:' + W + 'px;height:' + Hh + 'px"><svg width="' + W + '" height="' + Hh + '" aria-hidden="true">' + svg + '</svg>' + tag;
+    Object.keys(X).forEach(function (id) {
+      if (id.charAt(0) === '+') { var g = +id.slice(1); h += '<button class="fmore" data-act="famrow" data-id="' + g + '" style="left:' + Math.round(X[id] + off - 26) + 'px;top:' + (rowY[g] + (HA - 52) / 2) + 'px" aria-label="Показать ещё ' + hidden[g] + '">+' + hidden[g] + '</button>'; return; }
+      var hero = id === heroId;
+      h += '<button class="fnode' + (hero ? ' hero' : '') + '" ' + (hero ? 'aria-current="true"' : 'data-act="page" data-id="person" data-p="' + esc(id) + '"') + ' style="left:' + (cx(id) - COL / 2) + 'px;top:' + top(id) + 'px;width:' + COL + 'px;--i:' + (N[id].gen - g0) + '">' + avatarOf(id, hero ? 'fh' : 's48') + '<span>' + esc(famName(id, hero)) + '</span>' + (hero ? '' : '<em>' + esc(KIN[id]) + '</em>') + '</button>';
+    });
+    var hid = Object.keys(hidden).reduce(function (a, g) { return a + hidden[g]; }, 0);
     famCnt = { n: ids.length - 1, hid: hid };
-    var sc = window.innerWidth >= 700 ? 1.35 : 1, hint = !famHinted && W * sc > (window.innerWidth || 390) - 8; if (hint) famHinted = true;
-    return h + '</div></div>' + (hint ? '<p class="meta fhint">листайте вбок →</p>' : '') + '<p class="meta fleg"><span><i></i>сплошная линия: прямое родство по тексту</span><span><i class="d"></i>пунктир: родство по родословию, приёмное или такое, степень которого понимают по-разному</span>' + (hid ? '<span>«+' + hid + '»: ещё ' + hid + ' скрыто, нажмите круг «+» в ряду</span>' : '') + '</p>';
+    var hx = cx(heroId), prev = ui.famX && ui.famX.key === key ? ui.famX.x : null;
+    setTimeout(function () { famPan(W, hx, prev, key); }, 0);
+    var hasDash = /class="d"/.test(svg), leg = '<span><i></i>прямое родство по тексту</span>' + (hasDash ? '<span><i class="d"></i>по родословию, приёмное или «назван отцом»</span>' : '') + (named.length > 1 ? '<span><i class="b"></i>названы братьями: степень родства традиции понимают по-разному</span>' : '') + (hid ? '<span>Ещё ' + hid + ' скрыто: круг «+» в ряду</span>' : '');
+    return h + '</div></div><p class="meta fleg">' + leg + '</p>';
+  }
+  // Герой встаёт по центру, края тают только там, куда ещё можно прокрутить
+  function famPan(W, hx, prev, key) {
+    var el = app.querySelector('.screen:last-of-type .ftree') || app.querySelector('.ftree'); if (!el) return;
+    var fin = el.firstElementChild, base = el.clientWidth >= 600 ? 1.3 : 1, fit = el.clientWidth / W, k = fit >= base ? base : fit >= base * .84 ? fit : base;
+    fin.style.zoom = k;
+    el.scrollLeft = prev != null ? prev : Math.round(hx * k - el.clientWidth / 2);
+    var mark = function () { var m = el.scrollWidth - el.clientWidth; el.classList.toggle('more-l', el.scrollLeft > 4); el.classList.toggle('more-r', el.scrollLeft < m - 4); ui.famX = { key: key, x: el.scrollLeft }; };
+    el.addEventListener('scroll', mark, { passive: true }); mark();
   }

@@ -434,6 +434,16 @@ html:has(.bm[data-flat="1"]), html:has(.bm[data-flat="1"]) body { background: tr
 .bm[data-pal="parchment"] .bm-tags .tg0 { background: rgba(32, 40, 43, .08); }
 .bm[data-pal="parchment"] .bm-chips button.on, .bm[data-pal="parchment"] .tr-b.on { background: #20282b; color: #f6f1e7; border-color: #20282b; }
 .bm:not([data-desk="1"]) :is(.bm-zoom, .bm-readout) { bottom: calc(32px + env(safe-area-inset-bottom, 0px) + var(--dock-h, 68px)); }   /* мышь на узком экране: над капсулой/карточкой */
+/* типографика приложения: один шрифт, без моноширинных подписей и капса в интерфейсе (названия областей на карте — капсом, это картография) */
+.bm { --f-mono: var(--f-display); }
+.bm-eyebrow, .bm-tag, .bm-h, .bm-loading, .bm-info small, .mn-era small, .bm-results small, .bm-alt { text-transform: none; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.bm-tag, .bm-info small { font-size: 12px; font-weight: 700; }
+.bm-h { font-size: 13px; }
+.bm-alt { font-size: 11px; }
+.bm-results small { font-size: 12px; }
+.bm-info .mt { display: block; margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--lime); }
+.bm-info .mt[hidden] { display: none; }
+.bm[data-inapp]:not([data-preview="1"]) .bm-plaque { top: 108px; }   /* справа сверху стоит кнопка приложения */
 </style>
 </head>
 <body>
@@ -469,7 +479,7 @@ html:has(.bm[data-flat="1"]), html:has(.bm[data-flat="1"]) body { background: tr
 
   <div class="bm-dock" id="bm-dock">
     <div class="bm-pick" id="bm-pick" hidden>
-      <button type="button" class="bm-info" id="bm-info" aria-expanded="false" aria-controls="bm-sheet" aria-label="Открыть описание"><i class="grab"></i><small id="bm-pick-kind"></small><span class="nm" id="bm-pick-name"></span><span class="ds" id="bm-pick-desc"></span><span class="hn" id="bm-hint" hidden></span></button>
+      <button type="button" class="bm-info" id="bm-info" aria-expanded="false" aria-controls="bm-sheet" aria-label="Открыть описание"><i class="grab"></i><small id="bm-pick-kind"></small><span class="nm" id="bm-pick-name"></span><span class="ds" id="bm-pick-desc"></span><span class="mt" id="bm-pick-meta" hidden></span><span class="hn" id="bm-hint" hidden></span></button>
       <button type="button" class="bm-x" id="bm-unsel" aria-label="Снять выделение">×</button>
     </div>
     <p class="bm-tip" id="bm-tip">Нажмите на область, город, гору или море</p>
@@ -1760,6 +1770,8 @@ function updatePill() {   // карточка в капсуле: метка (в�
   $('bm-pick-kind').textContent = n > 1 ? n + ' ' + (sel.items.every(([t]) => t === 'place') ? plural(n, 'место', 'места', 'мест') : plural(n, 'область', 'области', 'областей')) : [(it.tags && it.tags.type) || kindOf(sel.type, it), it.sub].filter(Boolean).join(' · ');
   $('bm-pick-name').textContent = n > 1 ? all.map(x => x.short || x.name).join(' · ') : it.name;
   $('bm-pick-desc').textContent = n > 1 ? '' : (defn(it.desc).match(/^.+?[.!?](?=\s+[А-ЯЁA-Z«"]|$)/) || [defn(it.desc)])[0];
+  $('bm-pick-meta').hidden = true;   // сколько фактов и эпизодов — знает приложение
+  if (root.dataset.inapp && window.parent !== window && n === 1) window.parent.postMessage({ type: 'bsa-map-pick', key: sel.type + ':' + sel.key }, '*');
 }
 function setFocus(t, k) { sel.type = t; sel.key = k; updatePill(); renderCard(); invalidate(); }
 let hinted = false;
@@ -2395,10 +2407,12 @@ function show(opts) {
   if (!PREVIEW) setSheet(isDesk && sheetOpen);
   if (FLAT) flatShown = true;
   if (opts.route) {
-    const stops = opts.route.map(resolveSpec).filter(Boolean).map(s => s.type === 'area' && s.i >= 0 && fine.kind[s.i] !== 0 ? Object.assign({}, s, { sea: fine.wid[s.i] }) : s);
+    const stops = opts.route.map(resolveSpec).map(x => x && (x.type === 'area' && x.i >= 0 && fine.kind[x.i] !== 0 ? Object.assign({}, x, { sea: fine.wid[x.i] }) : x));
     select(null);
-    const legs = planRoute(stops), real = stops.filter(s => !s.sea), set = pathLines(legs);
-    real.forEach((s, k) => set.marks.push({ x: s.x, z: s.z, i: s.i, kind: k === 0 ? 'start' : k === real.length - 1 ? 'end' : 'via', text: (opts.names && opts.names[stops.indexOf(s)]) || s.name }));
+    // opts.legs — отдельные переходы (пары номеров остановок): дороги главы не склеиваются в один выдуманный путь
+    const legs = opts.legs ? opts.legs.flatMap(([a, b]) => stops[a] && stops[b] ? planRoute([stops[a], stops[b]]) : []) : planRoute(stops.filter(Boolean)), real = stops.filter(s => s && !s.sea), set = pathLines(legs);
+    if (opts.legs) set.lines = set.lines.filter(l => l.kind !== 'alt');
+    real.forEach((s, k) => { if (opts.legs && real.slice(0, k).some(q => Math.hypot(q.x - s.x, q.z - s.z) < 4)) return; set.marks.push({ x: s.x, z: s.z, i: s.i, kind: opts.legs ? 'via' : k === 0 ? 'start' : k === real.length - 1 ? 'end' : 'via', text: (opts.names && opts.names[stops.indexOf(s)]) || s.name }); });
     if (FLAT) {
       set.marks = set.marks.filter(m => m.kind !== 'via' && m.kind !== 'boat').map(m => Object.assign(m, { text: '' }));
       set.lines = set.lines.filter(l => l.kind !== 'alt').map(l => Object.assign({}, l, { pts: flowLine(l.pts) }));
@@ -2415,9 +2429,9 @@ function show(opts) {
     const land = legs.filter(g => g.ok && g.mode === 'land'), sea = legs.filter(g => g.ok && g.mode === 'sea');
     const km = legs.reduce((s, g) => s + (g.ok ? g.km : 0), 0), alt = land.some(g => g.altKm) ? km + land.reduce((s, g) => s + (g.altKm ? g.altKm - g.km : 0), 0) : 0;
     const lines = [];
-    if (km) lines.push(['pl-main', '≈ ' + km + ' км' + (sea.length ? (land.length ? ', из них по морю ≈ ' + sea.reduce((s, g) => s + g.km, 0) + ' км' : ' по морю') : ' по дорогам')]);
-    else lines.push(['pl-main', 'В пределах одного места']);
-    if (alt) lines.push(['pl-alt', 'другой возможный путь ≈ ' + alt + ' км']);
+    if (opts.legs) {} else if (km) lines.push(['pl-main', '≈ ' + km + ' км' + (sea.length ? (land.length ? ', из них по морю ≈ ' + sea.reduce((s, g) => s + g.km, 0) + ' км' : ' по морю') : ' по дорогам')]);
+    else if (!opts.legs) lines.push(['pl-main', 'В пределах одного места']);
+    if (alt && !opts.legs) lines.push(['pl-alt', 'другой возможный путь ≈ ' + alt + ' км']);
     setPlaque(PREVIEW ? [] : lines);   // в превью длина пути — в тексте шторки
   } else if (opts.place) {
     const r = resolveSpec(opts.place); if (!r) return;
@@ -2529,8 +2543,18 @@ $('bm-loading').classList.add('done');
 const qcam = () => qs.get('cam') && qs.get('cam').split(',').map(Number).filter(Number.isFinite);
 new IntersectionObserver((en, io) => { if (en[0].isIntersecting) { started = true; io.disconnect(); if (qs.get('sel')) { select(...qs.get('sel').split(':')); if (qs.get('sheet')) setSheet(true); } if (qs.get('place')) show({ place: qs.get('place'), name: qs.get('name'), note: qs.get('note'), instant: !PREVIEW, cam: qcam() && qcam().length >= 3 ? qcam() : null }); if (qs.get('route')) show({ route: qs.get('route').split(','), names: qs.get('names') ? qs.get('names').split('|') : null, instant: !PREVIEW, cam: qcam() && qcam().length >= 3 ? qcam() : null }); invalidate(); } }, { threshold: 0.25 }).observe(root);
 let inView = false; new IntersectionObserver(en => { inView = en[0].isIntersecting; }).observe(root);
-setInterval(() => { if (inView && started && !REDUCED && !document.hidden && cam.dist < 1300) invalidate(); }, 110);
+let asleep = false; setInterval(() => { if (inView && started && !asleep && !REDUCED && !document.hidden && cam.dist < 1300) invalidate(); }, 110);
 if (PREVIEW) started = true;
+// в приложении: карта лежит под интерфейсом и остаётся тёплой — приложение говорит, что показать
+if (root.dataset.inapp && window.parent !== window) {
+  addEventListener('message', e => { const m = e.data && e.data.bsaMapApp; if (!m || e.source !== window.parent) return;
+    if (m.pal) setPalette(m.pal);
+    if (typeof m.active === 'boolean') { asleep = !m.active; if (!asleep) invalidate(); }
+    if (m.show) { setSheet(false); if (m.show.none) { select(null); clearRoutes(); setLevel(1); } else show(m.show); invalidate(); }
+    if (m.meta && m.meta.key === sel.type + ':' + sel.key) { const el = $('bm-pick-meta'); el.textContent = m.meta.text; el.hidden = !m.meta.text; measureUi(); }
+  });
+  let n = 0; const up = () => { if (started && ++n > 6) return window.parent.postMessage({ type: 'bsa-map-ready' }, '*'); invalidate(); requestAnimationFrame(up); }; requestAnimationFrame(up);
+}
 window.BSAMap = { get info() { return mapInfo; }, setPalette, palettes: Object.keys(PALETTES), schema: buildSchema, journey, select, setLevel, setSheet, show, route: stops => planRoute(stops.map(resolveSpec).filter(Boolean)), redraw: invalidate, view: (x, z, dist) => { Object.assign(goal, { x, z, dist }); clampGoal(); Object.assign(cam, goal); invalidate(); }, state: () => ({ cam: { ...cam }, level: levelF(cam.dist), sel: { type: sel.type, key: sel.key, mask: sel.mask, water: sel.water, items: sel.items.length, area: !!sel.area }, band: band(), routeCells: routeN, routes: routeInfo, desk: isDesk, lod: lod && lod.s, deco: deco && [deco.builtN, deco.natureN], sheet: sheetOpen }) };
 })();
 </script>
