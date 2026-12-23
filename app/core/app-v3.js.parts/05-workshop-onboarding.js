@@ -216,10 +216,10 @@
     var v = VERSE['JHN.4.9'], t = esc(v.t).replace('Женщина Самарянская', '<span class="ws-m ob-p">Женщина Самарянская</span>').replace('Самарянки?', '<span class="ws-m place ob-pl">Самарянки?</span>');
     var st = styleSet(4), pic = st && st.list.length ? (st.list.filter(function (s) { return s.id === 'anime'; })[0] || st.list[0]).image : 'assets/ill/jhn4-anime.webp';
     d.innerHTML = '<div class="ob-top"><button class="ob-aa" data-act="onbfs" aria-pressed="false" aria-label="Крупный текст">Аа</button><ol class="ob-dots" aria-hidden="true">' + OB.map(function () { return '<li></li>'; }).join('') + '</ol><button class="ob-skip" data-act="onb" data-id="skip">Пропустить</button></div>' +
-      '<div class="ob-stage"><div class="ob-art"><div class="ob-logo"><img src="assets/brand/logo-mark.webp" alt=""><span>Евангелие от Иоанна · глава 4</span></div><div class="ob-map"><img src="assets/map/flat/place-jacobs-well.webp" alt="Самария на карте, отмечен колодец Иакова"><span>Сихарь · колодец Иакова</span></div><div class="ob-ill"><img src="' + pic + '" alt="Картина к главе 4: разговор у колодца"></div></div>' +
-      '<div class="ob-verse"><p><sup>4:9</sup>' + t + '<span class="ws-q ob-qm" aria-hidden="true">?</span></p></div>' +
+      '<div class="ob-stage"><div class="ob-art"><div class="ob-map"><img src="assets/map/flat/place-jacobs-well.webp" alt="Самария на карте, отмечен колодец Иакова"><span>Сихарь · колодец Иакова</span></div><div class="ob-ill"><img src="' + pic + '" alt="Картина к главе 4: разговор у колодца"></div></div>' +
+      '<div class="ob-verse"><span class="ob-eye"><img src="assets/brand/logo-mark.webp" alt="">Евангелие от Иоанна · глава 4</span><p><sup>4:9</sup>' + t + '<span class="ws-q ob-qm" aria-hidden="true">?</span></p></div>' +
       '<div class="ob-under"><div class="ob-person"><img src="assets/chars/samaritan-woman.webp" alt=""><span><b>Самарянка</b><span>Пришла к колодцу за водой и оставила водонос (4:7, 4:28)</span></span></div>' +
-      '<div class="ob-q"><p>' + OBQ.q + '</p><div>' + OBQ.o.map(function (o, i) { return '<button data-obq="' + i + '">' + o + '</button>'; }).join('') + '</div><p class="ob-a" aria-live="polite">' + OBQ.a + ' <em>' + OBQ.s + '</em></p></div>' +
+      '<div class="ob-q"><span class="ob-who">' + MASCOT(30) + 'Путеводитель спрашивает</span><p>' + OBQ.q + '</p><div>' + OBQ.o.map(function (o, i) { return '<button data-obq="' + i + '">' + o + '</button>'; }).join('') + '</div><p class="ob-a" aria-live="polite">' + OBQ.a + ' <em>' + OBQ.s + '</em></p></div>' +
       '<div class="ob-layers" role="group" aria-label="Слои">' + LIVE2.map(function (x) { return '<button data-act="onbsel" data-id="' + x[0] + '"><i>' + I(x[1], 20, 'currentColor', 1.9) + '</i><span>' + x[2] + '</span><em>' + I('check', 14, 'currentColor', 2.8) + '</em></button>'; }).join('') + '</div></div></div>' +
       '<div class="ob-foot"><div aria-live="polite"><h1></h1><p></p></div><button class="btn w ob-go" data-act="onb"></button></div>';
   }
@@ -228,6 +228,7 @@
     if (!d) { d = document.createElement('div'); d.className = 'onb'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'Знакомство с BSA'); app.appendChild(d); }
     if (!d.querySelector('.ob-stage')) obBuild(d);
     var s = OB[onb], sel = obSel(), big = ui.fs >= 18;
+    var ve = d.querySelector('.ob-verse'), y0 = d.dataset.step != null ? ve.getBoundingClientRect().top : null;
     d.dataset.step = onb;
     var layer = function (k, from) { return onb >= from && (onb < 5 || sel.indexOf(k) >= 0); };
     var on = { mark: layer('bsa.dossier', 1), place: layer('bsa.map', 1), person: layer('bsa.dossier', 2), map: layer('bsa.map', 3), quest: layer('bsa.research', 4), ill: layer('bsa.illustrations', 5) };
@@ -240,6 +241,10 @@
     var h = d.querySelector('.ob-foot h1'), p = d.querySelector('.ob-foot p'), go = d.querySelector('.ob-go');
     h.innerHTML = s[0]; p.textContent = s[1]; go.textContent = s[2]; go.dataset.id = onb === 5 ? 'done' : 'next';
     var wrap = h.parentNode; wrap.classList.remove('ob-in'); void wrap.offsetWidth; wrap.classList.add('ob-in');
+    // стих переезжает на новое место плавно: вокруг него приходят слои, а он остаётся
+    d.querySelector('.ob-stage').scrollTop = 0;
+    var dy = y0 == null ? 0 : y0 - ve.getBoundingClientRect().top;
+    if (Math.abs(dy) > 2 && ve.animate && !reduced()) ve.animate([{ transform: 'translateY(' + dy + 'px)' }, { transform: 'none' }], { duration: 420, easing: EASE_IN });
     d.setAttribute('aria-label', 'Знакомство с BSA, шаг ' + (onb + 1) + ' из ' + OB.length);
     if (!d.contains(document.activeElement)) { d.tabIndex = -1; d.focus({ preventScroll: true }); }
   }
