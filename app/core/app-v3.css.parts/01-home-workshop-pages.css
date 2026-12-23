@@ -97,9 +97,12 @@
 .vflip,.vstrip{position:absolute;inset:0;transform-origin:0 0}
 .vstrip img{position:absolute;max-width:none;-webkit-user-drag:none}
 .vback img.side{visibility:hidden}.vback.sw img.side{visibility:visible}
-.vtshade{position:absolute;left:0;right:0;top:0;height:104px;background:linear-gradient(180deg,rgba(var(--ground-rgb),.5),rgba(var(--ground-rgb),0))}
-.cover.parted,.cover.rc.parted{background:transparent}
-.cover.parted>img.ill,.cover.parted>.shade,.cover.parted>.tiles{visibility:hidden}
+.cover.parted,.cover.rc.parted,.app[data-theme=light] .cover.rc.parted{background:transparent}  /* светлая тема: иначе белый фон обложки закрывал картинку */
+.cover.parted>img.ill,.cover.parted>.tiles{visibility:hidden}
+/* подсветка обложки остаётся на время перехода (растворяет её 04-viewer). Под обложкой она продолжается сплошным цветом страницы,
+   чтобы картинка, растущая вниз, не резалась прямой линией; вбок при этом ничего не торчит */
+.cover.rc.parted{overflow-x:clip;overflow-y:visible}
+.cover.rc.parted>.shade::before{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:100vh;background:var(--page)}
 .viewer{position:absolute;inset:0;z-index:75;touch-action:none;user-select:none;-webkit-user-select:none}
 .viewer .vsh,.viewer .vshade{position:absolute;inset:0;pointer-events:none}
 .viewer .vsh{transition:opacity .24s linear}
