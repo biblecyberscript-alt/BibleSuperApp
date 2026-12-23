@@ -8194,5 +8194,390 @@ window.BSA_ENTITIES={
       "ref": "JHN.21.20-25",
       "title": "Любимый ученик и его свидетельство"
     }
+  ],
+  "scenes": [
+    {
+      "id": "scene:jordan@JHN.1.28",
+      "place": "place:jordan",
+      "ref": "JHN.1.28",
+      "title": "Здесь крестит Иоанн",
+      "participants": [
+        "person:john-baptist"
+      ]
+    },
+    {
+      "id": "scene:jordan@JHN.3.26",
+      "place": "place:jordan",
+      "ref": "JHN.3.26",
+      "title": "Иоанну напоминают о Том, кто был с ним при Иордане",
+      "participants": [
+        "person:john-baptist",
+        "group:john-disciples"
+      ]
+    },
+    {
+      "id": "scene:jordan@JHN.10.40",
+      "place": "place:jordan",
+      "ref": "JHN.10.40",
+      "title": "Иисус уходит за Иордан, где прежде крестил Иоанн",
+      "participants": [
+        "person:jesus-christ",
+        "person:john-baptist"
+      ]
+    },
+    {
+      "id": "scene:bethsaida@JHN.1.44",
+      "place": "place:bethsaida",
+      "ref": "JHN.1.44",
+      "title": "Филипп назван земляком Андрея и Петра",
+      "participants": [
+        "person:philip-apostle",
+        "person:andrew",
+        "person:peter"
+      ]
+    },
+    {
+      "id": "scene:bethsaida@JHN.12.21",
+      "place": "place:bethsaida",
+      "ref": "JHN.12.21",
+      "title": "Эллины подходят к Филиппу из Вифсаиды Галилейской",
+      "participants": [
+        "person:philip-apostle",
+        "group:greeks"
+      ]
+    },
+    {
+      "id": "scene:nazareth@JHN.1.45",
+      "place": "place:nazareth",
+      "ref": "JHN.1.45",
+      "title": "Филипп называет Иисуса сыном Иосифа из Назарета",
+      "participants": [
+        "person:philip-apostle",
+        "person:nathanael"
+      ]
+    },
+    {
+      "id": "scene:nazareth@JHN.1.46",
+      "place": "place:nazareth",
+      "ref": "JHN.1.46",
+      "title": "Нафанаил спрашивает, может ли из Назарета быть доброе",
+      "participants": [
+        "person:nathanael",
+        "person:philip-apostle"
+      ]
+    },
+    {
+      "id": "scene:nazareth@JHN.18.5",
+      "place": "place:nazareth",
+      "ref": "JHN.18.5-7",
+      "title": "Пришедшие в сад ищут Иисуса Назорея",
+      "participants": [
+        "person:jesus-christ"
+      ]
+    },
+    {
+      "id": "scene:nazareth@JHN.19.19",
+      "place": "place:nazareth",
+      "ref": "JHN.19.19",
+      "title": "Надпись на кресте называет Иисуса Назореем",
+      "participants": [
+        "person:pontius-pilate",
+        "person:jesus-christ"
+      ]
+    },
+    {
+      "id": "scene:salim@JHN.3.23",
+      "place": "place:salim",
+      "ref": "JHN.3.23",
+      "title": "Иоанн крестит в Еноне, близ Салима",
+      "participants": [
+        "person:john-baptist"
+      ]
+    },
+    {
+      "id": "scene:sheep-gate@JHN.5.2",
+      "place": "place:sheep-gate",
+      "ref": "JHN.5.2",
+      "title": "У Овечьих ворот стоит купальня с пятью ходами",
+      "participants": []
+    },
+    {
+      "id": "scene:tiberias@JHN.6.1",
+      "place": "place:tiberias",
+      "ref": "JHN.6.1",
+      "title": "Иисус переправляется в окрестности Тивериады",
+      "participants": [
+        "person:jesus-christ"
+      ]
+    },
+    {
+      "id": "scene:tiberias@JHN.6.23",
+      "place": "place:tiberias",
+      "ref": "JHN.6.23",
+      "title": "Из Тивериады приходят лодки к месту трапезы",
+      "participants": []
+    },
+    {
+      "id": "scene:tiberias@JHN.21.1",
+      "place": "place:tiberias",
+      "ref": "JHN.21.1",
+      "title": "Иисус является ученикам у моря Тивериадского",
+      "participants": [
+        "person:jesus-christ",
+        "group:disciples"
+      ]
+    },
+    {
+      "id": "scene:bethlehem@JHN.7.42",
+      "place": "place:bethlehem",
+      "ref": "JHN.7.42",
+      "title": "В споре вспоминают: Христос должен прийти из Вифлеема",
+      "participants": [
+        "group:jerusalemites",
+        "person:david"
+      ]
+    },
+    {
+      "id": "scene:mt-olives@JHN.8.1",
+      "place": "place:mt-olives",
+      "ref": "JHN.8.1",
+      "title": "Иисус уходит на гору Елеонскую",
+      "participants": [
+        "person:jesus-christ"
+      ]
+    },
+    {
+      "id": "scene:ephraim@JHN.11.54",
+      "place": "place:ephraim",
+      "ref": "JHN.11.54",
+      "title": "Иисус остаётся с учениками в городе Ефраиме",
+      "participants": [
+        "person:jesus-christ",
+        "group:disciples"
+      ]
+    },
+    {
+      "id": "scene:zion@JHN.12.15",
+      "place": "place:zion",
+      "ref": "JHN.12.15",
+      "title": "Евангелист приводит слова пророка о Царе, идущем к Сиону",
+      "participants": [
+        "person:jesus-christ"
+      ]
+    },
+    {
+      "id": "scene:kidron@JHN.18.1",
+      "place": "place:kidron",
+      "ref": "JHN.18.1",
+      "title": "Иисус с учениками переходит поток Кедрон",
+      "participants": [
+        "person:jesus-christ",
+        "group:disciples"
+      ]
+    },
+    {
+      "id": "scene:arimathea@JHN.19.38",
+      "place": "place:arimathea",
+      "ref": "JHN.19.38",
+      "title": "Иосиф из Аримафеи просит у Пилата тело Иисуса",
+      "participants": [
+        "person:joseph-arimathea",
+        "person:pontius-pilate"
+      ]
+    },
+    {
+      "id": "scene:mt-gerizim@JHN.4.20",
+      "place": "place:mt-gerizim",
+      "ref": "JHN.4.20",
+      "title": "Самарянка говорит о поклонении на этой горе",
+      "participants": [
+        "person:samaritan-woman",
+        "person:jesus-christ"
+      ]
+    },
+    {
+      "id": "scene:mt-gerizim@JHN.4.21",
+      "place": "place:mt-gerizim",
+      "ref": "JHN.4.21",
+      "title": "Иисус отвечает о времени поклонения не на горе и не в Иерусалиме",
+      "participants": [
+        "person:jesus-christ",
+        "person:samaritan-woman"
+      ]
+    },
+    {
+      "id": "scene:cana@JHN.21.2",
+      "place": "place:cana",
+      "ref": "JHN.21.2",
+      "title": "Нафанаил назван человеком из Каны Галилейской",
+      "participants": [
+        "person:nathanael"
+      ]
+    },
+    {
+      "id": "scene:capernaum@JHN.2.12",
+      "place": "place:capernaum",
+      "ref": "JHN.2.12",
+      "title": "После Каны Иисус приходит сюда с матерью, братьями и учениками",
+      "participants": [
+        "person:jesus-christ",
+        "person:mary-mother-jesus",
+        "group:disciples",
+        "group:jesus-brothers"
+      ]
+    },
+    {
+      "id": "scene:capernaum@JHN.6.24",
+      "place": "place:capernaum",
+      "ref": "JHN.6.24",
+      "title": "Люди переправляются в Капернаум искать Иисуса",
+      "participants": [
+        "person:jesus-christ"
+      ]
+    },
+    {
+      "id": "scene:galilee@JHN.2.11",
+      "place": "place:galilee",
+      "ref": "JHN.2.11",
+      "title": "Здесь, в Кане, совершается первое знамение",
+      "participants": [
+        "person:jesus-christ",
+        "group:disciples"
+      ]
+    },
+    {
+      "id": "scene:galilee@JHN.4.3",
+      "place": "place:galilee",
+      "ref": "JHN.4.3",
+      "title": "Иисус оставляет Иудею и снова идёт в Галилею",
+      "participants": [
+        "person:jesus-christ"
+      ]
+    },
+    {
+      "id": "scene:galilee@JHN.4.45",
+      "place": "place:galilee",
+      "ref": "JHN.4.45",
+      "title": "Галилеяне принимают Иисуса",
+      "participants": [
+        "person:jesus-christ",
+        "group:galileans"
+      ]
+    },
+    {
+      "id": "scene:galilee@JHN.7.1",
+      "place": "place:galilee",
+      "ref": "JHN.7.1",
+      "title": "Иисус ходит по Галилее",
+      "participants": [
+        "person:jesus-christ"
+      ]
+    },
+    {
+      "id": "scene:galilee@JHN.7.41",
+      "place": "place:galilee",
+      "ref": "JHN.7.41",
+      "title": "В Иерусалиме спорят, придёт ли Христос из Галилеи",
+      "participants": [
+        "group:jerusalemites"
+      ]
+    },
+    {
+      "id": "scene:galilee@JHN.7.52",
+      "place": "place:galilee",
+      "ref": "JHN.7.52",
+      "title": "Никодиму отвечают: из Галилеи не приходит пророк",
+      "participants": [
+        "person:nicodemus",
+        "group:pharisees"
+      ]
+    },
+    {
+      "id": "scene:samaria@JHN.4.4",
+      "place": "place:samaria",
+      "ref": "JHN.4.4",
+      "title": "Путь из Иудеи в Галилею ведёт через Самарию",
+      "participants": [
+        "person:jesus-christ"
+      ]
+    },
+    {
+      "id": "scene:samaria@JHN.4.9",
+      "place": "place:samaria",
+      "ref": "JHN.4.9",
+      "title": "Иоанн замечает: иудеи с самарянами не сообщаются",
+      "participants": [
+        "person:samaritan-woman",
+        "person:jesus-christ"
+      ]
+    },
+    {
+      "id": "scene:samaria@JHN.4.40",
+      "place": "place:samaria",
+      "ref": "JHN.4.40",
+      "title": "Самаряне просят Иисуса остаться, и Он проводит у них два дня",
+      "participants": [
+        "person:jesus-christ",
+        "group:samaritans"
+      ]
+    },
+    {
+      "id": "scene:samaria@JHN.8.48",
+      "place": "place:samaria",
+      "ref": "JHN.8.48",
+      "title": "Собеседники называют Иисуса самарянином",
+      "participants": [
+        "person:jesus-christ"
+      ]
+    },
+    {
+      "id": "scene:judea@JHN.3.22",
+      "place": "place:judea",
+      "ref": "JHN.3.22",
+      "title": "Иисус с учениками приходит в Иудейскую землю",
+      "participants": [
+        "person:jesus-christ",
+        "group:disciples"
+      ]
+    },
+    {
+      "id": "scene:judea@JHN.4.3",
+      "place": "place:judea",
+      "ref": "JHN.4.3",
+      "title": "Иисус оставляет Иудею",
+      "participants": [
+        "person:jesus-christ"
+      ]
+    },
+    {
+      "id": "scene:judea@JHN.7.1",
+      "place": "place:judea",
+      "ref": "JHN.7.1",
+      "title": "Иисус не ходит по Иудее: начальники ищут Его убить",
+      "participants": [
+        "person:jesus-christ",
+        "group:jewish-leaders"
+      ]
+    },
+    {
+      "id": "scene:judea@JHN.7.3",
+      "place": "place:judea",
+      "ref": "JHN.7.3",
+      "title": "Братья советуют Иисусу идти в Иудею",
+      "participants": [
+        "group:jesus-brothers",
+        "person:jesus-christ"
+      ]
+    },
+    {
+      "id": "scene:judea@JHN.11.7",
+      "place": "place:judea",
+      "ref": "JHN.11.7",
+      "title": "Иисус говорит ученикам: пойдём опять в Иудею",
+      "participants": [
+        "person:jesus-christ",
+        "group:disciples"
+      ]
+    }
   ]
 };
