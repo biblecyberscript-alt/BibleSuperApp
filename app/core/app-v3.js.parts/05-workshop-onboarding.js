@@ -139,21 +139,79 @@
     return h + '</section>';
   }
   function fan(items) { return '<span class="ws-fan">' + items.slice(0, 4).map(function (k) { return fcv(k, 'mini'); }).join('') + '</span>'; }
+  /* ---------- Витрины: каждый живой формат можно попробовать, не выходя из каталога ---------- */
+  var WT_MAP = [['Сихарь', 'place-sychar', 'JHN.4.5'], ['Кана', 'place-cana', 'JHN.2.1'], ['Капернаум', 'place-capernaum', 'JHN.6.59'], ['Дорога в Галилею', 'route-judea-galilee-jhn-4-3', 'JHN.4.3']];
+  var WT_DOS = ['person:lazarus-bethany', 'person:mary-bethany', 'person:martha'];
+  function wt() { return ui.wsTry || (ui.wsTry = { ill: -1, map: 0, dos: 0, q: -1, kv: true }); }
+  function wtChips(key, names, on, label) { return '<div class="wt-chips" role="group" aria-label="' + label + '">' + names.map(function (x, i) { return '<button data-try="' + key + '" data-k="' + i + '" class="' + (i === on ? 'on' : '') + '" aria-pressed="' + (i === on) + '">' + esc(x) + '</button>'; }).join('') + '</div>'; }
+  function wtIll() {
+    var st = styleSet(4), l = st ? st.list : [], k = wt().ill < 0 ? (st ? st.k : 0) : Math.min(wt().ill, l.length - 1);
+    if (!l.length) { var b = ill(4); return b && b.image ? '<div class="wt-pic"><img src="' + b.image + '" alt="Картина к Ин 4" loading="lazy"></div>' : '<p class="wt-note">Картины появятся, когда формат включён.</p>'; }
+    return '<div class="wt-pic"><img src="' + l[k].image + '" alt="Ин 4 в стиле «' + esc(l[k].name) + '»" loading="lazy" decoding="async"></div>' + wtChips('ill', l.map(function (x) { return x.name; }), k, 'Стиль картины') + '<p class="wt-note">Одна сцена у колодца в разных стилях. Это художественный образ, не реконструкция.</p>';
+  }
+  function wtMap() {
+    var k = wt().map, m = WT_MAP[k], v = VERSE[m[2]];
+    return '<div class="wt-pic map"><img src="assets/map/' + m[1] + '.webp" alt="Карта: ' + esc(m[0]) + '" loading="lazy" decoding="async"></div>' + wtChips('map', WT_MAP.map(function (x) { return x[0]; }), k, 'Место на карте') +
+      '<button class="wt-verse" data-act="goverse" data-id="' + m[2] + '"><em>' + ref(m[2]) + '</em><span>' + esc(v ? v.t : '') + '</span></button>';
+  }
+  function wtDos() {
+    var k = wt().dos, id = WT_DOS[k], v = VERSE['JHN.11.1'], t = v.t, out = '', at = 0;
+    (MENT['JHN.11.1'] || []).slice().sort(function (a, b) { return a.s - b.s; }).forEach(function (m) {
+      var i = WT_DOS.indexOf(m.e); if (i < 0) return;
+      out += esc(t.slice(at, m.s)) + '<button class="wt-name' + (i === k ? ' on' : '') + '" data-try="dos" data-k="' + i + '" aria-pressed="' + (i === k) + '">' + esc(t.slice(m.s, m.s + m.l)) + '</button>'; at = m.s + m.l;
+    });
+    var e = ent(id), slug = id.split(':')[1], c = (window.BSA_CHARS || {})[slug] || {}, about = String(c.o || e.short || '').replace(/\s*\([^)]*\d[^)]*\)/g, '').split(/\.\s/)[0].replace(/\.$/, '') + '.';
+    return '<p class="wt-text"><sup>11:1</sup>' + out + esc(t.slice(at)) + '</p><div class="wt-who"><img src="assets/chars/' + slug + '.webp" alt="" loading="lazy" decoding="async"><span><b>' + esc(e.name) + '</b><span>' + lr(esc(about)) + '</span><button data-act="ent" data-id="' + id + '">Открыть карточку' + I('right', 16, 'currentColor', 2.4) + '</button></span></div>';
+  }
+  function wtGuide() {
+    var k = wt().q;
+    return '<div class="wt-guide"><img src="assets/guide/w2-think.webp" alt="" loading="lazy" decoding="async"><div class="wt-say"><b>Путеводитель</b><p>' + OBQ.q + '</p></div></div>' + wtChips('q', OBQ.o, k, 'Ваш ответ') +
+      (k < 0 ? '<p class="wt-note">Правильного ответа нет. Это проба: выбор здесь не сохраняется.</p>' : '<div class="wt-reply" role="status"><p>' + OBQ.a + '</p><em>' + OBQ.s + '</em></div>');
+  }
+  function wtKv() {
+    var on = wt().kv, why = (((window.BSA_KEYVERSES || {})[4] || []).filter(function (x) { return x[0] === 14; })[0] || [])[1] || '';
+    return '<div class="wt-page' + (on ? ' on' : '') + '">' + [13, 14, 15].map(function (n) { var v = VERSE['JHN.4.' + n]; return '<p' + (n === 14 ? ' class="kv"' : '') + '><sup>' + n + '</sup>' + esc(v.t) + (n === 14 && why ? '<span class="why">Ключевой стих · ' + esc(why) + '</span>' : '') + '</p>'; }).join('') + '</div>' + wtChips('kv', ['Только текст', 'С отметкой'], on ? 1 : 0, 'Отметка ключевого стиха');
+  }
+  function wtGame() {
+    var st = H.status('bsa.game');
+    return '<button class="wt-poster" ' + fmtOpen('bsa.game') + '><img src="formats/game/assets/cover.webp" alt="" loading="lazy" decoding="async"><span><b>Кесария, 29 год. Вы — заместитель Пилата</b><em>Художественная игра по Ин 18 · 16+</em></span></button>' + fmtInside('bsa.game') +
+      '<button class="wt-play" data-act="' + (st.wanted ? 'fmtopen' : 'lswitch2') + '" data-id="bsa.game">' + (st.wanted ? 'Играть' : 'Добавить игру') + I('arrow', 18, 'currentColor', 2.4) + '</button>';
+  }
+  var WT = [['bsa.illustrations', wtIll], ['bsa.map', wtMap], ['bsa.dossier', wtDos], ['bsa.research', wtGuide], ['bsa.game', wtGame], ['bsa.keyverses', wtKv]];
+  function wtSection(x) {
+    var k = x[0], on = H.status(k).wanted;
+    return '<section class="wt wt-' + k.slice(4) + '" data-wt="' + k + '" style="--c:' + IDN[k].c + '"><header class="wt-h"><button class="wt-name-h" ' + fmtOpen(k) + '><h3>' + FMT[k].name + I('right', 18, 'currentColor', 2.4) + '</h3><span>' + IDN[k].p + '</span></button>' +
+      (on ? '<span class="wt-got">' + I('check', 15, 'currentColor', 3) + 'Стоит</span>' : '<button class="wt-add" data-act="lswitch2" data-id="' + k + '" aria-label="Добавить: ' + FMT[k].name + '">Добавить</button>') + '</header><div class="wt-stage">' + x[1]() + '</div></section>';
+  }
+  app.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-try]'); if (!t) return;
+    var key = t.dataset.try, k = +t.dataset.k, s = wt(), box = t.closest('.wt'); if (!box) return;
+    var was = key === 'kv' ? (s.kv ? 1 : 0) : s[key]; if (key === 'kv') s.kv = k === 1; else s[key] = k;
+    if (was === k) return;
+    var stage = box.querySelector('.wt-stage'), sect = WT.filter(function (x) { return x[0] === box.dataset.wt; })[0];
+    var fk = document.activeElement === t;
+    stage.style.minHeight = stage.offsetHeight + 'px'; stage.innerHTML = sect[1](); stage.style.minHeight = '';
+    if (fk) { var nb = stage.querySelector('[data-try="' + key + '"][data-k="' + k + '"]'); if (nb) nb.focus({ preventScroll: true }); }
+    artScan(stage);
+    if (reduced()) return;
+    var target = stage.querySelector(key === 'q' ? '.wt-reply' : key === 'dos' ? '.wt-who' : key === 'kv' ? '.why' : '.wt-pic img');
+    if (target && target.animate) target.animate([{ opacity: 0, transform: key === 'ill' || key === 'map' ? 'scale(1.03)' : 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: EASE_IN });
+  });
   function wsShop() {
     var cat = ui.wsCat || 'all';
-    var live = Object.keys(IDN).filter(function (k) { return cat === 'all' || IDN[k].cat === cat; });
-    var soon = SOON2.map(function (x) { return x[0]; }).filter(function (k) { return cat === 'all' || SOONINFO[k][3] === cat; });
+        var soon = SOON2.map(function (x) { return x[0]; }).filter(function (k) { return cat === 'all' || SOONINFO[k][3] === cat; });
     var h = '<div class="ws-cats" role="group" aria-label="Категории">' + WSCAT.map(function (c) { return '<button class="' + (cat === c[0] ? 'on' : '') + '" aria-pressed="' + (cat === c[0]) + '" data-act="wscat" data-id="' + c[0] + '">' + c[1] + '</button>'; }).join('') + '</div>';
-    if (cat === 'all' || cat === 'games') h += '<button class="ws-feat" ' + fmtOpen('bsa.game') + '>' + fcv('bsa.game', 'big') + '<span class="ws-ft"><em>Формат недели · игра по Ин 18 · 16+</em><b>Заместитель Пилата</b><span>' + IDN['bsa.game'].p + '</span></span></button>';
-    if (cat === 'all') h += wsDemo() + '<div class="ws-h"><h2>Сборки</h2><span>Набор форматов одним нажатием</span></div><div class="ws-packs">' + PACKS.map(function (p) {
+    var tries = WT.filter(function (x) { return IDN[x[0]] && (cat === 'all' || IDN[x[0]].cat === cat); });
+    if (cat === 'all') h += wsDemo();
+    if (tries.length) h += (cat === 'all' ? '<div class="ws-h wt-top"><h2>Попробуйте прямо здесь</h2><span>' + tries.length + ' ' + plural(tries.length, 'формат', 'формата', 'форматов') + '</span></div>' : '') + '<div class="wt-grid">' + tries.map(wtSection).join('') + '</div>';
+    if (cat === 'all') h += '<div class="ws-h"><h2>Сборки</h2><span>Набор форматов одним нажатием</span></div><div class="ws-packs">' + PACKS.map(function (p) {
       return '<button class="ws-pack" style="--c:' + p.bg + '" data-act="page" data-id="pack" data-p="' + p.id + '">' + fan(p.items) + '<span class="t"><b>' + esc(p.name) + '</b><span>' + p.items.length + ' ' + plural(p.items.length, 'формат', 'формата', 'форматов') + ' · ' + byline(p.by) + '</span></span>' + I('right', 18, 'currentColor', 2) + '</button>';
     }).join('') + '</div>';
-    if (live.length) h += '<div class="ws-h"><h2>Доступно сейчас</h2><span>' + live.length + '</span></div><ul class="ws-list">' + live.map(wsRow).join('') + '</ul>';
     h += ideas(cat, soon);
-    if (!live.length && !soon.length) h += '<p class="ws-empty">В этой категории пока пусто. Может быть, первым станет ваш формат.</p>';
-    h += '<div class="ws-auth"><button data-act="page" data-id="author"><span class="ws-ai">' + I('plus', 22, 'currentColor', 2.2) + '</span><span><b>Стать автором</b><span>Свой формат для BSA — в три шага</span></span>' + I('right', 18, 'currentColor', 2) + '</button>' +
-      '<button data-act="page" data-id="qr"><span class="ws-ai">' + I('qr', 22, 'currentColor', 2) + '</span><span><b>Добавить по QR</b><span>Сборка от лидера группы или друга</span></span>' + I('right', 18, 'currentColor', 2) + '</button></div>';
-    return h + '<p class="ws-note">Сборки, идеи и авторы с пометкой «пример» придуманы: так будет выглядеть открытая Мастерская.</p>';
+    if (!tries.length && !soon.length) h += '<p class="ws-empty">В этой категории пока пусто. Может быть, первым станет ваш формат.</p>';
+    h += '<div class="ws-auth"><button data-act="page" data-id="author"><span class="ws-ai">' + I('plus', 22, 'currentColor', 2.2) + '</span><span><b>Стать автором</b><span>Черновик своего формата — на этом устройстве</span></span>' + I('right', 18, 'currentColor', 2) + '</button>' +
+      '<button data-act="page" data-id="qr"><span class="ws-ai">' + I('qr', 22, 'currentColor', 2) + '</span><span><b>Добавить по QR</b><span>Как это будет работать на встрече</span></span>' + I('right', 18, 'currentColor', 2) + '</button></div>';
+    return h + '<p class="ws-note">Сборки, идеи и авторы с пометкой «пример» придуманы, чтобы показать, как может выглядеть открытая Мастерская.</p>';
   }
   function pagePack(id) {
     var p = PACKS.filter(function (x) { return x.id === id; })[0]; if (!p) return titled('Сборка', '');
@@ -164,16 +222,16 @@
     }).join('');
     return shell('<div class="ws-phead" style="--c:' + p.bg + '">' + fan(p.items) + '<span>Сборка · ' + byline(p.by) + '</span><h1>' + esc(p.name) + '</h1><p>' + esc(p.desc) + '</p></div>' +
       '<div class="ws-h"><h2>Как изменится стих</h2></div><div class="ws-pad">' + lpv(lay) + '</div>' +
-      '<div class="ws-h"><h2>В наборе</h2>' + (soonN ? '<span>' + soonN + ' ' + plural(soonN, 'формат', 'формата', 'форматов') + ' — скоро</span>' : '') + '</div><ul class="ws-list">' + rows + '</ul>' + (soonN ? '<p class="ws-note">Форматы «скоро» добавятся в набор, когда выйдут.</p>' : ''),
+      '<div class="ws-h"><h2>В наборе</h2>' + (soonN ? '<span>' + soonN + ' из ' + p.items.length + ' — пока идеи</span>' : '') + '</div><ul class="ws-list">' + rows + '</ul>' + (soonN ? '<p class="ws-note">Форматы с кнопкой «Хочу» ещё не сделаны. Отметка сохраняется только на этом устройстве.</p>' : ''),
       { fix: (onN < avail.length ? '<button class="btn w" data-act="packadd" data-id="' + p.id + '">Подключить ' + (avail.length - onN) + ' ' + plural(avail.length - onN, 'формат', 'формата', 'форматов') + '</button>' : '<div class="pkdone">' + I('check', 18, 'currentColor', 2.4) + 'Всё доступное подключено</div>') });
   }
   /* Стать автором: три шага и черновик идеи, который остаётся на устройстве */
   function pageAuthor() {
     var d = ui.authorDraft;
-    var steps = [['Опишите идею', 'Что формат добавит к стиху и кому он поможет. Достаточно двух строк.'], ['Соберите пакет', 'Данные с привязкой к стихам, обложка, источники и настройки. Приложение само расставит пометки по местам.'], ['Пройдите проверку', 'Редакция смотрит, что текст Писания не изменён, а у фактов есть источники. После этого формат появляется в каталоге.']];
+    var steps = [['Опишите идею', 'Что формат добавит к стиху и кому он поможет. Это можно сделать уже сейчас, ниже.'], ['Соберите пакет', 'Данные с привязкой к стихам, обложка, источники и настройки. Приложение расставит пометки по местам.'], ['Проверка редакции', 'Планируется так: текст Писания не изменён, у фактов есть источники — и формат попадает в каталог.']];
     var h = '<div class="ws-phead author"><span>Мастерская · для авторов</span><h1>Стать автором</h1><p>Формат — это слой поверх текста: карта, игра, картины, план чтения. Сам текст формат не меняет.</p></div>' +
       '<ol class="ws-steps">' + steps.map(function (s, i) { return '<li><em>' + (i + 1) + '</em><span><b>' + s[0] + '</b><span>' + s[1] + '</span></span></li>'; }).join('') + '</ol>';
-    if (d) h += '<div class="ws-h"><h2>Ваш черновик</h2><span>Только на этом устройстве</span></div><ul class="ws-list soon"><li class="ws-row"><span class="ws-open">' + '<span class="ws-cv soon" style="--c:#2F4F55">' + I('plus', 22) + '</span><span class="ws-t"><b>' + esc(d.name) + '</b><span>' + esc(d.what) + '</span><em>Ваш формат · так он будет виден в каталоге</em></span></span></li></ul><p class="ws-note">Отправка на проверку появится вместе с открытой Мастерской. Черновик можно изменить ниже.</p>';
+    if (d) h += '<div class="ws-h"><h2>Ваш черновик</h2><span>Только на этом устройстве</span></div><ul class="ws-list soon"><li class="ws-row"><span class="ws-open">' + '<span class="ws-cv soon" style="--c:#2F4F55">' + I('plus', 22) + '</span><span class="ws-t"><b>' + esc(d.name) + '</b><span>' + esc(d.what) + '</span><em>Ваш формат · так выглядела бы строка в каталоге</em></span></span></li></ul><p class="ws-note">Отправка на проверку появится вместе с открытой Мастерской. Черновик можно изменить ниже.</p>';
     h += '<form class="ws-form" onsubmit="return false"><label for="waName">Название формата</label><input id="waName" maxlength="40" placeholder="Например: Дороги апостолов" value="' + esc(d ? d.name : '') + '"><label for="waWhat">Что он добавит к тексту</label><textarea id="waWhat" rows="3" maxlength="140" placeholder="Например: у стихов о пути — значок с расстоянием и временем дороги">' + esc(d ? d.what : '') + '</textarea></form>';
     return shell(h, { fix: '<button class="btn w" data-wa="save">' + (d ? 'Обновить черновик' : 'Сохранить черновик') + '</button>' });
   }
@@ -189,7 +247,7 @@
     var cells = '', s = 7;
     for (var y = 0; y < 17; y++) for (var x = 0; x < 17; x++) { s = (s * 137 + 29) % 1009; var corner = (x < 5 && y < 5) || (x > 11 && y < 5) || (x < 5 && y > 11); if (!corner && s % 2) cells += '<rect x="' + x + '" y="' + y + '" width="1" height="1"/>'; }
     [[0, 0], [12, 0], [0, 12]].forEach(function (c) { cells += '<path d="M' + c[0] + ' ' + c[1] + 'h5v5h-5zM' + (c[0] + 1) + ' ' + (c[1] + 1) + 'v3h3v-3zM' + (c[0] + 2) + ' ' + (c[1] + 2) + 'h1v1h-1z" fill-rule="evenodd"/>'; });
-    return shell('<div class="ws-phead author"><span>Мастерская</span><h1>Добавить по QR</h1><p>Лидер показывает код на встрече, вы наводите камеру — и весь набор встаёт в приложение.</p></div><div class="ws-qr"><svg viewBox="-1 -1 19 19" role="img" aria-label="Пример QR-кода">' + cells + '</svg><span>Пример кода сборки «Молодёжка: старт»</span></div><p class="ws-note">Камера в прототипе не включается.</p>',
+    return shell('<div class="ws-phead author"><span>Мастерская</span><h1>Добавить по QR</h1><p>Так это задумано: лидер показывает код на встрече, вы наводите камеру — и набор встаёт в приложение.</p></div><div class="ws-qr"><svg viewBox="-1 -1 19 19" role="img" aria-label="Пример QR-кода">' + cells + '</svg><span>Пример кода сборки «Молодёжка: старт»</span></div><p class="ws-note">В прототипе камера не включается, а код на картинке — пример. Саму сборку можно открыть кнопкой ниже.</p>',
       { fix: '<button class="btn w" data-act="page" data-id="pack" data-p="youth">Открыть эту сборку</button>' });
   }
   function fmtFind(q) {

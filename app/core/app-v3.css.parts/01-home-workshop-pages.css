@@ -816,3 +816,79 @@
 .sc-pics button:hover{transform:translateY(-3px)}
 .sc-pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 }
+
+/* ---------- Мастерская: живые витрины форматов ---------- */
+.ws-lead{margin:-4px 20px 12px;font:400 13px/19px var(--f);color:var(--meta)}
+.wt-top{margin-bottom:0}
+.wt{padding:28px 0 0;content-visibility:auto;contain-intrinsic-size:auto 440px}
+.wt+.wt{margin-top:4px}
+.wt-h{display:flex;align-items:flex-start;gap:12px;padding:0 16px 14px 20px}
+.wt-name-h{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;min-height:44px;padding:0;text-align:left;color:var(--ink)}
+.wt-name-h h3{display:flex;align-items:center;gap:4px;margin:0;font:600 19px/25px var(--display);letter-spacing:-.01em}
+.wt-name-h>span{font:400 13px/18px var(--f);color:var(--meta)}
+.wt-add,.wt-got{flex:none;display:flex;align-items:center;gap:5px;height:36px;padding:0 14px;border-radius:999px;font:700 13px/18px var(--f)}
+.wt-add{position:relative;background:var(--ink);color:var(--ground)}
+.wt-add::before{content:"";position:absolute;inset:-5px}
+.wt-got{color:var(--meta);box-shadow:inset 0 0 0 1px var(--line-2)}
+.wt-stage{display:flex;flex-direction:column;gap:12px}
+.wt-pic{position:relative;margin:0 16px;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:var(--c)}
+.wt-pic.map{aspect-ratio:8/5}
+.wt-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wt-chips{display:flex;gap:8px;padding:0 16px;overflow-x:auto;scrollbar-width:none}
+.wt-chips::-webkit-scrollbar{display:none}
+.wt-chips button{flex:none;height:44px;padding:0 16px;border-radius:999px;background:var(--surface);font:700 13px/18px var(--f);color:var(--meta)}
+.wt-chips button.on{background:var(--ink);color:var(--ground)}
+.wt-note{margin:0 20px;font:400 12px/17px var(--f);color:var(--meta)}
+.wt-verse{display:flex;flex-direction:column;gap:2px;margin:0 16px;padding:4px 4px;text-align:left}
+.wt-verse em{font:500 11px/14px var(--mono);font-style:normal;color:var(--meta)}
+.wt-verse span{font:400 15px/23px var(--f);color:var(--text)}
+.wt-text{margin:0 16px;padding:16px 18px;border-radius:22px;background:var(--surface);font:400 18px/34px var(--f);color:var(--text)}
+.wt-text sup,.wt-page sup{margin-right:6px;font:500 11px/0 var(--mono);color:var(--meta)}
+.wt-name{display:inline;padding:0;font:inherit;color:inherit;border-bottom:2px solid var(--m-person);position:relative}
+.wt-name::before{content:"";position:absolute;inset:-8px -2px}
+.wt-name.on{background:color-mix(in srgb,var(--m-person) 28%,transparent);border-radius:4px 4px 0 0}
+.wt-who{display:flex;align-items:flex-end;gap:14px;margin:0 16px;padding:0 16px 0 8px;border-radius:22px;overflow:hidden;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 70%,var(--surface)),var(--surface))}
+.wt-who img{flex:none;width:118px;height:148px;object-fit:cover;object-position:50% 8%}
+.wt-who>span{flex:1;min-width:0;display:flex;flex-direction:column;align-self:center;gap:4px;padding:14px 0 6px}
+.wt-who b{font:700 17px/22px var(--f);color:var(--ink)}
+.wt-who>span>span{font:400 13px/18px var(--f);color:var(--text)}
+.wt-who button{display:flex;align-items:center;gap:4px;align-self:flex-start;min-height:44px;padding:0;font:700 13px/18px var(--f);color:var(--ink)}
+.wt-guide{display:flex;align-items:flex-end;gap:4px;padding:0 16px 0 6px}
+.wt-guide img{flex:none;width:112px;height:auto}
+.wt-say{flex:1;margin-bottom:14px;padding:14px 16px;border-radius:20px 20px 20px 4px;background:var(--surface)}
+.wt-say b{display:block;margin-bottom:4px;font:700 12px/16px var(--f);color:var(--meta)}
+.wt-say p{margin:0;font:700 17px/24px var(--f);color:var(--ink);text-wrap:pretty}
+.wt-guide+.wt-chips{margin-top:-12px;padding-top:12px}
+.wt-reply{margin:0 16px;padding:0 0 0 14px;border-left:3px solid var(--lime)}
+.wt-reply p{margin:0 0 4px;font:400 14px/21px var(--f);color:var(--text)}
+.wt-reply em{font:400 12px/16px var(--f);font-style:normal;color:var(--meta)}
+.wt-page{margin:0 16px;padding:14px 16px 14px 12px;border-radius:22px;background:var(--surface)}
+.wt-page p{margin:0;padding:2px 0 2px 10px;border-left:3px solid transparent;font:400 16px/26px var(--f);color:var(--text)}
+.wt-page .why{display:none}
+.wt-page.on p:not(.kv){color:var(--meta)}
+.wt-page.on p.kv{margin:6px 0;border-left-color:var(--lime);color:var(--ink)}
+.wt-page.on .why{display:block;margin-top:4px;font:700 12px/17px var(--f);color:var(--meta)}
+.wt-poster{position:relative;isolation:isolate;display:block;margin:0 16px;height:300px;border-radius:22px;overflow:hidden;background:#D9C3A5;text-align:left}
+.wt-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 33%;mix-blend-mode:multiply}
+.wt-poster>span{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:4px;padding:48px 18px 16px;background:linear-gradient(transparent,rgba(30,8,10,.92) 62%)}
+.wt-poster b{font:600 19px/25px var(--display);color:#F6F8F7;text-wrap:balance}
+.wt-poster em{font:400 12px/17px var(--f);font-style:normal;color:#E7D9D5}
+.wt-game .wt-stage>.ws-cast{padding-left:16px;padding-right:16px}
+.wt-play{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;margin:0 16px;border-radius:999px;background:var(--surface);font:700 15px/20px var(--f);color:var(--ink)}
+.app[data-theme=light] .wt-reply,.app[data-theme=light] .wt-page.on p.kv{border-left-color:var(--lime-ink)}
+@media (min-width:600px) and (max-width:1079px){
+/* планшет: витрины в два столбца, сборки в три, идеи в четыре */
+.ws .scroll>*{max-width:780px}
+.ws .scroll>.ws-feat,.ws .scroll>.ws-seg,.ws .scroll>.ws-demo,.ws .scroll>.ws-auth,.ws .scroll>.ws-cta{max-width:748px}
+.ws .scroll>.ws-h,.ws .scroll>.ws-note,.ws .scroll>.ws-lead{max-width:740px;margin-left:auto;margin-right:auto}
+.wt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px;align-items:start}
+.wt-grid>:only-child{grid-column:1/-1;width:100%;max-width:640px;justify-self:center}
+.wt{contain-intrinsic-size:auto 480px}
+.wt-h{min-height:96px}
+.ws-packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ws-packs .ws-pack{flex-direction:column;align-items:flex-start;gap:12px}
+.ws-packs .ws-pack>svg{display:none}
+.ws-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ws-demo .ws-lpt{max-width:100%}
+.wt-poster{height:320px}
+}
