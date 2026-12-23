@@ -694,7 +694,7 @@
     1: '15ib 20ib 21px+ib 22px 23ib 25px 26-27ib 29-34ib 36ib 38j+two 39j 41an 42j 43j 45ph 46na+ph 47j 48na+j 49na 50-51j',
     2: '3mj 4j 5mj 7-8j 10ru 16j 18iu 19j 20iu',
     3: '2nk 3j 4nk 5-8j 9nk 10-12j 13-21j? 26idis 27-30ib 31-36ib?',
-    4: '7j 9w 10j 11-12w 13-14j 15w 16j 17w+j 18j 19-20w 21-24j 25w 26j 29w 31dis 32j 33dis 34-38j 42sm 48j 49cz 50j 51-52sl',
+    4: '7j 9w 10j 11-12w 13-14j 15w 16j 17w+j 18j 19-20w 21-24j 25w 26j 29w 31dis 32j 33dis 34-38j 42sm 48j 49cz 50j 51sl 52cz+sl',
     5: '6j 7bo 8j 10iu 11bo 12iu 14j 17j 19-47j',
     6: '5j 7ph 8-9an 10j 12j 14cr 20j 25cr 26-27j 28cr 29j 30-31cr 32-33j 34cr 35-40j 42iu 43-51j 52iu 53-58j 60dis 61-65j 67j 68-69pt 70j',
     7: '3-4br 6-8j 11iu 12cr 15iu 16-19j 20cr 21-24j 25-27jer 28-29j 31cr 33-34j 35-36iu 37-38j 40-42cr 45pf 46so 47-49fr 51nk 52pf',
@@ -828,7 +828,9 @@
       if (v === last) return; last = v;
       var s = voicesOf(n)[v], sp = sceneAt(n, v), where = document.getElementById('vsc'), who = document.getElementById('vsp');
       where.innerHTML = todIcon(sp[3]) + '<span>' + esc(sp[1] + (sp[2] ? ' · ' + sp[2] : '')) + '</span>';
-      var html = s ? '<span class="vdot" style="background:' + voiceColor(s.who[0]) + '"></span><span>' + esc(voiceName(s)) + '</span>' : '<span class="vdot nar"></span><span>Рассказ</span>';
+      // спорное место не приписываем: под шапкой так и пишем, варианты — в листе «Кто говорит»
+      var html = !s ? '<span class="vdot nar"></span><span>Рассказ</span>' : s.q ? '<span class="vdot dq" style="--vc:' + voiceColor(s.who[0]) + '"></span><span>Граница речи спорна</span>' :
+        '<span class="vdot" style="background:' + voiceColor(s.who[0]) + '"></span><span>' + esc(voiceName(s)) + '</span>';
       if (who.innerHTML !== html) {
         who.innerHTML = html;
         if (who.animate && !reduced() && sc.scrollTop > 550) who.animate([{ opacity: 0, transform: 'translateY(5px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: EASE_IN });
@@ -851,13 +853,13 @@
     var rows = runs.map(function (r) {
       var rf = r.from === r.to ? 'ст. ' + r.from : 'ст. ' + r.from + '–' + r.to;
       if (!r.s) return '<li class="nar"><button data-vgo="' + r.id + '"><span>Рассказ</span><i>' + rf + '</i></button></li>';
-      return '<li style="--vc:' + voiceColor(r.s.who[0]) + '"><button data-vgo="' + r.id + '">' + av(r.s.who[0]) + '<span class="t"><b>' + esc(voiceName(r.s)) + '<i>' + rf + '</i></b><span>' + esc(cut(r.t)) + '</span></span></button></li>';
+      return '<li style="--vc:' + voiceColor(r.s.who[0]) + '"><button data-vgo="' + r.id + '">' + av(r.s.who[0]) + '<span class="t"><b>' + esc(voiceName(r.s)) + '<i>' + rf + '</i></b>' + (r.s.q ? '<em>граница речи спорна</em>' : '') + '<span>' + esc(cut(r.t)) + '</span></span></button></li>';
     }).join('');
     var disputed = runs.some(function (r) { return r.s && r.s.q; });
     openSheet('<div class="pad vsheet" style="' + tintVars(n) + '"><h2>Кто говорит</h2><p class="meta">Иоанн ' + n + ' · голосов: ' + Object.keys(who).length + '. Нажмите на реплику — окажетесь у стиха.</p>' +
       '<div class="vbig"><span style="background:' + voiceStrip(n) + '"></span></div>' +
       '<ol class="vturns">' + rows + '</ol>' +
-      (disputed ? '<p class="meta vnoteq">«Или евангелист»: в Синодальном переводе нет кавычек, и толкователи расходятся, где кончается прямая речь.</p>' : '') +
+      (disputed ? '<p class="meta vnoteq">Где граница речи спорна: в Синодальном переводе нет кавычек, и толкователи расходятся, продолжается ли прямая речь или это уже слова евангелиста.</p>' : '') +
       '<p class="meta">Разметка голосов и мест — редакции, по словам самого текста; требует проверки.</p>' +
       '<button class="setrow vtoggle" data-vtoggle="1"><span><b>Не показывать голоса</b><span class="meta">Вернуть можно в «Аа» — настройках чтения</span></span></button></div>', { label: 'Кто говорит в главе ' + n });
   }
