@@ -1583,6 +1583,7 @@ const simplifyLine = (P, eps) => { if (P.length < 3) return P; let md = 0, mi = 
 let RIVERS = null;
 function riverLines() {   // реки: в каждой речной системе (биты рек мелкой сетки, классы 0–1) — самый длинный путь, затем притоки от него; имя — у основного русла
   if (RIVERS) return RIVERS;
+  if (!fine.wid) return [];   // сетка ещё разбирается (без WebGL кадр может прийти раньше)
   const len = P => P.reduce((s, p, k) => k ? s + Math.hypot(p[0] - P[k - 1][0], p[1] - P[k - 1][1]) : 0, 0);
   // реки: в каждой речной системе (биты рек мелкой сетки, классы 0–1) — самый длинный путь, затем притоки от него; имя — по водному объекту клеток
   const isRv = i => (fine.kind[i] === 0 && (fine.river[i] & 63) && (fine.river[i] >> 6) <= 1) || (fine.kind[i] === 2 && (fine.wid[i] === 6 || fine.wid[i] === 7));
