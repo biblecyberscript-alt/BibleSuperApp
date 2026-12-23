@@ -236,7 +236,7 @@
   function entityTab(n, tabId) {
     var t = chapterTabs(n).filter(function (x) { return x.id === tabId; })[0]; if (!t) return '';
     if (!t.items.length) {
-      return '<div class="tempty">' + tileIc(tabId === 'people' ? 'person' : 'pin') + '<b>' + (tabId === 'people' ? 'Новых имён нет' : 'Мест по имени нет') + '</b><p>В Ин ' + n + ' ' + (tabId === 'people' ? 'никто не назван по имени.' : 'Иоанн не называет ни одного места.') + ' Где идёт действие: ' + esc(chWhen(n)) + '.</p>' +
+      return '<div class="tempty">' + tileIc(tabId === 'people' ? 'person' : 'pin') + '<b>' + (tabId === 'people' ? 'Новых имён нет' : 'Мест по имени нет') + '</b><p>В Ин ' + n + ' ' + (tabId === 'people' ? 'никто не назван по имени.' : 'Иоанн не называет ни одного места.') + ' Где и когда: ' + esc(chWhen(n)) + '.</p>' +
         (tabId !== 'people' && H.on('bsa.map') ? '<button class="btn ghost" data-act="page" data-id="map" data-p="">' + I('map', 18, 'currentColor', 2) + 'Открыть карту</button>' : '') + '</div>';
     }
     function first(it) { return it.verses.slice().sort(function (a, b) { return vOf(a) - vOf(b); })[0]; }
@@ -295,7 +295,7 @@
     return '<section class="fin" id="door" aria-label="Конец Евангелия от Иоанна">' +
       '<div class="fmos">' + tiles + '</div>' +
       '<h2>' + (read === LAST ? 'Книга прочитана' : 'Конец Евангелия') + '</h2>' +
-      '<p class="fsub">' + (read === LAST ? 'Все 21 глава Иоанна.' : 'Прочитано ' + read + ' из ' + LAST + '. Тёмные плитки — главы, где ты ещё не был.') + '</p>' +
+      '<p class="fsub">' + (read === LAST ? 'Двадцать одна глава Евангелия от Иоанна позади.' : 'Прочитано ' + read + ' из ' + LAST + '. Тёмные плитки — главы, где ты ещё не был.') + '</p>' +
       '<div class="found four">' + stats.map(function (s) { return '<span><b>' + s[0] + '</b>' + s[1] + '</span>'; }).join('') + '</div>' +
       (last ? '<blockquote>' + esc(last.t) + '<cite>Ин 21:25</cite></blockquote>' : '') +
       '<div class="trows">' + (H.on('bsa.map') ? way('page', ' data-id="map" data-p=""', 'map', 'Карта', 'Все места книги') : '') +
@@ -356,8 +356,15 @@
     }
     if (!still && cim) { sc.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(depth); }, { passive: true }); depth(); }
     airStart(cv, n); revealCover(n); finaleWatch(sc); doorPull(sc);
+    // в конце главы идут итог, материал и «дверь»: плашка Путеводителя внизу там лишняя и закрывала бы кнопку следующей главы
+    function atEnding() {
+      var end = document.getElementById('end') || sc.querySelector('.door,.fin'), scr = sc.parentNode;
+      if (end && scr) scr.classList.toggle('ending', sc.scrollTop + sc.clientHeight > end.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop + 120);
+    }
+    sc.addEventListener('scroll', atEnding, { passive: true });
     // вернулись в читалку уже на «двери» (прокрутка восстановлена, события не было) — меню не должно лечь на её кнопку
     setTimeout(function () {
+      atEnding();
       var nav = document.getElementById('nav'), door = sc.querySelector('.door'), bottom = sc.scrollTop + sc.clientHeight;
       if (nav && door && sc.isConnected && bottom < sc.scrollHeight - 12 && bottom > door.offsetTop + 300 && sc.scrollTop > 0) { navHold = true; nav.classList.add('hide'); }
     }, 90);

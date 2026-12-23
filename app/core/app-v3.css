@@ -1700,6 +1700,7 @@ mark.ask.g{background:color-mix(in srgb,var(--lime) 16%,transparent)}
 .gcx{position:absolute;top:2px;right:2px;width:44px;height:44px;border-radius:999px;font:400 28px/44px var(--f);color:var(--g-cloud-ink);text-align:center;padding:0;z-index:2}
 .gcl .gq,.gcl .gft{padding-right:40px}
 .gchip.cov{opacity:0;pointer-events:none}
+.screen.ending>:is(.gchip,.gbub){opacity:0;pointer-events:none;visibility:hidden;transition:opacity .2s,visibility .2s}
 .gbub.wait{display:none}
 @media (prefers-reduced-motion:reduce){.gbub,.gchip{transition:none}}
 .toast.shint{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 96px)}
