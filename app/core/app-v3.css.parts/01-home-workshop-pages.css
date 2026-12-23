@@ -774,6 +774,8 @@
 /* планшет: путь и остановка рядом, следы — двумя колонками */
 @media (min-width:600px) and (max-width:1079px){
 .pf-head{max-width:800px;margin:0 auto}
+/* в колонке пейзаж растворяется по краям, а не обрывается прямой чертой */
+.pf-land{-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(transparent,#000 7%);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(transparent,#000 7%);-webkit-mask-composite:source-in;mask-composite:intersect}
 .pf-journey{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:24px;align-items:center;max-width:800px;margin:0 auto;padding:18px 16px 0}
 .pf-map{max-width:none}
 .pf-st .lb{font-size:13px;line-height:16px}
