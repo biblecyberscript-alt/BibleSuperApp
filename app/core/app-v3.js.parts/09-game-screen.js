@@ -676,7 +676,7 @@
     if (q.length > 1 && !fm.length && !people.length && !places.length && !found.length && !verses.length) body += '<div class="snone"><b>По запросу «' + esc(sq.trim()) + '» ничего не нашлось</b><span>Проверьте слово или попробуйте так:</span></div>' + tries();
     if (q.length < 2) body += (rq().length ? '<div class="sec-h">Недавние</div><div class="sqex">' + rq().map(function (w) { return '<button data-act="sqex" data-id="' + esc(w) + '">' + esc(w) + '</button>'; }).join('') + '</div>' : '') +
       '<div class="sec-h">Что можно найти</div><div class="show">' + [['3:16', 'Ссылка на стих', 'сразу откроется в тексте', 'ftext'], ['Никодим', 'Человек', 'карточка и все стихи о нём', 'fperson'], ['Кана', 'Место', 'на карте и в тексте', 'fmap'], ['свет миру', 'Слова из текста', 'все стихи, где они встречаются', 'search'], ['Карта', 'Формат или сборка', 'из Мастерской', 'fws']].map(function (x) { return '<button data-act="sqex" data-id="' + x[0] + '"><i>' + I(x[3], 20, 'currentColor', 1.8) + '</i><span><b>' + x[1] + ' · «' + x[0] + '»</b><span>' + x[2] + '</span></span></button>'; }).join('') + '</div>' +
-      '<div class="sec-h">Попробуйте</div>' + tries();
+      '<div class="sec-h">Попробуйте</div>' + tries() + bookPath((ui.bm && ui.bm.ch) || ui.ch, 'Главы книги');
     return '<div class="screen"><div class="scroll">' + body + '<div class="pad-nav"></div></div></div>';
   }
 

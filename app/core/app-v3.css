@@ -443,6 +443,7 @@ mark.ask.fade{background:rgba(242,246,248,.05);color:inherit;text-decoration-col
 .hm-watch b{font:500 14px/18px var(--f)}
 .hm-watch em{font:400 12px/16px var(--f);font-style:normal;color:var(--meta)}
 .hm-watch button>i{display:flex;color:var(--meta);font-style:normal}
+.search~.hm-path{padding-top:26px}.search~.hm-path .hm-h{margin:0 20px 12px}
 .hm-soon{display:flex;align-items:center;gap:14px;width:calc(100% - 32px);margin:28px 16px 0;padding:14px 16px;border-radius:20px;background:var(--surface);text-align:left;color:var(--ink);transition:transform .12s var(--ease)}
 .hm-soon .ics{display:flex;flex:none;padding-right:8px}
 .hm-soon .ics i{display:flex;align-items:center;justify-content:center;width:34px;height:34px;margin-right:-8px;border-radius:999px;background:color-mix(in srgb,var(--c) 82%,#0D171B);box-shadow:0 0 0 2px var(--surface);color:#F6F8F7}
@@ -651,7 +652,7 @@ mark.ask.fade{background:rgba(242,246,248,.05);color:inherit;text-decoration-col
 .ws-fhero .ws-kvart{gap:14px;margin-top:-60px}
 .ws-fhero .ws-kvart i{height:8px;border-radius:8px}
 .ws-fhero .ws-kvart i.k::before{left:-18px;width:6px;top:-5px;bottom:-5px}
-.ws-fhero .ws-cv.f-game>.ws-pil{height:86%;align-self:flex-start;object-position:50% 40%}
+.ws-fhero .ws-cv.f-game>.ws-pil{width:100%;height:100%;object-fit:cover;object-position:50% 31%}
 .ws-fhero .ws-cv.f-map>img{object-position:50% 40%}
 .ws-fh{position:absolute;left:20px;right:20px;bottom:18px;z-index:2}
 .ws-fh em{display:flex;align-items:center;gap:6px;font:500 12px/16px var(--f);font-style:normal;color:#D5DEE2}
@@ -673,6 +674,13 @@ mark.ask.fade{background:rgba(242,246,248,.05);color:inherit;text-decoration-col
 .ws-strip span{font:500 12px/15px var(--f);color:var(--meta);text-align:center}
 .ws-strip button.on img{box-shadow:0 0 0 2px var(--ink)}
 .ws-strip button.on span{color:var(--ink)}
+.ws-cast{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:0 16px;scrollbar-width:none}
+.ws-cast::-webkit-scrollbar{display:none}
+.ws-cast button{flex:none;width:104px;display:flex;flex-direction:column;gap:2px;padding:0;text-align:left;color:var(--ink)}
+.ws-cast .pic{display:block;width:104px;height:136px;margin-bottom:5px;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse 90% 70% at 50% 35%,var(--c),color-mix(in srgb,var(--c) 35%,#15100D))}
+.ws-cast img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;padding-top:8px;box-sizing:border-box}
+.ws-cast b{font:700 13px/17px var(--f)}
+.ws-cast button>span:last-child{font:400 11px/14px var(--f);color:var(--meta)}
 .ws-shot{display:block;position:relative;width:100%;height:190px;border-radius:20px;overflow:hidden}
 .ws-shot>img{width:100%;height:100%;object-fit:cover}
 .ws-shot>span{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:6px;height:34px;padding:0 12px 0 14px;border-radius:999px;background:rgba(13,23,27,.82);color:#F6F8F7;font:500 13px/18px var(--f)}
@@ -682,6 +690,7 @@ mark.ask.fade{background:rgba(242,246,248,.05);color:inherit;text-decoration-col
 .ws-people button{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
 .ws-people img{width:100%;aspect-ratio:1;border-radius:999px;object-fit:cover;background:var(--surface-2)}
 .ws-people span{max-width:100%;font:400 11px/14px var(--f);color:var(--meta)}
+.ws-said{display:flex;align-items:center;gap:8px;margin:0 0 4px;font:500 12px/16px var(--f);color:var(--meta)}
 .ws-qs{list-style:none;margin:0;padding:0}
 .ws-qs li+li{border-top:1px solid var(--line)}
 .ws-qs button{display:flex;gap:12px;width:100%;padding:12px 4px;text-align:left}
@@ -783,6 +792,7 @@ mark.ask.fade{background:rgba(242,246,248,.05);color:inherit;text-decoration-col
 .pf-th span{font:400 13px/18px var(--f);color:var(--meta)}
 .pf-th b{font:700 15px/21px var(--f);color:var(--ink)}
 .pf-th em{font:500 11px/14px var(--mono);font-style:normal;color:var(--meta)}
+.pf-lead{margin:0 20px 12px;font:400 14px/21px var(--f);color:var(--meta)}
 .pf-empty{margin:0 20px;padding:0}
 .pf-empty p{margin:0;font:400 14px/21px var(--f);color:var(--meta)}
 .pf-empty button{display:flex;align-items:center;gap:6px;height:40px;margin-top:6px;font:700 14px/20px var(--f);color:var(--ink)}
@@ -841,6 +851,17 @@ mark.ask.fade{background:rgba(242,246,248,.05);color:inherit;text-decoration-col
 .hm-cap{left:50%;right:auto;width:100%;max-width:640px;transform:translateX(-50%)}
 .hm.intro .hm-hero .hm-cap{animation-name:hmFade}
 .hm-game .hm-art>img{object-fit:contain}
+/* страницы форматов, сборок, автора, QR, поиск и онбординг — колонка по центру */
+.screen>.scroll:has(>.ws-fhero,>.ws-phead,>.search){padding-left:max(0px,calc((100% - 640px)/2));padding-right:max(0px,calc((100% - 640px)/2))}
+.screen:has(>.scroll>.ws-fhero,>.scroll>.ws-phead)>.ptop{left:max(16px,calc((100% - 608px)/2));right:max(16px,calc((100% - 608px)/2))}
+.screen:has(>.scroll>.ws-fhero,>.scroll>.ws-phead)>.fixbtn{padding-left:max(16px,calc((100% - 608px)/2));padding-right:max(16px,calc((100% - 608px)/2))}
+.ws-fhero,.ws-phead{border-radius:0 0 28px 28px}
+.ws-fhero{height:420px}
+.onb>*{width:100%;max-width:600px;margin-left:auto;margin-right:auto;box-sizing:border-box}
+.onb .ob-art{height:clamp(200px,34cqh,380px)}
+.onb[data-step="5"] .ob-art{height:clamp(220px,36cqh,400px)}
+.onb .ob-verse p,.onb[data-step] .ob-verse p{font-size:24px;line-height:37px}
+.onb[data-step="0"] .ob-verse p,.onb[data-step="1"] .ob-verse p,.onb[data-step="2"] .ob-verse p{font-size:32px;line-height:48px}
 }
 @keyframes hmFade{from{opacity:0}}
 
@@ -2540,6 +2561,19 @@ mark.ask.g{background:color-mix(in srgb,var(--lime) 20%,transparent);color:inher
   .sp *,.sp *::before,.sp *::after{animation:none!important}
   .sp-sc .fc,.sp-sc .fc>span,.sp .coin,.paper .opa img{transition:none}
   .sp-help{transform:none;transition:opacity .15s,visibility .15s}
+}
+/* планшет: стол и лист не растягиваются на всю ширину */
+@media (min-width:600px) and (max-width:1079px){
+  .sp:not(.spm)>.sp-top,.sp>.sp-sc,.sp>.sp-main{width:100%;max-width:600px;margin-left:auto;margin-right:auto;box-sizing:border-box}
+  .sp .sp-pop,.sp .sp-scroll,.sp .sp-help,.spm .mb,.sp.spm .mt{left:max(20px,calc(50% - 280px));right:max(20px,calc(50% - 280px))}
+}
+@media (min-width:600px) and (max-width:1079px) and (min-height:800px){
+  .sp-cw{width:min(100cqw - 60px,(100cqh - 64px) * .857,420px)}
+  .sp-wz{height:clamp(190px,26%,270px)}
+  .sp-win .tx,.sp-win .ln p{font-size:20px;line-height:29px}
+  .sp-win .ask{font-size:20px;line-height:28px}
+  .paper .pb{padding:32px 40px}
+  .paper p{font-size:19px;line-height:29px}
 }
 /* ---------- конец блока игры ---------- */
 /* ---------- UX-волна 5 (ux13): нажатие на обложку, зоны 44 px, планшет ---------- */
