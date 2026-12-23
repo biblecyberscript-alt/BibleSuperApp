@@ -217,7 +217,7 @@
 @keyframes hmReveal{from{opacity:.35;transform:scale(1.035)}}
 @keyframes hmUp{from{opacity:0;transform:translateY(8px)}}
 @media (max-width:370px){.hm-grid{gap:12px 0}.hm-tile i{width:52px;height:52px;border-radius:17px}.hm-tile b{font-size:11px}.hm-fmt{padding-left:10px;padding-right:10px}.hm-num{font-size:48px;line-height:40px}.hm-id h2{font-size:16px;line-height:21px}.hm-id{gap:12px}.hm-bn blockquote{font-size:17px;line-height:24px}.hm-bn blockquote.long{font-size:15px;line-height:21px}}
-@media (prefers-reduced-motion:reduce){.hm.intro .hm-art,.hm.intro .hm-cap,.hm.intro .hm-tile{animation:none}}
+@media (prefers-reduced-motion:reduce){.hm.intro .hm-hero .hm-art,.hm.intro .hm-hero .hm-cap,.hm.intro .hm-tile{animation:none}}
 
 /* ---------- Мастерская: магазин форматов ---------- */
 .ws-head{display:flex;align-items:center;justify-content:space-between;padding:52px 14px 0 20px}
