@@ -120,7 +120,7 @@
   }
   function takeGhost(kind, keepNav) {
     var scr = app.querySelector(':scope > .screen'); if (!scr || scr.querySelector('iframe')) return null;  // iframe при переносе перезагрузился бы
-    var g = document.createElement('div'); g.className = 'ghost'; g.setAttribute('aria-hidden', 'true'); g.inert = true;
+    var g = document.createElement('div'); g.className = 'tghost'; g.setAttribute('aria-hidden', 'true'); g.inert = true;
     var pos = scrollsOf(scr), nav = !keepNav && app.querySelector(':scope > .nav'), sheet = kind !== 'pop' && goneSheet;
     g.appendChild(scr); if (nav) g.appendChild(nav);
     if (sheet) { var l = document.createElement('div'); l.className = 'layer'; sheet.forEach(function (n) { n.querySelectorAll('iframe').forEach(function (f) { f.remove(); }); pos = pos.concat(scrollsOf(n)); l.appendChild(n); }); g.appendChild(l); }

@@ -2232,6 +2232,15 @@ mark.ask.g{background:color-mix(in srgb,var(--lime) 16%,transparent)}
 
 .mtq{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font:400 15px/1.45 var(--f);color:var(--ink)}
 .mtv .t{gap:4px}.mtv .s{display:block;font-size:14px;line-height:1.4}
+.mthead{position:sticky;top:0;z-index:2;flex:none;display:flex;align-items:center;gap:4px;padding:18px 56px 10px 20px;background:var(--sheet);border-bottom:1px solid var(--line)}
+.mthead>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sheet .mthead h2{font:900 19px/1.25 var(--f)}
+.mthead span{font:400 12px/1.3 var(--f);color:var(--muted)}
+.mthead button{flex:none;width:40px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:999px;color:var(--ink)}
+.mthead button:disabled{opacity:.25}
+.sheet .pad.mtpad{padding-top:14px}
+.mtbar::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:22px;background:linear-gradient(180deg,transparent,var(--sheet));pointer-events:none}
+.sticky .capsule button{white-space:nowrap}
 .mtbar{display:flex;gap:10px;position:sticky;bottom:0;padding:10px 0 4px;background:var(--sheet)}.mtbar .btn{flex:1}
 
 /* Дизайн-система, этап 1 (аудит impeccable, 2026-12-19): шкала шрифтов 9·10·11·12·13·14·15·17·20·22·24·28 + крупные цифры;
@@ -2551,9 +2560,9 @@ section.flow3{padding-bottom:12px}
 /* ---------- Движение: переходы экранов, «расступание» иллюстрации (2026-12-22) ---------- */
 
 /* Переходы экранов (JS: 01-formats-bridge.js). Призрак — старый экран на время перехода: не нажимается, свои анимации доиграны и стоят */
-.ghost,.tdim{position:absolute;inset:0;pointer-events:none}
-.ghost{overflow:hidden;background:var(--ground);z-index:0;contain:strict}
-.ghost *,.ghost *::before,.ghost *::after{pointer-events:none!important;transition:none!important;animation-delay:-60s!important;animation-play-state:paused!important}
+.tghost,.tdim{position:absolute;inset:0;pointer-events:none}
+.tghost{overflow:hidden;background:var(--ground);z-index:0;contain:strict}
+.tghost *,.tghost *::before,.tghost *::after{pointer-events:none!important;transition:none!important;animation-delay:-60s!important;animation-play-state:paused!important}
 .tdim{background:#000;opacity:0;z-index:1}
 .screen.tin{background-color:var(--ground)}
 /* подсветка активной вкладки — отдельный слой, чтобы переезжать между вкладками */
@@ -2561,7 +2570,7 @@ section.flow3{padding-bottom:12px}
 .npill{position:absolute;left:0;top:50%;height:42px;margin-top:-21px;border-radius:999px;background:rgba(246,248,247,.1);pointer-events:none}
 .nav{gap:3px}
 /* Подложка под нижним меню: текст уходит в фон, а не просвечивает; прячется вместе с меню и когда интерфейс расходится */
-.screen:has(~.nav)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:104px;z-index:33;pointer-events:none;background:linear-gradient(180deg,rgba(var(--ground-rgb),0),rgba(var(--ground-rgb),.86) 56%,var(--ground));transition:opacity .25s linear}
+.screen:has(~.nav)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:100px;z-index:33;pointer-events:none;background:linear-gradient(180deg,rgba(var(--ground-rgb),0),rgba(var(--ground-rgb),.66) 14px,rgba(var(--ground-rgb),.94) 27px,var(--ground) 46px);transition:opacity .25s linear}
 .screen:has(~.nav.hide)::after,.screen[inert]::after{opacity:0}
 .app:has(>.viewer) .screen::after{opacity:0}
 .vback.still .vtshade,.vback.still .vedge{display:none}

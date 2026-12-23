@@ -255,7 +255,7 @@
   }
   function takeGhost(kind, keepNav) {
     var scr = app.querySelector(':scope > .screen'); if (!scr || scr.querySelector('iframe')) return null;  // iframe при переносе перезагрузился бы
-    var g = document.createElement('div'); g.className = 'ghost'; g.setAttribute('aria-hidden', 'true'); g.inert = true;
+    var g = document.createElement('div'); g.className = 'tghost'; g.setAttribute('aria-hidden', 'true'); g.inert = true;
     var pos = scrollsOf(scr), nav = !keepNav && app.querySelector(':scope > .nav'), sheet = kind !== 'pop' && goneSheet;
     g.appendChild(scr); if (nav) g.appendChild(nav);
     if (sheet) { var l = document.createElement('div'); l.className = 'layer'; sheet.forEach(function (n) { n.querySelectorAll('iframe').forEach(function (f) { f.remove(); }); pos = pos.concat(scrollsOf(n)); l.appendChild(n); }); g.appendChild(l); }
@@ -793,6 +793,11 @@
     }
     if (!still && cim) { sc.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(depth); }, { passive: true }); depth(); }
     airStart(cv, n); revealCover(n); finaleWatch(sc); doorPull(sc);
+    // вернулись в читалку уже на «двери» (прокрутка восстановлена, события не было) — меню не должно лечь на её кнопку
+    setTimeout(function () {
+      var nav = document.getElementById('nav'), door = sc.querySelector('.door'), bottom = sc.scrollTop + sc.clientHeight;
+      if (nav && door && sc.isConnected && bottom < sc.scrollHeight - 12 && bottom > door.offsetTop + 300 && sc.scrollTop > 0) { navHold = true; nav.classList.add('hide'); }
+    }, 90);
     sc.addEventListener('scroll', function () {
       st.classList.toggle('show', sc.scrollTop > 550);
       var end = document.getElementById('end'), lim = end ? end.offsetTop - sc.clientHeight * 0.6 : sc.scrollHeight;
@@ -921,7 +926,7 @@
     transition('none', function () { goRead(m); });
     var scr = app.querySelector(':scope > .screen'), cover = scr && scr.querySelector('.cover.rc');
     if (!cover) { doorBusy = false; return; }
-    var ghost = document.createElement('div'); ghost.className = 'ghost'; ghost.setAttribute('aria-hidden', 'true'); ghost.inert = true;
+    var ghost = document.createElement('div'); ghost.className = 'tghost'; ghost.setAttribute('aria-hidden', 'true'); ghost.inert = true;
     ghost.appendChild(old); neuter(ghost);
     ghost.addEventListener('scroll', function (e) { e.stopPropagation(); }, true);
     app.insertBefore(ghost, app.firstChild); os.scrollTop = y0;
@@ -1835,8 +1840,10 @@
     n = n || ui.ch; var d = meetData(n), h; meetCur = n;
     if (!d) { toast('Материал к этой главе ещё готовится'); return; }
     function go(x) { return '<button class="link-card" data-act="mgo" data-id="' + x.id + '"><span class="t"><b>' + esc(x.r) + '</b></span>' + I('right', 16, 'var(--accent)', 2) + '</button>'; }
-    function nb(k, l) { return meetData(k) ? '<button class="btn ghost" data-act="mnav" data-ch="' + k + '" style="flex:1">' + l + '</button>' : '<span style="flex:1"></span>'; }
-    h = '<div class="pad"><div class="mtbar" style="position:static;padding:0">' + nb(n - 1, '‹ Ин ' + (n - 1)) + nb(n + 1, 'Ин ' + (n + 1) + ' ›') + '</div><div><h2>Ин ' + n + ' — материал к встрече</h2><span class="meta">Черновик редакции BSA — требует проверки служителем</span></div>' +
+    // шапка листа одна и всегда на месте: заголовок и соседние главы; под неё ничего не «заезжает» и заголовок не повторяется
+    function nb(k, dir) { return '<button data-act="mnav" data-ch="' + k + '"' + (meetData(k) ? ' aria-label="Материал к Ин ' + k + '"' : ' disabled aria-hidden="true"') + '>' + I(dir, 18, 'currentColor', 2.2) + '</button>'; }
+    h = '<div class="mthead"><div><h2>Ин ' + n + ' · к встрече</h2><span>Материал для разговора</span></div>' + nb(n - 1, 'left') + nb(n + 1, 'right') + '</div>' +
+      '<div class="pad mtpad"><p class="meta">Черновик редакции BSA — требует проверки служителем</p>' +
       '<div class="sh3" style="margin:0"><b>О главе</b></div><p style="margin:0;font:400 15px/1.5 var(--f);color:var(--ink)">' + esc(d.m.sum) + '</p>' +
       (d.m.note ? '<p class="meta">' + esc(d.m.note) + '</p>' : '') + (d.m.ctx ? '<div class="sh3" style="margin:6px 0 0"><b>Контекст эпохи</b></div><p style="margin:0;font:400 15px/1.5 var(--f);color:var(--ink)">' + esc(d.m.ctx) + '</p><p class="meta">' + esc(d.m.ctxSrc) + '</p>' : '') +
       '<div class="sh3" style="margin:6px 0 0"><b>Вопросы</b></div><ol class="mtq">' + d.m.q.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ol>' +
@@ -2808,7 +2815,7 @@
   /* Портрет из списка переезжает в шапку: копия бюста летит от кружка аватара на своё место (только transform). */
   function flyBust(from) {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var sc = app.querySelector('.screen:not(.ghost .screen) .phead.v2'); sc = sc && sc.closest('.screen'); var im = sc && sc.querySelector('.phead.v2 img.bust');
+    var sc = app.querySelector('.screen:not(.tghost .screen) .phead.v2'); sc = sc && sc.closest('.screen'); var im = sc && sc.querySelector('.phead.v2 img.bust');
     if (!im || !im.complete || !im.naturalWidth) return;
     var fr = frameOf(im.getAttribute('src')); if (!fr) return;
     var a = app.getBoundingClientRect(), s = sc.getBoundingClientRect(), r = im.getBoundingClientRect(), w = r.width, h = r.height, x = r.left - s.left, y = r.top - s.top;

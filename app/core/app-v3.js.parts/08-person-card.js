@@ -81,7 +81,7 @@
   /* Портрет из списка переезжает в шапку: копия бюста летит от кружка аватара на своё место (только transform). */
   function flyBust(from) {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var sc = app.querySelector('.screen:not(.ghost .screen) .phead.v2'); sc = sc && sc.closest('.screen'); var im = sc && sc.querySelector('.phead.v2 img.bust');
+    var sc = app.querySelector('.screen:not(.tghost .screen) .phead.v2'); sc = sc && sc.closest('.screen'); var im = sc && sc.querySelector('.phead.v2 img.bust');
     if (!im || !im.complete || !im.naturalWidth) return;
     var fr = frameOf(im.getAttribute('src')); if (!fr) return;
     var a = app.getBoundingClientRect(), s = sc.getBoundingClientRect(), r = im.getBoundingClientRect(), w = r.width, h = r.height, x = r.left - s.left, y = r.top - s.top;

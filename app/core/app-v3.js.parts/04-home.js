@@ -345,8 +345,10 @@
     n = n || ui.ch; var d = meetData(n), h; meetCur = n;
     if (!d) { toast('Материал к этой главе ещё готовится'); return; }
     function go(x) { return '<button class="link-card" data-act="mgo" data-id="' + x.id + '"><span class="t"><b>' + esc(x.r) + '</b></span>' + I('right', 16, 'var(--accent)', 2) + '</button>'; }
-    function nb(k, l) { return meetData(k) ? '<button class="btn ghost" data-act="mnav" data-ch="' + k + '" style="flex:1">' + l + '</button>' : '<span style="flex:1"></span>'; }
-    h = '<div class="pad"><div class="mtbar" style="position:static;padding:0">' + nb(n - 1, '‹ Ин ' + (n - 1)) + nb(n + 1, 'Ин ' + (n + 1) + ' ›') + '</div><div><h2>Ин ' + n + ' — материал к встрече</h2><span class="meta">Черновик редакции BSA — требует проверки служителем</span></div>' +
+    // шапка листа одна и всегда на месте: заголовок и соседние главы; под неё ничего не «заезжает» и заголовок не повторяется
+    function nb(k, dir) { return '<button data-act="mnav" data-ch="' + k + '"' + (meetData(k) ? ' aria-label="Материал к Ин ' + k + '"' : ' disabled aria-hidden="true"') + '>' + I(dir, 18, 'currentColor', 2.2) + '</button>'; }
+    h = '<div class="mthead"><div><h2>Ин ' + n + ' · к встрече</h2><span>Материал для разговора</span></div>' + nb(n - 1, 'left') + nb(n + 1, 'right') + '</div>' +
+      '<div class="pad mtpad"><p class="meta">Черновик редакции BSA — требует проверки служителем</p>' +
       '<div class="sh3" style="margin:0"><b>О главе</b></div><p style="margin:0;font:400 15px/1.5 var(--f);color:var(--ink)">' + esc(d.m.sum) + '</p>' +
       (d.m.note ? '<p class="meta">' + esc(d.m.note) + '</p>' : '') + (d.m.ctx ? '<div class="sh3" style="margin:6px 0 0"><b>Контекст эпохи</b></div><p style="margin:0;font:400 15px/1.5 var(--f);color:var(--ink)">' + esc(d.m.ctx) + '</p><p class="meta">' + esc(d.m.ctxSrc) + '</p>' : '') +
       '<div class="sh3" style="margin:6px 0 0"><b>Вопросы</b></div><ol class="mtq">' + d.m.q.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ol>' +

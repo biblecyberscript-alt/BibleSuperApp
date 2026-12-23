@@ -349,6 +349,11 @@
     }
     if (!still && cim) { sc.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(depth); }, { passive: true }); depth(); }
     airStart(cv, n); revealCover(n); finaleWatch(sc); doorPull(sc);
+    // вернулись в читалку уже на «двери» (прокрутка восстановлена, события не было) — меню не должно лечь на её кнопку
+    setTimeout(function () {
+      var nav = document.getElementById('nav'), door = sc.querySelector('.door'), bottom = sc.scrollTop + sc.clientHeight;
+      if (nav && door && sc.isConnected && bottom < sc.scrollHeight - 12 && bottom > door.offsetTop + 300 && sc.scrollTop > 0) { navHold = true; nav.classList.add('hide'); }
+    }, 90);
     sc.addEventListener('scroll', function () {
       st.classList.toggle('show', sc.scrollTop > 550);
       var end = document.getElementById('end'), lim = end ? end.offsetTop - sc.clientHeight * 0.6 : sc.scrollHeight;
@@ -477,7 +482,7 @@
     transition('none', function () { goRead(m); });
     var scr = app.querySelector(':scope > .screen'), cover = scr && scr.querySelector('.cover.rc');
     if (!cover) { doorBusy = false; return; }
-    var ghost = document.createElement('div'); ghost.className = 'ghost'; ghost.setAttribute('aria-hidden', 'true'); ghost.inert = true;
+    var ghost = document.createElement('div'); ghost.className = 'tghost'; ghost.setAttribute('aria-hidden', 'true'); ghost.inert = true;
     ghost.appendChild(old); neuter(ghost);
     ghost.addEventListener('scroll', function (e) { e.stopPropagation(); }, true);
     app.insertBefore(ghost, app.firstChild); os.scrollTop = y0;
