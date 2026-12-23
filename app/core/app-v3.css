@@ -326,10 +326,10 @@ mark.ask.fade{background:rgba(242,246,248,.05);color:inherit;text-decoration-col
 .vback img.side{visibility:hidden}.vback.sw img.side{visibility:visible}
 .cover.parted,.cover.rc.parted,.app[data-theme=light] .cover.rc.parted{background:transparent}  /* светлая тема: иначе белый фон обложки закрывал картинку */
 .cover.parted>img.ill,.cover.parted>.tiles{visibility:hidden}
-/* подсветка обложки остаётся на время перехода (растворяет её 04-viewer). Под обложкой она продолжается сплошным цветом страницы,
-   чтобы картинка, растущая вниз, не резалась прямой линией; вбок при этом ничего не торчит */
-.cover.rc.parted{overflow-x:clip;overflow-y:visible}
-.cover.rc.parted>.shade::before{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:100vh;background:var(--page)}
+/* под обложкой подсветка на время перехода продолжается сплошным цветом страницы (тает вместе с ней, см. 04-viewer),
+   чтобы картинка, растущая вниз, не резалась прямой линией */
+.vtail{position:absolute;left:0;right:0;bottom:0;background:var(--ground)}
+.app[data-theme=light] .vback .vtail{background:#E9EEF0}
 .viewer{position:absolute;inset:0;z-index:75;touch-action:none;user-select:none;-webkit-user-select:none}
 .viewer .vsh,.viewer .vshade{position:absolute;inset:0;pointer-events:none}
 .viewer .vsh{transition:opacity .24s linear}
@@ -2358,7 +2358,7 @@ section.flow3{padding-bottom:12px}
 .dust i{position:absolute;width:var(--s);height:var(--s);opacity:0;background:var(--c);box-shadow:0 0 8px 2px color-mix(in srgb,var(--c) 60%,transparent),0 0 2px rgba(10,18,22,.6);animation:dust var(--t) linear var(--w) infinite}
 @keyframes dust{0%{opacity:0;transform:translate3d(0,0,0)}25%{opacity:var(--o)}65%{opacity:var(--o)}100%{opacity:0;transform:translate3d(var(--dx),var(--dy),0)}}
 /* замирают: обложка прокручена, открыт лист или картинка на весь экран, вкладка скрыта */
-.dust.off i,.app.away .dust i,.app:has(>.viewer) .cover>.dust i,.app:has(>.layer>.sheet) .dust i{animation-play-state:paused}
+.dust.off i,.app.away .dust i,.app.sheeted .dust i,.cover.parted>.dust i{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.dust{display:none}}
 .viewer:focus{outline:none}
 .app[data-theme=light] :is(.viewer,.vback){--ground:#19252A;--ground-rgb:25,37,42}

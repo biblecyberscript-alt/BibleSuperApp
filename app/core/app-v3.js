@@ -443,7 +443,7 @@
     app.style.setProperty('--fs', ui.fs + 'px'); app.dataset.big = ui.fs >= 26 ? 2 : ui.fs >= 20 ? 1 : 0;
     var key = top ? 'p:' + top.id + JSON.stringify(top.params || {}) : ui.tab + (ui.tab === 'bible' ? ':' + ui.ch + ':' + ui.chTab : '');
     var html = top ? renderPage(top) : ui.tab === 'home' ? renderHome() : ui.tab === 'bible' ? renderReader() : ui.tab === 'workshop' ? renderWorkshop() : renderProfile();
-    hintQ = []; sheetOn = false; hSync();
+    hintQ = []; sheetOn = false; app.classList.remove('sheeted'); hSync();
     // переход: что было и что стало
     var at = { key: key, depth: ui.stack.length, top: top && top.id, tab: ui.tab, ch: ui.ch }, tk = navKind(navAt, at), nav0 = navRects(), made = null, fresh = !navAt || navAt.key !== key; navAt = at;
     if (viewer) dropViewer();
@@ -557,11 +557,13 @@
   }
   // На обложке частицы живут между кнопками и низом (под размытые кнопки не заходят) и замирают, когда обложка прокручена
   function coverDust(c, n) {
-    var im = c && c.querySelector('img.ill'); if (!im) return;
+    var im = c && c.querySelector('img.ill'); if (!im || !c.isConnected) return;
+    if (viewer) return setTimeout(coverDust, 700, c, n);  // картинка открыта на весь экран — обложка подождёт
     var W = c.clientWidth, H = c.clientHeight, top = 108, s = Math.max(W / 720, H / 1600), pos = (im.style.objectPosition || '50% 26%').split(' ').map(parseFloat);
     var d = dust(n, faceZone(im.getAttribute('src'), { w: 720 * s, h: 1600 * s, x: (W - 720 * s) * pos[0] / 100, y: (H - 1600 * s) * pos[1] / 100 - top }, W, H - top));
     if (!d) return;
     c.insertBefore(d, c.querySelector('.shade'));
+    if (d.animate) d.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, easing: 'linear' });
     if (window.IntersectionObserver) new IntersectionObserver(function (e) { d.classList.toggle('off', !e[e.length - 1].isIntersecting); }).observe(d);
   }
   document.addEventListener('visibilitychange', function () { app.classList.toggle('away', document.hidden); });
@@ -728,7 +730,7 @@
       if (cim) cim.style.transform = t;
     }
     if (!reduced() && cim) { sc.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(depth); }, { passive: true }); depth(); }
-    coverDust(sc.querySelector('.cover.rc'), n); revealCover(n);
+    setTimeout(coverDust, 620, sc.querySelector('.cover.rc'), n); revealCover(n);  // частицы — когда переход уже прошёл
     sc.addEventListener('scroll', function () {
       st.classList.toggle('show', sc.scrollTop > 550);
       if (later) { sc._y = sc.scrollTop; return; }
@@ -923,7 +925,7 @@
   function openSheet(html, opt) {
     var act = document.activeElement, fkey = focusKey(act);
     if (fkey && !(act.closest && act.closest('#layer'))) sheetFrom = fkey;
-    opt = opt || {}; closeSheet(true); sheetOn = true; hSync(); app.querySelectorAll('.shint').forEach(function (x) { x.remove(); });
+    opt = opt || {}; closeSheet(true); sheetOn = true; app.classList.add('sheeted'); hSync(); app.querySelectorAll('.shint').forEach(function (x) { x.remove(); });
     var layer = document.getElementById('layer');
     layer.innerHTML = '<div class="scrim" data-act="sclose" aria-hidden="true"></div><section class="sheet' + (opt.cls ? ' ' + opt.cls : '') + '" role="dialog" aria-modal="true"' + (opt.label ? ' aria-label="' + esc(opt.label) + '"' : '') + ' style="' + (opt.top ? 'top:' + opt.top + 'px;max-height:none' : '') + '"><span class="grab"></span><button class="sr-only" data-act="sclose">Закрыть</button>' + (opt.x !== false ? '<button class="sx" data-act="sclose" aria-label="Закрыть">' + I('close', 18, 'currentColor', 2.4) + '</button>' : '') + '<div class="body">' + html + '</div></section>';
     sheetOnClose = opt.onClose || null; sheetRe = opt.re || null;
@@ -991,7 +993,7 @@
   function closeSheet(instant) {
     var layer = document.getElementById('layer'); if (!layer) return;
     var sh = layer.querySelector('.sheet'), sc = layer.querySelector('.scrim'); if (!sh || (!instant && sh.classList.contains('out'))) return;
-    sheetOn = false; hSync();
+    sheetOn = false; app.classList.remove('sheeted'); hSync();
     var cb = sheetOnClose; sheetOnClose = null;
     app.querySelectorAll('.e.on, .v.sel').forEach(function (x) { x.classList.remove('on'); x.classList.remove('sel'); });
     verseSheetOff(instant);
@@ -1286,8 +1288,10 @@
     function ty(v) { return 'translate3d(0,' + v + 'px,0)'; }
     // «пиксели света» лежат над картинкой и под кнопками; проявляются, когда интерфейс уже почти ушёл
     var glow = document.createElement('div'); glow.className = 'vglow'; d.insertBefore(glow, d.firstChild);
-    function sprinkle() { var p = dust(n, faceZone(ims[1].getAttribute('src'), box, W, H)); glow.textContent = ''; if (p) glow.appendChild(p); }
-    sprinkle();
+    function sprinkle() {
+      var p = dust(n, faceZone(ims[1].getAttribute('src'), box, W, H)); glow.textContent = ''; if (!p) return;
+      glow.appendChild(p); if (p.animate) p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, easing: 'linear' });
+    }
     app.insertBefore(back, app.firstChild); app.appendChild(d);
     h.add(glow, [{ opacity: 0 }, { opacity: 1 }], 320, 'linear', 360);
     if (still) {
@@ -1311,6 +1315,8 @@
         var tint = cover.querySelector('.shade'), dots = cover.querySelector('.dust'), gone = [{ opacity: 1 }, { opacity: 0 }];
         var long = h.T - 2;  // на 2 мс короче жеста: при равной длине Chrome на обратном ходу сразу показывает подсветку непрозрачной
         h.add(tint, gone, long, EASE_TINT);
+        var tail = document.createElement('i'); tail.className = 'vtail'; tail.style.top = splitY - 1 + 'px'; back.appendChild(tail);
+        h.add(tail, gone, long, EASE_TINT);
         if (dots) h.add(dots, gone, long, EASE_TINT);
       }
       var from = function (el, y, delay, dur) { if (el) h.add(el, [{ translate: '0px ' + y + 'px', opacity: 0 }, { translate: '0px 0px', opacity: 1 }], dur || 240, EASE_IN, delay); };
@@ -1319,7 +1325,7 @@
       h.add(d.querySelector('.vshade'), [{ opacity: 0 }, { opacity: 1 }], 320, 'linear', 360);
     }
     if (now) h.seek(h.T); else h.play(1);
-    setTimeout(function () { if (viewer === d) addSides(); }, h.T + 60);  // в документ — когда движение кончилось
+    setTimeout(function () { if (viewer === d) { addSides(); sprinkle(); } }, h.T + 60);  // в документ — когда движение кончилось
 
     // — смена стиля: лента из трёх картинок едет за пальцем и доводится —
     var slide = null, stale = false;

@@ -142,8 +142,10 @@
     function ty(v) { return 'translate3d(0,' + v + 'px,0)'; }
     // «пиксели света» лежат над картинкой и под кнопками; проявляются, когда интерфейс уже почти ушёл
     var glow = document.createElement('div'); glow.className = 'vglow'; d.insertBefore(glow, d.firstChild);
-    function sprinkle() { var p = dust(n, faceZone(ims[1].getAttribute('src'), box, W, H)); glow.textContent = ''; if (p) glow.appendChild(p); }
-    sprinkle();
+    function sprinkle() {
+      var p = dust(n, faceZone(ims[1].getAttribute('src'), box, W, H)); glow.textContent = ''; if (!p) return;
+      glow.appendChild(p); if (p.animate) p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, easing: 'linear' });
+    }
     app.insertBefore(back, app.firstChild); app.appendChild(d);
     h.add(glow, [{ opacity: 0 }, { opacity: 1 }], 320, 'linear', 360);
     if (still) {
@@ -167,6 +169,8 @@
         var tint = cover.querySelector('.shade'), dots = cover.querySelector('.dust'), gone = [{ opacity: 1 }, { opacity: 0 }];
         var long = h.T - 2;  // на 2 мс короче жеста: при равной длине Chrome на обратном ходу сразу показывает подсветку непрозрачной
         h.add(tint, gone, long, EASE_TINT);
+        var tail = document.createElement('i'); tail.className = 'vtail'; tail.style.top = splitY - 1 + 'px'; back.appendChild(tail);
+        h.add(tail, gone, long, EASE_TINT);
         if (dots) h.add(dots, gone, long, EASE_TINT);
       }
       var from = function (el, y, delay, dur) { if (el) h.add(el, [{ translate: '0px ' + y + 'px', opacity: 0 }, { translate: '0px 0px', opacity: 1 }], dur || 240, EASE_IN, delay); };
@@ -175,7 +179,7 @@
       h.add(d.querySelector('.vshade'), [{ opacity: 0 }, { opacity: 1 }], 320, 'linear', 360);
     }
     if (now) h.seek(h.T); else h.play(1);
-    setTimeout(function () { if (viewer === d) addSides(); }, h.T + 60);  // в документ — когда движение кончилось
+    setTimeout(function () { if (viewer === d) { addSides(); sprinkle(); } }, h.T + 60);  // в документ — когда движение кончилось
 
     // — смена стиля: лента из трёх картинок едет за пальцем и доводится —
     var slide = null, stale = false;

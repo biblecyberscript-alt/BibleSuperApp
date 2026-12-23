@@ -57,11 +57,13 @@
   }
   // На обложке частицы живут между кнопками и низом (под размытые кнопки не заходят) и замирают, когда обложка прокручена
   function coverDust(c, n) {
-    var im = c && c.querySelector('img.ill'); if (!im) return;
+    var im = c && c.querySelector('img.ill'); if (!im || !c.isConnected) return;
+    if (viewer) return setTimeout(coverDust, 700, c, n);  // картинка открыта на весь экран — обложка подождёт
     var W = c.clientWidth, H = c.clientHeight, top = 108, s = Math.max(W / 720, H / 1600), pos = (im.style.objectPosition || '50% 26%').split(' ').map(parseFloat);
     var d = dust(n, faceZone(im.getAttribute('src'), { w: 720 * s, h: 1600 * s, x: (W - 720 * s) * pos[0] / 100, y: (H - 1600 * s) * pos[1] / 100 - top }, W, H - top));
     if (!d) return;
     c.insertBefore(d, c.querySelector('.shade'));
+    if (d.animate) d.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, easing: 'linear' });
     if (window.IntersectionObserver) new IntersectionObserver(function (e) { d.classList.toggle('off', !e[e.length - 1].isIntersecting); }).observe(d);
   }
   document.addEventListener('visibilitychange', function () { app.classList.toggle('away', document.hidden); });
@@ -228,7 +230,7 @@
       if (cim) cim.style.transform = t;
     }
     if (!reduced() && cim) { sc.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(depth); }, { passive: true }); depth(); }
-    coverDust(sc.querySelector('.cover.rc'), n); revealCover(n);
+    setTimeout(coverDust, 620, sc.querySelector('.cover.rc'), n); revealCover(n);  // частицы — когда переход уже прошёл
     sc.addEventListener('scroll', function () {
       st.classList.toggle('show', sc.scrollTop > 550);
       if (later) { sc._y = sc.scrollTop; return; }
