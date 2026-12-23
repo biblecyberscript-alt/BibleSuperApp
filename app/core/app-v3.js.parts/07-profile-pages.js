@@ -102,6 +102,7 @@
   // места читаемой главы — в порядке появления в тексте, каждый объект карты один раз: [ключ карты, имя]
   function mapChPlaces(n) {
     var first = {}, seen = {}, out = [];
+    function vKey(r) { var m = /^JHN\.(\d+)\.(\d+)/.exec(r || ''); return m ? m[1] * 1000 + +m[2] : 1e9; }
     function see(k, v) { if (!k || k.indexOf('place:') !== 0 || chOf(v) !== n) return; var t = vKey(v); if (!(k in first) || t < first[k]) first[k] = t; }
     (ENT.mentions || []).forEach(function (m) { see(m.e, m.v); }); chEvents(n).concat(ENT.scenes || []).forEach(function (e) { see(e.place, e.ref); });
     Object.keys(first).sort(function (a, b) { return first[a] - first[b]; }).forEach(function (k) {
