@@ -1,4 +1,4 @@
-// «Заместитель Пилата» — кампания «20 историй», формат «Игровой режим» (bsa.game).
+// «Заместитель Пилата» — кампания «20 историй», формат «Заместитель Пилата» (bsa.game).
 // Сборка: node formats/game/build20.mjs. Логика партии — дословно play() из narrative/pilate20/sim.mjs (вставляется на место @SIM).
 // Здесь только переходник: кадры симулятора → экраны sections[0] (контракт экрана v7, см. ENGINE.md).
 // Ход хранится журналом: [{t:'seed',seed}, действия…]; состояние — повтором журнала.
@@ -557,7 +557,7 @@
   }
   const banner = { id: 'game', title: 'Заместитель Пилата', subtitle: 'Игра 16+: Кесария Приморская, служба при Пилате' };
   BSA.register({
-    id, name: 'Игровой режим', version: '8.0.0', kind: 'tool', levels: [3],
+    id, name: 'Заместитель Пилата', version: '8.0.0', kind: 'tool', levels: [3],
     requires: ['bsa.dossier'], optionalDependencies: [],
     activation: ['onPage:game'], permissions: ['storage', 'progress'],
     contributes: { 'home.banners': { lockedBanner: Object.assign({ cta: 'Включить', open: 'format:' + id }, banner) }, 'home.tiles': {}, pages: {} },
