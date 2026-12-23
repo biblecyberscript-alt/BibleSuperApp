@@ -270,11 +270,14 @@
     hollow.forEach(function (x) { var c = x[0]; if (c.ownerSVGElement) return; c.textContent = ''; c.style.boxSizing = 'border-box'; c.style.height = c.style.minHeight = x[1] + 'px'; c.style.visibility = 'hidden'; });
     cut.forEach(function (c) { c.style.display = 'none'; c.textContent = ''; });
   }
+  // меню остаётся на месте, а уходящий экран переезжает в призрак без него — затухание под меню сохраняем классом
+  function underNav(g) { if (app.querySelector(':scope > .nav:not(.hide)')) g.classList.add('undernav'); }
   function takeGhost(kind, keepNav) {
     var scr = app.querySelector(':scope > .screen'); if (!scr || scr.querySelector('iframe')) return null;  // iframe при переносе перезагрузился бы
     pruneScreen(scr);
     var g = document.createElement('div'); g.className = 'tghost'; g.setAttribute('aria-hidden', 'true'); g.inert = true;
     var pos = scrollsOf(scr), nav = !keepNav && app.querySelector(':scope > .nav'), sheet = kind !== 'pop' && goneSheet;
+    if (keepNav) underNav(g);
     g.appendChild(scr); if (nav) g.appendChild(nav);
     if (sheet) { var l = document.createElement('div'); l.className = 'layer'; sheet.forEach(function (n) { n.querySelectorAll('iframe').forEach(function (f) { f.remove(); }); pos = pos.concat(scrollsOf(n)); l.appendChild(n); }); g.appendChild(l); }
     neuter(g);
@@ -1012,12 +1015,13 @@
     var old = app.querySelector(':scope > .screen'), os = old.querySelector('.scroll'), y0 = os.scrollTop;
     var from = face.getBoundingClientRect().top - app.getBoundingClientRect().top;
     pruneScreen(old);  // в призраке остаётся только то, что сейчас на экране
+    var ghost = document.createElement('div'); ghost.className = 'tghost'; underNav(ghost);
     face.style.visibility = 'hidden';
     revealed = m;
     transition('none', function () { goRead(m); });
     var scr = app.querySelector(':scope > .screen'), cover = scr && scr.querySelector('.cover.rc');
     if (!cover) { doorBusy = false; return; }
-    var ghost = document.createElement('div'); ghost.className = 'tghost'; ghost.setAttribute('aria-hidden', 'true'); ghost.inert = true;
+    ghost.setAttribute('aria-hidden', 'true'); ghost.inert = true;
     ghost.appendChild(old); neuter(ghost);
     ghost.addEventListener('scroll', function (e) { e.stopPropagation(); }, true);
     app.insertBefore(ghost, app.firstChild); os.scrollTop = y0;

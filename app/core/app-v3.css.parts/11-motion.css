@@ -11,7 +11,7 @@
 .npill{position:absolute;left:0;top:50%;height:42px;margin-top:-21px;border-radius:999px;background:rgba(246,248,247,.1);pointer-events:none}
 .nav{gap:3px}
 /* Подложка под нижним меню: текст уходит в фон, а не просвечивает; прячется вместе с меню и когда интерфейс расходится */
-.screen:has(~.nav)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:100px;z-index:33;pointer-events:none;background:linear-gradient(180deg,rgba(var(--ground-rgb),0),rgba(var(--ground-rgb),.66) 14px,rgba(var(--ground-rgb),.94) 27px,var(--ground) 46px);transition:opacity .25s linear}
+.screen:has(~.nav)::after,.tghost.undernav>.screen::after{content:"";position:absolute;left:0;right:0;bottom:0;height:100px;z-index:33;pointer-events:none;background:linear-gradient(180deg,rgba(var(--ground-rgb),0),rgba(var(--ground-rgb),.66) 14px,rgba(var(--ground-rgb),.94) 27px,var(--ground) 46px);transition:opacity .25s linear}
 .screen:has(~.nav.hide)::after,.screen[inert]::after{opacity:0}
 .app:has(>.viewer) .screen::after{opacity:0}
 .vback.still .vtshade,.vback.still .vedge{display:none}

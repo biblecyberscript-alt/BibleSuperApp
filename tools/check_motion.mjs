@@ -5,12 +5,13 @@
 //   node tools/check_motion.mjs --only door,diary   только названные
 //   node tools/check_motion.mjs --vs ПАПКА/app      «до/после»: замеры чередуются, чтобы шум машины делился поровну
 //   node tools/check_motion.mjs --leaks             память и утечки: 30 смен глав, 20 карточек
+//   node tools/check_motion.mjs --frames ПАПКА      покадровые снимки каждого перехода (каждые 60 мс)
 //   node tools/check_motion.mjs --profile diary     на что уходит время одного перехода (стили, раскладка, функции)
 //   --runs N (3) · --jobs N (2) · --cpu N (4) · --dpr N (2) · --json ФАЙЛ
 // Кадр = пауза между соседними requestAnimationFrame, пока идёт переход; longtask — задача дольше 50 мс.
 // Замеры зависят от загрузки машины: сравнивайте «до» и «после» через --vs. Нужен Playwright.
 import { createServer } from 'node:http';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
@@ -217,5 +218,36 @@ async function profile(name) {
   await ctx.close(); t.server.close();
 }
 
-await (flag('leaks') ? leaks() : opt('profile') ? profile(opt('profile')) : main());
+/* ---------- Покадровый просмотр: движение ставится на паузу и прокручивается по 60 мс (--frames ПАПКА) ---------- */
+async function frames(dir) {
+  const t = await serve(APP);
+  await mkdir(dir, { recursive: true });
+  const times = opt('at', '0,60,120,180,240,300,380,700').split(',').map(Number);
+  for (const n of names) {
+    const [, setup, act] = scenarios[n];
+    const { ctx, page, errors } = await open('about:blank');
+    // пока снимаем, отложенные дела приложения ждут: иначе уборка после перехода придёт раньше снимков
+    await page.addInitScript(() => { const st = window.setTimeout; window.__hold = false; window.__held = [];
+      window.setTimeout = (fn, ms, ...a) => window.__hold && ms > 100 ? (__held.push(fn), 0) : st(fn, ms, ...a); });
+    await page.goto(t.url);
+    try {
+      await run(page, setup); await page.waitForTimeout(800);
+      await page.screenshot({ path: join(dir, `${n}_a.png`) });
+      await run(page, `window.__hold=true;${act};await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(r))));window.__anims=document.getAnimations();__anims.forEach(a=>{a.pause()});`);
+      for (const ms of times) {
+        await page.evaluate(ms => __anims.forEach(a => { a.currentTime = ms; }), ms);
+        await page.screenshot({ path: join(dir, `${n}_t${String(ms).padStart(3, '0')}.png`) });
+      }
+      await page.evaluate(() => { window.__hold = false; __anims.forEach(a => a.play()); __held.forEach(f => setTimeout(f, 0)); });
+      await page.waitForTimeout(900);
+      await page.screenshot({ path: join(dir, `${n}_z.png`) });
+      const focus = await page.evaluate(() => { const e = document.activeElement; return e && e !== document.body ? (e.tagName + ' ' + (e.getAttribute('aria-label') || e.className || e.textContent.slice(0, 30))) : '—'; });
+      console.log(n, 'фокус после:', focus, errors.length ? 'ОШИБКА ' + errors[0] : '');
+    } catch (e) { console.log(n, 'ОШИБКА', String(e.message || e).split('\n')[0]); }
+    await ctx.close();
+  }
+  t.server.close();
+}
+
+await (flag('leaks') ? leaks() : opt('frames') ? frames(opt('frames')) : opt('profile') ? profile(opt('profile')) : main());
 await browser.close();

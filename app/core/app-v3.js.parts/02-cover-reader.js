@@ -502,12 +502,13 @@
     var old = app.querySelector(':scope > .screen'), os = old.querySelector('.scroll'), y0 = os.scrollTop;
     var from = face.getBoundingClientRect().top - app.getBoundingClientRect().top;
     pruneScreen(old);  // в призраке остаётся только то, что сейчас на экране
+    var ghost = document.createElement('div'); ghost.className = 'tghost'; underNav(ghost);
     face.style.visibility = 'hidden';
     revealed = m;
     transition('none', function () { goRead(m); });
     var scr = app.querySelector(':scope > .screen'), cover = scr && scr.querySelector('.cover.rc');
     if (!cover) { doorBusy = false; return; }
-    var ghost = document.createElement('div'); ghost.className = 'tghost'; ghost.setAttribute('aria-hidden', 'true'); ghost.inert = true;
+    ghost.setAttribute('aria-hidden', 'true'); ghost.inert = true;
     ghost.appendChild(old); neuter(ghost);
     ghost.addEventListener('scroll', function (e) { e.stopPropagation(); }, true);
     app.insertBefore(ghost, app.firstChild); os.scrollTop = y0;
