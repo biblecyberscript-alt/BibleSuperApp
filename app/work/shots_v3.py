@@ -9,11 +9,12 @@ def rd(ch=4, extra=''):
     return ON + f"BSA_UI.goRead({ch});" + W.format(300) + extra
 def MR(chs): return ''.join("BSA.progress.markRead('JHN.%d');" % c for c in chs)
 STEPS = {
- 'onb1': '',
- 'onb2': "document.querySelector('[data-act=onb][data-id=next]').click();" + W.format(300),
- 'onb3': "document.querySelector('[data-act=onb][data-id=next]').click();" + W.format(100) + "document.querySelector('[data-act=onb][data-id=next]').click();" + W.format(600),
- 'onb4': "document.querySelector('[data-act=onb][data-id=next]').click();" + W.format(100) + "document.querySelector('[data-act=onb][data-id=next]').click();" + W.format(100) + "document.querySelector('[data-act=onb][data-id=next]').click();" + W.format(600),
- 'onb5': "document.querySelector('[data-act=onb][data-id=next]').click();" + W.format(100) + "document.querySelector('[data-act=onb][data-id=next]').click();" + W.format(100) + "document.querySelector('[data-act=onb][data-id=next]').click();" + W.format(100) + "document.querySelector('[data-act=onb][data-id=next]').click();" + W.format(600),
+ # встреча: два экрана (форматы → нажатие на текст), два нажатия — и в читалке
+ 'onb1': W.format(3000),
+ 'onb2': "document.querySelector('.ob-go').click();" + W.format(1700),
+ 'onb3': "document.querySelector('.ob-go').click();" + W.format(200) + "document.querySelector('.ob-w.pl').click();" + W.format(500),
+ 'onb4': "document.querySelector('[data-act=onbsel][data-id=\"bsa.dossier\"]').click();" + W.format(600),
+ 'onb5': "document.querySelector('.ob-go').click();" + W.format(200) + "document.querySelector('.ob-go').click();" + W.format(700) + "if (document.querySelector('.onb') || !document.getElementById('rscroll')) throw new Error('встреча не закрылась');",
  'home': ON + "BSA_UI.ui.tab='home'; BSA_UI.render();",
  'reader': rd(),
  'cov3': rd(3), 'cov17': rd(17), 'cov19': rd(19),

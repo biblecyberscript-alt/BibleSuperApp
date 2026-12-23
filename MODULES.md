@@ -19,7 +19,7 @@
 | Читалка: обложка, текст, закладки, «дверь» главы | `02-cover-reader.js` | `00-base…`, `07-core-v2-brief.css` | `briefs/design-brief.md`, `briefs/ux-brief.md`; холст ядра v2: https://claude.ai/artifact/8wtz7gCC3cwJAb1EoNwwbr |
 | Вопрос «?», шторки, лист стиха, библиотека Библии, «Аа» | `03-question-sheets-bible.js` | `00-base…` | `briefs/ux-brief.md` |
 | Главная: карусель, лаунчер форматов, стили, лента, «Слои», материал к встрече, полноэкранная иллюстрация | `04-home.js` (полноэкранная иллюстрация — `04-viewer.js`) | `01-home-workshop-pages.css`, `07-core-v2-brief.css` | `briefs/home-brief.md`; холст https://claude.ai/artifact/SpiWsXvDM4RrECvQQZmHkW |
-| Мастерская, каталог, онбординг, тур-подсказки | `05-workshop-onboarding.js` | `01-home…`, `07-core-v2…` | `briefs/requirements.md`, `feedback/` |
+| Мастерская, каталог, введение (два экрана) | `05-workshop-onboarding.js` | `01-home…`, `07-core-v2…` | `briefs/requirements.md`, `feedback/` |
 | Профиль, страницы форматов, витрина, карта-страница, древо | `07-profile-pages.js` | `01-home…` | `briefs/ux-brief.md` |
 | Карточка персонажа, библиотеки, факты, иллюстрации | `08-person-card.js` | `04-person-card.css` | `briefs/person-card-brief.md`; холст https://claude.ai/artifact/6AeEX4BaWqYNnmS9GYWK7t |
 | Карточка места | `10-place-card.js` | `06-place-card.css` | `briefs/place-card-brief.md` (читать раздел «ИТОГ» и «Дополнение 2026-12-01»); холст https://claude.ai/artifact/PAVMYJrmToQZEcrn9cTTJy |
