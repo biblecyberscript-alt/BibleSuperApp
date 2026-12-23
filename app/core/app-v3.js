@@ -4002,8 +4002,40 @@
     Object.keys(C.regions).forEach(function (i) { if (!own[i]) out += '<path d="' + d(C.regions[i]) + '" fill="none" stroke="rgba(232,240,240,.3)" stroke-width="1"/>'; });
     Object.keys(own).forEach(function (i) { out += '<path d="' + d(C.regions[i]) + '" fill="rgba(242,246,248,' + (area ? '.2' : '.1') + ')" fill-rule="evenodd" stroke="rgba(240,248,232,' + (area ? '.92' : '.6') + ')" stroke-width="' + (area ? 2.4 : 1.6) + '"/>'; });
     out += '<path d="' + d(C.lakes) + '" fill="#2f6178" stroke="rgba(190,228,240,.7)" stroke-width="1"/>';
+    (c.jordan || []).forEach(function (r) { var o = ''; for (var j = 0; j < r.length; j += 2) o += (j ? 'L' : 'M') + (r[j] * k + tx).toFixed(1) + ' ' + (r[j + 1] * k + ty).toFixed(1); out += '<path d="' + o + '" fill="none" stroke="#6FD0EA" stroke-width="1.6" opacity=".85"/>'; });
     if (!area) { var x = (c.x * k + tx).toFixed(1), y = (-c.y * k + ty).toFixed(1); out += '<g fill="none" stroke="#C5F45B"><circle cx="' + x + '" cy="' + y + '" r="19" opacity=".35" stroke-width="1.5"/><circle cx="' + x + '" cy="' + y + '" r="12" opacity=".65" stroke-width="1.5"/></g><circle cx="' + x + '" cy="' + y + '" r="6.5" fill="#C5F45B" stroke="#10181B" stroke-width="3"/>'; }
-    return out + '</g></svg>';
+    return out + '</g>' + mapNames(c, area, k, tx, ty) + '</svg>';
+  }
+  // Подписи на схеме: вода, соседние города и области — только то, что помещается справа от имени и не налезает друг на друга
+  function mapNames(c, area, k, tx, ty) {
+    var taken = [], out = '', x0 = 150, x1 = 294, y0 = 40, y1 = 222;
+    if (!area) taken.push([c.x * k + tx - 20, -c.y * k + ty - 20, c.x * k + tx + 20, -c.y * k + ty + 20]);
+    function put(text, px, py, size, fill, italic, dot) {
+      var w = text.length * size * 0.56, h = size + 2;
+      var spots = dot ? [[px + 6, py - h / 2], [px - 6 - w, py - h / 2], [px - w / 2, py - h - 5], [px - w / 2, py + 5]] : [[px - w / 2, py - h / 2]];
+      for (var i = 0; i < spots.length; i++) {
+        var a = spots[i][0], b = spots[i][1], r = [a - 3, b - 2, a + w + 3, b + h + 2];
+        if (r[0] < x0 || r[2] > x1 || r[1] < y0 || r[3] > y1 || taken.some(function (q) { return r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]; })) continue;
+        taken.push(r); if (dot) { taken.push([px - 4, py - 4, px + 4, py + 4]); out += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="2.6" fill="#F2F6F8"/>'; }
+        out += '<text x="' + (a + w / 2).toFixed(1) + '" y="' + (b + size * 0.92).toFixed(1) + '" text-anchor="middle" font-family="Roboto,sans-serif" font-size="' + size + '"' + (italic ? ' font-style="italic"' : ' font-weight="700"') + ' fill="' + fill + '" stroke="rgba(14,24,28,.75)" stroke-width="2.6" paint-order="stroke">' + esc(text) + '</text>';
+        return true;
+      }
+      return false;
+    }
+    var all = Object.keys(MOBJ).map(function (key) { return [key, MOBJ[key]]; }).filter(function (q) { return q[1] && q[1].x != null && q[1].y != null && q[1].name !== c.name; });
+    function far(o) { return Math.hypot(o.x - c.x, o.y - c.y); }
+    all.filter(function (q) { return /^area:(galilee-sea|dead-sea)$/.test(q[0]); }).forEach(function (q) { put(q[1].name, q[1].x * k + tx, -q[1].y * k + ty, 10, '#CDEBF5', true); });
+    if (c.jordan && c.jordan.length) {
+      var pts = []; c.jordan.forEach(function (r) { for (var j = 0; j < r.length; j += 2) pts.push([r[j] * k + tx, r[j + 1] * k + ty]); });
+      pts = pts.filter(function (p) { return p[0] > x0 + 20 && p[0] < x1 - 40 && p[1] > y0 + 10 && p[1] < y1 - 10; });
+      if (pts.length) { var m = pts[pts.length >> 1]; put('Иордан', m[0] + 22, m[1], 10, '#AFE6F6', true); }
+    }
+    var places = all.filter(function (q) { return q[0].indexOf('place:') === 0 && (!area || (c.ids || []).some(function (i) { return (q[1].ids || []).indexOf(i) >= 0; })); })
+      .map(function (q) { return q[1]; }).sort(function (a, b) { return (a.kindOf === 'Селение') - (b.kindOf === 'Селение') || far(a) - far(b); });
+    var n = 0; places.some(function (o) { if (put(o.name, o.x * k + tx, -o.y * k + ty, 10, '#EAF1F2', false, true)) n++; return n >= 3; });
+    var m2 = 0; all.filter(function (q) { return q[0].indexOf('region:') === 0 && !(c.ids || []).some(function (i) { return (q[1].ids || []).indexOf(i) >= 0; }); })
+      .map(function (q) { return q[1]; }).sort(function (a, b) { return far(a) - far(b); }).some(function (o) { if (put(o.short || o.name, o.x * k + tx, -o.y * k + ty, 9, 'rgba(226,236,238,.82)')) m2++; return m2 >= 2; });
+    return out;
   }
   function mBlock(id) {
     var key = String(id).slice(4), c = MOBJ[key] || {};
@@ -4128,6 +4160,33 @@
     return '<div class="plplain" style="--c0:' + c[0] + ';--c1:' + c[1] + '">' + (chip ? '<span class="chip">' + chip + '</span>' : '') + path + '<h2 style="font-size:' + nameSize(pName(id)) + 'px">' + esc(pName(id)) + '</h2><span class="role">' + esc(b.tagSet ? b.tagSet.type : b.subtitle || 'Место') + '</span>' + ({ 'предположительно': '<span class="cert">Место установлено предположительно</span>', 'по преданию': '<span class="cert">Место известно по преданию</span>' }[b.certainty] || '') + '</div>';
   }
   function plDesc(id, b) { var e = isM(id) ? { short: '' } : ent(id); return b.desc && b.desc !== (b.subtitle || e.short) ? '<p class="desc">' + lr(esc(b.desc)) + '</p>' + (srcNote(id) || PLNOTE) : ''; }
+  // Строка для карты: чем место важно в этой главе — из событий и сцен главы; выдуманного нет
+  function mapLine(spec, name, n) {
+    var k = mapEnt(spec) || placeByName(name); if (!k) return '';
+    var here = plChron(k).filter(function (ev) { return chOf(ev.ref) === n; });
+    var ev = here.filter(function (x) { return x.title && x.title.charAt(0) !== '«'; })[0] || here[0];
+    if (ev) return ev.title;
+    var m = plMentions(k).filter(function (x) { return chOf(x.v) === n; })[0];
+    return m ? 'Названо в тексте: ' + ref(m.v) : '';
+  }
+  function mapFrame() { return document.querySelector('.maphost > iframe'); }
+  window.addEventListener('message', function (e) {
+    var d = e.data || {}, fr = mapFrame(); if (d.type !== 'bsa-map-lines' || !fr || e.source !== fr.contentWindow) return;
+    var out = {}; (d.places || []).forEach(function (p) { var t = mapLine(p[0], p[1], d.ch); if (t) out[p[0]] = t; });
+    fr.contentWindow.postMessage({ bsaMapApp: { lines: out } }, '*');
+  });
+  // Лист поверх живой карты: карта прячет свою маленькую карточку, пока он открыт (на планшете они были рядом)
+  var mapSheetSeen = null;
+  function mapSheetWatch() {
+    var fr = mapFrame(); if (!fr || !fr.contentWindow) return;
+    function tell() {
+      var on = !!app.querySelector(':scope > .layer .sheet:not(.out)');
+      fr.contentWindow.postMessage({ bsaMapApp: { sheet: on } }, '*');
+      if (!on && mapSheetSeen) { mapSheetSeen.disconnect(); mapSheetSeen = null; }
+    }
+    if (!mapSheetSeen) { mapSheetSeen = new MutationObserver(tell); mapSheetSeen.observe(app, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] }); }
+    tell();
+  }
   function openPlace(id, verse, onMap) {
     var e = { name: pName(id) }, b = pBlock(id), pic = b.flatSvg || b.flat;
     var h = pic ? plHead(id, b, '--sheet', verse ? esc(ref(verse)) : '', onMap || isM(id)) : plPlain(id, b, verse ? esc(ref(verse)) : '');
@@ -4136,6 +4195,7 @@
       '<div class="plact">' + (canMap ? '<button class="btn quiet" data-act="page" data-id="map" data-p="' + esc(id) + '">' + I('map', 18, 'currentColor', 2) + 'На карте</button>' : '') + '<button class="btn" data-act="page" data-id="place" data-p="' + esc(id) + '">Подробнее</button></div></div>';
     openSheet(h, { label: e.name, x: 1, cls: pic ? 'hero' : 'hero plm', re: function () { openPlace(id, verse, onMap); } });
     var sh = app.querySelector('.sheet'); if (sh) sh.style.background = 'var(--sheet)';
+    if (onMap) mapSheetWatch();
   }
   function pagePlace(id) {
     var b = pBlock(id), pic = b.flatSvg || b.flat || b.flatEmbed;
