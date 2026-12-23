@@ -329,7 +329,7 @@
     return '<div class="screen">' + body + '</div></div>';
   }
   function gAfterPlan() {
-    var p = gPlan(); if (!p) return;
+    var p = gPlan(); if (!p || !document.getElementById('gcar')) return;  // на вопросах знакомства плана ещё нет: мысль закрыла бы их
     var pt = (p.pendingImages || [])[0]; if (pt && !ui.gImageSeen[pt.id]) { ui.gImageSeen[pt.id] = 1; gMoment(gImageHtml(pt, p.images.items, 'Открылся по ходу чтения')); gcmd('seen', { kind: 'scene', id: pt.id }); gReset(); }
     else if (p.mascot && p.mascot.text && !ui.gWelcome) { ui.gWelcome = 1; gThought({ text: p.mascot.text, refs: p.mascot.refs }, 'О плане'); }
   }

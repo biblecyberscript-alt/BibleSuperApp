@@ -64,7 +64,7 @@ mark.ask.g{background:rgba(184,224,38,.32);color:inherit;text-decoration:none;pa
 .gmo{position:absolute;inset:0;z-index:60;background:rgba(15,22,25,.95);display:flex;flex-direction:column;padding:72px 24px 24px;gap:12px;overflow-y:auto;animation:gin .3s var(--ease)}
 .gmo.soft{background:rgba(25,37,42,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);justify-content:center}
 .gmc{position:relative;padding:20px 18px 18px;border-radius:28px;background:var(--g-cloud);color:var(--g-cloud-ink);box-shadow:0 24px 60px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:12px}
-.gmc.glass{background:rgba(242,246,248,.92)}
+.gmc.glass{width:auto;height:auto;border-radius:28px;display:flex;align-items:stretch;justify-content:flex-start;color:var(--g-cloud-ink);border:0;font:inherit;background:rgba(242,246,248,.96)}
 .gmc .gmas{right:14px;top:14px}
 .gtt{font:900 28px/1.1 var(--f);padding-right:60px}
 .gevs{display:flex;flex-direction:column;gap:2px}

@@ -54,7 +54,7 @@ const run = () => page.evaluate(async keys => {
   const open = async key => {
     const name = window.__cards[key].name; U.ui.stack = []; U.render();
     M.eval(`parent.postMessage({type:'bsa-map-select',key:${JSON.stringify(key)},cards:parent.__cards},'*')`);
-    for (let i = 0; i < 100; i++) { await tick(); const s = app.querySelector('.layer .sheet'); if (s && !s.classList.contains('out') && s.querySelector('.plbody')) return s; }
+    for (let i = 0; i < 100; i++) { await tick(); const s = app.querySelector('.layer .sheet'); if (s && !s.classList.contains('out') && s.querySelector('.desc')) return s; }
     throw Error('не открылась шторка: ' + key);
   };
   const clipped = root => {
@@ -74,19 +74,19 @@ const run = () => page.evaluate(async keys => {
     return bad;
   };
   const look = root => {
-    const q = s => root.querySelector(s), facts = root.querySelectorAll('.plsec.fx .fcd').length;
-    const h = [...root.querySelectorAll('.plsec > h3')].map(x => x.textContent);
-    return { desc: (q('.plbody > .desc') || { textContent: '' }).textContent.length, facts, chron: h.some(t => /^(Хроника|В тексте)/.test(t)), bad: clipped(root) };
+    const q = s => root.querySelector(s), tile = q('.ptile[data-id=plfacts] .hd, .ptile[data-id=plfacts]'), facts = tile ? +((tile.textContent.match(/Факты о локации\s*(\d+)/) || [])[1] || 0) : 0;
+    const h = [...root.querySelectorAll('.ptile')].map(x => x.textContent.trim());
+    return { desc: (q('.desc') || { textContent: '' }).textContent.length, facts, chron: h.some(t => /^(Хроника|В тексте|В Библии)/.test(t)), bad: clipped(root) };
   };
   const out = [];
   for (const key of keys) {
     const sheet = await open(key), a = look(sheet);
-    const id = sheet.querySelector('.plact [data-act=page][data-id=place]').dataset.p;
+    const id = [...sheet.querySelectorAll('.two [data-act=page][data-id=place]')].pop().dataset.p;
     const name = window.__cards[key].name;
     sheet.closest('.layer').innerHTML = '';
     U.ui.stack = [{ id: 'place', params: { id } }]; U.render();
-    const scr = app.querySelector('.plbody.hub').closest('.screen'), b = look(scr);
-    const len = scr.querySelector('.plbody').textContent.length;
+    const scr = app.querySelector(':scope > .screen'), b = look(scr);
+    const len = scr.textContent.length;
     out.push({ key, id, name, len, sheet: a, full: b });
   }
   return out;
