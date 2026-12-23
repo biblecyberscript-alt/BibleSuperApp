@@ -1279,11 +1279,13 @@
       },
       join: function (done) { h.play(-1.25, function () { h.drop(); if (done) done(); }); },
       drop: function () {
-        clearTimeout(timer); anims.forEach(function (a) { a.onfinish = null; a.cancel(); }); anims.length = 0;
+        clearTimeout(timer); clearTimeout(lockT); anims.forEach(function (a) { a.onfinish = null; a.cancel(); }); anims.length = 0;
         locked.forEach(function (c) { c.inert = false; }); if (parted === h) parted = null;
       }
     };
-    locked.forEach(function (c) { c.inert = true; });
+    // inert пересчитывает стили всего экрана — делаем это, когда куски уже уехали: первый кадр жеста остаётся лёгким.
+    // Нажатия на время движения и так перекрыты тем, что лежит сверху
+    var lockT = setTimeout(function () { if (parted === h) locked.forEach(function (c) { c.inert = true; }); }, T + 40);
     if (!still) {
       top.forEach(function (p) { h.add(p.el, [{ translate: '0px 0px' }, { translate: '0px ' + -dT + 'px' }], D); });
       bot.forEach(function (p) { h.add(p.el, [{ translate: '0px 0px' }, { translate: '0px ' + dB + 'px' }], D); });
@@ -1313,9 +1315,20 @@
     var still = reduced(), back = document.createElement('div'), d = document.createElement('div');
     var ret = document.activeElement && document.activeElement !== document.body && app.contains(document.activeElement) ? document.activeElement : null;
 
-    function img(k) { var im = new Image(); im.decoding = 'sync'; im.alt = ''; im.draggable = false; im.src = list[(k + count) % count].image; if (im.decode) im.decode().catch(function () {}); return im; }
+    // соседи по ленте не видны: декодируются в фоне и не задерживают первый кадр
+    function img(k) { var i = (k + count) % count, mid = k === cur, im = new Image(); im.decoding = mid ? 'sync' : 'async'; im.alt = ''; im.draggable = false; im.src = list[i].image; return im; }
     // где лежит картинка на весь экран и где — в обложке (координаты экрана приложения)
-    function fullBox(im) { var nw = im.naturalWidth || 720, nh = im.naturalHeight || 1600, s = Math.max(W / nw, H / nh); return { w: nw * s, h: nh * s, x: (W - nw * s) / 2, y: (H - nh * s) * 0.3 }; }
+    // На высоком телефоне картинка занимает весь экран. Если экран широкий (телефон боком, планшет) и при этом фигуры
+    // не помещаются по высоте, картинка уменьшается до них, а по бокам остаётся фон: никого не обрезаем
+    function fullBox(im) {
+      var nw = im.naturalWidth || 720, nh = im.naturalHeight || 1600, cover = Math.max(W / nw, H / nh), s = cover;
+      var m = window.BSA_ART && BSA_ART.of(im.getAttribute('src')), f = m && m.box;
+      if (f) s = Math.max(Math.min(W / nw, H / nh), Math.min(cover, H / ((f[3] - f[1]) * nh * 1.12), W / ((f[2] - f[0]) * nw * 0.96)));
+      var w = nw * s, h = nh * s, roomy = s > cover - 0.001;
+      var y = roomy ? (H - h) * 0.3 : h <= H ? (H - h) / 2 : Math.max(H - h, Math.min(0, H / 2 - (f[1] + f[3]) / 2 * h));
+      var x = w <= W || roomy ? (W - w) / 2 : Math.max(W - w, Math.min(0, W / 2 - (f[0] + f[2]) / 2 * w));
+      return { w: w, h: h, x: x, y: y };
+    }
     function coverBox(sample) {
       var r = cim.getBoundingClientRect(), a = app.getBoundingClientRect(), nw = sample.naturalWidth || 720, nh = sample.naturalHeight || 1600, s = Math.max(r.width / nw, r.height / nh);
       var pos = (cim.style.objectPosition || getComputedStyle(cim).objectPosition || '50% 26%').split(' ').map(parseFloat);
@@ -1327,10 +1340,12 @@
     var w1 = back.querySelector('.vw1'), w2 = back.querySelector('.vw2'), pic = back.querySelector('.vpic'), flip = back.querySelector('.vflip'), strip = back.querySelector('.vstrip');
     var ims = [img(cur - 1), img(cur), img(cur + 1)], box = fullBox(cim || ims[1]);
     function place() {
-      ims.forEach(function (im, i) { im.style.cssText = 'left:' + (box.x + (i - 1) * W) + 'px;top:' + box.y + 'px;width:' + box.w + 'px;height:' + box.h + 'px'; im.className = i === 1 ? 'cur' : 'side'; });
+      box = fullBox(ims[1]);
+      ims.forEach(function (im, i) { var b = i === 1 ? box : fullBox(im); im.style.cssText = 'left:' + (b.x + (i - 1) * W) + 'px;top:' + b.y + 'px;width:' + b.w + 'px;height:' + b.h + 'px'; im.className = i === 1 ? 'cur' : 'side'; });
       ims[1].alt = 'Иллюстрация к главе ' + n + ', стиль ' + list[cur].name;
     }
-    ims.forEach(function (im, i) { if (i === 1 || count > 1) strip.appendChild(im); }); place();
+    function addSides() { if (count > 1 && !ims[0].parentNode) { strip.insertBefore(ims[0], ims[1]); strip.appendChild(ims[2]); [ims[0], ims[2]].forEach(function (im) { if (im.decode) im.decode().catch(function () {}); }); } }
+    strip.appendChild(ims[1]); place();
     // путь картинки из обложки на весь экран. Окно раскрывается быстрее, чем едет сама картинка (особенно из прокрученной читалки),
     // поэтому средний кадр ставит её с опережением: нижний край картинки не отстаёт от нижней кромки окна
     function fromCover(splitY, dB) {
@@ -1383,10 +1398,11 @@
       h.add(d.querySelector('.vshade'), [{ opacity: 0 }, { opacity: 1 }], 320, 'linear', 360);
     }
     if (now) h.seek(h.T); else h.play(1);
+    setTimeout(function () { if (viewer === d) addSides(); }, h.T + 60);  // в документ — когда движение кончилось
 
     // — смена стиля: лента из трёх картинок едет за пальцем и доводится —
     var slide = null, stale = false;
-    function sides(on) { back.classList.toggle('sw', on); }
+    function sides(on) { if (on) addSides(); back.classList.toggle('sw', on); }
     function move(x) { strip.style.transform = x ? 'translate3d(' + x + 'px,0,0)' : ''; }
     function settle(x0, x1, done) {
       if (slide) slide.cancel();
@@ -1400,7 +1416,8 @@
       cur = (cur + dir + count) % count;
       if (dir > 0) { var old = ims.shift(); old.src = list[(cur + 1) % count].image; ims.push(old); }
       else { var last = ims.pop(); last.src = list[(cur - 1 + count) % count].image; ims.unshift(last); }
-      place(); var next = dir > 0 ? ims[2] : ims[0]; if (next.decode) next.decode().catch(function () {});
+      strip.textContent = ''; ims.forEach(function (im) { strip.appendChild(im); }); place();
+      var next = dir > 0 ? ims[2] : ims[0]; if (next.decode) next.decode().catch(function () {});
       if (ui.tab === 'bible' && !ui.stack.length) nextStyle(n, list[cur].id, dir, ims[1]);  // обложка под нами обновляется на месте
       else { BSA.settings.set('bsa.illustrations', 'styleId', list[cur].id); stale = true; }
     }
@@ -1426,7 +1443,9 @@
     // — жесты —
     var g = null;
     d.addEventListener('pointerdown', function (e) {
-      if (d.closing || g || e.button || e.target.closest('button')) return;
+      // передумали: касание картинки, пока она закрывается, разворачивает жест обратно с того же места
+      if (d.closing) { if (!e.button && !e.target.closest('button')) { d.closing = false; d.classList.remove('bare'); hSync(); h.play(1); } return; }
+      if (g || e.button || e.target.closest('button')) return;
       if (slide) { slide.cancel(); slide = null; commit(); move(0); sides(false); }
       g = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, lock: '', dx: 0, dy: 0, vx: 0, vy: 0, px: e.clientX, py: e.clientY, pt: e.timeStamp };
       try { d.setPointerCapture(e.pointerId); } catch (x) {}
