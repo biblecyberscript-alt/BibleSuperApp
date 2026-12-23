@@ -2713,6 +2713,62 @@ input,textarea{caret-color:var(--lime)}
 .sticky.show button{gap:0;width:auto;padding:0;border-top:0;justify-content:center;text-align:center}
 .sticky.show .glass{width:44px}
 .sticky.show .vnow{width:100%;gap:10px;padding:0 16px;text-align:left;justify-content:flex-start}
+
+/* ---------- Конец главы: чем кончилось, один вопрос, «дверь». Остальное — внутри строки «Находки главы» ---------- */
+.chend{margin:30px 0 0;display:flex;flex-direction:column;gap:22px;padding:0 20px}
+.ce-h{display:flex;align-items:center;gap:12px}
+.ce-h h2{margin:0;font:800 19px/1.2 var(--display);letter-spacing:-.01em}
+.ce-h .ok{flex:none;width:32px;height:32px;margin:0;border-radius:999px;border:1.5px solid var(--line-2);display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.ce-h .ok.on{background:var(--ink);border-color:var(--ink);color:var(--ground)}
+.ce-last{margin:0;padding-top:16px;border-top:2px solid var(--tint-hi)}
+.app[data-theme=light] .ce-last{border-top-color:var(--tint)}
+.ce-last blockquote{margin:0;font:400 20px/1.5 var(--f);color:var(--ink);text-wrap:pretty;overflow-wrap:break-word}
+.ce-last figcaption button{margin-top:4px;min-height:44px;font:500 12px/1.4 var(--f);color:var(--muted);text-align:left}
+.app:not([data-big="0"]) .ce-last blockquote{font-size:calc(var(--fs)*1.05)}
+.chend .ce-q{display:flex;flex-direction:column;gap:12px;padding:0;border-radius:0;background:none}
+.ce-q header{display:flex;align-items:flex-end;gap:10px}
+.chend .ce-q .gq{flex:1;min-width:0;margin:0;font:700 17px/1.4 var(--f);text-wrap:balance}
+.app:not([data-big="0"]) .chend .ce-q .gq{font-size:calc(var(--fs)*.9)}
+.ce-q .gpk.ceq{flex:none;height:92px;width:auto;margin:-12px -4px -4px 0}
+.ce-write{align-self:flex-start;min-height:44px;padding:0 18px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--line-2);font:700 14px var(--f);color:var(--ink);transition:transform .12s var(--ease)}
+.ce-write:active{transform:scale(.97)}
+.ce-pad{display:flex;flex-direction:column;gap:10px;animation:gin .26s var(--ease)}
+.ce-pad[hidden]{display:none}
+.chend .ce-pad textarea{background:var(--surface)}
+.ce-more{border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+.ce-more>summary{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 0;cursor:pointer;list-style:none;font:700 15px/1.3 var(--f)}
+.ce-more>summary::-webkit-details-marker{display:none}
+.ce-more>summary>svg{flex:none;margin-left:auto;color:var(--muted);transition:transform .25s var(--ease)}
+.ce-more[open]>summary>svg{transform:rotate(180deg)}
+.ce-t{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ce-sum{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.ce-dirs{display:flex;gap:4px}
+.ce-dirs i{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:999px;color:var(--d);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--d) 40%,transparent)}
+.ce-dirs i.has{background:color-mix(in srgb,var(--d) 22%,transparent);box-shadow:none}
+.ce-n{font:500 12px var(--f);color:var(--meta)}
+.ce-deep{display:flex;flex-direction:column;gap:16px;padding:4px 0 20px;animation:gin .28s var(--ease)}
+.ce-deep .link-card{margin:0!important;width:100%!important}
+.ce-deep .found{margin:0}
+.ce-deep>.gto{align-self:center}
+.chend .path{justify-content:flex-start}
+@media (min-width:700px){.chbody>.chend{max-width:640px;margin-left:auto;margin-right:auto;width:100%;box-sizing:border-box}}
+
+/* ---------- Финал книги: одна картина на весь экран и спокойные последние слова ---------- */
+.fin{margin-top:30px;gap:24px}
+.fin .fhero{position:relative;height:720px;overflow:hidden;background:color-mix(in srgb,var(--tint) 60%,var(--ground));color:#F6F8F7;--ink:#F6F8F7;--muted:#C9D3D6}
+.fin .fhero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fhero .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,var(--page) 0,transparent 12%,transparent 52%,rgba(9,16,19,.55) 66%,rgba(9,16,19,.9) 84%,var(--page) 100%)}
+.app[data-theme=light] .fhero .shade{background:linear-gradient(180deg,var(--page) 0,transparent 8%,transparent 52%,rgba(9,16,19,.55) 66%,rgba(9,16,19,.9) 90%,rgba(9,16,19,.92) 100%)}
+.fcap{position:absolute;left:24px;right:24px;bottom:28px;display:flex;flex-direction:column;gap:14px;text-align:left}
+.fin .fcap h2,.fin .fcap h2.whole{margin:0;font:900 34px/1.08 var(--display);letter-spacing:-.02em;text-align:left;color:#FFF;text-wrap:balance;overflow-wrap:break-word;text-shadow:0 2px 18px rgba(5,10,12,.7)}
+.fin .fcap blockquote{margin:0;text-align:left;font:400 17px/1.55 var(--f);color:#EEF2F3;text-shadow:0 1px 10px rgba(5,10,12,.85)}
+.fin .fcap cite{color:#C9D3D6}
+.app:not([data-big="0"]) .fin .fcap blockquote{font-size:calc(var(--fs)*.85)}
+.fin>.chend{margin-top:0}
+.screen.reading.atfin .sticky{transform:translateY(-110%)}
+.app:has(.screen.reading.atfin)>.nav{transform:translateY(130%);opacity:0;pointer-events:none}
+.screen.atfin .gchip,.screen.atfin .gpq,.screen.atfin .bmchip{opacity:0;pointer-events:none;visibility:hidden}
+.screen.atfin::after{opacity:0!important}
 /* ---------- Премиальная доводка главной и Мастерской (по разбору Codex Astra, 2026-12-12) ---------- */
 .flow3,.frow,.wit,.author3,.seg,.wsearch,.fstate{border:1px solid var(--hair);box-shadow:var(--hi)}
 /* Шкала текста: заголовок экрана 28/32, раздел 18/24, карточка 16/21, вторичный 13/18 */

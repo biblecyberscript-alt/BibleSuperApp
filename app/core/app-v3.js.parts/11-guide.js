@@ -145,6 +145,7 @@
   function gRefresh(n) {
     var b = gBook(n); if (!b) return;
     var f = document.querySelector('#end .gfind'); if (f) f.outerHTML = gFindings(b);
+    var cs = document.querySelector('#end .ce-sum'); if (cs) cs.innerHTML = gSum(b);
     var c = document.querySelector('#gchip .gcount'); if (c) c.innerHTML = '<b>' + b.found + '</b>/' + b.total;
     var m = document.querySelector('#gchip .gcmini'); if (m) m.setAttribute('aria-label', 'Путеводитель главы: найдено ' + b.found + ' из ' + b.total);
   }
@@ -322,13 +323,27 @@
       return '<button class="grow" data-act="g" data-g="image" data-id="' + t.id + '"><span class="gim-i">' + GIMGS(t.form, 20) + '</span><span>Образ «' + esc(t.title) + '» здесь: ' + t.refs.slice(0, 4).map(gref).join(', ') + (t.refs.length > 4 ? ' …' : '') + '</span>' + I('right', 16, 'currentColor', 2.4) + '</button>';
     }).join('') + '</div>';
   }
+  // один вопрос к концу главы: «на вечер»; поле раскрывается по желанию
+  function gAsk(b) {
+    var a = b.evening.answer;
+    return '<div class="geve ce-q"><header><p class="gq">' + esc(b.evening.text) + '</p>' + MPEEK(a ? 'joy' : 'think', 'ceq') + '</header>' +
+      (a ? '' : '<button class="ce-write" data-act="g" data-g="evopen">Записать ответ</button>') +
+      '<div class="ce-pad"' + (a ? '' : ' hidden') + '><textarea rows="3" maxlength="500" placeholder="Видно только тебе" aria-label="' + esc(b.evening.text) + '">' + esc(a) + '</textarea>' +
+      '<div class="geve-r"><span class="gsaved" role="status">' + (a ? GOK + 'Записано в дневник' : '') + '</span><button class="btn sm quiet" data-act="g" data-g="evsave" data-ch="' + b.n + '">Сохранить</button></div></div></div>';
+  }
+  function gSum(b) {
+    return '<span class="ce-dirs" aria-hidden="true">' + FDIRS.filter(function (k) { return b.dirs[k] && b.dirs[k].m; }).map(function (k) { return '<i class="fc-' + k + (b.dirs[k].n ? ' has' : '') + '">' + factIcon(k, 14) + '</i>'; }).join('') + '</span>' +
+      '<span class="ce-n">Найдено ' + b.found + ' из ' + b.total + '</span>';
+  }
   function gEnd(n) {
     var f = gz('chapter.footer', gCtx(n)).filter(function (x) { return (x.block || {}).type === 'guidePath'; })[0]; if (!f) return '';
     var b = f.block.book, read = H.isRead(n);
-    return '<section class="gend" id="end"><header class="gh"><span class="ok' + (read ? ' on' : '') + '">' + I('check', 18, 'currentColor', 2.6) + '</span><span><h2 data-done="Находки главы ' + n + '">Находки главы ' + n + '</h2><span class="meta">' + esc(b.title) + '</span></span>' + MPEEK(b.found ? 'joy' : 'read') + '</header>' +
-      gFindings(b) + gEvening(b) + gImagesHere(b) +
+    return '<section class="gend chend" id="end"><header class="ce-h"><span class="ok' + (read ? ' on' : '') + '">' + I('check', 18, 'currentColor', 2.6) + '</span><h2 data-done="Глава ' + n + ' прочитана">' + (read ? 'Глава ' + n + ' прочитана' : 'Конец главы ' + n) + '</h2></header>' +
+      (n === LAST ? '' : lastLine(n)) + gAsk(b) +
+      '<details class="ce-more"><summary><span class="ce-t"><b>Находки главы</b><span class="ce-sum">' + gSum(b) + '</span></span>' + I('down', 16, 'currentColor', 2.4) + '</summary><div class="ce-deep">' +
+      gFindings(b) + gImagesHere(b) + meetBtn(n) +
       (n === LAST ? '<button class="btn w quiet" data-act="g" data-g="scene" data-id="finale">Оглянуться на книгу</button>' : '') +
-      '<button class="gto" data-act="g" data-g="plan">Открыть полевой дневник' + GARR + '</button></section>';
+      '<button class="gto" data-act="g" data-g="plan">Открыть полевой дневник' + GARR + '</button></div></details></section>';
   }
   // шторка главы из дневника
   function gChapterSheet(n) {
@@ -495,6 +510,7 @@
       case 'chapter': gChapterSheet(+id); break;
       case 'image': gImageSheet(id); break;
       case 'notesall': ui.gNotesAll = true; gRerender(); break;
+      case 'evopen': var pad = t.parentNode.querySelector('.ce-pad'); if (pad) { pad.hidden = false; t.hidden = true; pad.querySelector('textarea').focus({ preventScroll: true }); } break;
       case 'evsave':
         var box = t.closest('.geve'), ta2 = box && box.querySelector('textarea'); if (!ta2) break;
         gcmd('evening', { chapter: +t.dataset.ch, text: ta2.value }); gReset();

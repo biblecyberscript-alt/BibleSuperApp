@@ -466,17 +466,23 @@
     cells.push([H.sparks(), '★ за находки']);
     return '<div class="found">' + cells.map(function (c) { return '<span><b>' + c[0] + '</b>' + c[1] + '</span>'; }).join('') + '</div>';
   }
+  // Чем кончается глава — её последний стих, без пересказа и толкования
+  function lastLine(n) {
+    var v = CH[n].verses[CH[n].verses.length - 1];
+    return '<figure class="ce-last"><blockquote>' + esc(v.t) + '</blockquote><figcaption><button data-act="goverse" data-id="' + v.id + '">Так кончается глава · ' + esc(ref(v.id)) + '</button></figcaption></figure>';
+  }
+  // Конец главы: чем закончилось, один вопрос и «дверь» дальше. Остальное — по желанию, внутри раскрывающейся строки
   function chapterEnd(n) {
     var h = '<div class="cut">· · ·</div>';
     var ge = G() ? gEnd(n) : '';
-    if (ge) h += ge;
-    else {
+    if (!ge) {
       var evs = chEvents(n);
-      h += '<section class="end" id="end"><div class="ok">' + I('check', 20, 'currentColor', 2.4) + '</div><h2>' + (H.isRead(n) ? 'Глава ' + n + ' прочитана' : 'Конец главы ' + n) + '</h2>' + pathDots(n) +
-        (evs.length ? '<ul class="endev">' + evs.map(function (e) { return '<li><button data-act="goverse" data-id="' + e.ref.split('-')[0] + '"><b>' + esc(e.title) + '</b><span>' + esc(rangeRef(e.ref)) + '</span></button></li>'; }).join('') + '</ul>' : '') + '</section>';
+      var deep = (evs.length ? '<ul class="endev">' + evs.map(function (e) { return '<li><button data-act="goverse" data-id="' + e.ref.split('-')[0] + '"><b>' + esc(e.title) + '</b><span>' + esc(rangeRef(e.ref)) + '</span></button></li>'; }).join('') + '</ul>' : '') + foundRow(n) + meetBtn(n);
+      ge = '<section class="chend" id="end"><header class="ce-h"><span class="ok' + (H.isRead(n) ? ' on' : '') + '">' + I('check', 18, 'currentColor', 2.6) + '</span><h2 data-done="Глава ' + n + ' прочитана">' + (H.isRead(n) ? 'Глава ' + n + ' прочитана' : 'Конец главы ' + n) + '</h2></header>' +
+        (n === LAST ? '' : lastLine(n)) + pathDots(n) + (deep ? '<details class="ce-more"><summary><span>Что было в главе</span>' + I('down', 16, 'currentColor', 2.4) + '</summary><div class="ce-deep">' + deep + '</div></details>' : '') + '</section>';
     }
-    h += (ge ? '' : foundRow(n)) + meetBtn(n) + '<div id="jend"></div>';  // находки главы — один блок: у Путеводителя он свой
-    return h + (n === LAST ? finaleHtml() : doorHtml(n));
+    if (n === LAST) return h + finaleHtml(ge + '<div id="jend"></div>');  // в конце книги сначала большая картина, потом вопрос
+    return h + ge + '<div id="jend"></div>' + doorHtml(n);
   }
   // «Дверь»: верхняя часть — ровно та обложка, с которой начнётся следующая глава
   function doorHtml(n) {
@@ -489,7 +495,7 @@
   }
 
   /* ---------- Финал книги (после Ин 21) ---------- */
-  function finaleHtml() {
+  function finaleHtml(mid) {
     var read = H.readCount(), tiles = '', places = {}, mine = [];
     for (var i = 1; i <= LAST; i++) {
       var b = H.on('bsa.illustrations') ? ill(i) : null, img = b && b.image, done = H.isRead(i);
@@ -500,15 +506,19 @@
     var facts = BSA.discoveries.list('bsa.research', 'fact').length, pl = Object.keys(places).length, answers = mine.length;
     // вершина книги — собственные слова читателя: до трёх ответов из начала, середины и конца пути
     var pick = mine.length > 3 ? [mine[0], mine[Math.floor(mine.length / 2)], mine[mine.length - 1]] : mine;
-    var said = pick.length ? '<div class="myans fmine"><h4>Твои ответы по дороге</h4>' + pick.map(function (g) { var a = g.mark.answered; return '<button data-act="goverse" data-id="' + g.verseId + '"><b>' + esc(g.mark.text) + '</b><span>' + esc(a.text || a.label || '') + ' · ' + esc(ref(g.verseId)) + '</span></button>'; }).join('') + '</div>' : '';
+    var said = pick.length ? '<div class="myans fmine"><h4>Ваши ответы по дороге</h4>' + pick.map(function (g) { var a = g.mark.answered; return '<button data-act="goverse" data-id="' + g.verseId + '"><b>' + esc(g.mark.text) + '</b><span>' + esc(a.text || a.label || '') + ' · ' + esc(ref(g.verseId)) + '</span></button>'; }).join('') + '</div>' : '';
     var stats = [[read, plural(read, 'глава', 'главы', 'глав')], [facts, plural(facts, 'факт', 'факта', 'фактов')], [pl, plural(pl, 'место', 'места', 'мест')], [answers, plural(answers, 'ответ', 'ответа', 'ответов')]];
     var last = VERSE['JHN.21.25'];
     function way(act, attr, ic, title, sub) { return '<button class="trow" data-act="' + act + '"' + attr + '>' + tileIc(ic) + '<span class="t"><b>' + title + '</b><span>' + sub + '</span></span><span class="tail">' + I('right', 18, 'currentColor', 2) + '</span></button>'; }
+    var art = H.on('bsa.illustrations') ? ill(LAST) : null, big = art && art.image;
+    // финал: одна картина на весь экран и спокойные последние слова книги
     return '<section class="fin" id="door" aria-label="Конец Евангелия от Иоанна">' +
-      '<div class="fmos">' + tiles + '</div>' +
+      '<div class="fhero' + (big ? '' : ' typo') + '" style="' + tintVars(LAST) + '">' + (big ? '<img decoding="async" src="' + big + '" alt="Иллюстрация к главе ' + LAST + '">' : '') + '<span class="shade"></span><div class="fcap">' +
       (read === LAST ? '<h2 class="whole">Книга прочитана</h2>' : '<h2>Конец Евангелия</h2>') +
-      '<p class="fsub">' + (read === LAST ? 'Двадцать одна глава Евангелия от Иоанна позади.' : 'Прочитано ' + read + ' из ' + LAST + '. Тёмные плитки — главы, где ты ещё не был.') + '</p>' +
-      (last ? '<blockquote>' + esc(last.t) + '<cite>Ин 21:25</cite></blockquote>' : '') +
+      (last ? '<blockquote>' + esc(last.t) + '<cite>Ин 21:25</cite></blockquote>' : '') + '</div></div>' +
+      (mid || '') +
+      '<div class="fmos">' + tiles + '</div>' +
+      '<p class="fsub">' + (read === LAST ? 'Двадцать одна глава Евангелия от Иоанна позади.' : 'Прочитано ' + read + ' из ' + LAST + '. Тёмные плитки — главы, где вы ещё не были.') + '</p>' +
       '<div class="found four">' + stats.map(function (s) { return '<span><b>' + s[0] + '</b>' + s[1] + '</span>'; }).join('') + '</div>' + said +
       '<div class="trows">' + (H.on('bsa.map') ? way('page', ' data-id="map" data-p=""', 'map', 'Карта', 'Все места книги') : '') +
       (H.on('bsa.dossier') ? way('fmtlib', ' data-id="bsa.dossier"', 'person', 'Люди', 'Кто встретился в двадцати одной главе') : '') +
@@ -520,7 +530,7 @@
   function finaleRefresh() {
     var old = app.querySelector('.fin'); if (!old) return;
     gReset(); var d = document.createElement('div'); d.innerHTML = finaleHtml(); var nw = d.firstChild;
-    ['h2', '.fsub', '.found.four'].forEach(function (q) { var a = old.querySelector(q), b = nw.querySelector(q); if (a && b) a.replaceWith(b); });
+    ['.fcap h2', '.fsub', '.found.four'].forEach(function (q) { var a = old.querySelector(q), b = nw.querySelector(q); if (a && b) a.replaceWith(b); });
     var A = old.querySelectorAll('.fmos button'), B = nw.querySelectorAll('.fmos button');
     A.forEach(function (x, i) { x.className = B[i].className; x.setAttribute('aria-label', B[i].getAttribute('aria-label')); });
   }
@@ -583,13 +593,20 @@
       if (cim) cim.style.transform = t; if (cv) cv.style.transform = t;
     }
     if (!still && cim) { sc.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(depth); }, { passive: true }); depth(); }
+    var fh0 = sc.querySelector('.fhero'); if (fh0) fh0.style.height = sc.clientHeight + 'px';
     airStart(cv, n); revealCover(n); finaleWatch(sc); doorPull(sc); wireVoices(sc, n); wireMoment(sc);
     alignMarks();  // после всех замеров: значки только пишут свои позиции
     // в конце главы идут итог, материал и «дверь»: плашка Путеводителя внизу там лишняя и закрывала бы кнопку следующей главы
     function atEnding() {
       if (later) return;  // конец главы ещё не на месте — проверим, когда дорисуется
-      var end = document.getElementById('end') || sc.querySelector('.door,.fin'), scr = sc.parentNode;
+      var end = sc.querySelector('.fin') || document.getElementById('end') || sc.querySelector('.door'), scr = sc.parentNode;
       if (end && scr) scr.classList.toggle('ending', sc.scrollTop + sc.clientHeight > end.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop + 120);
+      // большая картина финала — одна на экране: шапка и меню уходят
+      var fh = sc.querySelector('.fhero');
+      if (fh && scr) {
+        var r = fh.getBoundingClientRect(), R = sc.getBoundingClientRect(), on = r.top < R.top + R.height * .35 && r.bottom > R.top + R.height * .65;
+        scr.classList.toggle('atfin', on);
+      }
     }
     sc.addEventListener('scroll', atEnding, { passive: true });
     laterThen(atEnding);
@@ -602,7 +619,7 @@
     sc.addEventListener('scroll', function () {
       st.classList.toggle('show', sc.scrollTop > 550);
       if (later) { sc._y = sc.scrollTop; return; }
-      var end = document.getElementById('end'), lim = end ? end.offsetTop - sc.clientHeight * 0.6 : sc.scrollHeight;
+      var end = sc.querySelector('.fhero') || document.getElementById('end'), lim = end ? end.offsetTop - sc.clientHeight * 0.6 : sc.scrollHeight;
       var p = Math.max(0, Math.min(1, sc.scrollTop / Math.max(1, lim)));
       if (bar) bar.style.transform = 'scaleX(' + p + ')';
       if (cbar) cbar.style.transform = 'scaleX(' + p + ')';
@@ -620,7 +637,7 @@
         if (navHold) nav.classList.add('hide'); else if (atEnd) nav.classList.remove('hide');
       }
       if (ui.chTab === 'text') trackBookmark(sc);
-      if (!marked && end && bottom > endTop + 60) { marked = true; BSA.progress.markRead('JHN.' + n); if (n === LAST) finaleRefresh(); delete ui.pos[n]; saveUi(); document.querySelectorAll('.gcn,.gpl,.gcnt').forEach(function (x) { x.textContent = gCnt(); }); var hh = end.querySelector('h2'); if (hh) hh.textContent = hh.dataset.done || ('Глава ' + n + ' прочитана'); var gok = end.querySelector('.ok'); if (gok) gok.classList.add('on'); gReset();
+      if (!marked && end && bottom > endTop + 60) { marked = true; BSA.progress.markRead('JHN.' + n); if (n === LAST) finaleRefresh(); delete ui.pos[n]; saveUi(); document.querySelectorAll('.gcn,.gpl,.gcnt').forEach(function (x) { x.textContent = gCnt(); }); var hh = end.querySelector('h2'); if (hh) hh.textContent = hh.dataset.done || hh.textContent; var gok = document.querySelector('#end .ok'); hh = document.querySelector('#end h2[data-done]'); if (hh) hh.textContent = hh.dataset.done; if (gok) gok.classList.add('on'); gReset();
  }
     }, { passive: true });
   }
