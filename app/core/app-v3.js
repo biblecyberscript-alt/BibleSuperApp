@@ -584,8 +584,8 @@
     var b = H.on('bsa.illustrations') ? ill(n) : null, img = b && b.image, tabs = chapterTabs(n);
     var cls = mode === 'home' ? 'cover home-cover' : 'cover rc';
     var h = '<section class="' + cls + (img ? '' : ' typo') + '" aria-label="Обложка главы ' + n + '"' + (mode === 'home' ? '' : ' style="' + tintVars(n) + '"') + '>';
-    if (img && mode === 'home') h += '<img class="ill" src="' + img + '" alt="Иллюстрация к главе ' + n + '" data-act="viewer" tabindex="0" data-focus="' + (b.focus || 0.5) + '" data-t="0.26">';
-    else if (img) h += '<img class="ill" src="' + img + '" alt="Иллюстрация к главе ' + n + '" data-act="viewer" tabindex="0"' + coverAttrs(b) + '>';
+    if (img && mode === 'home') h += '<img class="ill" fetchpriority="high" src="' + img + '" alt="Иллюстрация к главе ' + n + '" data-act="viewer" tabindex="0" data-focus="' + (b.focus || 0.5) + '" data-t="0.26">';
+    else if (img) h += '<img class="ill" fetchpriority="high" src="' + img + '" alt="Иллюстрация к главе ' + n + '" data-act="viewer" tabindex="0"' + coverAttrs(b) + '>';
     if (mode !== 'home') h += '<canvas class="air" aria-hidden="true"></canvas>';
     h += '<div class="shade"></div>';
     if (mode === 'home') {
@@ -873,9 +873,18 @@
       if (im.complete && im.naturalWidth) on(); else im.addEventListener('load', on, { once: true });
     });
   }
-  // Заранее подгрузить портреты и карты людей и мест главы, чтобы шторки открывались с картинкой
+  // Заранее подгрузить портреты и карты людей и мест главы, чтобы шторки открывались с картинкой,
+  // и обложки соседних глав — распакованными, чтобы переход не начинался с пустой рамки
+  var warmed = [], preloadT = 0;
+  function warmImg(src) {
+    if (warmed.some(function (x) { return x.getAttribute('src') === src; })) return;
+    var im = new Image(); im.src = src; if (im.decode) im.decode().catch(function () {});
+    warmed.push(im); if (warmed.length > 6) warmed.shift();
+  }
   function preloadChapter(n) {
-    setTimeout(function () {
+    clearTimeout(preloadT);
+    preloadT = setTimeout(function () {
+      [n + 1, n - 1].forEach(function (m) { var b = m >= 1 && m <= LAST && H.on('bsa.illustrations') ? ill(m) : null; if (b && b.image) warmImg(b.image); });
       chapterTabs(n).forEach(function (t) { t.items.forEach(function (it) {
         var b = ent(it.entityId).type === 'person' ? personBlock(it.entityId) : placeBlock(it.entityId), src = b && (b.image || fl(b.flat));
         if (src) new Image().src = src;

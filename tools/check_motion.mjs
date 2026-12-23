@@ -6,6 +6,7 @@
 //   node tools/check_motion.mjs --vs ПАПКА/app      «до/после»: замеры чередуются, чтобы шум машины делился поровну
 //   node tools/check_motion.mjs --leaks             память и утечки: 30 смен глав, 20 карточек
 //   node tools/check_motion.mjs --frames ПАПКА      покадровые снимки каждого перехода (каждые 60 мс)
+//   node tools/check_motion.mjs --reduced           то же с «уменьшить движение»: ещё и длина самой долгой анимации
 //   node tools/check_motion.mjs --profile diary     на что уходит время одного перехода (стили, раскладка, функции)
 //   --runs N (3) · --jobs N (2) · --cpu N (4) · --dpr N (2) · --json ФАЙЛ
 // Кадр = пауза между соседними requestAnimationFrame, пока идёт переход; longtask — задача дольше 50 мс.
@@ -77,20 +78,22 @@ const names = only ? only.split(',') : Object.keys(scenarios);
 for (const n of names) if (!scenarios[n]) { console.error('Нет сценария', n, '— есть:', Object.keys(scenarios).join(' ')); process.exit(2); }
 
 const PROBE = `window.__measure=(act,ms)=>new Promise((done,fail)=>{
-  const frames=[],tasks=[];let last=performance.now(),n=0,t0=null;
+  const frames=[],tasks=[];let last=performance.now(),n=0,t0=null,anim=0;
+  const look=()=>document.getAnimations().forEach(a=>{const e=a.effect&&a.effect.getComputedTiming();if(e&&isFinite(e.endTime))anim=Math.max(anim,e.endTime)});
   const po=new PerformanceObserver(l=>l.getEntries().forEach(e=>tasks.push(e)));po.observe({entryTypes:['longtask']});
   function f(){const now=performance.now();if(t0!=null)frames.push(now-last);last=now;
     if(++n===4)setTimeout(()=>{t0=performance.now();try{act()}catch(e){fail(e)}},0);
+    if(t0!=null&&frames.length<4)look();
     if(t0!=null&&now-t0>ms){po.takeRecords().forEach(e=>tasks.push(e));po.disconnect();
       const lt=tasks.filter(e=>e.startTime>=t0-5).map(e=>e.duration);
       // первый кадр — отклик на нажатие (экран собирается), остальные — само движение
-      return done({max:Math.max(0,...frames),mid:Math.max(0,...frames.slice(1)),over:frames.filter(x=>x>50).length,task:Math.max(0,...lt)});}
+      return done({anim,max:Math.max(0,...frames),mid:Math.max(0,...frames.slice(1)),over:frames.filter(x=>x>50).length,task:Math.max(0,...lt)});}
     requestAnimationFrame(f);}
   requestAnimationFrame(f);});`;
 
 const browser = await chromium.launch();
 async function open(url) {
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: DPR, hasTouch: false });
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: DPR, hasTouch: false, reducedMotion: flag('reduced') ? 'reduce' : 'no-preference' });
   await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => r.abort());
   const page = await ctx.newPage(), errors = [];
   page.on('pageerror', e => errors.push(String(e.message || e).split('\n')[0]));
@@ -131,7 +134,7 @@ async function main() {
       ((results[j.n] ||= [])[j.k] ||= []).push(r);
     }
   }));
-  const sum = list => ({ max: Math.round(median(list.map(r => r.max))), mid: Math.round(median(list.map(r => r.mid || 0))), over: median(list.map(r => r.over)), task: Math.round(median(list.map(r => r.task))), error: list.find(r => r.error)?.error });
+  const sum = list => ({ max: Math.round(median(list.map(r => r.max))), mid: Math.round(median(list.map(r => r.mid || 0))), over: median(list.map(r => r.over)), task: Math.round(median(list.map(r => r.task))), anim: Math.round(median(list.map(r => r.anim || 0))), error: list.find(r => r.error)?.error });
   const out = {};
   const pad = (s, w) => String(s).padEnd(w), num = s => String(s).padStart(5);
   console.log('мс, медиана из ' + RUNS + ', CPU×' + CPU + '. «кадр» — самый долгий; «в движ.» — самый долгий после первого (само движение); «>50» — сколько долгих кадров');
@@ -142,7 +145,7 @@ async function main() {
     const cell = r => num(r.max) + '  ' + num(r.mid) + num(r.over) + num(r.task);
     const now = rows[rows.length - 1];
     if (now.max > 50) bad++;
-    console.log(pad(scenarios[n][0], 26) + (VS ? '    ' + cell(rows[0]) + ' │       ' : '') + ' ' + cell(now) + (now.max > 50 ? '  ✗' : '') + (rows.map(r => r.error).find(Boolean) ? '  ОШИБКА: ' + rows.map(r => r.error).find(Boolean) : ''));
+    console.log(pad(scenarios[n][0], 26) + (VS ? '    ' + cell(rows[0]) + ' │       ' : '') + ' ' + cell(now) + (flag('reduced') ? '   движение ' + now.anim + ' мс' : '') + (now.max > 50 ? '  ✗' : '') + (rows.map(r => r.error).find(Boolean) ? '  ОШИБКА: ' + rows.map(r => r.error).find(Boolean) : ''));
   }
   console.log(`Переходов: ${names.length}, с кадром >50 мс: ${bad}. Заняло ${Math.round((Date.now() - started) / 1000)} с.`);
   if (opt('json')) await writeFile(opt('json'), JSON.stringify(out, null, 1));
