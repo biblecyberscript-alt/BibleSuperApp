@@ -12,7 +12,7 @@ const ctx = vm.createContext({window, Date});
 const load = (f, patch) => { const src = readFileSync(root + f, 'utf8'); vm.runInContext(patch ? patch(src) : src, ctx, {filename: f}); };
 ['data/john-v1.js', 'data/entities-v3.js', 'core/sdk.js', 'data/meeting-v1.js', 'formats/keyverses/index.js'].forEach(f => load(f));
 load('formats/research/index.js', src => src.replace(/\}\)\(window\.BSA\);\s*$/,
-  'window.__G = {facts, dossierFacts, QUESTIONS, EVENTS, DIRS, MORE: [MORE_A, MORE_B]};\n})(window.BSA);'));
+  'window.__G = {facts, dossierFacts, QUESTIONS, EVENTS, DIRS, MORE: [MORE_A, MORE_B, MORE_C]};\n})(window.BSA);'));
 
 const G = window.__G, db = window.BSA_ENTITIES;
 const only = process.argv.slice(2).map(Number).filter(Boolean);

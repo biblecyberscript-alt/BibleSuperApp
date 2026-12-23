@@ -59,7 +59,7 @@ check('Значки: в простом чтении «?» + «i», в шаге �
   assert.deepEqual(read.filter(r => r.mark.kind === 'question').map(r => r.verseId), ['JHN.4.9', 'JHN.4.29', 'JHN.4.50'], '«?» видны и в простом чтении (аудит пастора)');
   const step = z(b, 'reader.gutter', {chapterId: 'JHN.4', mode: 'step', stepId: 'step:4a'});
   assert.deepEqual(step.filter(r => r.mark.kind === 'question').map(r => r.verseId), ['JHN.4.9']);
-  assert.deepEqual(step.filter(r => r.mark.kind === 'fact').map(r => r.verseId), ['JHN.4.6', 'JHN.4.9', 'JHN.4.20', 'JHN.4.27', 'JHN.4.46'], 'факты видны по всей главе');
+  assert.deepEqual(step.filter(r => r.mark.kind === 'fact').map(r => r.verseId), ['JHN.4.6', 'JHN.4.9', 'JHN.4.20', 'JHN.4.27', 'JHN.4.46', 'JHN.4.20', 'JHN.4.21', 'JHN.4.25', 'JHN.4.35', 'JHN.4.36'], 'факты видны по всей главе');
   const q = step.find(r => r.mark.kind === 'question').mark;
   assert.equal(q.options.length, 2);
   assert.equal(q.own, true);
@@ -194,7 +194,7 @@ check('Данные: цитаты точны, пределы длины, яко�
   const text = ref => { const [, c, v] = ref.split('.'); return w.BSA_TEXT.chapters[c - 1].verses[v - 1].t; };
   const src = source('formats/research/index.js');
   const grab = name => vm.runInNewContext('(' + src.split('const ' + name + ' = ')[1].split(/;\n/)[0] + ')');
-  const EVENTS = grab('EVENTS'), STEPS = grab('STEPS'), facts = grab('facts'), MORE = [grab('MORE_A'), grab('MORE_B')];
+  const EVENTS = grab('EVENTS'), STEPS = grab('STEPS'), facts = grab('facts'), MORE = [grab('MORE_A'), grab('MORE_B'), grab('MORE_C')];
   const QUESTIONS = Object.assign(grab('QUESTIONS'), ...MORE.map(m => m.questions));
   const inRef = (v, ref) => { const [, c, r] = ref.split('.'), [a, z2] = r.split('-').map(Number), [, vc, vv] = v.split('.'); return vc === c && +vv >= a && +vv <= z2; };
   for (const e of EVENTS) {
