@@ -2026,7 +2026,7 @@ q.addEventListener('input', () => {
   if (t.length < 2) { results.hidden = true; return; }
   const all = [...D.regions.map(r => ['region', r]), ...(D.units || []).map(u => ['unit', u]), ...D.places.map(p => ['place', p]), ...D.areas.map(a => ['area', a])];
   const hit = all.filter(([, it]) => norm(it.name + ' ' + (it.alt || '')).includes(t)).sort((a, b) => (norm(a[1].name).indexOf(t) + 1 || 999) - (norm(b[1].name).indexOf(t) + 1 || 999)).slice(0, 5);
-  for (const [type, it] of hit) { const b = el('button'); b.type = 'button'; b.append(el('span', '', it.name), el('small', '', kindOf(type, it).toLowerCase())); b.addEventListener('click', () => { setPanel(null); select(type, it.key, null, true); }); results.appendChild(b); }
+  for (const [type, it] of hit) { const b = el('button'); b.type = 'button'; b.append(el('span', '', it.name), el('small', '', kindOf(type, it).toLowerCase())); b.addEventListener('click', () => { setPanel(null); select(type, it.key, null, true); if (type !== 'place' && goal.dist > lvDist(2)) { goal.dist = lvDist(2); clampGoal(); invalidate(); } }); results.appendChild(b); }   // из поиска с дальней высоты камера приближается к найденному
   if (!hit.length) results.appendChild(el('small', '', 'Ничего не найдено'));
   results.hidden = false;
 });

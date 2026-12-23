@@ -35,7 +35,7 @@
     cats.forEach(function (c) {
       (c.items || []).forEach(function (x) {
         var src = x.sources || [], hist = x.src === 'history' || (!!src.length && !src.some(function (q) { return BIBLE_REF.test(q.ref || ''); }));
-        r.open.push(Object.assign({ cat: x.cat || c.id }, x, { src: hist ? 'history' : 'scripture', verseId: x.verseId || x.ref, ref: '', source: hist ? srcRefs(src) : '' }));
+        r.open.push(Object.assign({ cat: x.cat || c.id }, x, { src: hist ? 'history' : 'scripture', verseId: x.verseId || x.ref, ref: /^JHN\./.test(x.ref || '') ? '' : x.ref || '', source: hist ? srcRefs(src) : '' }));
       });
       (c.locked || []).forEach(function (x) { if (chOpen(chOf(x.ref))) r.locked.push(x); else r.ahead++; });
     });
@@ -47,7 +47,7 @@
     if (!n && !r.locked.length && !r.ahead) return '';
     var total = n + r.locked.length + r.ahead;
     var h = '<section class="plsec pfx"><h3>Факты<span>' + (n < total ? n + ' из ' + total : n) + '</span></h3>' + (n ? factFilter(r.open, { rail: rail }) : '');
-    if (r.locked.length && !rail) h += '<div class="plrows">' + r.locked.map(function (x) { return '<button class="plrow q" data-act="findday" data-id="' + esc(x.factId) + '" data-v="' + x.ref + '"><b>' + esc(ref(x.ref)) + '</b><span>' + esc(x.question) + '<small>Ответ в тексте</small></span></button>'; }).join('') + '</div>';
+    if (r.locked.length && !rail) h += '<div class="plrows">' + r.locked.map(function (x) { return '<button class="plrow q" data-act="findday" data-id="' + esc(x.factId) + '" data-v="' + x.ref + '"><b>' + esc(rangeRef(x.ref)) + '</b><span>' + esc(x.question) + '<small>Ответ в тексте</small></span></button>'; }).join('') + '</div>';
     var found = rail ? r.locked.length : 0, more = function (k, a, b, c) { return k + ' ' + plural(k, a, b, c); };
     if (found) h += '<p class="meta plnone">' + (n ? 'Ещё ' : '') + more(found, 'факт ждёт', 'факта ждут', 'фактов ждут') + ' тебя в тексте</p>';
     if (r.ahead) h += '<p class="meta plnone">' + (n || r.locked.length ? 'И ещё ' : '') + more(r.ahead, 'факт откроется', 'факта откроются', 'фактов откроются') + ' по мере чтения</p>';
