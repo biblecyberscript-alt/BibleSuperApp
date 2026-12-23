@@ -895,6 +895,7 @@ function atlasMask(M) {
   c.fillStyle = c.strokeStyle = '#ff0000';
   c.fill(kmPath(CTD.coast), 'evenodd');   // суша — по береговой линии: между скруглёнными областями не остаётся щелей
   c.fillStyle = '#000'; c.fill(kmPath(CTD.lakes), 'evenodd');
+  for (let i = 0; i < fine.n; i++) if (fine.kind[i] === 2 && fine.wid[i] === 5) { const [x, z] = fine.xz(i); c.beginPath(); c.arc(x, z, fine.s * 0.62, 0, 6.2832); c.fill(); }   // Воды Меромские: в контурах озёр их нет, берём из сетки
   c.globalCompositeOperation = 'lighter';
   c.strokeStyle = '#004800'; c.lineWidth = 0.5; for (const id in CTD.regions) c.stroke(kmPath(CTD.regions[id]));
   c.strokeStyle = '#00b000'; c.lineWidth = 0.7; for (const st in CTD.states) c.stroke(kmPath(CTD.states[st]));
@@ -1000,45 +1001,56 @@ void main() {
   col = mix(col, uC[7], smoothstep(2100.0, 2650.0, e));
   col *= 1.0 + grain * 0.09;
   col = mix(col, col * (texture(uTint, wuv).rgb * 1.55 + 0.08), uK.x);
-  // ближняя фактура: поля, рощи, скалы и сухие русла — всё из плиток с мип-уровнями, поэтому без ряби
-  float low = 1.0 - smoothstep(0.1, 0.34, rough);
+  // ближняя фактура: поля, террасы, рощи, скалы и сухие русла — всё из плиток с мип-уровнями, поэтому без ряби
+  float low = 1.0 - smoothstep(0.12, 0.42, rough);
+  vec4 nD = vec4(0.5);
   if (nr > 0.01) {
-    float fert = clamp(max(smoothstep(0.25, 0.75, cult), veg * 0.9 + (wet - 0.5) * 0.8), 0.0, 1.0) * (1.0 - des * (1.0 - smoothstep(0.35, 0.7, cult)));
+    nD = texture(uNoise, mat2(0.8, -0.6, 0.6, 0.8) * vW / 13.0 + 0.19);
+    float fert = clamp(max(smoothstep(0.22, 0.7, cult), veg * 0.9 + (wet - 0.45) * 0.9), 0.0, 1.0) * (1.0 - des * (1.0 - smoothstep(0.35, 0.7, cult)));
     float patchy = nA.a * 0.65 + nC.a * 0.35;
-    vec4 cv = texture(uCover, mat2(0.94, -0.34, 0.34, 0.94) * vW / 5.0 + (nA.rg - 0.5) * 0.05);
-    float fields = nr * fert * max(low, 0.4 * smoothstep(0.55, 0.85, cult)) * max(smoothstep(0.42, 0.6, patchy), smoothstep(0.45, 0.8, cult));
-    vec3 field = cv.r < 0.3 ? mix(uC[3], uC[9], 0.18) : cv.r < 0.58 ? uC[4] * 1.14 : cv.r < 0.8 ? uC[1] * 0.93 : uC[0] * 1.08;
-    col = mix(col, field, fields * 0.66);
-    col *= 1.0 - cv.g * fields * 0.24;
-    vec2 tv = texture(uCover, vW / 4.8 + (nB.rg - 0.5) * 0.03).ba;
-    float grove = nr * clamp(max(smoothstep(0.2, 0.55, cult), veg) * (1.0 - des) + smoothstep(0.45, 0.75, cult) * 0.5, 0.0, 1.0)
-      * smoothstep(0.56, 0.4, patchy - 0.22 * smoothstep(0.06, 0.25, rough)) * (1.0 - smoothstep(1300.0, 1800.0, e));
-    col = mix(col, uC[8] * 0.6, tv.y * grove * 0.6);
-    col = mix(col, mix(uC[5], uC[6], 0.34) * (0.88 + nB.a * 0.34), tv.x * grove * 0.95);
-    float scrub = nr * (1.0 - des) * (1.0 - fields) * smoothstep(0.1, 0.3, rough) * smoothstep(0.55, 0.78, texture(uNoise, vW / 2.3).a);
-    col = mix(col, uC[5] * 0.9, scrub * 0.5);
-    float wadi = texture(uNoise, vW / 15.0 + (nB.rg - 0.5) * 0.11).b * des * nr * (1.0 - smoothstep(0.5, 0.9, cult));
-    col = mix(col, col * vec3(0.66, 0.6, 0.54), wadi * 0.75);
-    col = mix(col, col * 1.12 + 0.03, des * nr * smoothstep(0.55, 0.8, nB.a) * 0.5);
-    // холмы вблизи — не сплошная зелень: выходы светлого камня и террасы по склонам у селений
-    float dry = (1.0 - smoothstep(0.55, 0.85, green)) * nr;
-    float stone = smoothstep(0.52, 0.8, nB.a * 0.6 + nA.a * 0.4) * smoothstep(0.04, 0.22, rough) * dry;
-    col = mix(col, mix(uC[6], uC[3], 0.55) * 1.12, stone * 0.5);
-    float tl = abs(fract((e + (nB.a - 0.5) * 26.0) / 34.0) - 0.5), tw = fwidth(e) / 34.0;
-    float terr = smoothstep(0.34 - tw, 0.34 + tw, tl) * (1.0 - smoothstep(0.12, 0.3, tw)) * smoothstep(0.03, 0.14, rough) * smoothstep(0.2, 0.6, cult) * nr;
-    col = mix(col, mix(uC[3], uC[9], 0.25), terr * 0.3);
-    col = mix(col, mix(uC[3], uC[9], 0.3), smoothstep(0.86, 0.97, cult) * nr * 0.55);   // утоптанная земля у селения
-    col = mix(col, uC[0] * 1.12, nr * (1.0 - des) * 0.16);
+    // склоны, глядящие на юг и восток, выгоревшие и тёплые; северо-западные — гуще и зеленее (как в этих горах и есть)
+    float sunny = clamp(dot(nD.rg - 0.5, vec2(0.6, 0.8)) * 3.2, -1.0, 1.0);
+    col = mix(col, mix(uC[3], uC[6], 0.28) * 1.08, nr * max(sunny, 0.0) * 0.42 * (1.0 - 0.5 * veg * smoothstep(0.5, 0.9, green)));
+    col = mix(col, uC[5] * 0.96, nr * max(-sunny, 0.0) * 0.3 * (1.0 - des));
+    vec4 cv = texture(uCover, mat2(0.94, -0.34, 0.34, 0.94) * vW / 5.6 + (nA.rg - 0.5) * 0.05);
+    float fields = nr * fert * max(max(low, 0.45 * (1.0 - smoothstep(0.34, 0.62, rough))), 0.5 * smoothstep(0.55, 0.85, cult)) * max(smoothstep(0.4, 0.54, patchy), smoothstep(0.45, 0.8, cult));
+    vec3 field = cv.r < 0.26 ? mix(uC[3], vec3(0.9, 0.73, 0.36), 0.62) : cv.r < 0.48 ? uC[4] * 1.34 : cv.r < 0.66 ? mix(uC[1], uC[6], 0.15) * 0.98 : cv.r < 0.84 ? mix(uC[3], uC[9], 0.3) : uC[0] * 1.16;
+    col = mix(col, field, fields * 0.82);
+    col *= 1.0 - cv.g * fields * 0.3;
+    // террасы по склонам: светлая подпорная стенка и тень под ней
+    float tl = abs(fract((e + (nB.a - 0.5) * 22.0 + (nD.a - 0.5) * 40.0) / 30.0) - 0.5), tw = fwidth(e) / 30.0 + 0.015;
+    float tfade = (1.0 - smoothstep(0.12, 0.3, tw)) * smoothstep(0.025, 0.12, rough) * smoothstep(0.36, 0.56, nC.a * 0.6 + nD.a * 0.4 + cult * 0.3) * (1.0 - 0.75 * des) * nr;
+    col = mix(col, mix(uC[3], uC[9], 0.35), smoothstep(0.36 - tw, 0.36 + tw, tl) * tfade * 0.55);
+    col *= 1.0 - smoothstep(0.24 - tw, 0.24 + tw, tl) * (1.0 - smoothstep(0.34 - tw, 0.34 + tw, tl)) * tfade * 0.22;
+    // выходы светлого известняка по крутым склонам
+    float stone = smoothstep(0.5, 0.74, nB.a * 0.55 + nD.a * 0.45) * smoothstep(0.05, 0.24, rough) * (1.0 - smoothstep(0.6, 0.9, green)) * nr;
+    col = mix(col, mix(uC[6], uC[9], 0.42), stone * 0.62);
+    col *= 1.0 - smoothstep(0.1, 0.5, nB.a - texture(uNoise, mat2(0.866, 0.5, -0.5, 0.866) * vW / 6.1 + vec2(0.012, 0.009)).a) * stone * 0.3;
+    // рощи и сады: тёмные кроны со светлой макушкой и тенью — деревья видны по отдельности
+    vec4 tc = texture(uCover, vW / 5.2 + (nB.rg - 0.5) * 0.03);
+    float grove = nr * clamp(max(smoothstep(0.2, 0.55, cult), veg + (wet - 0.4) * 0.6) * (1.0 - des) + smoothstep(0.45, 0.75, cult) * 0.5, 0.0, 1.0)
+      * smoothstep(0.6, 0.44, patchy - 0.24 * smoothstep(0.06, 0.25, rough) - 0.1 * max(-sunny, 0.0)) * (1.0 - smoothstep(1300.0, 1800.0, e));
+    col = mix(col, uC[8] * 0.45, tc.a * grove * 0.72);
+    vec3 crown = mix(mix(uC[5], uC[8], 0.22), mix(uC[4], uC[9], 0.28) * 1.1, smoothstep(0.88, 0.99, tc.b)) * (0.86 + nB.a * 0.36);
+    col = mix(col, crown, smoothstep(0.2, 0.75, tc.b) * grove);
+    float scrub = nr * (1.0 - des * 0.6) * (1.0 - fields) * smoothstep(0.06, 0.24, rough) * smoothstep(0.56, 0.76, texture(uNoise, vW / 2.3).a);
+    col = mix(col, uC[5] * 0.82, scrub * 0.6);
+    float wadi = texture(uNoise, vW / 15.0 + (nB.rg - 0.5) * 0.11).b * nr * (1.0 - smoothstep(0.5, 0.9, cult));
+    col = mix(col, col * vec3(0.66, 0.6, 0.54), wadi * des * 0.8);
+    col = mix(col, col * 0.8, wadi * (1.0 - des) * 0.55);
+    col = mix(col, col * 1.14 + 0.035, des * nr * smoothstep(0.52, 0.8, nB.a) * 0.55);
+    col = mix(col, mix(uC[3], uC[9], 0.3), smoothstep(0.86, 0.97, cult) * nr * 0.5);   // утоптанная земля у селения
   }
-  // свет: тёплое солнце с северо-запада, холодное небо в тенях, падающие тени и впадины; вблизи — мелкие бугры и складки
+  // свет: тёплое солнце с северо-запада, холодное небо в тенях, падающие тени и впадины; вблизи — холмы, бугры и складки
   float lit = g.g * g.a;
   if (nr > 0.01) {
     vec2 gr = (nB.rg - 0.5) * R;
-    float bumpK = nr * (0.2 + 0.85 * smoothstep(0.02, 0.32, rough) + 0.22 * des) * (1.0 - 0.5 * smoothstep(0.55, 0.9, cult));
-    lit = mix(lit, 1.0, 0.24 * nr);   // общий свет склонов вблизи мягче: его дополняют мелкие бугры
-    lit *= clamp(1.0 - dot((nA.rg - 0.5) * 0.9 + gr * 1.1, SUN) * bumpK * 1.5, 0.6, 1.4);
+    float bumpK = nr * (0.22 + 0.85 * smoothstep(0.02, 0.32, rough) + 0.22 * des) * (1.0 - 0.55 * smoothstep(0.55, 0.9, cult));
+    lit = mix(lit, 1.0, 0.1 * nr);
+    lit *= clamp(1.0 - dot((nA.rg - 0.5) * 0.48 + gr * 0.56 + (nD.rg - 0.5) * 1.8, SUN) * bumpK * 1.55, 0.45, 1.65);
   }
-  col *= mix(uC[8], uC[9], clamp(lit * 0.62, 0.0, 1.0)) * mix(1.0, g.b, 0.85 - 0.45 * nr) * (1.0 + 0.16 * nr) + max(0.0, lit - 1.55) * 0.12;
+  col *= mix(uC[8], uC[9], clamp(lit * mix(0.62, 0.7, nr), 0.0, 1.0)) * mix(1.0, g.b, 0.85 - 0.35 * nr) * (1.0 + 0.2 * nr) + max(0.0, lit - 1.45) * 0.12;
+  col += vec3(0.085, 0.05, 0.0) * nr * smoothstep(0.95, 1.6, lit) * uN.y;   // низкое тёплое солнце на освещённых склонах
   // берег и вода
   float aa = fwidth(mk.r) * 0.6 + 0.02, land = smoothstep(0.5 - aa, 0.5 + aa, mk.r);
   float near = m > 0.5 ? textureLod(uMaskF, fuv + jit, 4.6).r : textureLod(uMaskW, wuv, 2.6).r;
@@ -1075,7 +1087,8 @@ void main() {
   // земля Евангелий освещена, окраины мира уходят в тень; даль — в дымке
   float far = smoothstep(105.0, 330.0, length((vW - vec2(8.0, -40.0)) * vec2(1.3, 0.82)));
   col = mix(col, uBgC, far * uK.z * (1.0 - nr));
-  col = mix(col, uHz, (0.2 + 0.1 * nr) * smoothstep(uK.w * 0.9, uK.w * 1.75, vDist));
+  // даль — в дымке; вблизи она светлая и голубоватая (воздух между камерой и дальними холмами)
+  col = mix(col, mix(uHz, uHz * 1.55 + vec3(0.05, 0.05, 0.04), nr * uN.y), (0.2 + 0.24 * nr) * smoothstep(uK.w * (0.9 + 0.08 * nr), uK.w * (1.75 - 0.3 * nr), vDist));
   float edge = min(min(vW.x + 440.0, 400.0 - vW.x), min(vW.y + 410.0, 430.0 - vW.y));
   col = mix(uBgC, col, smoothstep(0.0, 60.0, edge));
   o = vec4(col, 1.0);
@@ -1104,7 +1117,7 @@ function drawAtlas() {
   gl.uniform4f(P.U('uK'), pal.k[0] * (1 + world * 1.1) * (1 - 0.62 * near), pal.k[1], pal.k[2] * (1 - world * 0.5), cam.dist);
   gl.uniform2f(P.U('uN'), near, TH.dark ? 1 : 0); gl.uniform1f(P.U('uPx'), px);
   const water = sel.water ? watAmt : 0, reg = sel.mask ? selAmt * modeAmt : 0;
-  gl.uniform4f(P.U('uS'), Math.max(water * 0.5, reg * 0.62), Math.max(water, reg, sel.mask ? selAmt : 0), sel.area || areaLast ? areaAmt : 0, focAmt * 0.3);
+  gl.uniform4f(P.U('uS'), Math.max(water * 0.5, reg * 0.62) * (1 - 0.5 * near), Math.max(water, reg, sel.mask ? selAmt : 0) * (1 - 0.55 * near), sel.area || areaLast ? areaAmt : 0, focAmt * 0.3 * (1 - 0.65 * near));   // вблизи выделение тише: земля под ним должна читаться
   const ar = sel.area || areaLast; gl.uniform4f(P.U('uAreaR'), ar ? ar.x : 0, ar ? ar.z : 0, ar ? ar.r : 1, 0);
   const pins = new Float32Array(32); let n = 0;
   for (const q of plist) { if (n === 8) break; const p = find('place', q.key), r = p ? Math.max(signR(p) * Math.min(signK(), p.kmax || 2) * signShow(L) * 1.45, 11 / px) : 11 / px; pins.set([q.x, q.z, r, ease(q.amt)], n * 4); n++; }
@@ -1285,15 +1298,16 @@ function resample(pts, step, wig = 0) {   // плавная кривая с ро
   if (wig) for (let k = 1; k < Q.length - 1; k++) { const dx = Q[k + 1][0] - Q[k - 1][0], dz = Q[k + 1][1] - Q[k - 1][1], n = Math.hypot(dx, dz) || 1, o = (vnoise(k * 0.55, 3.7) - 0.5) * 2 * wig; Q[k] = [Q[k][0] - dz / n * o, Q[k][1] + dx / n * o]; }
   return Q;
 }
-function ribbon(lines) {   // lines: [{p: точки, w: ширина км, min: наименьшая ширина, px}]
+function ribbon(lines) {   // lines: [{p: точки, w: ширина км, min: наименьшая ширина, px, t0, t1: длина «схода на нет» у начала и конца, км}]
   const v = [], idx = [];
-  for (const { p, w, min } of lines) {
+  for (const { p, w, min, t0 = 0, t1 = 0 } of lines) {
     if (p.length < 2) continue;
-    let s = 0;
+    let s = 0, total = 0; if (t0 || t1) for (let k = 1; k < p.length; k++) total += Math.hypot(p[k][0] - p[k - 1][0], p[k][1] - p[k - 1][1]);
     for (let k = 0; k < p.length; k++) {
       const a = p[Math.max(0, k - 1)], b = p[Math.min(p.length - 1, k + 1)], dx = b[0] - a[0], dz = b[1] - a[1], n = Math.hypot(dx, dz) || 1, e = meshElev(p[k][0], p[k][1]), base = v.length / 9;
       if (k) s += Math.hypot(p[k][0] - p[k - 1][0], p[k][1] - p[k - 1][1]);
-      for (const side of [-1, 1]) v.push(p[k][0], p[k][1], e, dx / n, dz / n, side, s, w, min);
+      const thin = Math.min(t0 ? clamp(s / Math.min(t0, total * 0.6), 0.06, 1) : 1, t1 ? clamp((total - s) / Math.min(t1, total * 0.6), 0.06, 1) : 1);
+      for (const side of [-1, 1]) v.push(p[k][0], p[k][1], e, dx / n, dz / n, side, s, w * thin, min * thin);
       if (k) idx.push(base - 2, base - 1, base, base - 1, base + 1, base);
     }
   }
@@ -1326,12 +1340,18 @@ void main() {
   o = vec4(uCol.rgb, uCol.a * a);
 }`;
 function riverRibbon() {
-  const out = [];
+  const out = [], wet = q => { const i = fine.nearest(q[0], -q[1]); return i >= 0 && fine.kind[i] !== 0; };
   for (const r of riverLines()) {
-    const main = r.name === 'Иордан' || r.name === 'Нил', P = resample(flowLine(r.pts, 0.9), 0.55, main ? 0.22 : r.cls ? 0.05 : 0.1), w = main ? 0.26 : r.cls ? 0.09 : 0.15, min = main ? 2 : r.cls ? 0.7 : 1.15;
-    let seg = [];
-    for (const q of P) { const i = fine.nearest(q[0], -q[1]); if (i >= 0 && fine.kind[i] === 2 && fine.wid[i] !== 6 && fine.wid[i] !== 7) { if (seg.length) { seg.push(q); out.push({ p: seg, w, min }); seg = []; } } else seg.push(q); }   // в озере русло не рисуем
-    out.push({ p: seg, w, min });
+    const main = r.name === 'Иордан' || r.name === 'Нил', P = resample(r.pts, 0.55), w = main ? 0.22 : r.cls ? 0.08 : 0.13, min = main ? 2 : r.cls ? 0.8 : 1.15;
+    // извивы русла: плавные, с шагом в пару километров; у концов — без смещения
+    const amp = main ? 0.34 : 0.22, Q = P.map((q, k) => { if (!k || k === P.length - 1) return q; const a = P[k - 1], b = P[k + 1], dx = b[0] - a[0], dz = b[1] - a[1], n = Math.hypot(dx, dz) || 1, o = (vnoise(k * 0.21, 3.7) - 0.5) * 2 * amp * Math.min(1, k / 6, (P.length - 1 - k) / 6); return [q[0] - dz / n * o, q[1] + dx / n * o]; });
+    // свободный конец на суше: верхний (исток) сходит на нет плавно, нижний — коротко
+    const ends = [Q[0], Q[Q.length - 1]], h = ends.map(e => vertElev(e[0], e[1])), free = ends.map((e, k) => !r['joined' + k] && !wet(e));
+    const taper = k => !free[k] ? 0 : h[k] >= h[1 - k] ? 16 : 7;
+    let seg = [], first = true;
+    const push = (last) => { out.push({ p: seg, w, min, t0: first ? taper(0) : 0, t1: last ? taper(1) : 0 }); first = false; seg = []; };
+    for (const q of Q) { const i = fine.nearest(q[0], -q[1]); if (i >= 0 && fine.kind[i] === 2 && fine.wid[i] !== 6 && fine.wid[i] !== 7) { if (seg.length) { seg.push(q); push(false); } first = false; } else seg.push(q); }   // в озере русло не рисуем
+    push(true);
   }
   return ribbon(out);
 }
@@ -1369,9 +1389,9 @@ function drawNear() {   // реки — всегда; дороги, границ
   gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.disable(gl.CULL_FACE);
   gl.useProgram(P); gl.uniformMatrix4fv(P.U('uVP'), false, VP); gl.uniform3fv(P.U('uEye'), eye); gl.uniform4f(P.U('uT'), W, Hh, ext, SEA_Y);
   const line = (R, col, a, add, maxPx, dash = 0) => { if (!R || a <= 0.01) return; gl.uniform4f(P.U('uG'), Hh / (2 * TAN), add, maxPx, bias); gl.uniform4f(P.U('uCol'), col[0], col[1], col[2], a); gl.uniform1f(P.U('uDash'), dash); gl.bindVertexArray(R.vao); gl.drawElements(gl.TRIANGLES, R.count, gl.UNSIGNED_INT, 0); };
-  const riv = [0, 1, 2].map(i => pal.cf[14 * 3 + i]), bank = [0, 1, 2].map(i => pal.cf[13 * 3 + i] * (dark ? 0.55 : 1.05));
-  line(NEAR.rivers, bank, 0.7 * near, 2.6, 13);
-  line(NEAR.rivers, riv, 0.95, 0, 10);
+  const riv = [0, 1, 2].map(i => lerp(pal.cf[14 * 3 + i], lerp(pal.cf[13 * 3 + i], pal.cf[14 * 3 + i], 0.42), near)), bank = [0, 1, 2].map(i => pal.cf[13 * 3 + i] * (dark ? 0.42 : 1.05));
+  line(NEAR.rivers, bank, 0.55 * near, 1.5, 9);
+  line(NEAR.rivers, riv, 0.96, 0, lerp(10, 6.5, near));
   const km = Hh / (2 * TAN * cam.dist);
   if (NEAR.borders) { const c = [0, 1, 2].map(i => pal.cf[15 * 3 + i]); line(NEAR.borders[0], c, 0.55 * near, 0.3, 2, 11 / km); line(NEAR.borders[1], c, 0.3 * near, 0, 1.3, 7 / km); }
   const road = ss(1.98, 2.45, L);
@@ -1567,7 +1587,32 @@ function riverLines() {   // реки: в каждой речной систем
     }
     if (!added) break;
   }
-  return (RIVERS = rivers);
+  return (RIVERS = smoothRivers(rivers));
+}
+// русла сняты с клеток сетки и идут «лесенкой»: сглаживаем, срезаем петли на концах и дотягиваем притоки до реки, в которую они впадают
+function smoothRivers(rivers) {
+  for (const r of rivers) {
+    let P = flowLine(r.pts, 2.1).map(p => [p[0], p[1]]);
+    for (let pass = 0; pass < 2; pass++) {   // конец, который возвращается к самой реке (петля по клеткам), не рисуем
+      const n = P.length; let cut = -1;
+      for (let k = Math.min(n - 1, 40); k > 8 && cut < 0; k--) for (let m = k + 12; m < Math.min(n, k + 70); m++) if (Math.hypot(P[0][0] - P[k][0], P[0][1] - P[k][1]) > 4 && Math.hypot(P[0][0] - P[m][0], P[0][1] - P[m][1]) < 2.6) { cut = m - 12; break; }
+      if (cut > 0 && cut < P.length * 0.5) P = P.slice(cut);
+      P.reverse();
+    }
+    r.pts = P.length > 14 ? P.slice(4, -4) : P;   // крючки от клеток на самых концах отрезаем; у впадения конец вернётся на место ниже
+  }
+  for (const r of rivers) for (const end of [0, 1]) {   // разрыв в 1–2 клетки между участками одной реки или у впадения
+    const e = end ? r.pts[r.pts.length - 1] : r.pts[0]; let best = null, bd = 6.5;
+    const add = p => { if (end) r.pts.push(p); else r.pts.unshift(p); };
+    for (const ring of CTD ? CTD.lakes : []) for (let k = 0; k < ring.length; k += 2) { const d = Math.hypot(ring[k] - e[0], ring[k + 1] - e[1]); if (d < bd) { bd = d; best = [ring[k], ring[k + 1]]; } }
+    if (best) { add([best[0] + (best[0] - e[0]) / (bd || 1), best[1] + (best[1] - e[1]) / (bd || 1)]); r['joined' + end] = true; continue; }   // до озера — прямо в воду
+    best = null; bd = 5.5;
+    for (const q of rivers) if (q !== r) for (const p of q.pts) { const d = Math.hypot(p[0] - e[0], p[1] - e[1]); if (d < bd) { bd = d; best = p; } }
+    if (best && bd > 0.2) add([best[0], best[1]]);
+    if (best) r['joined' + end] = true;
+  }
+  for (const r of rivers) r.pts = simplifyLine(r.pts, 0.2);
+  return rivers;
 }
 let ROADS = null;
 function roadLines() {   // дороги: цепочки по битам дорог мелкой сетки между развилками (и замкнутые кольца), упрощённые
