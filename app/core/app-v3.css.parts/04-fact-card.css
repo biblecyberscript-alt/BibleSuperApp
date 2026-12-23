@@ -26,7 +26,7 @@
 .fc-card .fc-pic{aspect-ratio:12/5;width:100%}
 .fc-card .fc-b{padding:0 16px 14px}
 .fc-h{display:flex;align-items:flex-end;gap:10px;min-height:28px}
-.fc-card .fc-h .fc-mark,.fcsheet .fc-h .fc-mark{position:relative;margin-top:-20px;box-shadow:0 0 0 3px var(--surface)}
+.fc-card .fc-h .fc-mark,.fcsheet .fc-h .fc-mark{margin-top:-20px}
 .fc-card .fc-h .fc-dir{padding-bottom:2px}
 .fc-foot{margin-top:auto;padding-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font:500 12px/1.4 var(--f);color:var(--muted)}
 .fc-src{flex:1 1 130px;min-width:0;text-wrap:pretty}
@@ -38,15 +38,37 @@
   .fc-card .fc-pic{aspect-ratio:auto;height:100%;min-height:208px}
   .fc-card .fc-b{padding:18px 20px 16px}
   .fc-card .fc-h{align-items:center}
-  .fc-card .fc-h .fc-mark{margin-top:0;box-shadow:none}
+  .fc-card .fc-h .fc-mark{margin-top:0;--mbg:var(--surface)}
   .fc-card .fc-h .fc-dir{padding-bottom:0}
 }
+
+/* Форма — вторая подпись направления (кроме знака, сцены и цвета): свой контур значка и свой край картинки.
+   Власть — щит и зубцы стены; быт — сосуд и плетение; вера — арка и своды; природа — гора и холмы; слова — лист с загнутым углом и рваный край; люди — круг и ровный край. */
+.fc-mark{position:relative;isolation:isolate;background:none}
+.fc-mark::before,.fc-mark::after{content:"";position:absolute;z-index:-1;border-radius:var(--mr,999px);clip-path:var(--mc,none)}
+.fc-mark::before{inset:-3px;background:var(--mbg,var(--surface))}
+.fc-mark::after{inset:0;background:color-mix(in srgb,var(--d) 20%,var(--mbg,var(--surface)))}
+.fcsheet .fc-mark{--mbg:var(--sheet)}
+.fc-power{--mr:0;--mc:polygon(50% 0,100% 13%,100% 60%,50% 100%,0 60%,0 13%)}
+.fc-life{--mr:9px 9px 21px 21px}
+.fc-faith{--mr:999px 999px 8px 8px}
+.fc-nature{--mr:0;--mc:polygon(50% 0,100% 40%,92% 100%,8% 100%,0 40%)}
+.fc-word{--mr:6px;--mc:polygon(0 0,70% 0,100% 30%,100% 100%,0 100%)}
+.fc-people{--mr:999px}
+.fc-card .fc-pic::after,.fcsheet .fc-pic::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:var(--eh,0px);background:var(--surface);-webkit-mask:var(--edge) repeat-x center bottom;mask:var(--edge) repeat-x center bottom}
+.fcsheet .fc-pic::after{background:var(--sheet)}
+.fc-power{--eh:10px;--edge:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='9'%3E%3Cpath d='M0 9V0h14v7h14v2z'/%3E%3C/svg%3E")}
+.fc-life{--eh:10px;--edge:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9'%3E%3Cpath d='M0 9L8 0l8 9z'/%3E%3C/svg%3E")}
+.fc-faith{--eh:12px;--edge:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='11'%3E%3Cpath d='M0 11A15 11 0 0 1 30 11z'/%3E%3C/svg%3E")}
+.fc-nature{--eh:15px;--edge:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='14'%3E%3Cpath d='M0 14V10C16 10 24 1 40 3S66 13 88 10v4z'/%3E%3C/svg%3E")}
+.fc-word{--eh:10px;--edge:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='9'%3E%3Cpath d='M0 9V4l7-2 6 3 9-4 8 4 7-1 9 3 9-5 8 4 9-2v5z'/%3E%3C/svg%3E")}
+@container (min-width:540px){.fc-card .fc-pic::after{display:none}}
 
 /* row: миниатюра со знаком, две строки текста; всё целиком — по нажатию */
 .fc-row .fc-in{display:grid;grid-template-columns:76px minmax(0,1fr);column-gap:14px;align-content:start;padding:10px 14px 12px 10px}
 .fc-th{position:relative;align-self:start;display:block;width:76px;height:76px}
 .fc-row .fc-pic{width:76px;height:76px;border-radius:14px}
-.fc-row .fc-mark{position:absolute;right:-6px;bottom:-6px;width:28px;height:28px;box-shadow:0 0 0 2.5px var(--surface)}
+.fc-row .fc-mark{position:absolute;right:-6px;bottom:-6px;width:28px;height:28px}
 .fcd.fc-row .fc-t{margin:4px 0 0;font-size:15px;line-height:1.3}
 .fcd.fc-row .fc-s{margin-top:4px;font-size:13px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
@@ -73,7 +95,6 @@
 .fcsheet{flex:none;display:flex;flex-direction:column;background:var(--sheet)}
 .fcsheet .fc-pic{aspect-ratio:12/5;width:100%;max-height:280px}
 .fcsheet .fc-b{padding:0 20px 28px;max-width:640px;width:100%;margin:0 auto}
-.fcsheet .fc-h .fc-mark{background:color-mix(in srgb,var(--d) 16%,var(--sheet));box-shadow:0 0 0 3px var(--sheet)}
 .fcsheet .fc-h .fc-dir{padding-bottom:2px}
 .sheet .fcsheet h2.fc-t{margin:14px 0 0;font:900 22px/1.22 var(--f);text-wrap:balance}
 .fcsheet .fc-s{margin:12px 0 0;font:400 15px/1.6 var(--f);color:var(--text);text-wrap:pretty}
