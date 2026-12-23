@@ -1240,6 +1240,11 @@ mark.ask.fade{background:rgba(242,246,248,.05);color:inherit;text-decoration-col
 
 /* на этих страницах нет обложки: кнопка «назад» в светлой теме не может быть белой */
 .app[data-theme=light] .screen:has(.ptop2,.ptitle) .ptop:not(.solid) .glass{background:var(--surface);color:var(--ink);border-color:var(--hair)}
+/* Слова самого человека — главный образ карточки */
+.pvoice{margin:4px 4px 2px;display:flex;flex-direction:column;gap:2px}
+.pvoice blockquote{margin:0;font:800 21px/1.32 var(--f);letter-spacing:-.005em;color:var(--ink);text-wrap:balance;overflow-wrap:break-word}
+.pvoice figcaption button{display:inline-flex;align-items:center;gap:4px;min-height:44px;font:500 12px var(--f);color:var(--muted);text-align:left}
+.app:not([data-big="0"]) .pvoice blockquote{font-size:calc(var(--fs)*1.1)}
 /* ---------- Путеводитель (bsa.research): экспедиция с молодым учёным ----------
    Все поверхности в тоне темы. Двигаются только transform и opacity, без размытий. */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}

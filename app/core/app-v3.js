@@ -1199,7 +1199,7 @@
     }
     if (!still && cim) { sc.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(depth); }, { passive: true }); depth(); }
     var fh0 = sc.querySelector('.fhero'); if (fh0) fh0.style.height = sc.clientHeight + 'px';
-    airStart(cv, n); revealCover(n); finaleWatch(sc); doorPull(sc); wireVoices(sc, n); wireMoment(sc);
+    airStart(cv, n); revealCover(n); finaleWatch(sc); doorPull(sc); wireVoices(sc, n); wireMoment(sc); pWarm(n);
     alignMarks();  // после всех замеров: значки только пишут свои позиции
     // в конце главы идут итог, материал и «дверь»: плашка Путеводителя внизу там лишняя и закрывала бы кнопку следующей главы
     function atEnding() {
@@ -3366,14 +3366,43 @@
   }
   // Плитки хаба: one — превью (по одной строке), иначе хаб досье
   function pTiles(id, b, one) {
-    var L = pLinks(b), fam = L.vis.filter(function (l) { return inCat(l, 'family'); }), evs = pEvents(id), le = lastEvent(evs), t = [];
+    var L = pLinks(b), fam = L.vis.filter(function (l) { return inCat(l, 'family'); }), evs = pEvents(id), t = [];
     var hd = function (ico, title, cnt, arrow) { return '<span class="hd">' + (ico ? '<span class="ic">' + ico + '</span>' : '') + '<b>' + title + '</b>' + (cnt !== '' ? '<span class="c">' + cnt + (arrow ? I('right', 14, 'var(--accent)', 2.2) : '') + '</span>' : '') + '</span>'; };
     if (fam.length || b.familyTree) t.push('<button class="ptile" data-act="page" data-id="pfamily" data-p="' + esc(id) + '">' + hd(famIco('var(--m-person)'), 'Семья', fam.length || '') + (fam.length ? '<span class="stk">' + stackAv(fam, 3) + '</span>' : '<span class="evl">Родословное древо</span>') + '</button>');
     if (L.vis.length) t.push('<button class="ptile" data-act="page" data-id="plinks" data-p="' + esc(id) + '">' + hd(lnkIco('var(--r-ally)'), 'Связи', L.vis.length) + '<span class="num3">' + catCounts(L.vis) + '</span></button>');
     var pair = t.length ? '<div class="g2' + (t.length === 1 ? ' solo' : '') + '">' + t.join('') + '</div>' : '';
-    var chr = evs.length ? '<button class="ptile wide" data-act="page" data-id="pchron" data-p="' + esc(id) + '">' + hd(chrIco('var(--m-place)'), 'Хроника', evs.length + ' ' + plural(evs.length, 'событие', 'события', 'событий'), true) + '<span class="bars' + (one ? ' sm' : '') + '">' + bars(id, evs) + '</span>' +
-      (le ? '<span class="ev"><span class="c">' + chOf(le.ref) + '</span><span><strong>' + esc(le.title) + '</strong><span class="m">' + (H.isRead(chOf(le.ref)) ? 'Последнее прочитанное' : 'В этой главе') + ' · ' + esc(rangeRef(le.ref)) + '</span></span></span>' : '<span class="evl">Впереди ' + evs.length + ' ' + plural(evs.length, 'событие', 'события', 'событий') + '</span>') + '</button>' : '';
+    var seen = evs.filter(function (ev) { return chOpen(chOf(ev.ref)); }), rows = seen.slice(one ? -3 : -6), early = seen.length - rows.length;
+    var chr = evs.length ? '<button class="ptile wide" data-act="page" data-id="pchron" data-p="' + esc(id) + '">' + hd(chrIco('var(--m-place)'), 'По главам', evs.length + ' ' + plural(evs.length, 'событие', 'события', 'событий'), true) + '<span class="bars' + (one ? ' sm' : '') + '">' + bars(id, evs) + '</span>' +
+      (early ? '<span class="evl">Раньше — ещё ' + early + '</span>' : '') +
+      rows.map(function (ev) { return '<span class="ev"><span class="c">' + chOf(ev.ref) + '</span><span><strong>' + esc(ev.title) + '</strong><span class="m">' + esc(rangeRef(ev.ref)) + '</span></span></span>'; }).join('') +
+      (seen.length < evs.length ? '<span class="evl">Впереди — ещё ' + (evs.length - seen.length) + '</span>' : '') + '</button>' : '';
     return pair || chr ? '<div class="ptiles">' + pair + chr + '</div>' : '';
+  }
+  /* Слова самого человека из Евангелия — дословно, без пересказа. Первая подходящая строка из уже открытых глав;
+     порядок в списке — от самой характерной. Если отрывка в стихе не оказалось, блок не показывается. */
+  var PWORDS = {
+    'jesus-christ': ['10.10|Я пришел для того, чтобы имели жизнь и имели с избытком.', '8.12|Я свет миру', '6.35|Я есмь хлеб жизни', '1.39|пойдите и увидите.'],
+    'john-baptist': ['3.30|Ему должно расти, а мне умаляться.', '1.23|я глас вопиющего в пустыне'],
+    peter: ['6.68|Господи! к кому нам идти? Ты имеешь глаголы вечной жизни'], nicodemus: ['3.4|как может человек родиться, будучи стар?'],
+    'samaritan-woman': ['4.15|дай мне этой воды, чтобы мне не иметь жажды'], andrew: ['1.41|мы нашли Мессию'],
+    'philip-apostle': ['14.8|покажи нам Отца, и довольно для нас.', '1.46|пойди и посмотри.'], nathanael: ['1.46|из Назарета может ли быть что доброе?'],
+    'mary-mother-jesus': ['2.5|что скажет Он вам, то сделайте.'], 'wedding-master': ['2.10|ты хорошее вино сберег доселе.'],
+    'royal-official-capernaum': ['4.49|приди, пока не умер сын мой.'], 'bethesda-paralytic': ['5.7|не имею человека, который опустил бы меня в купальню'],
+    'woman-adultery': ['8.11|никто, Господи.'], 'man-born-blind': ['9.25|одно знаю, что я был слеп, а теперь вижу.'],
+    thomas: ['20.28|Господь мой и Бог мой!', '11.16|пойдем и мы умрем с ним.'], martha: ['11.21|если бы Ты был здесь, не умер бы брат мой.'],
+    'mary-bethany': ['11.32|если бы Ты был здесь, не умер бы брат мой.'], caiaphas: ['11.50|лучше нам, чтобы один человек умер за людей'],
+    'judas-iscariot': ['12.5|Для чего бы не продать это миро за триста динариев и не раздать нищим?'], 'beloved-disciple': ['21.7|это Господь.', '13.25|Господи! кто это?'],
+    thaddaeus: ['14.22|что это, что Ты хочешь явить Себя нам, а не миру?'], 'pontius-pilate': ['18.38|что есть истина?'],
+    'mary-magdalene': ['20.13|унесли Господа моего, и не знаю, где положили Его.'], 'high-priest-maid': ['18.17|и ты не из учеников ли Этого Человека?'],
+    'malchus-relative': ['18.26|не я ли видел тебя с Ним в саду?']
+  };
+  function pVoice(id) {
+    var l = PWORDS[String(id).slice(7)] || [];
+    for (var i = 0; i < l.length; i++) {
+      var x = l[i].split('|'), v = VERSE['JHN.' + x[0]];
+      if (v && v.t.indexOf(x[1]) >= 0 && chOpen(chOf(v.id))) return '<figure class="pvoice"><blockquote>«' + esc(x[1].replace(/\.$/, '')) + '»</blockquote><figcaption><button data-act="goverse" data-id="' + v.id + '">Своими словами · ' + esc(ref(v.id)) + I('right', 12, 'currentColor', 2.4) + '</button></figcaption></figure>';
+    }
+    return '';
   }
   // описание, которое повторяет подпись под именем, второй раз не показываем
   function pLead(e, b, d) { return d && d !== (b.subtitle || e.short) ? '<p class="desc">' + esc(d) + '</p>' : ''; }
@@ -3384,10 +3413,25 @@
     if (!open.length) return '';
     return plSec('В тексте', ms.length + ' ' + plural(ms.length, 'стих', 'стиха', 'стихов'), '<div class="plrows">' + open.slice(0, n).map(function (m) { return '<button class="plrow" data-act="goverse" data-id="' + m.v + '"><b>' + esc(ref(m.v)) + '</b><span>' + esc(verseCut(m.v)) + '</span></button>'; }).join('') + '</div>');
   }
+  // Портреты людей читаемой главы загружаются и разбираются заранее: карточка открывается сразу с лицом, без подгрузки
+  var PWARM = {};
+  function pWarm(n) {
+    var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 350); };
+    idle(function () {
+      chapterTabs(n).forEach(function (t) {
+        if (t.id !== 'people') return;
+        t.items.forEach(function (it) {
+          var b = personBlock(it.entityId), src = b && b.image;
+          if (!src || PWARM[src]) return;
+          var im = PWARM[src] = new Image(); im.src = src; if (im.decode) im.decode().catch(function () {});
+        });
+      });
+    });
+  }
   function openPerson(id, verse) {
     var e = ent(id), b = personBlock(id) || {}, d = pDesc(b);
     var h = pHead(id, b, { h: 224, base: '--sheet', bw: 200, bh: 192, pad: 0, top: 40, cw: 190, tags: 2 }) +
-      '<div class="pbody plbody"><div id="alltags"></div>' + pLead(e, b, d) + firstLine(e, id) + pTiles(id, b, true) + pFactsBlock(id, true) + pMentions(id, 2) +
+      '<div class="pbody plbody"><div id="alltags"></div>' + pVoice(id) + pLead(e, b, d) + firstLine(e, id) + pTiles(id, b, true) + pFactsBlock(id, true) + pMentions(id, 2) +
       '<div class="plact"><button class="btn" data-act="page" data-id="person" data-p="' + esc(id) + '">Подробнее</button></div></div>';
     openSheet(h, { label: e.name, x: 1, cls: 'hero', re: function () { openPerson(id, verse); } });
     var sh = app.querySelector('.sheet'); if (sh) sh.style.background = 'var(--sheet)';
@@ -3395,7 +3439,7 @@
   function pagePerson(id) {
     var e = ent(id), b = personBlock(id) || {}, d = pDesc(b);
     var body = pHead(id, b, { h: 296, base: '--ground', hold: 62, bw: 250, bh: 224, pad: 4, top: 100, cw: 168, tags: 3 }) +
-      '<div class="pbody hub plbody"><div id="alltags"></div>' + pLead(e, b, d) + firstLine(e, id) + pTiles(id, b, false) + pFactsBlock(id) + pMentions(id, 6) + (b.nameNote ? '<p class="meta" style="margin:0 4px">' + esc(b.nameNote) + '</p>' : '') + '</div>';
+      '<div class="pbody hub plbody"><div id="alltags"></div>' + pVoice(id) + pLead(e, b, d) + firstLine(e, id) + pTiles(id, b, false) + pFactsBlock(id) + pMentions(id, 6) + (b.nameNote ? '<p class="meta" style="margin:0 4px">' + esc(b.nameNote) + '</p>' : '') + '</div>';
     return shell(body);
   }
   /* Портрет из списка переезжает в шапку: копия бюста летит от кружка аватара на своё место (только transform). */

@@ -655,7 +655,7 @@
     }
     if (!still && cim) { sc.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(depth); }, { passive: true }); depth(); }
     var fh0 = sc.querySelector('.fhero'); if (fh0) fh0.style.height = sc.clientHeight + 'px';
-    airStart(cv, n); revealCover(n); finaleWatch(sc); doorPull(sc); wireVoices(sc, n); wireMoment(sc);
+    airStart(cv, n); revealCover(n); finaleWatch(sc); doorPull(sc); wireVoices(sc, n); wireMoment(sc); pWarm(n);
     alignMarks();  // после всех замеров: значки только пишут свои позиции
     // в конце главы идут итог, материал и «дверь»: плашка Путеводителя внизу там лишняя и закрывала бы кнопку следующей главы
     function atEnding() {
