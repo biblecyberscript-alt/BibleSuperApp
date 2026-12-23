@@ -348,7 +348,6 @@
     revealImgs(app);
     app.querySelectorAll('img[data-focus]').forEach(function (im) { if (im.complete) frame(im); else im.onload = function () { frame(im); }; });
     if (!ui.onboarded) showOnboarding();
-    if (coach) coachDraw();
     renderPresenter();
     anc = ancMem[key]; var ae = sc && anc && sc.querySelector('.v[data-vid="' + anc.id + '"]'); if (ae) sc.scrollTop += ae.getBoundingClientRect().top - sc.getBoundingClientRect().top - anc.d;
     navPlace(nav0, tk.kind !== 'none');

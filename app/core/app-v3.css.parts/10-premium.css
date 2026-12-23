@@ -454,8 +454,7 @@ section.flow3{padding-bottom:12px}
 .app{--sate:env(safe-area-inset-top,0px);--sat:max(44px,var(--sate));--satx:calc(var(--sat) - 44px)}
 .sticky{height:calc(96px + var(--satx))}
 .top3{top:calc(48px + var(--satx))}
-.cover .top,.ptop,.onb .skip,.viewer .vshare,.viewer .back{top:calc(52px + var(--satx))}
-.onb .logo{top:calc(58px + var(--satx))}
+.cover .top,.ptop,.viewer .vshare,.viewer .back{top:calc(52px + var(--satx))}
 .viewer .vtitle{top:calc(54px + var(--satx))}
 .search{padding-top:calc(52px + var(--satx))}
 .ptop2,.gtop{padding-top:calc(44px + var(--satx))}
