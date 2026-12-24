@@ -1,8 +1,0 @@
-import {chromium,serve,W,ON} from './lib.mjs';import {mkdirSync} from 'node:fs';
-const U=await serve('/home/user/app5/app');const b=await chromium.launch();
-{const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:4});const p=await c.newPage();await p.goto(U);await p.waitForTimeout(500);await p.evaluate(ON+"BSA_UI.ui.tab='home';BSA_UI.render();");await p.waitForTimeout(1500);
-const r=await p.evaluate(()=>[...document.querySelectorAll('[data-act=fmtlib],[data-act=toast]')].filter(e=>e.getBoundingClientRect().width&&e.getBoundingClientRect().width<100).map(e=>{const k=[...e.querySelectorAll('*')].map(x=>x.getBoundingClientRect()).filter(q=>Math.abs(q.width-q.height)<2&&q.width>36).sort((a,b)=>b.width-a.width)[0];return k&&{x:k.x,y:k.y,width:k.width,height:k.height,t:e.textContent.trim()}}).filter(Boolean));
-console.log(JSON.stringify(r.map(q=>[q.t,q.width])));let i=0;for(const {t,...q} of r)await p.screenshot({clip:q,path:`/tmp/w/scr/ic${String(i++).padStart(2,'0')}.png`});await c.close()}
-const S=await serve('/tmp/w');const c=await b.newContext({viewport:{width:1600,height:3000},deviceScaleFactor:2});const p=await c.newPage();await p.route('**/app/**',async r=>{const u=new URL(r.request().url()).pathname.replace('/app/','');const d=await(await fetch(U+u)).arrayBuffer();r.fulfill({body:Buffer.from(d)})});
-await p.goto(S+'screens.html');await p.waitForTimeout(1500);for(const e of await p.$$('body>[id]')){const id=await e.getAttribute('id');await e.screenshot({path:`/tmp/w/scr/${id}.png`})}
-await p.screenshot({path:'/tmp/w/scr/_all.png',fullPage:false});process.exit()

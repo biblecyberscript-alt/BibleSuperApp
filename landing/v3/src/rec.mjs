@@ -1,12 +1,12 @@
 import {chromium,serve,W,ON,RD,G} from './lib.mjs';import {mkdirSync,writeFileSync,rmSync} from 'node:fs';
-import {CLIPS} from './clips.mjs';
+import {CLIPS} from './clips2.mjs';
 const FPS=30,names=process.argv.slice(2);
 const U=await serve('/home/user/app5/app');const b=await chromium.launch();
 const STEP=`(dt)=>{const S=window.__S||(window.__S=new WeakMap());for(const a of document.getAnimations()){let t=S.get(a);if(t===undefined){t=0;a.pause();}else t+=dt;S.set(a,t);try{const e=a.effect.getComputedTiming().endTime;if(t>=e&&isFinite(e)){a.finish()}else a.currentTime=t}catch(e){}}}`;
 await Promise.all(names.map(async n=>{const C=CLIPS[n];const d=`/tmp/w/rec/${n}`;rmSync(d,{recursive:true,force:true});mkdirSync(d,{recursive:true});
- const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2});const p=await c.newPage();p.on('pageerror',e=>console.log(n,'ERR',e.message.slice(0,200)));
+ const c=await b.newContext({viewport:{width:430,height:932},deviceScaleFactor:1.6745});const p=await c.newPage();p.on('pageerror',e=>console.log(n,'ERR',e.message.slice(0,200)));
  await p.goto(U);await p.waitForTimeout(500);await p.evaluate(`(async()=>{${C.pre}})()`);await p.waitForTimeout(C.wait||2500);
- await p.clock.install();await p.clock.pauseAt(Date.now()+1000);
+ await p.clock.install();await p.clock.pauseAt(Date.now()+9000);
  const step=async dt=>{await p.clock.runFor(dt);for(const f of p.frames())await f.evaluate(`(${STEP})(${dt})`).catch(()=>{})};
  for(let i=0;i<(C.warm||20);i++)await step(33);
  const N=Math.round(C.dur*FPS);const ev=[...C.ev];

@@ -24,4 +24,4 @@ export class Film {
   // экран устройства в пикселях окна: TL TR BR BL
   screen(box) { if (!this.cur) return null; const [bl, br, tr, tl] = this.cur; return [tl, tr, br, bl].map(([x, y]) => [box.x + x * box.w, box.y + (1 - y) * box.h]); }
 }
-export const cover = (W, H, k = 1, ay = .5, ax = .5) => { const s = Math.max(W / 16, H * k / 9), w = s * 16, h = s * 9; return { x: (W - w) * ax, y: (H - h) * ay, w, h }; };
+export const cover = (W, H, k = 1, ay = .5, ax = .5) => { const s = Math.max(W / 16, H * k / 9) * 1.03, w = s * 16, h = s * 9; return { x: (W - w) * ax, y: (H - h) * ay, w, h }; };

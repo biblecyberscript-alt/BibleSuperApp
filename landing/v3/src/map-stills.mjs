@@ -1,0 +1,8 @@
+import {chromium,serve,W,ON} from './lib.mjs';
+const U=await serve('/home/user/app5/app');const b=await chromium.launch();const c=await b.newContext({viewport:{width:1000,height:1000},deviceScaleFactor:1});const p=await c.newPage();p.on('pageerror',e=>console.log('ERR',e.message.slice(0,160)));
+await p.goto(U);await p.waitForTimeout(500);await p.evaluate(`(async()=>{${ON}BSA_UI.ui.tab='bible';BSA_UI.ui.stack=[{id:'map',params:{}}];BSA_UI.render()})()`);await p.waitForTimeout(3000);
+const src=await p.evaluate(()=>document.querySelector('iframe').src);console.log(src.slice(-80));
+await p.evaluate(()=>{const f=document.querySelector('iframe');f.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;z-index:99999;border:0;max-width:none';document.body.appendChild});
+const L=['region:galilee','region:samaria','region:judea','place:capernaum'];
+await p.waitForTimeout(25000);console.log(await p.evaluate(()=>[...document.querySelector('iframe').contentDocument.querySelector('#bsa-map').children].map(e=>e.tagName+'#'+e.id+'.'+e.className+(e.querySelector('canvas')?'*':'')).join(' ')));await p.evaluate(()=>{const d=document.querySelector('iframe').contentDocument;const s=d.createElement('style');s.textContent='#bsa-map>*{visibility:hidden!important}#bsa-map canvas,#bsa-map #bm-labels,#bsa-map>svg{visibility:visible!important}';d.head.append(s)});let i=0;for(const r of L){await p.evaluate(r=>document.querySelector('iframe').contentWindow.postMessage({bsaMapApp:{show:{place:r}}},'*'),r);await p.waitForTimeout(12000);await p.screenshot({path:`/tmp/w/n/hx${i++}.png`})}
+process.exit()
