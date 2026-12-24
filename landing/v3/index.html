@@ -39,23 +39,19 @@
   </div></div>
 </section>
 
-<section class="film" id="problem" data-sky="red" style="--h:640">
+<section class="film" id="problem" data-sky="red" style="--h:960">
+  <span class="anchor" id="solution"></span>
   <div class="pin">
-    <canvas id="filmA" class="fc" role="img" aria-label="Подростки за круглым столом. Один показывает Библию в телефоне, другой отвлёкся на игру в планшете, в центре ноутбук"></canvas>
-    <p class="mark red" id="pmark">Проблема</p>
-    <div class="lap" id="lap"><div class="lapin">
-      <article class="s1"><p class="tag">Проблема</p><h2>Молодёжи сложно самостоятельно читать Библию</h2><p>Современное поколение привыкло исследовать мир через визуальные, интерактивные и игровые форматы. Но при чтении Библии таких инструментов часто нет под рукой.</p></article>
-      <article class="s2"><div class="shards" id="shards" aria-hidden="true"></div><div class="s2t"><h2>Библейские инструменты уже существуют</h2><p>Но они разбросаны по разным сайтам и приложениям, поэтому пользоваться ими вместе неудобно.</p></div></article>
-    </div></div>
-  </div>
-</section>
-
-<section class="film" id="solution" style="--h:520">
-  <div class="pin">
-    <canvas id="filmB" class="fc" role="img" aria-label="Инструменты собираются в телефоне в руках подростка, и друзья с интересом смотрят на него"></canvas>
-    <div class="pscr" id="pscr" aria-hidden="true"><img src="img/s-home.webp" width="780" height="1688" alt="" loading=lazy><div class="portal"><svg viewBox="0 0 100 100"><path pathLength="1" d="M50 18v64M18 50h64"/></svg></div></div>
+    <img class="tbl t1" id="tb1" src="img/ph-table-problem.webp" width="2048" height="1152" alt="Вид сверху: подростки сидят за круглым столом, каждый занят своим экраном">
+    <img class="tbl t2" id="tb2" src="img/ph-table-solution.webp" width="2048" height="1152" loading="lazy" alt="Вид сверху: те же подростки с интересом смотрят на телефон в центре стола">
+    <div class="veil" id="veil"></div>
+    <div class="shards" id="shards" aria-hidden="true"></div>
+    <div class="desk" id="desk" aria-hidden="true"><div class="ph main" ><div class="scr"><img class="v v1" src="img/s-text.webp" width="780" height="1688" alt=""><div class="v portal"><svg viewBox="0 0 100 100"><path pathLength="1" d="M50 18v64M18 50h64"/></svg></div><img class="v v2" src="img/s-home.webp" width="780" height="1688" alt="" loading=lazy></div></div></div>
     <div class="fly" id="fly" aria-hidden="true"></div>
-    <div class="ctext" id="soltext"><p class="tag lime">Решение</p><h2>Объединять Библейские инструменты в одном приложении</h2><p>В Мастерской Bible Super App христианские авторы смогут публиковать инструменты, а читатели — подключать и пользоваться ими во время чтения.</p></div>
+    <p class="mark red" id="pmark">Проблема</p>
+    <div class="ctext" id="tx1"><p class="tag">Проблема</p><h2>Молодёжи сложно самостоятельно читать Библию</h2><p>Современное поколение привыкло исследовать мир через визуальные, интерактивные и игровые форматы. Но при чтении Библии таких инструментов часто нет под рукой.</p></div>
+    <div class="ctext" id="tx2"><h2>Библейские инструменты уже существуют</h2><p>Но они разбросаны по разным сайтам и приложениям, поэтому пользоваться ими вместе неудобно.</p></div>
+    <div class="ctext" id="tx3"><p class="tag lime">Решение</p><h2>Объединять Библейские инструменты в одном приложении</h2><p>В Мастерской Bible Super App христианские авторы смогут публиковать инструменты, а читатели — подключать и пользоваться ими во время чтения.</p></div>
   </div>
 </section>
 
@@ -112,7 +108,7 @@
 
 <section class="mission" id="mission" style="--h:320">
   <div class="pin">
-    <div class="coll"><img class="off" src="img/c-office.webp" width="1600" height="900" loading="lazy" alt="Творческая студия: авторы работают за компьютерами"><img class="sofa" src="img/c-sofa.webp" width="1600" height="900" loading="lazy" alt="Подростки на диване смотрят в один телефон"><svg id="mwires" viewBox="0 0 1600 760" preserveAspectRatio="none" aria-hidden="true"></svg><div id="micons" aria-hidden="true"></div></div>
+    <div class="coll"><img class="off" src="img/ph-office.webp" width="1600" height="900" loading="lazy" alt="Творческая студия: авторы работают за компьютерами"><img class="sofa" src="img/ph-sofa-phone.webp" width="1600" height="900" loading="lazy" alt="Подростки на диване смотрят в один телефон"><svg id="mwires" viewBox="0 0 1600 760" preserveAspectRatio="none" aria-hidden="true"></svg><div id="micons" aria-hidden="true"></div></div>
     <div class="mt"><h2>Наша миссия</h2><p class="big" id="mis">Объединить знания и таланты христианского сообщества, чтобы помочь новым поколениям самостоятельно открывать, понимать и изучать Библию.</p></div>
   </div>
 </section>
@@ -137,7 +133,7 @@
 </section>
 
 <section class="founder" id="founder">
-  <div class="fph"><img src="img/c-founder.webp" width="1600" height="900" loading="lazy" alt="Основатель проекта за рабочим столом с ноутбуком"></div>
+  <div class="fph"><img src="img/ph-founder-desk.webp" width="1600" height="900" loading="lazy" alt="Основатель проекта за рабочим столом с ноутбуком"></div>
   <div class="fin1"><h2>Почему я <span class="thin">занимаюсь этим</span> проектом?</h2>
   <p class="lead">Семь лет я служил подросткам и видел, как многим из них сложно читать Библию самостоятельно. В августе 2024 года я получил призыв от Бога и дал обет создать приложение, которое поможет молодежи изучать Библию. Ради этого я оставил IT-бизнес и посвятил себя проекту.</p><p>Два года я исследовал современные инструменты для изучения Писания. Я пытался собрать лучшие из них вместе, пока не пришёл к главному выводу:</p></div>
   <blockquote>Нужно объединить не только инструменты, но <em>и тех, кто их создаёт.</em></blockquote>
@@ -168,7 +164,7 @@
 </section>
 
 <section class="invite" id="invite">
-  <div class="iph"><img src="img/c-invite.webp" width="1600" height="900" loading="lazy" alt="Основатель проекта"></div>
+  <div class="iph"><img src="img/ph-founder-portrait.webp" width="1600" height="900" loading="lazy" alt="Основатель проекта"></div>
   <div class="itx"><h2>Приглашаю вас <span class="thin">стать партнёром проекта</span></h2><p class="lead">Сегодня я продолжаю разработку своими силами. Благодаря регулярной поддержке партнёров я смогу собрать команду, с которой мы реализуем первую версию Bible Super App.</p></div>
 </section>
 
@@ -221,7 +217,7 @@
 </div></section>
 
 <section class="final" id="final">
-  <img src="img/c-book.webp" width="1600" height="900" loading="lazy" alt="Подростки на диване вместе читают Библию">
+  <img src="img/ph-sofa-bible.webp" width="1600" height="900" loading="lazy" alt="Подростки на диване вместе читают Библию">
   <div class="fint"><h2>Приглашаю вас присоединиться к проекту, <em>который однажды поможет кому-то открыть Библию.</em></h2><div class="row"><a class="btn " href="#levels"><svg class="bo" viewBox="0 0 24 24" aria-hidden="true"><use href="#bo"/></svg><span>Стать партнёром</span></a><a class="btn ghost" href="#other"><span>Предложить помощь</span></a></div></div>
   <footer><span>© 2026 Bible Super App</span><span class="row"><button type="button" class="link" data-soon="Telegram">Telegram</button><button type="button" class="link" data-soon="Discord">Discord</button><button type="button" class="link" data-soon="Электронная почта">Электронная почта</button></span></footer>
 </section>

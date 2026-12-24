@@ -1,9 +1,7 @@
 import { bp, NAMES } from './blueprints.js';
-import { Film, quad, cover } from './film.js';
 const $ = s => document.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), seg = (p, a, b) => clamp((p - a) / (b - a)), ss = x => x * x * (3 - 2 * x), mix = (a, b, t) => a + (b - a) * t;
 const CALM = matchMedia('(prefers-reduced-motion:reduce)').matches, tall = () => innerWidth < 820 || innerWidth / innerHeight < 1.05;
 const ico = i => `<i class="ic" style="background-position:${i % 5 * 25}% ${(i / 5 | 0) * 33.3333}%"></i>`, set = (e, k, v) => { if (e.dataset[k] !== v) e.dataset[k] = v; };
-const DPR = Math.min(devicePixelRatio || 1, 2);
 
 /* ---------- содержимое, которое собирает скрипт ---------- */
 const TOOLS = ['Карта', 'Персонажи', 'Путеводитель', 'Иллюстрации', 'Игры'];
@@ -15,10 +13,9 @@ $('#brk').innerHTML = [[0, 'left:0;top:6%;rotate:-5deg'], [2, 'right:0;top:2%;ro
 $('#board').innerHTML = [['Предложения', [[3], [0, 'Ваше предложение']]], ['В работе', [[1], [4]]], ['Готово к проверке', [[5, 'Ваш тест'], [2]]]].map(([h, c]) => `<div><h4>${h}</h4>${c.map(([k, q]) => bp(k).replace('</div>', (q ? `<q>${q}</q>` : '') + '</div>')).join('')}</div>`).join('');
 $('#rep').innerHTML = `<div class="sheet" style="left:0;top:7%;width:60%;rotate:-3deg"><h4>Финансовый отчёт</h4><p>Каждый месяц</p><svg viewBox="0 0 300 150" style="margin-top:18px"><path d="M0 149h300" stroke="#b9c6cb" stroke-width="2"/>${[46, 70, 58, 92, 84, 124].map((h, i) => `<rect x="${8 + i * 50}" y="${148 - h}" width="34" height="${h}" rx="7" fill="${i === 5 ? '#8fb514' : '#2d7f83'}"/>`).join('')}</svg></div><div class="sheet" style="right:0;bottom:5%;width:58%;rotate:3deg;background:#1f3036;color:#f2f6f8;border:1.5px solid rgba(180,206,216,.35)"><h4>Новости разработки</h4><div style="display:flex;gap:12px;margin-top:18px"><img src="img/s-home.webp" alt="" loading="lazy" style="width:31%;border-radius:12px"><img src="img/s-reader.webp" alt="" loading="lazy" style="width:31%;border-radius:12px"><img src="img/s-shop.webp" alt="" loading="lazy" style="width:31%;border-radius:12px"></div></div>`;
 $('#gauges').innerHTML = [['Пилат', [54, 70]], ['Казна', [62, 44]], ['Порядок', [48, 71]], ['Община', [80, 58]]].map(([n, v]) => `<div>${n}<span><i style="width:${v[0]}%" data-v="${v}"></i></span></div>`).join('');
-// расколотый экран: окна вокруг текста
-const SHW = [[0, 0, 24, 30, 0], [25, 0, 24, 21, 5], [50, 0, 24, 21, 8], [75, 0, 25, 30, 1], [0, 31, 15, 37, 9], [85, 31, 15, 37, 13], [0, 69, 24, 31, 11], [25, 79, 24, 21, 14], [50, 79, 24, 21, 15], [75, 69, 25, 31, 4]], SHT = [[2, 8, 47, 12, 0], [51, 8, 47, 12, 1], [2, 21, 31, 11, 5], [34.5, 21, 31, 11, 8], [67, 21, 31, 11, 9], [2, 68, 31, 11, 13], [34.5, 68, 31, 11, 11], [67, 68, 31, 11, 14], [2, 80, 47, 12, 15], [51, 80, 47, 12, 4]];
-let shards = SHW; const cut = () => { shards = tall() ? SHT : SHW; $('#shards').innerHTML = shards.map(([x, y, w, h, k]) => `<div style="left:${x}%;top:${y}%;width:${w}%;height:${h}%">${ico(k)}</div>`).join(''); sh = $$('#shards>div'); };
-let sh; cut(); let wasT = tall(); addEventListener('resize', () => { if (tall() !== wasT) { wasT = tall(); cut(); } });
+// отдельные сайты и приложения, разбросанные по столу вокруг текста: x, y, поворот, значок
+const SHW = [[13, 20, -9, 0], [31, 11, 5, 5], [50, 8, -3, 8], [69, 11, 6, 9], [87, 20, 9, 1], [8, 50, 6, 13], [92, 50, -7, 11], [14, 80, 7, 14], [33, 90, -6, 15], [67, 90, 5, 17], [86, 80, -8, 4]], SHT = [[18, 13, -8, 0], [50, 10, 4, 5], [82, 13, 7, 1], [20, 24, 5, 8], [80, 24, -6, 9], [20, 77, -5, 13], [80, 77, 6, 11], [18, 88, 7, 14], [50, 91, -3, 15], [82, 88, -7, 4]];
+let shards, sh, wasT; const cut = () => { wasT = tall(); shards = wasT ? SHT : SHW; $('#shards').innerHTML = shards.map(([, , , k]) => `<div>${ico(k)}</div>`).join(''); sh = $$('#shards>div'); }; cut(); addEventListener('resize', () => { if (tall() !== wasT) cut(); });
 // иконки, которые летят в телефон
 const FL = [0, 5, 8, 11, 13, 9, 17, 1, 6, 4, 14, 19, 15, 2]; $('#fly').innerHTML = FL.map(ico).join(''); const fly = $$('#fly .ic');
 // сетка сообщества: лучи не пересекаются
@@ -32,12 +29,11 @@ const sky = $('#sky'), grid = $('.grid'), nat = $('.nat'), nats = $$('.nat img')
   const draw = t => { const dt = Math.min(.05, (t - t0) / 1000); t0 = t; x.clearRect(0, 0, W, H); const red = sky.dataset.t === 'red'; for (let i = 0; i < P.length; i++) { const p = P[i]; p.y -= p.v * dt; const X = p.x + Math.sin(t / 2600 + p.s) * 14, R = p.r * 6.5; if (p.y < -20) P[i] = mk(0); x.globalAlpha = .55 + .35 * Math.sin(t / 1400 + p.s); x.drawImage(p.w ? dot.white : red ? dot.red : dot.lime, X - R, p.y - R, R * 2, R * 2); } if (!CALM && !document.hidden) requestAnimationFrame(draw); }; requestAnimationFrame(draw); document.addEventListener('visibilitychange', () => { if (!document.hidden && !CALM) { t0 = performance.now(); requestAnimationFrame(draw); } }); }
 
 /* ---------- сцены по прокрутке ---------- */
-const A = new Film($('#filmA'), 'a', 15), B = new Film($('#filmB'), 'b', 11), lap = $('#lap'), s1 = $('.lap .s1'), s2 = $('.lap .s2'), pmark = $('#pmark'), pscr = $('#pscr'), portal = $('.portal'), plus = $('.portal path'), sol = $('#soltext');
+const pmark = $('#pmark'), tx = [1, 2, 3].map(i => $('#tx' + i)), tb2 = $('#tb2'), veil = $('#veil'), desk = $('#desk .ph'), dv = $$('#desk .v'), plus = $('.portal path');
 const css = (e, o) => { for (const k in o) if (e.style[k] !== o[k]) e.style[k] = o[k]; };
 const slides = (list, p, n = list.length, last = true) => { const i = Math.min(n - 1, Math.max(0, Math.floor(p * n))); list.forEach((e, j) => { set(e, 's', j === i ? 'on' : j < i ? 'post' : 'pre'); e.inert = j !== i; }); return i; };
-let shotQ = null;
 const WIN = [{ e: '.w0', a: [.135, .70, .25, .40], h: [.145, .46] }, { e: '.w1', a: [.15, .21, .29, .30], h: [.32, .46] }, { e: '.w2', a: [.86, .52, .28, .27], h: [.5, .46] }, { e: '.w3', a: [.85, .19, .22, .33], h: [.68, .46] }, { e: '.w4', a: [.87, .845, .21, .29], h: [.86, .46] }].map(o => ({ ...o, e: $('.sstage ' + o.e) })), ANCH = [[.93, .335], [.30, .285], [.93, .755], [.90, .115], [.62, .935]], ANL = [[.10, .47], [.47, .285], [.935, .705], [.90, .10], [.63, .935]];
-const stage = $('#sstage'), sph = stage.querySelector('.ph'), wires = $('#wires'), shopLi = $$('#shop li'), v1 = $('.v1'), v2 = $('.v2'), v3 = $('.v3'), stx = $$('#stxt li');
+const stage = $('#sstage'), sph = stage.querySelector('.ph'), wires = $('#wires'), shopLi = $$('#shop li'), v1 = stage.querySelector('.v1'), v2 = stage.querySelector('.v2'), v3 = stage.querySelector('.v3'), stx = $$('#stxt li');
 wires.innerHTML = '<g></g>'.repeat(5); const wg = [...wires.children]; wg.forEach(g => g.innerHTML = '<path pathLength="1" stroke-dasharray="1"/><circle r="5"/><circle r="4"/>');
 const lys = $$('.ly'), rt = $$('#rtx article'), LY = [2, 3, 1, 4];
 const stops = $$('#stops li'), lane = $('#lane'), ticks = $$('#ticks li'); lane.innerHTML = '<defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8e026" stop-opacity="0"/><stop offset="1" stop-color="#b8e026" stop-opacity=".62"/></linearGradient></defs><path d="M770 330 -300 900M830 330 1900 900" fill="none" stroke="url(#lg)" stroke-width="3" vector-effect="non-scaling-stroke"/>' + '<path fill="none" stroke="#b8e026" vector-effect="non-scaling-stroke"/>'.repeat(12); const ties = $$('path', lane).slice(1);
@@ -45,19 +41,18 @@ const mis = $('#mis'); mis.innerHTML = mis.textContent.split(' ').map(w => `<spa
 const ring = $('#ring3'), rc = [...ring.children], fs = $$('#slides>article'), gs = $$('#gslides>article'), dots = $$('#dots button'), t3 = $('#t3');
 
 const ACT = {
-  problem(p, H) { const W = innerWidth, T = tall(), box = T ? cover(W, H, .45, 0) : cover(W, H); if (T) box.y = H * .15; else { const z = 1 + ss(seg(p, .30, .4)) * .15; box.x -= box.w * (z - 1) * .5; box.y -= box.h * (z - 1) * .495; box.w *= z; box.h *= z; }
-    const f = p < .06 ? 0 : p < .30 ? ss(seg(p, .06, .30)) * (A.n - 1) : A.n - 1, u = T ? seg(p, .04, .26) : 0;
-    A.draw(T ? Math.min(f, A.n * .3) : f, box, DPR); const k = 1 - seg(p, .03, T ? .12 : .11); css(pmark, { opacity: k.toFixed(2), transform: `translateY(${((1 - k) * -40).toFixed(0)}px)` });
-    if (T) css(lap, { transform: '', opacity: ss(seg(p, .08, .16)).toFixed(2) }); else { const q = A.screen(box); css(lap, { opacity: q ? '1' : '0' }); if (q) css(lap, { transform: quad(1280, 820, q) }); }
-    const b = seg(p, .56, .72); css(s1, { opacity: (1 - seg(p, .54, .59)).toFixed(2) }); css(s2, { opacity: seg(p, .57, .62).toFixed(2) });
-    const o = ss(b), W2 = seg(p, .72, 1); sh.forEach((e, i) => { const [x, y, w, h] = shards[i], dx = x + w / 2 - 50, dy = y + h / 2 - 50; css(e, { transform: `translate(${(dx * (1 - o) * -5 + dx * W2 * .9).toFixed(1)}px,${(dy * (1 - o) * -3.4 + dy * W2 * .7).toFixed(1)}px) scale(${(.72 + .27 * o).toFixed(3)}) rotate(${(W2 * (i % 2 ? 1.6 : -1.6)).toFixed(2)}deg)`, opacity: ss(seg(b, i * .04, .45 + i * .05)).toFixed(2) }); }); css(A.cv, { opacity: '1' }); },
-  solution(p, H) { const W = innerWidth, T = tall(), z = ss(seg(p, .66, .97)), f = z * (B.n - 1), box = T ? cover(W, H, mix(1, .66, z), mix(.5, .4, z), mix(.5, .43, z)) : cover(W, H); B.draw(f, box, DPR);
-    const lit = ss(seg(p, .2, .34)); css(B.cv, { opacity: mix(.16, 1, lit).toFixed(2) }); css(sol, { opacity: (1 - seg(p, .2, .29)).toFixed(2), transform: `translateY(${(-seg(p, .18, .3) * 90).toFixed(0)}px)` }); sol.inert = p > .28;
-    const q = B.screen(box); css(pscr, { opacity: q ? mix(.0, 1, lit).toFixed(2) : '0' }); if (!q) return; css(pscr, { transform: quad(360, 780, q) }); shotQ = q;
-    css(portal, { opacity: (1 - seg(p, .6, .66)).toFixed(2) }); const d = seg(p, .27, .34); plus.style.strokeDasharray = `${d} 1`; const cx = (q[0][0] + q[2][0]) / 2, cy = (q[0][1] + q[2][1]) / 2, S = fly[0].offsetWidth, now = CALM ? 0 : performance.now() / 1000;
-    fly.forEach((e, i) => { const n = fly.length / 2, L = i < n, j = i % n; let x, y; if (T) { x = W * (.12 + .76 * (j % 4) / 3) + (j > 3 ? W * .12 : 0); y = L ? H * (j > 3 ? .2 : .12) : H * (j > 3 ? .84 : .92); } else { const col = j % 2; x = L ? W * (col ? .135 : .05) : W * (col ? .865 : .95); y = H * (.16 + j * .118); } y += Math.sin(now * .7 + i * 1.7) * 7;
-      const order = (i * 5) % fly.length, t = seg(p, .31 + order * .0175, .39 + order * .0175), e2 = t * t * (3 - 2 * t), mx = (x + cx) / 2, my = Math.min(y, cy) - H * .12, X = (1 - e2) ** 2 * x + 2 * e2 * (1 - e2) * mx + e2 * e2 * cx, Y = (1 - e2) ** 2 * y + 2 * e2 * (1 - e2) * my + e2 * e2 * cy, s = mix(1, .3, e2);
-      css(e, { transform: `translate(${(X - S / 2).toFixed(1)}px,${(Y - S / 2).toFixed(1)}px) scale(${s.toFixed(3)})`, opacity: (Math.min(seg(p, .0, .05), 1 - seg(t, .88, 1))).toFixed(2) }); }); },
+  problem(p, H) { const W = innerWidth, T = tall(), now = CALM ? 0 : performance.now() / 1000;
+    css(pmark, { opacity: (1 - seg(p, .075, .105)).toFixed(2), transform: `translateY(${(-seg(p, .07, .11) * 60).toFixed(0)}px)` });
+    [[.125, .16, .315, .34], [.355, .385, .55, .575], [.635, .665, .785, .81]].forEach(([a, b, c, d], i) => { const u = ss(seg(p, a, b)), o = seg(p, c, d); css(tx[i], { opacity: (u * (1 - o)).toFixed(2), transform: `translateY(${((1 - u) * 46 - o * 60).toFixed(1)}px)` }); tx[i].inert = u * (1 - o) < .5; });
+    const sol = ss(seg(p, .575, .65)); css(tb2, { opacity: sol.toFixed(3) }); const read = Math.max(ss(seg(p, .1, .15)) * (1 - seg(p, .56, .6)), ss(seg(p, .62, .66)) * (1 - seg(p, .785, .83))); css(veil, { opacity: read.toFixed(2) });
+    // телефон лежит на столе: в центре, потом уступает место тексту, потом возвращается
+    const away = ss(seg(p, .1, .16)), home = ss(seg(p, .8, .86)), k = away * (1 - home), rot = mix(mix(13, -7, away), 0, home); css(desk, { transform: `translate(-50%,-50%) translateY(${(k * H * .62 + (1 - away) * H * .085).toFixed(1)}px) rotate(${rot.toFixed(2)}deg)` });
+    css(dv[0], { opacity: p < .7 ? '1' : '0' }); css(dv[1], { opacity: p >= .7 ? '1' : '0' }); css(dv[2], { opacity: ss(seg(p, .955, .98)).toFixed(2) }); plus.style.strokeDasharray = `${seg(p, .835, .87)} 1`;
+    const o = ss(seg(p, .345, .43)), gone = seg(p, .59, .64), aw = seg(p, .43, .57); sh.forEach((e, i) => { const [x, y, r] = shards[i], q = ss(seg(p, .345 + i * .004, .4 + i * .005)), dx = x - 50, dy = y - 50; css(e, { transform: `translate(-50%,-50%) translate(${(W * (50 + dx * mix(.25, 1 + aw * .035, q)) / 100).toFixed(1)}px,${(H * (50 + dy * mix(.25, 1 + aw * .03, q)) / 100 + Math.sin(now * .8 + i * 1.9) * 4).toFixed(1)}px) rotate(${(r * q).toFixed(2)}deg) scale(${mix(.5, 1, q).toFixed(3)})`, opacity: (q * (1 - gone)).toFixed(2) }); });
+    // инструменты слетаются в телефон
+    const cx = W / 2, cy = H / 2, S = fly[0].offsetWidth; fly.forEach((e, i) => { const n = fly.length / 2, L = i < n, j = i % n; let x, y; if (T) { x = W * (.12 + .76 * (j % 4) / 3) + (j > 3 ? W * .12 : 0); y = L ? H * (j > 3 ? .2 : .12) : H * (j > 3 ? .84 : .92); } else { const c = j % 2; x = L ? W * (c ? .135 : .05) : W * (c ? .865 : .95); y = H * (.16 + j * .118); } y += Math.sin(now * .7 + i * 1.7) * 6;
+      const order = (i * 5) % fly.length, t = seg(p, .862 + order * .0045, .888 + order * .0045), e2 = ss(t), mx = (x + cx) / 2, my = Math.min(y, cy) - H * .1, X = (1 - e2) ** 2 * x + 2 * e2 * (1 - e2) * mx + e2 * e2 * cx, Y = (1 - e2) ** 2 * y + 2 * e2 * (1 - e2) * my + e2 * e2 * cy;
+      css(e, { transform: `translate(${(X - S / 2).toFixed(1)}px,${(Y - S / 2).toFixed(1)}px) scale(${mix(1, .3, e2).toFixed(3)})`, opacity: Math.min(seg(p, .62, .66), 1 - seg(t, .88, 1)).toFixed(2) }); }); },
   workshop(p) { const W = stage.clientWidth, H = stage.clientHeight, T = tall(), i = p < .22 ? 0 : p < .45 ? 1 : p < .66 ? 2 : 3; stx.forEach((e, j) => { set(e, 's', j === i ? 'on' : j < i ? 'post' : 'pre'); });
     const pw = sph.offsetWidth, phh = sph.offsetHeight, x0 = W / 2 - pw / 2, y0 = H / 2 - phh / 2;
     css(v1, { opacity: p < .235 || p > .955 ? '1' : '0' }); css(v2, { opacity: p >= .235 && p < .665 ? '1' : '0' }); css(v3, { opacity: p >= .665 && p <= .955 ? '1' : '0' });
@@ -74,11 +69,10 @@ const ACT = {
     ties.forEach((e, i) => { let z = (i / 12 - p * 2.4) % 1; if (z < 0) z += 1; const k = 1 / (1 + z * 11), y = 330 + 570 * k, x = 30 + 1070 * k; e.setAttribute('d', `M${(800 - x).toFixed(1)} ${y.toFixed(1)}H${(800 + x).toFixed(1)}`); e.setAttribute('stroke-opacity', (k * .42).toFixed(3)); e.setAttribute('stroke-width', (1 + k * 2).toFixed(2)); }); },
   means(p) { slides($$('#mslides article'), p); } };
 const ALL = Object.keys(ACT).map(id => ({ el: $('#' + id), f: ACT[id], p: -1, id }));
-A.redraw = B.redraw = () => kick();
 let raf = 0; function kick() { raf ||= requestAnimationFrame(frame); }
 const TONE = $$('[data-sky]'), nav = $('#nav'); let ly = scrollY;
 function frame() { raf = 0; const H = innerHeight; let more = false;
-  for (const q of ALL) { const r = q.el.getBoundingClientRect(); if (r.top < H * 2.5 && r.bottom > -H) { if (q.id === 'problem') A.load(); if (q.id === 'solution') B.load(); } if (r.bottom < -40 || r.top > H + 40) { if (q.id === 'formats' && q.live) { q.live = 0; $$('video', q.el).forEach(v => v.pause()); } continue; } q.live = 1; const t = clamp(-r.top / Math.max(1, r.height - H)); q.p = q.p < 0 || CALM || Math.abs(t - q.p) > .25 ? t : q.p + (t - q.p) * .24; if (Math.abs(t - q.p) > .0004) more = true; else q.p = t; q.f(q.p, H); if (q.id === 'solution' && q.p < .6 && !CALM) more = true; }
+  for (const q of ALL) { const r = q.el.getBoundingClientRect(); if (r.bottom < -40 || r.top > H + 40) { if (q.id === 'formats' && q.live) { q.live = 0; $$('video', q.el).forEach(v => v.pause()); } continue; } q.live = 1; const t = clamp(-r.top / Math.max(1, r.height - H)); q.p = q.p < 0 || CALM || Math.abs(t - q.p) > .25 ? t : q.p + (t - q.p) * .24; if (Math.abs(t - q.p) > .0004) more = true; else q.p = t; q.f(q.p, H); if (q.id === 'problem' && q.p > .34 && q.p < .95 && !CALM) more = true; if (q.id === 'problem') set(q.el, 'sky', q.p > .6 ? 'teal' : 'red'); }
   let tone = ''; for (const s of TONE) { const r = s.getBoundingClientRect(); if (r.top < H * .5 && r.bottom > H * .5) tone = s.dataset.sky; } set(sky, 't', tone); { const r = $('#formats').getBoundingClientRect(); nat.classList.toggle('on', r.top < H * .25 && r.bottom > H * .75); }
   if (!CALM) grid.style.transform = `translate3d(0,${(-(scrollY * .05) % 88).toFixed(1)}px,0)`;
   { const r = t3.getBoundingClientRect(); if (r.top < H && r.bottom > 0) t3.style.setProperty('--k', ss(clamp((H - r.top) / (H * .9))).toFixed(3)); }
