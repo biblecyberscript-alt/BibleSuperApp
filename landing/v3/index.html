@@ -14,7 +14,8 @@
 <svg width="0" height="0" class="defs" aria-hidden="true"><symbol id="bo" viewBox="0 0 24 24"><path d="M2.661 14.337 6.801 0h6.362L11.88 4.444l-.038.077-3.378 11.733h3.15c-1.321 3.289-2.35 5.867-3.086 7.733-5.816-.063-7.442-4.228-6.02-9.155M8.554 24l7.67-11.035h-3.25l2.83-7.073c4.852.508 7.137 4.33 5.791 8.952C20.16 19.81 14.344 24 8.68 24h-.127z"/></symbol></svg>
 <div id="sky" aria-hidden="true"><div class="t base"></div><div class="t red"></div><div class="t blue"></div><div class="t teal"></div>
 <div class="nat"><img data-n="0" src="img/n-canyon.webp" alt="" loading="lazy"><img data-n="1" src="img/n-olive.webp" alt="" loading="lazy"><img data-n="2" src="img/n-sea.webp" alt="" loading="lazy"><img data-n="3" src="img/n-peak.webp" alt="" loading="lazy"><img data-n="4" src="img/n-storm.webp" alt="" loading="lazy"></div>
-<div class="grid"></div><canvas id="sparks"></canvas></div>
+<div class="grid"></div></div>
+<canvas id="sparks" aria-hidden="true"></canvas>
 <a class="skip" href="#problem">К содержанию</a>
 <header class="nav" id="nav">
   <a href="#top" class="logo" aria-label="Bible Super App, в начало"><img src="img/logo.webp" width="800" height="212" alt=""></a>
@@ -24,6 +25,7 @@
 <main>
 
 <section class="hero" id="top">
+  <picture class="hbg"><source media="(max-aspect-ratio:21/20)" srcset="img/bg-mountains-tall.webp"><img src="img/bg-mountains.webp" width="1672" height="941" alt="" fetchpriority="high"></picture>
   <div class="htext">
     <p class="stat"><i></i>Прототип готов · Собираем средства на первую версию</p>
     <h1><span class="thin">Платформа</span> <span>Библейских инструментов</span></h1>
@@ -39,126 +41,112 @@
   </div></div>
 </section>
 
-<section class="film" id="problem" data-sky="red" style="--h:960">
+<section class="film" id="problem" style="--h:900">
   <span class="anchor" id="solution"></span>
   <div class="pin">
-    <img class="tbl t1" id="tb1" src="img/ph-table-problem.webp" width="1672" height="941" alt="Вид сверху: подростки сидят за круглым столом, каждый занят своим экраном">
-    <img class="tbl t2" id="tb2" src="img/ph-table-solution.webp" width="1672" height="941" loading="lazy" alt="Вид сверху: те же подростки с интересом смотрят на телефон в центре стола">
-    <div class="veil" id="veil"></div>
+    <div class="world" id="world"><img id="tb1" src="img/ph-table-problem.webp" width="1672" height="941" alt="Вид сверху: подростки сидят за круглым столом, каждый занят своим экраном"><div class="hands" id="hands"></div><img id="tb2" src="img/ph-table-solution.webp" width="1672" height="941" loading="lazy" alt="Вид сверху: те же подростки с интересом смотрят на телефон в центре стола"></div>
     <div class="shards" id="shards" aria-hidden="true"></div>
-    <div class="desk" id="desk" aria-hidden="true"><div class="ph main" ><div class="scr"><img class="v v1" src="img/s-text.webp" width="780" height="1688" alt=""><div class="v portal"><svg viewBox="0 0 100 100"><path pathLength="1" d="M50 18v64M18 50h64"/></svg></div><img class="v v2" src="img/s-home.webp" width="780" height="1688" alt="" loading=lazy></div></div></div>
-    <div class="fly" id="fly" aria-hidden="true"></div>
+    <div class="ph main" id="tph" aria-hidden="true"><div class="scr"><img class="v v1" src="img/s-text.webp" width="780" height="1688" alt=""><div class="v portal"><svg viewBox="0 0 100 100"><path pathLength="1" d="M50 18v64M18 50h64"/></svg></div><img class="v v2" src="img/s-homeon.webp" width="780" height="1691" alt="" loading=lazy></div></div>
     <p class="mark red" id="pmark">Проблема</p>
-    <div class="ctext" id="tx1"><p class="tag">Проблема</p><h2>Молодёжи сложно самостоятельно читать Библию</h2><p>Современное поколение привыкло исследовать мир через визуальные, интерактивные и игровые форматы. Но при чтении Библии таких инструментов часто нет под рукой.</p></div>
+    <div class="ctext" id="tx1"><p class="tag" id="ptag" aria-hidden="true">Проблема</p><h2>Молодёжи сложно самостоятельно читать Библию</h2><p>Современное поколение привыкло исследовать мир через визуальные, интерактивные и игровые форматы. Но при чтении Библии таких инструментов часто нет под рукой.</p></div>
     <div class="ctext" id="tx2"><h2>Библейские инструменты уже существуют</h2><p>Но они разбросаны по разным сайтам и приложениям, поэтому пользоваться ими вместе неудобно.</p></div>
-    <div class="ctext" id="tx3"><p class="tag lime">Решение</p><h2>Объединять Библейские инструменты в одном приложении</h2><p>В Мастерской Bible Super App христианские авторы смогут публиковать инструменты, а читатели — подключать и пользоваться ими во время чтения.</p></div>
+    <div class="ctext side" id="tx3"><p class="tag lime">Решение</p><h2>Объединять Библейские инструменты в одном приложении</h2><p>В Мастерской Bible Super App христианские авторы смогут публиковать инструменты, а читатели — подключать и пользоваться ими во время чтения.</p></div>
   </div>
 </section>
 
-<section class="steps" id="workshop" style="--h:700">
-  <div class="pin">
-    <h2 class="top2"><span class="on">Как это будет работать?</span></h2>
-    <ol class="stxt" id="stxt">
-      <li><b>1</b><h3>Создание</h3><p>Авторы создают инструменты для изучения Библии: иллюстрации, карты, справки, планы, игры и другие мини-приложения.</p></li>
-      <li><b>2</b><h3>Публикация</h3><p>Размещают их в Мастерской сообщества.</p></li>
-      <li><b>3</b><h3>Установка</h3><p>Читатель выбирает и устанавливает нужные инструменты.</p></li>
-      <li><b>4</b><h3>Использование</h3><p>Открывает их прямо во время чтения Библии.</p></li>
-    </ol>
+<section class="steps" id="workshop">
+  <div class="covers" id="covers">
+    <article class="cv k-lime" style="--n:2.7"><div class="ct"><b>1</b><h3>Создание</h3><p>Авторы создают инструменты для изучения Библии: иллюстрации, карты, справки, планы, игры и другие мини-приложения.</p></div></article>
+    <article class="cv k-sand" style="--n:1.7"><div class="ct"><b>2</b><h3>Публикация</h3><p>Размещают их в Мастерской сообщества.</p></div></article>
+    <article class="cv k-teal" style="--n:1.7"><div class="ct"><b>3</b><h3>Установка</h3><p>Читатель выбирает и устанавливает нужные инструменты.</p></div></article>
+    <article class="cv k-blue" style="--n:2.5"><div class="ct"><b>4</b><h3>Использование</h3><p>Открывает их прямо во время чтения Библии.</p></div></article>
+  </div>
+  <div class="stick">
+    <h2 class="top2 ink">Как это будет работать?</h2><p class="top2 lite" id="lite" aria-hidden="true">Как это будет работать?</p>
     <div class="sstage" id="sstage" aria-hidden="true">
       <svg class="wires" id="wires"></svg>
-      <div class="ph main" ><div class="scr"><img class="v v1" src="img/s-home.webp" width="780" height="1688" alt="" loading=lazy><div class="v v2 shop"><p class="sh">Мастерская</p><p class="ss">Форматы, авторы, сборки</p><ul id="shop"></ul></div><img class="v v3" src="img/s-text.webp" width="780" height="1688" alt="" loading=lazy></div></div>
-      <figure class="win w0"><img src="img/w-map.webp" width="720" height="1091" alt="" loading=lazy></figure><figure class="win w1"><img src="img/w-jesus.webp" width="720" height="626" alt="" loading=lazy></figure><figure class="win w2"><img src="img/w-guide.webp" width="720" height="528" alt="" loading=lazy></figure><figure class="win w3"><img src="img/ill-anime.webp" width="620" height="1378" alt="" loading=lazy></figure><figure class="win w4"><img src="img/w-game.webp" width="720" height="997" alt="" loading=lazy></figure>
+      <div class="ph main"><div class="scr"><div class="v v0"><img src="img/s-slots.webp" width="780" height="1691" alt="" loading=lazy><div class="slots" id="slots"></div><img class="full" src="img/s-homeon.webp" width="780" height="1691" alt="" loading=lazy></div><div class="v v1"><video muted loop playsinline preload="none" poster="img/v-shop.webp" aria-label="" data-v="shop"></video></div><div class="v v2"><video muted loop playsinline preload="none" poster="img/v-install.webp" aria-label="" data-v="install"></video></div><img class="v v3" src="img/s-text.webp" width="780" height="1688" alt="" loading=lazy></div></div>
+      <figure class="win w0" style="--r:0.9730"><img src="img/w-map.webp" width="720" height="740" alt="" loading=lazy><i></i></figure><figure class="win w1" style="--r:1.0390"><img src="img/w-jesus.webp" width="720" height="693" alt="" loading=lazy><i></i></figure><figure class="win w2" style="--r:1.9407"><img src="img/w-guide.webp" width="720" height="371" alt="" loading=lazy><i></i></figure><figure class="win w3" style="--r:0.4499"><img src="img/ill-anime.webp" width="620" height="1378" alt="" loading=lazy><i></i></figure><figure class="win w4" style="--r:0.6545"><img src="img/w-game.webp" width="720" height="1100" alt="" loading=lazy><i></i></figure>
     </div>
   </div>
 </section>
 
 <section class="fmt" id="formats" style="--h:800">
   <div class="pin">
-    <h2 class="top2">Уже в прототипе</h2>
+    <h2 class="fh">Уже в прототипе</h2>
     <div class="slides" id="slides">
-      <article class="f0"><div class="ft"><h3><b>Иллюстрации</b> помогают представить события визуально</h3><p>Визуальное вовлечение: иллюстрации, комиксы, анимации и др.</p></div>
-        <div class="fv" aria-hidden="true"><div class="reel" id="reel"><div class=cell><img src="img/y3.webp" width="480" height="1041" alt="" loading=lazy></div><div class=cell><img src="img/y4.webp" width="480" height="1041" alt="" loading=lazy></div><div class=cell><img src="img/y0.webp" width="480" height="1041" alt="" loading=lazy></div><div class=cell><img src="img/y1.webp" width="480" height="1041" alt="" loading=lazy></div><div class=cell><img src="img/y2.webp" width="480" height="1041" alt="" loading=lazy></div><div class=cell><img src="img/y3.webp" width="480" height="1041" alt="" loading=lazy></div><div class=cell><img src="img/y4.webp" width="480" height="1041" alt="" loading=lazy></div><div class=cell><img src="img/y0.webp" width="480" height="1041" alt="" loading=lazy></div><div class=cell><img src="img/y1.webp" width="480" height="1041" alt="" loading=lazy></div><div class=cell><img src="img/y2.webp" width="480" height="1041" alt="" loading=lazy></div></div><div class="ph frame"></div></div></article>
-      <article class="f1"><div class="ft"><h3><b>Досье</b> помогает быстрее узнать персонажей и локации</h3><p>Раскрывающаяся информация: персонажи, события, факты и др.</p></div>
-        <div class="fv" aria-hidden="true"><figure class="win d1"><img src="img/w-john.webp" width="720" height="424" alt="" loading=lazy></figure><figure class="win d2"><img src="img/w-moses.webp" width="720" height="960" alt="" loading=lazy></figure><figure class="win d3"><img src="img/w-chron.webp" width="720" height="720" alt="" loading=lazy></figure><figure class="win d4"><img src="img/w-links.webp" width="720" height="803" alt="" loading=lazy></figure><div class="ph main" ><div class="scr"><img src="img/s-jesus.webp" width="780" height="1690" alt="" loading=lazy></div></div></div></article>
-      <article class="f2"><div class="ft"><h3><b>Карта</b> показывает информацию в пространстве</h3><p>Карты: библейские, исторические, интерактивные и др.</p></div>
-        <div class="fv" aria-hidden="true"><div class="hexmap" id="hexmap"></div><div class="ph main" ><div class="scr"><video muted loop playsinline preload="none" poster="img/v-map.webp" aria-label="Карта: выбираются Галилея, Самария, Иудея, затем камера приближается к Капернауму" data-v="map"></video></div></div></div></article>
-      <article class="f3"><div class="ft"><h3><b>Путеводитель</b> раскрывает контекст и задаёт наводящие на размышление вопросы</h3><p>Взаимодействие: вопросы, справки, комментарии, планы и др.</p></div>
-        <div class="fv"><img class="masc" src="img/m-w1.webp" width="480" height="529" loading="lazy" alt=""><div class="ph main" ><div class="scr"><video muted loop playsinline preload="none" poster="img/v-guide.webp" aria-label="Путеводитель: карточка о горе Гаризим и открытый факт" data-v="guide"></video></div></div>
-        <div class="quiz" id="quiz"><small>Ин 13:34</small><b>Кого любить труднее?</b><button type="button">Тех, кто далеко</button><button type="button">Тех, кто рядом каждый день</button><p hidden>Любить ближнего велел уже Закон (Лев 19:18). Здесь названа мера: «как Я возлюбил вас» — сразу после омовения ног.</p></div></div></article>
-      <article class="f4"><div class="ft"><h3><b>Игры</b> помогают войти в контекст Библейских историй через игровое взаимодействие</h3><p>Игровые механики: одиночные игры, игры для компании, квесты, разные игровые жанры.</p></div>
-        <div class="fv" aria-hidden="true"><img class="gc g0" src="img/p0.webp" width="480" height="576" alt="" loading=lazy><img class="gc g1" src="img/p1.webp" width="480" height="576" alt="" loading=lazy><img class="gc g2" src="img/p2.webp" width="480" height="576" alt="" loading=lazy><img class="gc g3" src="img/p3.webp" width="480" height="576" alt="" loading=lazy><img class="gc g4" src="img/p4.webp" width="480" height="576" alt="" loading=lazy><div class="gauges" id="gauges"></div><div class="ph main" ><div class="scr"><video muted loop playsinline preload="none" poster="img/v-game.webp" aria-label="Игра «Заместитель префекта»: просители приходят с просьбами" data-v="game"></video></div></div></div></article>
+      <article class="ft"><h3><b>Иллюстрации</b> помогают представить события визуально</h3><p>Визуальное вовлечение: иллюстрации, комиксы, анимации и др.</p></article>
+      <article class="ft"><h3><b>Досье</b> помогает быстрее узнать персонажей и локации</h3><p>Раскрывающаяся информация: персонажи, события, факты и др.</p></article>
+      <article class="ft"><h3><b>Карта</b> показывает информацию в пространстве</h3><p>Карты: библейские, исторические, интерактивные и др.</p></article>
+      <article class="ft"><h3><b>Путеводитель</b> раскрывает контекст и задаёт наводящие на размышление вопросы</h3><p>Взаимодействие: вопросы, справки, комментарии, планы и др.</p></article>
+      <article class="ft"><h3><b>Игры</b> помогают войти в контекст Библейских историй через игровое взаимодействие</h3><p>Игровые механики: одиночные игры, игры для компании, квесты, разные игровые жанры.</p></article>
     </div>
+    <div class="ph main fphone"><div class="scr" id="fscr"><video muted loop playsinline preload="none" poster="img/v-ill.webp" aria-label="Иллюстрация к четвёртой главе открывается на весь экран и меняет стиль" data-v="ill"></video><video muted loop playsinline preload="none" poster="img/v-dossier.webp" aria-label="Карточка персонажа, его хроника, связи и семейное древо" data-v="dossier"></video><video muted loop playsinline preload="none" poster="img/v-map.webp" aria-label="Карта: выбираются Галилея, Самария, Иудея, затем камера приближается к Капернауму" data-v="map"></video><video muted loop playsinline preload="none" poster="img/v-guide.webp" aria-label="Путеводитель: справка о горе Гаризим, открытый факт и вопрос читателю" data-v="guide"></video><video muted loop playsinline preload="none" poster="img/v-game.webp" aria-label="Игра «Заместитель префекта»: просители задают вопросы, игрок отвечает да или нет" data-v="game"></video></div></div>
     <div class="fbar"><ol id="dots" aria-label="Форматы"></ol><a class="btn sm2" href="https://claude.ai/artifact/QdxizmHXtAJhKfRhTHywpe" target="_blank" rel="noopener"><span>Открыть прототип</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
   </div>
 </section>
 
-<section class="gives" id="gives" style="--h:540">
-  <div class="pin"><h2 class="top2">Что даёт Мастерская?</h2><div class="slides" id="gslides">
-  <article class="g1"><div class="gt"><h3>Персонализация</h3><p>Каждый выбирает и сочетает инструменты под свои интересы и потребности.</p></div><div class="gv"><div class="picker" id="picker"></div></div></article>
-  <article class="g2"><div class="gt"><h3>Возможности для авторов</h3><p>Создавать библейские инструменты можно будет без разработки собственного приложения.</p></div><div class="gv"><img class="tabl" src="img/tab.webp" width="1200" height="984" loading="lazy" alt="Планшет со стилусом: автор собирает комикс по Ин 4"></div></article>
-  <article class="g3"><div class="gt"><h3>Объединение усилий</h3><p>Материалы, созданные для одной общины, смогут служить людям по всему миру.</p></div><div class="gv"><div class="net"><svg id="net" viewBox="0 0 700 700" aria-hidden="true"></svg><img class="appic" src="img/app-icon.webp" width="256" height="256" loading="lazy" alt=""></div></div></article>
-  <article class="g4"><div class="gt"><h3>Постоянное развитие</h3><p>Новые технологии и форматы смогут становиться частью приложения по мере их появления.</p></div><div class="gv"><div class="plans" id="plans"></div></div></article></div></div>
+<section class="gives" id="gives">
+  <h2 class="gh">Что даёт Мастерская?</h2>
+  <div class="gcards">
+  <article class="k-lime"><div class="gt"><h3>Персонали&shy;зация</h3><p>Каждый выбирает и сочетает инструменты под свои интересы и потребности.</p></div><div class="gv"><div class="picker" id="picker"></div></div></article>
+  <article class="k-sand"><div class="gt"><h3>Возможности для авторов</h3><p>Создавать библейские инструменты можно будет без разработки собственного приложения.</p></div><div class="gv"><img class="tabl" src="img/tab.webp" width="1200" height="984" loading="lazy" alt="Планшет со стилусом: автор собирает комикс по Ин 4"></div></article>
+  <article class="k-teal"><div class="gt"><h3>Объединение усилий</h3><p>Материалы, созданные для одной общины, смогут служить людям по всему миру.</p></div><div class="gv"><div class="net"><svg id="net" viewBox="0 0 700 700" aria-hidden="true"></svg><img class="appic" src="img/app-icon.webp" width="256" height="256" loading="lazy" alt=""></div></div></article>
+  <article class="k-terra"><div class="gt"><h3>Постоянное развитие</h3><p>Новые технологии и форматы смогут становиться частью приложения по мере их появления.</p></div><div class="gv"><div class="plans" id="plans"></div></div></article></div>
 </section>
 
 <section class="ideas" id="ideas" data-sky="blue" style="--h:420">
   <div class="pin"><h2 class="top2">Что ещё смогут создать авторы?</h2>
-  <div class="floor" aria-hidden="true"></div><div class="ring3" id="ring3" aria-hidden="true"></div>
-  <ul class="ilist" id="ilist"><li>Интерактивные функции</li><li>Библейская инфографика</li><li>3D пространства и объекты</li><li>Аудио и видео-контент</li><li>Историческая информация</li><li>Игры</li><li>И другие форматы</li></ul></div>
+  <div class="orbit" id="orbit" aria-hidden="true"><div class="ph main"><div class="scr"><img src="img/s-shop.webp" width="780" height="1688" alt="" loading=lazy></div></div></div>
+  <ul class="ilist"><li>Интерактивные функции</li><li>Библейская инфографика</li><li>3D пространства и объекты</li><li>Аудио и видео-контент</li><li>Историческая информация</li><li>Игры</li><li>И другие форматы</li></ul></div>
 </section>
 
-<section class="mission" id="mission" style="--h:320">
+<section class="mission" id="mission" style="--h:260">
   <div class="pin">
-    <div class="coll"><img class="off" src="img/ph-office.webp" width="1672" height="941" loading="lazy" alt="Творческая студия: авторы работают за компьютерами"><img class="sofa" src="img/ph-sofa-phone.webp" width="1672" height="941" loading="lazy" alt="Подростки на диване смотрят в один телефон"><svg id="mwires" viewBox="0 0 1600 760" preserveAspectRatio="none" aria-hidden="true"></svg><div id="micons" aria-hidden="true"></div></div>
     <div class="mt"><h2>Наша миссия</h2><p class="big" id="mis">Объединить знания и таланты христианского сообщества, чтобы помочь новым поколениям самостоятельно открывать, понимать и изучать Библию.</p></div>
+    <div class="duo" id="duo"><div class="half off"><img src="img/ph-office.webp" width="1672" height="941" loading="lazy" alt="Творческая студия: авторы работают за компьютерами"></div><div class="half sofa"><img src="img/ph-sofa-phone.webp" width="1672" height="941" loading="lazy" alt="Подростки на диване смотрят в один телефон"></div><svg id="mwires" aria-hidden="true"></svg><div id="micons" aria-hidden="true"></div></div>
   </div>
 </section>
 
-<section class="rules" id="rules" data-sky="teal" style="--h:560">
-  <div class="pin">
-    <h2 class="top2"><span class="thin">Технологии меняются.</span> <span>Писание остаётся неизменным.</span></h2>
-    <div class="expl" id="expl" aria-hidden="true"><div class="iso">
-      <div class="ly l0"><div class="ph main"></div></div>
-      <div class="ly l1"><img src="img/s-text.webp" width="780" height="1688" alt="" loading=lazy></div>
-      <div class="ly l2"><img src="img/w-samaria.webp" width="720" height="626" alt="" loading=lazy></div>
-      <div class="ly l3"><img src="img/s-shop.webp" width="780" height="1688" alt="" loading=lazy></div>
-      <div class="ly l4"><div class="act"><small>Подарочный ключ</small><b>BSA1 · 7K2M · 41</b><span>Мастерская открыта на 30 дней</span></div></div>
-    </div></div>
-    <div class="rtx" id="rtx">
-      <article><h3>Защита текста</h3><p>Авторы инструментов не смогут менять текст Библии или вставить что-то между строк — дополнительные материалы открываются только в отдельных окнах.</p></article>
-      <article><h3>Модерация материалов</h3><p>В основной каталог попадут проверенные инструменты с указанием авторов, источников и статуса проверки. Новинки до прохождения модерации размещаются отдельно.</p></article>
-      <article><h3>Бесплатное чтение</h3><p>Полный текст Библии всегда будет доступен бесплатно. Подписка открывает доступ к инструментам Мастерской.</p></article>
-      <article><h3>Доступность для каждого</h3><p>Благодаря программе «1+1» мы передаём подарочные ключи через церкви тем, кто не может самостоятельно оплатить подписку.</p></article>
-    </div>
+<section class="rules" id="rules">
+  <h2><span class="thin">Технологии меняются.</span> <span>Писание остаётся неизменным.</span></h2>
+  <div class="quad">
+    <article class="k-sand q1"><div class="qt"><h3>Защита текста</h3><p>Авторы инструментов не смогут менять текст Библии или вставить что-то между строк — дополнительные материалы открываются только в отдельных окнах.</p></div><div class="qv" aria-hidden="true"><div class="page"><p><sup>7</sup>Приходит женщина из Самарии почерпнуть воды. Иисус говорит ей: дай Мне пить.</p><p><sup>8</sup>Ибо ученики Его отлучились в город купить пищи.</p><svg viewBox="0 0 24 24"><path d="M7 11V7.500a5 5 0 0 1 10 0V11M5.500 11h13v9.500h-13z"/></svg></div><img class="pop" src="img/w-guide.webp" width="720" height="371" alt="" loading=lazy></div></article>
+    <article class="k-teal q2"><div class="qt"><h3>Модерация материалов</h3><p>В основной каталог попадут проверенные инструменты с указанием авторов, источников и статуса проверки. Новинки до прохождения модерации размещаются отдельно.</p></div><div class="qv" id="shelf" aria-hidden="true"></div></article>
+    <article class="k-lime q3"><div class="qt"><h3>Бесплатное чтение</h3><p>Полный текст Библии всегда будет доступен бесплатно. Подписка открывает доступ к инструментам Мастерской.</p></div><div class="qv" aria-hidden="true"><div class="ph main"><div class="scr"><img src="img/s-reader.webp" width="780" height="1688" alt="" loading=lazy></div></div></div></article>
+    <article class="k-blue q4"><div class="qt"><h3>Доступность для каждого</h3><p>Благодаря программе «1+1» мы передаём подарочные ключи через церкви тем, кто не может самостоятельно оплатить подписку.</p></div><div class="qv" aria-hidden="true"><img class="kb" src="img/key2.webp" width="600" height="1315" alt="" loading=lazy><img class="ka" src="img/key1.webp" width="600" height="1315" alt="" loading=lazy></div></article>
   </div>
 </section>
 
 <section class="founder" id="founder">
-  <div class="fph"><img src="img/ph-founder-desk.webp" width="1672" height="941" loading="lazy" alt="Основатель проекта за рабочим столом с ноутбуком"></div>
-  <div class="fin1"><h2>Почему я <span class="thin">занимаюсь этим</span> проектом?</h2>
-  <p class="lead">Семь лет я служил подросткам и видел, как многим из них сложно читать Библию самостоятельно. В августе 2024 года я получил призыв от Бога и дал обет создать приложение, которое поможет молодежи изучать Библию. Ради этого я оставил IT-бизнес и посвятил себя проекту.</p><p>Два года я исследовал современные инструменты для изучения Писания. Я пытался собрать лучшие из них вместе, пока не пришёл к главному выводу:</p></div>
-  <blockquote>Нужно объединить не только инструменты, но <em>и тех, кто их создаёт.</em></blockquote>
-  <div class="fin2"><p class="lead">Так появилось видение Bible Super App.</p><div><p>Сегодня уже создан работающий прототип приложения. Следующий этап — формирование команды и разработка первой версии.</p><div class="row"><button type="button" class="btn " data-soon="Видео-свидетельство"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span>Посмотреть свидетельство</span></button><a class="btn ghost" href="#levels"><span>Как поддержать разработку?</span></a></div></div></div>
+  <div class="fph"><img src="img/ph-founder-desk.webp" width="1672" height="941" loading="lazy" alt="Основатель проекта за рабочим столом с ноутбуком"><h2>Почему я <span class="thin">занимаюсь этим</span> проектом?</h2></div>
+  <div class="fst">
+    <p>Семь лет я служил подросткам и видел, как многим из них сложно читать Библию самостоятельно.</p>
+    <p>В августе 2024 года я получил призыв от Бога и дал обет создать приложение, которое поможет молодежи изучать Библию. Ради этого я оставил IT-бизнес и посвятил себя проекту.</p>
+    <p>Два года я исследовал современные инструменты для изучения Писания. Я пытался собрать лучшие из них вместе, пока не пришёл к главному выводу:</p>
+    <blockquote>Нужно объединить не только инструменты, но и тех, кто их создаёт.</blockquote>
+    <p>Так появилось видение Bible Super App.</p>
+    <p>Сегодня уже создан работающий прототип приложения. Следующий этап — формирование команды и разработка первой версии.</p>
+    <div class="row"><button type="button" class="btn" data-soon="Видео-свидетельство"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l11-6.500z"/></svg><span>Посмотреть свидетельство</span></button><a class="btn ghost" href="#levels"><span>Как поддержать разработку?</span></a></div>
+  </div>
 </section>
 
-<section class="trio" aria-label="Экраны прототипа"><div class="t3" id="t3"><div class="ph p1" ><div class="scr"><img src="img/s-map2.webp" width="720" height="1558" alt="Карта: области Израиля времён Евангелия" loading=lazy></div></div><div class="ph p2" ><div class="scr"><img src="img/s-home.webp" width="780" height="1688" alt="Главный экран приложения" loading=lazy></div></div><div class="ph p3" ><div class="scr"><img src="img/s-samwoman.webp" width="780" height="1688" alt="Досье самарянки" loading=lazy></div></div></div></section>
-
-<section class="road" id="road" style="--h:620">
+<section class="road" id="road" style="--h:420">
   <div class="pin">
+    <div class="rmap" id="rmap"><picture><source media="(max-aspect-ratio:21/20)" srcset="img/road-map-tall.webp"><img src="img/road-map.webp" width="1672" height="941" loading="lazy" alt="Рисованная карта пути: лагерь, гавань, строящийся город и большой город на холме"></picture><svg id="rsvg" aria-hidden="true"></svg></div>
     <h2 class="top2">От прототипа к открытой Мастерской</h2>
-    <svg class="lane" id="lane" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true"></svg>
     <ol class="stops" id="stops">
-      <li><img src="img/r1.webp" width="1200" height="1200" loading="lazy" alt=""><div><em>Завершено</em><h3>Прототип</h3><p>Работающие примеры инструментов на материале Евангелия от Иоанна.</p></div></li>
-      <li><img src="img/r2.webp" width="1200" height="1200" loading="lazy" alt=""><div><em class="now">Сейчас</em><h3>Финансиро&shy;вание</h3><p>Сбор средств на разработку и привлечение авторов-партнёров.</p></div></li>
-      <li><img src="img/r3.webp" width="1200" height="1200" loading="lazy" alt=""><div><em>8 месяцев</em><h3>Первая версия</h3><p>Android и iOS. Полный текст Библии, несколько переводов и Мастерская с инструментами нашей команды и приглашённых авторов.</p></div></li>
-      <li><img src="img/r4.webp" width="1200" height="1200" loading="lazy" alt=""><div><h3>Открытая Мастерская</h3><p>Возможность публикации инструментов для всех авторов и дальнейшее развитие платформы.</p><small>Расширение Мастерской потребует отдельного финансирования.</small></div></li>
+      <li><em>Завершено</em><h3>Прототип</h3><p>Работающие примеры инструментов на материале Евангелия от Иоанна.</p></li>
+      <li><em class=now>Сейчас</em><h3>Финансиро&shy;вание</h3><p>Сбор средств на разработку и привлечение авторов-партнёров.</p></li>
+      <li><em>8 месяцев</em><h3>Первая версия</h3><p>Android и iOS. Полный текст Библии, несколько переводов и Мастерская с инструментами нашей команды и приглашённых авторов.</p></li>
+      <li><h3>Открытая Мастерская</h3><p>Возможность публикации инструментов для всех авторов и дальнейшее развитие платформы.</p><small>Расширение Мастерской потребует отдельного финансирования.</small></li>
     </ol>
-    <ol class="ticks" id="ticks" aria-hidden="true"><li>Прототип</li><li>Финансирование</li><li>Первая версия</li><li>Открытая Мастерская</li></ol>
   </div>
 </section>
 
 <section class="money" id="budget">
   <div class="mhead"><h2>Мы собираем средства <span class="thin">на разработку</span></h2><p class="lead">На создание первой версии приложения. Средства пойдут на сбор команды, создание платформы и запуск Мастерской с инструментами первых авторов-партнёров.</p></div>
-  <div class="mbody"><div class="pig"><svg id="pig" viewBox="-330 -300 680 600" role="img" aria-label="Копилка: 60 000 долларов по шести статьям"></svg><div class="mid" id="mid" aria-live="polite"><b>$60 000</b><span>первая версия</span></div></div>
+  <div class="mbody"><div class="pig" id="pig"><div class="mid" id="mid" aria-live="polite"><b>$60 000</b><span>первая версия</span></div></div>
   <div class="split"><h3>Предварительное распределение расходов</h3><ul id="split"></ul><button type="button" class="link" data-soon="Смета">Посмотреть смету</button></div></div>
   <div class="mfoot"><p>После сбора средств разработка первой версии приложения займёт 8 месяцев.</p><div class="row"><a class="btn " href="#levels"><svg class="bo" viewBox="0 0 24 24" aria-hidden="true"><use href="#bo"/></svg><span>Стать партнёром</span></a><button type="button" class="btn ghost" data-soon="Разовая поддержка"><svg class="bo" viewBox="0 0 24 24" aria-hidden="true"><use href="#bo"/></svg><span>Поддержать разово</span></button></div></div>
 </section>
@@ -168,29 +156,31 @@
   <div class="itx"><h2>Приглашаю вас <span class="thin">стать партнёром проекта</span></h2><p class="lead">Сегодня я продолжаю разработку своими силами. Благодаря регулярной поддержке партнёров я смогу собрать команду, с которой мы реализуем первую версию Bible Super App.</p></div>
 </section>
 
-<section class="means" id="means" style="--h:440">
-  <div class="pin"><h2 class="top2">Что значит быть ранним партнёром?</h2>
-  <div class="mslides" id="mslides">
-    <article><div><h3>Создавать вместе</h3><p>Ваш вклад поможет финансировать разработку платформы и её инструментов.</p></div><div class="mv v-build" aria-hidden="true"><div class="ph main" ><div class="scr"><img src="img/s-home.webp" width="780" height="1688" alt="" loading=lazy></div></div><div class="brk" id="brk"></div></div></article>
-    <article><div><h3>Участвовать в развитии</h3><p>Вы сможете первыми тестировать приложение и делиться своими предложениями.</p></div><div class="mv v-plan" aria-hidden="true"><div class="board" id="board"></div></div></article>
-    <article><div><h3>Видеть результат</h3><p>Каждый месяц вы будете получать финансовые отчёты и новости разработки.</p></div><div class="mv v-rep" aria-hidden="true" id="rep"></div></article>
-  </div></div>
+<section class="means" id="means">
+  <h2>Что значит быть ранним партнёром?</h2>
+  <div class="mgrid">
+    <article class="k-teal m1"><div><h3>Создавать вместе</h3><p>Ваш вклад поможет финансировать разработку платформы и её инструментов.</p></div><div class="mv" aria-hidden="true"><div class="ph main"><div class="scr"><img src="img/s-slots.webp" width="780" height="1691" alt="" loading=lazy><div class="slots" id="mslots"></div></div></div></div></article>
+    <article class="k-sand m2"><div><h3>Участвовать в развитии</h3><p>Вы сможете первыми тестировать приложение и делиться своими предложениями.</p></div><div class="mv" aria-hidden="true"><div class="ph main"><div class="scr"><img src="img/s-reader.webp" width="780" height="1688" alt="" loading=lazy></div></div><span class="pinm"></span><q>Ваше предложение</q></div></article>
+    <article class="k-blue m3"><div><h3>Видеть результат</h3><p>Каждый месяц вы будете получать финансовые отчёты и новости разработки.</p></div><div class="mv" id="rep" aria-hidden="true"></div></article>
+  </div>
 </section>
 
-<section class="one" id="one">
-  <div class="obox"><p class="pp">1<i>+</i>1</p>
-  <div class="ot"><p class="tag lime">Программа «1+1»</p><h2>Поддерживая проект, вы помогаете другим</h2><p class="lead">Каждый подарочный ключ для ваших близких мы удвоим, передав ещё один через церковь-партнёра человеку, который не может приобрести подписку на платформу.</p></div>
-  <div class="okeys" id="okeys"><img class="k1" src="img/key1.webp" width="600" height="1315" alt="Подарочный ключ: 30 дней доступа к платформе, вручается близкому человеку" loading=lazy><img class="k2" src="img/key2.webp" width="600" height="1315" alt="Подарочный ключ: 30 дней доступа к платформе, вручается через церковь" loading=lazy></div></div>
+<section class="one" id="one" style="--h:300">
+  <div class="pin">
+    <div class="globe" id="globe"><img src="img/earth.webp" width="1254" height="1254" loading="lazy" alt="Планета Земля из космоса"><svg id="gsvg" viewBox="0 0 1000 1000" aria-hidden="true"></svg></div>
+    <div class="ot"><p class="tag lime">Программа «1+1»</p><h2>Поддерживая проект, вы помогаете другим</h2><p class="lead">Каждый подарочный ключ для ваших близких мы удвоим, передав ещё один через церковь-партнёра человеку, который не может приобрести подписку на платформу.</p></div>
+    <div class="okeys" id="okeys"><img class="k2" src="img/key2.webp" width="600" height="1315" alt="Подарочный ключ: 30 дней доступа к платформе, вручается через церковь" loading=lazy><img class="k1" src="img/key1.webp" width="600" height="1315" alt="Подарочный ключ: 30 дней доступа к платформе, вручается близкому человеку" loading=lazy></div>
+  </div>
 </section>
 
 <section class="levels" id="levels">
   <h2 class="ctr">Выберите уровень <span class="thin">партнёрской поддержки</span></h2>
-  <div class="lgrid">
-    <article><div class="lv"><div class="cards c1"><img src="img/id1.webp" width="600" height="1315" alt="Карточка PARTNER ID, уровень I" loading=lazy></div></div><h3>Партнёр</h3><p class="sum">≈ $5<span>/мес.</span></p><ul><li>Поддержка разработки</li></ul><button type="button" class="btn ghost" data-soon="Оформление на Boosty"><svg class="bo" viewBox="0 0 24 24" aria-hidden="true"><use href="#bo"/></svg><span>Стать партнёром</span></button></article>
-    <article class="mainl"><div class="lv"><div class="cards c2"><img class="kk b1" src="img/key2.webp" width="600" height="1315" alt="" loading=lazy><img class="kk b2" src="img/key1.webp" width="600" height="1315" alt="" loading=lazy><img src="img/id2.webp" width="600" height="1315" alt="Карточка PARTNER ID, уровень II, и два подарочных ключа" loading=lazy></div></div><h3>Партнёр «1+1»</h3><p class="sum">≈ $10<span>/мес.</span></p><ul><li>1 ключ близким</li><li>1 ключ через церковь</li></ul><button type="button" class="btn " data-soon="Оформление на Boosty"><svg class="bo" viewBox="0 0 24 24" aria-hidden="true"><use href="#bo"/></svg><span>Стать партнёром</span></button></article>
-    <article><div class="lv"><div class="cards c3"><img class="kk e0" src="img/key1.webp" width="600" height="1315" alt="" loading=lazy><img class="kk e1" src="img/key1.webp" width="600" height="1315" alt="" loading=lazy><img class="kk e2" src="img/key1.webp" width="600" height="1315" alt="" loading=lazy><img class="kk e3" src="img/key2.webp" width="600" height="1315" alt="" loading=lazy><img class="kk e4" src="img/key2.webp" width="600" height="1315" alt="" loading=lazy><img class="kk e5" src="img/key2.webp" width="600" height="1315" alt="" loading=lazy><img src="img/id3.webp" width="600" height="1315" alt="Карточка PARTNER ID, уровень III, и шесть подарочных ключей" loading=lazy></div></div><h3>Партнёр разработки</h3><p class="sum">≈ $50<span>/мес.</span></p><ul><li>3 ключа близким</li><li>3 ключа через церковь</li><li>Участие в создании ранних инструментов</li></ul><button type="button" class="btn ghost" data-soon="Оформление на Boosty"><svg class="bo" viewBox="0 0 24 24" aria-hidden="true"><use href="#bo"/></svg><span>Стать партнёром</span></button></article>
+  <div class="lbox"><div class="lgrid">
+    <article class="l1"><div class="lv"><div class="cards c1"><img src="img/id1.webp" width="600" height="1315" alt="Карточка PARTNER ID, уровень I" loading=lazy></div></div><h3>Партнёр</h3><p class="sum">≈ $5<span>/мес.</span></p><ul><li>Поддержка разработки</li></ul><button type="button" class="btn ghost" data-soon="Оформление на Boosty"><svg class="bo" viewBox="0 0 24 24" aria-hidden="true"><use href="#bo"/></svg><span>Стать партнёром</span></button></article>
+    <article class="l2"><div class="lv"><div class="cards c2"><img class="kk b1" src="img/key2.webp" width="600" height="1315" alt="" loading=lazy><img class="kk b2" src="img/key1.webp" width="600" height="1315" alt="" loading=lazy><img src="img/id2.webp" width="600" height="1315" alt="Карточка PARTNER ID, уровень II, и два подарочных ключа" loading=lazy></div></div><h3>Партнёр «1+1»</h3><p class="sum">≈ $10<span>/мес.</span></p><ul><li>1 ключ близким</li><li>1 ключ через церковь</li></ul><button type="button" class="btn " data-soon="Оформление на Boosty"><svg class="bo" viewBox="0 0 24 24" aria-hidden="true"><use href="#bo"/></svg><span>Стать партнёром</span></button></article>
+    <article class="l3"><div class="lv"><div class="cards c3"><img class="kk e0" src="img/key1.webp" width="600" height="1315" alt="" loading=lazy><img class="kk e1" src="img/key1.webp" width="600" height="1315" alt="" loading=lazy><img class="kk e2" src="img/key1.webp" width="600" height="1315" alt="" loading=lazy><img class="kk e3" src="img/key2.webp" width="600" height="1315" alt="" loading=lazy><img class="kk e4" src="img/key2.webp" width="600" height="1315" alt="" loading=lazy><img class="kk e5" src="img/key2.webp" width="600" height="1315" alt="" loading=lazy><img src="img/id3.webp" width="600" height="1315" alt="Карточка PARTNER ID, уровень III, и шесть подарочных ключей" loading=lazy></div></div><h3>Партнёр разработки</h3><p class="sum">≈ $50<span>/мес.</span></p><ul><li>3 ключа близким</li><li>3 ключа через церковь</li><li>Участие в создании ранних инструментов</li></ul><button type="button" class="btn ghost" data-soon="Оформление на Boosty"><svg class="bo" viewBox="0 0 24 24" aria-hidden="true"><use href="#bo"/></svg><span>Стать партнёром</span></button></article>
   </div>
-  <div class="every"><h3>Каждый ранний партнёр получает</h3><ul><li><i class="ic " style="background-position:25% 100.000%"></i>Доступ к закрытому сообществу</li><li><i class="ic " style="background-position:100% 33.333%"></i>Ежемесячные отчёты</li><li><i class="ic " style="background-position:100% 100.000%"></i>Ранний доступ к приложению</li><li><i class="ic " style="background-position:50% 66.667%"></i>Особый статус в BSA</li><li><i class="ic " style="background-position:50% 100.000%"></i>30 дней доступа к Мастерской за каждый месяц поддержки</li></ul></div>
+  <div class="every"><h3>Каждый ранний партнёр получает</h3><ul><li><i class="ic " style="background-position:25% 100.000%"></i>Доступ к закрытому сообществу</li><li><i class="ic " style="background-position:100% 33.333%"></i>Ежемесячные отчёты</li><li><i class="ic " style="background-position:100% 100.000%"></i>Ранний доступ к приложению</li><li><i class="ic " style="background-position:50% 66.667%"></i>Особый статус в BSA</li><li><i class="ic " style="background-position:50% 100.000%"></i>30 дней доступа к Мастерской за каждый месяц поддержки</li></ul></div></div>
   <div class="lend"><p>Точную сумму вы увидите на Boosty перед оплатой.</p><div class="row"><button type="button" class="btn " data-soon="Оформление на Boosty"><svg class="bo" viewBox="0 0 24 24" aria-hidden="true"><use href="#bo"/></svg><span>Оформить на Boosty</span></button><button type="button" class="btn ghost" data-soon="Разовая поддержка"><svg class="bo" viewBox="0 0 24 24" aria-hidden="true"><use href="#bo"/></svg><span>Поддержать разово</span></button></div></div>
 </section>
 

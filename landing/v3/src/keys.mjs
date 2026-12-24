@@ -1,0 +1,21 @@
+// Подарочные ключи: своя янтарная пара, чтобы не путать их с карточками PARTNER ID.
+// node src/keys.mjs <папка для png>
+import {createRequire} from 'node:module';import fs from 'node:fs';
+const {chromium}=createRequire('/tmp/')('playwright');const OUT=process.argv[2]||'/tmp/w/n/pk';fs.mkdirSync(OUT,{recursive:true});
+const u=(p,m)=>`data:${m};base64,`+fs.readFileSync(new URL('../'+p,import.meta.url)).toString('base64');
+const bars=n=>{let x=0,s='',k=7;while(x<n){k=(k*31+17)%101;const w=2+k%6;s+=`<rect x="${x}" width="${w}" height="96"/>`;x+=w+3+k%5}return s};
+const card=(c,who,code)=>`<div class="c" style="--bg:${c.bg};--ink:${c.ink};--k:${c.k};--pan:${c.pan}">
+<svg viewBox="0 0 600 700" class="art"><circle cx="300" cy="392" r="238" fill="var(--pan)"/><g transform="translate(300 392) rotate(38) scale(.9) translate(-300 -404)"><path fill="none" stroke="var(--k)" stroke-width="50" d="M300 172a92 92 0 1 1 0 184a92 92 0 1 1 0-184z"/><path fill="var(--k)" d="M275 340h50v296q0 14-14 14h-22q-14 0-14-14zM318 512h66q10 0 10 10v30q0 10-10 10h-66zM318 590h46q10 0 10 10v30q0 10-10 10h-46z"/></g></svg>
+<header><img src="${u('img/logo.webp','image/webp')}" class="${c.inv?'inv':''}"><b>30 дней</b></header>
+<h1>Подарочный ключ доступа</h1><p>К платформе библейских инструментов Bible Super App</p>
+<footer><h2>${who}</h2><div><svg viewBox="0 0 270 96" preserveAspectRatio="none">${bars(268)}</svg><span>${code}</span></div></footer></div>`;
+const A={bg:'#F4B63A',ink:'#20170a',k:'#20170a',pan:'#F9CE72',inv:1},B={bg:'#3A2810',ink:'#FBE9C4',k:'#F4B63A',pan:'#543C19'};
+const css=`@font-face{font-family:F;src:url(${u('fonts/flex-cyrillic.woff2','font/woff2')});unicode-range:U+0400-04FF,U+2116;font-weight:100 1000;font-stretch:25% 151%}@font-face{font-family:F;src:url(${u('fonts/flex-latin.woff2','font/woff2')});font-weight:100 1000;font-stretch:25% 151%}*{box-sizing:border-box;margin:0}body{margin:0;display:flex;gap:40px;font-family:F}
+.c{position:relative;width:600px;height:1315px;flex:none;background:var(--bg);color:var(--ink);border-radius:46px;-webkit-mask:radial-gradient(circle 23px at 0 1022px,#0000 22px,#000 23px),radial-gradient(circle 23px at 600px 1022px,#0000 22px,#000 23px),linear-gradient(#000,#000);-webkit-mask-composite:source-in;mask:radial-gradient(circle 23px at 0 1022px,#0000 22px,#000 23px),radial-gradient(circle 23px at 600px 1022px,#0000 22px,#000 23px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='1315'%3E%3Cpath fill-rule='evenodd' d='M0 0h600v1315H0zM248 26h104a14 14 0 0 1 0 28H248a14 14 0 0 1 0-28z'/%3E%3C/svg%3E");mask-composite:intersect}
+.art{position:absolute;left:0;top:64px;width:600px}header{position:absolute;left:44px;right:44px;top:84px;display:flex;justify-content:space-between;align-items:center}header img{width:212px}.inv{filter:brightness(0)}header b{font-size:30px;font-weight:760;background:var(--ink);color:var(--bg);padding:11px 22px;border-radius:99px}
+h1{position:absolute;left:44px;top:750px;font-size:62px;line-height:.98;font-weight:900;font-stretch:118%;letter-spacing:-.035em;width:512px}p{position:absolute;left:44px;top:908px;font-size:27px;line-height:1.28;font-weight:520;width:470px}
+.c::before{content:"";position:absolute;inset:0;border-radius:46px;border:5px solid #F4B63A;z-index:2}
+.c::after{content:"";position:absolute;left:44px;right:44px;top:1020px;border-top:4px dotted var(--ink);opacity:.55}
+footer{position:absolute;left:44px;right:44px;top:1058px;bottom:52px;display:flex;flex-direction:column;justify-content:space-between}h2{font-size:35px;line-height:1.08;font-weight:820;font-stretch:112%;letter-spacing:-.02em}footer div{display:grid;grid-template-columns:230px 1fr;gap:24px;align-items:center}footer svg{width:230px;height:92px;fill:var(--ink)}footer span{font-size:28px;font-weight:760;line-height:1.15;letter-spacing:.02em}`;
+const b=await chromium.launch(),p=await b.newPage({viewport:{width:1240,height:1315}});await p.setContent(`<style>${css}</style>`+card(A,'Вручается близкому человеку','BSA-GIFT<br>30DN-1A')+card(B,'Вручается через церковь','BSA-GIFT<br>30DN-1B'));await p.waitForTimeout(600);
+const e=await p.$$('.c');await e[0].screenshot({path:OUT+'/key1.png',omitBackground:true});await e[1].screenshot({path:OUT+'/key2.png',omitBackground:true});process.exit();
