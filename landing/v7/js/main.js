@@ -180,24 +180,49 @@ function frameFn(now) {
   const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; T += dt; const ty0 = scrollY; if (Math.abs(ty0 - y) > 2) dir = Math.sign(ty0 - y); y = still || Math.abs(ty0 - y) > vh * 6 ? ty0 : lerp(y, ty0, 1 - Math.exp(-dt * 11)); if (Math.abs(ty0 - y) < .3) y = ty0;
   S.mx = lerp(S.mx, tx, .06); S.my = lerp(S.my, ty, .06); S.y = y; draw(dt); tune(now); if (!window.__hold) requestAnimationFrame(frameFn);
 }
-// Слабая видеокарта: если кадры долго идут медленнее ~38 в секунду, рисуем 3D в меньшем разрешении (не ниже половины).
-let Q = 1, tuneAt = 0, tuneN = 0;
-const fit = () => S3.resize(innerWidth, M || mob() ? $('#gl').clientHeight : innerHeight, Math.min(devicePixelRatio, mob() ? 1.6 : 1.75) * Q);
-function tune(now) {
-  if (!tuneAt || document.hidden || now - tuneAt > 4000) { tuneAt = now; tuneN = 0; return; }
-  if (++tuneN < 50) return;
-  const ms = (now - tuneAt) / tuneN; tuneAt = now; tuneN = 0;
-  if (ms > 26 && Q > .5) { Q = Math.max(.5, Q * .8); fit(); }
+// 3D подключается поверх готовых кадров (#still). Если видеокарты нет или кадры идут медленно, остаются только они.
+const nop = () => {}, STUB = { render: nop, resize: nop, setScreen: nop, load: nop };
+const FORCE = /[?&]3d/.test(location.search), STILLS = [['hero', 0], ['problem', .03], ['problem', .14], ['problem', .2], ['problem', .32], ['problem', .42], ['problem', .85], ['solution', .6], ['how', .3], ['how', .995], ['lens', .12], ['lens', .34], ['lens', .6], ['lens', .78], ['lens', .95], ['founder', .3], ['progress', .5], ['roadmap', .6], ['invite', .3], ['one', .5], ['levels', 0], ['final', .6]];
+let Q = 1, tuneAt = 0, tuneN = 0, live = false, low = false, stillN = -1;
+const stillUrl = i => `img/still/${M || mob() ? 'm' : 'd'}-${String(i).padStart(2, '0')}.webp`;
+function showStill() {
+  if (live) return; let n = 0; STILLS.forEach(([id, f], i) => { const s = sec[id]; if (y >= s.top + s.len * f - vh * .45) n = i; });
+  const box = $('#still'), lv = STILLS[n][0] === 'levels' ? Math.min(0, sec.levels.top - y) : 0; box.classList.toggle('lv', STILLS[n][0] === 'levels'); box.style.transform = lv ? `translateY(${lv}px)` : '';
+  if (n === stillN) return; stillN = n;
+  const im = new Image(); im.alt = ''; im.src = stillUrl(n);
+  const put = () => { if (stillN !== n) return; box.append(im); requestAnimationFrame(() => im.classList.add('on')); setTimeout(() => { while (box.children.length > 1 && box.lastChild === im) box.firstChild.remove(); }, 700); };
+  return im.decode().then(put, put);
 }
-function draw(dt) { params(y); dom(y); const hidden = (prog('goal', y) > 0 && y < sec.invite.top - vh) || (y > sec.levels.top + sec.levels.h - vh * .1 && y < sec.final.top - vh); if (!hidden) S3.render(dt, P, S); }
+function goLow() { if (low) return; low = true; live = false; S3 = STUB; document.body.classList.remove('live'); document.body.classList.add('low'); stillN = -1; showStill(); }
+const fit = () => { // не больше ~3,2 млн точек, даже если окно просмотра очень высокое
+  const w = innerWidth, h = Math.min(M || mob() ? $('#gl').clientHeight : innerHeight, 2400), d = Math.min(devicePixelRatio, mob() ? 1.6 : 1.75); S3.resize(w, h, Math.min(d, Math.sqrt(3.2e6 / (w * h))) * Q);
+};
+function tune(now) { // медленно: сначала уменьшаем разрешение 3D, затем переходим на готовые кадры
+  if (!live || FORCE) return; const gap = now - tuneLast; tuneLast = now;
+  if (!tuneAt || document.hidden || gap > 3000) { tuneAt = now; tuneN = 0; return; }
+  tuneN++; const all = now - tuneAt; if (tuneN < 45 && (all < 1500 || tuneN < 4)) return;
+  const ms = all / tuneN; tuneAt = now; tuneN = 0;
+  if (ms > 110 || (ms > 45 && Q <= .5)) return goLow();
+  if (ms > 24 && Q > .5) { Q = Math.max(.5, Q * .8); fit(); }
+}
+let tuneLast = 0;
+function draw(dt) { params(y); dom(y); const hidden = (prog('goal', y) > 0 && y < sec.invite.top - vh) || (y > sec.levels.top + sec.levels.h - vh * .1 && y < sec.final.top - vh); if (!live) showStill(); else if (!hidden) S3.render(dt, P, S); }
 
 (async () => {
-  const pre = $('#pre'), p = v => pre.style.setProperty('--p', v); p(.25);
-  await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]);
-  try { S3 = await createScene($('#gl'), { mobile: M, still }); } catch (e) { console.error(e); document.body.classList.add('nogl'); const n = () => {}; S3 = { render: n, resize: n, setScreen: n, load: n }; }
-  S.rect = { x: 0, y: 0, z: 1, w: 1, set(a, b, c, d) { this.x = a; this.y = b; this.z = c; this.w = d; } }; p(.8);
+  const pre = $('#pre'), p = v => pre.style.setProperty('--p', v), wait = ms => new Promise(r => setTimeout(r, ms)); p(.3); S3 = STUB;
+  S.rect = { x: 0, y: 0, z: 1, w: 1, set(a, b, c, d) { this.x = a; this.y = b; this.z = c; this.w = d; } };
+  await Promise.race([document.fonts.ready, wait(1500)]); p(.7);
   let lw = 0; const size = () => { if (innerWidth === lw && M && innerHeight < vh * 1.25 && innerHeight > vh * .8) return; lw = innerWidth; fit(); layout(); };
-  size(); addEventListener('resize', size); new ResizeObserver(() => { if (ready) layout(); }).observe($('#levels')); E3.forEach(S3.load); p(1); ready = true; y = scrollY;
-  window.__go = (v, dt = .016) => { window.__hold = true; scrollTo(0, v); y = scrollY; S.y = y; T += dt; draw(dt); return y; }; window.__sec = sec;
-  requestAnimationFrame(t => { last = t; frameFn(t); setTimeout(() => pre.classList.add('off'), still ? 0 : 500); setTimeout(() => [...E3, ...FAST, 's-text', 's-clean', 's-pack', 's-home', 's-cov12'].forEach(S3.load), 1200); });
+  size(); addEventListener('resize', size); new ResizeObserver(() => { if (ready) layout(); }).observe($('#levels')); ready = true; y = scrollY;
+  window.__go = (v, dt = .016) => { window.__hold = true; scrollTo(0, v); y = scrollY; S.y = y; T += dt; draw(dt); return y; }; window.__sec = sec; window.__stills = STILLS;
+  const first = showStill(); requestAnimationFrame(t => { last = t; frameFn(t); });
+  await Promise.race([first, wait(2500)]); p(1); pre.classList.add('off');
+  // Страница уже открыта и прокручивается; 3D собирается за ней
+  await wait(FORCE ? 0 : 350);
+  try {
+    const el = $('#gl'); el.addEventListener('webglcontextlost', goLow); const R = await createScene(el, { mobile: M, still, force: FORCE });
+    S3 = R; fit(); await Promise.all(E3.map(R.load)); await R.warm(); if (low) return;
+    live = true; draw(.016); document.body.classList.add('live'); window.__live = true; tuneLast = performance.now(); setTimeout(() => { if (live) { $('#still').textContent = ''; stillN = -1; } }, 900);
+    await wait(1200); for (const n of [...FAST, 's-text', 's-clean', 's-pack', 's-home', 's-cov12']) { await R.load(n); await wait(30); }
+  } catch (e) { console.info('3D выключено, показаны готовые кадры:', e && e.message); goLow(); }
 })();

@@ -8,6 +8,7 @@ const PW = 1.56, PH = 3.24, PT = 0.15, SW = 1.45, SH = 3.13;
 const COLS = 5, ROWS = 10;
 const rnd = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(77);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const tick = () => new Promise(r => setTimeout(r)); // короткая пауза: браузер успевает нарисовать страницу и ответить на прокрутку
 const ss = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
 
 function canvas(w, h, f) { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); return c; }
@@ -27,8 +28,12 @@ function slab(w, h, d, r, b = .02, q = 10) {
   g.translate(0, 0, -d / 2 + b); return g;
 }
 
-export async function createScene(el, { mobile, still }) {
-  const renderer = new THREE.WebGLRenderer({ canvas: el, antialias: false, powerPreference: 'high-performance' });
+export async function createScene(el, { mobile, still, force }) {
+  // failIfMajorPerformanceCaveat: без настоящей видеокарты сцена не создаётся, страница остаётся на готовых кадрах
+  const renderer = new THREE.WebGLRenderer({ canvas: el, antialias: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: !force });
+  renderer.debug.checkShaderErrors = false;
+  const gl = renderer.getContext(), inf = gl.getExtension('WEBGL_debug_renderer_info'), gpu = inf ? String(gl.getParameter(inf.UNMASKED_RENDERER_WEBGL)) : '';
+  if (!force && /swiftshader|llvmpipe|software|basic render/i.test(gpu)) { renderer.dispose(); throw new Error('нет видеокарты: ' + gpu); }
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.setClearColor(0, 0);
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, .1, 60);
@@ -45,7 +50,7 @@ export async function createScene(el, { mobile, still }) {
   }
 
   const loader = new THREE.TextureLoader(), cache = {};
-  const load = n => cache[n] ||= new Promise(r => loader.load('img/' + n + '.webp', t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; r(t); }, 0, () => r(null)));
+  const load = n => cache[n] ||= new Promise(r => loader.load('img/' + n + '.webp', t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const ok = () => r(t); t.image.decode ? t.image.decode().then(ok, ok) : ok(); }, 0, () => r(null)));
   const img = n => load(n).then(t => t && t.image);
 
   // ---------- Стол ----------
@@ -64,6 +69,7 @@ export async function createScene(el, { mobile, still }) {
     for (let i = 1; i < 3; i++) { c.fillStyle = 'rgba(10,5,3,.75)'; c.fillRect(0, h * i / 3, w, 4); }
   }));
   add(new THREE.PlaneGeometry(26, 18), std({ map: wood, roughness: .58 }), [0, 0, 0]);
+  await tick();
   const MW = 7.2, MH = 5.4;
   const matTex = tex(canvas(2048, 1536, (c, w, h) => {
     c.fillStyle = '#24473a'; c.fillRect(0, 0, w, h);
@@ -81,6 +87,7 @@ export async function createScene(el, { mobile, still }) {
   add(slab(MW, MH, .05, .16, .012), std({ color: 0x1b372c, roughness: .85 }), [0, 0, .025], [0, 0, 0], mat);
   add(flat(MW - .02, MH - .02, .16), std({ map: matTex, roughness: .82 }), [0, 0, .0515], [0, 0, 0], mat).castShadow = false;
 
+  await tick();
   // Карманная Библия
   const bible = new THREE.Group(); desk.add(bible);
   {
@@ -109,6 +116,7 @@ export async function createScene(el, { mobile, still }) {
     const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'catmullrom', .35), 90, .013, 8), m = std({ color: 0xdfe5e8, metalness: 1, roughness: .25 });
     [[-3.55, .3, .5], [-3.05, .05, 1.5], [-3.95, -.1, -.6]].forEach(([x, y, r]) => add(g, m, [x, y, .02], [0, 0, r]).scale.setScalar(.58));
   }
+  await tick();
   // Фотокарточки с элементами приложения
   const cards = [];
   await Promise.all([['c-guide', -1.5, .28, .13], ['c-ill', -1.38, -1.5, -.1], ['c-david', 2.02, 1.5, -.12], ['c-map', 2.1, -1.55, .09]].map(async ([n, x, y, r], i) => {
@@ -188,6 +196,7 @@ export async function createScene(el, { mobile, still }) {
   const TX = { logo: logoTex };
   function setScreen(a, b, m) { for (const n of [a, b]) if (!(n in TX)) { TX[n] = null; load(n).then(t => TX[n] = t || logoTex); } screenM.uniforms.a.value = TX[a] || TX.last || logoTex; screenM.uniforms.b.value = TX[b] || screenM.uniforms.a.value; screenM.uniforms.m.value = TX[b] ? m : 0; if (TX[a]) TX.last = TX[a]; }
 
+  await tick();
   // Окна, выступающие из экрана
   const wins = [];
   const winG = flat(1, 1200 / 780, .09), winB = slab(1.01, 1200 / 780 + .01, .035, .095, .01), winBM = new THREE.MeshStandardMaterial({ color: 0x55656b, metalness: .4, roughness: .3, transparent: true });
@@ -237,6 +246,7 @@ export async function createScene(el, { mobile, still }) {
   const pieces = mkTiles(), flow = mkTiles();
   const scat = Array.from({ length: N }, (_, i) => { const a = i * 2.39996, r = .5 + 3.6 * Math.sqrt((i + .5) / N), x = Math.cos(a) * r * 1.28; let y = Math.sin(a) * r * .78; if (!mobile && Math.abs(x) > 1.2 && Math.abs(y) < 1.25) y = (y < 0 ? -1 : 1) * (1.3 + rnd() * 1.1); if (mobile) y = clamp(y * .46, -1.3, 1.15); return { x, y, z: rnd() * 4.4 - 2.9, rx: rnd() - .5, ry: rnd() * 1.4 - .7, rz: rnd() - .5, d: rnd(), s: .3 + rnd() * .22 }; });
 
+  await tick();
   // ---------- Глобус ----------
   const globe = new THREE.Group(); scene.add(globe);
   const GR = .92, gp = []; for (let i = 0; i < 1500; i++) { const y = 1 - 2 * (i + .5) / 1500, r = Math.sqrt(1 - y * y), a = i * 2.39996; if (Math.sin(a * 2 + y * 4) + Math.cos(y * 7 + a) > -.45) gp.push(Math.cos(a) * r * GR, y * GR, Math.sin(a) * r * GR); }
@@ -258,6 +268,7 @@ export async function createScene(el, { mobile, still }) {
     fragmentShader: 'varying float a;void main(){float r=length(gl_PointCoord-.5);if(r>.5||a<.01)discard;gl_FragColor=vec4(vec3(1.),a);}' });
   globe.add(new THREE.Points(aG, arcM));
 
+  await tick();
   // ---------- Ключи ----------
   const keyM = new THREE.MeshStandardMaterial({ color: 0xb8e026, metalness: .75, roughness: .28 }), keys = [];
   const mkKey = () => {
@@ -368,5 +379,11 @@ export async function createScene(el, { mobile, still }) {
     if (!empty && S.w > 0) { mode(S.mb, P); renderer.setRenderTarget(B); renderer.clear(); renderer.render(scene, cam); }
     renderer.setRenderTarget(null); renderer.render(post, pc);
   }
-  return { render, resize, setScreen, load, renderer, THREE };
+  // Прогрев: шейдеры собираются в фоне, текстуры уходят в видеокарту по одной
+  async function warm() {
+    renderer.setRenderTarget(A); const job = renderer.compileAsync(scene, cam); renderer.setRenderTarget(null); await job; await renderer.compileAsync(post, pc);
+    const maps = new Set(); scene.traverse(o => { const m = o.material; if (m) for (const x of [m.map, ...Object.values(m.uniforms || {}).map(u => u.value)]) if (x && x.isTexture && x.image) maps.add(x); });
+    for (const x of maps) { renderer.initTexture(x); await tick(); }
+  }
+  return { warm, render, resize, setScreen, load, renderer, THREE };
 }
