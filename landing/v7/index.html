@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Bible Super App</title>
+<meta name="claude:search" content="Лендинг Bible Super App, платформы библейских инструментов. При прокрутке 3D-телефон лежит на столе, рассыпается на иконки форматов и собирается обратно, видна в чертеже, рентгене и тепловизоре. Есть дорожная карта, цель сбора, программа «1+1», уровни партнёрства и вопросы.">
+<meta name="description" content="Платформа библейских инструментов. Объединяем разработки христианского сообщества в одном месте.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1012">
+<link rel="icon" href="img/mark.webp">
+<link rel="preload" href="fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div id="pre" aria-hidden="true"><svg viewBox="0 0 400 620"><g class="g"><path d="M90 0V620M310 0V620M0 80H400M0 540H400"/></g><rect class="fill" x="90" y="80" width="220" height="460" rx="34"/><rect class="o" x="90" y="80" width="220" height="460" rx="34"/><g class="h"><path d="M160 80h80M160 540h80M90 270v80M310 270v80"/><path class="d" d="M160 80h.1M240 80h.1M160 540h.1M240 540h.1M90 270h.1M90 350h.1M310 270h.1M310 350h.1"/><path class="q" d="M200 80h.1M200 540h.1M90 310h.1M310 310h.1"/></g></svg></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header id="top">
+  <a class="logo" href="#hero" aria-label="Bible Super App, в начало"><img src="img/logo.webp" alt="Bible Super App" width="800" height="212"></a>
+  <nav id="nav" aria-label="Разделы"><a href="#problem">Идея</a><a href="#lens">Писание</a><a href="#roadmap">План</a><a href="#levels">Партнёрство</a><a href="#faq">Вопросы</a></nav>
+  <button id="menu" aria-expanded="false" aria-controls="nav">Меню</button>
+</header>
+<a id="tab" href="https://claude.ai/artifact/QdxizmHXtAJhKfRhTHywpe" target="_blank" rel="noopener"><i></i><span>Открыть прототип</span></a>
+<div id="more" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="m8 11 4 4 4-4"/></svg>Листайте дальше</div>
+
+<main>
+<section id="hero" data-h="210"><div class="st">
+  <div class="title" data-on="-1,.22"><p>Прототип готов · Сбор на MVP</p><h1 aria-label="Bible Super App"><span>Bible</span> <span>Super App</span></h1></div>
+  <div class="lead" data-on="-1,.18"><h2 data-split>Платформа библейских инструментов</h2></div>
+  <div class="plate" data-on="-1,.26"><p>Объединяем разработки христианского сообщества в одном месте.</p><div><a class="btn" href="https://claude.ai/artifact/QdxizmHXtAJhKfRhTHywpe" target="_blank" rel="noopener">Открыть прототип</a><a class="lnk" href="#levels">Стать партнёром</a></div></div>
+</div></section>
+
+<section id="problem" data-h="820"><div class="st">
+  <h2 class="side l" data-split data-on=".02,.47">Уже существуют инструменты для изучения Библии</h2>
+  <ul class="fmt side r" data-on=".06,.45" id="fmt"><li>Иллюстрация</li><li>Персонаж</li><li>Карта</li><li>Путеводитель</li><li>Игра</li></ul>
+  <h2 class="side l" data-split data-on=".62,1.2">Но почему молодёжь ими не пользуется?</h2>
+  <p class="side r txt" data-split data-on=".68,1.2">Библейские инструменты разбросаны по разным приложениям — между ними неудобно переключаться во время чтения.</p>
+</div></section>
+
+<section id="solution" data-h="520"><div class="st">
+  <svg class="cross" viewBox="0 0 500 500" data-on=".1,.9" aria-hidden="true"><rect x="1" y="1" width="498" height="498"/><circle cx="250" cy="250" r="236"/><path d="M250 6v22M250 472v22M6 250h22M472 250h22"/><circle class="p" cx="470" cy="30" r="5"/></svg>
+  <h2 class="wide" data-split data-on=".26,.9">Объединяем инструменты в&nbsp;одном приложении</h2>
+  <p class="under" data-split data-on=".42,.9">Подключайте и открывайте любые форматы прямо в тексте Библии</p>
+</div></section>
+
+<section id="how" data-h="1500"><div class="st">
+  <h2 id="howt" aria-label="Как это работает?"><span>Как это работает?</span></h2>
+  <div id="cap" aria-live="off"></div>
+  <div id="strip" aria-hidden="true"></div>
+  <div id="frame"><i class="pt"></i><svg class="tick" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="190"/><path d="M200 10v22M200 368v22M10 200h22M368 200h22"/></svg><div id="slides"></div></div>
+</div></section>
+
+<section id="lens" data-h="1000"><div class="st">
+  <aside id="pane">
+    <ol id="pts">
+      <li><svg data-i="shield-check"></svg><h3 data-split>Текст защищен.</h3><p data-split>Инструменты не могут менять текст Писания или встраивать в него вставки — контент и материалы открываются отдельными окнами.</p></li>
+      <li><svg data-i="scan-eye"></svg><h3 data-split>Инструменты модерируются.</h3><p data-split>В общем каталоге — проверенные материалы с авторами, источниками и статусом; непроверенные инструменты — в отдельном разделе.</p></li>
+      <li><svg data-i="moon"></svg><h3 data-split>Писание остается бесплатным.</h3><p data-split>Полный текст Библии всегда бесплатен. Подписка открывает доступ к инструментам Мастерской.</p></li>
+      <li><svg data-i="globe"></svg><h3 data-split>Подписка доступна для каждого.</h3><p data-split>Благодаря программе «1+1» мы передаём подарочные ключи через церкви тем, кто не может самостоятельно оплатить подписку.</p></li>
+    </ol>
+    <h2>Инструменты меняются. Писание остается неизменным</h2>
+  </aside>
+  <svg id="shield" viewBox="0 0 100 116" aria-hidden="true"><path class="b" d="M50 4 94 20v36c0 28-18 46-44 56C24 102 6 84 6 56V20Z"/><path pathLength="1" d="M50 4 94 20v36c0 28-18 46-44 56C24 102 6 84 6 56V20Z"/><path pathLength="1" d="m30 56 14 14 27-29"/></svg>
+  <div id="scale" aria-hidden="true"><i></i></div>
+</div></section>
+
+<section id="founder" data-h="1000"><div class="st">
+  <div id="sk" aria-hidden="true"></div>
+  <div id="ph"><svg viewBox="0 0 220 460" aria-hidden="true"><rect class="o" x="1" y="1" width="218" height="458" rx="34"/><g class="h"><path d="M70 1h80M70 459h80M1 190v80M219 190v80"/><path class="d" d="M70 1h.1M150 1h.1M70 459h.1M150 459h.1M1 190h.1M1 270h.1M219 190h.1M219 270h.1"/><path class="q" d="M110 1h.1M110 459h.1M1 230h.1M219 230h.1"/></g></svg><div class="who"><span>Место для фото основателя</span></div></div>
+  <h2 class="fh" data-split data-on=".04,.6">Почему я занимаюсь этим проектом?</h2>
+  <div class="ft" data-on=".08,.3"><p data-split>Семь лет я служил подросткам и видел, как многим из них сложно читать Библию самостоятельно. В августе 2024 года я получил призыв от Бога и дал обет создать приложение, которое поможет молодежи изучать Библию.</p><p data-split>Ради этого я оставил IT-бизнес и посвятил себя проекту.</p></div>
+  <div class="ft" data-on=".34,.6"><p data-split>Два года я исследовал современные инструменты для изучения Писания. Я пытался собрать лучшие из них вместе, пока не пришёл к главному выводу:</p><p data-split><b>Нужно объединить не только инструменты, но и тех, кто их создаёт.</b></p></div>
+  <p class="vis" data-split data-on=".68,.95">Так появилось видение Bible Super App.</p>
+  <div id="word" aria-hidden="true"><img src="img/mark.webp" alt="" width="244" height="187"><b>Bible</b><b>Super</b><b>App</b></div>
+</div></section>
+
+<section id="progress" data-h="420"><div class="st">
+  <div class="mid" data-on=".2,.86"><h2 data-split>Текущий прогресс разработки:</h2><p data-split>Уже создан работающий прототип приложения. Следующий этап — формирование команды и разработка первой версии.</p><div class="row"><a class="btn" href="#founder">Посмотреть свидетельство</a><a class="btn dk" href="#levels">Как поддержать разработку?</a></div></div>
+</div></section>
+
+<section id="roadmap" data-h="320"><div class="st">
+  <h2 data-split data-on=".12,1.3">Дорожная карта проекта</h2>
+  <ol id="road" data-on=".2,1.3">
+    <li><button aria-expanded="false"><b>01.</b><span>Прототип — завершено</span></button><p>Работающие примеры инструментов на материале Евангелия от Иоанна.</p></li>
+    <li class="open now"><button aria-expanded="true"><b>02.</b><span>Финансирование — сейчас</span></button><p>Сбор средств на разработку и привлечение авторов-партнёров.</p></li>
+    <li><button aria-expanded="false"><b>03.</b><span>Первая версия — 8 месяцев</span></button><p>Android и iOS. Полный текст Библии, несколько переводов и Мастерская с инструментами нашей команды и приглашённых авторов.</p></li>
+    <li><button aria-expanded="false"><b>04.</b><span>Открытая Мастерская</span></button><p>Возможность публикации инструментов для всех авторов и дальнейшее развитие платформы.</p></li>
+  </ol>
+  <p class="note" data-on=".2,1.3">Расширение Мастерской потребует отдельного финансирования.</p>
+</div></section>
+
+<section id="goal" data-h="640"><div class="st">
+  <div class="leafs" aria-hidden="true"></div>
+  <div class="sum"><p class="k">Мы собираем средства на разработку</p><h2 aria-label="$60 000 на создание первой версии приложения"><b>$60&nbsp;000</b><span>на создание первой версии приложения.</span></h2>
+  <div class="gx"><p>Средства пойдут на сбор команды, создание платформы и запуск Мастерской с инструментами первых авторов-партнёров.</p><p><b>Срок разработки — 8 месяцев.</b></p><div class="row"><a class="btn dk" href="#levels">Стать партнёром</a><a class="btn ln" href="#contacts" data-soon>Поддержать разово</a></div></div></div>
+  <canvas class="pg a" aria-hidden="true"></canvas><canvas class="pg b" aria-hidden="true"></canvas>
+</div></section>
+
+<section id="costs" class="light">
+  <div class="cards">
+    <article class="c1"><h3>Собираем $60 000</h3><p>На создание 1-й версии приложения</p><p class="s">Команда, ядро, инструменты авторов.</p><b aria-hidden="true">60</b></article>
+    <article class="c2"><h3>Привлекаем партнёров</h3><div class="orb"><span>Boosty</span></div><p>Собираем через ежемесячные партнерские подписки на Boosty, разово поддержать тоже можно.</p></article>
+    <article class="c3"><h3>На что пойдут средства?</h3><div class="dial"><ul id="dial"><li><b>$24 000</b> оплата специалистов</li><li><b>$12 000</b> Мастерская и серверы</li><li><b>$9 000</b> аудит и тестирование</li><li><b>$6 000</b> дизайн и контент</li><li><b>$6 000</b> Тестирование и выпуск</li><li><b>$3 000</b> Сервисы и резерв</li></ul></div></article>
+  </div>
+  <p class="foot">Срок разработки — 8 месяцев после сбора всей суммы.</p>
+</section>
+
+<section id="invite">
+  <div class="ih"><h2 data-split>Приглашаю вас стать партнёром проекта</h2><p data-split>Сегодня я продолжаю разработку своими силами. Благодаря регулярной поддержке партнёров я смогу собрать команду, с которой мы реализуем первую версию Bible Super App.</p></div>
+  <h3 class="q">Что значит быть ранним партнёром?</h3>
+  <article><div><h4 data-split>Создавать вместе</h4><p data-split>Ваш вклад помогает финансировать разработку платформы и её инструментов.</p></div><img src="img/i-a.webp" alt="" loading="lazy" width="900" height="2000"></article>
+  <article><div><h4 data-split>Участвовать в развитии</h4><p data-split>Вы сможете первыми тестировать приложение и делиться своими предложениями.</p></div><img src="img/i-d.webp" alt="" loading="lazy" width="900" height="2000"></article>
+  <article><div><h4 data-split>Видеть результат</h4><p data-split>Каждый месяц вы будете получать финансовые отчёты и новости разработки.</p></div><img src="img/i-b.webp" alt="" loading="lazy" width="900" height="2000"></article>
+</section>
+
+<section id="one" data-h="760"><div class="st">
+  <div class="oh"><h2>Программа «1+1»</h2><p>Поддерживая проект, вы помогаете другим</p></div>
+  <div id="rail"></div>
+</div></section>
+
+<section id="levels">
+  <div class="lh"><h2>Выберите уровень партнерской поддержки</h2>
+  <div id="tabs" role="tablist" aria-label="Уровни"><button role="tab" aria-selected="false">Партнёр</button><button role="tab" aria-selected="true">Партнёр «1+1»</button><button role="tab" aria-selected="false">Партнёр разработки</button></div></div>
+  <div class="ld" id="ld" role="tabpanel" aria-live="polite"></div>
+  <div class="every"><h3>Каждый ранний партнёр получает</h3><ul><li>Доступ к сообществу партнеров.</li><li>Ежемесячные отчёты.</li><li>Ранний доступ к приложению.</li><li>Особый статус в BSA.</li><li>30 дней доступа к Мастерской за каждый месяц поддержки.</li></ul></div>
+  <div class="tbl" id="tbl"></div>
+</section>
+
+<section id="ways">
+  <h2>Как ещё можно поддержать проект?</h2>
+  <dl><dt>Всем желающим помочь:</dt><dd><button class="btn" id="share">Поделиться проектом с другими</button></dd>
+  <dt>Церквям, организациям и меценатам:</dt><dd><a class="btn" href="#contacts" data-soon>Обсудить партнёрство</a></dd>
+  <dt>Авторам и специалистам:</dt><dd><a class="btn" href="#contacts" data-soon>Предложить инструмент</a><a class="btn" href="#contacts" data-soon>Присоединиться к команде</a><small>Ищем разработчиков, дизайнеров, богослова, художников и авторов</small></dd></dl>
+</section>
+
+<section id="faq"><h2>Частые вопросы</h2><div>
+<details open><summary>Можно ли читать Библию бесплатно?</summary><p>Да. Подписка понадобится только для инструментов Мастерской.</p></details>
+<details><summary>Сколько будет стоить подписка после запуска?</summary><p>Цену ещё определяем. Суммы выше — взносы на разработку.</p></details>
+<details><summary>Какие переводы будут доступны?</summary><p>Планируем несколько переводов на русском и английском языках. Список опубликуем отдельно.</p></details>
+<details><summary>Когда выйдет первая версия?</summary><p>Планируем выпустить её через восемь месяцев после сбора $60 000.</p></details>
+<details><summary>Кто сможет публиковать инструменты?</summary><p>Сначала команда и приглашённые партнёры. После расширения Мастерской — все авторы.</p></details>
+<details><summary>Как будут проверять материалы?</summary><p>Проверим работу инструмента, источники и богословское содержание. Новые работы до проверки разместим отдельно.</p></details>
+<details><summary>Как будут учитываться различия между конфессиями?</summary><p>Вы сможете выбирать материалы по автору и источникам. Правила богословской проверки ещё обсуждаются.</p></details>
+<details><summary>Когда партнёры получат доступ?</summary><p>Пригласим вас, когда первая версия будет готова к раннему тестированию.</p></details>
+<details><summary>Как работают подарочные ключи?</summary><p>Каждый ключ даёт 30 дней доступа к Мастерской. Вы сможете подарить его близкому, а мы передадим ещё один через церковь.</p></details>
+<details><summary>Что будет, если я прекращу поддержку?</summary><p>Накопленные дни и ключи копятся и сохраняются. Новые начисления остановятся.</p></details>
+<details><summary>Что будет, если собрать $60 000 не удастся?</summary><p>Я продолжу разработку самостоятельно, но сроки выпуска будут неопределёнными. Полный сбор позволит сформировать команду и выпустить первую версию за планируемые восемь месяцев.</p></details>
+<details><summary>Как помочь без финансового участия?</summary><p>Покажите прототип своей общине или предложите помощь по специальности.</p></details>
+<details><summary>Как предложить инструмент?</summary><p>Пришлите описание идеи и пример отрывка, который она поможет понять.</p></details>
+</div></section>
+
+<section id="final" data-h="230"><div class="st">
+  <div class="fin"><h2 data-split data-on=".2,2">Приглашаю вас присоединиться к проекту, который однажды поможет кому-то открыть Библию.</h2><div class="row" data-on=".3,2"><a class="btn" href="#levels">Стать партнёром</a><a class="btn dk" href="#contacts" data-soon>Предложить помощь</a></div></div>
+  <footer id="contacts"><p id="soon" role="status"></p><ul><li>Telegram</li><li>Instagram</li><li>Discord</li><li>WhatsApp</li><li>Электронная почта</li></ul><small>© 2026 Bible Super App</small></footer>
+</div></section>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
