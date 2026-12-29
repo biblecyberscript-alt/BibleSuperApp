@@ -133,7 +133,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); font: 500 14px/1.45 v
 .lb-place.k-site .dot { width: 4px; height: 4px; border: 0; background: #fff; }
 .lb-place.k-summit .dot { background: none; border-width: 0 3.5px 6px; filter: none; }
 .lb-place.k-capital .dot { opacity: 1; }
-.lb-place.sel .dot { background: var(--sc, var(--lime)); }
+.lb-place.sel .dot { background: #2173ff; }
 .lb-place.dotonly span { display: none; }
 .lb-place.flip { flex-direction: row-reverse; }
 .bm[data-layer="light"] .lb-place { color: #fff; text-shadow: 0 0 3px rgba(10, 18, 22, .95), 0 1px 6px rgba(10, 18, 22, .8); }
@@ -154,8 +154,8 @@ body { margin: 0; background: var(--bg); color: var(--fg); font: 500 14px/1.45 v
 .pd.k-city { width: 5px; height: 5px; }
 .pd.k-capital { width: 5px; height: 5px; border-radius: 1px; box-shadow: 0 0 0 1px rgba(10, 18, 22, .8), 0 0 0 2px #fff; }
 .pd.k-summit { width: 0; height: 0; border-radius: 0; background: none; border: solid transparent; border-width: 0 3.5px 6px; border-bottom-color: #fff; }
-.pd.sel { background: var(--sc, var(--lime)); }
-.pd.k-summit.sel { background: none; border-bottom-color: var(--sc, var(--lime)); }
+.pd.sel, .bm[data-map] .pd.sel:not(.k-summit), .bm[data-layer="light"] .pd.sel:not(.k-summit) { background: #fff; box-shadow: 0 0 0 3px #2173ff, 0 0 12px 4px rgba(255, 255, 255, .8); z-index: 3; }
+.pd.k-summit.sel { background: none; box-shadow: none; border-bottom-color: #fff; filter: drop-shadow(0 0 2px #2173ff) drop-shadow(0 0 1px #2173ff); }
 .bm[data-layer="light"] .pd { box-shadow: 0 0 0 1px rgba(10, 18, 22, .7); }
 .bm[data-layer="light"] .pd.k-capital { box-shadow: 0 0 0 1px rgba(10, 18, 22, .8), 0 0 0 2px #fff, 0 0 0 3px rgba(10, 18, 22, .6); }
 .bm[data-layer="light"] .pd.k-summit { box-shadow: none; filter: drop-shadow(0 0 1px rgba(10, 18, 22, .9)); }
@@ -173,7 +173,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); font: 500 14px/1.45 v
 .bm canvas { -webkit-touch-callout: none; }
 .lb-place { z-index: 2; } .pd { z-index: 1; } .lb.back { z-index: 0; } .lb.back.on { opacity: .5; }
 .lb-place span { background: rgba(12, 20, 24, .64); padding: 1px 6px 2px; border-radius: 6px; text-shadow: none; }
-.lb-place.sel span { background: rgba(12, 20, 24, .88); box-shadow: inset 0 0 0 1px var(--sc, rgba(200, 240, 60, .6)); }
+.lb-place.sel, .bm[data-map] .lb-place.sel, .bm[data-layer="light"] .lb-place.sel { color: #0d1c3a; z-index: 3; } .lb-place.sel span, .bm[data-map] .lb-place.sel span { background: #fff; color: #0d1c3a; box-shadow: 0 0 0 2px #2173ff, 0 2px 10px rgba(0, 40, 120, .45); text-shadow: none; }
 .bm-chips button.on { background: var(--lime); color: var(--lime-ink); border-color: var(--lime); }
 .bm-route { display: grid; gap: 2px; }
 .bm[data-desk="1"] .bm-sheet { left: auto; right: var(--gr); top: 64px; bottom: 16px; width: 340px; max-height: none; border-radius: 16px; border-bottom: 1px solid var(--line); transform: translateX(calc(100% + 40px)); }
@@ -715,6 +715,8 @@ flat in uvec4 vM; flat in uvec4 vN; flat in vec3 vSelC; in float vFoc; in float 
 uniform vec3 uLight; uniform vec4 uVis; uniform vec4 uLay; uniform vec4 uSel; uniform vec2 uFade;
 uniform highp int uSelM, uHovM, uStM; uniform float uHovA; uniform float uStA; uniform highp uint uWatM, uWatH; uniform float uWatA; uniform float uT; uniform vec2 uFx; uniform float uQuiet;   // время, с; сила «живых» эффектов (0 на белом слое)   // маски выбранных и подсвеченных областей (бит = id области), маска водных объектов, сила подсветки воды
 const vec3 LUM = vec3(0.3, 0.55, 0.15);
+const vec3 PICK = vec3(0.13, 0.45, 1.0);   // синий край выбранного места: не теряется ни на зелени, ни на песке
+uniform vec4 uPlaces[8]; uniform highp int uPlN; uniform float uPlR;
 const vec3 WGLOW = vec3(0.62, 0.95, 1.0);   // свечение выбранной воды
 const vec2 DIRS[6] = vec2[6](vec2(1.0, 0.0), vec2(0.5, -0.8660254), vec2(-0.5, -0.8660254), vec2(-1.0, 0.0), vec2(-0.5, 0.8660254), vec2(0.5, 0.8660254));
 vec3 tint(vec3 c, vec3 t) { t = mix(t, vec3(1.0), 0.28); return t * mix(1.0, 0.86 / dot(t, LUM), 0.6) * (0.62 + 0.8 * dot(c, LUM)); }   // цвет государства ложится светом: рельеф под ним остаётся виден
@@ -809,7 +811,8 @@ void main() {
       }
       col = mix(col, WGLOW, 0.4 * wsel * coast * (1.0 - river));   // берег выбранного моря или озера светится
       col = mix(col, rivC, river * rv * mix(1.0, 0.7, uQuiet)); keep = max(keep, river * rv * (1.0 - uQuiet));   // реки поверх выделения и границ
-      { float cl = smoothstep(0.004, 0.02, fw); col = mix(col, tint(col, vSelC) + 0.06, mix(0.05, 0.38, cl) * vPl); col = mix(col, mix(vSelC, vec3(1.0), 0.25), (1.0 - smoothstep(0.05, mix(0.08, 0.2, cl), m)) * vPl * 0.75); }   // выбранное место: подсвеченный гекс
+      for (int q = 0; q < uPlN; q++) { float d = distance(vW, uPlaces[q].xy) / uPlR; col = mix(col, mix(vec3(1.0), PICK, 0.42), uPlaces[q].z * (1.0 - vPl) * 0.72 * (1.0 - smoothstep(0.9, 2.6, d))); }   // отсвет на земле вокруг
+      { float wr = max(0.13, fw * 2.0); col = mix(col, vec3(1.0), 0.92 * vPl); col = mix(col, PICK, (1.0 - smoothstep(wr - aa, wr + aa, m)) * vPl); keep = max(keep, vPl); }   // выбранное место: белый гекс с синим краем
     } else {
       col = mix(col, col * 1.06 + 0.012, (1.0 - smoothstep(0.015, 0.05 + aa, m)) * 0.14 * detail);   // сетка на воде едва заметна
       col = mix(col, mix(vec3(0.10, 0.60, 0.90), vec3(0.24, 0.78, 0.97), 1.0 - clamp(dot(uSeaA - vCol, vec3(1.0)) * 1.6, 0.0, 1.0)), 0.62 * wsel);   // выбранная вода — ровный свет: мелководье светлее, глубина насыщеннее, без узора
@@ -826,12 +829,11 @@ void main() {
     col *= vShade * mix(0.5, 0.92, lam) * mix(1.0, 0.62, smoothstep(0.0, 11.0, vDepth));
     if ((vM.z & bit) != 0u) col = mix(col, uRoadC * 0.85, (1.0 - smoothstep(0.1, 0.16, abs(vU) / mix(0.34, 1.0, smoothstep(7.0, 55.0, uHazeD)))) * uVis.w);
     if ((vM.y & bit) != 0u) col = mix(col, rivC * 0.9, (1.0 - smoothstep(0.35, 0.6, abs(vU))) * rv * 0.6);   // река спадает по уступу
-    col = lit(col, vSelC, (reg < 4 ? 0.4 : 0.24) * min(vSel, 1.0)); col = mix(col, vSelC, 0.3 * vPl);
+    col = lit(col, vSelC, (reg < 4 ? 0.4 : 0.24) * min(vSel, 1.0)); col = mix(col, mix(PICK, vec3(1.0), 0.45 * exp(-vDepth * 1.2)) * mix(0.8, 1.12, lam), 0.95 * vPl * (1.0 - smoothstep(${PLIFT.toFixed(2)} * 0.7, ${PLIFT.toFixed(2)} * 1.6, vDepth)));   // стенка светится сверху вниз
     if ((vM.w & bit) != 0u) col += vSelC * exp(-vDepth * 0.8) * ((vN.w & bit) != 0u ? 0.42 : 0.2) * vSel;
     if ((vN.z & 64u) != 0u) col += vec3(1.0, 0.97, 0.9) * exp(-vDepth * 2.6) * 0.14 * uFx.y;   // у гекса места светлая только крышка, стенка — обычный рельеф
-    col += vSelC * exp(-vDepth * 4.0) * 0.35 * vPl;
   }
-  if (kind < 0.5) col *= 1.0 - uFx.x * 0.13 * smoothstep(0.3, 0.7, (sin(vW.x * 0.021 + uT * 0.05) + sin(vW.y * 0.027 - uT * 0.04) + sin((vW.x + vW.y) * 0.013 + uT * 0.03)) / 3.0);   // тени облаков
+  if (kind < 0.5) col *= 1.0 - uFx.x * 0.13 * (1.0 - vPl) * smoothstep(0.3, 0.7, (sin(vW.x * 0.021 + uT * 0.05) + sin(vW.y * 0.027 - uT * 0.04) + sin((vW.x + vW.y) * 0.013 + uT * 0.03)) / 3.0);   // тени облаков
   col += vSelC * max(vSel - uSel.y, 0.0) * 0.3;   // вспышка на гребне волны
   if (uSelM != 0 && uSel.w > 0.0) col = mix(col, mix(vec3(dot(col, LUM)), col, 0.7) * 0.6, uSel.w * (1.0 - min(1.0, vSel * 3.0)) * (1.0 - keep));
   col = mix(col, mix(vec3(dot(col, LUM)), col, 0.75) * 0.66, uFoc.x * (1.0 - vFoc) * (1.0 - keepR) * mix(1.0, 0.4, min(1.0, vSel * 3.0)));   // выбранные области темнеют слабее остального   // выбраны места: всё вокруг темнеет, как на ближнем слое
