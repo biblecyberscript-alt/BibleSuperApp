@@ -720,7 +720,7 @@ uniform vec4 uPlaces[8]; uniform highp int uPlN; uniform float uPlR;
 const vec3 WGLOW = vec3(0.62, 0.95, 1.0);   // свечение выбранной воды
 const vec2 DIRS[6] = vec2[6](vec2(1.0, 0.0), vec2(0.5, -0.8660254), vec2(-0.5, -0.8660254), vec2(-1.0, 0.0), vec2(-0.5, 0.8660254), vec2(0.5, 0.8660254));
 vec3 tint(vec3 c, vec3 t) { t = mix(t, vec3(1.0), 0.28); return t * mix(1.0, 0.86 / dot(t, LUM), 0.6) * (0.62 + 0.8 * dot(c, LUM)); }   // цвет государства ложится светом: рельеф под ним остаётся виден
-vec3 lit(vec3 c, vec3 t, float k) { vec3 m = mix(c, tint(c, t), k); m = mix(m, vec3(dot(m, LUM)), 0.5 * k) * (1.0 + 0.2 * k); return m * mix(1.0, max(1.0, 1.24 * dot(c, LUM) / max(dot(m, LUM), 0.02)), min(1.0, 4.0 * k)); }   // лёгкий оттенок государства: земля под ним остаётся собой и не темнеет
+vec3 lit(vec3 c, vec3 t, float k, float pale) { if (pale == 0.0) t = max(t * 1.2 - 0.22, 0.0); vec3 m = mix(c, tint(c, t) * (pale == 0.0 ? 0.88 : 1.0), k); m = mix(m, vec3(dot(m, LUM)), pale * k) * (1.0 + 0.4 * pale * k); return m * mix(1.0, max(1.0, (pale == 0.0 ? 1.0 : 1.24) * dot(c, LUM) / max(dot(m, LUM), 0.02)), min(1.0, 4.0 * k)); }   // лёгкий оттенок государства: земля под ним остаётся собой и не темнеет
 uniform vec3 uSeaA, uRiverC, uRoadC, uSelC, uRock, uShore, uBg; uniform vec2 uExt;
 out vec4 o;
 const float A = 0.8660254;
@@ -786,7 +786,7 @@ void main() {
       { float rl = clamp(rimS * 1.6, -1.0, 1.0); col *= 1.0 + (rl > 0.0 ? 0.12 : 0.32) * rl * detail * uExt.x; }   // кромка уступа: на солнце блик, в тени темнее   // тёмная кромка там, где сосед ниже: уступ читается и на склоне, обращённом от камеры
       col = mix(col, col * 1.08 + 0.03, coast * 0.4 * detail);
       if (reg > 0) col = mix(col, vReg, uLay.x);   // слой «политической карты» на большой высоте
-      col = lit(col, vSelC, (reg < 4 ? 0.46 * (1.0 - 0.55 * vDry) : 0.28) * min(vSel, 1.0) + (reg < 4 ? 0.12 : 0.07) * hov * (1.0 - vSel));
+      col = lit(col, vSelC, (reg < 4 ? 0.6 * (1.0 - 0.5 * vDry) : 0.28) * min(vSel, 1.0) + (reg < 4 ? 0.12 : 0.07) * hov * (1.0 - vSel), reg < 4 ? 0.0 : 0.5);
       col = mix(col, uSelC, 0.46 * vAr * uArea.w);
       col = mix(col, vReg, max(bin * 0.3 * uLay.y, max(bin, bcell * max(1.0 - detail, 0.5)) * 0.5 * uLay.w) * (1.0 - vSel));   // с высоты приграничные клетки окрашены цветом своей области — цветная лента вдоль границы   // вблизи граница — тонкая линия и мягкая полоса цвета области с её стороны
       col = mix(col, mix(vReg * 0.58, mix(vReg, vec3(1.0), 0.35), uLay.y), border * uVis.z * (1.0 - vSel));
@@ -829,7 +829,7 @@ void main() {
     col *= vShade * mix(0.5, 0.92, lam) * mix(1.0, 0.62, smoothstep(0.0, 11.0, vDepth));
     if ((vM.z & bit) != 0u) col = mix(col, uRoadC * 0.85, (1.0 - smoothstep(0.1, 0.16, abs(vU) / mix(0.34, 1.0, smoothstep(7.0, 55.0, uHazeD)))) * uVis.w);
     if ((vM.y & bit) != 0u) col = mix(col, rivC * 0.9, (1.0 - smoothstep(0.35, 0.6, abs(vU))) * rv * 0.6);   // река спадает по уступу
-    col = lit(col, vSelC, (reg < 4 ? 0.4 : 0.24) * min(vSel, 1.0)); col = mix(col, mix(PICK, vec3(1.0), 0.45 * exp(-vDepth * 1.2)) * mix(0.8, 1.12, lam), 0.95 * vPl * (1.0 - smoothstep(${PLIFT.toFixed(2)} * 0.7, ${PLIFT.toFixed(2)} * 1.6, vDepth)));   // стенка светится сверху вниз
+    col = lit(col, vSelC, (reg < 4 ? 0.5 : 0.24) * min(vSel, 1.0), reg < 4 ? 0.0 : 0.5); col = mix(col, mix(PICK, vec3(1.0), 0.45 * exp(-vDepth * 1.2)) * mix(0.8, 1.12, lam), 0.95 * vPl * (1.0 - smoothstep(${PLIFT.toFixed(2)} * 0.7, ${PLIFT.toFixed(2)} * 1.6, vDepth)));   // стенка светится сверху вниз
     if ((vM.w & bit) != 0u) col += vSelC * exp(-vDepth * 0.8) * ((vN.w & bit) != 0u ? 0.42 : 0.2) * vSel;
     if ((vN.z & 64u) != 0u) col += vec3(1.0, 0.97, 0.9) * exp(-vDepth * 2.6) * 0.14 * uFx.y;   // у гекса места светлая только крышка, стенка — обычный рельеф
   }
@@ -1471,14 +1471,14 @@ function clampGoal(soft) {
 // ---------- слои по высоте: 1 — белая политическая карта, 2 — цветной рельеф, 3 — тёмный рельеф с яркими дорогами и постройками ----------
 const PAL = [
   { bg: '#0f171b', uSand: '#f4f2ee', uOchre: '#ece9e3', uGrass: '#eff3ea', uDesert: '#f6eedb', uGreenC: '#eaf1e2', uGreenD: '#dfeada', uRock: '#cfd2d5', uSnow: '#ffffff', uHazeC: '#e6eef2', uSeaA: '#d3ebf8', uSeaB: '#b9def3', uLake: '#aedaf3', uShore: '#eef8fd', uRiverC: '#3f9fe6', uRoadC: '#8d7a62', uSelC: '#b8e026' },
-  { bg: '#0f171b', uSand: '#e4d296', uOchre: '#cfa262', uGrass: '#a3ce58', uDesert: '#f0d186', uGreenC: '#7cc64b', uGreenD: '#3f9f48', uRock: '#a2a5a6', uSnow: '#ffffff', uHazeC: '#c9dfec', uSeaA: '#4cc3ee', uSeaB: '#2a98dc', uLake: '#5acef4', uShore: '#b5edff', uRiverC: '#2b96f2', uRoadC: '#fff4d2', uSelC: '#c8f03c' },
-  { bg: '#0a1013', uSand: '#665c41', uOchre: '#75562f', uGrass: '#4c6e3a', uDesert: '#8d6d31', uGreenC: '#3f7a3b', uGreenD: '#28592f', uRock: '#58626f', uSnow: '#cfd6da', uHazeC: '#22394a', uSeaA: '#2e97d6', uSeaB: '#2380c0', uLake: '#3fb0e6', uShore: '#7fd3f7', uRiverC: '#58c9ff', uRoadC: '#ffe7a0', uSelC: '#c8f03c' }
+  { bg: '#0f171b', uSand: '#e4d296', uOchre: '#cfa262', uGrass: '#a5c966', uDesert: '#f0d186', uGreenC: '#81bf58', uGreenD: '#48984f', uRock: '#a2a5a6', uSnow: '#ffffff', uHazeC: '#c9dfec', uSeaA: '#4cc3ee', uSeaB: '#2a98dc', uLake: '#5acef4', uShore: '#b5edff', uRiverC: '#2b96f2', uRoadC: '#fff4d2', uSelC: '#c8f03c' },
+  { bg: '#0a1013', uSand: '#665c41', uOchre: '#75562f', uGrass: '#4e6c3e', uDesert: '#8d6d31', uGreenC: '#43773f', uGreenD: '#2b5632', uRock: '#58626f', uSnow: '#cfd6da', uHazeC: '#22394a', uSeaA: '#2e97d6', uSeaB: '#2380c0', uLake: '#3fb0e6', uShore: '#7fd3f7', uRiverC: '#58c9ff', uRoadC: '#ffe7a0', uSelC: '#c8f03c' }
 ].map(p => Object.fromEntries(Object.entries(p).map(([k, v]) => [k, hex(v)])));
 const COLOR_KEYS = Object.keys(PAL[0]);
 // Цвета государств — единый источник для всей карты: выделение, лёгкая подсветка, граница, имя и тёмная/светлая темы.
 // sel — выделение на цветной карте; dark, light — заливка в темах «Тёмная» и «Светлая»
 const STATES = {
-  'u-judea':   { ids: [1, 2, 3],              sel: '#98ee38', dark: '#b5cf86', light: '#7ea34a' },   // Префектура Иудея — зелёный
+  'u-judea':   { ids: [1, 2, 3],              sel: '#58d92e', dark: '#b5cf86', light: '#7ea34a' },   // Префектура Иудея — зелёный
   'u-antipas': { ids: [4, 5],                 sel: '#4a86ff', edge: '#e9e2ff', dark: '#86aee6', light: '#4f86c6' },   // Ирод Антипа (Галилея, Перея) — синий
   '7':         { ids: [7],                    sel: '#ffd02e', dark: '#dcc078', light: '#d3a72c' },   // Десятиградие — жёлтый
   'u-salome':  { ids: [8, 9],                 sel: '#ff5148', dark: '#dd8d86', light: '#c9574c' },   // удел Саломии — красный
