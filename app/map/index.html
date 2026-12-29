@@ -584,6 +584,8 @@ function* classify(G) {
   }
   for (let p = 0; p < 3; p++) { const a = R0.slice(); for (let i = 0; i < n; i++) { if (!(i & 4095)) yield; if (kind[i] !== 0) continue; let sum = R0[i] * 2, w = 2; for (let d = 0; d < 6; d++) { const j = G.nb(i, d); if (j >= 0 && kind[j] === 0) { sum += R0[j]; w++; } } a[i] = sum / w; } R0 = a; }   // сглаживание
   for (let i = 0; i < n; i++) wet[i] = clamp(R0[i] / 600, 0, 1) * 255;
+  { let cur = [], seen = new Uint8Array(n); for (let i = 0; i < n; i++) if (kind[i] === 0 && G.river[i] & 63 && G.river[i] >> 6 < 2) { cur.push(i); seen[i] = 1; }   // у рек земля влажнее, к степи — плавно
+    for (let q = 0, m = Math.round(8 / s); q <= m; q++) { const nx = []; for (const i of cur) { wet[i] += (255 - wet[i]) * 0.3 * (1 - q / (m + 1)); for (let d = 0; d < 6; d++) { const j = G.nb(i, d); if (j >= 0 && kind[j] === 0 && !seen[j]) { seen[j] = 1; nx.push(j); } } } cur = nx; yield; } }
   for (const id of [3, 4, 5]) {   // озёра: заливка от ближайшей к подписи озёрной ячейки (не дальше 15 км)
     const a = D.areas.find(a => a.key === WKEY[id]), i0 = a ? G.nearest(a.x, a.y) : -1; if (i0 < 0) continue;
     const r0 = (i0 / cols) | 0, c0 = i0 - r0 * cols, k = Math.ceil(15 / s); let best = -1, bd = 225;
@@ -612,7 +614,6 @@ function* classify(G) {
 // ===== core/20-shaders.js
 // ядро: шейдеры гексов (VS/FS) и объектов (VSD/FSD), общий HEIGHT_GLSL
 // ---------- шейдеры гексов ----------
-const ROCK_H = 3, ROCK_PX = 6.5;   // скалы: предел высоты, км; с какого размера гекса на экране (px) вырастают
 const HEIGHT_GLSL = `
   float eS = ELEV; eS = eS > 500.0 ? 500.0 + (eS - 500.0) * 0.6 : eS;
   float hT = (eS - uH.x) * 0.001 * uH.y;
@@ -630,13 +631,12 @@ layout(location=0) in vec4 aV; layout(location=1) in float aU;
 layout(location=2) in vec2 aCell; layout(location=3) in float aElev; layout(location=4) in vec2 aGS;
 layout(location=5) in uvec4 aM; layout(location=6) in uvec4 aN; layout(location=7) in uvec4 aK;
 #ifdef ROCK
-layout(location=8) in vec4 aR0; layout(location=9) in vec4 aR1; layout(location=10) in vec4 aR2; layout(location=11) in vec4 aR3; layout(location=12) in vec4 aR4; out float vRy;   // 19 опорных высот скалы: середина, кольцо, углы, рёбра; последний байт — оттенок
-vec2 jig(float q) { return q > 6.5 ? vec2(0.0) : fract(sin(vec2(dot(mod(aCell, 89.0), vec2(1.7, 3.1)) + q * 5.3, dot(mod(aCell, 83.0), vec2(2.3, 1.3)) + q * 7.1)) * 437.58) * 0.18 - 0.09; }
+layout(location=8) in vec4 aR0; layout(location=9) in vec4 aR1; out float vRy; out float vRt; out vec3 vRn;   // aR0: место в клетке (км), размер, вытянутость вверх; aR1: поворот, с какого размера гекса видна, предел размера (км), оттенок
 #endif
 uniform mat4 uVP; uniform vec4 uGrid; uniform vec4 uH; uniform vec3 uGrowO; uniform float uPx;
 uniform vec4 uSel; uniform vec4 uSelO; uniform vec4 uPlaces[8]; uniform int uPlN; uniform float uPlR; uniform vec4 uFoc; uniform vec2 uExt;
 uniform vec3 uSand, uOchre, uGrass, uDesert, uGreenC, uGreenD, uRock, uSnow, uSeaA, uSeaB, uLake; uniform vec3 uRegC[26]; uniform vec3 uSelCs[26]; uniform int uSelM; uniform int uSelP; uniform float uRegA[26]; uniform float uSelPA; uniform vec2 uSelPB;
-out vec2 vP; out float vFace; out float vU; out vec3 vCol; out vec3 vReg; out float vShade; out float vDepth; out float vSel; out float vPl; out float vG; out float vDes; out vec2 vW; out float vFoc; out float vAr; out float vEl; out float vDist;
+out vec2 vP; out float vFace; out float vU; out vec3 vCol; out vec3 vReg; out float vShade; out float vDepth; out float vSel; out float vPl; out float vG; out float vDes; out float vDry; out vec2 vW; out float vFoc; out float vAr; out float vEl; out float vDist;
 flat out uvec4 vM; flat out uvec4 vN; flat out uint vR; flat out vec3 vSelC;
 uniform vec4 uArea; uniform int uAreaB; uniform highp usampler2D uRoute; uniform int uRouteOn; uniform sampler2D uJour; uniform int uJourOn; flat out vec2 vJ;
 void main() {
@@ -649,12 +649,11 @@ void main() {
   float gap = kind < 0.5 && (aN.x & 63u) == 0u ? 0.045 * uExt.x * smoothstep(8.0, 18.0, uPx * uGrid.z / wc) : 0.0;   // вода — сплошная гладь без швов
   float R = uGrid.z * 0.57735 * (1.0 - gap);
 #ifdef ROCK
-  float rh[20] = float[20](aR0.x, aR0.y, aR0.z, aR0.w, aR1.x, aR1.y, aR1.z, aR1.w, aR2.x, aR2.y, aR2.z, aR2.w, aR3.x, aR3.y, aR3.z, aR3.w, aR4.x, aR4.y, aR4.z, aR4.w);
-  float pxR = uPx * uGrid.z / wc, ry = (rh[int(aV.z)] + rh[int(aV.w)]) * ${(ROCK_H / 2).toFixed(2)}, up = ry > 0.02 ? 1.0 : 0.0;
-  ry *= 1.0 + aU * (fract(sin(dot(mod(aCell, 97.0), vec2(1.9, 2.7)) + aV.z * 3.7 + aV.w * 1.3) * 91.7) - 0.42) * 0.24 * smoothstep(24.0, 60.0, pxR);   // вблизи склон получает мелкий рельеф
-  vec2 rp = aV.xy + 0.5 * (jig(aV.z) + jig(aV.w)); if (up > 0.5) R = uGrid.z * 0.57735;   // стык с соседней скалой — без шва
-  ry *= smoothstep(${(ROCK_PX).toFixed(1)}, ${(ROCK_PX * 1.9).toFixed(1)}, pxR) * uExt.x * g; vRy = h + ry;
-  gl_Position = uVP * vec4(c.x + rp.x * R, h + ry + 0.012, c.y + rp.y * R, 1.0);
+  float pxR = uPx * uGrid.z / wc, S = min(5.6 * pow(max(pxR, 7.0) / 7.0, -0.44) * aR0.z, aR1.z) * smoothstep(aR1.y, aR1.y * 1.02, pxR) * mix(0.4, 1.0, smoothstep(aR1.y, aR1.y * 1.5, pxR));   // издалека горы крупные и редкие, ближе — мельче, а между ними вырастают новые
+  float cyR = cos(aR1.x), syR = sin(aR1.x), ry = aV.y * S * aR0.w * uExt.x * g;
+  vec2 rp = (aR0.xy + vec2(aV.x * cyR - aV.z * syR, aV.x * syR + aV.z * cyR) * S) / R; vRy = h + ry; vRt = aV.y;
+  { vec3 n = vec3(aV.w * aR0.w, 1.0, aU * aR0.w); vRn = normalize(vec3(n.x * cyR - n.z * syR, n.y, n.x * syR + n.z * cyR)); }
+  gl_Position = uVP * vec4(c.x + rp.x * R, h + ry, c.y + rp.y * R, 1.0);
 #define POS rp
 #else
 #define POS aV.xy
@@ -664,26 +663,26 @@ void main() {
   if (kind < 0.5) {   // игровые «биомы»: сухая степь → трава по влажности, пустыня, сочная зелень со спутника, скалы, снег
     float gr = aGS.x, rough = float(aN.w) / 255.0, wet = float(aN.y) / 255.0, veg = smoothstep(0.1, 0.46, gr);
     col = mix(uSand, uOchre, clamp(0.5 * smoothstep(150.0, 950.0, aElev) + 0.8 * rough, 0.0, 1.0));
-    col = mix(col, uGrass, 0.7 * smoothstep(0.46, 0.82, wet));
-    des = 1.0 - smoothstep(0.22, 0.42, wet);
+    col = mix(col, uGrass, 0.74 * smoothstep(0.34, 0.84, wet));
+    des = 1.0 - smoothstep(0.15, 0.52, wet);
     col = mix(col, uDesert, 0.9 * des);
     col = mix(col, mix(uGreenC, uGreenD, smoothstep(0.5, 0.95, gr)), veg);
     float rk = clamp(smoothstep(0.16, 0.48, rough) * smoothstep(160.0, 600.0, aElev) + 0.75 * smoothstep(950.0, 1650.0, aElev), 0.0, 1.0);   // изрезанные и высокие места — серая скала
     vec3 rock = uRock * mix(vec3(1.02, 1.0, 0.95), vec3(0.72, 0.765, 0.84), smoothstep(350.0, 1900.0, aElev));   // чем выше, тем темнее и холоднее камень
     rock = mix(rock, mix(uRock, uOchre, 0.62) * mix(1.0, 0.84, smoothstep(400.0, 1700.0, aElev)), 0.85 * (1.0 - smoothstep(0.2, 0.44, wet)));   // в сухих краях — песчаник, в тон пустыне
     col = mix(col, rock, rk * (1.0 - 0.45 * gr));
-    float dale = clamp((132.0 - float(aK.w)) / 90.0, 0.0, 1.0) * smoothstep(0.16, 0.34, wet) * (1.0 - rk) * (1.0 - smoothstep(900.0, 1500.0, aElev));   // долины и низины между гор зеленее склонов
-    if ((aM.y & 63u) != 0u && (aM.y >> 6u) < 2u) dale = max(dale, 0.75);   // у воды — зелёный луг
+    float dale = clamp((132.0 - float(aK.w)) / 90.0, 0.0, 1.0) * smoothstep(0.14, 0.44, wet) * (1.0 - rk) * (1.0 - smoothstep(900.0, 1500.0, aElev));   // долины и низины между гор зеленее склонов
+    if ((aM.y & 63u) != 0u && (aM.y >> 6u) < 2u) dale = max(dale, 0.6);   // у воды — зелёный луг
     col = mix(col, mix(uGrass, uGreenC, 0.45), 0.62 * dale * (1.0 - veg)); des *= 1.0 - dale;
 #ifdef ROCK
-    { float t = smoothstep(0.08, 1.15, ry), q = aR4.w; vec3 hue = mix(vec3(1.05, 0.99, 0.93), vec3(0.97, 0.995, 1.03), q);   // у каждой скалы свой оттенок; у подножия — точно цвет своего гекса
-      col = mix(col, mix(col, rock, 0.35) * hue * mix(1.0, 0.86, t), smoothstep(0.0, 0.3, t)); col = mix(col, uSnow, smoothstep(0.35, 0.9, ry + (aElev - 1900.0) * 0.0012) * smoothstep(1500.0, 1950.0, aElev) * 0.9); }
+    { float t = smoothstep(0.0, 0.9, aV.y), q = aR1.w; vec3 hue = mix(vec3(1.05, 0.99, 0.93), vec3(0.97, 0.995, 1.03), q);   // у каждой скалы свой оттенок; у подножия — точно цвет своего гекса
+      col = mix(col, mix(col, rock, 0.55) * hue * mix(1.0, 0.86, t), smoothstep(0.0, 0.3, t)); col = mix(col, uSnow, smoothstep(0.35, 0.75, aV.y + (aElev - 1900.0) * 0.0009) * smoothstep(1500.0, 1950.0, aElev) * 0.9); }
 #endif
     col = mix(col, uSnow, smoothstep(2150.0, 2700.0, aElev));
     des *= (1.0 - veg) * (1.0 - rk);
     rkO = rk; vlow = (1.0 - smoothstep(0.08, 0.3, rough)) * (1.0 - smoothstep(150.0, 600.0, aElev));
   } else if (kind < 1.5) col = mix(uSeaA, uSeaB, aGS.x); else col = uLake;
-  vDes = des; vW = c + POS * R;
+  vDry = kind < 0.5 ? (1.0 - smoothstep(0.18, 0.62, float(aN.y) / 255.0)) * (1.0 - 0.6 * aGS.x) : 0.0; vDes = des; vW = c + POS * R;
   vFoc = 1.0 - smoothstep(3.0, 10.0, md);
   float aw = 1.0 - smoothstep(uArea.z * 0.3, uArea.z, distance(c, uArea.xy)), bm = uAreaB == 1 ? clamp(des * 1.6, 0.0, 1.0) : uAreaB == 2 ? vlow : uAreaB == 3 ? rkO : 1.0;
   vAr = kind < 0.5 ? aw * mix(0.25, 1.0, bm) : 0.0;   // природная область: мягкое пятно, гуще там, где местность соответствует (пустыня, низина, горы)
@@ -691,16 +690,20 @@ void main() {
   vJ = uJourOn == 1 ? texelFetch(uJour, ivec2(aCell), 0).rg : vec2(0.0);
   vCol = col; vReg = uRegC[int(aM.x)]; vSelC = uSelCs[int(aM.x)]; vShade = aGS.y * 1.59375 * (1.0 - 0.3 * float(aK.z) / 255.0 * uExt.x) * (1.0 + 0.12 * (float(aK.w) - 128.0) / 127.0 * uExt.x); vP = POS; vFace = aV.w; vU = aU; vDepth = (1.0 - aV.z) * h;
 #ifdef ROCK
-  vFace = -1.0; vU = 0.0; vDepth = 0.0;
+  vFace = -1.0; vU = 0.0; vDepth = 0.0; vP = vec2(0.0);
 #endif
-  vSel = sel; vPl = pl; vG = g; vM = aM; vN = uvec4(aN.x, aK.x, aN.z, aK.y);   // во фрагментный шейдер: берег, кромки уступов, вид+вода, внешние границы
+  vSel = sel; vPl = pl; vG = g; vM = aM; vN = uvec4(aN.x, aK.x, aN.z, aK.y);
+#ifdef ROCK
+  vM = uvec4(aM.x, 0u, 0u, 0u); vN = uvec4(0u, 0u, aN.z & 63u, 0u);   // реки, дороги и границы рисует сам гекс
+#endif
+    // во фрагментный шейдер: берег, кромки уступов, вид+вода, внешние границы
 }`;
 const FS = `#version 300 es
 precision highp float;
 #ifdef ROCK
-in float vRy;
+in float vRy; in float vRt; in vec3 vRn;
 #endif
-in vec2 vP; in float vFace; in float vU; in vec3 vCol; in vec3 vReg; in float vShade; in float vDepth; in float vSel; in float vPl; in float vG; in float vDes; in vec2 vW;
+in vec2 vP; in float vFace; in float vU; in vec3 vCol; in vec3 vReg; in float vShade; in float vDepth; in float vSel; in float vPl; in float vG; in float vDes; in float vDry; in vec2 vW;
 flat in vec2 vJ; uniform vec3 uFogC;
 flat in uvec4 vM; flat in uvec4 vN; flat in vec3 vSelC; in float vFoc; in float vAr; in float vEl; in float vDist; flat in uint vR; uniform vec3 uHazeC; uniform float uHazeD; uniform vec4 uFoc; uniform vec4 uArea;
 uniform vec3 uLight; uniform vec4 uVis; uniform vec4 uLay; uniform vec4 uSel; uniform vec2 uFade;
@@ -740,7 +743,13 @@ void main() {
   uint cls = vM.y >> 6u; float rv = max(cls == 0u ? 1.0 : (cls == 1u ? uVis.x : uVis.y), wsel);
   vec3 rivC = mix(mix(uRiverC, vec3(0.35, 0.78, 0.96), 0.35 * whov), vec3(0.30, 0.80, 1.0), wsel);
   if (vFace < -0.5) {
-    vec2 p = vP; float fw = fwidth(p.x) + fwidth(p.y), aa = fw * 0.75, detail = 1.0 - smoothstep(0.22, 0.6, fw);
+    vec2 p = vP;
+#ifdef ROCK
+    float fw = max(1e-4, (fwidth(vW.x) + fwidth(vW.y)) * 0.8),
+#else
+    float fw = fwidth(p.x) + fwidth(p.y),
+#endif
+    aa = fw * 0.75, detail = 1.0 - smoothstep(0.22, 0.6, fw);
     float m = 9.0; vec2 nm = vec2(0.0); float stO = 0.0, river = 0.0, border = 0.0, bin = 0.0, bcell = 0.0, rim = 0.0, rimS = 0.0, selB = 0.0, selO = 0.0, coast = 0.0, rd0 = 9.0;
     float wR = max(cls == 0u ? 0.2 : (cls == 1u ? 0.115 : 0.075), fw * (cls == 0u ? 0.9 : 0.55)) * (1.12 + 0.3 * wsel) * mix(1.0, 0.55, uQuiet), wB = max(mix(0.075, 0.1, uLay.y), fw * 0.55);
     { vec3 q = vec3(p.x, dot(p, DIRS[1]), dot(p, DIRS[2])), aq = abs(q);   // ближайшее ребро — без цикла: три оси, знак даёт сторону
@@ -750,7 +759,7 @@ void main() {
       vec2 n = dirv(d); float e = A - dot(p, n); uint bit = 1u << uint(d);
       bool rvE = (vM.y & bit) != 0u; if (rvE) { river = max(river, 1.0 - smoothstep(wR - aa, wR + aa, e)); rd0 = min(rd0, e); }
       float eb = rvE ? e - wR * 1.15 : e;   // граница по реке — полосой вдоль берега, река остаётся посередине
-      if ((vM.w & bit) != 0u) { selB = max(selB, 1.0 - smoothstep(0.13 - aa, 0.13 + aa, eb)); if ((vN.w & bit) != 0u) selO = max(selO, 1.0 - smoothstep(0.22 - aa, 0.22 + aa, eb)); if ((vN.x & bit) == 0u) { float ow = (vN.w & bit) != 0u ? 1.0 : 0.0, wE = wB * mix(0.55, 1.6, ow); border = max(border, (1.0 - smoothstep(wE - aa, wE + aa, eb)) * mix(0.4, 1.0, ow)); bin = max(bin, (1.0 - smoothstep(0.0, 0.55, eb)) * ow); bcell = max(bcell, ow); } }
+      if ((vM.w & bit) != 0u) { selB = max(selB, 1.0 - smoothstep(0.13 - aa, 0.13 + aa, eb)); if ((vN.w & bit) != 0u) selO = max(selO, 1.0 - smoothstep(0.22 - aa, 0.22 + aa, eb)); if ((vN.x & bit) == 0u) { float ow = (vN.w & bit) != 0u ? 1.0 : 0.0, wE = wB * mix(0.55, 1.6, ow); border = max(border, (1.0 - smoothstep(wE - aa, wE + aa, eb)) * mix(0.4, 1.0, ow) * mix(0.62, smoothstep(0.17, 0.17 + 2.5 * aa + 0.02, abs(fract(dot(p, vec2(-n.y, n.x)) * 2.0) - 0.5)), detail)); bin = max(bin, (1.0 - smoothstep(0.0, 0.55, eb)) * ow); bcell = max(bcell, ow); } }
       if ((vN.w & bit) != 0u && (vN.x & bit) == 0u && ((uStM >> reg) & 1) == 1) stO = max(stO, 1.0 - smoothstep(0.3 - aa, 0.3 + aa, eb));
       if ((vN.y & bit) != 0u) { float rr = 1.0 - smoothstep(0.08 - aa, 0.08 + aa, e); rim = max(rim, rr); rimS += rr * (dot(normalize(vec3(n.x, 0.35, n.y)), uLight) - 0.15); }
       if ((vN.x & bit) != 0u) coast = max(coast, 1.0 - smoothstep(0.0, kind < 0.5 ? 0.14 : 0.5, e));
@@ -758,7 +767,8 @@ void main() {
     if (kind < 0.5) {
       float bev = (1.0 - smoothstep(0.0, 0.13, m)) * detail * uExt.x;   // мягкая фаска вместо жёсткой линии
 #ifdef ROCK
-      { vec3 wp = vec3(vW.x, vRy, vW.y), N = normalize(cross(dFdx(wp), dFdy(wp))); if (N.y < 0.0) N = -N; col *= mix(vShade, 1.0, 0.42) * mix(1.0, clamp(0.52 + 0.667 * dot(N, uLight), 0.52, 1.17), mix(1.0, 0.72, smoothstep(0.03, 0.09, fw))); rimS = 0.0; }   // грани скалы; ровная грань светла ровно как сам гекс
+      { vec3 wp = vec3(vW.x, vRy, vW.y), Nf = normalize(cross(dFdx(wp), dFdy(wp))); if (Nf.y < 0.0) Nf = -Nf; vec3 N = normalize(normalize(vRn) + 0.85 * Nf);   // грани видны, но мягкие
+        float up = mix(0.7, 1.0, max(smoothstep(0.0, 0.2, vRt), smoothstep(0.0, -0.12, vRt))); col *= mix(vShade, 1.0, 0.7 * up) * mix(1.0, clamp(0.44 + 0.778 * dot(N, uLight), 0.5, 1.24), up); col *= mix(1.0, 0.8, smoothstep(0.0, -0.6, vRt)); rimS = 0.0; }   // у подножия — цвет и свет своего гекса
 #else
       vec3 N = normalize(vec3(nm.x * bev * 0.45, 1.0, nm.y * bev * 0.45));
       col *= vShade * mix(1.0, dot(N, uLight) / uLight.y, 0.7) * (1.0 - 0.04 * bev);
@@ -770,18 +780,17 @@ void main() {
         float ns = mix(mix(HS(vec2(0.0)), HS(vec2(1.0, 0.0)), w.x), mix(HS(vec2(0.0, 1.0)), HS(vec2(1.0)), w.x), w.y);
         col *= 1.0 + (ns - 0.5) * 0.07 * (1.0 - smoothstep(0.02, 0.045, fw));
       }
-      if ((vN.z & 64u) != 0u) col = mix(col, vec3(0.90, 0.82, 0.64), uFx.y * mix(0.8, 0.62, detail) * (1.0 - smoothstep(0.62, 1.0, length(p) * mix((vN.x & 63u) != 0u ? 1.1 : 1.7, 1.0, smoothstep(0.004, 0.012, fw)))));   // земля под городом — утоптанная, к краю гекса переходит в поля
-      if ((vN.z & 64u) != 0u) { float far = smoothstep(0.02, 0.07, fw); col = mix(col, vec3(1.0, 0.96, 0.80), uFx.y * (0.3 * far + (0.5 + 0.3 * far) * (1.0 - smoothstep(0.05, 0.13 + 0.12 * far, m)))); }   // клетка города: светлая кайма, издалека ярче — видно, что её можно выбрать
+      if ((vN.z & 64u) != 0u) { float far = smoothstep(0.02, 0.07, fw); col = mix(col, vec3(1.0, 0.97, 0.84), uFx.y * (0.42 + 0.25 * far) * (1.0 - smoothstep(0.03, 0.14 + 0.16 * far, m))); }   // клетка города — та же земля, что вокруг; светится только край
       { float rl = clamp(rimS * 1.6, -1.0, 1.0); col *= 1.0 + (rl > 0.0 ? 0.12 : 0.32) * rl * detail * uExt.x; }   // кромка уступа: на солнце блик, в тени темнее   // тёмная кромка там, где сосед ниже: уступ читается и на склоне, обращённом от камеры
       col = mix(col, col * 1.08 + 0.03, coast * 0.4 * detail);
       if (reg > 0) col = mix(col, vReg, uLay.x);   // слой «политической карты» на большой высоте
-      col = lit(col, vSelC, (reg < 4 ? 0.46 : 0.2) * min(vSel, 1.0) + (reg < 4 ? 0.12 : 0.07) * hov * (1.0 - vSel));
+      col = lit(col, vSelC, (reg < 4 ? 0.46 * (1.0 - 0.55 * vDry) : 0.2) * min(vSel, 1.0) + (reg < 4 ? 0.12 : 0.07) * hov * (1.0 - vSel));
       col = mix(col, uSelC, 0.46 * vAr * uArea.w);
       col = mix(col, vReg, max(bin * 0.3 * uLay.y, max(bin, bcell * max(1.0 - detail, 0.5)) * 0.5 * uLay.w) * (1.0 - vSel));   // с высоты приграничные клетки окрашены цветом своей области — цветная лента вдоль границы   // вблизи граница — тонкая линия и мягкая полоса цвета области с её стороны
       col = mix(col, mix(vReg * 0.58, mix(vReg, vec3(1.0), 0.35), uLay.y), border * uVis.z * (1.0 - vSel));
       if (vM.z != 0u) {
-        float wd = max(0.08, fw * 0.5) * mix(1.0, 0.5, uQuiet), rd = roadDist(p, vM.z);
-        col = mix(col, col * 0.42, (1.0 - smoothstep(wd + 0.02, wd + 0.07 + aa, rd)) * uLay.z * (1.0 - uQuiet));   // тёмная кайма для контраста вблизи
+        float thin = mix(0.34, 1.0, smoothstep(7.0, 55.0, uHazeD)), wd = max(0.08 * thin, fw * 0.5) * mix(1.0, 0.5, uQuiet), rd = roadDist(p, vM.z);
+        col = mix(col, col * 0.42, (1.0 - smoothstep(wd + 0.02 * thin, wd + 0.07 * thin + aa, rd)) * uLay.z * (1.0 - uQuiet));   // тёмная кайма для контраста вблизи
         keep = (1.0 - smoothstep(wd - aa, wd + aa, rd)) * uVis.w * mix(1.0, 0.45, uQuiet); col = mix(col, uRoadC, keep);
       }
       if (vR != 0u) {   // путь между выбранными городами: светящаяся линия по дорогам
@@ -790,8 +799,8 @@ void main() {
         col = mix(col, mix(uSelC, vec3(1.0), 0.35 + 0.3 * sin(uT * 3.0 - (vW.x + vW.y) * 0.5)), core);
         keepR = max(core, halo * 0.85);
       }
-      col = mix(col, mix(vSelC, vec3(1.0), 0.3), selB * max(0.4 * vSel, 0.16 * hov));
-      col = mix(col, mix(vSelC, vec3(1.0), 0.3), selO * 0.85 * min(1.0, vSel));   // граница с другим государством — шире и ярче
+      col = mix(col, mix(vSelC, vec3(1.0), 0.6), selB * max(0.4 * vSel, 0.16 * hov));
+      col = mix(col, mix(vSelC, vec3(1.0), 0.6), selO * 0.85 * min(1.0, vSel));   // граница с другим государством — шире и ярче
       col = mix(col, mix(vSelC, vec3(1.0), 0.3), stO * 0.3 * uStA);   // выбран город — слегка подсвечена граница его государства
       if (rd0 < 8.0) {   // русло: тёмный берег даёт контраст на любой земле, у выбранной реки — голубой ореол
         float seen = rv * (1.0 - uQuiet);
@@ -815,11 +824,11 @@ void main() {
     col = mix(col, uRock, 0.4);   // обрывы каменные
     if (reg > 0) col = mix(col, vReg, uLay.x * 0.7);
     col *= vShade * mix(0.5, 0.92, lam) * mix(1.0, 0.62, smoothstep(0.0, 11.0, vDepth));
-    if ((vM.z & bit) != 0u) col = mix(col, uRoadC * 0.85, (1.0 - smoothstep(0.1, 0.16, abs(vU))) * uVis.w);
+    if ((vM.z & bit) != 0u) col = mix(col, uRoadC * 0.85, (1.0 - smoothstep(0.1, 0.16, abs(vU) / mix(0.34, 1.0, smoothstep(7.0, 55.0, uHazeD)))) * uVis.w);
     if ((vM.y & bit) != 0u) col = mix(col, rivC * 0.9, (1.0 - smoothstep(0.35, 0.6, abs(vU))) * rv * 0.6);   // река спадает по уступу
     col = lit(col, vSelC, (reg < 4 ? 0.4 : 0.24) * min(vSel, 1.0)); col = mix(col, vSelC, 0.3 * vPl);
     if ((vM.w & bit) != 0u) col += vSelC * exp(-vDepth * 0.8) * ((vN.w & bit) != 0u ? 0.42 : 0.2) * vSel;
-    if ((vN.z & 64u) != 0u) col += vec3(1.0, 0.97, 0.9) * exp(-vDepth * 2.2) * 0.3 * uFx.y;   // у гекса места светлая только крышка, стенка — обычный рельеф
+    if ((vN.z & 64u) != 0u) col += vec3(1.0, 0.97, 0.9) * exp(-vDepth * 2.6) * 0.14 * uFx.y;   // у гекса места светлая только крышка, стенка — обычный рельеф
     col += vSelC * exp(-vDepth * 4.0) * 0.35 * vPl;
   }
   if (kind < 0.5) col *= 1.0 - uFx.x * 0.13 * smoothstep(0.3, 0.7, (sin(vW.x * 0.021 + uT * 0.05) + sin(vW.y * 0.027 - uT * 0.04) + sin((vW.x + vW.y) * 0.013 + uT * 0.03)) / 3.0);   // тени облаков
@@ -863,7 +872,7 @@ void main() {
   float pS = min(S, 0.97 / max(length(aC.zw) + 0.3 * aS.x, 1e-3)), sS = pS;   // ничего не выходит за край гекса
   vec4 K = vec4(pS, sS, S * big.y, sS);
 #else
-  bool tr = aCol.a > 3.5 && aCol.a < 4.5; float up = 1.0; vec2 big = vec2(tr ? (aS.w < 1.0 ? mix(1.0, 0.68, smoothstep(26.0, 95.0, px)) : 1.0) * mix(1.0, 0.62, smoothstep(130.0, 330.0, px)) : 1.0);   // вблизи крупные деревья мельчают, рядом вырастают соседние — лес густеет
+  bool tr = aCol.a > 3.5 && aCol.a < 4.5; float up = 1.0; vec2 big = vec2(tr ? 3.7 * pow(max(px, 7.5), -0.46) : 1.0); if (tr) k = smoothstep(aS.w, aS.w * 1.02, px) * mix(0.45, 1.0, smoothstep(aS.w, aS.w * 1.5, px));   // издалека деревья крупные и редкие; ближе они мельчают, а между ними вырастают новые (aS.w — с какого размера гекса)
   vec4 K = vec4(1.0, big.x, big.y, big.x);
 #endif
   k *= g;
@@ -878,7 +887,7 @@ void main() {
   vec3 n = normalize(vec3(aNr.x * cy - aNr.z * sy, aNr.y + aE.w * 0.6, aNr.x * sy + aNr.z * cy));
   vSm = vec4(0.0);
 #ifdef NATURE
-  if (tr) { vec3 q = normalize(vec3(aP.x * 1.3, (aP.y - 0.55) * 1.5, aP.z * 1.3)); vSm = vec4(q.x * cy - q.z * sy, q.y, q.x * sy + q.z * cy, 1.0); }   // крона освещается как округлая, без граней
+  if (tr) vSm = vec4(aNr.x * cy - aNr.z * sy, aNr.y, aNr.x * sy + aNr.z * cy, length(aNr));   // крона освещается гладко; длина нормали — затенение под ярусом
 #endif
   vec3 col = aCol.rgb;   // aCol.a: 0 — свой цвет; иначе цвет из палитры слоя (1 бархан, 2 скала, 3 снег, 4 дерево), rgb — оттенок
 #ifdef CITY
@@ -890,7 +899,7 @@ void main() {
 #elif defined(NATURE)
   if ((aCol.a > 1.5 && aCol.a < 2.5) || aCol.a > 5.5) { col = mix(col, uGreenD * 0.95, aX.w * 0.45 * (1.0 - smoothstep(0.0, 0.5, aP.y))); col = mix(col, uSnow, aCol.a > 5.5 ? smoothstep(0.45, 0.75, aP.y) : 0.0); }
   if (aCol.a > 3.5 && aCol.a < 4.5 && dot(aP.xz, aP.xz) < 0.012 && aP.y < 0.38) col = vec3(0.47, 0.34, 0.22);   // ствол
-  col *= tr ? mix(0.62, 1.16, smoothstep(0.25, 1.0, aP.y)) : mix(0.74, 1.12, aP.y);   // у земли темнее — объём без теней
+  col *= tr ? mix(0.84, 1.12, smoothstep(0.2, 1.0, aP.y)) : mix(0.74, 1.12, aP.y);   // у земли темнее — объём без теней
 #else
    // гора подмешивает цвет своей клетки (aX.w), чтобы не «врезаться»
   col *= mix(0.52, 1.1, clamp(dot(n, uLight) * 0.55 + 0.5, 0.0, 1.0));
@@ -917,8 +926,8 @@ void main() {
   vec3 n = normalize(cross(dFdx(vWp), dFdy(vWp))); if (dot(n, uEye - vWp) < 0.0) n = -n;
   o = vec4((n.y > 0.35 ? vRoof * mix(0.86, 1.06, n.y) : vCol) * mix(0.6, 1.14, clamp(dot(n, uLight) * 0.62 + 0.42, 0.0, 1.0)), 1.0);   // кровля своим цветом, стены — своим
 #elif defined(NATURE)
-  vec3 n = normalize(cross(dFdx(vWp), dFdy(vWp))); if (dot(n, uEye - vWp) < 0.0) n = -n; if (vSm.w > 0.5) n = normalize(vSm.xyz);   // нормаль грани; у крон — гладкая
-  o = vec4(vCol * mix(0.56, 1.16, clamp(dot(n, uLight) * 0.6 + 0.45, 0.0, 1.0)), 1.0);
+  vec3 n = normalize(cross(dFdx(vWp), dFdy(vWp))); if (dot(n, uEye - vWp) < 0.0) n = -n; float ao = 1.0; if (vSm.w > 0.4) { n = normalize(vSm.xyz); ao = min(1.1, 0.2 + 0.8 * vSm.w); }   // нормаль грани; у крон — гладкая
+  o = vec4(vCol * ao * mix(0.56, 1.16, clamp(dot(n, uLight) * 0.6 + 0.45, 0.0, 1.0)), 1.0);
 #else
   o = vec4(vCol, 1.0);
 #endif
@@ -976,21 +985,39 @@ function ringGeom(n, rings, top, wob = 0) {
   return upload(v, idx);
 }
 const GEOM_FULL = hexGeom(true), GEOM_TOP = hexGeom(false), GEOM_CUBE = cubeGeom();
-// скала на весь гекс: 19 опорных точек (середина, кольцо, углы, середины рёбер), вблизи каждая грань делится ещё на четыре
-function rockGeom(fineK) {
-  const at = q => { if (!q) return [0, 0]; const a = (q < 7 ? 30 + 60 * (q - 1) : q < 13 ? 30 + 60 * (q - 7) : 60 * (q - 13)) * RAD, r = q < 7 ? 0.5 : q < 13 ? 1 : 0.8660254; return [Math.cos(a) * r, -Math.sin(a) * r]; };
-  const v = [], idx = [], seen = {}, P = i => [v[i * 5], 0, v[i * 5 + 1]];
-  const vert = (a, b) => { if (a > b) [a, b] = [b, a]; const k = a + ':' + b; if (k in seen) return seen[k]; const p = at(a), q = at(b); v.push((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, a, b, a === b || a > 6 ? 0 : 1); return seen[k] = v.length / 5 - 1; };
-  const add = (a, b, c) => idx.push(...outward(P, a, b, c, [0, 1, 0]));
-  for (let k = 0; k < 6; k++) { const n = (k + 1) % 6, r = 1 + k, r1 = 1 + n, c = 7 + k, m = 13 + k, m1 = 13 + n;
-    for (const [a, b, d] of [[0, r, r1], [r, r1, m1], [r, m, c], [r, c, m1]]) if (!fineK) add(vert(a, a), vert(b, b), vert(d, d)); else { const A = vert(a, a), B = vert(b, b), C = vert(d, d), x = vert(a, b), y = vert(b, d), z = vert(a, d); add(A, x, z); add(x, B, y); add(z, y, C); add(x, y, z); } }
+// горы: шесть форм. Поверхность задана вершинами [x, z, высота, ширина] на круге радиуса 0,5; ниже подножия — подол, он закрывает уступ соседней клетки
+function rockGeom(P, o = {}) {
+  const N = 9, R = [0.15, 0.32, 0.5, 0.62], top = (x, z) => {
+    let y = 0; for (const [a, b, h, w, p = 1] of [...P, [0, 0, o.base || 0.5, 0.53, 0.9]]) { const u = x - a, v = (z - b) * (o.long || 1), t = Math.atan2(v, u), d = Math.sqrt(u * u + v * v + 0.005) * (1 + 0.1 * Math.sin(3 * t + a * 9 + 1) + 0.07 * Math.sin(5 * t + b * 7)); y = Math.max(y, h * Math.max(0, 1 - d / w) ** p); }
+    const r = Math.hypot(x, z) * 2; return Math.min(y, o.flat ? o.flat + 0.06 * x : 9) * (1 - Math.min(1, r) ** 9);
+  };
+  const v = [], idx = [], at = (x, z, y, k = 1) => { const e = 0.045; v.push(x, y, z, -(top(x + e, z) - top(x - e, z)) / (2 * e) * k, -(top(x, z + e) - top(x, z - e)) / (2 * e) * k); }, Q = i => [v[i * 5], v[i * 5 + 1], v[i * 5 + 2]];
+  at(P[0][0], P[0][1], top(P[0][0], P[0][1]));
+  R.forEach((r, q) => { for (let k = 0; k < N; k++) { const a = (k + (q & 1) * 0.5) / N * 2 * Math.PI, m = q < 2 ? 1 - r * 1.6 : 0, x = Math.cos(a) * r + P[0][0] * m, z = Math.sin(a) * r + P[0][1] * m; if (q < 3) at(x, z, q === 2 ? 0 : top(x, z)); else v.push(x, -0.6, z, Math.cos(a) * 1.6, Math.sin(a) * 1.6); } });
+  const add = (a, b, c) => { const m = [0, 2].map(j => Q(a)[j] + Q(b)[j] + Q(c)[j]); idx.push(...outward(Q, a, b, c, [m[0] * 0.2, 1, m[1] * 0.2])); };
+  for (let k = 0; k < N; k++) add(0, 1 + k, 1 + (k + 1) % N);
+  for (let q = 0; q < R.length - 1; q++) for (let k = 0; k < N; k++) { const a = 1 + q * N + k, b = 1 + q * N + (k + 1) % N, c = a + N, d = b + N; if (q & 1) { add(a, b, d); add(a, d, c); } else { add(a, b, c); add(b, d, c); } }
   return upload(v, idx);
 }
-const ROCK = [rockGeom(false), rockGeom(true)];
+const ROCK = [rockGeom([[0.03, -0.02, 1.08, 0.5, 1.1]]),   // 0 — одна вершина
+  rockGeom([[-0.12, 0.03, 1.1, 0.4, 1], [0.19, -0.05, 0.74, 0.32, 1]]),   // 1 — две скалы
+  rockGeom([[0, -0.12, 1.1, 0.4, 1], [-0.19, 0.12, 0.74, 0.31, 1], [0.2, 0.1, 0.62, 0.3, 1]]),   // 2 — три скалы
+  rockGeom([[0, 0, 0.86, 0.56, 0.62]]),   // 3 — округлая
+  rockGeom([[0, 0, 1.2, 0.54, 0.8]], { flat: 0.62 }),   // 4 — с плоской вершиной
+  rockGeom([[-0.13, 0, 0.92, 0.42, 0.9], [0.14, 0.02, 0.8, 0.4, 0.9]], { long: 1.5 })];   // 5 — гребень
+// дерево: ствол и крона из ярусов; профиль [высота, радиус, свет (1 — открыто, меньше — в тени верхнего яруса)], нормали гладкие, верх притуплен
+function treeGeom(n, prof) {
+  const v = [], idx = [], P = i => [v[i * 6], v[i * 6 + 1], v[i * 6 + 2]], M = prof.length;
+  prof.forEach(([y, r, ao], q) => { const a = prof[Math.max(0, q - 1)], b = prof[Math.min(M - 1, q + 1)]; let ny = 0.35 + 0.5 * y; if (q && b[1] < r && b[0] > y) ny = Math.max(ny, (r - b[1]) / Math.hypot(b[0] - y, r - b[1])); const h = Math.sqrt(Math.max(0, 1 - ny * ny)); for (let k = 0; k < n; k++) { const t = (k + (q & 1) * 0.5) / n * 2 * Math.PI, c = Math.cos(t), s = Math.sin(t); v.push(c * r, y, s * r, c * h * ao, ny * ao, s * h * ao); } });
+  v.push(0, 1, 0, 0, 1, 0); const T = n * M, add = (a, b, c, up) => { const m = [0, 1, 2].map(j => P(a)[j] + P(b)[j] + P(c)[j]); idx.push(...outward(P, a, b, c, up > 0 ? [m[0] * up, 0.3, m[2] * up] : [0, -1, 0])); };
+  for (let q = 0; q < M - 1; q++) { const up = prof[q + 1][0] - prof[q][0] > 0.03 ? 1 : 0; for (let k = 0; k < n; k++) { const a = q * n + k, b = q * n + (k + 1) % n, c = a + n, d = b + n; if (q & 1) { add(a, b, d, up); add(a, d, c, up); } else { add(a, b, c, up); add(b, d, c, up); } } }
+  for (let k = 0; k < n; k++) add(T - n + k, T - n + (k + 1) % n, T, 1); return upload(v, idx);
+}
 const NATURE = [GEOM_CUBE,   // 0 — кубик (стволы и кроны пальм, барханы)
-  ringGeom(7, [[0, 0.08], [0.27, 0.07], [0.3, 0.34], [0.5, 0.5], [0.8, 0.31]], 1),   // 1 — высокое дерево: ствол и вытянутая округлая крона
-  ringGeom(7, [[0, 0.09], [0.37, 0.075], [0.4, 0.47], [0.64, 0.47], [0.87, 0.28]], 1),   // 2 — раскидистое дерево: ствол и крона полукругом
-  ringGeom(7, [[0, 0.5], [0.34, 0.33], [0.7, 0.14]], 1, 0.2)];   // 3 — гора: широкое основание, склоны сходятся к узкой вершине
+  treeGeom(6, [[0, 0.07, 0.7], [0.2, 0.06, 0.6], [0.18, 0.4, 0.8], [0.3, 0.37, 0.95], [0.58, 0.17, 0.62], [0.55, 0.31, 0.9], [0.92, 0.1, 1.08]]),   // 1 — два яруса, верх притуплён
+  treeGeom(7, [[0, 0.07, 0.7], [0.18, 0.07, 0.6], [0.2, 0.3, 0.78], [0.38, 0.42, 0.98], [0.6, 0.24, 0.66], [0.72, 0.33, 1], [0.93, 0.17, 1.1]]),   // 2 — два округлых яруса
+  ringGeom(7, [[0, 0.5], [0.34, 0.33], [0.7, 0.14]], 1, 0.2),   // 3 — холм рядом с городом
+  treeGeom(6, [[0, 0.06, 0.7], [0.16, 0.055, 0.6], [0.15, 0.34, 0.8], [0.42, 0.17, 0.64], [0.4, 0.28, 0.88], [0.67, 0.13, 0.68], [0.65, 0.22, 0.95], [0.94, 0.08, 1.08]])];   // 4 — стройное, три яруса
 
 // ---------- экземпляры гексов: 16 байт на ячейку, чанки для отсечения ----------
 let summitAt = new Set();   // вершины на своей клетке: там скала, а не «земля под городом»
@@ -1036,6 +1063,8 @@ function* buildGrid(G) {
   let Hb = Float32Array.from(H);   // впадины и гребни: высота относительно сглаженной окрестности
   for (let pass = 0; pass < 4; pass++) { const a = Hb.slice(); for (let i = 0; i < n; i++) { let sum = Hb[i] * 2, w = 2; for (let d = 0; d < 6; d++) { const jj = G.nb(i, d); if (jj >= 0) { sum += Hb[jj]; w++; } } a[i] = sum / w; if (!(i & 4095)) yield; } Hb = a; }
   for (let i = 0; i < n; i++) cav[i] = 128 + clamp((H[i] - Hb[i]) / 2.5, -1, 1) * 127;
+  const green = G.green.slice(), wetC = G.wet.slice();   // клетка города берёт цвет окружающей земли
+  if (G === fine) for (const p of D.places) { const i = p.cell; if (!(i >= 0) || kind[i] !== 0 || summitAt.has(i)) continue; let g = 0, w = 0, r = 0, k = 0; for (let d = 0; d < 6; d++) { const j = G.nb(i, d); if (j >= 0 && kind[j] === 0) { g += G.green[j]; w += G.wet[j]; r += rough[j]; k++; } } if (k) { green[i] = g / k; wetC[i] = w / k; rough[i] = Math.min(rough[i], r / k); } }
   const cc = Math.ceil(cols / CH), chunks = [], lists = Array.from({ length: cc * Math.ceil(G.rows / CH) }, () => [[], []]);
   for (let i = 0; i < n; i++) { const r = (i / cols) | 0, c = i - r * cols; lists[((r / CH) | 0) * cc + ((c / CH) | 0)][kind[i] === 0 ? 0 : 1].push(i); }
   const counts = [0, 0]; lists.forEach(l => { counts[0] += l[0].length; counts[1] += l[1].length; });
@@ -1049,9 +1078,9 @@ function* buildGrid(G) {
       for (const i of l[w]) {
         const r = (i / cols) | 0, c = i - r * cols, k = pos[w]++, o = k * 20, x = G.cx(c, r), z = -G.cy(r);
         u16[k * 10] = c; u16[k * 10 + 1] = r; i16[k * 10 + 2] = G.sur(i);
-        u8[o + 6] = kind[i] === 0 ? G.green[i] : kind[i] === 1 ? Math.min(255, -G.elev[i] / 2600 * 255) : 0; u8[o + 7] = shade[i];
+        u8[o + 6] = kind[i] === 0 ? green[i] : kind[i] === 1 ? Math.min(255, -G.elev[i] / 2600 * 255) : 0; u8[o + 7] = shade[i];
         u8[o + 8] = G.region[i]; u8[o + 9] = river[i]; u8[o + 10] = kind[i] === 0 ? G.road[i] : 0; u8[o + 11] = border[i];
-        u8[o + 12] = coast[i]; u8[o + 13] = G.wet[i]; u8[o + 14] = kind[i] | (G.wid[i] || nearW[i]) << 2 | (G === fine && cellPlace.has(i) && !summitAt.has(i) ? 64 : 0); u8[o + 15] = rough[i]; u8[o + 16] = drop[i]; u8[o + 17] = outer[i]; u8[o + 18] = shadow[i]; u8[o + 19] = cav[i];
+        u8[o + 12] = coast[i]; u8[o + 13] = wetC[i]; u8[o + 14] = kind[i] | (G.wid[i] || nearW[i]) << 2 | (G === fine && cellPlace.has(i) && !summitAt.has(i) ? 64 : 0); u8[o + 15] = rough[i]; u8[o + 16] = drop[i]; u8[o + 17] = outer[i]; u8[o + 18] = shadow[i]; u8[o + 19] = cav[i];
         if (x < ch.x0) ch.x0 = x; if (x > ch.x1) ch.x1 = x; if (z < ch.z0) ch.z0 = z; if (z > ch.z1) ch.z1 = z; if (H[i] > ch.y1) ch.y1 = H[i];
       }
       ch.part.push({ start, count: pos[w] - start });
@@ -1269,11 +1298,25 @@ function woodAt(x, z, e, wet) {   // густота леса 0…1: ядро п�
   for (const [cx, cz, a, b, k] of WOODS) { const u = (x - cx) / a, v = (z - cz) / b, d = u * u + v * v; if (d < 1) m = Math.max(m, k * (1 - d)); }
   if (!m) return 0; const patch = Math.sin(x * 0.31 + 2 * Math.sin(z * 0.19)) * Math.sin(z * 0.34 + 1.7 * Math.sin(x * 0.17)); return clamp(1.25 * m + 0.4 * patch - 0.12, 0, 1);
 }
-const T_PINE = [[0.8, 0.92, 0.86], [0.92, 1, 0.9], [1, 1.02, 0.78]], T_OAK = [[1, 1, 1], [1.16, 1.04, 0.86], [0.86, 0.94, 0.9]];
-const SPOTS = [[0, 0], ...[0, 2, 4, 1, 3, 5].map(k => [Math.cos(k * 1.0472) * 0.44, Math.sin(k * 1.0472) * 0.44]), ...[0, 2, 1].map(k => [Math.cos(k * 2.0944 + 0.52) * 0.78, Math.sin(k * 2.0944 + 0.52) * 0.78])];   // места деревьев в клетке: середина, кольцо, редкие у края
-function treesOf(i, e) {   // k-е дерево клетки: сначала середина, к краю реже
-  const h = (k, q) => { const v = Math.sin((i % 9973) * 12.9898 + k * 78.233 + q * 37.719) * 43758.5453; return v - Math.floor(v); }, a0 = h(0, 9) * 6.283, ca = Math.cos(a0), sa = Math.sin(a0), tall = clamp(ss(300, 1000, e), 0.2, 0.75), sx = (h(1, 8) - 0.5) * 0.24, sz = (h(2, 8) - 0.5) * 0.24;
-  return (k, w = 0.5) => { const p = SPOTS[k], g = h(k, 1) < tall ? 1 : 2, s = w * (0.84 + h(k, 2) * 0.3) * (g === 1 ? 0.86 : 1), jx = (h(k, 6) - 0.5) * 0.1, jz = (h(k, 7) - 0.5) * 0.1; return { x: p[0] * ca - p[1] * sa + sx + jx, z: p[0] * sa + p[1] * ca + sz + jz, w: s, h: s * (g === 1 ? 1.0 : 0.66) * (0.92 + h(k, 3) * 0.2), a: h(k, 4) * 6.283, g, c: (g === 1 ? T_PINE : T_OAK)[(h(k, 5) * 3) | 0] }; };
+const T_TREE = [[0.86, 0.96, 0.92], [1, 1, 0.92], [1.16, 1.06, 0.82], [0.8, 0.9, 0.84], [1.3, 1.12, 0.74], [0.92, 1.05, 1]];
+// Деревья стоят по всей земле, а не по клеткам: четыре слоя случайных точек (шаг, км; с какого размера гекса видны). Каждый следующий слой заполняет промежутки, не подходя близко к прежним.
+const TREE_T = [[4.6, 5], [2.7, 11], [1.5, 24], [0.8, 44]];
+const tHash = (a, b, c) => { const v = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return v - Math.floor(v); };
+const treePt = (t, gx, gz) => { const s = TREE_T[t][0]; return [(gx + 0.08 + 0.84 * tHash(gx, gz, t * 9 + 1)) * s, (gz + 0.08 + 0.84 * tHash(gx, gz, t * 9 + 2)) * s]; };
+function* treesIn(i, t, wood) {   // деревья слоя t в клетке i
+  const [cx, cz] = fine.xz(i), s = TREE_T[t][0], RH = fine.s * 0.578, AP = fine.s / 2;
+  for (let gz = Math.floor((cz - RH) / s); gz <= Math.floor((cz + RH) / s); gz++) for (let gx = Math.floor((cx - AP) / s); gx <= Math.floor((cx + AP) / s); gx++) {
+    const [px, pz] = treePt(t, gx, gz); let x = px - cx, z = pz - cz, ok = tHash(gx, gz, t * 9 + 3) < wood * 1.7 + 0.1;
+    for (let d = 0; ok && d < 6; d++) if (x * DX[d] + z * DZ[d] > AP) ok = false;   // точка в другой клетке
+    for (let u = 0; ok && u < t; u++) { const q = TREE_T[u][0], ux = Math.floor(px / q), uz = Math.floor(pz / q); for (let a = -1; ok && a < 2; a++) for (let b = -1; ok && b < 2; b++) { const p = treePt(u, ux + a, uz + b); if ((p[0] - px) ** 2 + (p[1] - pz) ** 2 < (s * 0.62) ** 2) ok = false; } }
+    if (!ok) continue;
+    for (let d = 0; d < 6; d++) {   // у стены соседа повыше и у русла — чуть отступить; на дороге деревья не растут
+      const j = fine.nb(i, d), al = x * DX[d] + z * DZ[d], keep = fine.raw.river[i] >> d & 1 ? 0.36 : j >= 0 && fine.H[j] > fine.H[i] + 0.05 ? 0.24 : 0.1, m = al - (AP - keep); if (m > 0) { x -= m * DX[d]; z -= m * DZ[d]; }
+      if (fine.road[i] >> d & 1 && al > -0.1 && Math.abs(x * DZ[d] - z * DX[d]) < 0.3) ok = false;
+    }
+    if (!ok) continue; const h = q => tHash(gx, gz, t * 9 + q + 40), f = h(1), g = f < 0.5 ? 1 : f < 0.76 ? 2 : 4, w = 0.8 + 0.42 * h(2);
+    yield { x, z, g, w: g === 4 ? w * 0.92 : w, h: w * (g === 1 ? 0.98 : g === 2 ? 0.86 : 1.2) * (0.88 + 0.28 * h(3)), a: h(4) * 6.283, c: T_TREE[(h(5) * T_TREE.length) | 0] };
+  }
 }
 let deco = null;
 function* buildDeco() {
@@ -1301,7 +1344,6 @@ function* buildDeco() {
     sink = into(i, 3, 4.5); box(cell(i, 1), 0.86, -0.05, 0.63, 0.13, 0.63, 0.3, C_VAR[0], -1, 0, 0, 2, 0.6); sink = out;   // гора в одной клетке с городом (Елеонская у Иерусалима) — пологий холм к востоку от него
   }
   // ---------- скалы ----------
-  // Скала занимает весь гекс: у подножия вровень с ним, у общего ребра с соседней скалой — общий гребень, поэтому горы срастаются в хребты.
   const rockA = new Float32Array(fine.n), hs = (a, b) => { const v = Math.sin((a % 9973) * 12.9898 + b * 78.233) * 43758.5453; return v - Math.floor(v); };
   for (let i = 0; i < fine.n; i++) {
     if (fine.kind[i] !== 0 || (taken.has(i) ? !summitAt.has(i) : fine.road[i])) continue;
@@ -1309,40 +1351,41 @@ function* buildDeco() {
     if (summitAt.has(i)) rockA[i] = fine.road[i] ? 0.8 : 1.5; else if (rk > 0.6) rockA[i] = 0.55 + (rk - 0.6) * 0.8 + 0.6 * hs(i, 1) ** 2;
     if (!(i & 4095)) yield;
   }
-  const joined = (i, j) => { if (j < 0 || !rockA[i] || !rockA[j] || fine.region[i] !== fine.region[j] || Math.abs(fine.H[i] - fine.H[j]) > 2.1) return false; for (let d = 0; d < 6; d++) if (fine.nb(i, d) === j) return !(fine.raw.river[i] >> d & 1); return false; };
-  const FORM = [   // [середина, шесть точек кольца]: 0 — острый пик, 1 — две скалы, 2 — три, 3 — округлая, 4 — столовая, 5 — с одним крутым склоном, 6 — гребень, 7 — пик сбоку и плечо
-    [1, 0.44, 0.36, 0.48, 0.38, 0.46, 0.34], [0.46, 1, 0.42, 0.3, 0.76, 0.4, 0.32], [0.46, 0.95, 0.36, 0.68, 0.34, 0.82, 0.38], [0.66, 0.5, 0.54, 0.48, 0.52, 0.56, 0.5],
-    [0.66, 0.68, 0.64, 0.66, 0.7, 0.62, 0.6], [0.6, 0.88, 0.74, 0.32, 0.22, 0.3, 0.7], [0.92, 0.84, 0.36, 0.3, 0.72, 0.34, 0.3], [0.66, 1, 0.6, 0.36, 0.3, 0.34, 0.52]], MIX = [0, 1, 3, 2, 6, 3, 5, 7, 4, 1, 3, 6, 2, 5];
+  // Горы, как и деревья, стоят по всей земле, а не по клеткам: слои случайных точек [шаг, км; с какого размера гекса видны].
+  const TIER = [[5, 5.5], [2.9, 12], [1.85, 25], [1.12, 48]], ptOf = (t, gx, gz) => { const s = TIER[t][0]; return [(gx + 0.1 + 0.8 * tHash(gx, gz, t * 7 + 101)) * s, (gz + 0.1 + 0.8 * tHash(gx, gz, t * 7 + 102)) * s]; }, sums = [...summitAt].map(i => fine.xz(i)), MIXR = [0, 1, 3, 2, 5, 3, 0, 4, 1, 5, 2, 3];
+  const place = (i, x, z, t, h1, h2, h3, h4, big = 1) => {   // предел размера: гора не накрывает реки, дороги, города и воду и почти не заходит на чужую землю
+    const [cx, cz] = fine.xz(i), X = cx + x, Z = cz + z, AP = fine.s / 2; let lim = 9; const seen = new Set([i]); let ring = [i];
+    for (let q = 0; q < 4; q++) { const nx = []; for (const j of ring) { const [a, b] = fine.xz(j), d = Math.hypot(a - X, b - Z); if (j !== i) lim = Math.min(lim, fine.kind[j] !== 0 ? d - 1.05 : taken.has(j) && !summitAt.has(j) ? d - 0.95 : fine.road[j] ? d - 0.5 : !rockA[j] ? d - 0.35 : fine.region[j] !== fine.region[i] ? d - 0.7 : 9);
+      const rv = fine.raw.river[j] & 63; if (rv && fine.kind[j] === 0) for (let e = 0; e < 6; e++) if (rv >> e & 1) { const ex = a + DX[e] * AP, ez = b + DZ[e] * AP, u = clamp((X - ex) * DZ[e] - (Z - ez) * DX[e], -0.58, 0.58); lim = Math.min(lim, Math.hypot(X - ex - u * DZ[e], Z - ez + u * DX[e]) - 0.12); }
+      if (q < 3) for (let e = 0; e < 6; e++) { const n = fine.nb(j, e); if (n >= 0 && !seen.has(n)) { seen.add(n); nx.push(n); } } } ring = nx; if (lim < q * 1.5) break; }
+    if (lim < 0.45) return; const f = big > 1 ? 2 : MIXR[(h1 * MIXR.length) | 0], o = fine.raw.at[i] * 20, L = into(i, 3, 1e9) && buckets.get((((i / fine.cols / DCH) | 0) * dcc) + (((i % fine.cols) / DCH) | 0)), b = new ArrayBuffer(52);
+    new Uint8Array(b).set(fine.raw.u8.subarray(o, o + 20)); new Float32Array(b, 20).set([x, z, (0.78 + 0.5 * h2) * big, (f === 3 ? 0.5 : f === 4 ? 0.6 : 0.66) * (0.78 + 0.5 * h3) * (0.8 + 0.3 * rockA[i]), h4 * 6.283, big > 1 ? 4.5 : TIER[t][1], lim * 2, h2 * 7 % 1]);
+    const k = f + ':' + (big > 1 ? 4.5 : TIER[t][1]), G = L.rock || (L.rock = new Map()); let l = G.get(k); if (!l) G.set(k, l = []); l.push(new Uint8Array(b));
+  };
   for (let i = 0; i < fine.n; i++) {
-    const A = rockA[i]; if (!A) continue; const E = [], C = [], h = new Float32Array(19), sm = summitAt.has(i) && D.places.find(p => p.cell === i).key;
-    for (let d = 0; d < 6; d++) { const j = fine.nb(i, d); E.push(joined(i, j) ? Math.max(fine.H[i], fine.H[j]) - fine.H[i] + (0.05 + 0.25 * hs(Math.min(i, j), Math.max(i, j) % 97)) * Math.min(1, A + rockA[j]) : 0); }
-    for (let k = 0; k < 6; k++) { const a = fine.nb(i, k), b = fine.nb(i, (k + 1) % 6); C.push(E[k] && E[(k + 1) % 6] && joined(a, b) ? Math.max(fine.H[i], fine.H[a], fine.H[b]) - fine.H[i] + 0.02 + 0.16 * hs(i % 9973 + a % 9973 + b % 9973, 5) : 0); }
-    const t = sm === 'mt-tabor' ? 3 : sm === 'mt-gerizim' ? 4 : sm ? 2 : MIX[(hs(i, 2) * MIX.length) | 0], f = FORM[t], q = (hs(i, 3) * 6) | 0, mir = hs(i, 4) < 0.5 ? 1 : 5, up = Math.max(...E);
-    h[0] = Math.max(f[0] * A, 0.5 * up);
-    for (let k = 0; k < 6; k++) { const a = E[k], b = E[(k + 1) % 6]; h[1 + k] = Math.max(f[1 + (q + k * mir) % 6] * A * (0.9 + 0.2 * hs(i, 10 + k)), 0.6 * Math.max(a, b)); h[7 + k] = C[k]; h[13 + k] = E[k]; }
-    const o = fine.raw.at[i] * 20, L = into(i, 3, 1e9) && buckets.get((((i / fine.cols / DCH) | 0) * dcc) + (((i % fine.cols) / DCH) | 0)); (L.rock || (L.rock = [])).push(...fine.raw.u8.subarray(o, o + 20), ...Array.from(h, v => Math.round(clamp(v / ROCK_H, 0, 1) * 255)), (hs(i, 7) * 255) | 0);
-    if (!(i & 1023)) yield;
+    if (!(i & 511)) yield; if (!rockA[i]) continue; const [cx, cz] = fine.xz(i), RH = fine.s * 0.578, AP = fine.s / 2;
+    if (summitAt.has(i)) { const k = D.places.find(p => p.cell === i).key; place(i, 0, 0, 0, 0, 0.5, k === 'mt-tabor' || k === 'mt-gerizim' ? 0 : 0.8, 0.4, 1.45); continue; }
+    for (let t = 0; t < TIER.length; t++) { const s = TIER[t][0]; for (let gz = Math.floor((cz - RH) / s); gz <= Math.floor((cz + RH) / s); gz++) for (let gx = Math.floor((cx - AP) / s); gx <= Math.floor((cx + AP) / s); gx++) {
+      const [px, pz] = ptOf(t, gx, gz); let x = px - cx, z = pz - cz, ok = !sums.some(q => (q[0] - px) ** 2 + (q[1] - pz) ** 2 < (s * 0.62) ** 2);
+      for (let d = 0; ok && d < 6; d++) if (x * DX[d] + z * DZ[d] > AP) ok = false;
+      for (let u = 0; ok && u < t; u++) { const q = TIER[u][0], ux = Math.floor(px / q), uz = Math.floor(pz / q); for (let a = -1; ok && a < 2; a++) for (let b = -1; ok && b < 2; b++) { const p = ptOf(u, ux + a, uz + b); if ((p[0] - px) ** 2 + (p[1] - pz) ** 2 < (s * 0.6) ** 2) ok = false; } }
+      if (!ok) continue;
+      for (let d = 0; d < 6; d++) { const j = fine.nb(i, d), dh = j >= 0 ? fine.H[j] - fine.H[i] : 0, keep = dh < -0.3 ? 0.42 : dh > 0.3 ? 0.25 : 0, m = x * DX[d] + z * DZ[d] - (AP - keep); if (keep && m > 0) { x -= m * DX[d]; z -= m * DZ[d]; } }   // у обрыва — чуть отступить
+      const h = q => tHash(gx, gz, t * 7 + 110 + q); place(i, x, z, t, h(1), h(2), h(3), h(4));
+    } }
   }
   // ---------- природа ----------
   // Разложена по кускам карты (DCH клеток), форме и размеру появления: видеокарта получает только то, что в кадре и крупнее ~4 px.
-  const lazy = [];   // клетки, где вблизи вырастают мелкие деревья: сами деревья создаются, только когда к ним подлетели
   for (let i = 0; i < fine.n; i++) {
     if (!(i & 1023)) yield;
-    if (fine.kind[i] !== 0 || taken.has(i)) continue;
-    const e = fine.elev[i], wet = fine.wet[i] / 255, rnd = rng(i), lm = (Math.imul(i, 2654435761) >>> 0) % 6 === 0 ? -1 : 0, px = lm ? 4.5 : 11;   // lm < 0 — «значок местности», виден и со средней высоты
-    const [wx, wz] = fine.xz(i), wood = woodAt(wx, wz, e, wet);
-    if (rockA[i]) continue;   // здесь скала
-    if (wood > 0) {   // лес
-      const n = wood < 0.3 ? (rnd() < wood * 3 ? 1 : 0) : wood < 0.7 ? 2 : 3, T = treesOf(i, e);   // к опушке деревья редеют, лес не обрывается стеной
-      for (let k = 0; k < n; k++) { const t = T(k); sink = into(i, t.g, px); box(cell(i, 1), t.x, t.z, t.w, t.h, t.w, t.a, t.c, lm, 0, 0, 4); }
-      if (n > 1) lazyAt(i, Math.round(wood * 5), n);
-    }
+    if (fine.kind[i] !== 0 || taken.has(i) || rockA[i]) continue;
+    const [wx, wz] = fine.xz(i), wood = woodAt(wx, wz, fine.elev[i], fine.wet[i] / 255); if (wood <= 0) continue;
+    for (let t = 0; t < 3; t++) for (const q of treesIn(i, t, wood)) { sink = into(i, q.g, TREE_T[t][1]); box(cell(i, 1), q.x, q.z, q.w, q.h, q.w, q.a, q.c, TREE_T[t][1], 0, 0, 4); }
+    into(i, 2, 1e9); const ch = buckets.get((((i / fine.cols / DCH) | 0) * dcc) + (((i % fine.cols) / DCH) | 0)); (ch.lazy || (ch.lazy = [])).push([i, wood]);
   }
-  function lazyAt(i, d, n) { into(i, 2, 1e9); const r = (i / fine.cols) | 0, ch = buckets.get(((r / DCH) | 0) * dcc + (((i - r * fine.cols) / DCH) | 0)); (ch.lazy || (ch.lazy = [])).push([i, d, n]); }
-  const grove = ch => {   // лес вблизи: между прежними деревьями вырастает ещё несколько поменьше; места не повторяются
-    const by = new Map(), add = (i, t, minL) => { let a = by.get(t.g); if (!a) by.set(t.g, a = []); sink = a; box(cell(i, 1), t.x, t.z, t.w, t.h, t.w, t.a, t.c, minL, 0, 0, 4); };
-    for (const [i, d, n] of ch.lazy) { if (fine.road[i]) continue; const T = treesOf(i, fine.elev[i]); for (let k = n; k < Math.min(n + d, SPOTS.length); k++) add(i, T(k, 0.32), 16); }
-    return [...by].map(([geom, a]) => ({ geom, px: 27, count: a.length / 20, vao: vaoFor(NATURE[geom], a) }));
+  const grove = ch => {   // самый густой слой создаётся, только когда к куску подлетели
+    const by = new Map(); for (const [i, wood] of ch.lazy) for (const q of treesIn(i, 3, wood)) { let a = by.get(q.g); if (!a) by.set(q.g, a = []); sink = a; box(cell(i, 1), q.x, q.z, q.w, q.h, q.w, q.a, q.c, TREE_T[3][1], 0, 0, 4); }
+    return [...by].map(([geom, a]) => ({ geom, px: TREE_T[3][1], count: a.length / 20, vao: vaoFor(NATURE[geom], a) }));
   };
   const vaoFor = (geom, data) => {
     const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
@@ -1355,13 +1398,13 @@ function* buildDeco() {
   const rockVao = (geom, buf) => {
     const vao = gl.createVertexArray(); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, geom.vbo); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 20, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 1, gl.FLOAT, false, 20, 16);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, geom.ibo); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.vertexAttribPointer(2, 2, gl.UNSIGNED_SHORT, false, 40, 0); gl.vertexAttribPointer(3, 1, gl.SHORT, false, 40, 4); gl.vertexAttribPointer(4, 2, gl.UNSIGNED_BYTE, true, 40, 6);
-    for (let a = 0; a < 3; a++) gl.vertexAttribIPointer(5 + a, 4, gl.UNSIGNED_BYTE, 40, 8 + a * 4); for (let a = 0; a < 5; a++) gl.vertexAttribPointer(8 + a, 4, gl.UNSIGNED_BYTE, true, 40, 20 + a * 4);
-    for (let a = 2; a < 13; a++) { gl.enableVertexAttribArray(a); gl.vertexAttribDivisor(a, 1); } gl.bindVertexArray(null); return vao;
+    gl.vertexAttribPointer(2, 2, gl.UNSIGNED_SHORT, false, 52, 0); gl.vertexAttribPointer(3, 1, gl.SHORT, false, 52, 4); gl.vertexAttribPointer(4, 2, gl.UNSIGNED_BYTE, true, 52, 6);
+    for (let a = 0; a < 3; a++) gl.vertexAttribIPointer(5 + a, 4, gl.UNSIGNED_BYTE, 52, 8 + a * 4); for (let a = 0; a < 2; a++) gl.vertexAttribPointer(8 + a, 4, gl.FLOAT, false, 52, 20 + a * 16);
+    for (let a = 2; a < 10; a++) { gl.enableVertexAttribArray(a); gl.vertexAttribDivisor(a, 1); } gl.bindVertexArray(null); return vao;
   };
   const chunks = []; let natureN = 0;
   for (const ch of buckets.values()) {
-    yield; if (ch.rock) { const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(ch.rock), gl.STATIC_DRAW); ch.rockN = ch.rock.length / 40; natureN += ch.rockN; ch.rock = ROCK.map(g => rockVao(g, buf)); }
+    yield; if (ch.rock) ch.rock = [...ch.rock].map(([k, l]) => { const [f, px] = k.split(':').map(Number), buf = gl.createBuffer(), all = new Uint8Array(l.length * 52); l.forEach((b, q) => all.set(b, q * 52)); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, all, gl.STATIC_DRAW); natureN += l.length; return { f, px, count: l.length, vao: rockVao(ROCK[f], buf) }; });
     ch.groups = [...ch.g.values()].filter(g => g.a.length).map(g => { const count = g.a.length / 20; natureN += count; return { geom: g.geom, px: g.px, count, vao: vaoFor(NATURE[g.geom], g.a) }; }).sort((a, b) => !a.geom - !b.geom); delete ch.g; chunks.push(ch);
   }
   const cities = []; let cityN = 0;
@@ -1459,11 +1502,11 @@ const COLOR_KEYS = Object.keys(PAL[0]);
 // sel — выделение на цветной карте; dark, light — заливка в темах «Тёмная» и «Светлая»
 const STATES = {
   'u-judea':   { ids: [1, 2, 3],              sel: '#98ee38', dark: '#b5cf86', light: '#7ea34a' },   // Префектура Иудея — зелёный
-  'u-antipas': { ids: [4, 5],                 sel: '#4a86ff', dark: '#86aee6', light: '#4f86c6' },   // Ирод Антипа (Галилея, Перея) — синий
+  'u-antipas': { ids: [4, 5],                 sel: '#4a86ff', edge: '#e9e2ff', dark: '#86aee6', light: '#4f86c6' },   // Ирод Антипа (Галилея, Перея) — синий
   '7':         { ids: [7],                    sel: '#ffd02e', dark: '#dcc078', light: '#d3a72c' },   // Десятиградие — жёлтый
   'u-salome':  { ids: [8, 9],                 sel: '#ff5148', dark: '#dd8d86', light: '#c9574c' },   // удел Саломии — красный
   'u-philip':  { ids: [6, 17, 18, 19, 20, 21], sel: '#a566ff', dark: '#ab9fd2', light: '#8c66c4' },  // тетрархия Филиппа — фиолетовый
-  'u-syria':   { ids: [10, 11, 16],           sel: '#1fd3b0', dark: '#8fb7a8', light: '#4f9d8e' },   // провинция Сирия — бирюзовый
+  'u-syria':   { ids: [10, 11, 16],           sel: '#1fd3b0', edge: '#d8f5c8', dark: '#8fb7a8', light: '#4f9d8e' },   // провинция Сирия — бирюзовый
   'u-nabatea': { ids: [13, 22, 23, 24, 25],   sel: '#ff8f3a', dark: '#d8a488', light: '#c98352' },   // Набатейское царство — оранжевый
   '12':        { ids: [12],                   sel: '#ff86c4', dark: '#d6a7bb', light: '#c27aa0' },   // Египет — розовый
   '14':        { ids: [14],                   sel: '#6fe08a', dark: '#8cc0a0', light: '#6aa57a' },   // Кипр — мятный
@@ -1471,7 +1514,7 @@ const STATES = {
 };
 const ST_OF = []; for (const k in STATES) for (const id of STATES[k].ids) ST_OF[id] = STATES[k];
 const selHex = id => (ST_OF[id] || { sel: '#c2ee3c' }).sel;
-const REGC = Array.from({ length: 26 }, (_, id) => hex(id ? selHex(id) : '#000000').map(v => v * 0.88)).flat();   // границы и приграничная лента
+const REGC = Array.from({ length: 26 }, (_, id) => hex(id ? (ST_OF[id] || {}).edge || selHex(id) : '#000000').map(v => v * 0.88)).flat();   // границы и приграничная лента; edge — свой цвет границы там, где цвет государства похож на воду
 const SELC = Array.from({ length: 26 }, (_, id) => hex(selHex(id))).flat();
 function palette(L) { const i = L < 2 ? 0 : 1, t = TH.relief ? (i ? 0 : 1) : i ? ss(3.27, 3.42, L) : ss(1.15, 1.3, L), o = {}; for (const k of COLOR_KEYS) o[k] = PAL[i][k].map((v, j) => lerp(v, PAL[i + 1][k][j], t)); return o; }
 
@@ -1481,14 +1524,15 @@ const sel = { type: null, key: null, items: [], area: null, mask: 0, maskLast: 0
 let selPrev = 0, selPrevA = 0, selPrevMode = 1;
 const regA = new Float32Array(26).fill(1), regU = new Float32Array(26);   // сила выделения каждой области: добавленная к выбору (Shift, удержание) поднимается плавно, уже выбранные не вздрагивают
 const PLACE_K = 0.22;   // сила подсветки области выбранного города относительно выделения самой области
-const selKf = () => selAmt * lerp(PLACE_K, 1, modeAmt);
+const placeK = () => PLACE_K * (1 - ss(1.8, 2.25, levelF(cam.dist)));   // на ближнем слое подсвечен только сам город
+const selKf = () => selAmt * lerp(placeK(), 1, modeAmt);
 function liftAt(reg, x, z) {   // подъём клетки области reg в точке (x, z), км — та же формула, что в HEIGHT_GLSL
   if (flatMap || !reg) return 0;
   if ((sel.mask || sel.maskLast) >> reg & 1) {
     const q = Math.sin(x * 1.3 + z * 2.1) * 43.758, w = clamp((sel.r - Math.hypot(x - sel.ox, z - sel.oz) - 10 * (q - Math.floor(q))) / 46, 0, 1);
     return (w * w * (3 - 2 * w) + 0.5 * Math.sin(w * 3.14159) * modeAmt) * selKf() * LIFT * modeAmt * ease(regA[reg]);
   }
-  return selPrevA > 0 && selPrev >> reg & 1 ? ease(selPrevA) * lerp(PLACE_K, 1, selPrevMode) * LIFT * selPrevMode : 0;
+  return selPrevA > 0 && selPrev >> reg & 1 ? ease(selPrevA) * lerp(placeK(), 1, selPrevMode) * LIFT * selPrevMode : 0;
 }   // прошлое выделение областей: маска и сила (1 → 0), чтобы оно гасло плавно
 let hovMask = 0, hovAmt = 0;   // подсветка под мышкой: появляется и гаснет плавно
 let selAmt = 0, modeAmt = 1, watAmt = 0, plAmt = 0, hoverMask = 0, hoverWater = null, grow = REDUCED ? 1 : 0, started = false, lod = null, lodFade = 1, lodPrev = null, last = 0, dirty = true, raf = 0;
@@ -1550,7 +1594,7 @@ function warm() {   // видеокарта готовит каждую прог
   for (let m = 1; m < 64; m++) sidesFor(m);
   for (const G of new Set([coarse, fine])) for (const ch of G.chunks) for (const part of ch.part) if (part.count) for (const [v, g] of part.top === part.full ? [[part.top, GEOM_TOP]] : [[part.top, GEOM_TOP], [part.full, GEOM_TOP]]) jobs.push([progMain, v, g.count]);
   for (const q of deco.cities) for (const g of q.groups) jobs.push([progC, g.vao, CG[g.geom].count]);
-  for (const ch of deco.chunks) if (ch.rock) ch.rock.forEach((v, q) => jobs.push([progR, v, ROCK[q].count]));
+  for (const ch of deco.chunks) if (ch.rock) ch.rock.forEach(g => jobs.push([progR, g.vao, ROCK[g.f].count]));
   for (const ch of deco.chunks) for (const g of ch.groups) jobs.push([progN, g.vao, NATURE[g.geom].count]);
   const fb = gl.createFramebuffer(), rb = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, rb); gl.renderbufferStorage(gl.RENDERBUFFER, gl.RGBA8, 1, 1);   // рисуем в скрытую точку 1×1 — на экране ничего не меняется
   gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, rb); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -1575,11 +1619,11 @@ function render() {
     gl.useProgram(P); gl.uniformMatrix4fv(P.U('uVP'), false, VP);
     gl.uniform4f(P.U('uH'), BASE, EXAG, SEA_Y, grow); gl.uniform3f(P.U('uGrowO'), 3, 2.5, 640); gl.uniform1f(P.U('uPx'), Hh / (2 * TAN));
     for (let r = 0; r < 26; r++) regU[r] = ease(regA[r]); gl.uniform1fv(P.U('uRegA'), regU);
-    gl.uniform1i(P.U('uSelM'), sel.mask || sel.maskLast); gl.uniform1i(P.U('uSelP'), selPrevA > 0 ? selPrev & ~sel.mask : 0); gl.uniform1f(P.U('uSelPA'), selPrevA); gl.uniform2f(P.U('uSelPB'), lerp(PLACE_K, 1, selPrevMode), flatMap ? 0 : LIFT * selPrevMode); gl.uniform4f(P.U('uSel'), 0, selK, modeAmt, selAmt * selDim * modeAmt); gl.uniform4f(P.U('uFoc'), focAmt * focDim, 0, 0, 0);
+    gl.uniform1i(P.U('uSelM'), sel.mask || sel.maskLast); gl.uniform1i(P.U('uSelP'), selPrevA > 0 ? selPrev & ~sel.mask : 0); gl.uniform1f(P.U('uSelPA'), selPrevA); gl.uniform2f(P.U('uSelPB'), lerp(placeK(), 1, selPrevMode), flatMap ? 0 : LIFT * selPrevMode); gl.uniform4f(P.U('uSel'), 0, selK, modeAmt, selAmt * selDim * modeAmt); gl.uniform4f(P.U('uFoc'), focAmt * focDim, 0, 0, 0);
     gl.uniform4f(P.U('uSelO'), sel.ox, sel.oz, sel.r, flatMap ? 0 : LIFT * modeAmt); gl.uniform3fv(P.U('uLight'), LIGHT); gl.uniform2f(P.U('uExt'), ext, 0);
   };
   const setup = P => { prog = P; common(prog);
-  gl.uniform1i(prog.U('uHovM'), hovMask & ~sel.mask); gl.uniform1f(prog.U('uHovA'), hovAmt); gl.uniform1ui(prog.U('uWatM'), sel.water || sel.waterLast); gl.uniform1ui(prog.U('uWatH'), hoverWater && !sel.water ? 1 << WKEY.indexOf(hoverWater) : 0); gl.uniform1f(prog.U('uWatA'), watAmt); gl.uniform1f(prog.U('uHazeD'), cam.dist); gl.uniform1i(prog.U('uStM'), stMask); gl.uniform1f(prog.U('uStA'), focAmt);
+  gl.uniform1i(prog.U('uHovM'), hovMask & ~sel.mask); gl.uniform1f(prog.U('uHovA'), hovAmt); gl.uniform1ui(prog.U('uWatM'), sel.water || sel.waterLast); gl.uniform1ui(prog.U('uWatH'), hoverWater && !sel.water ? 1 << WKEY.indexOf(hoverWater) : 0); gl.uniform1f(prog.U('uWatA'), watAmt); gl.uniform1f(prog.U('uHazeD'), cam.dist); gl.uniform1i(prog.U('uStM'), stMask); gl.uniform1f(prog.U('uStA'), focAmt * (1 - ss(1.8, 2.25, L)));
   const ar = sel.area || areaLast; gl.uniform4f(prog.U('uArea'), ar ? ar.x : 0, ar ? ar.z : 0, ar ? ar.r : 1, areaAmt); gl.uniform1i(prog.U('uAreaB'), ar ? ar.b : 0);
   gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, routeTex); gl.uniform1i(prog.U('uRoute'), 0);
   gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, jourTex); gl.activeTexture(gl.TEXTURE0); gl.uniform1i(prog.U('uJour'), 1); gl.uniform3fv(prog.U('uFogC'), FOG_C);   // uJour всегда на блоке 1: на блоке 0 — usampler uRoute
@@ -1610,9 +1654,9 @@ function render() {
   if (deco && mid && lod === fine && ext > 0.01) {   // скалы: та же программа и те же данные, что у гексов
     let on = false;
     for (const ch of deco.chunks) {
-      if (!ch.rock || !inside(ch)) continue; const px = pxOf(ch); if (px < ROCK_PX) continue;
+      if (!ch.rock || !inside(ch)) continue; const px = pxOf(ch); if (px < 4.5) continue;
       if (!on) { on = true; setup(progR); gl.uniform4f(prog.U('uGrid'), X_MIN, -Y_MAX, fine.s, fine.dy); setPl(prog, fine); gl.uniform1i(prog.U('uRouteOn'), 1); gl.uniform1i(prog.U('uJourOn'), jourOn ? 1 : 0); }
-      const q = px > 24 ? 1 : 0; gl.bindVertexArray(ch.rock[q]); gl.drawElementsInstanced(gl.TRIANGLES, ROCK[q].count, gl.UNSIGNED_BYTE, 0, ch.rockN);
+      for (const r of ch.rock) if (px >= r.px) { gl.bindVertexArray(r.vao); gl.drawElementsInstanced(gl.TRIANGLES, ROCK[r.f].count, gl.UNSIGNED_BYTE, 0, r.count); }
     }
   }
   if (deco && (near || mid)) {
@@ -1636,7 +1680,7 @@ function render() {
       for (const ch of deco.chunks) {
         if (!inside(ch)) continue;
         const px = pxOf(ch);
-        if (ch.lazy && !flatPlaces) if (px > 27 && !ch.near && grown < 1) { ch.near = 1; grown++; ch.groups.push(...deco.grove(ch)); } else if (px > 27 && !ch.near) dirty = true, raf || (raf = requestAnimationFrame(frame));   // не больше одного куска за кадр — без рывка
+        if (ch.lazy && !flatPlaces) if (px > 40 && !ch.near && grown < 1) { ch.near = 1; grown++; ch.groups.push(...deco.grove(ch)); } else if (px > 40 && !ch.near) dirty = true, raf || (raf = requestAnimationFrame(frame));   // не больше одного куска за кадр — без рывка
         for (const g of ch.groups) {
           if (px < g.px && !(g.px > 5 && (lift | (selPrevA > 0 ? selPrev : 0)) & ch.regs && px > 3.5)) continue;
           const want = g.geom ? progN : progD; if (P !== want) setupD(P = want);
