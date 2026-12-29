@@ -29,7 +29,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); font: 500 14px/1.45 v
 .bm [hidden] { display: none !important; }
 .bm button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 .bm button:focus-visible, .bm input:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
-.bm .glass { background: rgba(25, 37, 42, .88); border: 1px solid var(--line); backdrop-filter: blur(8px); }
+.bm .glass { background: rgba(25, 37, 42, .88); border: 1px solid var(--line); }
 
 /* подписи на карте (клики ловит canvas) */
 .bm-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
@@ -51,7 +51,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); font: 500 14px/1.45 v
 .lb-place.k-capital { font-weight: 900; font-size: 15px; }
 .lb-place.k-village, .lb-place.k-site { font-size: 12px; }
 .lb-place.lv1 { font-size: 15px; font-weight: 900; }
-.lb.sel { color: var(--lime); }
+.lb.sel { color: var(--sc, var(--lime)); }
 .lb-region { font-weight: 900; font-size: 16px; letter-spacing: .09em; text-transform: uppercase; }
 .lb-region.state { font-size: 16px; letter-spacing: .3em; }
 .lb-region.unit { font-size: 13px; letter-spacing: .12em; }
@@ -133,7 +133,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); font: 500 14px/1.45 v
 .lb-place.k-site .dot { width: 4px; height: 4px; border: 0; background: #fff; }
 .lb-place.k-summit .dot { background: none; border-width: 0 3.5px 6px; filter: none; }
 .lb-place.k-capital .dot { opacity: 1; }
-.lb-place.sel .dot { background: var(--lime); }
+.lb-place.sel .dot { background: var(--sc, var(--lime)); }
 .lb-place.dotonly span { display: none; }
 .lb-place.flip { flex-direction: row-reverse; }
 .bm[data-layer="light"] .lb-place { color: #fff; text-shadow: 0 0 3px rgba(10, 18, 22, .95), 0 1px 6px rgba(10, 18, 22, .8); }
@@ -154,8 +154,8 @@ body { margin: 0; background: var(--bg); color: var(--fg); font: 500 14px/1.45 v
 .pd.k-city { width: 5px; height: 5px; }
 .pd.k-capital { width: 5px; height: 5px; border-radius: 1px; box-shadow: 0 0 0 1px rgba(10, 18, 22, .8), 0 0 0 2px #fff; }
 .pd.k-summit { width: 0; height: 0; border-radius: 0; background: none; border: solid transparent; border-width: 0 3.5px 6px; border-bottom-color: #fff; }
-.pd.sel { background: var(--lime); }
-.pd.k-summit.sel { background: none; border-bottom-color: var(--lime); }
+.pd.sel { background: var(--sc, var(--lime)); }
+.pd.k-summit.sel { background: none; border-bottom-color: var(--sc, var(--lime)); }
 .bm[data-layer="light"] .pd { box-shadow: 0 0 0 1px rgba(10, 18, 22, .7); }
 .bm[data-layer="light"] .pd.k-capital { box-shadow: 0 0 0 1px rgba(10, 18, 22, .8), 0 0 0 2px #fff, 0 0 0 3px rgba(10, 18, 22, .6); }
 .bm[data-layer="light"] .pd.k-summit { box-shadow: none; filter: drop-shadow(0 0 1px rgba(10, 18, 22, .9)); }
@@ -173,7 +173,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); font: 500 14px/1.45 v
 .bm canvas { -webkit-touch-callout: none; }
 .lb-place { z-index: 2; } .pd { z-index: 1; } .lb.back { z-index: 0; } .lb.back.on { opacity: .42; }
 .lb-place span { background: rgba(12, 20, 24, .64); padding: 1px 6px 2px; border-radius: 6px; text-shadow: none; }
-.lb-place.sel span { background: rgba(12, 20, 24, .88); box-shadow: inset 0 0 0 1px rgba(200, 240, 60, .6); }
+.lb-place.sel span { background: rgba(12, 20, 24, .88); box-shadow: inset 0 0 0 1px var(--sc, rgba(200, 240, 60, .6)); }
 .bm-chips button.on { background: var(--lime); color: var(--lime-ink); border-color: var(--lime); }
 .bm-route { display: grid; gap: 2px; }
 .bm[data-desk="1"] .bm-sheet { left: auto; right: var(--gr); top: 64px; bottom: 16px; width: 340px; max-height: none; border-radius: 16px; border-bottom: 1px solid var(--line); transform: translateX(calc(100% + 40px)); }
@@ -350,11 +350,11 @@ html:has(.bm[data-flat="1"]), html:has(.bm[data-flat="1"]) body { background: tr
 .bm[data-ct="1"][data-layer="light"] .pd, .bm[data-ct="1"][data-layer="light"] .lb-place .dot { background: #2b2620; }
 .bm[data-ct="1"][data-layer="light"] .pd.k-capital, .bm[data-ct="1"][data-layer="light"] .lb-place.k-capital .dot { background: #2b2620; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .8); }
 /* v25: раскладка «Под большим пальцем» (UI_LAYOUT_BRIEF.md) — всё управление в одной капсуле внизу; при выборе она становится карточкой */
-.bm { --cap-bg: rgba(20, 30, 34, .88); --card-bg: rgba(20, 30, 34, .94); --pop-bg: rgba(20, 30, 34, .96); --cap-line: rgba(242, 246, 248, .14); --cap-sh: 0 10px 30px rgba(0, 0, 0, .35); --on-bg: var(--lime); --on-fg: var(--lime-ink); }
-.bm[data-pal="parchment"] { --cap-bg: rgba(250, 247, 240, .92); --card-bg: rgba(250, 247, 240, .95); --pop-bg: rgba(250, 247, 240, .97); --cap-line: rgba(32, 40, 43, .12); --cap-sh: 0 6px 20px rgba(60, 48, 30, .16); --on-bg: #20282b; --on-fg: #f6f1e7; }
+.bm { --cap-bg: rgba(20, 30, 34, .93); --card-bg: rgba(20, 30, 34, .95); --pop-bg: rgba(20, 30, 34, .97); --cap-line: rgba(242, 246, 248, .14); --cap-sh: 0 10px 30px rgba(0, 0, 0, .35); --on-bg: var(--lime); --on-fg: var(--lime-ink); }
+.bm[data-pal="parchment"] { --cap-bg: rgba(250, 247, 240, .95); --card-bg: rgba(250, 247, 240, .95); --pop-bg: rgba(250, 247, 240, .97); --cap-line: rgba(32, 40, 43, .12); --cap-sh: 0 6px 20px rgba(60, 48, 30, .16); --on-bg: #20282b; --on-fg: #f6f1e7; }
 .bm[data-pal="parchment"] :is(.bm-dock, .bm-menu, .bm-search, .bm-sheet, .glass) { --fg: #20282b; --mut: rgba(32, 40, 43, .62); --line: rgba(32, 40, 43, .14); --panel: #f6f1e7; --panel-2: rgba(32, 40, 43, .07); --lime: #5f7d0a; color: #20282b; }
 .bm-labels { z-index: 1; }
-.bm-dock { position: absolute; left: var(--gl); right: var(--gr); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 3; display: grid; gap: 8px; padding: 8px; border-radius: 26px; background: var(--cap-bg); border: 1px solid var(--cap-line); box-shadow: var(--cap-sh); backdrop-filter: blur(10px); color: var(--fg); transition: border-radius .25s, background .25s; }
+.bm-dock { position: absolute; left: var(--gl); right: var(--gr); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 3; display: grid; gap: 8px; padding: 8px; border-radius: 26px; background: var(--cap-bg); border: 1px solid var(--cap-line); box-shadow: var(--cap-sh); color: var(--fg); transition: border-radius .25s, background .25s; }
 .bm[data-picked="1"] .bm-dock { border-radius: 24px; background: var(--card-bg); padding-top: 4px; }
 .bm[data-sheet="1"]:not([data-desk="1"]) .bm-dock, .bm[data-panel="search"] .bm-dock { display: none; }
 .bm-tip { margin: 2px 8px 0; font: 400 13px/1.35 var(--f-display); color: var(--fg); opacity: .72; text-align: center; }
@@ -402,7 +402,7 @@ html:has(.bm[data-flat="1"]), html:has(.bm[data-flat="1"]) body { background: tr
 .bm[data-inapp="1"] .bm-head { display: none; }
 /* цветная карта: имена вдали крупнее и с плотной тёмной обводкой — читаются и на песке, и на зелени */
 .bm[data-map="color"][data-ct="1"] .lb-region { color: #fff; font-weight: 800; -webkit-text-stroke: 3px rgba(18, 32, 34, .78); paint-order: stroke fill; text-shadow: 0 1px 6px rgba(10, 22, 26, .55); }
-.bm[data-map="color"][data-ct="1"] .lb-region.sel { color: #e6ff9a; }
+.bm[data-map="color"][data-ct="1"] .lb-region.sel { color: var(--sc, #e6ff9a); }
 .bm[data-map="color"][data-ct="1"] .lb-area { color: #eaf8ff; -webkit-text-stroke: 2.5px rgba(14, 52, 82, .6); paint-order: stroke fill; text-shadow: none; }
 .bm[data-map="color"] .bm-vig { opacity: 0; }
 /* поиск — внизу, над клавиатурой */
@@ -514,7 +514,7 @@ if (!D || !gl) { $('bm-loading').textContent = D ? 'Браузер не подд
 const [X_MIN, X_MAX, Y_MIN, Y_MAX] = D.ext, RAD = Math.PI / 180;
 const BASE = -460, EXAG = 10, LIFT = 2.6, PLIFT = 1.1, STEP = 100;   // м под «дном» модели; вертикальное преувеличение; подъём области и ячейки места, км; ступень высоты суши, м
 const hk = m => (m - BASE) * 0.001 * EXAG, SEA_Y = hk(0), squash = m => m > 500 ? 500 + (m - 500) * 0.6 : m;   // squash — то же сжатие, что в шейдере
-const ICON_L = 2.5, NAME_L = 2.2, PICK_L = 2.36, PLACE_L = 2.62, UNIT_L = 1.7;   // уровни: выше ICON_L места — значки, ниже — постройки; высота приближения к выбранному месту; дальше UNIT_L выбираются политические единицы целиком
+const ICON_L = 2.5, NAME_L = 2.2, PICK_L = 2.36, PLACE_L = 3.05, UNIT_L = 1.7;   // уровни: выше ICON_L места — значки, ниже — постройки; высота приближения к выбранному месту; дальше UNIT_L выбираются политические единицы целиком
 const FOV = 26 * RAD, TAN = Math.tan(FOV / 2);
 const NB = [[[1, 0], [0, -1], [-1, -1], [-1, 0], [-1, 1], [0, 1]], [[1, 0], [1, -1], [0, -1], [-1, 0], [0, 1], [1, 1]]];
 const DX = [], DZ = []; for (let d = 0; d < 6; d++) { DX.push(Math.cos(d * 60 * RAD)); DZ.push(-Math.sin(d * 60 * RAD)); }
@@ -614,12 +614,12 @@ const HEIGHT_GLSL = `
   float hT = (eS - uH.x) * 0.001 * uH.y;
   float g = clamp((uH.w * 1.6 - distance(c, uGrowO.xy) / uGrowO.z) / 0.6, 0.0, 1.0); g = g * g * (3.0 - 2.0 * g);
   float h = mix(uH.z, hT, g * uExt.x);   // вдали карта плоская, гексы «вырастают» при приближении
-  float sel = 0.0;
-  if (((uSelM >> int(REG)) & 1) == 1) { float w = clamp((uSelO.z - distance(c, uSelO.xy) - 10.0 * fract(sin(dot(c, vec2(12.9898, 78.233))) * 43758.5453)) / 46.0, 0.0, 1.0); sel = (w * w * (3.0 - 2.0 * w) + 0.5 * sin(w * 3.14159) * uSelO.w / ${LIFT.toFixed(1)}) * uSel.y; }
-  else if (((uSelP >> int(REG)) & 1) == 1) sel = uSelPA * uSelPA * (3.0 - 2.0 * uSelPA) * uSel.y;   // прошлое выделение оседает и гаснет плавно, а не исчезает разом   // гребень: гекс взлетает выше и оседает
+  float sel = 0.0, lw = uSelO.w;   // та же формула в liftAt (JS): подписи и точки едут вместе с гексами
+  if (((uSelM >> int(REG)) & 1) == 1) { float w = clamp((uSelO.z - distance(c, uSelO.xy) - 10.0 * fract(sin(dot(c, vec2(1.3, 2.1))) * 43.758)) / 46.0, 0.0, 1.0); sel = (w * w * (3.0 - 2.0 * w) + 0.5 * sin(w * 3.14159) * uSelO.w / ${LIFT.toFixed(1)}) * uSel.y; }
+  else if (((uSelP >> int(REG)) & 1) == 1) { sel = uSelPA * uSelPA * (3.0 - 2.0 * uSelPA) * uSelPB.x; lw = uSelPB.y; }   // прошлое выделение оседает и гаснет плавно, а не исчезает разом   // гребень: гекс взлетает выше и оседает
   float pl = 0.0, md = 1e4;   // подъём выбранных мест и расстояние до ближайшего из них (для «прожектора»)
   for (int q = 0; q < 8; q++) { if (q >= uPlN) break; float dq = distance(c, uPlaces[q].xy); if (uPlaces[q].w > 0.5) md = min(md, dq); if (dq < uPlR) pl = max(pl, uPlaces[q].z); }
-  h += sel * uSelO.w + pl * ${PLIFT.toFixed(2)};`;
+  h += sel * lw + pl * ${PLIFT.toFixed(2)};`;
 const VS = `#version 300 es
 precision highp float;
 layout(location=0) in vec4 aV; layout(location=1) in float aU;
@@ -627,7 +627,7 @@ layout(location=2) in vec2 aCell; layout(location=3) in float aElev; layout(loca
 layout(location=5) in uvec4 aM; layout(location=6) in uvec4 aN; layout(location=7) in uvec4 aK;
 uniform mat4 uVP; uniform vec4 uGrid; uniform vec4 uH; uniform vec3 uGrowO; uniform float uPx;
 uniform vec4 uSel; uniform vec4 uSelO; uniform vec4 uPlaces[8]; uniform int uPlN; uniform float uPlR; uniform vec4 uFoc; uniform vec2 uExt;
-uniform vec3 uSand, uOchre, uGrass, uDesert, uGreenC, uGreenD, uRock, uSnow, uSeaA, uSeaB, uLake; uniform vec3 uRegC[26]; uniform vec3 uSelCs[26]; uniform int uSelM; uniform int uSelP; uniform float uSelPA;
+uniform vec3 uSand, uOchre, uGrass, uDesert, uGreenC, uGreenD, uRock, uSnow, uSeaA, uSeaB, uLake; uniform vec3 uRegC[26]; uniform vec3 uSelCs[26]; uniform int uSelM; uniform int uSelP; uniform float uSelPA; uniform vec2 uSelPB;
 out vec2 vP; out float vFace; out float vU; out vec3 vCol; out vec3 vReg; out float vShade; out float vDepth; out float vSel; out float vPl; out float vG; out float vDes; out vec2 vW; out float vFoc; out float vAr; out float vEl; out float vDist;
 flat out uvec4 vM; flat out uvec4 vN; flat out uint vR; flat out vec3 vSelC;
 uniform vec4 uArea; uniform int uAreaB; uniform highp usampler2D uRoute; uniform int uRouteOn; uniform sampler2D uJour; uniform int uJourOn; flat out vec2 vJ;
@@ -638,7 +638,7 @@ void main() {
   #define REG float(aM.x)
   ${HEIGHT_GLSL}
   float wc = (uVP * vec4(c.x, h, c.y, 1.0)).w; vEl = aElev; vDist = wc;
-  float gap = kind < 0.5 ? 0.045 * uExt.x * smoothstep(8.0, 18.0, uPx * uGrid.z / wc) : 0.0;   // вода — сплошная гладь без швов
+  float gap = kind < 0.5 && (aN.x & 63u) == 0u ? 0.045 * uExt.x * smoothstep(8.0, 18.0, uPx * uGrid.z / wc) : 0.0;   // вода — сплошная гладь без швов
   float R = uGrid.z * 0.57735 * (1.0 - gap);
   gl_Position = uVP * vec4(c.x + aV.x * R, aV.z * h, c.y + aV.y * R, 1.0);
   vec3 col; float des = 0.0, rkO = 0.0, vlow = 0.0;
@@ -669,13 +669,17 @@ in vec2 vP; in float vFace; in float vU; in vec3 vCol; in vec3 vReg; in float vS
 flat in vec2 vJ; uniform vec3 uFogC;
 flat in uvec4 vM; flat in uvec4 vN; flat in vec3 vSelC; in float vFoc; in float vAr; in float vEl; in float vDist; flat in uint vR; uniform vec3 uHazeC; uniform float uHazeD; uniform vec4 uFoc; uniform vec4 uArea;
 uniform vec3 uLight; uniform vec4 uVis; uniform vec4 uLay; uniform vec4 uSel; uniform vec2 uFade;
-uniform highp int uSelM, uHovM, uStM; uniform float uStA; uniform highp uint uWatM, uWatH; uniform float uWatA; uniform float uT; uniform vec2 uFx; uniform float uQuiet;   // время, с; сила «живых» эффектов (0 на белом слое)   // маски выбранных и подсвеченных областей (бит = id области), маска водных объектов, сила подсветки воды
-const vec3 LUM = vec3(0.3, 0.55, 0.15), DIM = vec3(0.62, 0.68, 0.72);
+uniform highp int uSelM, uHovM, uStM; uniform float uHovA; uniform float uStA; uniform highp uint uWatM, uWatH; uniform float uWatA; uniform float uT; uniform vec2 uFx; uniform float uQuiet;   // время, с; сила «живых» эффектов (0 на белом слое)   // маски выбранных и подсвеченных областей (бит = id области), маска водных объектов, сила подсветки воды
+const vec3 LUM = vec3(0.3, 0.55, 0.15);
+const vec3 WGLOW = vec3(0.62, 0.95, 1.0);   // свечение выбранной воды
+const vec2 DIRS[6] = vec2[6](vec2(1.0, 0.0), vec2(0.5, -0.8660254), vec2(-0.5, -0.8660254), vec2(-1.0, 0.0), vec2(-0.5, 0.8660254), vec2(0.5, 0.8660254));
+vec3 tint(vec3 c, vec3 t) { return mix(t, vec3(1.0), 0.06) * (0.5 + 1.0 * dot(c, LUM)); }   // цвет государства ложится светом: рельеф под ним остаётся виден
+vec3 lit(vec3 c, vec3 t, float k) { vec3 m = mix(c, tint(c, t), k); m = mix(vec3(dot(m, LUM)), m, 1.0 + 0.9 * k * (1.0 - k)); return max(m, 0.0) * mix(1.0, max(1.0, 1.2 * dot(c, LUM) / max(dot(m, LUM), 0.02)), min(1.0, 2.5 * k)); }   // подсветка не бывает темнее самой земли
 uniform vec3 uRiverC, uRoadC, uSelC, uRock, uShore, uBg; uniform vec2 uExt;
 out vec4 o;
 const float A = 0.8660254;
 const float BAYER[16] = float[16](0.,8.,2.,10.,12.,4.,14.,6.,3.,11.,1.,9.,15.,7.,13.,5.);
-vec2 dirv(int d) { float a = float(d) * 1.0471976; return vec2(cos(a), -sin(a)); }
+#define dirv(d) DIRS[d]
 // дорога внутри гекса: плавная дуга между серединами рёбер (перпендикулярно рёбрам), чтобы соседние ячейки стыковались без излома
 float roadDist(vec2 p, uint m) {
   float best = 9.0; int cnt = 0; vec2 n1 = vec2(0.0);
@@ -691,22 +695,26 @@ float roadDist(vec2 p, uint m) {
   return best;
 }
 void main() {
-  if (uFade.x < 1.0) { ivec2 f = ivec2(gl_FragCoord.xy) & 3; float b = (BAYER[f.y * 4 + f.x] + 0.5) / 16.0; if (uFade.y < 0.5 ? b >= uFade.x : b < uFade.x) discard; }
+#ifdef FADE
+  { ivec2 f = ivec2(gl_FragCoord.xy) & 3; float b = (BAYER[f.y * 4 + f.x] + 0.5) / 16.0; if (uFade.y < 0.5 ? b >= uFade.x : b < uFade.x) discard; }
+#endif
   vec3 col = vCol; float kind = float(vN.z & 3u); int reg = int(vM.x);
-  float hov = ((uHovM >> reg) & 1) == 1 ? 1.0 : 0.0, keep = 0.0, keepR = 0.0;
+  float hov = ((uHovM >> reg) & 1) == 1 ? uHovA : 0.0, keep = 0.0, keepR = 0.0;
   float wsel = ((uWatM >> ((vN.z >> 2u) & 15u)) & 1u) == 1u ? uWatA : 0.0;   // ячейка выбранного водоёма или впадающей в него реки
   float whov = ((uWatH >> ((vN.z >> 2u) & 15u)) & 1u) == 1u ? 1.0 : 0.0;   // водоём под курсором
-  vec3 WSELC = mix(uSelC, vec3(0.55, 0.95, 0.85), 0.35);   // цвет выбранной воды — лаймовый, как выделение областей, с уклоном в воду
   uint cls = vM.y >> 6u; float rv = max(cls == 0u ? 1.0 : (cls == 1u ? uVis.x : uVis.y), wsel);
-  vec3 rivC = mix(mix(uRiverC, WSELC, 0.6 * wsel), vec3(1.0), 0.45 * max(wsel, 0.6 * whov));
+  float flow = 0.5 + 0.5 * sin((vW.x * 0.35 + vW.y) * 0.9 - uT * 2.2);   // блик бежит по руслу с севера на юг
+  vec3 rivC = mix(mix(uRiverC, vec3(0.35, 0.86, 1.0), 0.45 * whov), mix(vec3(0.30, 0.84, 1.0), vec3(0.93, 1.0, 1.0), 0.25 + 0.6 * flow), wsel);
   if (vFace < -0.5) {
     vec2 p = vP; float fw = fwidth(p.x) + fwidth(p.y), aa = fw * 0.75, detail = 1.0 - smoothstep(0.22, 0.6, fw);
-    float m = 9.0; vec2 nm = vec2(0.0); float stO = 0.0, river = 0.0, border = 0.0, bin = 0.0, bcell = 0.0, rim = 0.0, rimS = 0.0, selB = 0.0, selO = 0.0, coast = 0.0;
-    float wR = max(cls == 0u ? 0.2 : (cls == 1u ? 0.115 : 0.075), fw * (cls == 0u ? 0.9 : 0.55)) * (1.0 + 0.6 * wsel) * mix(1.0, 0.55, uQuiet), wB = max(mix(0.075, 0.1, uLay.y), fw * 0.55);
+    float m = 9.0; vec2 nm = vec2(0.0); float stO = 0.0, river = 0.0, border = 0.0, bin = 0.0, bcell = 0.0, rim = 0.0, rimS = 0.0, selB = 0.0, selO = 0.0, coast = 0.0, rd0 = 9.0;
+    float wR = max(cls == 0u ? 0.2 : (cls == 1u ? 0.115 : 0.075), fw * (cls == 0u ? 0.9 : 0.55)) * (1.12 + 0.7 * wsel) * mix(1.0, 0.55, uQuiet), wB = max(mix(0.075, 0.1, uLay.y), fw * 0.55);
+    { vec3 q = vec3(p.x, dot(p, DIRS[1]), dot(p, DIRS[2])), aq = abs(q);   // ближайшее ребро — без цикла: три оси, знак даёт сторону
+      if (aq.x >= aq.y && aq.x >= aq.z) { m = A - aq.x; nm = DIRS[0] * sign(q.x); } else if (aq.y >= aq.z) { m = A - aq.y; nm = DIRS[1] * sign(q.y); } else { m = A - aq.z; nm = DIRS[2] * sign(q.z); } }
+    if (((vM.y | vM.w | vN.x | vN.y | vN.w) & 63u) != 0u)   // у обычной клетки нет ни реки, ни границы, ни берега, ни уступа — цикл по рёбрам не нужен
     for (int d = 0; d < 6; d++) {
       vec2 n = dirv(d); float e = A - dot(p, n); uint bit = 1u << uint(d);
-      if (e < m) { m = e; nm = n; }
-      bool rvE = (vM.y & bit) != 0u; if (rvE) river = max(river, 1.0 - smoothstep(wR - aa, wR + aa, e));
+      bool rvE = (vM.y & bit) != 0u; if (rvE) { river = max(river, 1.0 - smoothstep(wR - aa, wR + aa, e)); rd0 = min(rd0, e); }
       float eb = rvE ? e - wR * 1.15 : e;   // граница по реке — полосой вдоль берега, река остаётся посередине
       if ((vM.w & bit) != 0u) { selB = max(selB, 1.0 - smoothstep(0.2 - aa, 0.2 + aa, eb)); if ((vN.w & bit) != 0u) selO = max(selO, 1.0 - smoothstep(0.38 - aa, 0.38 + aa, eb)); if ((vN.x & bit) == 0u) { float ow = (vN.w & bit) != 0u ? 1.0 : 0.0, wE = wB * mix(0.55, 1.6, ow); border = max(border, (1.0 - smoothstep(wE - aa, wE + aa, eb)) * mix(0.4, 1.0, ow)); bin = max(bin, (1.0 - smoothstep(0.0, 0.55, eb)) * ow); bcell = max(bcell, ow); } }
       if ((vN.w & bit) != 0u && (vN.x & bit) == 0u && ((uStM >> reg) & 1) == 1) stO = max(stO, 1.0 - smoothstep(0.3 - aa, 0.3 + aa, eb));
@@ -718,12 +726,18 @@ void main() {
       vec3 N = normalize(vec3(nm.x * bev * 0.45, 1.0, nm.y * bev * 0.45));
       col *= vShade * mix(1.0, dot(N, uLight) / uLight.y, 0.7) * (1.0 - 0.04 * bev);
       col *= 1.0 + 0.08 * vDes * detail * detail * sin(dot(vW, vec2(2.2, 6.4)) + 1.7 * sin(dot(vW, vec2(0.9, -0.35))));   // пустыня: рябь барханов
-      if ((vN.z & 64u) != 0u) col = mix(col, vec3(1.0, 0.98, 0.93), 0.84 * uFx.y);   // гекс под постройками места — белый, «светится»
+      if (fw < 0.045) {   // вплотную: зернистость земли и травы вместо ровной заливки
+        vec2 q = vW * 7.0, f = fract(q), w = f * f * (3.0 - 2.0 * f), b = floor(q);
+        #define HS(o) fract(sin(dot(mod(b + o, 97.0), vec2(1.7, 2.9))) * 91.3)
+        float ns = mix(mix(HS(vec2(0.0)), HS(vec2(1.0, 0.0)), w.x), mix(HS(vec2(0.0, 1.0)), HS(vec2(1.0)), w.x), w.y);
+        col *= 1.0 + (ns - 0.5) * 0.17 * (1.0 - smoothstep(0.02, 0.045, fw));
+      }
+      if ((vN.z & 64u) != 0u) col = mix(col, vec3(0.90, 0.82, 0.64), uFx.y * mix(0.8, 0.62, detail) * (1.0 - smoothstep(0.62, 1.0, length(p))));   // земля под городом — утоптанная, к краю гекса переходит в поля
       { float rl = clamp(rimS * 1.6, -1.0, 1.0); col *= 1.0 + (rl > 0.0 ? 0.12 : 0.32) * rl * detail * uExt.x; }   // кромка уступа: на солнце блик, в тени темнее   // тёмная кромка там, где сосед ниже: уступ читается и на склоне, обращённом от камеры
       col = mix(col, col * 1.08 + 0.03, coast * 0.4 * detail);
       if (reg > 0) col = mix(col, vReg, uLay.x);   // слой «политической карты» на большой высоте
-      col = mix(col, vSelC, 0.36 * vSel * uSel.z + 0.1 * hov);
-      col = mix(col, uSelC, 0.42 * vAr * uArea.w);
+      col = lit(col, vSelC, clamp(0.7 * min(vSel, 1.0) + 0.3 * hov * (1.0 - vSel), 0.0, 1.0));
+      col = mix(col, uSelC, 0.46 * vAr * uArea.w);
       col = mix(col, vReg, max(bin * 0.3 * uLay.y, max(bin, bcell * max(1.0 - detail, 0.5)) * 0.5 * uLay.w) * (1.0 - vSel));   // с высоты приграничные клетки окрашены цветом своей области — цветная лента вдоль границы   // вблизи граница — тонкая линия и мягкая полоса цвета области с её стороны
       col = mix(col, mix(vReg * 0.58, mix(vReg, vec3(1.0), 0.35), uLay.y), border * uVis.z * (1.0 - vSel));
       if (vM.z != 0u) {
@@ -737,21 +751,26 @@ void main() {
         col = mix(col, mix(uSelC, vec3(1.0), 0.35 + 0.3 * sin(uT * 3.0 - (vW.x + vW.y) * 0.5)), core);
         keepR = max(core, halo * 0.85);
       }
-      col = mix(col, vec3(dot(col, LUM)) * DIM, 0.4 * uWatA);   // выбрана вода — суша приглушается
       col = mix(col, mix(vSelC, vec3(1.0), 0.55), selB * max(vSel, 0.45 * hov));
-      col = mix(col, mix(vSelC, vec3(1.0), 0.7), selO * min(1.0, vSel * 1.6)); col += vSelC * selO * vSel * 0.3;   // граница с другим государством — шире и ярче
-      col = mix(col, mix(uSelC, vec3(1.0), 0.5), stO * 0.75 * uStA); keepR = max(keepR, stO * 0.85 * uStA);   // выбран город — слегка подсвечена граница его государства
-      col = mix(col, rivC * (1.0 + 0.25 * vSel * (1.0 - uQuiet)), river * rv * mix(1.0, 0.7, uQuiet)); keep = max(keep, river * rv * (1.0 - uQuiet));   // реки поверх выделения и границ
-      col = mix(col, uSelC, 0.62 * vPl); col += uSelC * (1.0 - smoothstep(0.0, 0.2, m)) * vPl * 0.45;   // выбранное место: подсвеченный гекс
+      col = mix(col, mix(vSelC, vec3(1.0), 0.7), selO * min(1.0, vSel * 1.3)); col += vSelC * selO * vSel * 0.25;   // граница с другим государством — шире и ярче
+      col = mix(col, mix(vSelC, vec3(1.0), 0.45), stO * 0.8 * uStA); keepR = max(keepR, stO * 0.85 * uStA);   // выбран город — слегка подсвечена граница его государства
+      if (rd0 < 8.0) {   // русло: тёмный берег даёт контраст на любой земле, у выбранной реки — голубой ореол
+        float seen = rv * (1.0 - uQuiet);
+        col = mix(col, col * vec3(0.42, 0.52, 0.62), 0.6 * seen * (1.0 - smoothstep(wR, wR * 1.9 + aa, rd0)));
+        col = mix(col, WGLOW, 0.62 * wsel * exp(-max(rd0 - wR, 0.0) * 4.5));
+      }
+      col = mix(col, WGLOW, 0.8 * wsel * coast * (1.0 - river));   // берег выбранного моря или озера светится
+      col = mix(col, rivC, river * rv * mix(1.0, 0.7, uQuiet)); keep = max(keep, river * rv * (1.0 - uQuiet));   // реки поверх выделения и границ
+      col = mix(col, tint(col, vSelC) + 0.08, 0.5 * vPl); col += vSelC * (1.0 - smoothstep(0.0, 0.2, m)) * vPl * 0.45;   // выбранное место: подсвеченный гекс
     } else {
       col = mix(col, col * 1.06 + 0.012, (1.0 - smoothstep(0.015, 0.05 + aa, m)) * 0.14 * detail);   // сетка на воде едва заметна
-      col = mix(col, vec3(dot(col, LUM)) * DIM, 0.35 * (uWatA - wsel));
-      col = mix(col, mix(col, WSELC, 0.55) * 1.05 + 0.02, wsel);   // выбранная вода — бирюзовая заливка
-      col = mix(col, mix(col, WSELC, 0.25) * 1.08 + 0.05, 0.7 * whov * (1.0 - wsel));   // под курсором — лёгкая подсветка
-      col = mix(col, uShore, coast * coast * (0.55 + 0.4 * wsel));
+      float wave = 0.5 + 0.5 * sin(vW.x * 0.55 + vW.y * 0.8 + 1.4 * sin(vW.y * 0.23 - uT * 0.35) - uT * 1.1);
+      col = mix(col, mix(vec3(0.0, 0.50, 0.95), vec3(0.16, 0.84, 1.0), 0.3 + 0.5 * wave), 0.86 * wsel);   // выбранная вода — глубокая лазурь с медленной волной
+      col = mix(col, mix(col, WGLOW, 0.22) * 1.05 + 0.02, whov * (1.0 - wsel));   // под курсором — лёгкая подсветка
+      col = mix(col, mix(uShore, vec3(0.96, 1.0, 1.0), wsel), min(1.0, coast * coast * (0.62 + 0.5 * wsel) + 0.35 * coast * wsel));
       col = mix(col, vec3(1.0), uFx.x * 0.34 * coast * smoothstep(0.25, 0.9, sin(coast * 7.0 - uT * 1.3)));   // прибой: светлая кайма набегает на берег
       col += uFx.x * 0.07 * pow(max(0.0, sin(vW.x * 1.9 + uT * 0.7) * sin(vW.y * 2.6 - uT * 0.5)), 6.0);   // блики
-      col = mix(col, uSelC, 0.22 * vSel); keep = 1.0;
+      keep = 1.0;
     }
   } else {
     int d = int(vFace + 0.5); vec2 n = dirv(d); uint bit = 1u << uint(d);
@@ -759,18 +778,16 @@ void main() {
     col = mix(col, uRock, 0.4);   // обрывы каменные
     if (reg > 0) col = mix(col, vReg, uLay.x * 0.7);
     col *= vShade * mix(0.5, 0.92, lam) * mix(1.0, 0.62, smoothstep(0.0, 11.0, vDepth));
-    col = mix(col, vec3(dot(col, LUM)) * DIM, 0.4 * uWatA);
     if ((vM.z & bit) != 0u) col = mix(col, uRoadC * 0.85, (1.0 - smoothstep(0.1, 0.16, abs(vU))) * uVis.w);
     if ((vM.y & bit) != 0u) col = mix(col, rivC * 0.9, (1.0 - smoothstep(0.35, 0.6, abs(vU))) * rv * 0.6);   // река спадает по уступу
-    col = mix(col, vSelC, 0.3 * vSel); col = mix(col, uSelC, 0.5 * vPl);
+    col = lit(col, vSelC, 0.6 * min(vSel, 1.0)); col = mix(col, vSelC, 0.5 * vPl);
     if ((vM.w & bit) != 0u) col += vSelC * exp(-vDepth * 0.8) * ((vN.w & bit) != 0u ? 1.4 : 0.75) * vSel;
-    if ((vN.z & 64u) != 0u) col += vec3(1.0, 0.97, 0.9) * exp(-vDepth * 4.0) * 0.25 * uFx.y;   // у гекса места светлая только крышка, стенка — обычный рельеф
-    col += uSelC * exp(-vDepth * 4.0) * 0.35 * vPl;
+    if ((vN.z & 64u) != 0u) col += vec3(1.0, 0.97, 0.9) * exp(-vDepth * 4.0) * 0.1 * uFx.y;   // у гекса места светлая только крышка, стенка — обычный рельеф
+    col += vSelC * exp(-vDepth * 4.0) * 0.35 * vPl;
   }
-  col *= 1.0 - uFx.x * 0.13 * smoothstep(0.3, 0.7, (sin(vW.x * 0.021 + uT * 0.05) + sin(vW.y * 0.027 - uT * 0.04) + sin((vW.x + vW.y) * 0.013 + uT * 0.03)) / 3.0);   // тени облаков
+  if (kind < 0.5) col *= 1.0 - uFx.x * 0.13 * smoothstep(0.3, 0.7, (sin(vW.x * 0.021 + uT * 0.05) + sin(vW.y * 0.027 - uT * 0.04) + sin((vW.x + vW.y) * 0.013 + uT * 0.03)) / 3.0);   // тени облаков
   col += vSelC * max(vSel - uSel.y, 0.0) * 1.1;   // вспышка на гребне волны
-  if (uSelM != 0) col = mix(col, mix(vec3(dot(col, LUM)), col, 0.7) * 0.6, uSel.w * (1.0 - min(1.0, vSel * 3.0)) * (1.0 - keep));
-  col = mix(col, mix(vec3(dot(col, LUM)), col, 0.7) * 0.6, uArea.w * 0.5 * (1.0 - vAr));   // природная область: остальная карта слегка темнеет
+  if (uSelM != 0 && uSel.w > 0.0) col = mix(col, mix(vec3(dot(col, LUM)), col, 0.7) * 0.6, uSel.w * (1.0 - min(1.0, vSel * 3.0)) * (1.0 - keep));
   col = mix(col, mix(vec3(dot(col, LUM)), col, 0.75) * 0.66, uFoc.x * (1.0 - vFoc) * (1.0 - keepR) * mix(1.0, 0.4, min(1.0, vSel * 3.0)));   // выбранные области темнеют слабее остального   // выбраны места: всё вокруг темнеет, как на ближнем слое
   col = mix(col, uHazeC, uExt.x * (0.08 * (1.0 - smoothstep(-200.0, 700.0, vEl)) + 0.16 * smoothstep(uHazeD * 0.7, uHazeD * 1.7, vDist)));   // воздушная перспектива: низины и даль в дымке
   col = mix(col, vec3(dot(col, LUM)) * 1.04 + 0.03, vJ.x * 0.92);
@@ -782,10 +799,16 @@ const VSD = `#version 300 es
 precision highp float;
 layout(location=0) in vec3 aP; layout(location=1) in vec3 aNr;
 layout(location=2) in vec4 aC; layout(location=3) in vec4 aE; layout(location=4) in vec4 aS; layout(location=5) in vec4 aCol; layout(location=6) in vec4 aX;
-uniform mat4 uVP; uniform vec4 uH; uniform vec3 uGrowO; uniform float uPx; uniform vec4 uSel; uniform vec4 uSelO; uniform vec4 uPlaces[8]; uniform int uPlN; uniform float uPlR; uniform vec4 uFoc; uniform vec4 uD; uniform vec3 uLight; uniform vec2 uExt; uniform int uSelM; uniform int uSelP; uniform float uSelPA;
-uniform vec3 uDesert, uRock, uSnow, uGreenD, uOchre;
-uniform sampler2D uJour; uniform int uJourOn; uniform vec4 uJG; uniform vec3 uFogC;
-out vec3 vCol;
+uniform mat4 uVP; uniform vec4 uH; uniform vec3 uGrowO; uniform float uPx; uniform vec4 uSel; uniform vec4 uSelO; uniform vec4 uPlaces[8]; uniform int uPlN; uniform float uPlR; uniform vec4 uFoc; uniform vec4 uD; uniform vec3 uLight; uniform vec2 uExt; uniform int uSelM; uniform int uSelP; uniform float uSelPA; uniform vec2 uSelPB;
+uniform vec3 uDesert, uRock, uSnow, uGreenD, uOchre, uGreenC;
+uniform sampler2D uJour; uniform int uJourOn; uniform vec4 uJG; uniform vec3 uFogC; uniform vec3 uSelCs[26];
+out vec3 vCol; out vec3 vWp;
+#ifdef CITY
+out vec3 vRoof;
+#define CSEL 0.14
+#else
+#define CSEL 0.4
+#endif
 void main() {
   vec2 c = aC.xy; float grp = aX.y;
   #define ELEV mix(aE.x, aX.x, uD.y)
@@ -794,17 +817,40 @@ void main() {
   float px = uPx * 2.0 / (uVP * vec4(c.x, h, c.y, 1.0)).w;   // размер мелкого гекса на экране, px
   // природа (деревья, скалы, барханы) появляется, когда гекс крупнее 5–10 px; постройки и корабли — только вблизи, выше их заменяют значки
   float nearK = smoothstep(11.0 + max(aS.w, 0.0), 16.0 + max(aS.w, 0.0), px);
-  float selN = min(sel, 1.0) * uSelO.w / ${LIFT.toFixed(1)} * smoothstep(3.5, 6.0, px) * clamp(10.0 / px, 1.0, 1.5);
+  float selN = min(sel, 1.0) * lw / ${LIFT.toFixed(1)} * smoothstep(3.5, 6.0, px) * clamp(10.0 / px, 1.0, 1.5);
   float k = grp == 1.0 ? (aS.w < 0.0 ? mix(2.3 * smoothstep(4.5, 8.0, px), 1.0, nearK) : max(nearK, selN)) : smoothstep(${(ICON_L - 0.1).toFixed(2)}, ${(ICON_L + 0.08).toFixed(2)}, uD.x) * smoothstep(aS.w - 0.25, aS.w, uD.x);
+#ifdef CITY
+  float zk = smoothstep(34.0, 105.0, px), S = mix(aX.w, 1.28, zk), up = aS.w > 0.0 ? smoothstep(aS.w, aS.w * 1.3, px) : 1.0;
+  vec2 big = aS.w > 0.0 || aS.x > 0.4 ? vec2(1.0) : vec2(mix(1.5, 1.0, zk), mix(2.1, 1.0, zk));   // главные здания издалека ещё крупнее и выше — город узнаётся как город   // S — середина города крупнее издалека; up — дома вырастают по порогу
+  k = smoothstep(${(ICON_L - 0.1).toFixed(2)}, ${(ICON_L + 0.08).toFixed(2)}, uD.x);
+  float pS = min(S, 0.97 / max(length(aC.zw), 1e-3)), sS = min(S * big.x, 1.94 / aS.x);   // ничего не выходит за край гекса
+  vec4 K = vec4(pS, sS, S * big.y, sS);
+#else
+  float up = 1.0, nz = smoothstep(48.0, 130.0, px); vec2 big = vec2(aCol.a > 3.5 && aCol.a < 5.5 ? 1.0 - 0.52 * nz : 1.0 - 0.25 * nz * step(1.5, aCol.a));   // вблизи деревья и скалы ближе к размеру домов, зато их становится больше
+  vec4 K = vec4(1.0, big.x, big.y, big.x);
+#endif
   k *= g;
   float cy = cos(aE.z), sy = sin(aE.z);
   vec2 l = vec2(aP.x * aS.x, aP.z * aS.z) * (1.0 - aE.w * aP.y); l = vec2(l.x * cy - l.y * sy, l.x * sy + l.y * cy);
-  gl_Position = uVP * vec4(c.x + (aC.z + l.x) * k, h + (aX.z + aP.y * aS.y) * k, c.y + (aC.w + l.y) * k, 1.0);
+  vWp = vec3(c.x + (aC.z * K.x + l.x * up * K.y) * k, h + (aX.z + aP.y * aS.y * up) * K.z * k, c.y + (aC.w * K.x + l.y * up * K.w) * k);
+  gl_Position = uVP * vec4(vWp, 1.0);
   vec3 n = normalize(vec3(aNr.x * cy - aNr.z * sy, aNr.y + aE.w * 0.6, aNr.x * sy + aNr.z * cy));
   vec3 col = aCol.rgb;   // aCol.a: 0 — свой цвет; иначе цвет из палитры слоя (1 бархан, 2 скала, 3 снег, 4 дерево), rgb — оттенок
-  if (aCol.a > 0.5) col *= aCol.a < 1.5 ? uDesert * 1.15 : aCol.a < 2.5 ? mix(uRock, uOchre, aX.w * 0.9) * 1.04 : aCol.a < 3.5 ? uSnow : uGreenD * 1.15;   // гора подмешивает цвет своей клетки (aX.w), чтобы не «врезаться»
+#ifdef CITY
+  vRoof = vec3(floor(aCol.a / 1024.0), mod(floor(aCol.a / 32.0), 32.0), mod(aCol.a, 32.0)) / 31.0 * (0.98 + 0.06 * fract(aC.z * 91.7)); col *= 0.76 + 0.26 * aP.y;
+#else
+  if (aCol.a > 0.5) col *= aCol.a < 1.5 ? uDesert * 1.15 : aCol.a < 2.5 || aCol.a > 5.5 ? mix(uRock, uOchre, aX.w * 0.9) * 1.04 : aCol.a < 3.5 ? uSnow : aCol.a < 4.5 ? uGreenD * 1.15 : mix(uGreenC, uOchre, 0.55);   // 5 — кустарник, 6 — скала со снежной вершиной
+#endif
+#ifdef CITY
+#elif defined(NATURE)
+  if ((aCol.a > 1.5 && aCol.a < 2.5) || aCol.a > 5.5) { col = mix(col, uGreenD * 0.95, aX.w * 0.45 * (1.0 - smoothstep(0.0, 0.5, aP.y))); col = mix(col, uSnow, aCol.a > 5.5 ? smoothstep(0.45, 0.75, aP.y) : 0.0); }
+  col *= mix(0.74, 1.12, aP.y);   // у земли темнее — объём без теней
+#else
+   // гора подмешивает цвет своей клетки (aX.w), чтобы не «врезаться»
   col *= mix(0.52, 1.1, clamp(dot(n, uLight) * 0.55 + 0.5, 0.0, 1.0));
-  if (pl > 0.0) col = mix(col, vec3(1.0), 0.25 * pl);
+#endif
+  { vec3 sc = uSelCs[int(aE.y)]; col = mix(col, mix(sc, vec3(1.0), 0.06) * (0.45 + 1.0 * dot(col, vec3(0.3, 0.55, 0.15))), CSEL * min(sel, 1.0)); }   // на выбранной области деревья и горы берут часть её цвета
+  if (pl > 0.0) col = mix(col, vec3(1.0), 0.12 * pl);
   col *= 1.0 - 0.3 * uFoc.x * smoothstep(3.0, 10.0, md) * mix(1.0, 0.4, min(1.0, sel * 3.0));
   if (uSelM != 0 && ((uSelM >> int(aE.y)) & 1) == 0) col *= 1.0 - 0.4 * uSel.w * (((uSelP >> int(aE.y)) & 1) == 1 ? 1.0 - uSelPA : 1.0);
   if (uJourOn == 1) {
@@ -816,14 +862,29 @@ void main() {
   vCol = col;
 }`;
 const FSD = `#version 300 es
-precision highp float; in vec3 vCol; out vec4 o; void main() { o = vec4(vCol, 1.0); }`;
-function program(vs, fs) {
-  const p = gl.createProgram();
+precision highp float; in vec3 vCol; in vec3 vWp; uniform vec3 uLight; uniform vec3 uEye; out vec4 o;
+#ifdef CITY
+in vec3 vRoof;
+#endif
+void main() {
+#ifdef CITY
+  vec3 n = normalize(cross(dFdx(vWp), dFdy(vWp))); if (dot(n, uEye - vWp) < 0.0) n = -n;
+  o = vec4((n.y > 0.35 ? vRoof * mix(0.86, 1.06, n.y) : vCol) * mix(0.6, 1.14, clamp(dot(n, uLight) * 0.62 + 0.42, 0.0, 1.0)), 1.0);   // кровля своим цветом, стены — своим
+#elif defined(NATURE)
+  vec3 n = normalize(cross(dFdx(vWp), dFdy(vWp))); if (dot(n, uEye - vWp) < 0.0) n = -n;   // нормаль грани
+  o = vec4(vCol * mix(0.56, 1.16, clamp(dot(n, uLight) * 0.6 + 0.45, 0.0, 1.0)), 1.0);
+#else
+  o = vec4(vCol, 1.0);
+#endif
+}`;
+function program(vs, fs, def = '') {   // def — включённые варианты (#define)
+  const p = gl.createProgram(); if (def) [vs, fs] = [vs, fs].map(t => t.replace('\n', '\n' + def.split(' ').map(d => '#define ' + d + '\n').join('')));
   for (const [t, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(p, s); }
   gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
   const cache = {}; p.U = n => cache[n] || (cache[n] = gl.getUniformLocation(p, n)); return p;
 }
-const prog = program(VS, FS), progD = program(VSD, FSD);
+const progMain = program(VS, FS), progFade = program(VS, FS, 'FADE'), progD = program(VSD, FSD), progN = program(VSD, FSD, 'NATURE'), progC = program(VSD, FSD, 'CITY');   // FADE — только на время смены сеток: discard лишает видеокарту раннего отсечения
+let prog = progMain;
 
 // ===== core/30-geometry.js
 // ядро: геометрия гекса и куба, запись ячейки 20 байт, чанки (buildGrid)
@@ -832,8 +893,12 @@ const cross = (a, b, c) => { const e1 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]],
 const outward = (P, a, b, c, n) => { const cr = cross(P(a), P(b), P(c)); return cr[0] * n[0] + cr[1] * n[1] + cr[2] * n[2] > 0 ? [a, b, c] : [a, c, b]; };   // порядок вершин — нормалью наружу
 function upload(v, idx) {
   const vbo = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vbo); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW);
-  const ibo = gl.createBuffer(); gl.bindVertexArray(null); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint8Array(idx), gl.STATIC_DRAW);
-  return { vbo, ibo, count: idx.length };
+  const ibo = indexBuf(idx); return { vbo, ibo, idx, count: idx.length };
+}
+function indexBuf(idx) { const b = gl.createBuffer(); gl.bindVertexArray(null); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, b); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint8Array(idx), gl.STATIC_DRAW); return b; }
+const sideIbo = [];
+function sidesFor(mask) {   // крышка гекса и только те стенки (биты сторон), которые повёрнуты к камере
+  return sideIbo[mask] || (sideIbo[mask] = (() => { const idx = GEOM_FULL.idx.slice(0, 12); for (let d = 0; d < 6; d++) if (mask >> d & 1) idx.push(...GEOM_FULL.idx.slice(12 + d * 6, 18 + d * 6)); return { ibo: indexBuf(idx), count: idx.length }; })());
 }
 function hexGeom(sides) {
   const v = [], idx = [], corner = k => { const a = (30 + 60 * k) * RAD; return [Math.cos(a), -Math.sin(a)]; }, P = i => [v[i * 5], v[i * 5 + 2], v[i * 5 + 1]];
@@ -854,20 +919,34 @@ function cubeGeom() {   // x, z ∈ [-0.5, 0.5], y ∈ [0, 1]; без дна
   face([0, 0, 1], [[-.5, 0, .5], [.5, 0, .5], [.5, 1, .5], [-.5, 1, .5]]); face([0, 0, -1], [[-.5, 0, -.5], [.5, 0, -.5], [.5, 1, -.5], [-.5, 1, -.5]]);
   return upload(v, idx);
 }
+// природа: малополигональные формы из колец (n углов; [высота, радиус]…) и вершины; грани освещаются в шейдере по производным, поэтому вершины общие
+function ringGeom(n, rings, top, wob = 0) {
+  const v = [], idx = [], P = i => [v[i * 6], v[i * 6 + 1], v[i * 6 + 2]];
+  rings.forEach(([y, r], q) => { for (let k = 0; k < n; k++) { const a = (k + (q & 1) * 0.5) / n * 2 * Math.PI, w = r * (1 + wob * Math.sin(k * 2.4 + q * 1.7)); v.push(Math.cos(a) * w, y * (1 + (q ? wob * 0.5 * Math.cos(k * 1.9) : 0)), Math.sin(a) * w, 0, 1, 0); } });
+  v.push(wob * 0.12, top, -wob * 0.1, 0, 1, 0); const T = n * rings.length;
+  const add = (a, b, c) => { const m = [0, 1, 2].map(j => (P(a)[j] + P(b)[j] + P(c)[j]) / 3); idx.push(...outward(P, a, b, c, [m[0], 0.02, m[2]])); };
+  for (let q = 0; q < rings.length - 1; q++) for (let k = 0; k < n; k++) { const a = q * n + k, b = q * n + (k + 1) % n, c = a + n, d = b + n; if (q & 1) { add(a, b, d); add(a, d, c); } else { add(a, b, c); add(b, d, c); } }
+  for (let k = 0; k < n; k++) add(T - n + k, T - n + (k + 1) % n, T);
+  return upload(v, idx);
+}
 const GEOM_FULL = hexGeom(true), GEOM_TOP = hexGeom(false), GEOM_CUBE = cubeGeom();
+const NATURE = [GEOM_CUBE,   // 0 — кубик (стволы и кроны пальм, барханы)
+  ringGeom(5, [[0.08, 0.5], [0.52, 0.2], [0.46, 0.36]], 1),        // 1 — хвойное: два яруса
+  ringGeom(5, [[0, 0.26], [0.42, 0.5], [0.8, 0.32]], 1),           // 2 — лиственное, олива, куст: округлая крона
+  ringGeom(5, [[0, 0.5], [0.42, 0.37]], 1, 0.34)];                  // 3 — скала: неровный гранёный массив с плечом
 
 // ---------- экземпляры гексов: 16 байт на ячейку, чанки для отсечения ----------
 const CH = 24, LIGHT = (() => { const l = [-0.55, 0.72, -0.42], n = Math.hypot(...l); return l.map(x => x / n); })();
 function* buildGrid(G) {
   const { s, cols, n, H, kind } = G;
-  const drop = new Uint8Array(n), outer = new Uint8Array(n), border = new Uint8Array(n), coast = new Uint8Array(n), river = new Uint8Array(n), shade = new Uint8Array(n), rough0 = new Float32Array(n), rough = new Uint8Array(n);
+  const drop = new Uint8Array(n), outer = new Uint8Array(n), border = new Uint8Array(n), coast = new Uint8Array(n), river = new Uint8Array(n), shade = new Uint8Array(n), rough0 = new Float32Array(n), rough = new Uint8Array(n), nearW = new Uint8Array(n);   // nearW — водоём у берега: его выделение подсвечивает и кромку суши
   for (let i = 0; i < n; i++) {
     let gx = 0, gz = 0, ao = 0, ad = 0, bm = 0, cm = 0, dm = 0, om = 0, rm = G.river[i] & 192;
     for (let d = 0; d < 6; d++) {
       const j = G.nb(i, d), bit = 1 << d;
       if (j < 0) continue;
       const dh = H[j] - H[i]; gx += dh * DX[d]; gz += dh * DZ[d]; ad += Math.abs(dh); if (dh > 0) ao += dh;
-      if ((kind[j] === 0) !== (kind[i] === 0)) cm |= bit;
+      if ((kind[j] === 0) !== (kind[i] === 0)) { cm |= bit; if (kind[i] === 0 && !G.wid[i]) nearW[i] = G.wid[j]; }
       if (kind[i] === 0) {
         if (G.region[i] && G.region[j] !== G.region[i]) { bm |= bit; if ((unitOf[G.region[i]] || G.region[i]) !== (unitOf[G.region[j]] || G.region[j])) om |= bit; }
         if (kind[j] === 0 && dh < -0.05) dm |= bit;
@@ -914,7 +993,7 @@ function* buildGrid(G) {
         u16[k * 10] = c; u16[k * 10 + 1] = r; i16[k * 10 + 2] = G.sur(i);
         u8[o + 6] = kind[i] === 0 ? G.green[i] : kind[i] === 1 ? Math.min(255, -G.elev[i] / 2600 * 255) : 0; u8[o + 7] = shade[i];
         u8[o + 8] = G.region[i]; u8[o + 9] = river[i]; u8[o + 10] = kind[i] === 0 ? G.road[i] : 0; u8[o + 11] = border[i];
-        u8[o + 12] = coast[i]; u8[o + 13] = G.wet[i]; u8[o + 14] = kind[i] | G.wid[i] << 2 | (G === fine && cellPlace.has(i) ? 64 : 0); u8[o + 15] = rough[i]; u8[o + 16] = drop[i]; u8[o + 17] = outer[i]; u8[o + 18] = shadow[i]; u8[o + 19] = cav[i];
+        u8[o + 12] = coast[i]; u8[o + 13] = G.wet[i]; u8[o + 14] = kind[i] | (G.wid[i] || nearW[i]) << 2 | (G === fine && cellPlace.has(i) ? 64 : 0); u8[o + 15] = rough[i]; u8[o + 16] = drop[i]; u8[o + 17] = outer[i]; u8[o + 18] = shadow[i]; u8[o + 19] = cav[i];
         if (x < ch.x0) ch.x0 = x; if (x > ch.x1) ch.x1 = x; if (z < ch.z0) ch.z0 = z; if (z > ch.z1) ch.z1 = z; if (H[i] > ch.y1) ch.y1 = H[i];
       }
       ch.part.push({ start, count: pos[w] - start });
@@ -935,7 +1014,7 @@ function* buildGrid(G) {
       for (let a = 2; a < 8; a++) { gl.enableVertexAttribArray(a); gl.vertexAttribDivisor(a, 1); }
       return vao;
     };
-    p.top = mk(GEOM_TOP); p.full = w ? p.top : mk(GEOM_FULL);   // плоской карте стенки не нужны: 4 треугольника на ячейку вместо 16
+    p.top = mk(GEOM_TOP); p.full = w ? p.top : mk(GEOM_FULL); p.mask = -1;   // плоской карте стенки не нужны: 4 треугольника на ячейку вместо 16
   }); gl.bindVertexArray(null); }
   gl.bindVertexArray(null);
   G.chunks = chunks; G.rough = rough;
@@ -946,14 +1025,170 @@ function* buildGrid(G) {
 // ---------- объекты на гексах ----------
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
 const C_HOUSE = ['#e9dcc1', '#e1d0b0', '#f0e7d3', '#d9c7a4'].map(hex), C_HALL = hex('#f6efe0'), C_WALL = hex('#cbb893'), C_STONE = hex('#b3a791'), C_HULL = hex('#7b593a'), C_SAIL = hex('#f4ecdb'), C_VAR = [[1, 1, 1], [0.9, 0.9, 0.9], [1.08, 1.08, 1.08]];   // C_VAR — оттенки для объектов природы, цвет которых берётся из палитры слоя
+// ===== core/42-cities.js
+// ядро + данные карты: города. 16 типов застройки, у каждого места — свой вариант (поворот по дорогам, материал, размер, море рядом).
+// Модели условные: общий принцип (сетка улиц, стена, акрополь, дворы, гавань) взят из археологии, отдельные дома — нет.
+// Приём масштаба: издалека видна крупная середина города; при приближении она сжимается почти до настоящих пропорций, а вокруг проявляются кварталы.
+const CG = [GEOM_CUBE, ringGeom(8, [[0, 0.5], [1, 0.5]], 1.001),   // 0 — куб, 1 — круглая башня
+  (() => {   // 2 — двускатная крыша вдоль x
+    const v = [], idx = [], P = i => [v[i * 6], v[i * 6 + 1], v[i * 6 + 2]]; for (const p of [[-.5, 0, -.5], [.5, 0, -.5], [.5, 0, .5], [-.5, 0, .5], [-.5, 1, 0], [.5, 1, 0]]) v.push(...p, 0, 1, 0);
+    for (const [a, b, c, n] of [[0, 1, 5, [0, 1, -1]], [0, 5, 4, [0, 1, -1]], [3, 2, 5, [0, 1, 1]], [3, 5, 4, [0, 1, 1]], [0, 3, 4, [-1, 0, 0]], [1, 2, 5, [1, 0, 0]]]) idx.push(...outward(P, a, b, c, n)); return upload(v, idx);
+  })(),
+  (() => {   // 3 — театр: полукруг рядов, поднимающихся наружу
+    const v = [], idx = [], P = i => [v[i * 6], v[i * 6 + 1], v[i * 6 + 2]], N = 7;
+    for (let k = 0; k <= N; k++) { const a = k / N * Math.PI, c = Math.cos(a), s = Math.sin(a); for (const [r, y] of [[0.17, 0.08], [0.5, 1], [0.5, 0]]) v.push(c * r, y, s * r, 0, 1, 0); }
+    for (let k = 0; k < N; k++) { const a = (k + 0.5) / N * Math.PI, c = Math.cos(a), s = Math.sin(a), q = k * 3; for (const [t, n] of [[[q, q + 1, q + 4], [-c, 1, -s]], [[q, q + 4, q + 3], [-c, 1, -s]], [[q + 1, q + 2, q + 5], [c, 0, s]], [[q + 1, q + 5, q + 4], [c, 0, s]]]) idx.push(...outward(P, ...t, n)); }
+    return upload(v, idx);
+  })(), NATURE[1], NATURE[2], NATURE[3]];
+// материалы стен и цвет кровли: 0 — в тон стен, 1 — глина с соломой, 2 — черепица
+const MAT = {
+  lime: [['#e9dcc1', '#e1d0b0', '#f0e7d3', '#d9c7a4'], '#e6d6b4'], white: [['#f6efe0', '#efe4cc', '#fbf6ea', '#e6d8bb'], '#efe3c8'], basalt: [['#67656a', '#77747a', '#58565c', '#85807e'], '#b49a72'],
+  mud: [['#cf9f6c', '#c08f5e', '#dab07e', '#b88857'], '#d8b88a'], coast: [['#e8d29f', '#dcc18a', '#f1e2bb', '#cfb27a'], '#e9d8ae'], rose: [['#dc9875', '#cc8163', '#e6ad8e', '#c0785a'], '#e0ab88'], nile: [['#dcbd8e', '#cfac7a', '#e7cea5', '#c39d6b'], '#dcc090']
+};
+const CITY_TYPE = {   // какие места как застроены; остальное — по виду места и области
+  jerusalem: 'jerusalem', 'caesarea-maritima': 'harbour', tyre: 'island', arvad: 'island', sidon: 'port', ptolemais: 'port', gebal: 'port', joppa: 'port',
+  samaria: 'royal', 'caesarea-philippi': 'royal', sepphoris: 'royal', tiberias: 'royal', philadelphia: 'royal', damascus: 'polis',
+  ascalon: 'tell', gaza: 'tell', ashdod: 'tell', jamnia: 'tell', lydda: 'tell', antipatris: 'tell', dora: 'tell', raphia: 'tell', anthedon: 'tell', apollonia: 'tell', gazara: 'tell', baitogabra: 'tell', pelusium: 'tell',
+  jericho: 'oasis', phasaelis: 'oasis', archelais: 'oasis', engaddi: 'oasis', callirrhoe: 'oasis', tadmor: 'polis', capernaum: 'basalt', bethsaida: 'basalt', magdala: 'basalt', chorazin: 'basalt', gennesaret: 'basalt', gamala: 'basalt', raphana: 'basalt', neue: 'basalt', aere: 'basalt', shahba: 'basalt', salecah: 'basalt',
+  nazareth: 'village', cana: 'village', nain: 'village', jezreel: 'village', ginae: 'village', gabae: 'village', jotapata: 'village', kedesh: 'village', neapolis: 'hill',
+  herodium: 'herodium', petra: 'nabat', elath: 'nabat', haluza: 'nabat', memphis: 'egypt', on: 'egypt', rameses: 'egypt',
+  beersheba: 'steppe', heshbon: 'steppe', medeba: 'steppe', dibon: 'steppe', areopolis: 'steppe', gadora: 'steppe', 'beth-haram': 'steppe', 'kadesh-barnea': 'camp', bethabara: 'ford'
+};
+const CITY_MAT = { hippos: 'basalt', bostra: 'basalt', canatha: 'basalt', soada: 'basalt', adraa: 'basalt', gadara: 'basalt', abila: 'basalt', tiberias: 'basalt', tadmor: 'mud', pelusium: 'mud', jerusalem: 'white', samaria: 'white', 'caesarea-maritima': 'white', gaza: 'mud' };
+const typeOf = p => CITY_TYPE[p.key] || ({ capital: 'royal', city: 'polis', fortress: 'fortress', village: 'hill' })[p.kind] || 'ford';
+const Tier = [0, 24, 42, 70];   // размер гекса на экране, px, с которого появляется очередная часть города
+function buildCity(p, cell, rng) {   // → { geom: [экземпляры по возрастанию порога] }
+  const i = p.cell, c0 = cell(i, 0), rnd = rng(i * 7 + 13), type = typeOf(p), big = p.key === 'jerusalem' || p.key === 'damascus' || p.key === 'memphis' ? 1.15 : p.level === 1 ? 1.08 : p.level === 3 ? 0.9 : 1;
+  const mat = MAT[CITY_MAT[p.key] || ({ basalt: 'basalt', oasis: 'mud', port: 'coast', island: 'coast', tell: 'coast', nabat: 'rose', egypt: 'nile', steppe: 'mud', camp: 'mud' })[type] || 'lime'], wall = mat[0].map(hex), roof = hex(mat[1]);
+  const TILE = hex('#c4623e'), MARBLE = hex('#fbf7ec'), GOLD = hex('#f2c14e'), POOL = hex('#3fb6e8'), GREEN = [hex('#5f9a3f'), hex('#7fae4a'), hex('#a9b552'), hex('#c8b45c')], PALM = hex('#4f9a45'), OLIVE = hex('#8fa565'), FIR = hex('#3f7a45'), PAVE = hex('#e9dcc0');
+  const out = CG.map(() => []); let ca = 1, sa = 0, rot = 0, S0 = 1.6, C = c0;
+  const water = [], roads = []; for (let d = 0; d < 6; d++) { const j = fine.nb(i, d); if (j >= 0 && fine.kind[j] !== 0) water.push(d); if (fine.road[i] >> d & 1) roads.push(d); }
+  const turn = a => { rot = a; ca = Math.cos(a); sa = Math.sin(a); };
+  const seaA = water.length ? (() => { let x = 0, z = 0; for (const d of water) { x += DX[d]; z += DZ[d]; } return Math.atan2(z, x); })() : null;   // куда смотрит берег
+  const axis = roads.length ? Math.atan2(DZ[roads[0]], DX[roads[0]]) : rnd() * 1.2 - 0.6;   // главная улица — вдоль дороги
+  // деталь: форма, место, размеры, цвет, порог появления; y0 — на чём стоит; rf — цвет кровли
+  const put = (g, x, z, sx, sy, sz, yaw, col, t = 0, y0 = 0, taper = 0, rf = null) => { const q = rf || col.map(v => Math.min(1, v * 1.06)); out[g].push([Tier[t], [C.cx, C.cz, x * ca - z * sa, x * sa + z * ca, C.ef, C.reg, yaw + rot, taper, sx, sy, sz, Tier[t], col[0], col[1], col[2], Math.round(q[0] * 31) * 1024 + Math.round(q[1] * 31) * 32 + Math.round(q[2] * 31), C.ec, 3, y0, S0]]); };
+  const W = () => wall[(rnd() * 4) | 0], B = (x, z, sx, sy, sz, yaw = 0, col = W(), t = 0, y0 = 0, taper = 0, rf = roof) => put(0, x, z, sx, sy, sz, yaw, col, t, y0, taper, rf);
+  const taken = [], free = (x, z, r) => taken.every(q => Math.abs(x - q[0]) > q[2] + r || Math.abs(z - q[1]) > q[3] + r), hold = (x, z, w, d) => taken.push([x, z, w / 2, d / 2]);
+  // дом с двором: два-три низких корпуса вокруг открытого двора, иногда верхняя горница
+  const house = (x, z, s, yaw, t, y0 = 0) => {
+    const h = s * (0.42 + rnd() * 0.22), cy = Math.cos(yaw), sy = Math.sin(yaw), at = (u, v) => [x + (u * cy - v * sy) * s, z + (u * sy + v * cy) * s], col = W();
+    let q = at(0, -0.3); B(q[0], q[1], s, h, s * 0.42, yaw, col, t, y0); q = at(-0.31, 0.16); B(q[0], q[1], s * 0.38, h * 0.86, s * 0.6, yaw, col, t, y0);
+    if (rnd() < 0.55) { q = at(0.33, 0.2); B(q[0], q[1], s * 0.32, h * 0.8, s * 0.5, yaw, W(), t, y0); } if (rnd() < 0.3) { q = at(0.2, -0.3); B(q[0], q[1], s * 0.42, h * 0.6, s * 0.36, yaw, col, Math.min(3, t + 1), y0 + h); }
+  };
+  // храм: площадка, целла с колоннами-пилонами и двускатной крышей
+  const temple = (x, z, s, yaw, t = 0, y0 = 0, tile = MARBLE) => {
+    const cy = Math.cos(yaw), sy = Math.sin(yaw); B(x, z, s * 1.5, s * 0.14, s * 1.0, yaw, MARBLE, t, y0, 0.06, PAVE); B(x, z, s * 0.98, s * 0.5, s * 0.46, yaw, MARBLE.map(v => v * 0.9), t, y0 + s * 0.14, 0, MARBLE); put(2, x, z, s * 1.26, s * 0.24, s * 0.72, yaw, MARBLE, t, y0 + s * 0.62, 0, tile);
+    for (let k = 0; k < 6; k++) for (const w of [-1, 1]) { const u = (k / 5 - 0.5) * 1.16, v = w * 0.3; put(1, x + (u * cy - v * sy) * s, z + (u * sy + v * cy) * s, s * 0.075, s * 0.5, s * 0.075, 0, MARBLE, 1, y0 + s * 0.14); }
+  };
+  const theatre = (x, z, s, yaw, t = 0) => { hold(x, z, s * 1.05, s * 1.05); put(3, x, z, s, s * 0.3, s, yaw, MARBLE.map(v => v * 0.93), t); B(x - Math.cos(yaw + 1.57) * s * 0.06, z - Math.sin(yaw + 1.57) * s * 0.06, s * 0.85, s * 0.2, s * 0.09, yaw, MARBLE, t + 1, 0, 0, TILE); };
+  const palace = (x, z, s, yaw, t = 0, y0 = 0, rf = TILE) => { hold(x, z, s * 1.2, s * 1.2); const cy = Math.cos(yaw), sy = Math.sin(yaw), col = MARBLE.map(v => v * 0.96); for (const [u, v, w, d, h] of [[0, -0.42, 1, 0.2, 0.34], [0, 0.42, 1, 0.2, 0.26], [-0.42, 0, 0.2, 0.7, 0.28], [0.42, 0, 0.2, 0.7, 0.28]]) B(x + (u * cy - v * sy) * s, z + (u * sy + v * cy) * s, s * w, s * h, s * d, yaw, col, t, y0, 0, rf); B(x, z, s * 0.34, s * 0.03, s * 0.24, yaw, POOL, Math.min(3, t + 1), y0, 0, POOL); };
+  // стена с башнями по точкам; ворота — там, где подходят дороги
+  const walls = (pts, h, t = 0, round = false, y0 = 0) => {
+    const gates = roads.map(d => Math.atan2(DZ[d], DX[d]) - rot), col = wall[3].map(v => v * 0.95), top = wall[1];
+    pts.forEach((a, k) => {
+      const b = pts[(k + 1) % pts.length], dx = b[0] - a[0], dz = b[1] - a[1], len = Math.hypot(dx, dz), yaw = Math.atan2(dz, dx), mid = Math.atan2(a[1] + b[1], a[0] + b[0]);
+      put(round ? 1 : 0, a[0], a[1], 0.066, h * 1.5, 0.066, yaw, col, Math.min(3, t + (k & 1)), y0, 0, top);
+      if (gates.some(g => Math.abs(Math.atan2(Math.sin(g - mid), Math.cos(g - mid))) < Math.PI / pts.length)) {   // ворота: проём между двумя башнями с перемычкой
+        for (const w of [-1, 1]) { const f = 0.5 + w * 0.31; B(a[0] + dx * f, a[1] + dz * f, len * 0.4, h, 0.028, yaw, col, t, y0, 0, top); B(a[0] + dx * (0.5 + w * 0.1), a[1] + dz * (0.5 + w * 0.1), 0.05, h * 1.5, 0.06, yaw, col, Math.min(3, t + 1), y0, 0, top); }
+      } else B((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, len, h, 0.028, yaw, col, t, y0, 0, top);
+    });
+  };
+  const oval = (n, rx, rz, wob = 0.05, off = 0) => Array.from({ length: n }, (_, k) => { const a = (k + off) / n * 2 * Math.PI, w = 1 + (rnd() - 0.5) * 2 * wob; return [Math.cos(a) * rx * w, Math.sin(a) * rz * w]; });
+  const palm = (x, z, t = 2, h = 0.09) => { put(1, x, z, 0.012, h, 0.012, 0, hex('#8a6b45'), t); put(5, x, z, 0.085, 0.035, 0.085, rnd() * 6, PALM, t, h * 0.9); };
+  const tree = (x, z, t = 2, col = OLIVE, g = 5, s = 0.07) => put(g, x, z, s, g === 4 ? s * 2.2 : s * 0.85, s, rnd() * 6, col.map(v => v * (0.9 + rnd() * 0.2)), t);
+  const fields = (r0, r1, n, t = 2) => { for (let k = 0; k < n; k++) { const a = (k + rnd() * 0.5) / n * 6.283, r = r0 + (r1 - r0) * rnd(), g = GREEN[(rnd() * 4) | 0]; put(0, Math.cos(a) * r, Math.sin(a) * r, 0.2 + rnd() * 0.1, 0.006, 0.11 + rnd() * 0.06, a + 1.57 + rnd() * 0.3, g, t); } };   // поля и огороды полосами
+  const groves = (r0, r1, n, col = OLIVE, g = 5, t = 2) => { for (let k = 0; k < n; k++) { const a = rnd() * 6.283, r = r0 + (r1 - r0) * rnd(), x = Math.cos(a) * r, z = Math.sin(a) * r; for (let q = 0; q < 3; q++) tree(x + q * 0.085, z + (q & 1) * 0.05, t, col, g, 0.055 + rnd() * 0.02); } };
+  // тесная застройка без плана: дома по спирали от середины, к краю — реже
+  const cluster = (R, n, s, y0 = () => 0, far = 5) => { for (let k = 0; k < n; k++) { const r = R * Math.sqrt((k + 0.4) / n), a = k * 2.39996 + rnd() * 0.5, x = Math.cos(a) * r, z = Math.sin(a) * r; if (!free(x, z, s * 0.45)) continue; house(x, z, s * (0.85 + rnd() * 0.4), Math.round(a / 0.8) * 0.8 + (rnd() - 0.5) * 0.3, k < far ? 0 : k < n * 0.36 ? 1 : k < n * 0.68 ? 2 : 3, y0(r)); } };
+  // правильный план: кварталы между параллельными улицами, посередине колоннада главной улицы
+  const grid = (rx, rz, step, tile = 0.25, far = 0.24) => {
+    const nx = Math.ceil(rx / step), nz = Math.ceil(rz / step);
+    for (let a = -nx; a <= nx; a++) for (let b = -nz; b <= nz; b++) {
+      const x = a * step, z = (b + (b >= 0 ? 0.5 : -0.5) * 0.7) * step, q = Math.hypot(x / rx, z / rz); if (q > 0.93 || !free(x, z, step * 0.36)) continue;
+      const w = step * 0.76, h = step * (0.34 + rnd() * 0.24), t = q < far ? 0 : q < 0.5 ? 1 : q < 0.75 ? 2 : 3, rf = rnd() < tile ? TILE : roof;
+      if (rnd() < 0.35) house(x, z, w, (rnd() * 4 | 0) * 1.5708, t); else { B(x, z, w, h, w * 0.96, 0, W(), t, 0, 0, rf); B(x + w * 0.06, z, w * 0.36, 0.004, w * 0.32, 0, wall[3].map(v => v * 0.55), Math.min(3, t + 1), h); if (rnd() < 0.4) B(x - w * 0.3, z - w * 0.26, w * 0.36, h * 0.5, w * 0.4, 0, W(), Math.min(3, t + 1), h, 0, rf); }
+    }
+    for (let k = -8; k <= 8; k++) for (const w of [-1, 1]) if (Math.abs(k) > 0) put(1, k / 8.6 * rx * 0.9, w * step * 0.15, 0.013, step * 0.46, 0.013, 0, MARBLE, 2);
+    B(0, 0, rx * 1.84, 0.005, step * 0.42, 0, PAVE, 1, 0, 0, PAVE);
+  };
+  const shoreJ = water.length ? fine.nb(i, water[0]) : -1, lowShore = shoreJ >= 0 && fine.H[i] - fine.H[shoreJ] < 1.2;   // город на обрыве — без причалов
+  const pier = (x, z, len, yaw) => lowShore && B(x, z, len, 0.03, 0.05, yaw, hex('#8a6b45'), 1, 0, 0, hex('#a58458'));
+
+  if (type === 'jerusalem') {   // север вверху: Храмовая гора на востоке, Верхний город и дворец Ирода с тремя башнями на западе, крепость Антония у северо-западного угла Храма
+    S0 = 1.35;
+    hold(0.36, -0.12, 0.38, 0.62); B(0.36, -0.12, 0.36, 0.075, 0.58, 0.05, MARBLE.map(v => v * 0.93), 0, 0, 0.03, PAVE);
+    for (const [x, z, w, d] of [[0.2, -0.12, 0.03, 0.54], [0.52, -0.12, 0.03, 0.54], [0.36, -0.39, 0.32, 0.03]]) B(x, z, w, 0.04, d, 0.05, MARBLE, 0, 0.075, 0, TILE); B(0.36, 0.15, 0.32, 0.075, 0.06, 0.05, MARBLE, 0, 0.075, 0, TILE);   // галереи двора, на юге — царский портик
+    B(0.37, -0.15, 0.2, 0.03, 0.13, 0.05, MARBLE, 1, 0.075, 0, PAVE); B(0.33, -0.15, 0.085, 0.17, 0.08, 0.05, MARBLE, 0, 0.075, 0, GOLD); B(0.372, -0.15, 0.025, 0.18, 0.12, 0.05, MARBLE, 0, 0.075, 0, GOLD);   // Храм фасадом на восток
+    B(0.21, -0.47, 0.13, 0.12, 0.1, 0.05, wall[0], 0, 0, 0, wall[2]); for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) B(0.21 + x * 0.065, -0.47 + z * 0.05, 0.035, 0.18, 0.035, 0.05, wall[2], 1);
+    hold(-0.48, 0.02, 0.24, 0.46); palace(-0.48, 0.08, 0.2, 0, 0); for (const [z, h] of [[-0.2, 0.21], [-0.13, 0.17], [-0.06, 0.15]]) B(-0.52, z, 0.055, h, 0.055, 0, MARBLE, 0);
+    theatre(-0.12, 0.24, 0.14, 0.4, 1); B(0.42, -0.56, 0.1, 0.006, 0.06, 0, POOL, 1, 0, 0, POOL); B(0.22, 0.6, 0.05, 0.006, 0.05, 0, POOL, 2, 0, 0, POOL);   // Вифезда и Силоам
+    walls([[-0.62, -0.26], [-0.36, -0.36], [-0.3, -0.6], [0.02, -0.66], [0.16, -0.54], [0.55, -0.44], [0.56, 0.18], [0.42, 0.34], [0.34, 0.68], [0.08, 0.72], [-0.3, 0.6], [-0.6, 0.42]], 0.07);
+    for (let a = -6; a <= 6; a++) for (let b = -7; b <= 7; b++) { const x = a * 0.09 + (rnd() - 0.5) * 0.02, z = b * 0.088 + (rnd() - 0.5) * 0.02; if (!free(x, z, 0.035) || x < -0.56 || x > 0.5 || z < (x < -0.3 ? -0.26 : -0.56) || z > 0.6 - Math.max(0, x - 0.1) * 0.35 - Math.max(0, -x - 0.2) * 0.5 || (x > 0.36 && z > 0.28)) continue; house(x, z, 0.078, (rnd() * 4 | 0) * 1.57 + 0.08, rnd() < 0.16 ? 0 : Math.hypot(x, z) < 0.3 ? 1 : rnd() < 0.5 ? 2 : 3); }
+    groves(0.72, 0.9, 9); for (let k = 0; k < 6; k++) house(-0.3 + rnd() * 0.5, -0.78 - rnd() * 0.08, 0.06, rnd() * 3, 3);
+  } else if (type === 'harbour') {   // Кесария: круглая гавань из двух молов, храм Августа лицом к входу, театр и ипподром у берега к югу
+    turn(seaA === null ? Math.PI : seaA); S0 = 1.4;   // +x — к морю
+    hold(0.42, 0, 0.36, 0.3); B(0.4, 0, 0.26, 0.05, 0.26, 0, wall[2], 0, 0, 0.05, PAVE); temple(0.4, 0, 0.17, 0, 0, 0.05, TILE); hold(0.44, -0.44, 0.26, 0.42); theatre(0.44, -0.62, 0.2, 1.57);
+    B(0.48, -0.36, 0.14, 0.03, 0.4, 0, wall[1], 0, 0, 0, PAVE); B(0.48, -0.36, 0.07, 0.034, 0.32, 0, hex('#d9b77c'), 0); grid(0.72, 0.72, 0.125, 0.55); walls(oval(12, 0.78, 0.8, 0.02).filter(q => q[0] < 0.6), 0.055, 1);
+    if (seaA !== null) { C = cell(fine.nb(i, water[water.length >> 1]), 2); const a0 = Math.PI; for (let k = 0; k < 15; k++) { const a = a0 + (k - 7) * 0.36; if (Math.abs(k - 7) < 1) continue; const r = 0.5, x = -0.3 + Math.cos(a) * r, z = Math.sin(a) * r; if (x > -0.95 && !(k === 14)) B(x, z, 0.1, 0.05, 0.2, a, wall[3], 0, 0, 0, PAVE); } put(1, 0.16, 0.14, 0.07, 0.2, 0.07, 0, MARBLE, 0); C = c0; }
+  } else if (type === 'island' || type === 'port') {   // финикийский порт: высокие тесные дома, храм с двумя столпами, причалы
+    turn(seaA === null ? axis : seaA); S0 = 1.6; temple(-0.05, 0, 0.17, 1.57); hold(-0.05, 0, 0.3, 0.3); for (const w of [-1, 1]) put(1, -0.05 + w * 0.045, 0.16, 0.02, 0.15, 0.02, 0, GOLD, 1);
+    const R = 0.56 * big; for (let k = 0; k < 74; k++) { const r = R * Math.sqrt((k + 0.4) / 74), a = k * 2.39996, x = Math.cos(a) * r, z = Math.sin(a) * r * (type === 'island' ? 0.75 : 1); if (!free(x, z, 0.03)) continue; const s = 0.075 + rnd() * 0.035; B(x, z, s, 0.05 + rnd() * 0.075, s * 0.9, Math.round(a) * 0.3, W(), k % 9 === 0 ? 0 : k < 26 ? 1 : k < 50 ? 2 : 3, 0, 0, rnd() < 0.12 ? TILE : roof); }
+    walls(oval(11, R + 0.07, (R + 0.07) * (type === 'island' ? 0.78 : 1), 0.03), 0.08); for (const z of [-0.2, 0.2]) pier(0.72, z, 0.34, 0); if (type === 'island') B(-0.8, 0, 0.45, 0.02, 0.09, 0, hex('#d8bd86'), 0, 0, 0, PAVE);   // насыпь Александра
+  } else if (type === 'polis' || type === 'royal') {   // эллинистический город: прямые улицы, театр, храм; у царских городов — акрополь с дворцом
+    turn(axis); S0 = 1.5 / big; const R = 0.62 * big, flip = rnd() < 0.5 ? 1 : -1;
+    if (type === 'royal') { hold(-0.3 * big, flip * 0.26, 0.36, 0.32); B(-0.3 * big, flip * 0.26, 0.36, 0.06, 0.32, 0, wall[3], 0, 0, 0.12, PAVE); temple(-0.36 * big, flip * 0.26, 0.15, 1.57, 0, 0.06, TILE); palace(-0.2 * big, flip * 0.27, 0.15, 0, 0, 0.06); }
+    else { hold(-0.24 * big, flip * 0.24, 0.32, 0.26); temple(-0.24 * big, flip * 0.24, p.key === 'damascus' || p.key === 'tadmor' ? 0.24 : 0.18, 0, 0, 0, TILE); }
+    theatre(0.3 * big, -flip * 0.27, 0.22, flip > 0 ? Math.PI : 0); hold(0.26 * big, flip * 0.2, 0.22, 0.2); B(0.26 * big, flip * 0.2, 0.2, 0.006, 0.18, 0, PAVE, 0, 0, 0, PAVE); for (const [x, z, w, d] of [[0, -0.09, 0.2, 0.025], [0, 0.09, 0.2, 0.025], [0.1, 0, 0.025, 0.18]]) B(0.26 * big + x, flip * 0.2 + z, w, 0.045, d, 0, MARBLE, 1, 0, 0, TILE);   // агора с портиками
+    grid(R, R * 0.82, 0.118, p.key === 'tadmor' ? 0 : 0.35); walls(oval(12, R + 0.06, R * 0.82 + 0.07, 0.02, 0.5), 0.06); fields(0.82, 0.95, 7, 3); groves(0.8, 0.95, 6, p.key === 'tadmor' || p.key === 'damascus' ? PALM : OLIVE);
+  } else if (type === 'tell') {   // прибрежный город на холме из древних слоёв: насыпь, стена по кромке, плотные дома
+    turn(axis); S0 = 1.6; const R = 0.5 * big; put(1, 0, 0, (R + 0.16) * 2, 0.06, (R + 0.16) * 2, 0, hex('#c9ae78'), 0, 0, 0.14, hex('#d2bb88')); const keep = C.cx; hold(0.05, -0.05, 0.22, 0.2); taken[0] && temple(0.05, -0.05, 0.14, rnd() < 0.5 ? 0 : 1.57, 0, 0.06, TILE);
+    cluster(R, 50, 0.1, () => 0.06, 7); walls(oval(10, R + 0.04, R + 0.04, 0.03), 0.06, 0, false, 0.05); fields(0.74, 0.92, 9); groves(0.72, 0.92, 7, PALM);
+  } else if (type === 'oasis') {   // Иерихон и оазисы: дворцы с бассейнами среди финиковых садов
+    turn(axis); S0 = 1.9; palace(-0.05, -0.12, 0.26, 0.1); palace(0.3, 0.16, 0.18, 0.1, 1); B(-0.36, -0.1, 0.24, 0.006, 0.12, 0.1, POOL, 0, 0, 0, POOL); hold(-0.36, -0.1, 0.26, 0.16); if (p.kind === 'city') theatre(0.4, -0.3, 0.16, 0.5, 1);
+    cluster(0.5 * big, p.kind === 'city' ? 34 : 18, 0.09, undefined, 3); for (let k = 0; k < 46; k++) { const a = rnd() * 6.283, r = 0.25 + rnd() * 0.62, x = Math.cos(a) * r, z = Math.sin(a) * r; if (free(x, z, 0.03)) palm(x, z, k < 9 ? 0 : k < 22 ? 1 : 2, 0.08 + rnd() * 0.05); } fields(0.6, 0.88, 8);
+  } else if (type === 'basalt' || type === 'village' || type === 'hill' || type === 'steppe') {
+    turn(axis); const R = (type === 'hill' ? 0.44 : 0.4) * big, hillY = type === 'hill' ? 0.05 : 0; S0 = 2.7;
+    if (type === 'hill') { put(1, 0, 0, 1.12 * big, 0.022, 0.98 * big, 0, hex('#cdbd94'), 3, 0, 0.05, hex('#bfb67c')); put(1, 0, 0, 0.72 * big, 0.05, 0.64 * big, 0, hex('#d3c49c'), 0, 0, 0.05, hex('#cbbf8c')); }   // террасы на склоне
+    if (p.key === 'hebron') { hold(0, 0, 0.26, 0.2); B(0, 0, 0.24, 0.12, 0.16, 0, MARBLE.map(v => v * 0.94), 0, 0.05, 0, PAVE); }   // ограда гробниц патриархов
+    else if (type === 'basalt') { hold(0.02, 0, 0.2, 0.16); B(0.02, 0, 0.17, 0.085, 0.125, 0, wall[3].map(v => v * 1.15), 0, 0, 0, hex('#d6c294')); B(0.02, 0, 0.07, 0.05, 0.125, 0, wall[3].map(v => v * 1.2), 0, 0.085, 0, hex('#d6c294')); }   // синагога
+    else if (rnd() < 0.6) { hold(0, 0, 0.17, 0.15); B(0, 0, 0.15, 0.085, 0.11, 0, wall[2], 0, hillY); }
+    if (type === 'basalt' && p.key !== 'gamala') for (let a = -2; a <= 2; a++) for (let b = -3; b <= 3; b++) { const x = a * 0.15 + (rnd() - 0.5) * 0.02, z = (b + 0.5) * 0.115; if (Math.hypot(x, z) < R + 0.06 && free(x, z, 0.04)) house(x, z, 0.1, (rnd() * 4 | 0) * 1.57, Math.hypot(x, z) < 0.17 ? 0 : Math.hypot(x, z) < 0.27 ? 1 : rnd() < 0.5 ? 2 : 3); }   // кварталы вокруг дворов по сторонам главной улицы
+    else cluster(R, type === 'steppe' ? 17 : type === 'hill' ? 30 : 22, 0.105, r => hillY * (r < 0.3 * big ? 1 : 0.45), 5);
+    if (type === 'steppe') for (let k = 0; k < 7; k++) { const a = k * 0.9 + rnd() * 0.4, r = 0.55 + rnd() * 0.25; put(2, Math.cos(a) * r, Math.sin(a) * r, 0.1, 0.04, 0.075, rnd() * 3, hex('#5b4636'), 2, 0, 0, hex('#6e5644')); }   // шатры кочевников
+    { const a = rnd() * 6.283; put(1, Math.cos(a) * 0.62, Math.sin(a) * 0.62, 0.13, 0.008, 0.13, 0, hex('#e6cf94'), 2, 0, 0, hex('#eedba6')); }   // гумно
+    if (seaA !== null) { const a = seaA - rot; for (const w of [-0.16, 0.16]) pier(Math.cos(a) * 0.78 - Math.sin(a) * w, Math.sin(a) * 0.78 + Math.cos(a) * w, 0.36, a); }
+    fields(0.58, 0.88, type === 'steppe' ? 5 : 10); groves(0.55, 0.9, type === 'steppe' ? 2 : type === 'hill' ? 11 : 7); if (type !== 'steppe') for (let k = 0; k < 4; k++) tree((rnd() - 0.5) * 1.3, (rnd() - 0.5) * 1.3, 3, FIR, 4, 0.045);
+  } else if (type === 'herodium') {   // круглая двойная стена на насыпном конусе, башня с востока и три полубашни; внизу — дворец с бассейном
+    S0 = 1.9; put(6, 0, -0.1, 0.78, 0.2, 0.78, 0.4, hex('#cbb27c'), 0, 0, 0, hex('#cbb27c')); put(1, 0, -0.1, 0.6, 0.3, 0.6, 0, hex('#c9ae78'), 0, 0, 0.35, hex('#c9ae78'));
+    put(1, 0, -0.1, 0.34, 0.09, 0.34, 0, wall[1], 0, 0.3, 0, wall[0]); put(1, 0, -0.1, 0.25, 0.004, 0.25, 0, hex('#a08c64'), 0, 0.39); put(1, 0.16, -0.1, 0.12, 0.2, 0.12, 0, wall[2], 0, 0.3); for (const a of [1.57, 3.14, 4.71]) put(1, Math.cos(a) * 0.16, -0.1 + Math.sin(a) * 0.16, 0.085, 0.13, 0.085, 0, wall[0], 0, 0.3);
+    B(-0.02, 0.62, 0.3, 0.006, 0.17, 0, POOL, 1, 0, 0, POOL); put(1, -0.02, 0.62, 0.045, 0.06, 0.045, 0, MARBLE, 1, 0, 0, TILE); palace(0.42, 0.55, 0.2, 0, 1); for (let k = 0; k < 9; k++) house(-0.6 + rnd() * 0.3, 0.3 + rnd() * 0.45, 0.075, rnd(), 2);
+  } else if (type === 'fortress') {   // дворец-крепость на срезанной вершине: стена с башнями, казармы, цистерны
+    turn(axis); S0 = 1.75; const M = p.key === 'masada', rx = M ? 0.42 : 0.48, rz = M ? 0.66 : 0.4; put(6, 0, 0, rx * 2.45, 0.14, rz * 2.3, 0.3, hex('#b99a68'), 0, 0, 0, hex('#c4a675')); put(1, 0, 0, rx * 2.35, 0.1, rz * 2.35, 0, hex('#bf9f6c'), 0, 0, 0.12, hex('#d0b47f'));
+    walls(oval(9, rx, rz, 0.04), 0.06, 0, false, 0.1); palace(0, M ? -rz * 0.55 : 0, 0.24, 0, 0, 0.1); B(M ? 0.14 : -rx * 0.62, M ? 0 : 0.12, 0.09, 0.2, 0.09, 0, wall[2], 0, 0.1);
+    for (let k = 0; k < 5; k++) B(M ? -0.18 : rx * 0.62, (k - 2) * 0.09, 0.17, 0.045, 0.045, 0, W(), 1, 0.1); for (let k = 0; k < 6; k++) house((rnd() - 0.5) * rx, rz * (0.35 + rnd() * 0.3), 0.07, rnd(), 2, 0.1);
+  } else if (type === 'nabat') {   // набатеи: розовые скалы с высеченными фасадами, шатры каравана
+    turn(axis); S0 = 1.35; const P0 = p.key === 'petra'; if (P0) for (const w of [-1, 1]) for (let k = 0; k < 5; k++) { const x = (k - 2) * 0.3, z = w * (0.56 + rnd() * 0.1), h = 0.26 + rnd() * 0.2; put(6, x, z, 0.4, h, 0.34, rnd() * 6, W(), 0); B(x, z - w * 0.15, 0.11, h * 0.62, 0.04, 0, wall[2], 1); put(2, x, z - w * 0.15, 0.12, 0.03, 0.05, 0, wall[2], 1, h * 0.62); B(x, z - w * 0.172, 0.03, h * 0.3, 0.006, 0, hex('#4a2a20'), 2); }
+    temple(0.02, 0, 0.17, 0, 0, 0, wall[0]); hold(0, 0, 0.32, 0.26); cluster(P0 ? 0.36 : 0.42, 26, 0.09, undefined, 4); for (let k = 0; k < 8; k++) put(2, -0.75 + rnd() * 0.25, (rnd() - 0.5) * 0.8, 0.1, 0.045, 0.075, rnd() * 3, hex('#4d3b30'), 1, 0, 0, hex('#6b5240'));
+  } else if (type === 'egypt') {   // Египет: пилоны храма, обелиски, сырцовые дома и пальмы у канала
+    turn(axis); S0 = 1.6; hold(0, 0, 0.5, 0.3); B(0.03, 0, 0.42, 0.1, 0.22, 0, wall[2], 0, 0, 0.04); for (const w of [-1, 1]) { B(-0.2, w * 0.075, 0.05, 0.19, 0.12, 0, wall[1], 0, 0, 0.14); B(-0.3, w * 0.06, 0.02, 0.18, 0.02, 0, wall[3], 0, 0, 0.35, GOLD); }
+    if (p.key === 'memphis') for (const [x, z, s] of [[-0.62, -0.5, 0.36], [-0.72, -0.12, 0.27], [-0.66, 0.2, 0.18]]) { B(x, z, s, s * 0.64, s, 0.02, wall[0], 0, 0, 0.98); hold(x, z, s, s); }
+    B(0.72, 0, 0.09, 0.006, 1.2, 0, POOL, 0, 0, 0, POOL); hold(0.72, 0, 0.12, 1.4); cluster(0.56 * big, 44, 0.095, undefined, 4); for (let k = 0; k < 18; k++) palm(0.62 + (rnd() - 0.5) * 0.36, (rnd() - 0.5) * 1.1, k < 5 ? 0 : 2);
+  } else if (type === 'camp') { S0 = 1.7; for (let k = 0; k < 16; k++) { const a = k * 2.4, r = 0.14 + 0.1 * Math.sqrt(k) * 1.3; put(2, Math.cos(a) * r, Math.sin(a) * r, 0.13, 0.055, 0.09, rnd() * 3, hex('#5b4636'), k < 6 ? 0 : k < 11 ? 1 : 2, 0, 0, hex(k % 3 ? '#6e5644' : '#d9c9a4')); } put(1, 0, 0, 0.05, 0.02, 0.05, 0, C_STONE, 1, 0, 0, POOL); for (let k = 0; k < 6; k++) palm((rnd() - 0.5) * 1.2, (rnd() - 0.5) * 1.2, 1); }   // стоянка у источника
+  else { S0 = 1.7; const a = seaA || 0; put(1, 0, 0, 0.36, 0.02, 0.36, 0, C_STONE, 0, 0, 0, PAVE); B(0, 0, 0.07, 0.24, 0.07, 0, C_HALL, 0, 0.02, 0.15); for (let k = 0; k < 14; k++) tree(Math.cos(a + (rnd() - 0.5) * 2) * (0.4 + rnd() * 0.4), Math.sin(a + (rnd() - 0.5) * 2) * (0.4 + rnd() * 0.4), k < 6 ? 0 : 2, hex('#7fa24a'), 5, 0.09); for (let k = 0; k < 4; k++) house(-Math.cos(a) * 0.5 + (rnd() - 0.5) * 0.3, -Math.sin(a) * 0.5 + (rnd() - 0.5) * 0.3, 0.085, rnd() * 3, 2); }   // памятное место: камень, заросли, пара домов
+  // лодки у воды: корпус и парус
+  if (water.length && p.kind !== 'fortress') { turn(0); S0 = 2.1; for (let k = 0, n = type === 'harbour' || type === 'port' || type === 'island' ? 6 : 3; k < n; k++) { C = cell(fine.nb(i, water[k % water.length]), 2); const x = (rnd() - 0.5) * 0.55, z = (rnd() - 0.5) * 0.55, a = rnd() * 6.283; B(x, z, 0.24, 0.035, 0.075, a, C_HULL, k < 2 ? 0 : 1, 0, 0.2, hex('#9a7550')); B(x + Math.cos(a) * 0.015, z + Math.sin(a) * 0.015, 0.14, 0.12, 0.012, a, C_SAIL, k < 2 ? 0 : 1, 0.035, 0.75, C_SAIL); } }
+  return out.map(l => l.sort((a, b) => a[0] - b[0]));
+}
+
 let deco = null;
 function* buildDeco() {
-  const out = [];
+  const out = [], cityRaw = []; let sink = out;
   const rng = seed => () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const cell = (i, grp) => { const [cx, cz] = fine.xz(i), j = coarse.nearest(cx, -cz); return { cx, cz, ef: fine.sur(i), ec: j >= 0 ? coarse.sur(j) : fine.sur(i), reg: grp === 2 ? 0 : fine.region[i], grp }; };
   // box: смещение от центра ячейки, размеры (км), поворот, цвет, уровень появления, сужение кверху
   let BY = 0;   // подъём построек над террасами города на горе
-  const box = (c, ox, oz, sx, sy, sz, yaw, col, minL, taper = 0, y0 = 0, pal = 0, soft = 0) => { const f = c.grp ? 1 : 1.3, v = c.grp ? 1.5 : 3.2; out.push(c.cx, c.cz, ox, oz, c.ef, c.reg, yaw, taper, sx * f, sy * v, sz * f, minL, col[0], col[1], col[2], pal, c.ec, c.grp, (y0 + BY) * v, soft); };   // постройки утрированы по высоте, как и рельеф
+  const box = (c, ox, oz, sx, sy, sz, yaw, col, minL, taper = 0, y0 = 0, pal = 0, soft = 0) => { const f = c.grp ? 1 : 1.3, v = c.grp ? 1.5 : 3.2; sink.push(c.cx, c.cz, ox, oz, c.ef, c.reg, yaw, taper, sx * f, sy * v, sz * f, minL, col[0], col[1], col[2], pal, c.ec, c.grp, (y0 + BY) * v, soft); };   // постройки утрированы по высоте, как и рельеф
   // лоу-поли горы трёх видов: 0 — широкая усечённая пирамида, 1 — массив (основание и вершина), 2 — двойная вершина; snow — белая шапка; soft — доля цвета клетки
   const peak = (c, ox, oz, w, hgt, yaw, col, minL, snow, soft = 0, type = 0) => {
     const M = (x, z, w, h, y0 = 0) => { box(c, ox + x, oz + z, w, h, w, yaw, col, minL, 0.72, y0, 2, soft); if (snow) box(c, ox + x, oz + z, w * 0.28, h * 0.3, w * 0.28, yaw, C_VAR[0], minL, 0.85, y0 + h, 3); };
@@ -961,85 +1196,80 @@ function* buildDeco() {
     else if (type === 2) { M(-w * 0.2, 0, w * 0.8, hgt * 0.85); M(w * 0.27, w * 0.1, w * 0.6, hgt * 0.55); }
     else M(0, 0, w, hgt);
   };
-  const ring = (c, R, hgt, minL, col, skip) => {   // стена по шестиугольнику с башнями на углах; skip — проём ворот
-    for (let k = 0; k < 6; k++) {
-      const a0 = (30 + 60 * k) * RAD, a1 = (90 + 60 * k) * RAD, x0 = Math.cos(a0) * R, z0 = Math.sin(a0) * R, x1 = Math.cos(a1) * R, z1 = Math.sin(a1) * R;
-      box(c, x0, z0, 0.15, hgt * 1.7, 0.15, a0, col, minL + 0.1);
-      if (k !== skip) box(c, (x0 + x1) / 2, (z0 + z1) / 2, R / 1.3, hgt, 0.07, Math.atan2(z1 - z0, x1 - x0), col, minL);
-    }
-  };
-  const houses = (c, rnd, n, r0, r1, minL) => { for (let k = 0; k < n; k++) { const a = (k + rnd() * 0.7) / n * 2 * Math.PI, r = r0 + (r1 - r0) * rnd(); box(c, Math.cos(a) * r, Math.sin(a) * r, 0.17 + rnd() * 0.1, 0.12 + rnd() * 0.1, 0.17 + rnd() * 0.08, rnd() * 1.6, C_HOUSE[(rnd() * 4) | 0], minL + k * 0.03); } };
   for (const p of D.places) {
     const i = p.cell; if (i < 0) continue;
-    const c = cell(i, 0), rnd = rng(i * 7 + 13), yaw = rnd() * 0.8 - 0.4, M1 = ICON_L + 0.1, M2 = ICON_L + 0.2;   // главный объём виден сразу, дома и стены добавляются ближе
-    let ne = 0, nn = 0; for (let d = 0; d < 6; d++) { const j = fine.nb(i, d); if (j >= 0 && fine.kind[j] === 0) { ne += fine.elev[j]; nn++; } }
-    if (p.kind !== 'summit' && p.kind !== 'site' && (fine.elev[i] > 650 || (nn && fine.elev[i] - ne / nn > 120))) {   // город на горе: две каменные террасы, постройки стоят на них
-      box(c, 0, 0, 1.25, 0.07, 1.25, yaw, C_STONE, 0, 0.12); box(c, 0, 0, 0.95, 0.07, 0.95, yaw, C_STONE, 0, 0.12, 0.07); BY = 0.14;
+    if (p.kind !== 'summit') {
+      if (cityRaw.some(q => q.i === i)) continue;   // два селения в одной клетке (Сихем и Сихарь) — одна застройка
+      const parts = buildCity(p, cell, rng), [cx, cz] = fine.xz(i); yield;
+      cityRaw.push({ x: cx, z: cz, i, x0: cx - 3, x1: cx + 3, z0: cz - 3, z1: cz + 3, y1: fine.H[i] + LIFT + 3, parts }); continue;
     }
-    if (p.kind === 'summit') {   // вершина: три пика, у Ермона снежная шапка
-      const snow = p.key === 'mt-hermon';
-      peak(c, 0, -0.05, 0.8, 0.6, 0.7 + yaw, C_VAR[0], 0, snow, 0, 1); peak(c, -0.5, 0.3, 0.5, 0.3, 0.5 + yaw, C_VAR[1], 0, false); peak(c, 0.46, 0.36, 0.44, 0.24, 0.9 + yaw, C_VAR[2], 0, false);
-    } else if (p.kind === 'capital') {
-      box(c, 0, 0, 0.56, 0.3, 0.48, yaw, C_HALL, 0); box(c, 0, 0, 0.28, 0.62, 0.26, yaw, C_HALL, 0);   // дворец или храм: ступенчатый объём
-      houses(c, rnd, 12, 0.42, 0.74, M1); ring(c, 0.98, 0.24, M2, C_WALL, 4);
-    } else if (p.kind === 'city') {
-      box(c, 0, 0, 0.4, 0.36, 0.32, yaw, C_HALL, 0);
-      houses(c, rnd, 8, 0.36, 0.62, M1); ring(c, 0.86, 0.2, M2, C_WALL, 4);
-    } else if (p.kind === 'fortress') {
-      box(c, 0, 0, 0.3, 0.62, 0.3, yaw, C_STONE, 0);   // донжон
-      const cy = Math.cos(yaw), sy = Math.sin(yaw), R = (x, z) => [x * cy - z * sy, x * sy + z * cy];
-      for (const [x, z, w] of [[0.4, 0, 1], [-0.4, 0, 1], [0, 0.4, 0], [0, -0.4, 0]]) { const q = R(x, z); box(c, q[0], q[1], w ? 0.09 : 0.8, 0.32, w ? 0.8 : 0.09, yaw, C_STONE, M1); }
-      for (const [x, z] of [[0.4, 0.4], [-0.4, 0.4], [0.4, -0.4], [-0.4, -0.4]]) { const q = R(x, z); box(c, q[0], q[1], 0.2, 0.5, 0.2, yaw, C_STONE, M1); }
-    } else if (p.kind === 'village') {
-      box(c, 0, 0, 0.28, 0.2, 0.24, yaw, C_HOUSE[0], 0); houses(c, rnd, 4, 0.3, 0.55, M1);
-    } else { box(c, 0, 0, 0.13, 0.44, 0.13, 0, C_HALL, 0); box(c, 0.2, 0.06, 0.2, 0.12, 0.16, yaw, C_HOUSE[1], M1); }   // памятное место: стела
-    BY = 0;
-    if (p.kind === 'capital' || p.kind === 'city' || p.kind === 'village') {   // у воды — пара лодок: корпус и треугольный парус короче корпуса
-      const wet = []; for (let d = 0; d < 6; d++) { const j = fine.nb(i, d); if (j >= 0 && fine.kind[j] !== 0) wet.push(j); }
-      if (wet.length) {   // причал: мостки от берега в воду, у города — с поперечной площадкой
-        const j = wet[0], d = dirTo(i, j), w0 = cell(j, 2), ya = Math.atan2(DZ[d], DX[d]);
-        box(w0, -DX[d] * 0.42, -DZ[d] * 0.42, 1.15, 0.06, 0.16, ya, C_HULL, M1);
-        if (p.kind !== 'village') box(w0, DX[d] * 0.1, DZ[d] * 0.1, 0.16, 0.06, 0.6, ya, C_HULL, M1);
-      }
-      let last = null;
-      for (let k = 0, nb = wet.length ? (p.kind === 'capital' ? 3 : p.kind === 'city' ? 2 : 1) + (rnd() < 0.3) : 0; k < nb; k++) {
-        let b;
-        if (last && rnd() < 0.5) b = { w: last.w, a: last.a + rnd() - 0.5, ox: last.ox + Math.cos(last.a + 1.6) * 0.4, oz: last.oz + Math.sin(last.a + 1.6) * 0.4 };   // вторая лодка борт о борт
-        else b = { w: cell(wet[(rnd() * wet.length) | 0], 2), a: rnd() * 6.28, ox: (rnd() - 0.5) * 1.1, oz: (rnd() - 0.5) * 1.1 };
-        last = b;
-        box(b.w, b.ox, b.oz, 0.64, 0.1, 0.2, b.a, C_HULL, M1, 0.3); box(b.w, b.ox + Math.cos(b.a) * 0.04, b.oz + Math.sin(b.a) * 0.04, 0.4, 0.22, 0.05, b.a, C_SAIL, M1, 0.97, 0.1);
-      }
-    }
+    const c = cell(i, 0), rnd = rng(i * 7 + 13), yaw = rnd() * 0.8 - 0.4, snow = p.key === 'mt-hermon';   // вершина: три пика, у Ермона снежная шапка
+    const share = D.places.some(q => q !== p && q.cell === i), low = share ? 0.42 : p.key === 'mt-gerizim' || p.key === 'mt-tabor' ? 0.75 : 1, ex = share ? 0.86 : 0, so = low < 1 ? 0.6 : 0;   // гора в одной клетке с городом (Елеонская у Иерусалима) — пологий холм к востоку от него
+    peak(c, ex, -0.05, 0.8 * low, 0.6 * low * low, 0.7 + yaw, C_VAR[0], 0, snow, so, 1); peak(c, ex - 0.5 * low, 0.3 * low, 0.5 * low, 0.3 * low, 0.5 + yaw, C_VAR[1], 0, false, so); peak(c, ex + 0.46 * low, 0.36 * low, 0.44 * low, 0.24 * low, 0.9 + yaw, C_VAR[2], 0, false, so);
   }
-  const builtN = out.length / 20, taken = new Set(D.places.map(p => p.cell));   // дальше — природа (группа 1): её рисуем отдельным диапазоном только вблизи
-  for (const key of ['jericho', 'engaddi', 'phasaelis', 'archelais']) {   // финиковые оазисы: редкие пальмы вокруг места
-    const p = D.places.find(p => p.key === key); if (!p || p.cell < 0) continue; const rnd = rng(p.cell + 5);
-    for (let d = 0; d < 6; d++) {
-      const j = fine.nb(p.cell, d); if (j < 0 || fine.kind[j] !== 0 || taken.has(j) || rnd() < 0.3) continue; taken.add(j); const c = cell(j, 1);
-      for (let k = 0; k < 2; k++) { const ox = (rnd() - 0.5) * 1.1, oz = (rnd() - 0.5) * 1.1, h = 0.34 + rnd() * 0.14; box(c, ox, oz, 0.06, h, 0.06, 0, C_HULL, 5); box(c, ox, oz, 0.26, 0.1, 0.26, rnd() * 1.5, C_VAR[2], 5, -1.0, h, 4); }   // ствол и расширяющаяся кверху крона
-    }
-  }
+  // ---------- природа ----------
+  // Разложена по кускам карты (DCH клеток), форме и размеру появления: видеокарта получает только то, что в кадре и крупнее ~4 px.
+  const DCH = 24, dcc = Math.ceil(fine.cols / DCH), buckets = new Map(), taken = new Set(D.places.map(p => p.cell));
+  const into = (i, geom, px) => {   // куда писать экземпляры клетки i; px — с какого размера гекса на экране форма видна (как в шейдере)
+    const r = (i / fine.cols) | 0, c = i - r * fine.cols, ck = ((r / DCH) | 0) * dcc + ((c / DCH) | 0); let ch = buckets.get(ck);
+    if (!ch) buckets.set(ck, ch = { x0: 1e9, x1: -1e9, z0: 1e9, z1: -1e9, y1: 0, regs: 0, g: new Map() });
+    const [x, z] = fine.xz(i); ch.x0 = Math.min(ch.x0, x - 2); ch.x1 = Math.max(ch.x1, x + 2); ch.z0 = Math.min(ch.z0, z - 2); ch.z1 = Math.max(ch.z1, z + 2); ch.y1 = Math.max(ch.y1, fine.H[i] + LIFT * 1.6 + 4); ch.regs |= 1 << fine.region[i];
+    const k = geom + ':' + px; let g = ch.g.get(k); if (!g) ch.g.set(k, g = { geom, px, a: [] }); return g.a;
+  };
+  // оттенки к зелёному цвету палитры: хвойные темнее и холоднее, оливы серебристые, дубы теплее
+  const T_FIR = [[0.62, 0.78, 0.86], [0.78, 0.88, 0.88], [0.9, 0.96, 0.8]], T_OAK = [[1, 1, 1], [1.35, 1.1, 0.8], [0.85, 0.92, 0.9], [1.7, 1.18, 0.75]], T_OLIVE = [[2.15, 1.05, 1.5], [1.85, 0.98, 1.35]];
   for (let i = 0; i < fine.n; i++) {
     if (!(i & 1023)) yield;
     if (fine.kind[i] !== 0 || taken.has(i) || fine.road[i]) continue;
-    const e = fine.elev[i], ro = fine.rough[i] / 255, gr = fine.green[i], wet = fine.wet[i] / 255, rnd = rng(i), lm = (Math.imul(i, 2654435761) >>> 0) % 6 === 0 ? -1 : 0;   // lm < 0 — «значок местности», виден и со средней высоты
+    const e = fine.elev[i], ro = fine.rough[i] / 255, gr = fine.green[i], wet = fine.wet[i] / 255, rnd = rng(i), lm = (Math.imul(i, 2654435761) >>> 0) % 6 === 0 ? -1 : 0, px = lm ? 4.5 : 11;   // lm < 0 — «значок местности», виден и со средней высоты
     const rk = clamp(ss(0.16, 0.48, ro) * ss(160, 600, e) + 0.75 * ss(950, 1650, e), 0, 1) * (1 - 0.45 * gr / 255);   // та же «скальность», что в шейдере
-    if (rk > 0.6) peak(cell(i, 1), (rnd() - 0.5) * 0.2, (rnd() - 0.5) * 0.2, 1.0 + rnd() * 0.3, 0.3 + rk * 0.4 + rnd() * 0.2, rnd() * 1.5, C_VAR[(rnd() * 3) | 0], lm, e > 1900, 1 - rk, (rnd() * 3) | 0);   // горы: пик на скалистой ячейке
-    else if ((gr >= 115 && e >= 120) || (wet > 0.6 && e > 250 && ro > 0.07 && rnd() < (wet - 0.5) * 0.9)) {   // лес: сочная зелень со спутника и влажные нагорья
-      const c = cell(i, 1), n = gr > 190 ? 4 : gr >= 115 ? 3 : 1 + (rnd() < 0.4);
-      for (let k = 0; k < n; k++) { const a = (k + rnd()) / n * 6.28, r = 0.2 + rnd() * 0.5, w = 0.2 + rnd() * 0.12; box(c, Math.cos(a) * r, Math.sin(a) * r, w, 0.42 + rnd() * 0.36, w, rnd() * 1.5, C_VAR[(rnd() * 3) | 0], lm, 0.92, 0, 4); }
-    } else if (wet < 0.2 && gr < 20 && ro < 0.22 && rnd() < 0.2) box(cell(i, 1), (rnd() - 0.5) * 0.5, (rnd() - 0.5) * 0.5, 1.1, 0.1, 0.42, 0.6 + (rnd() - 0.5) * 0.5, C_VAR[(rnd() * 3) | 0].map(v => v * 0.93), 8, 0.78, 0, 1);   // пустыня: пологие барханы, видны ближе, чем горы и лес
+    const [wx, wz] = fine.xz(i), patch = Math.sin(wx * 0.21 + 2 * Math.sin(wz * 0.13)) * Math.sin(wz * 0.24 + 1.7 * Math.sin(wx * 0.11));   // пятна рощ и садов, чтобы растения не лежали ровным ковром
+    const tree = (geom, ox, oz, w, h, col, minL = lm, pal = 4) => { sink = into(i, geom, minL === lm ? px : 11 + minL); box(cell(i, 1), ox, oz, w, h, w, rnd() * 6.28, col, minL, 0, 0, pal); };
+    const pickT = T => T[(rnd() * T.length) | 0];
+    const thick = (n, T, geom, r0 = 0.15) => { for (let k = 0; k < n; k++) { const a = rnd() * 6.283, r = r0 + rnd() * 0.7, w = 0.36 + rnd() * 0.18; tree(geom === 0 ? (rnd() < 0.5 ? 1 : 2) : geom, Math.cos(a) * r, Math.sin(a) * r, w, geom === 1 ? w * 1.7 : w * 0.9, pickT(T), 40); } };   // подлесок — только вплотную
+    if (rk > 0.6) {   // горы: неровные массивы разной высоты, рядом — отрог или хвойные на влажных склонах
+      const big = rnd(), snow = e > 1900, tone = C_VAR[(rnd() * 3) | 0], w = 1.0 + big * 0.55, h = 0.42 + rk * 0.38 + big * big * 0.55;
+      sink = into(i, 3, px); box(cell(i, 1), (rnd() - 0.5) * 0.25, (rnd() - 0.5) * 0.25, w, h, w * (0.8 + rnd() * 0.35), rnd() * 6.28, tone, lm, 0, 0, snow ? 6 : 2, 1 - rk);
+      const a = rnd() * 6.28;
+      if (wet > 0.42 && e < 1900 && rnd() < 0.5) for (let k = 0; k < 2; k++) tree(1, Math.cos(a + k * 0.7) * 0.72, Math.sin(a + k * 0.7) * 0.72, 0.24, 0.42 + rnd() * 0.2, pickT(T_FIR), 0);
+      else if (rnd() < 0.4) { sink = into(i, 3, 11); box(cell(i, 1), Math.cos(a) * 0.62, Math.sin(a) * 0.62, 0.5 + rnd() * 0.2, h * 0.5, 0.5, rnd() * 6.28, tone.map(v => v * 0.94), 0, 0, 0, 2, 1 - rk); }
+    } else if ((gr >= 115 && e >= 120) || (wet > 0.6 && e > 250 && ro > 0.07 && rnd() < (wet - 0.5) * 0.9)) {   // лес: выше 800 м больше хвойных, ниже — дубравы
+      const n = gr > 190 ? 4 : gr >= 115 ? 3 : 1 + (rnd() < 0.4), fir = clamp(ss(450, 1050, e) + patch * 0.35, 0.12, 0.95);
+      for (let k = 0; k < n; k++) {
+        const a = (k + rnd()) / n * 6.28, r = 0.2 + rnd() * 0.5, x = Math.cos(a) * r, z = Math.sin(a) * r;
+        if (rnd() < fir) tree(1, x, z, 0.4 + rnd() * 0.16, 0.58 + rnd() * 0.46, pickT(T_FIR)); else tree(2, x, z, 0.42 + rnd() * 0.2, 0.36 + rnd() * 0.2, pickT(T_OAK));
+      }
+      thick(3, fir > 0.5 ? T_FIR : T_OAK, fir > 0.5 ? 1 : 2);
+    } else if (wet > 0.4 && gr >= 35 && e > 120 && e < 950 && patch > 0.12 && rnd() < 0.6) {   // оливковые сады на холмах: ряды серебристых крон
+      const a = 0.5 + 0.35 * Math.sin(wx * 0.05), ca = Math.cos(a), sa = Math.sin(a), n = 2 + (rnd() < 0.5);
+      for (let k = 0; k < n; k++) { const u = (k - (n - 1) / 2) * 0.5, v = (rnd() - 0.5) * 0.16; tree(2, u * ca - v * sa, u * sa + v * ca, 0.28 + rnd() * 0.05, 0.2 + rnd() * 0.06, pickT(T_OLIVE), 0); }
+      thick(3, T_OLIVE, 2);
+      if (rnd() < 0.18) tree(1, sa * 0.55, -ca * 0.55, 0.13, 0.62 + rnd() * 0.2, T_FIR[0], 0);   // кипарис на краю сада
+    } else if (e < 60 && wet < 0.5 && (fine.river[i] & 63) && (fine.river[i] >> 6) < 2) {   // заросли у русла в сухой долине
+      for (let k = 0; k < 2; k++) if (rnd() < 0.7) { const a = rnd() * 6.28; tree(2, Math.cos(a) * 0.45, Math.sin(a) * 0.45, 0.22 + rnd() * 0.1, 0.24 + rnd() * 0.12, T_OAK[1], 1); }
+    } else if (gr >= 60 && wet > 0.45 && rnd() < 0.22) tree(2, (rnd() - 0.5) * 0.9, (rnd() - 0.5) * 0.9, 0.32 + rnd() * 0.14, 0.3 + rnd() * 0.14, pickT(T_OAK), 0);   // одинокое дерево в поле
+    else if (wet >= 0.45 && rnd() < 0.55) thick(2 + (rnd() * 3 | 0), T_OAK, 2, 0.25);   // луг: кусты и деревца, видны только вплотную
+    else if (wet >= 0.18 && wet < 0.45 && rnd() < 0.2) { const n = 1 + (rnd() < 0.5); for (let k = 0; k < n; k++) tree(2, (rnd() - 0.5) * 1.1, (rnd() - 0.5) * 1.1, 0.16 + rnd() * 0.1, 0.1 + rnd() * 0.07, C_VAR[(rnd() * 3) | 0], 4, 5); }   // сухая степь: низкий кустарник
+    else if (wet < 0.2 && ro > 0.1 && rnd() < 0.2) { const n = 1 + (rnd() < 0.4); for (let k = 0; k < n; k++) { sink = into(i, 3, 15); box(cell(i, 1), (rnd() - 0.5) * 0.9, (rnd() - 0.5) * 0.9, 0.24 + rnd() * 0.3, 0.12 + rnd() * 0.16, 0.24 + rnd() * 0.2, rnd() * 6.28, C_VAR[(rnd() * 3) | 0], 4, 0, 0, 2, 0.8); } }   // каменистая пустыня: валуны
+    else if (wet < 0.2 && gr < 20 && ro < 0.22 && rnd() < 0.2) { sink = into(i, 0, 19); box(cell(i, 1), (rnd() - 0.5) * 0.5, (rnd() - 0.5) * 0.5, 1.1, 0.1, 0.42, 0.6 + (rnd() - 0.5) * 0.5, C_VAR[(rnd() * 3) | 0].map(v => v * 0.93), 8, 0.78, 0, 1); }   // пустыня: пологие барханы, видны ближе, чем горы и лес
   }
-  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(out), gl.STATIC_DRAW);
-  const mk = first => {   // отдельный VAO на диапазон экземпляров: постройки и природа рисуются независимо
+  const vaoFor = (geom, data) => {
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
     const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
-    gl.bindBuffer(gl.ARRAY_BUFFER, GEOM_CUBE.vbo); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12);
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, GEOM_CUBE.ibo); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    for (let a = 0; a < 5; a++) { gl.enableVertexAttribArray(2 + a); gl.vertexAttribPointer(2 + a, 4, gl.FLOAT, false, 80, first * 80 + a * 16); gl.vertexAttribDivisor(2 + a, 1); }
-    return vao;
+    gl.bindBuffer(gl.ARRAY_BUFFER, geom.vbo); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, geom.ibo); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    for (let a = 0; a < 5; a++) { gl.enableVertexAttribArray(2 + a); gl.vertexAttribPointer(2 + a, 4, gl.FLOAT, false, 80, a * 16); gl.vertexAttribDivisor(2 + a, 1); }
+    gl.bindVertexArray(null); return vao;
   };
-  deco = { built: mk(0), builtN, nature: mk(builtN), natureN: out.length / 20 - builtN, count: out.length / 20 };
-  gl.bindVertexArray(null);
+  const built = vaoFor(GEOM_CUBE, out), chunks = []; let natureN = 0;
+  for (const ch of buckets.values()) {
+    yield; ch.groups = [...ch.g.values()].map(g => { const count = g.a.length / 20; natureN += count; return { geom: g.geom, px: g.px, count, vao: vaoFor(NATURE[g.geom], g.a) }; }).sort((a, b) => !a.geom - !b.geom); delete ch.g; chunks.push(ch);
+  }
+  const cities = []; let cityN = 0;
+  for (const q of cityRaw) {
+    yield; q.groups = q.parts.map((l, geom) => { if (!l.length) return null; cityN += l.length; return { geom, vao: vaoFor(CG[geom], l.flatMap(e => e[1])), upto: Tier.map(t => l.filter(e => e[0] <= t).length) }; }).filter(Boolean); delete q.parts; cities.push(q);
+  }
+  deco = { built, builtN: out.length / 20, chunks, natureN, cities, cityN };
 }
 
 // ===== core/50-camera.js
@@ -1069,28 +1299,34 @@ const xf = (m, x, y, z) => { const w = m[3] * x + m[7] * y + m[11] * z + m[15]; 
 let W = 1, Hh = 1, DPR = 1; const shift = [0, 0], shiftGoal = [0, 0];
 const LV = [null, { dist: 1770, pitch: 64 }, { dist: 460, pitch: 52 }, { dist: 132, pitch: 40 }];
 const distOf = L => LV[2].dist * Math.pow(LV[3].dist / LV[2].dist, L - 2);   // расстояние камеры для уровня L ≥ 2
+const MIN_D = 14;   // самое близкое расстояние, км: отсюда видны отдельные дома
 const lvDist = l => LV[l].dist;   // на узком экране весь охват по ширине не помещается — не уменьшаем карту до полоски
-function levelF(dist) { const d1 = lvDist(1), d2 = LV[2].dist, d3 = LV[3].dist; return dist >= d2 ? 1 + clamp(Math.log(d1 / dist) / Math.log(d1 / d2), 0, 1) : 2 + clamp(Math.log(d2 / dist) / Math.log(d2 / d3), 0, 1.7); }   // ниже уровня «Города» L растёт до ~3,6
-function pitchFor(dist) { const L = levelF(dist); return L < 2 ? lerp(LV[1].pitch, LV[2].pitch, L - 1) : lerp(LV[2].pitch, LV[3].pitch, Math.min(L, 3) - 2); }
+function levelF(dist) { const d1 = lvDist(1), d2 = LV[2].dist, d3 = LV[3].dist; return dist >= d2 ? 1 + clamp(Math.log(d1 / dist) / Math.log(d1 / d2), 0, 1) : 2 + clamp(Math.log(d2 / dist) / Math.log(d2 / d3), 0, 2.8); }   // ниже уровня «Города» L растёт до ~4,8
+function pitchFor(dist) { const L = levelF(dist); return L < 2 ? lerp(LV[1].pitch, LV[2].pitch, L - 1) : L < 3 ? lerp(LV[2].pitch, LV[3].pitch, L - 2) : lerp(LV[3].pitch, 48, ss(3.2, 4.4, L)); }   // у самой земли взгляд чуть круче: город не закрывают соседние горы
 const extOf = dist => { const L = levelF(dist); return ss(1.3, 1.9, L) * lerp(0.8, 1, ss(2.0, 2.7, L)); };   // выдавливание гексов по высоте камеры; на средней высоте рельеф чуть ниже
 const hEff = i => SEA_Y + (fine.H[i] - SEA_Y) * extOf(cam.dist);
-const FAR = matchMedia('(pointer: coarse)').matches ? coarse : fine;   // вдали: на телефонах сетка 4 км, на компьютере — 2 км (обе плоские)
+const FAR = matchMedia('(pointer: coarse)').matches || innerWidth < 700 ? coarse : fine;   // вдали: в телефонной рамке сетка 4 км, на большом экране — 2 км (обе плоские)
 const HOME = { x: -18, z: 62 }, FOCUS = { x: 12, z: -28 };   // центр охвата; центр страны (≈ Самария)
 const cam = { x: HOME.x, z: HOME.z, dist: 1750, yaw: 0, tilt: 0 }, goal = { ...cam };
-let VP, IVP, eye;
+let VP, IVP, eye, camY = SEA_Y;
+function landY() {   // высота, на которую смотрит камера: издалека — уровень моря, у самой земли — местность в центре кадра (иначе город на горе уходит за край экрана)
+  const t = PREVIEW || JOURNEY || flatMap ? 0 : ss(2.7, 3.5, levelF(cam.dist)); if (!t) return SEA_Y;
+  let h = 0, n = 0; for (const [x, z] of [[0, 0], [3, 0], [-3, 0], [0, 3], [0, -3]]) { const i = fine.nearest(cam.x + x, -(cam.z + z)); if (i >= 0) { h += hEff(i); n++; } }
+  return n ? lerp(SEA_Y, h / n, t) : SEA_Y;
+}
 function updateCamera() {
   const p = (flatMap ? 89.9 : clamp(pitchFor(cam.dist) + cam.tilt, 22, 86)) * RAD, cp = Math.cos(p), sp = Math.sin(p);
-  eye = [cam.x + cam.dist * cp * Math.sin(cam.yaw), SEA_Y + cam.dist * sp, cam.z + cam.dist * cp * Math.cos(cam.yaw)];
-  VP = mul(perspective(FOV, W / Hh, cam.dist * 0.04, cam.dist * 3 + 1600), lookAt(eye, [cam.x, SEA_Y, cam.z], [0, 1, 0]));
+  eye = [cam.x + cam.dist * cp * Math.sin(cam.yaw), camY + cam.dist * sp, cam.z + cam.dist * cp * Math.cos(cam.yaw)];
+  VP = mul(perspective(FOV, W / Hh, cam.dist * 0.04, cam.dist * 3 + 1600), lookAt(eye, [cam.x, camY, cam.z], [0, 1, 0]));
   for (let c = 0; c < 4; c++) { VP[c * 4] += shift[0] * VP[c * 4 + 3]; VP[c * 4 + 1] += shift[1] * VP[c * 4 + 3]; }
   IVP = invert(VP);
 }
 function ray(px, py) { const nx = px / W * 2 - 1, ny = 1 - py / Hh * 2, a = xf(IVP, nx, ny, -1), b = xf(IVP, nx, ny, 1), d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], l = Math.hypot(...d); return [a, d.map(v => v / l)]; }
-function ground(px, py) { const [o, d] = ray(px, py); if (d[1] > -1e-4) return null; const t = (SEA_Y - o[1]) / d[1]; return [o[0] + d[0] * t, o[2] + d[2] * t]; }
+function ground(px, py) { const [o, d] = ray(px, py); if (d[1] > -1e-4) return null; const t = (camY - o[1]) / d[1]; return [o[0] + d[0] * t, o[2] + d[2] * t]; }
 function pick(px, py) {
   const [o, d] = ray(px, py); if (d[1] > -1e-4) return null;
   let t = Math.max(0, (fine.maxH + LIFT + 1 - o[1]) / d[1]); const tEnd = -o[1] / d[1], dt = Math.min(fine.s * 0.3 / Math.max(Math.hypot(d[0], d[2]), 1e-6), 0.25 / -d[1]);
-  for (; t <= tEnd; t += dt) { const x = o[0] + d[0] * t, z = o[2] + d[2] * t, i = fine.nearest(x, -z); if (i >= 0 && o[1] + d[1] * t <= hEff(i) + (sel.mask >> fine.region[i] & 1 ? LIFT * selAmt * modeAmt : 0)) return { i, x, z }; }
+  for (; t <= tEnd; t += dt) { const x = o[0] + d[0] * t, z = o[2] + d[2] * t, i = fine.nearest(x, -z); if (i >= 0 && o[1] + d[1] * t <= hEff(i) + (sel.mask >> fine.region[i] & 1 ? liftAt(fine.region[i], x, z) : 0)) return { i, x, z }; }
   return null;
 }
 // обзор не выходит за край карты; максимальная высота — карта целиком по вертикали. soft: «резина» — за предел можно слегка заехать, потом камера возвращается
@@ -1104,7 +1340,7 @@ const g0 = { x: 0, z: 0, dist: 1770 }; let settleT = 0;
 const rub = (cur, want, lo, hi, m) => want < lo ? Math.max(lo - m, Math.min(cur, lo) + (want - Math.min(cur, lo)) * 0.3) : want > hi ? Math.min(hi + m, Math.max(cur, hi) + (want - Math.max(cur, hi)) * 0.3) : want;
 function clampGoal(soft) {
   camRate = 7; const dMax = lvDist(1);
-  goal.dist = soft ? rub(g0.dist, goal.dist, 62, dMax, dMax * 0.09) : clamp(goal.dist, 62, dMax);
+  goal.dist = soft ? rub(g0.dist, goal.dist, MIN_D, dMax, dMax * 0.09) : clamp(goal.dist, MIN_D, dMax);
   const [x0, x1, z0, z1] = bounds(Math.min(goal.dist, dMax)), m = soft ? goal.dist * 0.07 : 0;
   goal.x = soft ? rub(g0.x, goal.x, x0, x1, m) : clamp(goal.x, x0, x1); goal.z = soft ? rub(g0.z, goal.z, z0, z1, m) : clamp(goal.z, z0, z1);
   g0.x = goal.x; g0.z = goal.z; g0.dist = goal.dist;
@@ -1120,35 +1356,70 @@ const PAL = [
   { bg: '#0a1013', uSand: '#665c41', uOchre: '#75562f', uGrass: '#4c6e3a', uDesert: '#8d6d31', uGreenC: '#3f7a3b', uGreenD: '#28592f', uRock: '#58626f', uSnow: '#cfd6da', uHazeC: '#22394a', uSeaA: '#2e97d6', uSeaB: '#2380c0', uLake: '#3fb0e6', uShore: '#7fd3f7', uRiverC: '#58c9ff', uRoadC: '#ffe7a0', uSelC: '#c8f03c' }
 ].map(p => Object.fromEntries(Object.entries(p).map(([k, v]) => [k, hex(v)])));
 const COLOR_KEYS = Object.keys(PAL[0]);
-// цвета областей: одна гамма на правителя (Архелай — тёплые, Антипа — зелёные, Филипп — фиолетовый, Саломия — розовый, римская Сирия — синие)
-const REGC = ['#000000', '#e5533d', '#e5533d', '#e5533d', '#3fa34d', '#3fa34d', '#8e5fd0', '#6c8fd8', '#e86fa8', '#e86fa8', '#3e6db5', '#3e6db5', '#d08a1a', '#b5486b', '#58bfa6', '#8f6b3a', '#3e6db5', '#8e5fd0', '#8e5fd0', '#8e5fd0', '#8e5fd0', '#8e5fd0', '#b5486b', '#b5486b', '#b5486b', '#b5486b'].flatMap(hex);
-// цвета выделения при выборе нескольких областей: у областей одного государства — близкие оттенки
-const SELC = ['#c8f03c', '#c8f03c', '#86dc5a', '#f2df4e', '#3fe3c8', '#3fe3c8', '#b48cff', '#6fb2ff', '#ff9ad0', '#ffc0e2', '#9ad8ff', '#7aa2ff', '#ffc65a', '#ff8a6a', '#5fe0b0', '#e8c890', '#a8c4ff', '#c7a0ff', '#a98cff', '#d6b6ff', '#b39bf0', '#e0c8ff', '#ff8a6a', '#ff6f8f', '#ffab7a', '#ff9aa8'].flatMap(hex);
-function palette(L) { const i = L < 2 ? 0 : 1, t = TH.relief && !i ? 1 : i ? ss(3.27, 3.42, L) : ss(1.15, 1.3, L), o = {}; for (const k of COLOR_KEYS) o[k] = PAL[i][k].map((v, j) => lerp(v, PAL[i + 1][k][j], t)); return o; }
+// Цвета государств — единый источник для всей карты: выделение, лёгкая подсветка, граница, имя и тёмная/светлая темы.
+// sel — выделение на цветной карте; dark, light — заливка в темах «Тёмная» и «Светлая»
+const STATES = {
+  'u-judea':   { ids: [1, 2, 3],              sel: '#c2ee3c', dark: '#b5cf86', light: '#7ea34a' },   // Префектура Иудея — зелёный
+  'u-antipas': { ids: [4, 5],                 sel: '#4a86ff', dark: '#86aee6', light: '#4f86c6' },   // Ирод Антипа (Галилея, Перея) — синий
+  '7':         { ids: [7],                    sel: '#ffd02e', dark: '#dcc078', light: '#d3a72c' },   // Десятиградие — жёлтый
+  'u-salome':  { ids: [8, 9],                 sel: '#ff5148', dark: '#dd8d86', light: '#c9574c' },   // удел Саломии — красный
+  'u-philip':  { ids: [6, 17, 18, 19, 20, 21], sel: '#a566ff', dark: '#ab9fd2', light: '#8c66c4' },  // тетрархия Филиппа — фиолетовый
+  'u-syria':   { ids: [10, 11, 16],           sel: '#1fd3b0', dark: '#8fb7a8', light: '#4f9d8e' },   // провинция Сирия — бирюзовый
+  'u-nabatea': { ids: [13, 22, 23, 24, 25],   sel: '#ff8f3a', dark: '#d8a488', light: '#c98352' },   // Набатейское царство — оранжевый
+  '12':        { ids: [12],                   sel: '#ff86c4', dark: '#d6a7bb', light: '#c27aa0' },   // Египет — розовый
+  '14':        { ids: [14],                   sel: '#6fe08a', dark: '#8cc0a0', light: '#6aa57a' },   // Кипр — мятный
+  '15':        { ids: [15],                   sel: '#d9a878', dark: '#a89c86', light: '#a08a68' }    // Аравия — песочный
+};
+const ST_OF = []; for (const k in STATES) for (const id of STATES[k].ids) ST_OF[id] = STATES[k];
+const selHex = id => (ST_OF[id] || { sel: '#c2ee3c' }).sel;
+const REGC = Array.from({ length: 26 }, (_, id) => hex(id ? selHex(id) : '#000000').map(v => v * 0.88)).flat();   // границы и приграничная лента
+const SELC = Array.from({ length: 26 }, (_, id) => hex(selHex(id))).flat();
+function palette(L) { const i = L < 2 ? 0 : 1, t = TH.relief ? (i ? 0 : 1) : i ? ss(3.27, 3.42, L) : ss(1.15, 1.3, L), o = {}; for (const k of COLOR_KEYS) o[k] = PAL[i][k].map((v, j) => lerp(v, PAL[i + 1][k][j], t)); return o; }
 
 // ---------- состояние ----------
 // mask — биты выбранных областей (область, единица из нескольких областей или территория выбранного места); mode: 1 — подъём и волна, 0 — только подсветка территории места; water — маска водных объектов
 const sel = { type: null, key: null, items: [], area: null, mask: 0, maskLast: 0, mode: 1, water: 0, waterLast: 0, ox: 0, oz: 0, r: 0, rMax: 600, place: null };
-let selPrev = 0, selPrevA = 0;   // прошлое выделение областей: маска и сила (1 → 0), чтобы оно гасло плавно
+let selPrev = 0, selPrevA = 0, selPrevMode = 1;
+const PLACE_K = 0.5;   // сила подсветки области выбранного города относительно выделения самой области
+const selKf = () => selAmt * lerp(PLACE_K, 1, modeAmt);
+function liftAt(reg, x, z) {   // подъём клетки области reg в точке (x, z), км — та же формула, что в HEIGHT_GLSL
+  if (flatMap || !reg) return 0;
+  if ((sel.mask || sel.maskLast) >> reg & 1) {
+    const q = Math.sin(x * 1.3 + z * 2.1) * 43.758, w = clamp((sel.r - Math.hypot(x - sel.ox, z - sel.oz) - 10 * (q - Math.floor(q))) / 46, 0, 1);
+    return (w * w * (3 - 2 * w) + 0.5 * Math.sin(w * 3.14159) * modeAmt) * selKf() * LIFT * modeAmt;
+  }
+  return selPrevA > 0 && selPrev >> reg & 1 ? ease(selPrevA) * lerp(PLACE_K, 1, selPrevMode) * LIFT * selPrevMode : 0;
+}   // прошлое выделение областей: маска и сила (1 → 0), чтобы оно гасло плавно
+let hovMask = 0, hovAmt = 0;   // подсветка под мышкой: появляется и гаснет плавно
 let selAmt = 0, modeAmt = 1, watAmt = 0, plAmt = 0, hoverMask = 0, hoverWater = null, grow = REDUCED ? 1 : 0, started = false, lod = null, lodFade = 1, lodPrev = null, last = 0, dirty = true, raf = 0;
 let mapBuilt = false, mapAsleep = () => false;
-const invalidate = () => { dirty = true; if (!raf) raf = requestAnimationFrame(frame); };
+const invalidate = () => { dirty = true; lastUse = performance.now(); if (!raf) raf = requestAnimationFrame(frame); };
+let lastUse = 0, wasBusy = false, moveMs = 16, slowN = 0, resK = 1, resLearn = 1, resT = 0; const RES_FIXED = qs.get('res') === '1';
+// Запас скорости: если устройство не успевает и движение идёт медленнее ~38 кадров в секунду, на время движения рельеф рисуется чуть менее чётко (до 0,75), в покое сразу возвращается полная чёткость
+function setRes(k) { if (k === resK) return; resK = k; canvas.width = Math.round(W * DPR * k); canvas.height = Math.round(Hh * DPR * k); }
+function pace(ms) {
+  if (RES_FIXED || PREVIEW || JOURNEY || shotVP) return;
+  if (ms < 90) { if (resK !== resLearn) setRes(resLearn); moveMs += (ms - moveMs) * 0.12; if (moveMs > 26 && ++slowN > 12 && resLearn > 0.76) { resLearn = Math.max(0.75, resLearn - 0.125); slowN = 0; moveMs = 20; setRes(resLearn); } else if (moveMs <= 26) slowN = 0; }
+  clearTimeout(resT); if (resK < 1) resT = setTimeout(() => { if (ptrs.size) return pace(1e3); setRes(1); invalidate(); }, 220);
+}
 
 const frameHooks = [], drawHooks = [];   // drawHooks — слои поверх карты, рисуются после камеры и путей
 let jourTex = null, jourOn = false; const FOG_C = [0.91, 0.933, 0.945];   // туман «Пути»: текстура клеток (R — без цвета, G — дымка), включается модулем пути
-let selDim = 0.45, quiet = 0, flatPlaces = false, flatMap = false;   // flatMap — та же карта строго сверху (карточка в шторке)
+let selDim = 0, focDim = 0, quiet = 0, flatPlaces = false, flatMap = false;   // flatMap — та же карта строго сверху (карточка в шторке)
    // quiet — дороги и реки фоном; flatPlaces — места точками, без 3D-построек (превью)   // насколько притемнять всё вне выбранной области (превью — сильнее)   // модули добавляют сюда f(dt) → true, пока им нужны кадры (инерция и т. п.)
 function frame(now) {
   if (!mapBuilt || mapAsleep()) { raf = 0; return; }   // ещё строится или спрятана приложением — не рисуем
-  raf = 0; const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now; let busy = false;
+  raf = 0; const gapMs = now - last, dt = Math.min(0.05, gapMs / 1000 || 0.016); last = now; let busy = false;
   const k = REDUCED ? 1 : 1 - Math.exp(-dt * camRate), k2 = REDUCED ? 1 : 1 - Math.exp(-dt * 6);
   for (const p of ['x', 'z', 'yaw', 'tilt']) { const dlt = goal[p] - cam[p]; if (Math.abs(dlt) > 1e-3) { cam[p] += dlt * k; busy = true; } else cam[p] = goal[p]; }
   { const dl = Math.log(goal.dist / cam.dist); if (Math.abs(dl) > 1e-3) { cam.dist *= Math.exp(dl * k); busy = true; } else cam.dist = goal.dist; }
   for (let i = 0; i < 2; i++) { const dlt = shiftGoal[i] - shift[i]; if (Math.abs(dlt) > 0.002) { shift[i] += dlt * k; busy = true; } else shift[i] = shiftGoal[i]; }
+  { const w = landY(), dy = w - camY; if (Math.abs(dy) > 0.01) { camY += dy * (REDUCED ? 1 : 1 - Math.exp(-dt * 5)); busy = true; } else camY = w; }
   if (started && grow < 1) { grow = Math.min(1, grow + dt / 2.2); busy = true; }
   if (selPrevA > 0) { selPrevA = REDUCED ? 0 : Math.max(0, selPrevA - dt / 0.75); busy = true; }
   const sa = sel.mask ? 1 : 0; if (Math.abs(sa - selAmt) > 0.004) { selAmt += (sa - selAmt) * k2; busy = true; } else selAmt = sa;
   if (Math.abs(sel.mode - modeAmt) > 0.004) { modeAmt += (sel.mode - modeAmt) * k2; busy = true; } else modeAmt = sel.mode;
+  { if (hoverMask && hoverMask !== hovMask) { hovMask = hoverMask; hovAmt *= 0.35; } const ha = hoverMask ? 1 : 0; if (Math.abs(ha - hovAmt) > 0.01) { hovAmt += (ha - hovAmt) * (REDUCED ? 1 : 1 - Math.exp(-dt * 11)); busy = true; } else { hovAmt = ha; if (!ha) hovMask = 0; } }
   const wa = sel.water ? 1 : 0; if (Math.abs(wa - watAmt) > 0.004) { watAmt += (wa - watAmt) * k2; busy = true; } else watAmt = wa;
   { const st = REDUCED ? 1 : dt / 0.7; for (const q of plist) { const t = q.on ? 1 : 0; if (q.amt !== t) { q.amt = t > q.amt ? Math.min(1, q.amt + st) : Math.max(0, q.amt - st); busy = true; } } for (let m = plist.length - 1; m >= 0; m--) if (!plist[m].on && !plist[m].amt) plist.splice(m, 1); }
   { const fa = sel.place ? 1 : 0; if (Math.abs(fa - focAmt) > 0.004) { focAmt += (fa - focAmt) * k2; busy = true; } else focAmt = fa; }
@@ -1158,6 +1429,8 @@ function frame(now) {
   if (want !== lod) { lodPrev = lod; lod = want; lodFade = lodPrev && !REDUCED ? 0 : 1; }
   if (lodFade < 1) { lodFade = Math.min(1, lodFade + dt / 0.45); busy = true; }
   for (const f of frameHooks) if (f(dt)) busy = true;
+  if (!busy && !wasBusy && !dirty) return render();   // карта стоит: живут только вода и тени облаков — подписи и контуры не трогаем
+  wasBusy = busy; pace(gapMs);
   render(); drawContours(); updatePaths(); for (const f of drawHooks) f(); if (updateLabels(REDUCED ? 1 : 1 - Math.exp(-dt * 9))) busy = true; updateHud();
   if (busy || dirty) { dirty = false; if (busy) raf = requestAnimationFrame(frame); }
 }
@@ -1175,45 +1448,72 @@ function render() {
   if (shotVP) VP = shotVP; else updateCamera();
   if (flatAmt() >= 1 && !TH.relief) return;   // контурный слой целиком закрывает 3D — гексы не рисуем (батарея)
   const L = levelF(cam.dist), pal = palette(L), bg = pal.bg, ext = extOf(cam.dist), flat = ext < 0.001 && selAmt * modeAmt < 0.004 && !plist.length;
-  const selK = selAmt * lerp(0.42 * (1 - ss(2.75, 2.95, L)), 1, modeAmt);   // территория выбранного места подсвечивается слабее области и гаснет у самой земли
+  const selK = selKf();   // территория выбранного места подсвечивается слабее выбранной области
   gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(bg[0], bg[1], bg[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE);
   const common = P => {
     gl.useProgram(P); gl.uniformMatrix4fv(P.U('uVP'), false, VP);
     gl.uniform4f(P.U('uH'), BASE, EXAG, SEA_Y, grow); gl.uniform3f(P.U('uGrowO'), 3, 2.5, 640); gl.uniform1f(P.U('uPx'), Hh / (2 * TAN));
-    gl.uniform1i(P.U('uSelM'), sel.mask || sel.maskLast); gl.uniform1i(P.U('uSelP'), selPrevA > 0 ? selPrev & ~sel.mask : 0); gl.uniform1f(P.U('uSelPA'), selPrevA); gl.uniform4f(P.U('uSel'), 0, selK, modeAmt, selAmt * selDim * modeAmt); gl.uniform4f(P.U('uFoc'), focAmt, 0, 0, 0);
+    gl.uniform1i(P.U('uSelM'), sel.mask || sel.maskLast); gl.uniform1i(P.U('uSelP'), selPrevA > 0 ? selPrev & ~sel.mask : 0); gl.uniform1f(P.U('uSelPA'), selPrevA); gl.uniform2f(P.U('uSelPB'), lerp(PLACE_K, 1, selPrevMode), flatMap ? 0 : LIFT * selPrevMode); gl.uniform4f(P.U('uSel'), 0, selK, modeAmt, selAmt * selDim * modeAmt); gl.uniform4f(P.U('uFoc'), focAmt * focDim, 0, 0, 0);
     gl.uniform4f(P.U('uSelO'), sel.ox, sel.oz, sel.r, flatMap ? 0 : LIFT * modeAmt); gl.uniform3fv(P.U('uLight'), LIGHT); gl.uniform2f(P.U('uExt'), ext, 0);
   };
-  common(prog);
-  gl.uniform1i(prog.U('uHovM'), sel.mask ? 0 : hoverMask); gl.uniform1ui(prog.U('uWatM'), sel.water || sel.waterLast); gl.uniform1ui(prog.U('uWatH'), hoverWater && !sel.water ? 1 << WKEY.indexOf(hoverWater) : 0); gl.uniform1f(prog.U('uWatA'), watAmt); gl.uniform1f(prog.U('uHazeD'), cam.dist); gl.uniform1i(prog.U('uStM'), stMask); gl.uniform1f(prog.U('uStA'), focAmt);
+  const setup = P => { prog = P; common(prog);
+  gl.uniform1i(prog.U('uHovM'), hovMask & ~sel.mask); gl.uniform1f(prog.U('uHovA'), hovAmt); gl.uniform1ui(prog.U('uWatM'), sel.water || sel.waterLast); gl.uniform1ui(prog.U('uWatH'), hoverWater && !sel.water ? 1 << WKEY.indexOf(hoverWater) : 0); gl.uniform1f(prog.U('uWatA'), watAmt); gl.uniform1f(prog.U('uHazeD'), cam.dist); gl.uniform1i(prog.U('uStM'), stMask); gl.uniform1f(prog.U('uStA'), focAmt);
   const ar = sel.area || areaLast; gl.uniform4f(prog.U('uArea'), ar ? ar.x : 0, ar ? ar.z : 0, ar ? ar.r : 1, areaAmt); gl.uniform1i(prog.U('uAreaB'), ar ? ar.b : 0);
   gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, routeTex); gl.uniform1i(prog.U('uRoute'), 0);
   gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, jourTex); gl.activeTexture(gl.TEXTURE0); gl.uniform1i(prog.U('uJour'), 1); gl.uniform3fv(prog.U('uFogC'), FOG_C);   // uJour всегда на блоке 1: на блоке 0 — usampler uRoute
   gl.uniform1f(prog.U('uT'), performance.now() / 1000 % 3600); gl.uniform2f(prog.U('uFx'), REDUCED ? 0 : ss(1.2, 1.5, L), flatPlaces ? 0 : ss(ICON_L - 0.1, ICON_L + 0.08, L)); gl.uniform1f(prog.U('uQuiet'), quiet);
   gl.uniform4f(prog.U('uVis'), ss(1.15, 1.5, L), ss(2.0, 2.5, L), shotVP ? 0 : 0.9 * (TH.relief ? 1 - flatAmt() : 1), shotVP ? 0 : 0.42 + 0.58 * ss(1.4, 2.3, L));   // реки 2-го и 3-го класса, границы, дороги
   gl.uniform4f(prog.U('uLay'), (TH.relief ? 0 : 0.6) * (1 - ss(1.13, 1.28, L)), ss(2, 2.8, L), 0.35 * ss(1.3, 1.9, L) + 0.65 * ss(2.2, 2.8, L), ss(1.13, 1.28, L) * (1 - ss(2.3, 2.7, L)) * (shotVP ? 0 : TH.relief ? 1 - flatAmt() : 1));   // заливка областей, «ближний» цвет границ, кайма дорог
-  gl.uniform3fv(prog.U('uRegC'), REGC); gl.uniform3fv(prog.U('uSelCs'), sel.items.length > 1 ? SELC : Array(26).fill(pal.uSelC).flat());
+  gl.uniform3fv(prog.U('uRegC'), REGC); gl.uniform3fv(prog.U('uSelCs'), SELC);
   for (const key of COLOR_KEYS) gl.uniform3fv(prog.U(key === 'bg' ? 'uBg' : key), pal[key]);
+  };
+  const fading = lodFade < 1; setup(fading ? progFade : progMain);
   const planes = []; for (let i = 0; i < 3; i++) for (const sg of [1, -1]) planes.push([VP[3] + sg * VP[i], VP[7] + sg * VP[4 + i], VP[11] + sg * VP[8 + i], VP[15] + sg * VP[12 + i]]);
+  const inside = ch => { for (const p of planes) if (p[0] * (p[0] > 0 ? ch.x1 : ch.x0) + p[1] * (p[1] > 0 ? ch.y1 : 0) + p[2] * (p[2] > 0 ? ch.z1 : ch.z0) + p[3] < 0) return false; return true; };
   const draw = (G, fade, inv) => {
     gl.uniform4f(prog.U('uGrid'), X_MIN, -Y_MAX, G.s, G.dy); gl.uniform2f(prog.U('uFade'), fade, inv);
     setPl(prog, G); gl.uniform1i(prog.U('uRouteOn'), G === fine ? 1 : 0); gl.uniform1i(prog.U('uJourOn'), jourOn && G === fine ? 1 : 0);
-    for (const ch of G.chunks) {
-      let vis = true;
-      for (const p of planes) if (p[0] * (p[0] > 0 ? ch.x1 : ch.x0) + p[1] * (p[1] > 0 ? ch.y1 : 0) + p[2] * (p[2] > 0 ? ch.z1 : ch.z0) + p[3] < 0) { vis = false; break; }
-      if (vis) for (const part of ch.part) if (part.count) { gl.bindVertexArray(flat ? part.top : part.full); gl.drawElementsInstanced(gl.TRIANGLES, flat || part.top === part.full ? GEOM_TOP.count : GEOM_FULL.count, gl.UNSIGNED_BYTE, 0, part.count); }
+    const list = G.chunks.filter(inside); for (const ch of list) ch.far = Math.hypot((ch.x0 + ch.x1) / 2 - eye[0], (ch.z0 + ch.z1) / 2 - eye[2]);
+    list.sort((a, b) => a.far - b.far);   // ближние первыми: закрытое ими видеокарта не раскрашивает
+    for (const ch of list) for (const part of ch.part) if (part.count) {
+      if (flat || part.top === part.full) { gl.bindVertexArray(part.top); gl.drawElementsInstanced(gl.TRIANGLES, GEOM_TOP.count, gl.UNSIGNED_BYTE, 0, part.count); continue; }
+      let m = 0; for (let d = 0; d < 6; d++) if (shotVP || DX[d] * eye[0] + DZ[d] * eye[2] > Math.min(DX[d] * ch.x0, DX[d] * ch.x1) + Math.min(DZ[d] * ch.z0, DZ[d] * ch.z1)) m |= 1 << d;
+      const g = sidesFor(m); gl.bindVertexArray(part.full); if (part.mask !== m) { gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, g.ibo); part.mask = m; }
+      gl.drawElementsInstanced(gl.TRIANGLES, g.count, gl.UNSIGNED_BYTE, 0, part.count);
     }
   };
-  draw(lod, lodFade, 0); if (lodFade < 1 && lodPrev) draw(lodPrev, lodFade, 1);
+  draw(lod, lodFade, 0); if (fading && lodPrev) draw(lodPrev, lodFade, 1);
   const near = L > ICON_L - 0.1 && !flatPlaces, mid = cam.dist < 1000;   // постройки — только вблизи; природа — пока гекс крупнее ~5 px
   if (deco && (near || mid)) {
-    common(progD);
-    setPl(progD, null);
-    gl.uniform1i(progD.U('uJour'), 1); gl.uniform1i(progD.U('uJourOn'), jourOn && lod === fine ? 1 : 0); gl.uniform4f(progD.U('uJG'), X_MIN, -Y_MAX, fine.s, fine.dy); gl.uniform3fv(progD.U('uFogC'), FOG_C);
-    gl.uniform4f(progD.U('uD'), L, lod === coarse ? 1 : 0, 0, 0);
-    for (const key of ['uDesert', 'uRock', 'uSnow', 'uGreenD', 'uOchre']) gl.uniform3fv(progD.U(key), pal[key]);
-    if (near) { gl.bindVertexArray(deco.built); gl.drawElementsInstanced(gl.TRIANGLES, GEOM_CUBE.count, gl.UNSIGNED_BYTE, 0, deco.builtN); }
-    if (mid) { gl.bindVertexArray(deco.nature); gl.drawElementsInstanced(gl.TRIANGLES, GEOM_CUBE.count, gl.UNSIGNED_BYTE, 0, deco.natureN); }
+    const setupD = P => {
+      common(P); setPl(P, null);
+      gl.uniform1i(P.U('uJour'), 1); gl.uniform1i(P.U('uJourOn'), jourOn && lod === fine ? 1 : 0); gl.uniform4f(P.U('uJG'), X_MIN, -Y_MAX, fine.s, fine.dy); gl.uniform3fv(P.U('uFogC'), FOG_C);
+      gl.uniform4f(P.U('uD'), L, lod === coarse ? 1 : 0, 0, 0); gl.uniform3fv(P.U('uSelCs'), SELC); gl.uniform3fv(P.U('uEye'), eye || [0, 1e5, 0]);
+      for (const key of ['uDesert', 'uRock', 'uSnow', 'uGreenC', 'uGreenD', 'uOchre']) gl.uniform3fv(P.U(key), pal[key]);
+    };
+    if (near) { setupD(progD); gl.bindVertexArray(deco.built); gl.drawElementsInstanced(gl.TRIANGLES, GEOM_CUBE.count, gl.UNSIGNED_BYTE, 0, deco.builtN); }
+    if (near) {   // города: сколько деталей рисовать, решает размер гекса на экране
+      let on = false; const uPx = Hh / (2 * TAN) * 2;
+      for (const q of deco.cities) {
+        if (!inside(q)) continue;
+        const px = uPx / Math.max(1, VP[3] * q.x + VP[7] * hEff(q.i) + VP[11] * q.z + VP[15]) * 1.06, lv = px < Tier[1] ? 0 : px < Tier[2] ? 1 : px < Tier[3] ? 2 : 3;
+        if (!on) { setupD(progC); on = true; }
+        for (const g of q.groups) if (g.upto[lv]) { gl.bindVertexArray(g.vao); gl.drawElementsInstanced(gl.TRIANGLES, CG[g.geom].count, gl.UNSIGNED_BYTE, 0, g.upto[lv]); }
+      }
+    }
+    if (mid) {   // только видимые куски; мелочь (px < 8) не отправляется на видеокарту вовсе
+      let P = null; const uPx = Hh / (2 * TAN) * 2, lift = selAmt > 0.01 && modeAmt > 0.01 ? sel.mask || sel.maskLast : 0;
+      for (const ch of deco.chunks) {
+        if (!inside(ch)) continue;
+        const w = Math.max(1, VP[3] * (VP[3] > 0 ? ch.x0 : ch.x1) + VP[7] * (VP[7] > 0 ? 0 : ch.y1) + VP[11] * (VP[11] > 0 ? ch.z0 : ch.z1) + VP[15]), px = uPx / w;
+        for (const g of ch.groups) {
+          if (px < g.px && !(g.px > 5 && (lift | (selPrevA > 0 ? selPrev : 0)) & ch.regs && px > 3.5)) continue;
+          const want = g.geom ? progN : progD; if (P !== want) setupD(P = want);
+          gl.bindVertexArray(g.vao); gl.drawElementsInstanced(gl.TRIANGLES, NATURE[g.geom].count, gl.UNSIGNED_BYTE, 0, g.count);
+        }
+      }
+    }
   }
   gl.bindVertexArray(null);
 }
@@ -1267,6 +1567,12 @@ function initLabels() {
   for (const r of D.regions) { const u = unitOf[r.id]; addLabel('region', r, 'lb-region' + (!u && r.id >= 11 ? ' state' : ''), esc(r.short || r.name), u ? (FARU.has(u.key) ? UNIT_L : u.key === 'u-salome' ? 2.3 : 0.5) : 0.5, 9, !u && r.id >= 11 ? 1 : r.id === 8 || r.id === 9 ? 9 : 5, 'center'); }
   for (const u of D.units || []) addLabel('unit', u, 'lb-region ' + (u.key === 'u-syria' || u.key === 'u-nabatea' ? 'state' : 'unit'), esc(u.short || u.name), FARU.has(u.key) ? 0.5 : 9, UNIT_L, FARU.has(u.key) && u.key !== 'u-judea' ? 1 : 4, 'center');
   for (const a of D.areas) addLabel('area', a, 'lb-area s-' + a.style + (a.key === 'jordan' || a.key === 'nile' ? ' river' : ''), esc(a.name), a.level - 0.45, a.maxLevel || 9, a.level * 10 + (a.style === 'land' ? 1 : 4), 'center');
+  for (const L of labels) {   // имя выбранного — высветленный цвет его государства
+    const id = L.type === 'unit' ? L.it.regions[0] : L.type === 'region' ? L.it.id : L.type === 'place' ? L.reg : 0;
+    const c = id ? hex(selHex(id)).map(v => Math.round((v * 0.62 + 0.38) * 255)).join(',') : '';
+    for (const e of [L.el, L.dotEl]) if (e && c) e.style.setProperty('--sc', 'rgb(' + c + ')'); else if (e && L.it.style === 'sea') e.style.setProperty('--sc', '#aef0ff');
+  }
+  for (const k of ['jordan', 'nile']) if (byKey['area:' + k]) byKey['area:' + k].el.style.setProperty('--sc', '#aef0ff');
   labels.sort((a, b) => a.prio - b.prio);
   measureLabels();
 }
@@ -1285,8 +1591,8 @@ function updateLabels(k) {   // k — доля сближения за кадр:
     const named = !isP || isSel || nameBand;
     let on = (isSel && L.minL < 9) || (shown && named && Lf >= L.minL && Lf <= L.maxL), tx = '', sx = 0, sy = 0, cw = 1;
     if (on || dotOn) {
-      const q = isP && isSel ? plist.find(q => q.key === it.key) : null;
-      const y = (L.i >= 0 ? hEff(L.i) : SEA_Y) + (sel.mask >> L.reg & 1 ? LIFT * selAmt * modeAmt : 0) + (q ? PLIFT * ease(q.amt) : 0) + 0.4, c = xf(VP, L.x, y, L.z);
+      const q = isP && plist.length ? plist.find(q => q.key === it.key) : null;   // и для снятого выбора: точка опускается вместе с гексом
+      const y = (L.i >= 0 ? hEff(L.i) : SEA_Y) + liftAt(L.reg, L.x, L.z) + (q ? PLIFT * ease(q.amt) : 0) + 0.4, c = xf(VP, L.x, y, L.z);
       cw = c[3]; sx = (c[0] * 0.5 + 0.5) * W; sy = (1 - (c[1] * 0.5 + 0.5)) * Hh;
       if (cw <= 0 || sx < -60 || sx > W + 60 || sy < -40 || sy > Hh + 40) on = dotOn = false;
     }
@@ -1372,15 +1678,14 @@ function roadLines() {   // дороги: цепочки по битам дор�
 // ---------- контурный слой ----------
 const CT = window.BSA_CONTOURS || null;
 const flatCanvas = document.createElement('canvas'); flatCanvas.className = 'bm-flat'; flatCanvas.setAttribute('aria-hidden', 'true'); labelBox.before(flatCanvas);
-const fctx = flatCanvas.getContext('2d'), bandC = document.createElement('canvas'), bctx = bandC.getContext('2d');
+const fctx = flatCanvas.getContext('2d'), FAR_EPS = 0.3;   // км: упрощение контуров для дальнего слоя — меньше половины пикселя
 const hexRGB = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const mixc = (a, b, t) => a.map((v, i) => Math.round(v * (1 - t) + b[i] * t)), rgba = (c, a = 1) => 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')';
 // темы контурного слоя (?pal=<id> или BSAMap.setPalette(id)); graphite — утверждённая, значения по умолчанию.
 // mix: доля цвета государства в заливке [обычная, под курсором, выбранное государство, выбранная область]; pal — свои цвета государств поверх CT.palette; dark:false — светлый слой (тёмные подписи и значки)
 const PALETTES = {
   graphite: { name: 'Тёмная', land: [38, 51, 56], sea: [14, 22, 26], lake: [44, 74, 88], river: [104, 150, 170], line: [215, 228, 232], grid: [190, 215, 225], road: [226, 210, 176], dot: [235, 245, 240], wfill: [58, 98, 116], wline: [150, 196, 214], glow: [255, 255, 255], glowT: 0.12, shade: 'rgba(2,5,7,.7)', mix: [0.15, 0.25, 0.24, 0.42], dark: true },   // цвета государств — CT.palette (pipeline/contours.py)
-  parchment: { name: 'Светлая', land: [232, 221, 196], sea: [178, 196, 196], lake: [140, 174, 182], river: [78, 122, 140], line: [74, 56, 38], grid: [96, 80, 56], road: [150, 104, 60], dot: [58, 42, 30], wfill: [120, 160, 172], wline: [40, 90, 110], glow: [52, 34, 18], glowT: 0.3, shade: 'rgba(90,66,36,.35)', mix: [0.34, 0.48, 0.46, 0.68], dark: false,
-    pal: { 'u-judea': '#c97a4e', 'u-antipas': '#78a454', 'u-philip': '#8c74c0', '7': '#5a8cc4', 'u-syria': '#5fa39a', 'u-nabatea': '#c39490', 'u-salome': '#d08bb2', '12': '#d4ac48', '14': '#4aa0b8', '15': '#a89a70' } },
+  parchment: { name: 'Светлая', land: [232, 221, 196], sea: [178, 196, 196], lake: [140, 174, 182], river: [78, 122, 140], line: [74, 56, 38], grid: [96, 80, 56], road: [150, 104, 60], dot: [58, 42, 30], wfill: [120, 160, 172], wline: [40, 90, 110], glow: [52, 34, 18], glowT: 0.3, shade: 'rgba(90,66,36,.35)', mix: [0.34, 0.48, 0.46, 0.68], dark: false },
   // цветная: заливки нет — сквозь слой виден цветной рельеф из тех же гексов, что и вблизи; слой даёт только контуры, реки, огни и выделение
   color: { name: 'Цветная', relief: true, land: [176, 178, 120], sea: [42, 152, 220], lake: [90, 206, 244], river: [43, 140, 226], line: [255, 255, 255], grid: [255, 255, 255], road: [255, 244, 210], dot: [255, 255, 255], wfill: [70, 170, 210], wline: [220, 250, 255], glow: [255, 255, 255], glowT: 0.45, shade: 'rgba(10,30,40,.4)', mix: [0, 0, 0, 0], dark: true }
 };
@@ -1390,14 +1695,19 @@ let uiLight = qs.get('ui') ? qs.get('ui') === 'light' : TH === PALETTES.parchmen
 const palId = () => Object.keys(PALETTES).find(k => PALETTES[k] === TH), palMark = () => { root.dataset.pal = uiLight ? 'parchment' : 'graphite'; root.dataset.map = palId(); };
 function setPalette(id, ui) { if (!PALETTES[id]) return false; TH = FL = PALETTES[id]; uiLight = ui ? ui === 'light' : qs.get('ui') ? uiLight : TH === PALETTES.parchment; palStore(id); palMark(); invalidate(); return true; }
 palMark();
-const CTD = CT && (() => { const R = l => (l || []).map(r => Float32Array.from(r)), o = {}, s = {}; for (const k in CT.regions) o[k] = R(CT.regions[k]); for (const k in CT.states) s[k] = R(CT.states[k]); return { regions: o, states: s, coast: R(CT.coast), lakes: R(CT.lakes) }; })();
-const stHex = st => (TH.pal && TH.pal[st]) || (CT && CT.palette[st]);
+const CTD = CT && (() => { const R = l => (l || []).map(r => {   // кольцо упрощается двумя половинами: концы у них общие
+    const P = []; for (let i = 0; i < r.length; i += 2) P.push([r[i], r[i + 1]]);
+    if (P.length < 12) return Float32Array.from(r);
+    P.push(P[0]); const h = P.length >> 1; return Float32Array.from(simplifyLine(P.slice(0, h + 1), FAR_EPS).concat(simplifyLine(P.slice(h), FAR_EPS).slice(1, -1)).flat());
+  }), o = {}, s = {}; for (const k in CT.regions) o[k] = R(CT.regions[k]); for (const k in CT.states) s[k] = R(CT.states[k]); return { regions: o, states: s, coast: R(CT.coast), lakes: R(CT.lakes) }; })();
+const stHex = st => (STATES[st] && STATES[st][TH.dark ? 'dark' : 'light']) || (CT && CT.palette[st]);
+const selRGB = id => hexRGB(selHex(id)), lightOf = (c, t) => mixc(c, [255, 255, 255], t);
 const pastel = st => hexRGB(stHex(st) || '#9aa4a8');
 const stateHex = id => (CT && stHex(CT.stateOf[id])) || '#7d8a90';   // цвет государства области (для шапки карточки)
 const FLAT_L0 = 1.48, FLAT_L1 = 1.6;   // тёмный контурный слой: ниже FLAT_L0 закрывает 3D, к FLAT_L1 переходит в рельеф — названия государств (до UNIT_L) ещё видны на цветном
 const flatAmt = () => !CT ? 0 : flatMap ? 1 : 1 - ss(FLAT_L0, FLAT_L1, levelF(cam.dist));
 function projP(x, z) { const w = Math.max(VP[3] * x + VP[7] * SEA_Y + VP[11] * z + VP[15], 1e-3); return [((VP[0] * x + VP[4] * SEA_Y + VP[8] * z + VP[12]) / w * 0.5 + 0.5) * W, (0.5 - (VP[1] * x + VP[5] * SEA_Y + VP[9] * z + VP[13]) / w * 0.5) * Hh]; }
-const wselF = () => mixc(TH.wfill, TH.dark ? [200, 240, 60] : [95, 125, 10], 0.45);   // выделенная вода: цвет воды с лаймом выделения
+const wselF = () => mixc(TH.wfill, TH.dark ? [70, 205, 255] : [0, 104, 190], 0.8);   // выделенная вода: яркая лазурь, а не лайм — вода не путается с областями
 const SEAS = { mediterranean: 1, 'red-sea': -1 };   // море — фон слоя; Средиземное и Чермное разделяет широта 30,3° (Суэц и Акаба южнее, дельта Нила севернее)
 const waterOn = () => { const o = []; if (hoverWater && !sel.water) o.push([hoverWater, 0.45]); if (sel.water && watAmt > 0.02) o.push([sel.key, watAmt]); return o; };   // [ключ, сила]: под курсором и выбранный водоём
 function seaClip(k) {   // полуплоскость моря (по широте) в экранных координатах
@@ -1422,27 +1732,25 @@ function drawGrid(c) {   // техническая сетка: линии чер
   }
   c.stroke();
 }
-function insetOutline(c, path, col, alpha) {   // контур внутрь от границы со свечением: у соседних выбранных — две отдельные линии
-  const g = 1.2, w = 1.8;
-  bctx.setTransform(DPR, 0, 0, DPR, 0, 0); bctx.clearRect(0, 0, W, Hh);
-  bctx.save(); bctx.clip(path, 'evenodd'); bctx.strokeStyle = rgba(col); bctx.lineWidth = 2 * (g + w); bctx.stroke(path);
-  bctx.globalCompositeOperation = 'destination-out'; bctx.lineWidth = 2 * g; bctx.stroke(path); bctx.restore();
-  c.save(); c.globalAlpha = alpha; c.shadowColor = rgba(col, 0.75); c.shadowBlur = 10 * DPR; c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(bandC, 0, 0); c.restore();
+function insetOutline(c, path, col, alpha) {   // контур внутрь от границы со свечением; свечение — три полупрозрачных обводки: размытие тенью на весь экран стоило кадра на телефоне
+  c.save(); c.clip(path, 'evenodd');
+  for (const [w, a] of [[17, 0.1], [11, 0.15], [7, 0.24], [3.6, 1]]) { c.strokeStyle = rgba(col, a * alpha); c.lineWidth = w; c.stroke(path); }
+  c.restore();
 }
 // цветная тема: поверх рельефа — тонкие границы областей, белые границы государств с тёмной подложкой, реки, выделение
 function drawRelief(c) {
-  const mask = selAmt > 0.02 ? sel.mask || 0 : 0, hov = sel.mask ? 0 : hoverMask, ids = Object.keys(CTD.regions), rp = {}, sp = {};
+  const mask = selAmt > 0.02 ? sel.mask || 0 : 0, hov = hovMask & ~sel.mask, ids = Object.keys(CTD.regions), rp = {}, sp = {};
   for (const id of ids) rp[id] = ringPath(CTD.regions[id]);
   for (const st in CTD.states) sp[st] = ringPath(CTD.states[st]);
   const on = ids.filter(id => mask >> id & 1), kin = sel.type === 'region' ? ids.filter(id => !(mask >> id & 1) && on.some(o => CT.stateOf[o] === CT.stateOf[id])) : [];   // остальные области того же государства — слабее
-  for (const id of ids) if (hov >> id & 1) { c.fillStyle = 'rgba(255,255,255,.2)'; c.fill(rp[id], 'evenodd'); }
-  for (const r of riverLines()) { if (r.cls > 1) continue; const p = curvePath(r.pts), w = r.cls ? 1.1 : 2.2; c.strokeStyle = 'rgba(14,62,104,.4)'; c.lineWidth = w + 1.4; c.stroke(p); c.strokeStyle = rgba(FL.river, r.cls ? 0.8 : 1); c.lineWidth = w; c.stroke(p); }
+  for (const id of ids) if (hov >> id & 1) { c.fillStyle = rgba(selRGB(id), 0.3 * hovAmt); c.fill(rp[id], 'evenodd'); }
+  for (const r of riverLines()) { if (r.cls > 1) continue; const p = curvePath(r.pts), w = r.cls ? 1.2 : 2.4; c.strokeStyle = 'rgba(8,44,84,.55)'; c.lineWidth = w + 1.6; c.stroke(p); c.strokeStyle = rgba(FL.river, r.cls ? 0.8 : 1); c.lineWidth = w; c.stroke(p); }
   c.setLineDash([4, 4]); c.lineWidth = 1; c.strokeStyle = 'rgba(255,255,255,.62)'; for (const id of ids) c.stroke(rp[id]); c.setLineDash([]);
   for (const [w, col] of [[3.4, 'rgba(20,34,38,.38)'], [1.3, 'rgba(255,255,255,.9)']]) { c.lineWidth = w; c.strokeStyle = col; for (const st in sp) c.stroke(sp[st]); }
-  for (const id of on) { c.fillStyle = 'rgba(200,240,60,' + (0.2 * selAmt).toFixed(3) + ')'; c.fill(rp[id], 'evenodd'); }
-  for (const id of kin) { c.fillStyle = 'rgba(200,240,60,' + (0.12 * selAmt).toFixed(3) + ')'; c.fill(rp[id], 'evenodd'); insetOutline(c, rp[id], [214, 240, 150], selAmt * 0.7); }
-  for (const id of on) insetOutline(c, rp[id], [222, 255, 120], selAmt);
-  for (const [k, a] of waterOn()) if (k === 'jordan' || k === 'nile') { const nm = k === 'jordan' ? 'Иордан' : 'Нил'; c.strokeStyle = rgba([222, 255, 120], a); c.lineWidth = 3.6; for (const r of riverLines()) if (r.name === nm) c.stroke(curvePath(r.pts)); }
+  for (const id of on) { c.fillStyle = rgba(selRGB(id), (0.16 * selAmt).toFixed(3)); c.fill(rp[id], 'evenodd'); }
+  for (const id of kin) { c.fillStyle = rgba(selRGB(id), (0.2 * selAmt).toFixed(3)); c.fill(rp[id], 'evenodd'); insetOutline(c, rp[id], lightOf(selRGB(id), 0.25), selAmt * 0.6); }
+  for (const id of on) insetOutline(c, rp[id], lightOf(selRGB(id), 0.35), selAmt);
+  for (const [k, a] of waterOn()) if (k === 'jordan' || k === 'nile') { const nm = k === 'jordan' ? 'Иордан' : 'Нил'; for (const [w, col, al] of [[11, [60, 190, 255], 0.22], [6.5, [60, 190, 255], 0.5], [3, [232, 253, 255], 1]]) { c.strokeStyle = rgba(col, al * a); c.lineWidth = w; for (const r of riverLines()) if (r.name === nm) c.stroke(curvePath(r.pts)); } }
   for (const [rr, col] of [[1.5, 'rgba(16,28,32,.55)'], [0, 'rgba(255,255,255,.95)']]) {
     c.fillStyle = col; c.beginPath();
     for (const p of D.places) {
@@ -1460,7 +1768,7 @@ function drawContours() {
   if (a <= 0.001) { if (flatCanvas.dataset.on) { flatCanvas.dataset.on = ''; fctx.setTransform(1, 0, 0, 1, 0, 0); fctx.clearRect(0, 0, flatCanvas.width, flatCanvas.height); } return; }
   flatCanvas.dataset.on = '1';
   const pw = Math.round(W * DPR), ph = Math.round(Hh * DPR);
-  if (flatCanvas.width !== pw || flatCanvas.height !== ph) { flatCanvas.width = bandC.width = pw; flatCanvas.height = bandC.height = ph; }
+  if (flatCanvas.width !== pw || flatCanvas.height !== ph) { flatCanvas.width = pw; flatCanvas.height = ph; }
   const c = fctx; c.setTransform(DPR, 0, 0, DPR, 0, 0); c.clearRect(0, 0, W, Hh); c.lineJoin = c.lineCap = 'round';
   if (TH.relief && !flatMap) return drawRelief(c);
   if (!flatMap) { c.fillStyle = rgba(FL.sea); c.fillRect(0, 0, W, Hh); }   // в превью море прозрачное — виден фон шапки
@@ -1819,7 +2127,7 @@ function select(type, key, at, center, add, keep) {   // add — добавит�
     else if (ix < 0) { sel.items.push([type, key]); if (sel.items.length > 12) sel.items.shift(); }
   } else { add = keep = false; sel.items = it ? [[type, key]] : []; }
   for (const q of plist) q.on = false;
-  if (sel.mask) { selPrev = sel.mask; selPrevA = selAmt; }   // запомнить, что было выделено, — оно погаснет плавно
+  if (sel.mask || (sel.maskLast && selAmt > 0.02)) { selPrev = sel.mask || sel.maskLast; selPrevA = selAmt; selPrevMode = modeAmt; }   // запомнить, что было выделено, — оно погаснет плавно
   sel.mask = sel.water = 0; sel.place = null; sel.area = null;
   if (!it) {
     for (const l of labels) { l.el.classList.remove('dim'); if (l.dotEl) l.dotEl.classList.remove('dim'); }
@@ -1857,7 +2165,7 @@ function select(type, key, at, center, add, keep) {   // add — добавит�
   if (g === 'r' && !keep) { const pt = clamp(pitchFor(goal.dist), 22, 86) * RAD, hw = goal.dist * TAN * visW() / Hh, hn = goal.dist * TAN / Math.sin(pt); goal.x = gx0 + clamp(goal.x - gx0, -hw, hw); goal.z = gz0 + clamp(goal.z - gz0, -hn, hn); clampGoal(); }   // большие области: камера не улетает к их центру, сдвиг не больше половины экрана
   if (g !== 'o' && !keep) camRate = 2.4;   // к выбранному камера подлетает мягко; любое ручное управление возвращает обычную скорость
   const selSet = new Set(sel.items.map(([t, k]) => byKey[t + ':' + k])), onlyP = !regs.length && places.length > 0;
-  for (const l of labels) { const dim = !selSet.has(l) && (onlyP || (sel.mask !== 0 && !(sel.mask >> l.reg & 1))); l.el.classList.toggle('dim', dim); if (l.dotEl) l.dotEl.classList.toggle('dim', dim); }
+  for (const l of labels) { const dim = !selSet.has(l) && PREVIEW && (onlyP || (sel.mask !== 0 && !(sel.mask >> l.reg & 1))); l.el.classList.toggle('dim', dim); if (l.dotEl) l.dotEl.classList.toggle('dim', dim); }
   updatePill(); if (g !== 'o' && !add) showHint();
   setSheet(isDesk && !PREVIEW ? true : sheetOpen && !sheetSrc);   // на ПК выбор открывает панель справа
 }
@@ -2001,7 +2309,8 @@ function hover(px, py) {
     const [x, y] = hoverQueued; hoverQueued = null; const h = pick(x, y), b = band(); let hr = 0, txt = '', act = false, hw = null;
     if (h) {
       const reg = fine.region[h.i], r = regById[reg];
-      if (b < 2) { const rp = reg && regionPick(reg, b); if (rp) hr = rp[2]; hw = waterAt(h); act = !!(hr || hw); } else act = !!placeAtCell(h.i);
+      hw = b < 2 ? waterAt(h) : null; const rp = reg && !hw && regionPick(reg, Math.min(b, 1)); if (rp) hr = rp[2];   // вдали — государство целиком, ближе — область
+      act = b < 2 ? !!(hr || hw) : !!placeAtCell(h.i);
       txt = fmtCoord(h.x, -h.z) + (fine.kind[h.i] === 1 ? '' : ' · ' + fmtElev(h.i)) + (r ? ' · ' + (r.short || r.name) : '');
     }
     $('bm-readout').textContent = txt; canvas.style.cursor = act || labelAt(x, y, b) ? 'pointer' : '';
@@ -2391,7 +2700,7 @@ window.addEventListener('message', e => { const m = e.data; if (!m || !JOURNEY) 
 // ===== app/97-show.js
 // карта Евангелий: показ места или маршрута по запросу извне (параметры адреса, postMessage, BSAMap.show) и режим превью без интерфейса
 const PREVIEW = qs.get('preview') === '1';   // превью: ни интерфейса, ни ввода — картинка для шторки в тексте
-if (PREVIEW) { root.dataset.preview = '1'; grow = 1; selDim = 0.6; quiet = 1; shift[1] = shiftGoal[1] = 0.32; }   // превью: нижнюю треть кадра шторка закрывает градиентом — всё важное поднято выше середины
+if (PREVIEW) { root.dataset.preview = '1'; grow = 1; selDim = 0.6; focDim = 1; quiet = 1; shift[1] = shiftGoal[1] = 0.32; }   // превью: нижнюю треть кадра шторка закрывает градиентом — всё важное поднято выше середины
 const FLAT = PREVIEW && qs.get('flat') === '1';   // плоская политическая карточка: строго сверху, цвета областей, без рельефа и подписей
 if (FLAT) { root.dataset.flat = '1'; document.documentElement.style.colorScheme = 'dark'; flatMap = true; selDim = 0.62; shift[1] = shiftGoal[1] = 0; shift[0] = shiftGoal[0] = 0.15; }   // важное правее центра (слева заголовок шторки), сдвиг 0,15 NDC ≈ 7,5 % ширины
 let mapInfo = null;   // сведения для карточки: область, её цвет, описание места
@@ -2553,7 +2862,7 @@ function buildSchema(req) {
 function resize() {
   const r = root.getBoundingClientRect(); W = Math.max(1, r.width); Hh = Math.max(1, r.height);
   DPR = Math.min(devicePixelRatio || 1, matchMedia('(pointer: coarse)').matches ? 1.5 : 2);
-  canvas.width = Math.round(W * DPR); canvas.height = Math.round(Hh * DPR);
+  resK = 1; canvas.width = Math.round(W * DPR); canvas.height = Math.round(Hh * DPR);
   measureLabels();
   const dk = DESK.matches; if (dk !== isDesk) { isDesk = dk; root.dataset.desk = dk ? '1' : '0'; setSheet(sheetOpen); } else applyShift();
   measureUi();
@@ -2590,7 +2899,7 @@ async function boot() {
 const qcam = () => qs.get('cam') && qs.get('cam').split(',').map(Number).filter(Number.isFinite);
 const start = () => new IntersectionObserver((en, io) => { if (en[0].isIntersecting) { started = true; io.disconnect(); if (qs.get('sel')) { select(...qs.get('sel').split(':')); if (qs.get('sheet')) setSheet(true); } if (qs.get('place')) show({ place: qs.get('place'), name: qs.get('name'), note: qs.get('note'), instant: !PREVIEW, cam: qcam() && qcam().length >= 3 ? qcam() : null }); if (qs.get('route')) show({ route: qs.get('route').split(','), names: qs.get('names') ? qs.get('names').split('|') : null, instant: !PREVIEW, cam: qcam() && qcam().length >= 3 ? qcam() : null }); invalidate(); } }, { threshold: 0.25 }).observe(root);
 let inView = false; new IntersectionObserver(en => { inView = en[0].isIntersecting; }).observe(root);
-setInterval(() => { if (inView && started && !asleep && !REDUCED && !document.hidden && cam.dist < 1300) invalidate(); }, 110);
+setInterval(() => { if (inView && started && !asleep && !REDUCED && !document.hidden && cam.dist < 1300 && performance.now() - lastUse < 30000 && !raf) raf = requestAnimationFrame(frame); }, 110);   // через 30 с без касаний карта замирает и не тратит батарею
 // в приложении карта лежит под интерфейсом и остаётся тёплой: приложение говорит, что показать и когда спать
 if (root.dataset.inapp && window.parent !== window) addEventListener('message', e => {
   const m = e.data && e.data.bsaMapApp; if (!m || e.source !== window.parent) return;
@@ -2625,7 +2934,7 @@ function landData() {   // координаты объектов, контуры
   return { proj: D.proj, places, regions, units, areas, rings: Object.fromEntries(Object.entries(CTD.regions).map(([k, v]) => [k, rings(v)])), states: Object.fromEntries(Object.entries(CTD.states).map(([k, v]) => [k, rings(v)])), lakes: rings(CTD.lakes), rivers: { jordan: river('Иордан', 30), nile: river('Нил', -1e9) } };
 }
 
-window.BSAMap = { landShot, landData, get ready() { return built; }, pose: p => { Object.assign(goal, p); Object.assign(cam, p); invalidate(); }, get info() { return mapInfo; }, setPalette, palettes: Object.keys(PALETTES), schema: buildSchema, journey, select, setLevel, setSheet, show, route: stops => planRoute(stops.map(resolveSpec).filter(Boolean)), redraw: invalidate, view: (x, z, dist) => { Object.assign(goal, { x, z, dist }); clampGoal(); Object.assign(cam, goal); invalidate(); }, state: () => ({ cam: { ...cam }, level: levelF(cam.dist), sel: { type: sel.type, key: sel.key, mask: sel.mask, water: sel.water, items: sel.items.length, area: !!sel.area }, band: band(), routeCells: routeN, routes: routeInfo, desk: isDesk, lod: lod && lod.s, deco: deco && [deco.builtN, deco.natureN], sheet: sheetOpen }) };
+window.BSAMap = { landShot, landData, get ready() { return built; }, pose: p => { Object.assign(goal, p); Object.assign(cam, p); invalidate(); }, get info() { return mapInfo; }, setPalette, palettes: Object.keys(PALETTES), schema: buildSchema, journey, select, setLevel, setSheet, show, route: stops => planRoute(stops.map(resolveSpec).filter(Boolean)), redraw: invalidate, view: (x, z, dist) => { Object.assign(goal, { x, z, dist }); clampGoal(); Object.assign(cam, goal); camY = landY(); invalidate(); }, state: () => ({ cam: { ...cam }, level: levelF(cam.dist), sel: { type: sel.type, key: sel.key, mask: sel.mask, water: sel.water, items: sel.items.length, area: !!sel.area }, band: band(), routeCells: routeN, routes: routeInfo, desk: isDesk, lod: lod && lod.s, deco: deco && [deco.builtN, deco.natureN], sheet: sheetOpen }) };
 })();
 </script>
 </body>
