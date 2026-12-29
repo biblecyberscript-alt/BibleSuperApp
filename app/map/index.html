@@ -631,9 +631,9 @@ layout(location=0) in vec4 aV; layout(location=1) in float aU;
 layout(location=2) in vec2 aCell; layout(location=3) in float aElev; layout(location=4) in vec2 aGS;
 layout(location=5) in uvec4 aM; layout(location=6) in uvec4 aN; layout(location=7) in uvec4 aK;
 #ifdef ROCK
-layout(location=8) in uvec4 aR0; out float vRy; out float vRt; out vec3 vRn;
-// Скала — гребень между двумя точками (совпали — пик) с подошвой из восьми углов; подошва обрезана краем гекса, поэтому гора не выходит за него.
-// aR0.x — концы; y — высоты, ширина, вид (0 скала, 1 округлая, 2 плоский верх, 3 отрог к соседу); z — с какого размера гекса видна, оттенок, зерно, сила роста издалека
+layout(location=8) in uvec4 aR0; out float vRt;
+// Гора — готовая гранёная фигура (rockGeom); экземпляр задаёт место, размер и поворот, а точки, вышедшие за край гекса, прижимаются к нему — гора не выходит за свой гекс.
+// aR0.x — сдвиг x/z, размер, поворот; y — высота, (у перемычки — вторая высота), вытянутость, вид (3 — перемычка к соседу); z — с какого размера гекса видна, оттенок, зерно, рост издалека
 const vec2 HD[6] = vec2[6](vec2(1.0, 0.0), vec2(0.5, -0.8660254), vec2(-0.5, -0.8660254), vec2(-1.0, 0.0), vec2(-0.5, 0.8660254), vec2(0.5, 0.8660254));
 float rb(uint w, int k) { return float((w >> uint(8 * k)) & 255u); }
 #endif
@@ -654,24 +654,18 @@ void main() {
   float R = uGrid.z * 0.57735 * (1.0 - gap);
 #ifdef ROCK
   float pxR = uPx * uGrid.z / wc, th = rb(aR0.z, 0), kd = rb(aR0.y, 3), sd = rb(aR0.z, 2), nearK = smoothstep(16.0, 60.0, pxR), gw = smoothstep(th, th * 1.02, pxR) * mix(0.45, 1.0, smoothstep(th, th * 1.3, pxR));
-  float ha = rb(aR0.y, 0) / 100.0, hb = rb(aR0.y, 1) / 100.0, wd = rb(aR0.y, 2) / 200.0, ry; vec2 rp; R = uGrid.z * 0.57735;
+  float ha = rb(aR0.y, 0) / 100.0, hb = rb(aR0.y, 1) / 100.0, ry; vec2 rp; R = uGrid.z * 0.57735;
   if (kd > 2.5) {   // отрог: от середины гекса к общему ребру; на ребре у обеих соседних гор одна высота и ширина
     int d = int(rb(aR0.x, 0)); vec2 al = HD[d], pe = vec2(-al.y, al.x); float t = aV.x, sl = abs(aV.y); gw = smoothstep(th, th * 1.5, pxR);
     rp = al * 0.8660254 * t + pe * aV.y * mix(0.42, 0.5, t); ry = mix(ha, hb, t * t * (3.0 - 2.0 * t)) * (sl < 0.25 ? 1.0 : sl < 0.75 ? 0.5 : 0.0) * gw;
-    vRn = normalize(vec3(pe.x, 0.0, pe.y) * sign(aV.y) * min(1.0, sl * 1.6) * max(ha, hb) + vec3(0.0, 0.55, 0.0));
   } else {
-    float big = 1.0 + (1.0 - nearK) * rb(aR0.z, 3) / 100.0, H = (aV.x < 0.5 ? ha : hb) * mix(1.0, big, 0.8), w = wd * mix(1.0, big, 0.4), lv = aV.z;
-    vec2 pa = vec2(rb(aR0.x, 0), rb(aR0.x, 1)) / 127.5 - 1.0, pb = vec2(rb(aR0.x, 2), rb(aR0.x, 3)) / 127.5 - 1.0, ax = pb - pa, P = aV.x < 0.5 ? pa : pb; ax = dot(ax, ax) < 0.001 ? vec2(cos(sd), sin(sd)) : normalize(ax);
-    vec2 u = ax * cos(aV.y) + vec2(-ax.y, ax.x) * sin(aV.y); float n1 = fract(sin(sd * 3.1 + aV.y * 2.7 + aV.x * 5.0) * 91.7), n2 = fract(sin(sd * 1.7 + aV.y * 4.3 + aV.x * 3.0) * 73.1), lim = 9.0;
-    for (int d = 0; d < 6; d++) { float c1 = dot(u, HD[d]); if (c1 > 0.01) lim = min(lim, ((((aM.y >> uint(d)) & 1u) == 1u ? 0.64 : 0.82) - dot(P, HD[d])) / c1); }
-    float r = min(w * (0.86 + 0.28 * n1), max(lim, 0.05)), f, y;
-    if (kd < 0.5) { f = lv < 0.5 ? 1.0 : lv < 1.5 ? 0.5 + 0.14 * n2 : lv < 2.5 ? 0.16 : 0.0; y = lv < 0.5 ? 0.0 : lv < 1.5 ? 0.46 + 0.12 * n1 : lv < 2.5 ? 0.9 : 1.0; }
-    else if (kd < 1.5) { f = lv < 0.5 ? 1.0 : lv < 1.5 ? 0.72 : lv < 2.5 ? 0.36 : 0.0; y = lv < 0.5 ? 0.0 : lv < 1.5 ? 0.48 + 0.08 * n2 : lv < 2.5 ? 0.86 : 1.0; }
-    else { f = lv < 0.5 ? 1.0 : lv < 1.5 ? 0.78 : lv < 2.5 ? 0.62 : 0.0; y = lv < 0.5 ? 0.0 : lv < 1.5 ? 0.56 + 0.12 * n2 : lv < 2.5 ? 0.94 + 0.05 * n1 : 1.05; }
-    rp = P + u * r * f; ry = y * H * gw;
-    vec2 sl = lv > 2.5 ? vec2(0.0) : u * (lv < 0.5 ? 1.0 : lv < 1.5 ? 0.9 : kd < 0.5 ? 0.7 : 0.35) * H / (r * 1.1547); vRn = normalize(vec3(sl.x, 1.0, sl.y));
+    float big = 1.0 + (1.0 - nearK) * rb(aR0.z, 3) / 100.0, an = rb(aR0.x, 3) * 0.0246399, sq = rb(aR0.y, 2) / 128.0 - 1.0; vec2 q = aV.xz * vec2(1.0 + sq, 1.0 - sq);
+    vec3 jt = fract(sin(vec3(dot(aV.xyz, vec3(12.9, 7.1, 9.7)) + sd) * vec3(1.0, 1.3, 1.7)) * 437.5) - 0.5;   // у каждой горы точки чуть сдвинуты: одинаковых граней нет
+    q += jt.xy * 0.07; rp = (mat2(cos(an), sin(an), -sin(an), cos(an)) * q) * rb(aR0.x, 2) / 128.0 * mix(1.0, big, 0.35) + vec2(rb(aR0.x, 0), rb(aR0.x, 1)) / 127.5 - 1.0;
+    for (int d = 0; d < 6; d++) rp -= HD[d] * max(0.0, dot(rp, HD[d]) - (((aM.y >> uint(d)) & 1u) == 1u ? 0.64 : 0.835));
+    ry = aV.y * (1.0 + 0.12 * jt.z) * ha * big * gw;
   }
-  ry *= uExt.x * g; vRy = h + ry; vRt = ry;
+  ry *= uExt.x * g; vRt = ry;
   gl_Position = uVP * vec4(c.x + rp.x * R, h + ry + 0.004, c.y + rp.y * R, 1.0);
 #define POS rp
 #else
@@ -717,7 +711,7 @@ void main() {
 const FS = `#version 300 es
 precision highp float;
 #ifdef ROCK
-in float vRy; in float vRt; in vec3 vRn;
+in float vRt;
 #endif
 in vec2 vP; in float vFace; in float vU; in vec3 vCol; in vec3 vReg; in float vShade; in float vDepth; in float vSel; in float vPl; in float vG; in float vDes; in float vDry; in vec2 vW;
 flat in vec2 vJ; uniform vec3 uFogC;
@@ -777,8 +771,8 @@ void main() {
     if (kind < 0.5) {
       float bev = (1.0 - smoothstep(0.0, 0.13, m)) * detail * uExt.x;   // мягкая фаска вместо жёсткой линии
 #ifdef ROCK
-      { vec3 wp = vec3(vW.x, vRy, vW.y), Nf = normalize(cross(dFdx(wp), dFdy(wp))); if (Nf.y < 0.0) Nf = -Nf; vec3 N = normalize(normalize(vRn) + 0.62 * Nf);   // крупные грани с мягкими рёбрами
-        float up = smoothstep(0.0, 0.16, vRt); col *= mix(vShade, 1.0, 0.7 * up) * mix(1.0, clamp(0.46 + 0.75 * dot(N, uLight), 0.54, 1.22), max(up, 0.4)); rimS = 0.0; }   // у подножия — цвет и свет своего гекса
+      { vec3 wp = vec3(vP.x * 1.1547, vRt, vP.y * 1.1547), N = normalize(cross(dFdx(wp), dFdy(wp))); if (N.y < 0.0) N = -N;   // плоские грани: у каждой один ровный тон
+        col *= mix(vShade, 1.0, 0.75) * clamp(0.52 + 0.66 * dot(N, uLight), 0.6, 1.2); rimS = 0.0; }
 #else
       vec3 N = normalize(vec3(nm.x * bev * 0.45, 1.0, nm.y * bev * 0.45));
       col *= vShade * mix(1.0, dot(N, uLight) / uLight.y, 0.7) * (1.0 - 0.04 * bev);
@@ -995,18 +989,46 @@ function ringGeom(n, rings, top, wob = 0) {
   return upload(v, idx);
 }
 const GEOM_FULL = hexGeom(true), GEOM_TOP = hexGeom(false), GEOM_CUBE = cubeGeom();
-// скала: два полукольца по четыре точки (вокруг концов гребня), три уровня и вершины; место каждой точки считает шейдер
-const rockGeom = (() => {
-  const v = [], idx = [], N = 8, pos = [], put = (e, a, l) => { const c = Math.cos(a), r = l === 3 ? 0 : 1 - l * 0.35; v.push(e, a, l, 0, 0); pos.push([(e ? 1 : -1) + c * r, l, Math.sin(a) * r]); }, P = i => pos[i];
-  for (let l = 0; l < 3; l++) for (let k = 0; k < N; k++) { const e = k < 4 ? 1 : 0; put(e, (e ? -67.5 + k * 45 : 112.5 + (k - 4) * 45) * RAD, l); } put(0, 0, 3); put(1, 0, 3);
-  const add = (a, b, c) => { const m = [0, 2].map(j => P(a)[j] + P(b)[j] + P(c)[j]); idx.push(...outward(P, a, b, c, [m[0] * 0.3, 1.5, m[1]])); };
-  for (let l = 0; l < 2; l++) for (let k = 0; k < N; k++) { const a = l * N + k, b = l * N + (k + 1) % N, c = a + N, d = b + N; if (k & 1) { add(a, b, d); add(a, d, c); } else { add(a, b, c); add(b, d, c); } }
-  for (let k = 0; k < 3; k++) { add(16 + k, 17 + k, 25); add(20 + k, 21 + k, 24); } add(19, 20, 25); add(20, 24, 25); add(23, 16, 24); add(16, 25, 24); return upload(v, idx);
-})(), armGeom = (() => {   // отрог: пять продольных линий, три поперечника
-  const v = [], idx = [], P = i => [v[i * 5], [0, 1, 2, 1, 0][i % 5], v[i * 5 + 1]]; for (const t of [0, 0.5, 1]) for (const q of [-1, -0.5, 0, 0.5, 1]) v.push(t, q, 0, 0, 0);
-  for (let r = 0; r < 2; r++) for (let k = 0; k < 4; k++) { const a = r * 5 + k, n = [0, 1, k < 2 ? -1 : 1]; idx.push(...outward(P, a, a + 1, a + 5, n), ...outward(P, a + 1, a + 6, a + 5, n)); } return upload(v, idx);
+// Горы — гранёные фигуры. Каждая собрана из 1–4 выпуклых глыб [x, z, радиус x, радиус z, поворот°, высота, вид]; грани большие и плоские, без сглаживания.
+// Вид глыбы — точки [x, z, y]: 0 пик со срезанной верхушкой, 1 хребет, 2 валун, 3 плоский верх, 4 наклонная плита, 5 скала-зуб, 6 цоколь почти во весь гекс.
+const ring = (n, r, y, a0) => Array.from({ length: n }, (_, k) => { const a = a0 + k / n * 2 * Math.PI, w = r * (1 + 0.11 * Math.sin(k * 2.4 + n + a0 * 5)); return [Math.cos(a) * w, Math.sin(a) * w, y && y * (1 + 0.07 * Math.cos(k * 1.9 + a0 * 3))]; });
+const LUMP = [
+  [...ring(6, 1, 0, 0.2), ...ring(3, 0.6, 0.48, 0.9), [0.14, 0.05, 1], [-0.12, -0.08, 0.9]],
+  [...ring(6, 1, 0, 0), [-0.62, 0.05, 0.72], [-0.05, -0.08, 1], [0.6, 0.06, 0.66], [0.25, 0.62, 0.42], [-0.35, -0.6, 0.4]],
+  [...ring(5, 0.9, 0, 0.3), ...ring(4, 0.98, 0.42, 0.7), ...ring(3, 0.5, 0.96, 0.2)],
+  [...ring(6, 1, 0, 0.1), ...ring(5, 0.72, 0.96, 0.5)],
+  [...ring(6, 1, 0, 0.3), [-0.62, 0.5, 0.94], [-0.66, -0.42, 1], [0.7, 0.5, 0.36], [0.66, -0.52, 0.42]],
+  [...ring(5, 1, 0, 0.5), [0.6, 0.3, 0.5], [-0.3, 0.12, 1], [0.12, -0.22, 0.86], [-0.42, -0.3, 0.78]],
+  [...ring(6, 1.02, 0, Math.PI / 6), ...ring(5, 0.68, 1, 0.4)]];
+const rockGeom = parts => {
+  const v = [], idx = []; let lo = 0;
+  for (const [x, z, rx, rz, deg, h, t] of parts) {
+    const c = Math.cos(deg * RAD), s = Math.sin(deg * RAD), p = LUMP[t].map(([a, b, y]) => [x + a * rx * c - b * rz * s, y * h, z + a * rx * s + b * rz * c]), P = i => p[i], n = p.length;
+    for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) for (let d = b + 1; d < n; d++) {   // выпуклая оболочка: тройка точек — грань, если все остальные с одной стороны
+      const m = cross(p[a], p[b], p[d]); let up = 0, dn = 0; for (let k = 0; k < n; k++) { const e = (p[k][0] - p[a][0]) * m[0] + (p[k][1] - p[a][1]) * m[1] + (p[k][2] - p[a][2]) * m[2]; if (e > 1e-7) up++; else if (e < -1e-7) dn++; }
+      if (up && dn || !up && !dn) continue; const o = up ? m.map(q => -q) : m; if (o[1] < 0 && !(p[a][1] + p[b][1] + p[d][1])) continue; idx.push(...outward(P, a, b, d, o).map(k => k + lo));   // дно не нужно
+    }
+    p.forEach(q => v.push(...q, 0, 0)); lo += n;
+  }
+  return upload(v, idx);
+}, armGeom = (() => {   // перемычка к соседней горе: конёк и два плоских ската
+  const v = [], idx = [], P = i => [v[i * 5], [0, 1, 0][i % 3], v[i * 5 + 1]]; for (const t of [0, 1]) for (const q of [-1, 0, 1]) v.push(t, q, 0, 0, 0);
+  for (let k = 0; k < 2; k++) { const n = [0, 1, k ? 1 : -1]; idx.push(...outward(P, k, k + 1, k + 3, n), ...outward(P, k + 1, k + 4, k + 3, n)); } return upload(v, idx);
 })();
-const ROCK = [rockGeom, armGeom];
+const ROCK = [
+  [[0, 0, 0.92, 0.86, 0, 1.1, 0]],                                                                                   // 0 — одна гора во весь гекс
+  [[-0.24, 0.1, 0.66, 0.6, 20, 1.12, 5], [0.4, -0.18, 0.5, 0.46, 200, 0.7, 0]],                                      // 1 — две скалы
+  [[0.02, -0.28, 0.58, 0.54, 70, 1.12, 5], [-0.4, 0.3, 0.46, 0.44, 190, 0.74, 0], [0.42, 0.28, 0.44, 0.42, 310, 0.52, 2]],   // 2 — три скалы
+  [[0, 0, 0.8, 0.74, 15, 0.8, 2]],                                                                                   // 3 — огромный камень
+  [[0, 0, 0.86, 0.72, 10, 0.72, 3], [0.5, 0.42, 0.34, 0.3, 80, 0.34, 2]],                                            // 4 — столовая гора
+  [[0, 0, 0.94, 0.52, 0, 0.98, 1]],                                                                                  // 5 — длинный хребет
+  [[-0.36, 0.1, 0.58, 0.42, -25, 0.74, 1], [0.3, 0.02, 0.62, 0.46, 32, 1.04, 1]],                                    // 6 — изогнутый хребет
+  [[-0.02, -0.24, 0.88, 0.42, -4, 0.96, 1], [0.12, 0.46, 0.42, 0.34, 30, 0.44, 2]],                                  // 7 — хребет и камень у подножия
+  [[0, 0, 0.94, 0.9, 0, 0.36, 6], [0.05, -0.06, 0.6, 0.54, 40, 1.08, 5]],                                            // 8 — цоколь и скала
+  [[0, 0, 0.92, 0.76, 0, 0.92, 4], [0.46, 0.36, 0.34, 0.3, 50, 0.46, 2]],                                            // 9 — наклонная плита
+  [[-0.3, -0.2, 0.52, 0.48, 40, 0.72, 2], [0.36, -0.22, 0.44, 0.42, 150, 0.52, 2], [0.06, 0.4, 0.48, 0.4, 250, 0.6, 2]],   // 10 — груда камней
+  [[0, 0, 0.94, 0.88, 0, 0.42, 6], [-0.24, 0, 0.5, 0.46, 0, 0.92, 3], [0.36, 0.1, 0.38, 0.36, 120, 0.72, 5]],        // 11 — уступы
+  [[0, 0, 1, 0.92, 0, 1, 2]], [[0, 0, 1, 0.9, 0, 1, 5]]].map(rockGeom), STONE = ROCK.length - 2, ARM = ROCK.push(armGeom) - 1;   // 12, 13 — отдельные камни, появляются вблизи; последняя — перемычка
 // дерево: ствол и крона из ярусов; профиль [высота, радиус, свет (1 — открыто, меньше — в тени верхнего яруса)], нормали гладкие, верх притуплен
 function treeGeom(n, prof) {
   const v = [], idx = [], P = i => [v[i * 6], v[i * 6 + 1], v[i * 6 + 2]], M = prof.length;
@@ -1354,18 +1376,7 @@ function* buildDeco() {
     if (!(i & 4095)) yield;
   }
   // Гора не выходит за свой гекс. С соседней горой её соединяет отрог: на общем ребре у обеих одна высота.
-  const DR = 0.8660254, FORMS = [   // отрезки-гребни [x1, z1, x2, z2, высота1, высота2, ширина, вид: 0 — скала, 1 — округлая, 2 — плоский верх]; гекс с радиусом 1
-    [[0, 0.03, 0, 0.03, 1.1, 1.1, 0.74, 0]],                                                                     // 0 — один пик
-    [[-0.28, 0.08, -0.28, 0.08, 1.08, 1.08, 0.56, 0], [0.32, -0.1, 0.32, -0.1, 0.74, 0.74, 0.48, 0]],             // 1 — две скалы
-    [[0, -0.3, 0, -0.3, 1.1, 1.1, 0.54, 0], [-0.34, 0.22, -0.34, 0.22, 0.74, 0.74, 0.46, 0], [0.34, 0.2, 0.34, 0.2, 0.56, 0.56, 0.44, 0]],   // 2 — три скалы
-    [[-0.12, 0, 0.16, 0.05, 0.72, 0.64, 0.74, 1]],                                                               // 3 — округлая
-    [[-0.2, 0, 0.24, 0.04, 0.74, 0.7, 0.62, 2]],                                                                 // 4 — столовая
-    [[-0.62, 0.02, 0.6, -0.02, 0.72, 0.96, 0.42, 0]],                                                            // 5 — длинный хребет через весь гекс
-    [[-0.6, 0.16, 0, -0.12, 0.62, 1.02, 0.4, 0], [0, -0.12, 0.5, 0.3, 1.02, 0.56, 0.4, 0]],                      // 6 — изогнутый хребет
-    [[-0.56, -0.2, 0.46, -0.26, 0.92, 0.66, 0.38, 0], [0.1, 0.4, 0.1, 0.4, 0.5, 0.5, 0.4, 1]],                   // 7 — хребет и холм у подножия
-    [[-0.06, 0, 0.1, 0, 0.42, 0.42, 0.86, 2], [0.06, -0.04, 0.06, -0.04, 1.06, 1.06, 0.46, 0]],                  // 8 — широкое основание и вершина (как в первой версии)
-    [[-0.5, 0.24, 0.5, 0.2, 0.56, 0.66, 0.36, 0], [-0.4, -0.28, 0.4, -0.3, 0.86, 0.72, 0.36, 0]]],               // 9 — два параллельных гребня
-    LONG = [5, 6, 7, 5, 9, 6], FREE = [0, 1, 8, 2, 3, 8, 4, 1, 7, 8, 6, 0];
+  const LONG = [5, 6, 7, 5, 9, 6], FREE = [0, 1, 8, 2, 3, 9, 4, 0, 11, 8, 9, 3], LOW = [3, 9, 4, 3, 10, 9];   // LOW — невысокие простые фигуры между большими горами: рельеф не рябит
   const link = (i, d) => { const j = fine.nb(i, d); return j >= 0 && rockA[j] && fine.region[i] === fine.region[j] && !(fine.raw.river[i] >> d & 1) && Math.abs(fine.H[i] - fine.H[j]) < 1.3; };
   const tier = new Uint8Array(fine.n).fill(9), order = []; for (let i = 0; i < fine.n; i++) if (rockA[i]) order.push(i); order.sort((a, b) => summitAt.has(b) - summitAt.has(a) || hs(b, 31) + rockA[b] * 0.4 - hs(a, 31) - rockA[a] * 0.4); yield;
   const nearT = (i, t) => { let c = 0; for (let d = 0; d < 6; d++) { const j = fine.nb(i, d); if (j >= 0 && tier[j] <= t) c++; } return c; };
@@ -1373,13 +1384,13 @@ function* buildDeco() {
   let made = 0;
   for (const i of order) {
     const A = rockA[i], L = [0, 1, 2, 3, 4, 5].map(d => link(i, d)), key = summitAt.has(i) ? D.places.find(p => p.cell === i).key : '', ax = [0, 1, 2].filter(d => L[d] && L[d + 3]), any = [0, 1, 2, 3, 4, 5].filter(d => L[d]);
-    const long = !key && (ax.length ? hs(i, 2) < 0.62 : any.length && hs(i, 2) < 0.3), f = key === 'mt-tabor' ? 3 : key === 'mt-gerizim' ? 4 : key ? 2 : long ? LONG[(hs(i, 3) * 6) | 0] : FREE[(hs(i, 3) * 12) | 0];
-    const dir = ax.length ? ax[(hs(i, 4) * ax.length) | 0] : any.length ? any[(hs(i, 4) * any.length) | 0] : 0, an = long ? -dir * 60 * RAD : hs(i, 5) * 6.283, ca = Math.cos(an), sa = Math.sin(an), mz = hs(i, 6) < 0.5 ? 1 : -1, mx = long && hs(i, 8) < 0.5 ? -1 : 1, o = fine.raw.at[i] * 20;
-    const c8 = v => Math.round(clamp(v, 0, 255)), H = (0.42 + 0.42 * A) * (0.85 + 0.3 * hs(i, 9)), T0 = [5, 17, 27][tier[i]], tint = hs(i, 7) * 255; into(i, 3, 1e9); const ch = buckets.get((((i / fine.cols / DCH) | 0) * dcc) + (((i % fine.cols) / DCH) | 0)), out2 = ch.rock || (ch.rock = [[], []]);
+    const low = !key && tier[i] === 2, long = !key && !low && (ax.length ? hs(i, 2) < 0.62 : any.length && hs(i, 2) < 0.3), f = key === 'mt-tabor' ? 3 : key === 'mt-gerizim' ? 4 : key ? 2 : low ? LOW[(hs(i, 3) * 6) | 0] : long ? LONG[(hs(i, 3) * 6) | 0] : FREE[(hs(i, 3) * 12) | 0];
+    const dir = ax.length ? ax[(hs(i, 4) * ax.length) | 0] : any.length ? any[(hs(i, 4) * any.length) | 0] : 0, an = long ? -dir * 60 * RAD + (hs(i, 8) < 0.5 ? Math.PI : 0) : hs(i, 5) * 6.283, o = fine.raw.at[i] * 20, turn = a => ((a / 6.2832 % 1 + 1) % 1) * 255;
+    const c8 = v => Math.round(clamp(v, 0, 255)), H = (0.42 + 0.42 * A) * (0.85 + 0.3 * hs(i, 9)) * [1.12, 0.9, 0.56][tier[i]], T0 = [5, 21, 40][tier[i]], tint = hs(i, 7) * 255; into(i, 3, 1e9); const ch = buckets.get((((i / fine.cols / DCH) | 0) * dcc) + (((i % fine.cols) / DCH) | 0)), out2 = ch.rock || (ch.rock = ROCK.map(() => []));
     const push = (g, bytes) => { const b = new Uint8Array(32); b.set(fine.raw.u8.subarray(o, o + 20)); b.set(bytes.map(c8), 20); out2[g].push(b); };
-    FORMS[f].forEach(([x1, z1, x2, z2, h1, h2, w, st], q) => push(0, [...[[x1 * mx, z1 * mz], [x2 * mx, z2 * mz]].flatMap(([x, z]) => [(x * ca - z * sa + 1) * 127.5, (x * sa + z * ca + 1) * 127.5]), h1 * H * 100, h2 * H * 100, Math.min(1.2, w * 1.32) * 200, st, q && f !== 8 ? Math.max(T0, 33) : T0, tint, hs(i, 40 + q) * 255, [60, 35, 15][tier[i]]]));
-    for (let q = 0, a0 = hs(i, 50) * 6.283; q < 2; q++) { const a = a0 + q * 2.6 + hs(i, 51 + q) * 0.7, r = 0.5 + 0.12 * hs(i, 55 + q), x = (Math.cos(a) * r + 1) * 127.5, z = (Math.sin(a) * r + 1) * 127.5, h = (0.26 + 0.2 * hs(i, 58 + q)) * H * 100; push(0, [x, z, x, z, h, h, (0.34 + 0.12 * hs(i, 61 + q)) * 200, hs(i, 64 + q) < 0.3 ? 1 : 0, 54, tint, hs(i, 67 + q) * 255, 0]); }   // вблизи вокруг вырастают скалы помельче
-    for (let d = 0; d < 6; d++) if (L[d]) { const j = fine.nb(i, d); push(1, [d, 0, 0, 0, 0.34 * H * 100, (Math.max(0, fine.H[j] - fine.H[i]) + (0.12 + 0.16 * hs(Math.min(i, j), Math.max(i, j) % 97)) * Math.min(1.1, 0.4 + (A + rockA[j]) / 2)) * 100, 0, 3, 30, tint, 0, 0]); }
+    push(f, [127.5, 127.5, 128, turn(an), H * 100, 0, 128 + (long ? 0 : (hs(i, 6) - 0.5) * 26), 0, T0, tint, hs(i, 40) * 255, [85, 30, 0][tier[i]]]);
+    for (let q = 0, a0 = hs(i, 50) * 6.283; q < 2 && !key && any.length < 4; q++) { const a = a0 + q * 2.6 + hs(i, 51 + q) * 0.7, r = 0.56 + 0.1 * hs(i, 55 + q); push(STONE + (hs(i, 64 + q) < 0.4 ? 1 : 0), [(Math.cos(a) * r + 1) * 127.5, (Math.sin(a) * r + 1) * 127.5, (0.2 + 0.1 * hs(i, 61 + q)) * 128, hs(i, 67 + q) * 255, (0.2 + 0.18 * hs(i, 58 + q)) * H * 100, 0, 128, 0, 54, tint, hs(i, 70 + q) * 255, 0]); }   // вблизи вокруг вырастают камни помельче
+    for (let d = 0; d < 6; d++) if (L[d] && !low) { const j = fine.nb(i, d); if (tier[j] < 2) push(ARM, [d, 0, 0, 0, 0.34 * H * 100, (Math.max(0, fine.H[j] - fine.H[i]) + (0.12 + 0.16 * hs(Math.min(i, j), Math.max(i, j) % 97)) * Math.min(1.1, 0.4 + (A + rockA[j]) / 2)) * 100, 0, 3, 30, tint, 0, 0]); }
     if (!(++made & 1023)) yield;
   }
   // ---------- природа ----------
@@ -1412,7 +1423,7 @@ function* buildDeco() {
   };
   const chunks = []; let natureN = 0;
   for (const ch of buckets.values()) {
-    yield; if (ch.rock) ch.rock = ch.rock.map((l, g) => { if (!l.length) return null; l.sort((a, b) => a[28] - b[28]); const buf = gl.createBuffer(), all = new Uint8Array(l.length * 32); l.forEach((b, q) => all.set(b, q * 32)); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, all, gl.STATIC_DRAW); natureN += l.length; const th = [5, 17, 27, 30, 33, 54]; return { g, vao: rockVao(ROCK[g], buf), th, upto: th.map(t => l.filter(b => b[28] <= t).length) }; }).filter(Boolean);
+    yield; if (ch.rock) ch.rock = ch.rock.map((l, g) => { if (!l.length) return null; l.sort((a, b) => a[28] - b[28]); const buf = gl.createBuffer(), all = new Uint8Array(l.length * 32); l.forEach((b, q) => all.set(b, q * 32)); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, all, gl.STATIC_DRAW); natureN += l.length; const th = [5, 21, 30, 40, 54]; return { g, vao: rockVao(ROCK[g], buf), th, upto: th.map(t => l.filter(b => b[28] <= t).length) }; }).filter(Boolean);
     ch.groups = [...ch.g.values()].filter(g => g.a.length).map(g => { const count = g.a.length / 20; natureN += count; return { geom: g.geom, px: g.px, count, vao: vaoFor(NATURE[g.geom], g.a) }; }).sort((a, b) => !a.geom - !b.geom); delete ch.g; chunks.push(ch);
   }
   const cities = []; let cityN = 0;
