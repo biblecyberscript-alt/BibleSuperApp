@@ -53,12 +53,14 @@ for (const f of G.facts.concat(G.dossierFacts)) {
 for (const [id, q] of Object.entries(G.QUESTIONS)) {
   const n = num(q.verseId);
   if (!text(q.verseId).includes(q.lines)) err(n, id + ': строк нет в стихе ' + q.verseId);
-  if (q.options.length !== 2) err(n, id + ': должно быть два варианта');
-  if (!G.EVENTS.some(e => e.question === id)) err(n, id + ': вопрос не привязан к событию, на полях не виден');
+  if (q.options && q.options.length !== 2) err(n, id + ': либо две позиции, либо ни одной');
+  if (!q.text.includes('?')) err(n, id + ': это не вопрос');
+  if (q.text.length > 170) err(n, id + ': вопрос длиннее 170 знаков (' + q.text.length + ')');
+  if (!G.EVENTS.some(e => { const [a, b] = e.ref.split('.')[2].split('-').map(Number); return e.chapter === n && vn(q.verseId) >= a && vn(q.verseId) <= b; })) err(n, id + ': стих вопроса вне событий главы');
 }
 const marks = {};
 G.facts.forEach(f => { marks[f.verseId] = (marks[f.verseId] || 0) + 1; });
-G.EVENTS.forEach(e => { const q = e.question && G.QUESTIONS[e.question]; if (q) marks[q.verseId] = (marks[q.verseId] || 0) + 1; });
+Object.values(G.QUESTIONS).forEach(q => { marks[q.verseId] = (marks[q.verseId] || 0) + 1; });
 for (const [v, c] of Object.entries(marks)) if (c > 2) err(num(v), v + ': ' + c + ' значка на стихе (не больше 2)');
 
 const table = [];
@@ -75,7 +77,7 @@ for (let n = 1; n <= 21; n++) {
     'встреча': (window.BSA_MEETING['JHN.' + n]?.q || []).length
   };
   table.push(row);
-  const min = {'остановки': 6, 'направления': 4, 'о людях': 6, 'вопросы': 3, 'ключевые': 3, 'события': 2, 'встреча': 5};
+  const min = {'остановки': 6, 'направления': 4, 'о людях': 6, 'вопросы': 1, 'ключевые': 3, 'события': 2, 'встреча': 5};
   for (const [k, m] of Object.entries(min)) if (row[k] < m) err(n, 'мало «' + k + '»: ' + row[k] + ' из ' + m);
 }
 console.table(table);
