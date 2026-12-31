@@ -1,0 +1,1434 @@
+@@ *
+Его называют Мессией и Сыном Божиим	Called the Messiah and the Son of God
+Главное лицо Евангелия от Иоанна. Евангелие называет Его Словом (Ин 1:1, 14), Агнцем Божиим (1:29), Мессией, то есть Христом (1:41; 4:25–26), и Сыном Божиим (1:49; 20:31). Он ходит с учениками по Галилее, Самарии и Иудее и распят в Иерусалиме при Понтии Пилате (19:16–18); о Его казни упоминает и римский историк Тацит (Анналы 15.44). По рассказу Иоанна, в первый день недели гробница оказалась пустой, и ученики видели Его живым (Ин 20).	The central figure of the Gospel of John. The Gospel calls Him the Word (John 1:1, 14), the Lamb of God (1:29), the Messiah, that is, the Christ (1:41; 4:25–26), and the Son of God (1:49; 20:31). He travels with His disciples through Galilee, Samaria, and Judea and is crucified in Jerusalem under Pontius Pilate (19:16–18); the Roman historian Tacitus also mentions His execution (Annals 15.44). John writes that on the first day of the week the tomb was found empty and the disciples saw Him alive (John 20).
+Иисус — греческая форма еврейского имени Иешуа. Иоанн объясняет (1:41): Мессия по-гречески Христос, то есть помазанник.	Jesus is the Greek form of the Hebrew name Yeshua. John explains (1:41) that Messiah is Christ in Greek, that is, the Anointed One.
+Учитель	Teacher
+Из Назарета	From Nazareth
+Мать	Mother
+Назван отцом Иисуса	Called the father of Jesus
+Назван братом Иисуса	Called a brother of Jesus
+Свидетельствует об Иисусе	Testifies about Jesus
+Ученик Иисуса	Disciple of Jesus
+Друг Иисуса	Friend of Jesus
+Близкая Иисусу	Close to Jesus
+Последовательница	Follower
+Тайный ученик	Secret disciple
+Ученик, предавший Иисуса	The disciple who betrayed Jesus
+На совете выступил за смерть Иисуса	Argued in the council for Jesus’ death
+К нему привели Иисуса после ареста	Jesus was brought to him after the arrest
+Допрашивал и передал на распятие	Questioned Him and handed Him over to be crucified
+Пришёл к Иисусу ночью	Came to Jesus at night
+Присутствовала у креста	Was present at the cross
+Был в сцене ареста	Was there at the arrest
+Встреча во время служения	Met Him during His ministry
+Явился при Преображении	Appeared at the Transfiguration
+Увидел Иисуса на суде	Saw Jesus at His trial
+Встреча в храме	Met Him in the temple
+Был в лодке, когда Иисус призвал его сыновей	Was in the boat when Jesus called his sons
+Искал убить Младенца Иисуса	Wanted to kill the child Jesus
+Призван Иисусом	Called by Jesus
+Из числа Двенадцати	One of the Twelve
+Сопровождала Иисуса и помогала Ему	Traveled with Jesus and supported Him
+Просил помочь дочери	Asked Him to help his daughter
+Был исцелён у Иерихона	Was healed near Jericho
+Принял Иисуса в своём доме	Welcomed Jesus into his home
+Нёс крест Иисуса	Carried Jesus’ cross
+Встретил воскресшего Иисуса по дороге в Эммаус	Met the risen Jesus on the road to Emmaus
+Мать Иакова и Иоанна просила за сыновей	The mother of James and John asked on behalf of her sons
+Исцелил в доме Петра	Healed in Peter’s house
+мать	mother
+назван отцом	called His father
+назван братом	called His brother
+крестил Его	baptized Him
+последовал за Ним	followed Him
+ученик	disciple
+назвал Сыном Божиим	called Him the Son of God
+назвал Господом и Богом	called Him Lord and God
+задал Ему вопрос	asked Him a question
+вышел на зов	came out at His call
+служила за трапезой	served at the meal
+помазала Ему ноги	anointed His feet
+возвестила о Нём	proclaimed Him
+снял Его тело	took down His body
+предал Его	betrayed Him
+обвинил в богохульстве	accused Him of blasphemy
+отослал Его связанным	sent Him on, bound
+предал на распятие	handed Him over to be crucified
+пришёл к Нему	came to Him
+стояла у креста	stood by the cross
+исцелённый	healed by Him
+говорила с Ним	spoke with Him
+прозрел	received his sight
+выздоровел	recovered
+беседовал с Ним	talked with Him
+насмехался над Ним	mocked Him
+взял на руки	took Him in his arms
+свидетельствовала о Нём	testified about Him
+хотел убить Его	wanted to kill Him
+апостол	apostle
+помогала Ему имением	supported Him from her own means
+просил за дочь	asked for his daughter
+просил прозрения	asked to see again
+принял Его дома	welcomed Him at home
+нёс Его крест	carried His cross
+говорил с Ним	talked with Him
+любимый ученик	beloved disciple
+просила за сыновей	asked for her sons
+исцелённая	healed by Him
+Главное лицо Евангелия от Иоанна. В первой главе Его называют Словом, Агнцем Божиим, Мессией и Сыном Божиим (Ин 1:1, 29, 41, 49).	The central figure of the Gospel of John. In the first chapter He is called the Word, the Lamb of God, the Messiah, and the Son of God (John 1:1, 29, 41, 49).
+Пророк у Иордана	A prophet at the Jordan
+Человек, «посланный от Бога» (Ин 1:6): крестил в воде и свидетельствовал об Иисусе (1:19–36; 3:23–30). Марк пишет, что он проповедовал крещение покаяния (Мк 1:4). О нём рассказывает и Иосиф Флавий: Ирод Антипа опасался влияния Иоанна и казнил его в крепости Махерон (Иудейские древности 18.5.2).	A man “sent from God” (John 1:6): he baptized with water and testified about Jesus (1:19–36; 3:23–30). Mark writes that he preached a baptism of repentance (Mark 1:4). Josephus tells of him too: Herod Antipas feared John’s influence and had him executed in the fortress of Machaerus (Jewish Antiquities 18.5.2).
+В церковной традиции его называют также Предтечей.	Church tradition also calls him the Forerunner.
+Проповедник	Preacher
+Крестил в Иордане	Baptized in the Jordan
+Тот, о Ком свидетельствует	The One he testifies about
+Отец	Father
+Ученик Иоанна Крестителя	Disciple of John the Baptist
+Причастность к заключению и гибели	Had a part in his imprisonment and death
+принял крещение	was baptized
+отец	father
+заключил в темницу	put him in prison
+желала убить	wanted him dead
+Человек, «посланный от Бога» (Ин 1:6): крестил в воде при Иордане и свидетельствовал об Иисусе.	A man “sent from God” (John 1:6): he baptized with water by the Jordan and testified about Jesus.
+Ученик и рыбак	Disciple and fisherman
+Брат Симона Петра, родом из Вифсаиды (Ин 1:44), один из Двенадцати. Он был учеником Иоанна Крестителя, пошёл за Иисусом и привёл к Нему брата (1:35–42). Позже замечает мальчика с хлебами (6:8–9) и вместе с Филиппом передаёт просьбу еллинов (12:22).	Simon Peter’s brother, from Bethsaida (John 1:44), one of the Twelve. He was a disciple of John the Baptist, followed Jesus, and brought his brother to Him (1:35–42). Later he notices the boy with the loaves (6:8–9) and together with Philip passes on the Greeks’ request (12:22).
+Из Двенадцати	One of the Twelve
+Рыбак	Fisherman
+Брат Петра	Peter’s brother
+Иоанн Креститель, у которого был учеником	John the Baptist, whose disciple he was
+Брат	Brother
+Вместе передали просьбу Иисусу	Passed on the request to Jesus together
+Заметил хлеб и рыбу у мальчика	Noticed the boy’s bread and fish
+Собирались для молитвы в Иерусалиме	Gathered for prayer in Jerusalem
+призвал его	called him
+указал на Иисуса	pointed him to Jesus
+брат	brother
+сообщил просьбу эллинов	told him the Greeks’ request
+спрашивал Иисуса вместе	questioned Jesus together
+молился вместе	prayed together
+молилась с ним	prayed with him
+Последовал за Иисусом, услышав свидетельство Иоанна Крестителя. Привёл к Нему своего брата Симона Петра.	Followed Jesus after hearing the testimony of John the Baptist. Brought his brother Simon Peter to Him.
+Рыбак из Вифсаиды (Ин 1:44), брат Андрея, один из Двенадцати. При первой встрече Иисус называет его Кифой: это арамейское слово значит «камень», по-гречески Пётр (1:42). Во дворе первосвященника он трижды отрекается (18:15–27), а на берегу после воскресения слышит вопрос Иисуса «любишь ли ты Меня?» (21:15–17).	A fisherman from Bethsaida (John 1:44), Andrew’s brother, one of the Twelve. At their first meeting Jesus names him Cephas: the Aramaic word means “rock,” Peter in Greek (1:42). In the high priest’s courtyard he denies Jesus three times (18:15–27), and on the shore after the resurrection he hears Jesus ask, “do you love Me?” (21:15–17).
+Тёща	Mother-in-law
+Действовали вместе при исцелении хромого	Acted together when the lame man was healed
+Вместе были на Преображении	Were together at the Transfiguration
+Вместе при Тивериадском море	Together by the Sea of Tiberias
+Отсёк ухо Малху	Cut off Malchus’s ear
+Встреча во дворе первосвященника	Met in the high priest’s courtyard
+Разговор в доме Корнилия	Conversation in the house of Cornelius
+Встреча и спор о трапезе	Their meeting and the dispute about table fellowship
+Заключил Петра в темницу	Imprisoned Peter
+Присутствовал на совете	Was present at the council
+Сообщила об открытой гробнице	Told him about the open tomb
+Совместная молитва в Иерусалиме	Prayed together in Jerusalem
+Участники избрания апостола	Present when the new apostle was chosen
+Вернул Тавифу к жизни	Brought Tabitha back to life
+Остановился в доме Симона	Stayed in Simon’s house
+Пришёл к дому Марии после освобождения	Came to Mary’s house after his release
+Рода узнала голос Петра у ворот	Rhoda recognized Peter’s voice at the gate
+Назван «сыном» в конце послания	Called “my son” at the end of the letter
+Послание передано при участии Силуана	The letter was sent with the help of Silvanus
+Совместные эпизоды в послании к Галатам	Episodes they share in the letter to the Galatians
+Разговор с Петром о цене земли	Talked with Peter about the price of the land
+Симон предлагал деньги апостолам	Simon offered the apostles money
+Продолжили служение среди принявших слово в Самарии	Continued the ministry among those in Samaria who had received the word
+Вместе пришли к гробнице	Went to the tomb together
+назвал Кифой	named him Cephas
+тёща	mother-in-law
+шёл с ним	went with him
+был на Преображении	was at the Transfiguration
+присоединился к нему	stood with him
+раненный им раб	the servant he wounded
+спросила об ученичестве	asked whether he was a disciple
+опознал его	recognized him
+послал за ним	sent for him
+принял руку общения	received the right hand of fellowship
+посадил в темницу	put him in prison
+участвовал в допросе	took part in the questioning
+сообщила об исчезновении	told him the body was gone
+явился ему	appeared to him
+молился с ним	prayed with him
+стоял рядом	stood beside him
+воскрешённая ученица	the disciple raised to life
+принял у себя	took him in
+узнала его голос	recognized his voice
+названный сыном	called his son
+помог с посланием	helped with the letter
+утаил часть выручки	kept back part of the money
+подтвердила цену	confirmed the price
+предложил деньги	offered money
+побежал с ним	ran with him
+Симон, которого брат Андрей привёл к Иисусу. Иисус сказал ему: «ты наречешься Кифа, что значит: камень» (Ин 1:42).	Simon, whom his brother Andrew brought to Jesus. Jesus told him, “You will be called Cephas,” which is translated as Peter (John 1:42).
+Ученик из Вифсаиды	Disciple from Bethsaida
+Ученик из Вифсаиды, один из Двенадцати. Он зовёт Нафанаила: «пойди и посмотри» (Ин 1:43–46). Позже Иисус спрашивает его, где купить хлеба (6:5–7), к нему обращаются еллины (12:21), а на вечере он просит показать Отца (14:8).	A disciple from Bethsaida, one of the Twelve. He calls Nathanael: “Come and see” (John 1:43–46). Later Jesus asks him where to buy bread (6:5–7), Greeks approach him (12:21), and at the supper he asks to be shown the Father (14:8).
+Из Вифсаиды	From Bethsaida
+Пригласил Нафанаила к Иисусу	Invited Nathanael to meet Jesus
+Передали просьбу увидеть Иисуса	Passed on the request to see Jesus
+помог передать просьбу	helped pass on the request
+спросил о Назарете	asked about Nazareth
+молился с ней	prayed with her
+Ученик из Вифсаиды, которого призвал Иисус. Рассказал о Нём Нафанаилу и предложил ему пойти и посмотреть.	A disciple from Bethsaida whom Jesus called. He told Nathanael about Him and invited him to come and see.
+Ученик из Каны Галилейской (Ин 21:2). Сначала сомневается, может ли быть что-то доброе из Назарета, а после встречи называет Иисуса Сыном Божиим и Царём Израилевым (1:45–49).	A disciple from Cana in Galilee (John 21:2). At first he doubts that anything good can come from Nazareth, but after meeting Jesus he calls Him the Son of God and the King of Israel (1:45–49).
+Его часто отождествляют с апостолом Варфоломеем. Евангелия прямо эти имена не связывают.	He is often identified with the apostle Bartholomew. The Gospels do not connect the two names directly.
+Из Каны	From Cana
+Привёл к Иисусу	Brought him to Jesus
+Были вместе при Тивериадском море	Were together by the Sea of Tiberias
+встретил его	met him
+пошёл ловить рыбу	went fishing
+позвал к Иисусу	called him to Jesus
+ловил рыбу вместе	fished together
+Израильтянин, пришедший к Иисусу по приглашению Филиппа.	An Israelite who came to Jesus at Philip’s invitation.
+Фарисей, один из начальников	A Pharisee and one of the leaders
+Фарисей и один из начальников (Ин 3:1), «учитель Израилев» (3:10). Ночью приходит поговорить с Иисусом. Позже напоминает совету, что по закону человека сначала выслушивают (7:50–51), и приносит смирну и алой для погребения (19:39).	A Pharisee and one of the leaders (John 3:1), “Israel’s teacher” (3:10). He comes at night to talk with Jesus. Later he reminds the council that the law first gives a man a hearing (7:50–51), and he brings myrrh and aloes for the burial (19:39).
+Фарисей	Pharisee
+Член совета	Council member
+Собеседник Никодима	Nicodemus’s partner in conversation
+Вместе погребли Иисуса	Buried Jesus together
+беседовал с ним ночью	talked with him at night
+снял тело Иисуса	took down Jesus’ body
+Фарисей и один из начальников, который пришёл к Иисусу ночью и долго беседовал с Ним (Ин 3:1–2).	A Pharisee and one of the leaders, who came to Jesus at night and talked with Him at length (John 3:1–2).
+Ученик из числа Двенадцати	One of the twelve disciples
+Один из Двенадцати, сын Симона (Ин 6:71). Ему доверен ящик с деньгами (12:6; 13:29). Он приводит отряд в сад, где берут Иисуса (18:2–5). О его смерти рассказывают Матфей и книга Деяний (Мф 27:3–5; Деян 1:18).	One of the Twelve, son of Simon (John 6:71). He is trusted with the money bag (12:6; 13:29). He leads the soldiers to the garden where Jesus is arrested (18:2–5). Matthew and the book of Acts tell of his death (Matt 27:3–5; Acts 1:18).
+Предал Иисуса	Betrayed Jesus
+Возразил по поводу помазания	Objected to the anointing
+помазала ноги Иисуса	anointed Jesus’ feet
+Один из Двенадцати, избранных Иисусом (Ин 6:70–71).	One of the Twelve chosen by Jesus (John 6:70–71).
+Ученик по прозвищу Близнец	The disciple called Didymus, the Twin
+Один из Двенадцати по прозвищу Близнец. Зовёт других идти с Иисусом в Иудею (Ин 11:16), на вечере спрашивает о пути (14:5), а встретив воскресшего Иисуса, говорит: «Господь мой и Бог мой!» (20:28).	One of the Twelve, called Didymus, “the Twin.” He urges the others to go with Jesus to Judea (John 11:16), asks about the way at the supper (14:5), and on meeting the risen Jesus says, “My Lord and my God!” (20:28).
+показал ему раны	showed him His wounds
+Ученик по прозвищу Близнец. Призвал других учеников идти вместе с Иисусом в Иудею.	The disciple called Didymus, the Twin. He urged the other disciples to go with Jesus to Judea.
+Сестра Лазаря	Lazarus’s sister
+Сестра Марии и Лазаря. Встречает Иисуса на дороге и говорит: «я верую, что Ты Христос, Сын Божий» (Ин 11:20–27). За ужином в Вифании она служит (12:2).	The sister of Mary and Lazarus. She meets Jesus on the road and says, “I believe that You are the Christ, the Son of God” (John 11:20–27). At the supper in Bethany she serves (12:2).
+Из Вифании	From Bethany
+Иисус и семья из Вифании	Jesus and the family from Bethany
+Сестра	Sister
+гость	guest
+сестра	sister
+Сестра Лазаря и Марфы	Sister of Lazarus and Martha
+Сестра Марфы и Лазаря. После смерти брата падает к ногам Иисуса (Ин 11:32), а позже мажет Ему ноги дорогим нардовым миром и отирает их волосами (12:3).	The sister of Martha and Lazarus. After her brother’s death she falls at Jesus’ feet (John 11:32), and later she anoints His feet with costly perfume of pure nard and wipes them with her hair (12:3).
+Это другая женщина, не Мария Магдалина.	This is a different woman, not Mary Magdalene.
+принял помазание	received the anointing
+предложил продать миро	suggested selling the perfume
+Сестра Марфы и Лазаря, которая пришла к Иисусу по Его зову и пала к Его ногам.	The sister of Martha and Lazarus, who came when Jesus called and fell at His feet.
+Брат Марфы и Марии	Brother of Martha and Mary
+Брат Марфы и Марии из Вифании; Иоанн пишет, что Иисус любил его (Ин 11:3–5). Он умирает и после четырёх дней в гробнице выходит на зов Иисуса (11:38–44). Потом его видят за столом (12:2).	The brother of Martha and Mary, from Bethany; John writes that Jesus loved him (John 11:3–5). He dies and, after four days in the tomb, comes out at Jesus’ call (11:38–44). Later he is seen at the table (12:2).
+Друг	Friend
+воскресил его	raised him to life
+Первосвященник	High priest
+Первосвященник в те годы. На совете говорит, что лучше одному человеку умереть за народ (Ин 11:49–52), позже к нему отсылают связанного Иисуса (18:24). По Иосифу Флавию, Иосиф Каиафа занимал эту должность примерно с 18 по 36 год (Иудейские древности 18.2.2; 18.4.3). В 1990 году в Иерусалиме нашли погребальный ящик с именем «Иосиф, сын Каиафы»; тот ли это человек, исследователи спорят.	The high priest in those years. In the council he says it is better for one man to die for the people (John 11:49–52); later Jesus is sent to him, bound (18:24). According to Josephus, Joseph Caiaphas held the office from about AD 18 to 36 (Jewish Antiquities 18.2.2; 18.4.3). In 1990 an ossuary inscribed “Joseph son of Caiaphas” was found in Jerusalem; scholars debate whether it is the same man.
+Арестованный Иисус	Jesus under arrest
+Тесть	Father-in-law
+ответил первосвященнику	answered the high priest
+тесть	father-in-law
+Первосвященник. На совете о том, что делать с Иисусом, говорит, что лучше одному человеку умереть за народ (Ин 11:49–50).	The high priest. When the council discusses what to do with Jesus, he says it is better for one man to die for the people (John 11:49–50).
+Ученик, которого Иоанн называет Иудой и отличает от Искариота. На вечере он спрашивает Иисуса, почему тот хочет явить Себя им, а не миру (Ин 14:22).	A disciple whom John calls Judas and distinguishes from Iscariot. At the supper he asks Jesus why He is going to reveal Himself to them and not to the world (John 14:22).
+Его обычно отождествляют с Иудой Иаковлевым (Лк 6:16; Деян 1:13) и с Фаддеем в списках Матфея и Марка. Это толкование, а не прямые слова текста.	He is usually identified with Judas son of James (Luke 6:16; Acts 1:13) and with Thaddaeus in the lists of Matthew and Mark. That is an interpretation, not something the text says directly.
+ответил ему	answered him
+Тесть Каиафы	Father-in-law of Caiaphas
+Тесть Каиафы: после ареста Иисуса ведут сначала к нему (Ин 18:13). По Иосифу Флавию, Анна был первосвященником с 6 по 15 год, а позже эту должность занимали пять его сыновей (Иудейские древности 18.2.1–2; 20.9.1). Поэтому и без должности он, по-видимому, оставался влиятельным.	The father-in-law of Caiaphas: after the arrest, Jesus is taken to him first (John 18:13). According to Josephus, Annas was high priest from AD 6 to 15, and five of his sons later held the office (Jewish Antiquities 18.2.1–2; 20.9.1). So even out of office he apparently remained influential.
+Приведён к нему после ареста	Brought to him after the arrest
+Зять	Son-in-law
+Перед советом в Иерусалиме	Before the council in Jerusalem
+приведён к нему	brought before him
+ответил совету	answered the council
+зять	son-in-law
+предстал перед советом	stood before the council
+Раб первосвященника. Во время ареста в саду Пётр отсекает ему правое ухо; имя раба называет Иоанн (Ин 18:10). По Луке, Иисус коснулся уха и исцелил его (Лк 22:50–51).	The high priest’s servant. During the arrest in the garden Peter cuts off his right ear; it is John who gives the servant’s name (John 18:10). According to Luke, Jesus touched the ear and healed him (Luke 22:50–51).
+Иисус при аресте	Jesus at the arrest
+Столкновение с Петром	Clash with Peter
+Родственник; степень родства не уточнена	Relative; exact kinship not stated
+исцелил ему ухо	healed his ear
+отсёк ему ухо	cut off his ear
+родственник	relative
+Римский наместник	Roman governor
+Римский наместник (префект) Иудеи в 26–36 годах. Допрашивает Иисуса, трижды говорит, что не находит в Нём вины, и всё же отдаёт на распятие (Ин 18:28–19:16). О нём пишут Иосиф Флавий, Филон Александрийский и Тацит. В 1961 году в Кесарии нашли камень с его именем и остатком слова «префект».	The Roman governor (prefect) of Judea in AD 26–36. He questions Jesus, says three times that he finds no basis for a charge against Him, and still hands Him over to be crucified (John 18:28–19:16). Josephus, Philo of Alexandria, and Tacitus write about him. In 1961 a stone with his name and part of the word “prefect” was found in Caesarea.
+Наместник Иудеи	Governor of Judea
+Римлянин	Roman
+Подсудимый Иисус	Jesus on trial
+Жена	Wife
+Сблизились во время суда	Became friends during the trial
+Просил выдать тело Иисуса	Asked for the body of Jesus
+Распорядился отпустить Варавву	Ordered Barabbas released
+подсудимый	the accused
+жена	wife
+стал другом	became his friend
+просил тело Иисуса	asked for Jesus’ body
+освобождённый узник	the prisoner released
+Пилат спросил Иисуса, Царь ли Он Иудейский, и сказал, что не находит в Нём вины.	Pilate asked Jesus whether He was the King of the Jews and said he found no basis for a charge against Him.
+Заключённый	Prisoner
+Узник, которого по пасхальному обычаю просят отпустить вместо Иисуса. Иоанн называет его разбойником (Ин 18:39–40).	The prisoner the crowd asks for in place of Jesus, following a Passover custom. John calls him an insurrectionist (John 18:39–40).
+отпустил	released him
+Разбойник, которого просят отпустить вместо Иисуса (Ин 18:40).	The insurrectionist the crowd asks to have released in place of Jesus (John 18:40).
+Свидетельница у креста	Witness at the cross
+Одна из женщин, стоявших у креста Иисуса (Ин 19:25). «Клеопова», скорее всего, значит жена или дочь Клеопы.	One of the women who stood by the cross of Jesus (John 19:25). The Greek says only “Mary of Clopas,” most likely meaning his wife or daughter.
+Кем она приходилась матери Иисуса, по тексту Ин 19:25 читают по-разному.	How she was related to Jesus’ mother depends on how John 19:25 is read.
+Свидетель у креста	Witness at the cross
+Стояла у креста Иисуса	Stood by the cross of Jesus
+Муж по распространённому чтению	Husband, according to the common reading
+Вместе у креста	Together at the cross
+распятый	the Crucified
+Ученица из Магдалы	A disciple from Magdala
+Ученица Иисуса. Стоит у креста (Ин 19:25); по Иоанну, первой приходит к гробнице, первой видит воскресшего Иисуса и говорит ученикам, что видела Господа (20:1–18). Лука пишет, что Иисус исцелил её и что она помогала Ему и ученикам (Лк 8:1–3).	A disciple of Jesus. She stands by the cross (John 19:25); according to John, she is the first to come to the tomb, the first to see the risen Jesus, and she tells the disciples that she has seen the Lord (20:1–18). Luke writes that Jesus healed her and that she supported Him and the disciples (Luke 8:1–3).
+Магдалину обычно связывают с городом Магдала на Галилейском море. Евангелия не называют её блудницей и не отождествляют с Марией из Вифании или женщиной из Лк 7.	The name Magdalene is usually linked with the town of Magdala on the Sea of Galilee. The Gospels do not call her a prostitute or identify her with Mary of Bethany or the woman in Luke 7.
+Из Магдалы	From Magdala
+Ученица	Disciple
+Шли помазать тело Иисуса	Went to anoint the body of Jesus
+Вместе следовали за Иисусом и возвестили о пустом гробе	Followed Jesus together and told of the empty tomb
+Вместе сопровождали Иисуса	Traveled with Jesus together
+Сообщила ему об открытой гробнице	Told him about the open tomb
+послал к ученикам	sent her to the disciples
+пошёл ко гробу	went to the tomb
+купила ароматы	bought spices
+возвестила апостолам	told the apostles
+помогала своим имением	supported them from her own means
+Женщина, стоявшая у креста Иисуса вместе с Его матерью и Марией Клеоповой.	A woman who stood by the cross of Jesus with His mother and Mary the wife of Clopas.
+Член совета, ученик Иисуса	Council member, disciple of Jesus
+Член совета из Аримафеи и ученик Иисуса, до того тайный из страха перед властями (Ин 19:38). Он просит у Пилата тело и вместе с Никодимом погребает его в новой гробнице в саду (19:38–42). Лука называет его человеком добрым и правдивым, не участвовавшим в решении совета (Лк 23:50–51).	A council member from Arimathea and a disciple of Jesus, until then a secret one for fear of the authorities (John 19:38). He asks Pilate for the body and, together with Nicodemus, buries it in a new tomb in a garden (19:38–42). Luke calls him a good and righteous man who had not agreed to the council’s decision (Luke 23:50–51).
+Из Аримафеи	From Arimathea
+Разрешил забрать тело Иисуса	Allowed him to take the body of Jesus
+принёс благовония	brought spices
+позволил снять тело	allowed him to take the body
+Тайный ученик Иисуса, попросивший у Пилата разрешения снять Его тело (Ин 19:38).	A secret disciple of Jesus who asked Pilate for permission to take away His body (John 19:38).
+Иоанн называет её «Матерь Иисуса» и не называет по имени. Она на браке в Кане (Ин 2:1–5) и у креста, где Иисус поручает её ученику, которого любил (19:25–27). Имя Мария и рассказ о рождении Иисуса есть у Матфея и Луки (Мф 1:18; Лк 1:26–38).	John calls her “the mother of Jesus” and does not give her name. She is at the wedding in Cana (John 2:1–5) and at the cross, where Jesus entrusts her to the disciple He loved (19:25–27). The name Mary and the account of Jesus’ birth are found in Matthew and Luke (Matt 1:18; Luke 1:26–38).
+Христианские традиции по-разному говорят о её почитании. Здесь собрано только то, что есть в тексте.	Christian traditions speak about honoring her in different ways. Only what is in the text is gathered here.
+Сын	Son
+Муж	Husband
+Родственница	Relative
+Возвестил о рождении Иисуса	Announced the birth of Jesus
+Иисус поручил ему заботу о матери	Jesus entrusted His mother to him
+сын	son
+муж	husband
+родственница	relative
+возвестил о Сыне	announced the Son
+благословил	blessed her
+взял к себе	took her into his home
+Мать Иисуса. На браке в Кане она говорит Ему, что вина не хватило (Ин 2:3).	The mother of Jesus. At the wedding in Cana she tells Him the wine has run out (John 2:3).
+Иоанн Зеведеев	John son of Zebedee
+Апостол, сын Зеведея	Apostle, son of Zebedee
+Один из Двенадцати. Сын Зеведея, брат Иакова и соработник Петра.	One of the Twelve. Son of Zebedee, brother of James, and Peter’s co-worker.
+Имя дано в Мф 4:21. Отождествление с любимым учеником следует традиции.	The name is given in Matt 4:21. Identifying him with the beloved disciple follows tradition.
+Апостол	Apostle
+молилась вместе	prayed together
+явился при Преображении	appeared at the Transfiguration
+Иаков Зеведеев	James son of Zebedee
+Один из Двенадцати. Сын Зеведея и брат Иоанна.	One of the Twelve. Son of Zebedee and brother of John.
+Имя дано в Мф 4:21.	The name is given in Matt 4:21.
+Распорядился казнить Иакова	Ordered James’s execution
+казнил мечом	put him to death with the sword
+Законодатель	Lawgiver
+Вождь, который, по книге Исход, вывел Израиль из Египта и передал народу Закон (Исх 12–20). Иоанн пишет: «закон дан чрез Моисея» (Ин 1:17).	The leader who, according to the book of Exodus, brought Israel out of Egypt and gave the people the Law (Exod 12–20). John writes, “the law was given through Moses” (John 1:17).
+Пророк	Prophet
+Вождь Израиля	Leader of Israel
+Пастух	Shepherd
+Древний Египет	Ancient Egypt
+Явление при Преображении	Appearance at the Transfiguration
+Свидетель Преображения	Witness of the Transfiguration
+Дед по отцу	Paternal grandfather
+Двоюродный брат; выступил против Моисея	Cousin; rebelled against Moses
+Племянник	Nephew
+Помощник и преемник Моисея	Moses’ assistant and successor
+После разведки земли уговаривал народ не бояться	After scouting the land, urged the people not to be afraid
+Вместе с Аароном поддерживал руки Моисея	Held up Moses’ hands together with Aaron
+Отказался отпустить народ, затем преследовал его	Refused to let the people go, then pursued him
+Взяла Моисея как сына	Took Moses as her son
+Явился вместе с Моисеем	Appeared together with Moses
+Выступил против Моисея	Rebelled against Moses
+Сопротивлялся Израилю во время странствий	Opposed Israel during the wanderings
+Моисей послал Финееса с войском	Moses sent Phinehas with the army
+Просила Моисея об уделе среди родни	Asked Moses for an inheritance among their relatives
+Назван среди участников выступления	Named among those who rebelled
+Дед по матери, отец Иохаведы	Maternal grandfather, father of Jochebed
+Дядя по отцу, брат Амрама	Uncle, Amram’s brother
+Двоюродный брат	Cousin
+Жена его брата Аарона	Wife of his brother Aaron
+Родственник, которого Моисей звал в путь	A relative Moses invited to travel with them
+Внук, сын Гирсона	Grandson, son of Gershom
+Внук, сын Елиезера	Grandson, son of Eliezer
+Внучатый племянник, внук Аарона	Grandnephew, grandson of Aaron
+беседовал с ним	talked with him
+предложил поставить кущу	offered to put up a shelter
+видел его явление	saw him appear
+дед по отцу	paternal grandfather
+восстал против Моисея	rebelled against Moses
+племянник	nephew
+преемник	successor
+успокаивал народ	calmed the people
+поддержал руки	held up his hands
+отказался отпустить Израиль	refused to let Israel go
+приёмная мать	adoptive mother
+явился вместе	appeared together
+обвинил Моисея	accused Moses
+выступил на бой	came out to fight
+нёс священные сосуды	carried the holy vessels
+просила об уделе	asked for an inheritance
+дед по матери	maternal grandfather
+дядя по отцу	uncle on his father’s side
+двоюродный брат	cousin
+вынес из святилища	carried them from the sanctuary
+жена брата	his brother’s wife
+внук	grandson
+Пророк Северного Израильского царства во времена царя Ахава (3 Цар 17–19). Его возвращения ждали (Мал 4:5), поэтому Иоанна спрашивают: «ты Илия?» (Ин 1:21).	A prophet of the northern kingdom of Israel in the days of King Ahab (1 Kgs 17–19). People expected him to return (Mal 4:5), which is why John is asked, “Are you Elijah?” (John 1:21).
+Северное царство Израиля	The northern kingdom of Israel
+Ученик и преемник	Disciple and successor
+Встретил Авдия на дороге	Met Obadiah on the road
+Приняла Илию в своём доме	Took Elijah into her home
+Противостояние при Ахаве	Confrontation in Ahab’s day
+Угрожала ему через посланника	Threatened him through a messenger
+Передал царю пророчество лично	Delivered the prophecy to the king in person
+Явился вместе с Илией	Appeared together with Elijah
+После молитвы Илии отрок ожил	After Elijah’s prayer the boy came back to life
+стал служить	became his attendant
+известил Ахава	told Ahab
+кормила Илию	fed Elijah
+назвал врагом	called him his enemy
+угрожала через посланца	threatened him through a messenger
+вызвал к себе	summoned him
+воскрешённый отрок	the boy raised to life
+Пророк в Иудее VIII века до н. э.; с его именем связана книга Исаии (Ис 1:1). Иоанн отвечает посланным словами из неё: «я глас вопиющего в пустыне» (Ин 1:23).	A prophet in Judah in the eighth century BC; the book of Isaiah bears his name (Isa 1:1). John answers the envoys with words from it: “I am a voice of one calling in the wilderness” (John 1:23).
+Иудейское царство	The kingdom of Judah
+Пророческая беседа с царём	A prophetic conversation with the king
+Посланцы Езекии	Hezekiah’s envoys
+Назван верным свидетелем Исаии	Called Isaiah’s trustworthy witness
+отказался просить знамения	refused to ask for a sign
+просил знамения	asked for a sign
+просил вознести молитву	asked him to pray
+стал свидетелем	served as a witness
+Муж Марии	Mary’s husband
+Муж Марии из Назарета. У Иоанна Иисуса называют сыном Иосифовым (Ин 1:45; 6:42). Матфей и Лука рассказывают о рождении Иисуса и о том, что Иосиф принял Марию и Младенца (Мф 1:18–25; Лк 2:4–7).	The husband of Mary, from Nazareth. In John, Jesus is called the son of Joseph (John 1:45; 6:42). Matthew and Luke tell of Jesus’ birth and how Joseph took Mary and the child into his care (Matt 1:18–25; Luke 2:4–7).
+Отца Иосифа Матфей называет Иаковом (Мф 1:16), а Лука — Илием (Лк 3:23). Это объясняют по-разному.	Matthew names Joseph’s father as Jacob (Matt 1:16), Luke as Heli (Luke 3:23). There are different explanations for this.
+Плотник	Carpenter
+Назван сыном Иосифа	Called the son of Joseph
+Отец по родословию Матфея	Father, according to Matthew’s genealogy
+назван сыном	called his son
+отец, по Матфею	father, according to Matthew
+благословил Иосифа	blessed Joseph
+Муж Марии. Филипп называет Иисуса сыном Иосифовым, когда рассказывает о Нём Нафанаилу (Ин 1:45).	Mary’s husband. Philip calls Jesus the son of Joseph when he tells Nathanael about Him (John 1:45).
+Патриарх	Patriarch
+Сын Исаака, отец двенадцати сыновей. По книге Бытия, он получил имя Израиль (Быт 32:28). Самарянка вспоминает, что Иаков дал им колодец (Ин 4:12).	Son of Isaac and father of twelve sons. According to Genesis, he was given the name Israel (Gen 32:28). The Samaritan woman recalls that Jacob gave them the well (John 4:12).
+Дед	Grandfather
+Брат-близнец	Twin brother
+Дядя по матери и тесть	Maternal uncle and father-in-law
+Жена и двоюродная сестра	Wife and cousin
+Мать сыновей Иакова	Mother of Jacob’s sons
+Бабушка	Grandmother
+Дядя по отцу	Paternal uncle
+Дочь	Daughter
+Внук	Grandson
+Благословил фараона	Blessed Pharaoh
+Дед со стороны матери	Maternal grandfather
+Вышел говорить с Иаковом	Came out to speak with Jacob
+Просил Дину в жёны в присутствии её отца и братьев	Asked for Dinah’s hand before her father and brothers
+дед	grandfather
+брат-близнец	twin brother
+дядя по матери	uncle on his mother’s side
+дочь	daughter
+спросил о возрасте	asked his age
+пришёл поговорить	came to talk
+просил руки Дины	asked for Dinah’s hand
+Патриарх, которому, по книге Бытия, Бог обещал потомство и благословение народов (Быт 12:1–3; 15:5). У Иоанна собеседники Иисуса называют себя семенем Авраамовым, и спор идёт о том, кого считать его детьми (Ин 8:33–59).	The patriarch to whom, according to Genesis, God promised descendants and a blessing for the nations (Gen 12:1–3; 15:5). In John, those speaking with Jesus call themselves Abraham’s descendants, and the dispute is about who counts as his children (John 8:33–59).
+Жена; Авраам называет её также сестрой по отцу	Wife; Abraham also calls her his half sister
+Жена Авраама и мать Измаила	Wife of Abraham and mother of Ishmael
+Племянница	Niece
+Союзник Авраама	Ally of Abraham
+Противник в походе за Лотом	Opponent in the campaign to rescue Lot
+Встретил и благословил Авраама	Met and blessed Abraham
+Царь Герара, заключил союз	King of Gerar who made a treaty with him
+Продал поле для погребения	Sold him a field for burial
+Племянник, сын Нахора	Nephew, son of Nahor
+Жена его сына Исаака	Wife of his son Isaac
+племянница	niece
+союзник	ally
+противник в бою	opponent in battle
+заключил союз	made a treaty
+продал поле	sold him the field
+невестка	daughter-in-law
+Царь Израиля	King of Israel
+Царь Израиля, родом из Вифлеема. В споре об Иисусе вспоминают, что по Писанию Христос придёт «от семени Давидова» (Ин 7:42). Вне Библии «дом Давида», вероятнее всего, упомянут в надписи из Тель-Дана (IX век до н. э.), хотя некоторые исследователи читают это место иначе.	King of Israel, from Bethlehem. In the dispute about Jesus people recall that, according to Scripture, the Christ will come “from the line of David” (John 7:42). Outside the Bible, the “house of David” is most likely mentioned in the Tel Dan inscription (ninth century BC), though some scholars read that line differently.
+Царь	King
+Израильское царство	Kingdom of Israel
+Воин	Warrior
+Сын и преемник	Son and successor
+Соратник или помощник Давида	David’s companion or helper
+Выступал против Давида	Opposed David
+Личная встреча с Давидом	Met David in person
+Вёл переговоры о присоединении Израиля	Negotiated to bring Israel over to David
+Перешёл на сторону Авессалома	Went over to Absalom’s side
+Поддержал Давида во время бегства	Supported David during his flight
+Давид вернул ему землю и приглашал к столу	David restored his land and invited him to his table
+Говорил с Давидом о доме Саула	Spoke with David about the house of Saul
+Противостояние двух царств	Conflict between two kingdoms
+Тесть Давида, отец Мелхолы	David’s father-in-law, father of Michal
+Брат его жены Мелхолы	Brother of his wife Michal
+спас в бою	saved him in battle
+военачальник	army commander
+воин	warrior
+помазал на царство	anointed him king
+обличил	rebuked him
+велел уйти	told him to leave
+друг	friend
+принёс ефод	brought the ephod
+возвратил ковчег	returned the ark
+ближайший исполнитель	closest officer
+вышел на бой	came out to fight
+метнул копьё	hurled a spear
+злословил	cursed him
+дал Секелаг	gave him Ziklag
+предложил союз	offered an alliance
+примкнул к заговору	joined the conspiracy
+снабжал продовольствием	kept him supplied with food
+поклонился царю	bowed to the king
+привёз припасы	brought supplies
+велел забрать Мелхолу	had Michal taken from him
+Царь Израиля из Вифлеема. В споре об Иисусе вспоминают, что по Писанию Христос придёт из рода Давида (Ин 7:42).	King of Israel, from Bethlehem. In the dispute about Jesus people recall that, according to Scripture, the Christ will come from the line of David (John 7:42).
+Соломон	Solomon
+Сын и преемник Давида, царь Израиля, построивший храм Господу в Иерусалиме.	David’s son and successor, king of Israel, who built the temple of the LORD in Jerusalem.
+Брат по отцу и матери	Full brother
+Брат по отцу	Half brother
+Сестра по отцу	Half sister
+Союзник в строительстве храма	Ally in building the temple
+Поддержал восшествие Соломона	Supported Solomon’s rise to the throne
+Посетила Соломона	Visited Solomon
+Противник Соломона	Solomon’s adversary
+Мастер, вызванный для работ в храме	Craftsman summoned to work on the temple
+Назван другом царя	Called the king’s friend
+Отец жены Соломона	Father of Solomon’s wife
+Мать его сына Ровоама	Mother of his son Rehoboam
+родной брат	full brother
+брат по отцу	half brother
+нарёк Иедидиа	named him Jedidiah
+возглавил войско	took command of the army
+испытывала загадками	tested him with hard questions
+противник	adversary
+восстал против царя	rebelled against the king
+выполнял работы	carried out the work
+друг царя	the king’s friend
+мать его сына	mother of his son
+Симон, отец Иуды	Simon, father of Judas
+Отец Иуды Искариота	Father of Judas Iscariot
+Отец Иуды Искариота, названный в Евангелии от Иоанна.	The father of Judas Iscariot, named in the Gospel of John.
+Иона, отец Петра	John, Peter’s father
+Отец Симона Петра	Father of Simon Peter
+Отец Симона Петра, по имени которого Иисус обращается к ученику.	The father of Simon Peter; Jesus addresses the disciple by his father’s name.
+Зеведей	Zebedee
+Отец Иакова и Иоанна	Father of James and John
+Рыбак, отец призванных Иисусом братьев Иакова и Иоанна.	A fisherman, father of the brothers James and John, whom Jesus called.
+Мать его сыновей	Mother of his sons
+Иисус призвал его сыновей у лодки	Jesus called his sons beside the boat
+мать его сыновей	mother of his sons
+Клеопа	Clopas
+Упомянут по имени Марии	Mentioned through the name of Mary
+Упомянут в связи с именем Марии Клеоповой в рассказе о распятии.	Mentioned in connection with Mary the wife of Clopas in the account of the crucifixion.
+Жена по распространённому чтению	Wife, according to the common reading
+Сестра матери Иисуса	The sister of Jesus’ mother
+Одна из женщин у креста, названная сестрой матери Иисуса.	One of the women at the cross, called the sister of Jesus’ mother.
+Так Евангелие от Иоанна называет ученика, не называя его имени. На вечере он возлежит у груди Иисуса (Ин 13:23), у креста принимает заботу о Его матери (19:26–27) и первым из двоих прибегает к гробнице (20:4).	This is how the Gospel of John refers to a disciple without giving his name. At the supper he reclines at Jesus’ side (John 13:23), at the cross he accepts the care of Jesus’ mother (19:26–27), and he is the first of the two to reach the tomb (20:4).
+Предание называет его апостолом Иоанном (Ириней Лионский, Против ересей 3.1.1); исследователи спорят.	Tradition identifies him as the apostle John (Irenaeus of Lyons, Against Heresies 3.1.1); scholars debate this.
+Имя не названо	Name not given
+любил ученика	loved this disciple
+была ему вверена	was entrusted to him
+Ученик, которого любил Иисус. На вечере возлежал у Его груди.	The disciple whom Jesus loved. He reclined at Jesus’ side at the supper.
+Второй ученик Иоанна Крестителя	The second disciple of John the Baptist
+Ученик Иоанна Крестителя, последовавший за Иисусом вместе с Андреем.	A disciple of John the Baptist who followed Jesus together with Andrew.
+Распорядитель свадебного пира в Кане. Пробует воду, ставшую вином, и, не зная, откуда оно, говорит жениху, что хорошее вино тот сберёг напоследок (Ин 2:8–10).	The master of the wedding banquet at Cana. He tastes the water that has become wine and, not knowing where it came from, tells the bridegroom that he has saved the fine wine until now (John 2:8–10).
+Брак в Кане	Wedding at Cana
+Жених	Bridegroom
+Жених на свадьбе в Кане. Ни его имени, ни имени невесты Иоанн не называет (Ин 2:1–11).	The bridegroom at the wedding in Cana. John gives neither his name nor the bride’s (John 2:1–11).
+Жительница Самарии, с которой Иисус заговорил у колодца Иакова. Разговор начинается с просьбы о воде и доходит до спора о том, где поклоняться Богу. Потом она зовёт жителей города посмотреть на Него (Ин 4:7–30). Имя её в тексте не названо.	A woman of Samaria with whom Jesus began to talk at Jacob’s well. The conversation starts with a request for water and moves on to where God should be worshiped. Then she calls the people of the town to come and see Him (John 4:7–30). The text does not give her name.
+Из Самарии	From Samaria
+попросил воды	asked her for a drink
+Царедворец	Royal official
+Человек на царской службе, вероятно при дворе Ирода Антипы. Приходит из Капернаума в Кану просить за больного сына и верит слову Иисуса ещё до того, как узнаёт о выздоровлении (Ин 4:46–53).	A man in royal service, probably at the court of Herod Antipas. He comes from Capernaum to Cana to plead for his sick son, and he believes Jesus’ word before he learns of the recovery (John 4:46–53).
+Из Капернаума	From Capernaum
+Сын царедворца, который лежал при смерти и выздоровел в тот час, когда Иисус сказал его отцу: «сын твой здоров» (Ин 4:50–53).	The official’s son, who was near death and recovered at the very hour when Jesus told his father, “Your son will live” (John 4:50–53).
+Исцелён Иисусом	Healed by Jesus
+Больной у купальни	The sick man at the pool
+Человек, болевший тридцать восемь лет. У купальни Вифезда Иисус велит ему встать и взять постель; это происходит в субботу, и начинается спор (Ин 5:1–16).	A man who had been ill for thirty-eight years. At the pool of Bethesda Jesus tells him to get up and pick up his mat; it happens on the Sabbath, and a dispute begins (John 5:1–16).
+38 лет болезни	Ill for 38 years
+исцелил его	healed him
+Участник насыщения множества	Part of the feeding of the crowd
+Мальчик, у которого было пять ячменных хлебов и две рыбки (Ин 6:9). Имени его текст не называет.	A boy who had five barley loaves and two small fish (John 6:9). The text does not give his name.
+Женщина, которую книжники и фарисеи привели к Иисусу с обвинением (Ин 8:3–11). Имени её рассказ не называет. В древнейших рукописях этого отрывка нет; в Синодальном переводе он есть.	A woman whom the scribes and Pharisees brought to Jesus with an accusation (John 8:3–11). The account does not give her name. The passage is missing from the oldest manuscripts; the Berean Standard Bible prints it with a note.
+Слепой от рождения	Blind from birth
+Человек, слепой от рождения: умывшись в купальне Силоам, он стал видеть (Ин 9:1–7). Соседи и фарисеи расспрашивают его, а он повторяет, что с ним произошло. В конце он говорит Иисусу: «верую, Господи!» (9:38).	A man blind from birth: after washing in the Pool of Siloam he could see (John 9:1–7). His neighbors and the Pharisees question him, and he keeps telling what happened to him. In the end he says to Jesus, “Lord, I believe” (9:38).
+вернул зрение	restored his sight
+Родители исцелённого Иисусом слепорождённого, подтвердившие, что он родился слепым.	The parents of the man born blind whom Jesus healed; they confirmed that he was born blind.
+Греки, пришедшие на праздник	Greeks who came to the feast
+Просили встречи с Иисусом	Asked to meet Jesus
+Пришедшие на праздник эллины, которые попросили Филиппа показать им Иисуса.	Greeks who came to the feast and asked Philip to let them see Jesus.
+Привратница	Doorkeeper
+Служанка-привратница во дворе первосвященника. Спрашивает Петра, не из учеников ли он этого Человека (Ин 18:17).	The servant girl who kept the door of the high priest’s courtyard. She asks Peter whether he is one of this man’s disciples (John 18:17).
+отрёкся при ней	denied it in front of her
+Один из служителей, стоявших рядом на допросе. Он ударил Иисуса по щеке за ответ первосвященнику (Ин 18:22–23).	One of the officers standing nearby during the questioning. He slapped Jesus in the face for His answer to the high priest (John 18:22–23).
+Служитель	Officer
+Раб первосвященника и родственник Малха. Во дворе спрашивает Петра: «не я ли видел тебя с Ним в саду?» (Ин 18:26).	A servant of the high priest and a relative of Malchus. In the courtyard he asks Peter, “Didn’t I see you with Him in the garden?” (John 18:26).
+Раб	Servant
+отрёкся при нём	denied it in front of him
+Двое распятых вместе с Иисусом	The two crucified with Jesus
+Двое людей, распятых рядом с Иисусом.	Two men crucified on either side of Jesus.
+Один из воинов у креста: он пронзил копьём бок Иисуса, и тотчас истекла кровь и вода (Ин 19:34).	One of the soldiers at the cross: he pierced Jesus’ side with a spear, and immediately blood and water flowed out (John 19:34).
+Два ангела у гробницы	Two angels at the tomb
+Два ангела, которых Мария Магдалина увидела у гробницы Иисуса.	The two angels Mary Magdalene saw at the tomb of Jesus.
+Ангел	Angel
+Двое других учеников	Two other disciples
+Двое учеников, присутствовавших при явлении Иисуса у Тивериадского моря.	Two disciples who were present when Jesus appeared by the Sea of Tiberias.
+Так в Евангелиях названы Иаков, Иосия, Симон и Иуда (Мк 6:3). Степень родства христианские традиции понимают по-разному.	This is what the Gospels call James, Joses, Simon, and Judas (Mark 6:3). Christian traditions understand the degree of kinship differently.
+Иаков, брат Иисуса	James, brother of Jesus
+Руководитель общины в Иерусалиме	Leader of the community in Jerusalem
+Назван в Евангелиях среди братьев Иисуса (Мк 6:3). Павел называет его братом Господним и пишет, что его почитали одним из «столпов» в Иерусалиме (Гал 1:19; 2:9). О его казни рассказывает Иосиф Флавий (Иудейские древности 20.9.1).	Named in the Gospels among the brothers of Jesus (Mark 6:3). Paul calls him the Lord’s brother and writes that he was regarded as one of the “pillars” in Jerusalem (Gal 1:19; 2:9). Josephus tells of his execution (Jewish Antiquities 20.9.1).
+Руководитель общины	Community leader
+Иосий, брат Иисуса	Joses, brother of Jesus
+Назван среди братьев Иисуса	Named among the brothers of Jesus
+Назван в Евангелиях среди братьев Иисуса (Мф 13:55; Мк 6:3). Степень родства христианские традиции понимают по-разному.	Named in the Gospels among the brothers of Jesus (Matt 13:55; Mark 6:3). Christian traditions understand the degree of kinship differently.
+Симон, брат Иисуса	Simon, brother of Jesus
+Иуда, брат Иисуса	Judas, brother of Jesus
+Ирод Антипа	Herod Antipas
+Правитель Галилеи	Ruler of Galilee
+Четвертовластник Галилеи и Переи, сын Ирода Великого. По его приказу Иоанна Крестителя бросили в темницу и казнили (Мк 6:17–29).	Tetrarch of Galilee and Perea, son of Herod the Great. On his orders John the Baptist was imprisoned and executed (Mark 6:17–29).
+Четвертовластник	Tetrarch
+не ответил ему	gave him no answer
+обличил его брак	rebuked his marriage
+Симеон	Simeon
+Житель Иерусалима	A man of Jerusalem
+Житель Иерусалима, которого Лука называет праведным и благочестивым. Он принял Младенца Иисуса на руки в храме и благословил Бога (Лк 2:25–32).	A man of Jerusalem whom Luke calls righteous and devout. He took the child Jesus in his arms in the temple and blessed God (Luke 2:25–32).
+Младенец в храме	The child in the temple
+услышала пророчество	heard the prophecy
+дивился словам	marveled at his words
+Анна-пророчица	Anna the prophetess
+Служила при храме	Served in the temple
+Пророчица и вдова, говорившая о Младенце Иисусе ожидавшим избавления.	A prophetess and widow who spoke about the child Jesus to those who were waiting for redemption.
+Вдова	Widow
+Захария	Zechariah
+Священник, отец Иоанна Крестителя	Priest, father of John the Baptist
+Священник из Авиевой чреды и отец Иоанна Крестителя (Лк 1:5).	A priest of the division of Abijah and the father of John the Baptist (Luke 1:5).
+Священник	Priest
+Елисавета	Elizabeth
+Мать Иоанна Крестителя	Mother of John the Baptist
+Жена священника Захарии, мать Иоанна Крестителя и родственница Марии (Лк 1:5–7, 36).	The wife of the priest Zechariah, mother of John the Baptist, and a relative of Mary (Luke 1:5–7, 36).
+Из рода Аарона	Descendant of Aaron
+Иродиада	Herodias
+Жена Ирода Антипы	Wife of Herod Antipas
+Жена Ирода Антипы, добивавшаяся смерти Иоанна Крестителя.	The wife of Herod Antipas, who sought the death of John the Baptist.
+Первым мужем Иродиады Марк называет Филиппа (Мк 6:17), а Иосиф Флавий — Ирода, сына Ирода Великого (Иудейские древности 18.5.4).	Mark names Philip as the first husband of Herodias (Mark 6:17), Josephus names Herod, son of Herod the Great (Jewish Antiquities 18.5.4).
+обличил её брак	rebuked her marriage
+Тёща Петра	Peter’s mother-in-law
+Исцелена Иисусом в Капернауме	Healed by Jesus in Capernaum
+Тёща Симона Петра, исцелённая Иисусом в доме Симона и Андрея.	Simon Peter’s mother-in-law, healed by Jesus in the house of Simon and Andrew.
+исцелил её	healed her
+Корнилий	Cornelius
+Римский сотник	Roman centurion
+Римский сотник из Кесарии, в доме которого Пётр говорил об Иисусе перед собравшимися язычниками (Деян 10).	A Roman centurion from Caesarea in whose house Peter spoke about Jesus to a gathering of Gentiles (Acts 10).
+Сотник	Centurion
+возвестил ему Христа	proclaimed Christ to him
+Павел	Paul
+Прежде фарисей; по Деяниям и посланиям, апостол, который говорил об Иисусе среди язычников и писал общинам.	Formerly a Pharisee; according to Acts and the letters, an apostle who told the Gentiles about Jesus and wrote to the churches.
+Благовестник	Evangelist
+подал руку общения	gave the right hand of fellowship
+Ирод Агриппа I	Herod Agrippa I
+Царь Иудеи	King of Judea
+Царь Ирод, при котором был казнён Иаков Зеведеев и заключён Пётр.	The King Herod under whom James son of Zebedee was executed and Peter imprisoned.
+заключённый апостол	the imprisoned apostle
+казнённый апостол	the executed apostle
+Жена Пилата	Pilate’s wife
+Передала ему весть о сне	Sent him word of her dream
+Жена Пилата, просившая его не вмешиваться в дело Иисуса.	Pilate’s wife, who asked him to have nothing to do with the case of Jesus.
+Мария Иаковлева	Mary the mother of James
+Последовательница Иисуса	Follower of Jesus
+Мать Иакова и Иосии, стоявшая у креста и пришедшая к гробнице Иисуса.	The mother of James and Joses, who stood by the cross and came to the tomb of Jesus.
+В синоптических Евангелиях названа матерью Иакова и Иосии. Сопоставление с Марией Клеоповой остаётся предположением.	The Synoptic Gospels call her the mother of James and Joses. Identifying her with Mary the wife of Clopas remains a conjecture.
+Саломия	Salome
+Последовательница Иисуса, бывшая у креста и пришедшая к Его гробнице.	A follower of Jesus who was at the cross and came to His tomb.
+Евангелие от Марка называет её Саломией. Её тождество с матерью сыновей Зеведея остаётся предположением.	The Gospel of Mark calls her Salome. Identifying her with the mother of Zebedee’s sons remains a conjecture.
+Гавриил	Gabriel
+Ангел в рассказе Луки	An angel in Luke’s account
+Ангел, возвестивший Захарии рождение Иоанна, а Марии — рождение Иисуса.	The angel who announced the birth of John to Zechariah and the birth of Jesus to Mary.
+приняла весть	received the message
+Мать сыновей Зеведея	Mother of Zebedee’s sons
+Упомянута у Матфея	Mentioned in Matthew
+Мать сыновей Зеведея, обращавшаяся к Иисусу с просьбой о сыновьях.	The mother of Zebedee’s sons, who came to Jesus with a request about them.
+выслушал её просьбу	heard her request
+отец её сыновей	father of her sons
+Иаков, отец Иосифа	Jacob, father of Joseph
+В родословии у Матфея	In Matthew’s genealogy
+Отец Иосифа, мужа Марии, в родословии у Матфея (Мф 1:16). Лука в своём родословии называет отца Иосифа иначе — Илием (Лк 3:23).	The father of Joseph, Mary’s husband, in Matthew’s genealogy (Matt 1:16). Luke’s genealogy gives a different name for Joseph’s father, Heli (Luke 3:23).
+сын, по Матфею	son, according to Matthew
+Амрам	Amram
+Отец Моисея, Аарона и Мариам	Father of Moses, Aaron, and Miriam
+Отец Моисея, Аарона и Мариам, из рода Левия.	The father of Moses, Aaron, and Miriam, from the line of Levi.
+Левит	Levite
+Иохаведа	Jochebed
+Мать Моисея, Аарона и Мариам	Mother of Moses, Aaron, and Miriam
+Мать Моисея, Аарона и Мариам, названная дочерью Левия.	The mother of Moses, Aaron, and Miriam, called a daughter of Levi.
+Аарон	Aaron
+Первосвященник и брат Моисея	High priest and brother of Moses
+Брат Моисея и первосвященник, поставленный на служение Израилю.	The brother of Moses and the high priest appointed to serve Israel.
+Мариам	Miriam
+Пророчица, сестра Моисея	Prophetess, sister of Moses
+Пророчица, сестра Моисея и Аарона, участвовавшая в Исходе.	A prophetess, sister of Moses and Aaron, who took part in the Exodus.
+Сепфора	Zipporah
+Жена Моисея	Wife of Moses
+Жена Моисея и мать его сыновей Гирсама и Елиезера.	The wife of Moses and mother of his sons Gershom and Eliezer.
+Иофор	Jethro
+Священник Мадиамский	Priest of Midian
+Мадиамский священник и тесть Моисея, давший ему совет о суде над народом.	The priest of Midian and father-in-law of Moses, who advised him on judging the people.
+Гирсам	Gershom
+Сын Моисея	Son of Moses
+Сын Моисея и Сепфоры, родившийся во время пребывания Моисея в Мадиаме.	A son of Moses and Zipporah, born while Moses was living in Midian.
+Елиезер	Eliezer
+Сын Моисея и Сепфоры, названный вместе с Гирсамом.	A son of Moses and Zipporah, named together with Gershom.
+Кааф	Kohath
+Дед Моисея	Grandfather of Moses
+Сын Левия и отец Амрама, дед Моисея по семейному перечню Исхода.	Son of Levi and father of Amram; Moses’ grandfather in the family list in Exodus.
+Корей	Korah
+Левит, двоюродный брат Моисея	Levite, cousin of Moses
+Левит из рода Каафа, выступивший против Моисея и Аарона.	A Levite from the line of Kohath who rebelled against Moses and Aaron.
+ответил Корею	answered Korah
+Надав	Nadab
+Сын Аарона, священник	Son of Aaron, priest
+Сын Аарона, призванный к священническому служению.	A son of Aaron called to serve as a priest.
+Авиуд	Abihu
+Елеазар	Eleazar
+Сын Аарона, принявший от него первосвященническое служение.	The son of Aaron who succeeded him as high priest.
+Ифамар	Ithamar
+Сын Аарона, священник и распорядитель работ при скинии.	A son of Aaron, a priest who oversaw the work at the tabernacle.
+Иисус Навин	Joshua
+Преемник Моисея	Moses’ successor
+Помощник и преемник Моисея, возглавивший Израиль при входе в обещанную землю.	Moses’ assistant and successor, who led Israel into the promised land.
+Военачальник	Army commander
+возложил руки	laid his hands on him
+Халев	Caleb
+Соратник Моисея и Иисуса Навина	Companion of Moses and Joshua
+Один из разведчиков Ханаана; по книге Чисел, уговаривал народ не бояться и идти в обещанную землю (Чис 13:31; 14:6–9).	One of the men sent to scout Canaan; according to Numbers, he urged the people not to be afraid and to enter the promised land (Num 13:30; 14:6–9).
+Разведчик	Scout
+послал на разведку	sent him to scout the land
+Ор	Hur
+Поддержал Моисея на холме	Held up Moses’ hands on the hill
+Соратник Моисея и Аарона во время странствий Израиля.	A companion of Moses and Aaron during Israel’s wanderings.
+поднял руки	raised his hands
+Фараон Исхода	Pharaoh of the Exodus
+Царь Египта при Исходе	King of Egypt at the Exodus
+Царь Египта, противившийся освобождению Израиля.	The king of Egypt who resisted Israel’s release.
+Фараон	Pharaoh
+потребовал отпустить народ	demanded that he let the people go
+Дочь фараона	Pharaoh’s daughter
+Дочь египетского фараона, которая нашла младенца Моисея и приняла его как сына.	The daughter of the Egyptian pharaoh, who found the baby Moses and took him as her son.
+Царевна	Princess
+приёмный сын	adopted son
+Елисей	Elisha
+Пророк, преемник Илии	Prophet, Elijah’s successor
+Пророк и преемник Илии в Израиле.	A prophet in Israel and the successor of Elijah.
+призвал к служению	called him to serve
+Авдий	Obadiah
+Начальник дворца Ахава	Head of Ahab’s palace
+Начальник дворца Ахава, укрывший пророков Господа.	The head of Ahab’s palace, who hid the prophets of the LORD.
+Управитель	Steward
+поручил известить Ахава	told him to inform Ahab
+Вдова из Сарепты	The widow of Zarephath
+Дала приют Илии	Gave Elijah shelter
+Вдова, принявшая пророка Илию во время голода.	The widow who took in the prophet Elijah during the famine.
+возвестил Божье слово	told her the word of God
+Ахав	Ahab
+Царь Северного Израильского царства во время служения пророка Илии.	King of the northern kingdom of Israel during the ministry of the prophet Elijah.
+Иезавель	Jezebel
+Жена Ахава	Wife of Ahab
+Супруга царя Ахава, преследовавшая пророков Господа.	The wife of King Ahab, who persecuted the prophets of the LORD.
+Супруга царя	The king’s wife
+истребил пророков	slaughtered the prophets
+Охозия	Ahaziah
+Израильский царь, сын Ахава	King of Israel, son of Ahab
+Сын и преемник Ахава, царь Северного Израильского царства.	Ahab’s son and successor, king of the northern kingdom of Israel.
+предрёк смерть	foretold his death
+Амос, отец Исаии	Amoz, father of Isaiah
+Назван в книге Исаии	Named in the book of Isaiah
+Отец пророка Исаии, названный во вступлении к его книге.	The father of the prophet Isaiah, named in the opening of his book.
+Шеар-ясув	Shear-jashub
+Сын Исаии	Son of Isaiah
+Сын Исаии, которого пророк взял с собой на встречу с царём Ахазом.	The son of Isaiah whom the prophet took with him to meet King Ahaz.
+Магер-шелал-хаш-баз	Maher-shalal-hash-baz
+Сын Исаии, которому было дано имя в связи с пророчеством.	A son of Isaiah whose name was given in connection with a prophecy.
+Ахаз	Ahaz
+Царь Иудеи, к которому в дни войны был послан Исаия.	The king of Judah to whom Isaiah was sent in time of war.
+возвестил знамение	announced the sign to him
+Езекия	Hezekiah
+Царь Иудеи, обращавшийся к Господу за помощью в дни угрозы и болезни.	The king of Judah who turned to the LORD for help in times of threat and illness.
+возвестил исцеление	announced his healing
+Елиаким, сын Хелкии	Eliakim son of Hilkiah
+Начальник дворца Езекии	Head of Hezekiah’s palace
+Начальник дворца Езекии, посланный к пророку Исаии.	The head of Hezekiah’s palace, sent to the prophet Isaiah.
+передал ответ Господа	passed on the LORD’s answer
+Севна	Shebna
+Писец Езекии	Hezekiah’s scribe
+Писец царя Езекии, участвовавший в переговорах с ассирийским посланником.	King Hezekiah’s scribe, who took part in the talks with the Assyrian envoy.
+Писец	Scribe
+Фарра	Terah
+Отец Авраама	Father of Abraham
+Отец Авраама, Нахора и Арана, названный в родословии Сима.	The father of Abraham, Nahor, and Haran, named in the genealogy of Shem.
+Нахор	Nahor
+Брат Авраама	Abraham’s brother
+Брат Авраама и муж Милки, упомянутый в родословии семьи.	Abraham’s brother and the husband of Milcah, mentioned in the family genealogy.
+Аран	Haran
+Брат Авраама, отец Лота	Abraham’s brother, father of Lot
+Брат Авраама и отец Лота, Милки и Иски.	Abraham’s brother and the father of Lot, Milcah, and Iscah.
+Сарра	Sarah
+Жена Авраама, мать Исаака	Wife of Abraham, mother of Isaac
+Жена Авраама и мать обетованного сына Исаака.	The wife of Abraham and mother of the promised son, Isaac.
+Хеттура	Keturah
+Жена Авраама	Wife of Abraham
+Жена Авраама, родившая ему шестерых сыновей.	A wife of Abraham who bore him six sons.
+Агарь	Hagar
+Мать Измаила	Mother of Ishmael
+Египетская служанка Сарры и мать Измаила.	Sarah’s Egyptian servant and the mother of Ishmael.
+Служанка	Servant woman
+Исаак	Isaac
+Сын Авраама, отец Иакова и Исава	Son of Abraham, father of Jacob and Esau
+Патриарх, сын Авраама и Сарры, отец Исава и Иакова.	A patriarch, son of Abraham and Sarah, father of Esau and Jacob.
+Измаил	Ishmael
+Сын Авраама и Агари	Son of Abraham and Hagar
+Сын Авраама и Агари, от которого, по книге Бытия, произошло двенадцать княжеских родов.	The son of Abraham and Hagar from whom, according to Genesis, twelve princes descended.
+Зимран	Zimran
+Сын Авраама и Хеттуры	Son of Abraham and Keturah
+Один из шести сыновей Авраама и Хеттуры.	One of the six sons of Abraham and Keturah.
+Иокшан	Jokshan
+Медан	Medan
+Мадиан	Midian
+Ишбак	Ishbak
+Шуах	Shuah
+Лот	Lot
+Племянник Авраама	Abraham’s nephew
+Племянник Авраама, которого тот освободил из плена.	Abraham’s nephew, whom he freed from captivity.
+дядя	uncle
+Милка	Milcah
+Племянница Авраама	Abraham’s niece
+Дочь Арана и жена Нахора, брата Авраама.	The daughter of Haran and wife of Nahor, Abraham’s brother.
+Иска	Iscah
+Дочь Арана и сестра Милки, названная в родословии семьи Авраама.	The daughter of Haran and sister of Milcah, named in the genealogy of Abraham’s family.
+Исав	Esau
+Брат-близнец Иакова	Jacob’s twin brother
+Старший сын Исаака и Ревекки, брат-близнец Иакова; назван также Едомом.	The elder son of Isaac and Rebekah, Jacob’s twin brother; also called Edom.
+Едом	Edom
+Мамре	Mamre
+Один из союзников Авраама, названных в рассказе о походе для освобождения Лота.	One of Abraham’s allies named in the account of the campaign to free Lot.
+Эшкол	Eshcol
+Анер	Aner
+Кедорлаомер	Chedorlaomer
+Царь Елама	King of Elam
+Царь Елама, возглавивший поход, во время которого взяли в плен Лота (Быт 14).	The king of Elam who led the campaign in which Lot was taken captive (Gen 14).
+Елам	Elam
+разбил его войско	defeated his army
+Мелхиседек	Melchizedek
+Царь Салима и священник	King of Salem and priest
+Царь Салима и священник Бога Всевышнего, благословивший Авраама.	The king of Salem and priest of God Most High, who blessed Abraham.
+дал десятину	gave him a tenth
+Авимелех	Abimelech
+Царь Герара при Аврааме	King of Gerar in Abraham’s time
+Царь Герара, с которым Авраам заключил союз.	The king of Gerar with whom Abraham made a treaty.
+Герарское царство	Kingdom of Gerar
+Ефрон	Ephron
+Продал Аврааму поле с пещерой	Sold Abraham a field with a cave
+Хеттеянин, у которого Авраам купил поле и пещеру для погребения.	The Hittite from whom Abraham bought a field and a cave for burial.
+Землевладелец	Landowner
+купил поле	bought the field
+Ревекка	Rebekah
+Жена Исаака, мать Иакова и Исава	Wife of Isaac, mother of Jacob and Esau
+Жена Исаака и мать близнецов Исава и Иакова.	The wife of Isaac and mother of the twins Esau and Jacob.
+свёкор	father-in-law
+Лаван	Laban
+Дядя и тесть Иакова	Jacob’s uncle and father-in-law
+Брат Ревекки и отец Лии и Рахили, у которого служил Иаков.	Rebekah’s brother and the father of Leah and Rachel, for whom Jacob worked.
+Лия	Leah
+Жена Иакова	Wife of Jacob
+Жена Иакова и мать шести его сыновей и Дины.	The wife of Jacob and mother of six of his sons and of Dinah.
+Рахиль	Rachel
+Жена Иакова и мать Иосифа и Вениамина.	The wife of Jacob and mother of Joseph and Benjamin.
+Валла	Bilhah
+Мать Дана и Неффалима	Mother of Dan and Naphtali
+Служанка Рахили и мать Дана и Неффалима.	Rachel’s servant and the mother of Dan and Naphtali.
+Зелфа	Zilpah
+Мать Гада и Асира	Mother of Gad and Asher
+Служанка Лии и мать Гада и Асира.	Leah’s servant and the mother of Gad and Asher.
+Рувим	Reuben
+Первенец Иакова	Jacob’s firstborn
+Первенец Иакова и Лии, родоначальник одного из колен Израиля.	The firstborn of Jacob and Leah, founder of one of the tribes of Israel.
+Родоначальник колена	Founder of a tribe
+Симеон, сын Иакова	Simeon, son of Jacob
+Один из сыновей Иакова	One of Jacob’s sons
+Сын Иакова и Лии, родоначальник одного из колен Израиля.	A son of Jacob and Leah, founder of one of the tribes of Israel.
+Левий	Levi
+Сын Иакова	Son of Jacob
+Сын Иакова и Лии, родоначальник колена Левия.	A son of Jacob and Leah, founder of the tribe of Levi.
+внук по дочери	grandson through his daughter
+Иуда, сын Иакова	Judah, son of Jacob
+Сын Иакова и Лии, родоначальник колена Иуды. Назван в родословии Иисуса.	A son of Jacob and Leah, founder of the tribe of Judah. Named in the genealogy of Jesus.
+Иссахар	Issachar
+Завулон	Zebulun
+Правитель в Египте	Ruler in Egypt
+Сын Иакова и Рахили: братья продали его в Египет, где он стал правителем при фараоне (Быт 37–41). Колодец у Сихаря находится рядом с участком, который Иаков дал Иосифу (Ин 4:5–6).	A son of Jacob and Rachel: his brothers sold him into Egypt, where he became a ruler under Pharaoh (Gen 37–41). The well near Sychar lies beside the plot of ground Jacob gave to Joseph (John 4:5–6).
+Правитель	Ruler
+Толкователь снов	Interpreter of dreams
+Вениамин	Benjamin
+Младший сын Иакова	Jacob’s youngest son
+Младший сын Иакова и Рахили, родоначальник одного из колен Израиля.	The youngest son of Jacob and Rachel, founder of one of the tribes of Israel.
+Дан	Dan
+Сын Иакова и Валлы, родоначальник одного из колен Израиля.	A son of Jacob and Bilhah, founder of one of the tribes of Israel.
+Неффалим	Naphtali
+Гад, сын Иакова	Gad, son of Jacob
+Сын Иакова и Зелфы, родоначальник одного из колен Израиля.	A son of Jacob and Zilpah, founder of one of the tribes of Israel.
+Асир	Asher
+Дина	Dinah
+Дочь Иакова и Лии	Daughter of Jacob and Leah
+Дочь Иакова и Лии, о которой говорится в рассказе о Сихеме.	The daughter of Jacob and Leah, spoken of in the account of Shechem.
+Ефрем	Ephraim, son of Joseph
+Сын Иосифа, внук Иакова	Son of Joseph, grandson of Jacob
+Сын Иосифа и Асенефы, благословлённый своим дедом Иаковом.	The son of Joseph and Asenath, blessed by his grandfather Jacob.
+Манассия	Manasseh
+Первенец Иосифа и Асенефы, благословлённый своим дедом Иаковом.	The firstborn of Joseph and Asenath, blessed by his grandfather Jacob.
+Фараон при Иосифе	Joseph’s Pharaoh
+Царь Египта при Иосифе	King of Egypt in Joseph’s time
+Царь Египта, доверивший Иосифу управление страной.	The king of Egypt who put Joseph in charge of the country.
+Иессей	Jesse
+Отец Давида	Father of David
+Отец Давида, из семьи которого Самуил помазал будущего царя.	The father of David; from his family Samuel anointed the future king.
+Елиав	Eliab
+Старший брат Давида	David’s eldest brother
+Старший сын Иессея и брат Давида. Служил в войске Саула.	Jesse’s eldest son and David’s brother. Served in Saul’s army.
+Аминадав	Abinadab
+Брат Давида	David’s brother
+Брат Давида, служивший в войске Саула.	David’s brother, who served in Saul’s army.
+Самма	Shammah
+Нафанаил, брат Давида	Nethanel, brother of David
+Сын Иессея	Son of Jesse
+Сын Иессея и брат Давида, названный в перечне семьи.	A son of Jesse and brother of David, named in the family list.
+Раддай	Raddai
+Оцем	Ozem
+Саруия	Zeruiah
+Сестра Давида, мать Иоава	David’s sister, mother of Joab
+Сестра Давида и мать Авессы, Иоава и Асаила.	David’s sister and the mother of Abishai, Joab, and Asahel.
+Авигея, сестра Давида	Abigail, David’s sister
+Мать Амессы	Mother of Amasa
+Сестра Давида и мать Амессы.	David’s sister and the mother of Amasa.
+Авесса	Abishai
+Племянник Давида и воин	David’s nephew and warrior
+Племянник Давида и воин, участвовавший в его походах.	David’s nephew, a warrior who took part in his campaigns.
+Иоав	Joab
+Племянник Давида и военачальник	David’s nephew and army commander
+Племянник Давида, возглавлявший его войско.	David’s nephew, who commanded his army.
+Асаил	Asahel
+Брат Иоава и воин Давида, погибший в бою с Авениром.	Joab’s brother and one of David’s warriors, killed in battle by Abner.
+Амесса	Amasa
+Племянник Давида, назначенный военачальником сначала Авессаломом, а затем Давидом.	David’s nephew, made army commander first by Absalom and then by David.
+Вирсавия	Bathsheba
+Жена Давида, мать Соломона	Wife of David, mother of Solomon
+Жена Давида и мать царя Соломона.	The wife of David and mother of King Solomon.
+Мелхола	Michal
+Дочь Саула, жена Давида	Saul’s daughter, David’s wife
+Дочь Саула и жена Давида, помогавшая ему спастись от преследования.	Saul’s daughter and David’s wife, who helped him escape his pursuers.
+Авигея из Кармила	Abigail of Carmel
+Жена Давида	Wife of David
+Жена Навала, удержавшая Давида от мести. Позднее стала женой Давида.	The wife of Nabal, who kept David from taking revenge. She later became David’s wife.
+Ахиноама	Ahinoam
+Жена Давида, мать Амнона	Wife of David, mother of Amnon
+Жена Давида из Изрееля и мать Амнона.	David’s wife from Jezreel and the mother of Amnon.
+Мааха	Maacah
+Жена Давида, мать Авессалома	Wife of David, mother of Absalom
+Дочь царя Фалмая, жена Давида и мать Авессалома.	The daughter of King Talmai, wife of David, and mother of Absalom.
+Аггифа	Haggith
+Жена Давида, мать Адонии	Wife of David, mother of Adonijah
+Жена Давида и мать Адонии.	The wife of David and mother of Adonijah.
+Авитала	Abital
+Жена Давида, мать Сафатии	Wife of David, mother of Shephatiah
+Жена Давида и мать Сафатии.	The wife of David and mother of Shephatiah.
+Аглая	Eglah
+Жена Давида, мать Ифреама	Wife of David, mother of Ithream
+Жена Давида и мать Ифреама.	The wife of David and mother of Ithream.
+Амнон	Amnon
+Первенец Давида	David’s firstborn
+Первенец Давида, сын Ахиноамы.	David’s firstborn, the son of Ahinoam.
+Сын царя	The king’s son
+Далуия	Chileab
+Сын Давида и Авигеи	Son of David and Abigail
+Сын Давида и Авигеи из Кармила.	The son of David and Abigail of Carmel.
+Синодальный перевод называет его Далуией (1 Пар 3:1	1 Chronicles calls him Daniel (1 Chr 3:1)
+в еврейском тексте 2 Цар 3:3 стоит имя Килав.	2 Samuel 3:3 gives the name Chileab.
+Авессалом	Absalom
+Сын Давида, поднял мятеж	David’s son who led a revolt
+Сын Давида, поднявший мятеж против отца.	The son of David who led a revolt against his father.
+Адония	Adonijah
+Сын Давида, претендовал на престол	David’s son who claimed the throne
+Сын Давида, заявивший притязание на престол до воцарения Соломона.	The son of David who laid claim to the throne before Solomon became king.
+Сафатия	Shephatiah
+Сын Давида и Авиталы	Son of David and Abital
+Сын Давида и Авиталы.	The son of David and Abital.
+Ифреам	Ithream
+Сын Давида и Аглаи	Son of David and Eglah
+Сын Давида и Аглаи.	The son of David and Eglah.
+Шима	Shimea
+Сын Давида и Вирсавии	Son of David and Bathsheba
+Один из сыновей Давида и Вирсавии, названных в семейном перечне.	One of the sons of David and Bathsheba named in the family list.
+Шовав	Shobab
+Нафан, сын Давида	Nathan, son of David
+Ивхар	Ibhar
+Сын Давида	Son of David
+Один из сыновей Давида, названных в перечне его семьи.	One of the sons of David named in the list of his family.
+Елишама (1 Пар 3:6)	Elishama (1 Chr 3:6)
+Елифелет (1 Пар 3:6)	Eliphelet (1 Chr 3:6)
+Ногаг	Nogah
+Нефег	Nepheg
+Иафиа	Japhia
+Елишама (1 Пар 3:8)	Elishama (1 Chr 3:8)
+Елиада	Eliada
+Елифелет (1 Пар 3:8)	Eliphelet (1 Chr 3:8)
+Фамарь, дочь Давида	Tamar, daughter of David
+Сестра Авессалома	Sister of Absalom
+Дочь Давида и сестра Авессалома.	The daughter of David and sister of Absalom.
+Самуил	Samuel
+Пророк, помазал Давида	Prophet who anointed David
+Пророк и судья Израиля, помазавший Саула и Давида.	A prophet and judge of Israel who anointed Saul and David.
+Судья	Judge
+Ионафан	Jonathan
+Сын Саула, друг Давида	Saul’s son, David’s friend
+Сын царя Саула и близкий друг Давида.	The son of King Saul and David’s close friend.
+Муж его сестры Мелхолы	Husband of his sister Michal
+Нафан, пророк	Nathan the prophet
+Пророк при Давиде и Соломоне	Prophet in the days of David and Solomon
+Пророк при Давиде и Соломоне: в книгах Царств приходит к Давиду с посланиями от Господа и поддерживает воцарение Соломона (2 Цар 7; 12; 3 Цар 1).	A prophet in the days of David and Solomon: in Samuel and Kings he comes to David with messages from the LORD and supports Solomon’s accession (2 Sam 7; 12; 1 Kgs 1).
+признал свой грех	confessed his sin
+получил имя Иедидиа	received the name Jedidiah
+Гад, пророк	Gad the prophet
+Пророк при Давиде	Prophet in David’s time
+Пророк при дворе Давида; по книгам Царств, передавал ему слова от Господа (1 Цар 22:5; 2 Цар 24:11–14).	A prophet at David’s court; according to the books of Samuel, he brought him words from the LORD (1 Sam 22:5; 2 Sam 24:11–14).
+послушался пророка	obeyed the prophet
+Хусий	Hushai
+Советник и союзник Давида	David’s adviser and ally
+Друг и советник Давида, помогавший ему во время мятежа Авессалома.	David’s friend and adviser, who helped him during Absalom’s revolt.
+Советник	Adviser
+поручил расстроить совет	sent him to frustrate the counsel
+Авиафар	Abiathar
+Священник при Давиде	Priest in David’s time
+Священник, который служил при Давиде и позднее был отстранён Соломоном.	A priest who served under David and was later removed by Solomon.
+попросил принести ефод	asked him to bring the ephod
+Садок	Zadok
+Священник при Давиде и Соломоне	Priest in the days of David and Solomon
+Священник при Давиде и Соломоне, участвовавший в помазании Соломона.	A priest in the days of David and Solomon who took part in anointing Solomon.
+велел вернуть ковчег	told him to take the ark back
+Ванея	Benaiah
+Военачальник Давида и Соломона	Commander under David and Solomon
+Военачальник, служивший Давиду и возглавивший войско Соломона.	A commander who served David and led Solomon’s army.
+назначил исполнителем	gave him his orders
+поставил военачальником	made him army commander
+Голиаф	Goliath
+Филистимский воин из Гефа	Philistine warrior from Gath
+Филистимский воин из Гефа, побеждённый Давидом.	A Philistine warrior from Gath, defeated by David.
+Гефское царство	Kingdom of Gath
+одолел пращой	defeated him with a sling
+Саул	Saul
+Первый царь Израиля	First king of Israel
+Первый царь Израиля, помазанный Самуилом.	The first king of Israel, anointed by Samuel.
+служил военачальником	served as army commander
+Семей	Shimei
+Проклинал Давида при его бегстве	Cursed David as he fled
+Человек из рода Саула, проклинавший Давида во время его бегства.	A man from Saul’s clan who cursed David during his flight.
+велел не трогать	ordered him left alone
+Анхус	Achish
+Царь Гефа	King of Gath
+Царь Гефа, при котором Давид нашёл убежище от Саула.	The king of Gath with whom David found refuge from Saul.
+попросил место	asked him for a place to live
+Урия Хеттеянин	Uriah the Hittite
+Воин Давида, муж Вирсавии	David’s warrior, husband of Bathsheba
+Воин Давида и муж Вирсавии, погибший в деле, устроенном по приказу Давида.	David’s warrior and the husband of Bathsheba, killed in battle by David’s arrangement.
+устроил его гибель	arranged his death
+Дочь фараона, жена Соломона	Pharaoh’s daughter, Solomon’s wife
+Египетская царевна	Egyptian princess
+Дочь египетского фараона, ставшая женой Соломона.	The daughter of an Egyptian pharaoh who became Solomon’s wife.
+Ровоам	Rehoboam
+Сын и преемник Соломона	Solomon’s son and successor
+Сын и преемник Соломона, во время правления которого царство разделилось.	Solomon’s son and successor, in whose reign the kingdom was divided.
+Тафафь	Taphath
+Дочь Соломона	Daughter of Solomon
+Дочь Соломона, названная женой одного из его приставников.	A daughter of Solomon, named as the wife of one of his governors.
+Васемафа	Basemath
+Дочь Соломона и жена Ахимааса, названного среди приставников царя.	A daughter of Solomon and the wife of Ahimaaz, named among the king’s governors.
+Хирам	Hiram
+Царь Тира, союзник Соломона	King of Tyre, Solomon’s ally
+Царь Тира, поддерживавший отношения с Давидом и поставлявший Соломону материалы для храма.	The king of Tyre, who kept up ties with David and supplied Solomon with materials for the temple.
+Тирское царство	Kingdom of Tyre
+Царица Савская	Queen of Sheba
+Савская царица, пришедшая испытать мудрость Соломона.	The queen of Sheba, who came to test Solomon’s wisdom.
+Царица	Queen
+Савское царство	Kingdom of Sheba
+ответил на загадки	answered her questions
+Адер Идумеянин	Hadad the Edomite
+Потомок царского рода Едома, названный противником Соломона.	A descendant of the royal line of Edom, called Solomon’s adversary.
+Разон	Rezon
+Противник Соломона, ставший правителем в Дамаске.	Solomon’s adversary, who became ruler in Damascus.
+Арам-Дамаск	Aram-Damascus
+Иеровоам	Jeroboam
+Противник Соломона, позднее царь Израиля	Solomon’s adversary, later king of Israel
+Служил при Соломоне, а после разделения царства стал царём северных колен Израиля.	Served under Solomon and, after the kingdom was divided, became king of the northern tribes of Israel.
+хотел умертвить	tried to kill him
+Август	Augustus
+Римский император	Roman emperor
+Римский император, издавший повеление о переписи в рассказе Луки.	The Roman emperor who issued the census decree in Luke’s account.
+Император	Emperor
+Ирод Великий	Herod the Great
+Царь Иудеи при рождении Иисуса	King of Judea when Jesus was born
+Царь Ирод, при котором, по Евангелию от Матфея, родился Иисус.	The King Herod in whose reign, according to the Gospel of Matthew, Jesus was born.
+преследуемый Младенец	the child he hunted
+Квириний	Quirinius
+Правитель Сирии, упомянутый у Луки	Governor of Syria mentioned by Luke
+Назван правителем Сирии в рассказе Луки о переписи.	Named as governor of Syria in Luke’s account of the census.
+По Иосифу Флавию, перепись Квириния прошла в 6 году н. э. (Иудейские древности 18.1.1). Как это согласуется с датой у Луки, исследователи спорят.	According to Josephus, the census of Quirinius took place in AD 6 (Jewish Antiquities 18.1.1). Scholars debate how this fits with Luke’s dating.
+Наместник	Governor
+Архелай	Archelaus
+Сын Ирода, правитель Иудеи	Son of Herod, ruler of Judea
+Сын Ирода, правивший Иудеей после своего отца.	The son of Herod who ruled Judea after his father.
+Тиверий	Tiberius
+Римский император, годом правления которого Лука датирует начало проповеди Иоанна.	The Roman emperor by whose reign Luke dates the start of John’s preaching.
+Филипп-четвертовластник	Philip the tetrarch
+Правитель Итуреи и Трахонитиды	Ruler of Ituraea and Trachonitis
+Брат Ирода Антипы и четвертовластник, названный в начале проповеди Иоанна.	The brother of Herod Antipas, a tetrarch named at the start of John’s preaching.
+Лисаний	Lysanias
+Правитель Авилинеи	Ruler of Abilene
+Четвертовластник Авилинеи, названный Лукой при начале проповеди Иоанна.	The tetrarch of Abilene, named by Luke at the start of John’s preaching.
+Матфей	Matthew
+Мытарь и апостол	Tax collector and apostle
+Мытарь, которого Иисус призвал в число Двенадцати.	A tax collector whom Jesus called to be one of the Twelve.
+Мытарь	Tax collector
+Варфоломей	Bartholomew
+Один из Двенадцати апостолов, названный в евангельских списках.	One of the Twelve Apostles, named in the Gospel lists.
+избрал апостолом	chose him as an apostle
+Иаков Алфеев	James son of Alphaeus
+Один из Двенадцати апостолов, названный сыном Алфея.	One of the Twelve Apostles, called the son of Alphaeus.
+Симон Зилот	Simon the Zealot
+Один из Двенадцати апостолов, названный Зилотом.	One of the Twelve Apostles, called the Zealot.
+Матфий	Matthias
+Избран вместо Иуды Искариота	Chosen in place of Judas Iscariot
+Ученик, избранный в число апостолов после Иуды Искариота.	A disciple chosen to join the apostles after Judas Iscariot.
+выступил перед народом	spoke to the people
+Иосиф Варсава	Joseph Barsabbas
+Также назван Иустом	Also called Justus
+Ученик по прозвищу Иуст, один из двух кандидатов на место Иуды Искариота.	A disciple also known as Justus, one of the two candidates to take the place of Judas Iscariot.
+Иоанна	Joanna
+Последовательница Иисуса, жена Хузы	Follower of Jesus, wife of Chuza
+Последовательница Иисуса, помогавшая Ему и ученикам своим имуществом.	A follower of Jesus who supported Him and the disciples from her own means.
+Поддерживала служение Иисуса	Supported Jesus’ ministry
+принимал её помощь	received her support
+Сусанна	Susanna
+Одна из женщин, помогавших Иисусу и ученикам своим имуществом.	One of the women who supported Jesus and the disciples from their own means.
+Хуза	Chuza
+Домоправитель Ирода Антипы	Household manager of Herod Antipas
+Домоправитель Ирода Антипы и муж Иоанны.	The household manager of Herod Antipas and the husband of Joanna.
+Иаир	Jairus
+Начальник синагоги	Synagogue leader
+Начальник синагоги, обратившийся к Иисусу за помощью для дочери.	A synagogue leader who came to Jesus asking for help for his daughter.
+пошёл с ним	went with him
+Вартимей	Bartimaeus
+Исцелённый у Иерихона	Healed near Jericho
+Слепой человек, которому Иисус вернул зрение у Иерихона.	A blind man whose sight Jesus restored near Jericho.
+Закхей	Zacchaeus
+Начальник мытарей в Иерихоне	Chief tax collector in Jericho
+Начальник мытарей, принявший Иисуса у себя в доме.	A chief tax collector who welcomed Jesus into his home.
+Начальник мытарей	Chief tax collector
+пришёл к нему	came to his house
+Симон Киринеянин	Simon of Cyrene
+Человек из Киринеи, которого заставили нести крест Иисуса.	A man from Cyrene who was forced to carry the cross of Jesus.
+ведомый на распятие	being led to be crucified
+Клеопа из Эммауса	Cleopas of Emmaus
+Ученик по дороге в Эммаус	A disciple on the road to Emmaus
+Один из двух учеников, которые по дороге в Эммаус, по рассказу Луки, встретили воскресшего Иисуса (Лк 24:13–35).	One of the two disciples who, in Luke’s account, met the risen Jesus on the road to Emmaus (Luke 24:13–35).
+Лука называет Клеопой одного из путников. В тексте он не отождествлён с Клеопой из Ин 19:25.	Luke names one of the travelers Cleopas. The text does not identify him with the Clopas of John 19:25.
+Стефан	Stephen
+Один из семи служителей	One of the seven
+Один из семи избранных для служения в общине, свидетельствовавший об Иисусе.	One of the seven chosen to serve in the community, who testified about Jesus.
+Один из семи	One of the Seven
+Филипп-благовестник	Philip the evangelist
+Благовестник и один из семи, избранных для служения общине.	An evangelist and one of the seven chosen to serve the community.
+Варнава	Barnabas
+Сотрудник первых общин	Co-worker of the first churches
+Спутник и соработник Павла; по книге Деяний, вместе с ним ходил по городам и говорил об Иисусе (Деян 13–14).	Paul’s companion and co-worker; according to Acts, he traveled from town to town with him, speaking about Jesus (Acts 13–14).
+Иоанн Марк	John Mark
+Сотрудник Петра и Варнавы	Co-worker of Peter and Barnabas
+Спутник Павла и Варнавы, известный под двумя именами — Иоанн и Марк (Деян 12:12, 25).	A companion of Paul and Barnabas, known by two names, John and Mark (Acts 12:12, 25).
+назвал своим сыном	called him his son
+Силуан	Silvanus
+Упомянут в конце Первого послания Петра	Mentioned at the end of 1 Peter
+Назван верным братом в Первом послании Петра и связан с передачей письма.	Called a faithful brother in 1 Peter and linked with the sending of the letter.
+написал через него	wrote through him
+Гамалиил	Gamaliel
+Законоучитель в Иерусалиме	Teacher of the Law in Jerusalem
+Фарисей и законоучитель, призвавший совет воздержаться от расправы над апостолами.	A Pharisee and teacher of the Law who urged the council not to harm the apostles.
+Законоучитель	Teacher of the Law
+Сапфира	Sapphira
+Жена Анании	Wife of Ananias
+Жена Анании, участвовавшая в обмане общины о выручке от продажи имущества.	The wife of Ananias, who took part in deceiving the community about the money from the sale of property.
+обличил обман	exposed the deception
+Анания, муж Сапфиры	Ananias, husband of Sapphira
+Участник эпизода в Иерусалиме	Part of an episode in Jerusalem
+Муж Сапфиры, утаивший часть выручки от продажи имущества.	The husband of Sapphira, who kept back part of the money from the sale of property.
+Тавифа	Tabitha
+Ученица из Иоппии	Disciple from Joppa
+Ученица из Иоппии, известная добрыми делами и милостыней.	A disciple from Joppa known for her good works and acts of charity.
+вернул к жизни	brought her back to life
+Симон-кожевник	Simon the tanner
+Хозяин дома в Иоппии	Owner of a house in Joppa
+Кожевник из Иоппии, в чьём доме остановился Пётр.	A tanner from Joppa in whose house Peter stayed.
+Кожевник	Tanner
+гостил у него	stayed with him
+Мария, мать Марка	Mary, mother of Mark
+В её доме собирались верующие	Believers gathered in her house
+Мать Иоанна Марка, в доме которой верующие собирались для молитвы.	The mother of John Mark, in whose house believers gathered to pray.
+Рода	Rhoda
+Служанка из дома Марии	Servant girl in Mary’s house
+Служанка, узнавшая голос Петра у ворот дома Марии.	The servant girl who recognized Peter’s voice at the gate of Mary’s house.
+постучался у ворот	knocked at the gate
+Симон из Самарии	Simon of Samaria
+Волхв, споривший с апостолами	A sorcerer who clashed with the apostles
+Самарийский волхв; по книге Деяний, предлагал апостолам деньги за власть передавать Святого Духа (Деян 8:9–24).	A Samaritan sorcerer; according to Acts, he offered the apostles money for the power to give the Holy Spirit (Acts 8:9–24).
+Волхв	Sorcerer
+призвал к покаянию	called him to repent
+возлагал руки	laid hands on people
+Авенир	Abner
+Военачальник Саула	Saul’s army commander
+Военачальник Саула, после его смерти поставивший Иевосфея царём.	Saul’s army commander, who made Ish-bosheth king after Saul’s death.
+согласился на союз	agreed to an alliance
+Иевосфей	Ish-bosheth
+Сын Саула, соперник Давида	Saul’s son, David’s rival
+Сын Саула, поставленный царём над Израилем в годы соперничества с Давидом.	A son of Saul, made king over Israel during the years of rivalry with David.
+потребовал вернуть Мелхолу	demanded Michal back
+Мемфивосфей	Mephibosheth
+Сын Ионафана	Son of Jonathan
+Сын Ионафана, которого Давид принял при своём дворе.	The son of Jonathan whom David welcomed at his court.
+возвратил поля	gave him back the land
+Сива	Ziba
+Слуга из дома Саула	Servant from Saul’s house
+Слуга из дома Саула, которому Давид поручил заботу об имении Мемфивосфея.	A servant from Saul’s house whom David put in charge of Mephibosheth’s estate.
+Слуга	Attendant
+отдал владения	gave him the property
+Ахитофел	Ahithophel
+Советник, примкнувший к Авессалому	Adviser who joined Absalom
+Советник Давида, примкнувший к Авессалому во время мятежа.	David’s adviser, who joined Absalom during the revolt.
+просил разрушить совет	prayed that his counsel would fail
+Верзеллий	Barzillai
+Помог Давиду в Маханаиме	Helped David at Mahanaim
+Помог Давиду во время его бегства из Иерусалима.	Helped David during his flight from Jerusalem.
+позвал в Иерусалим	invited him to Jerusalem
+Иефер Измаильтянин	Jether the Ishmaelite
+Отец Амессы	Father of Amasa
+Отец Амессы, названный в семейном перечне Давида.	The father of Amasa, named in the list of David’s family.
+Фалмай	Talmai
+Царь Гессура, отец Маахи	King of Geshur, father of Maacah
+Царь Гессура и отец Маахи, матери Авессалома.	The king of Geshur and the father of Maacah, Absalom’s mother.
+Гессурское царство	Kingdom of Geshur
+Аннон	Hanun
+Сын Нааса, царь Аммонитян	Son of Nahash, king of the Ammonites
+Сын Нааса и царь аммонитян во время Давида.	The son of Nahash and king of the Ammonites in David’s time.
+Аммон	Ammon
+Навал	Nabal
+Первый муж Авигеи	Abigail’s first husband
+Состоятельный владелец стад и первый муж Авигеи.	A wealthy owner of flocks and Abigail’s first husband.
+Владелец стад	Owner of flocks
+Хирам, мастер из Тира	Hiram, craftsman from Tyre
+Изготовил изделия для храма	Made furnishings for the temple
+Мастер по бронзе из Тира, изготовивший изделия для храма Соломона.	A bronze worker from Tyre who made furnishings for Solomon’s temple.
+Мастер по бронзе	Bronze craftsman
+пригласил из Тира	invited him from Tyre
+Ахия Силомлянин	Ahijah the Shilonite
+Пророк при Соломоне и Иеровоаме	Prophet in the days of Solomon and Jeroboam
+Пророк, возвестивший Иеровоаму разделение царства.	The prophet who told Jeroboam that the kingdom would be divided.
+Фараон, тесть Соломона	Pharaoh, Solomon’s father-in-law
+Захватил Газер и дал дочери	Captured Gezer and gave it to his daughter
+Египетский фараон, дочь которого стала женой Соломона.	The Egyptian pharaoh whose daughter became Solomon’s wife.
+Елихореф	Elihoreph
+Писец при Соломоне	Scribe under Solomon
+Один из царских писцов при Соломоне.	One of the royal scribes under Solomon.
+Ахия, писец Соломона	Ahijah, Solomon’s scribe
+Сын Сивы, упомянут в списке чиновников	Son of Shisha, mentioned in the list of officials
+Один из царских писцов при Соломоне, сын Сивы.	One of the royal scribes under Solomon, son of Shisha.
+Азария, сын Нафана	Azariah son of Nathan
+Начальник приставников Соломона	Head of Solomon’s governors
+Начальник над приставниками царя Соломона.	The official in charge of King Solomon’s governors.
+Завуф	Zabud
+Друг и приближённый Соломона	Friend and confidant of Solomon
+Сын Нафана и приближённый царя Соломона.	The son of Nathan and a confidant of King Solomon.
+Ахисар	Ahishar
+Начальник над домом Соломона	In charge of Solomon’s palace
+Управлял домом Соломона.	Was in charge of Solomon’s palace.
+Адонирам	Adoniram
+Начальник над податями	In charge of forced labor
+Начальник над податями при Соломоне.	The official in charge of forced labor under Solomon.
+Дафан	Dathan
+Участник выступления против Моисея	Took part in the revolt against Moses
+Один из тех, кто выступил против Моисея во время странствий Израиля.	One of those who rebelled against Moses during Israel’s wanderings.
+велел его позвать	sent for him
+Авирон	Abiram
+Авнан	On
+Рувимлянин, назван в начале мятежа	A Reubenite named at the start of the revolt
+Рувимлянин, названный среди участников выступления против Моисея.	A Reubenite named among those who rebelled against Moses.
+Валак	Balak
+Царь Моава во время странствий Израиля	King of Moab during Israel’s wanderings
+Царь Моава, позвавший Валаама проклясть Израиль.	The king of Moab who called Balaam to curse Israel.
+Моав	Moab
+Валаам	Balaam
+Прорицатель, призванный Валаком	Diviner summoned by Balak
+Прорицатель, которого Валак позвал проклясть Израиль.	The diviner whom Balak called to curse Israel.
+Прорицатель	Diviner
+Сигон	Sihon
+Царь Аморрейский	King of the Amorites
+Царь аморреев, не пропустивший Израиль через свою землю.	The king of the Amorites who refused to let Israel pass through his land.
+Царство Сигона	Kingdom of Sihon
+поразил в бою	defeated him in battle
+Ог	Og
+Царь Васанский	King of Bashan
+Царь Васана, выступивший против Израиля во время странствий.	The king of Bashan who fought against Israel during the wanderings.
+Васанское царство	Kingdom of Bashan
+Финеес	Phinehas
+Сын Елеазара, внук Аарона	Son of Eleazar, grandson of Aaron
+Сын священника Елеазара, внук Аарона, которому был обещан завет священства.	The son of Eleazar the priest and grandson of Aaron, who was promised a covenant of priesthood.
+Двоюродный дед	Great-uncle
+послал на войну	sent him to war
+Елдад	Eldad
+Пророчествовал в стане Израиля	Prophesied in the camp of Israel
+Один из старейшин, пророчествовавших в стане Израиля.	One of the elders who prophesied in the camp of Israel.
+Пророчествовал	Prophesied
+Модад	Medad
+Салпаад	Zelophehad
+Назван отцом пяти дочерей	Named as the father of five daughters
+Отец пяти дочерей, чьё обращение к Моисею связано с законом о наследовании.	The father of five daughters whose appeal to Moses is linked with the law of inheritance.
+Махла	Mahlah
+Дочь Салпаада	Daughter of Zelophehad
+Одна из дочерей Салпаада, обратившихся к Моисею с просьбой о наследстве отца.	One of the daughters of Zelophehad who asked Moses for their father’s inheritance.
+представил дело Господу	brought their case before the LORD
+Ноа	Noah
+Хогла	Hoglah
+Милка, дочь Салпаада	Milcah, daughter of Zelophehad
+Фирца	Tirzah
+Иосафат	Jehoshaphat
+Царь Иудеи при Ахаве	King of Judah in Ahab’s time
+Царь Иудеи, современник и союзник царя Ахава.	A king of Judah, contemporary and ally of King Ahab.
+Михей, сын Иемвлая	Micaiah son of Imlah
+Пророк при Ахаве	Prophet in Ahab’s time
+Пророк, возвестивший Ахаву исход похода против Рамофа.	The prophet who told Ahab how the campaign against Ramoth would end.
+Навуфей	Naboth
+Владелец виноградника в Изрееле	Owner of a vineyard in Jezreel
+Владелец виноградника, которого Ахав хотел лишить отцовского наследства.	The owner of a vineyard whom Ahab wanted to deprive of his ancestral inheritance.
+Владелец виноградника	Vineyard owner
+Ииуй	Jehu
+Служил при Ахаве, позже царь Израиля	Served under Ahab, later king of Israel
+Военачальник, помазанный на царство над Израилем.	A commander anointed king over Israel.
+Иорам Иудейский	Jehoram of Judah
+Царь Иудеи, получивший письмо Илии	King of Judah who received Elijah’s letter
+Царь Иудеи, к которому, по книге Паралипоменон, пришло письмо от Илии (2 Пар 21:12).	The king of Judah to whom, according to Chronicles, a letter came from Elijah (2 Chr 21:12).
+Венадад, царь Сирии	Ben-hadad, king of Aram
+Противник Ахава	Ahab’s opponent
+Царь Арама, воевавший с израильским царём Ахавом.	The king of Aram who fought against King Ahab of Israel.
+Озия	Uzziah
+Царь Иудеи, назван во вступлении Исаии	King of Judah named in the opening of Isaiah
+Царь Иудеи, правление которого упомянуто во вступлении книги Исаии.	A king of Judah whose reign is mentioned in the opening of the book of Isaiah.
+Иоафам	Jotham
+Царь Иудеи, сын и преемник Озии.	King of Judah, son and successor of Uzziah.
+Михей из Морасфи	Micah of Moresheth
+Пророк при Иоафаме, Ахазе и Езекии	Prophet in the days of Jotham, Ahaz, and Hezekiah
+Пророк из Морасфи; в его книге — речи о Самарии и Иерусалиме (Мих 1:1).	A prophet from Moresheth; his book contains messages about Samaria and Jerusalem (Mic 1:1).
+Осия	Hosea
+Пророк, назван при тех же царях Иудеи	Prophet named under the same kings of Judah
+Пророк, чья книга обращена к Северному царству Израиля (Ос 1:1).	A prophet whose book is addressed to the northern kingdom of Israel (Hos 1:1).
+Амос, пророк	Amos the prophet
+Пророчествовал при Озии и Иеровоаме II	Prophesied under Uzziah and Jeroboam II
+Пастух из Фекои, ставший пророком; его речи обращены к Израилю (Ам 1:1; 7:14–15).	A shepherd from Tekoa who became a prophet; his messages are addressed to Israel (Amos 1:1; 7:14–15).
+Сеннахирим	Sennacherib
+Ассирийский царь, напал на Иудею	Assyrian king who attacked Judah
+Царь Ассирии, вторгшийся в Иудею при Езекии.	The king of Assyria who invaded Judah in Hezekiah’s time.
+Ассирия	Assyria
+Рабсак	The Rabshakeh
+Посланник Сеннахирима	Sennacherib’s envoy
+Ассирийский посланник, потребовавший сдачи Иерусалима.	The Assyrian envoy who demanded the surrender of Jerusalem.
+Посланник	Envoy
+Феглаффелласар	Tiglath-pileser
+Царь Ассирии при Ахазе	King of Assyria in Ahaz’s time
+Царь Ассирии, к которому иудейский царь Ахаз обратился за помощью.	The king of Assyria to whom King Ahaz of Judah turned for help.
+Салманассар	Shalmaneser
+Царь Ассирии при Езекии	King of Assyria in Hezekiah’s time
+Царь Ассирии, начавший осаду Самарии.	The king of Assyria who began the siege of Samaria.
+Саргон	Sargon
+Ассирийский царь, назван Исаией	Assyrian king named by Isaiah
+Царь Ассирии, при котором ассирийское войско захватило Азот.	The king of Assyria whose army captured Ashdod.
+Меродах Валадан	Merodach-baladan
+Вавилонский царь, послал к Езекии	Babylonian king who sent envoys to Hezekiah
+Царь Вавилона, пославший посольство к Езекии.	The king of Babylon who sent an embassy to Hezekiah.
+Вавилонское царство	Kingdom of Babylon
+Факей	Pekah
+Царь Израиля при Ахазе	King of Israel in Ahaz’s time
+Царь Израиля, выступивший вместе с Рецином против Иудеи.	The king of Israel who joined Rezin against Judah.
+Рецин	Rezin
+Царь Сирии при Ахазе	King of Aram in Ahaz’s time
+Царь Арама, выступивший вместе с Факеем против Иудеи.	The king of Aram who joined Pekah against Judah.
+Потифар	Potiphar
+Египетский царедворец при Иосифе	Egyptian official in Joseph’s time
+Египетский царедворец и начальник телохранителей, купивший Иосифа.	An Egyptian official and captain of the guard who bought Joseph.
+Начальник телохранителей	Captain of the guard
+Асенефа	Asenath
+Жена Иосифа, мать Ефрема и Манассии	Wife of Joseph, mother of Ephraim and Manasseh
+Жена Иосифа в Египте, мать Манассии и Ефрема.	Joseph’s wife in Egypt, the mother of Manasseh and Ephraim.
+Потифер	Potiphera
+Жрец Илиопольский, отец Асенефы	Priest of On, father of Asenath
+Египетский жрец, отец Асенефы, жены Иосифа.	An Egyptian priest, the father of Asenath, Joseph’s wife.
+Жрец	Pagan priest
+Еммор	Hamor
+Отец Сихема, договаривался с семьёй Иакова	Father of Shechem, negotiated with Jacob’s family
+Отец Сихема, который вёл переговоры с семьёй Иакова.	The father of Shechem, who negotiated with Jacob’s family.
+собеседник	spoke with him
+Сихем	Shechem
+Сын Еммора, участник истории Дины	Son of Hamor, part of Dinah’s story
+Сын Еммора, названный в библейском рассказе о Дине.	The son of Hamor, named in the biblical account of Dinah.
+отец Дины	Dinah’s father
+Вафуил	Bethuel
+Отец Ревекки, дед Иакова	Father of Rebekah, grandfather of Jacob
+Отец Ревекки и Лавана, названный в истории семьи Исаака.	The father of Rebekah and Laban, named in the story of Isaac’s family.
+Сын вдовы из Сарепты	The son of the widow of Zarephath
+Отрок, оживший после молитвы Илии	The boy who came back to life after Elijah prayed
+Сын вдовы из Сарепты, который ожил после молитвы Илии.	The son of the widow of Zarephath, who came back to life after Elijah prayed.
+молился о нём	prayed for him
+Урия, священник	Uriah the priest
+Свидетель Исаии	Isaiah’s witness
+Священник, названный одним из свидетелей Исаии.	A priest named as one of Isaiah’s witnesses.
+взял в свидетели	took him as a witness
+Захария, сын Варахии	Zechariah son of Jeberechiah
+Сын Варахии, названный одним из свидетелей Исаии.	The son of Jeberechiah, named as one of Isaiah’s witnesses.
+Ноема Аммонитянка	Naamah the Ammonite
+Мать Ровоама, сына Соломона	Mother of Rehoboam, Solomon’s son
+Аммонитянка, мать царя Ровоама.	An Ammonite woman, the mother of King Rehoboam.
+отец её сына	father of her son
+Ицгар	Izhar
+Сын Каафа, отец Корея	Son of Kohath, father of Korah
+Сын Каафа и отец Корея, названный в перечне семей Левия.	A son of Kohath and the father of Korah, named in the list of Levi’s families.
+Хеврон	Hebron
+Сын Каафа	Son of Kohath
+Сын Каафа, названный в перечне семей Левия.	A son of Kohath, named in the list of Levi’s families.
+Узиил	Uzziel
+Сын Каафа и отец Мисаила, Елцафана и Сифри.	A son of Kohath and the father of Mishael, Elzaphan, and Sithri.
+Нефег, сын Ицгара	Nepheg son of Izhar
+Сын Ицгара, брат Корея	Son of Izhar, brother of Korah
+Сын Ицгара и брат Корея, названный в перечне семей Левия.	A son of Izhar and brother of Korah, named in the list of Levi’s families.
+Зихри	Zichri
+Мисаил, сын Узиила	Mishael son of Uzziel
+Выполнил поручение Моисея у святилища	Carried out Moses’ order at the sanctuary
+Сын Узиила, выполнивший поручение Моисея у святилища.	A son of Uzziel who carried out Moses’ order at the sanctuary.
+велел вынести тела	told him to carry out the bodies
+Елцафан	Elzaphan
+Сын Узиила, глава семейства Каафова	Son of Uzziel, leader of the Kohathite clans
+Сын Узиила и начальник семейства потомков Каафа.	A son of Uzziel and the leader of the clans of Kohath’s descendants.
+Глава родового дома	Head of a family house
+Сифри	Sithri
+Сын Узиила	Son of Uzziel
+Сын Узиила, названный в перечне семей Левия.	A son of Uzziel, named in the list of Levi’s families.
+Елисавета, жена Аарона	Elisheba, wife of Aaron
+Жена Аарона, дочь Аминадава	Wife of Aaron, daughter of Amminadab
+Дочь Аминадава и жена Аарона, мать его четырёх сыновей.	The daughter of Amminadab and wife of Aaron, mother of his four sons.
+деверь	brother-in-law
+Ховав	Hobab
+Мадианитянин, сын Рагуила	Midianite, son of Reuel
+Родственник Моисея, которого тот просил сопровождать Израиль в пути.	A relative of Moses whom he asked to travel with Israel.
+Шевуил	Shebuel
+Сын Гирсона	Son of Gershom
+Сын Гирсона и внук Моисея, названный в перечне семей левитов.	A son of Gershom and grandson of Moses, named in the list of Levite families.
+Рехавия	Rehabiah
+Сын Елиезера	Son of Eliezer
+Сын Елиезера и внук Моисея, названный в перечне семей левитов.	A son of Eliezer and grandson of Moses, named in the list of Levite families.

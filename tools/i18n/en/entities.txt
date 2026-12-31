@@ -1,0 +1,441 @@
+@@ *
+Иисус Христос	Jesus Christ
+Иисус из Назарета	Jesus of Nazareth
+Иисус	Jesus
+Христос	Christ
+Мессия	Messiah
+Иисус Назорей	Jesus of Nazareth
+Агнец Божий	Lamb of God
+Сын Божий	Son of God
+Спаситель мира	Savior of the World
+Иоанн Креститель	John the Baptist
+Креститель у Иордана	The Baptist at the Jordan
+Моисей	Moses
+Законодатель народа Израиля	Lawgiver of Israel
+Илия	Elijah
+Пророк Древнего Израиля	Prophet of ancient Israel
+Исаия	Isaiah
+Пророк Древней Иудеи	Prophet of ancient Judah
+Симон Пётр	Simon Peter
+Апостол Симон Пётр	The apostle Simon Peter
+Симон	Simon
+Кифа	Cephas
+Симон Ионин	Simon son of John
+Андрей	Andrew
+Брат Симона Петра	Simon Peter’s brother
+Филипп	Philip
+Апостол из Вифсаиды	Apostle from Bethsaida
+Нафанаил	Nathanael
+Ученик из Каны	Disciple from Cana
+Иосиф, муж Марии	Joseph, Mary’s husband
+Иосиф из Назарета	Joseph of Nazareth
+Мария, мать Иисуса	Mary, mother of Jesus
+Мать Иисуса	The mother of Jesus
+Распорядитель пира в Кане	Master of the banquet at Cana
+Распорядитель брачного пира	Master of the wedding banquet
+Распорядитель пира	Master of the banquet
+Жених на браке в Кане	Bridegroom at Cana
+Жених в Кане	The bridegroom at Cana
+Никодим	Nicodemus
+Фарисей Никодим	Nicodemus the Pharisee
+Иаков, патриарх	Jacob the patriarch
+Патриарх народа Израиля	Patriarch of Israel
+Израиль	Israel
+Иаков	Jacob
+Иосиф, сын Иакова	Joseph, son of Jacob
+Сын патриарха Иакова	Son of the patriarch Jacob
+Самарянка	The Samaritan Woman
+Собеседница у колодца	The woman Jesus met at the well
+Женщина Самарянская	The Samaritan woman
+Царедворец из Капернаума	Royal official from Capernaum
+Сын царедворца	The official’s son
+Расслабленный у Вифезды	The invalid at Bethesda
+Исцелённый у Вифезды	The man healed at Bethesda
+Мальчик с пятью хлебами	The boy with five loaves
+Мальчик с хлебами	The boy with the loaves
+Иуда Искариот	Judas Iscariot
+Давид	David
+Царь Древнего Израиля	King of ancient Israel
+Женщина, обвинённая в прелюбодеянии	The woman accused of adultery
+Женщина перед обвинителями	The woman facing her accusers
+Авраам	Abraham
+Слепорождённый	The man born blind
+Исцелённый слепой от рождения	The man healed of blindness from birth
+Фома	Thomas
+Апостол по прозвищу Близнец	The apostle called Didymus, the Twin
+Близнец	Didymus
+Лазарь из Вифании	Lazarus of Bethany
+Мария из Вифании	Mary of Bethany
+Сестра Марфы и Лазаря	Sister of Martha and Lazarus
+Марфа	Martha
+Сестра Марии и Лазаря	Sister of Mary and Lazarus
+Каиафа	Caiaphas
+Первосвященник Каиафа	Caiaphas the high priest
+Ученик, которого любил Иисус	The disciple whom Jesus loved
+Имя в тексте не названо	The text does not give his name
+Любимый ученик	The beloved disciple
+Иуда, не Искариот	Judas, not Iscariot
+Апостол Иуда Иаковлев	The apostle Judas son of James
+Иуда Иаковлев	Judas son of James
+Леввей	Lebbaeus
+Фаддей	Thaddaeus
+Малх	Malchus
+Раб первосвященника	The high priest’s servant
+Анна, первосвященник	Annas the high priest
+Тесть первосвященника Каиафы	Father-in-law of the high priest Caiaphas
+Ученик, знакомый первосвященнику	The disciple known to the high priest
+Провёл Петра во двор первосвященника	Brought Peter into the high priest’s courtyard
+Служанка-привратница	The servant girl at the door
+Привратница во дворе	The doorkeeper in the courtyard
+Служанка первосвященника	The high priest’s servant girl
+Служитель, ударивший Иисуса	The officer who struck Jesus
+Служитель на допросе	An officer at the questioning
+Родственник Малха	Malchus’s relative
+Раб, родственник Малха	A servant, relative of Malchus
+Понтий Пилат	Pontius Pilate
+Римский наместник Пилат	Pilate, the Roman governor
+Варавва	Barabbas
+Узник, отпущенный Пилатом	The prisoner Pilate released
+Кесарь	Caesar
+Римский император (тогда — Тиберий)	The Roman emperor (at that time, Tiberius)
+Мария Клеопова	Mary the wife of Clopas
+Мария у креста	A Mary at the cross
+Мария Магдалина	Mary Magdalene
+Мария из Магдалы	Mary of Magdala
+Воин у креста	The soldier at the cross
+Пронзил копьём бок Иисуса	Pierced Jesus’ side with a spear
+Иосиф из Аримафеи	Joseph of Arimathea
+Ученик из Аримафеи	A disciple from Arimathea
+Иудеи	The Jews
+Жители Иудеи; часто — власти Иерусалима	People of Judea; often the authorities in Jerusalem
+В Евангелии от Иоанна это слово встречается больше пятидесяти раз и значит разное: народ в целом, жителей Иудеи и Иерусалима, а часто — иерусалимские власти, которые спорят с Иисусом. Иудеем называют и самого Иисуса, а Он говорит об иудеях «мы» (Ин 4:9, 22). Родители слепорождённого тоже принадлежат к этому народу, но боятся «Иудеев», то есть начальников (Ин 9:22). Многие из иудеев поверили в Иисуса (8:31; 11:45). Кто именно имеется в виду, видно из сцены.	John uses this word more than fifty times, and it means different things: the people as a whole, the residents of Judea and Jerusalem, and often the Jerusalem authorities who argue with Jesus. Jesus Himself is called a Jew, and He says “we” when He speaks of the Jews (John 4:9, 22). The parents of the man born blind belong to the same people, yet they are afraid of “the Jews,” that is, the leaders (John 9:22). Many of the Jews believed in Jesus (8:31; 11:45). The scene itself shows who is meant.
+Священники	Priests
+Служители храма из рода Аарона	Temple ministers descended from Aaron
+Приносили жертвы и вели службу в храме. Священников делили на череды, которые служили по очереди; жребий решал, кому войти в храм для каждения (Лк 1:5, 8–9). К Иоанну из Иерусалима посылают священников и левитов (Ин 1:19).	They offered the sacrifices and led worship in the temple. Priests were grouped into divisions that served in turn, and a lot decided who would enter the temple to burn incense (Luke 1:5, 8–9). Priests and Levites are sent from Jerusalem to John (John 1:19).
+Левиты	Levites
+Помощники священников при храме	Assistants to the priests at the temple
+Потомки Левия, помогавшие священникам: следили за чистотой святилища, пели, охраняли ворота (1 Пар 9:22–27; 23:28–32).	Descendants of Levi who helped the priests: they kept the sanctuary clean, sang, and guarded the gates (1 Chr 9:22–27; 23:28–32).
+Фарисеи	Pharisees
+Движение знатоков и ревнителей Закона	A movement of experts in the Law who were zealous for it
+Влиятельное движение в иудаизме I века. Фарисеи старались соблюдать Закон в повседневной жизни, держались преданий старцев (Мк 7:3) и признавали воскресение мёртвых (Деян 23:8). О них пишет и Иосиф Флавий (Иудейские древности 18.1.3). Люди это были разные: фарисей Никодим приходит беседовать с Иисусом (Ин 3:1–2), а апостол Павел называет себя фарисеем (Деян 23:6).	An influential movement in first-century Judaism. The Pharisees tried to keep the Law in everyday life, held to the tradition of the elders (Mark 7:3), and believed in the resurrection of the dead (Acts 23:8). Josephus writes about them too (Jewish Antiquities 18.1.3). They were not all alike: the Pharisee Nicodemus comes to talk with Jesus (John 3:1–2), and the apostle Paul calls himself a Pharisee (Acts 23:6).
+Израильтяне	Israelites
+Народ Израиля	The people of Israel
+Потомки Иакова, получившего имя Израиль. Иоанн Креститель говорит, что пришёл крестить, чтобы Иисус был явлен Израилю (Ин 1:31).	The descendants of Jacob, who was given the name Israel. John the Baptist says he came baptizing so that Jesus might be revealed to Israel (John 1:31).
+Ученики Иоанна	John’s disciples
+Ученики Иоанна Крестителя	The disciples of John the Baptist
+Люди, которые ходили за Иоанном. Двое из них идут за Иисусом, и один из двоих — Андрей (Ин 1:35–40).	The people who followed John. Two of them go after Jesus, and one of the two is Andrew (John 1:35–40).
+Ученики Иисуса	Jesus’ disciples
+Те, кто идёт за Иисусом	Those who follow Jesus
+Более широкий круг, чем Двенадцать. Иоанн пишет, что в какой-то момент многие из учеников отошли от Иисуса (Ин 6:66–67).	A wider circle than the Twelve. John writes that at one point many of the disciples turned back from Jesus (John 6:66–67).
+Братья Иисуса	Jesus’ brothers
+Так названы в тексте	That is what the text calls them
+Они названы братьями Иисуса (Ин 2:12; 7:3–10; Мк 6:3). Степень родства христианские традиции понимают по-разному.	They are called Jesus’ brothers (John 2:12; 7:3–10; Mark 6:3). Christian traditions understand the degree of kinship differently.
+Иудейские начальники	Jewish leaders
+Власти и члены совета в Иерусалиме	The authorities and council members in Jerusalem
+Люди из иерусалимской власти (Ин 3:1; 7:26, 48). Среди них Никодим. По Иоанну, многие из начальников уверовали в Иисуса, но не говорили об этом открыто, чтобы их не отлучили от синагоги (12:42).	People from the Jerusalem leadership (John 3:1; 7:26, 48). Nicodemus is one of them. According to John, many of the leaders believed in Jesus but did not say so openly, for fear of being put out of the synagogue (12:42).
+Самаряне	Samaritans
+Жители Самарии с горой Гаризим	The people of Samaria and Mount Gerizim
+Жители области между Иудеей и Галилеей. Считали Иакова своим отцом (Ин 4:12) и поклонялись на горе Гаризим (4:20). Их храм там разрушил правитель Иудеи Иоанн Гиркан во II веке до н. э. (Иосиф Флавий, Иудейские древности 13.9.1). Отношения с иудеями были натянутыми (Ин 4:9). Небольшая община самарян живёт и сегодня; её священное писание — Пятикнижие.	The people of the region between Judea and Galilee. They regarded Jacob as their father (John 4:12) and worshiped on Mount Gerizim (4:20). Their temple there was destroyed by John Hyrcanus, ruler of Judea, in the second century BC (Josephus, Jewish Antiquities 13.9.1). Relations with the Jews were strained (John 4:9). A small Samaritan community still exists today; its sacred scripture is the Pentateuch.
+Галилеяне	Galileans
+Жители Галилеи	The people of Galilee
+Жители северной области, где находятся Назарет, Кана и Капернаум. Они принимают Иисуса, потому что видели, что Он сделал в Иерусалиме на празднике (Ин 4:45).	The people of the northern region where Nazareth, Cana, and Capernaum lie. They welcome Jesus because they have seen what He did in Jerusalem at the feast (John 4:45).
+Двенадцать апостолов	The Twelve Apostles
+Ближайший круг учеников	The inner circle of disciples
+Двенадцать учеников, названных апостолами в других Евангелиях (Мф 10:1–4). У Иоанна Иисус спрашивает их: «не хотите ли и вы отойти?» (Ин 6:67).	Twelve disciples, called apostles in the other Gospels (Matt 10:1–4). In John, Jesus asks them, “Do you want to leave too?” (John 6:67).
+Иерусалимляне	People of Jerusalem
+Жители Иерусалима	The residents of Jerusalem
+Горожане Иерусалима. У Иоанна они обсуждают, не тот ли это Человек, Которого ищут убить, и не Христос ли Он (Ин 7:25–27).	The townspeople of Jerusalem. In John they discuss whether this is the man they are trying to kill, and whether He might be the Christ (John 7:25–27).
+Первосвященники	Chief priests
+Высшее священство храма	The senior priesthood of the temple
+Во главе храма стоял один первосвященник. Во множественном числе так называют действующего и бывших первосвященников и близких к ним людей из священнических семей. Должность зависела от римской власти: наместник мог сменить первосвященника (Иосиф Флавий, Иудейские древности 18.2.2). У Иоанна первосвященники вместе с фарисеями собирают совет (Ин 11:47).	One high priest stood at the head of the temple. In the plural, the term covers the current and former high priests and those close to them from the priestly families. The office depended on Roman power: the governor could replace the high priest (Josephus, Jewish Antiquities 18.2.2). In John, the chief priests convene the council together with the Pharisees (John 11:47).
+Служители храма	Temple officers
+Служители иудейских начальников	Officers of the Jewish leaders
+Люди, которых первосвященники и фарисеи посылают взять Иисуса. Они возвращаются ни с чем и говорят: «никогда человек не говорил так, как Этот Человек» (Ин 7:32, 45–46). Позже участвуют в аресте (18:3, 12).	The men whom the chief priests and Pharisees send to arrest Jesus. They come back empty-handed and say, “Never has anyone spoken like this man!” (John 7:32, 45–46). Later they take part in the arrest (18:3, 12).
+Еллины	Greeks
+Гости праздника из греков	Greek visitors at the feast
+Греки, в Синодальном переводе — еллины. Они пришли в Иерусалим поклониться на празднике. Они просят Филиппа показать им Иисуса (Ин 12:20–22).	Greeks who came up to Jerusalem to worship at the feast. They ask Philip to let them see Jesus (John 12:20–22).
+Книжники	Scribes
+Знатоки и толкователи Закона	Experts and interpreters of the Law
+Люди, умевшие писать и толковать Закон: учили, составляли документы, участвовали в суде. Ещё Ездру называют книжником, сведущим в законе Моисея (Езд 7:6). У Иоанна книжники названы один раз, в рассказе о женщине (Ин 8:3), которого нет в древнейших рукописях.	People who could write and interpret the Law: they taught, drew up documents, and took part in court cases. Ezra is already called a scribe skilled in the Law of Moses (Ezra 7:6). In John, scribes are named only once, in the account of the woman (John 8:3), which is missing from the oldest manuscripts.
+Моисеевы ученики	Disciples of Moses
+Так называют себя фарисеи в споре	What the Pharisees call themselves in the dispute
+В споре о прозревшем фарисеи говорят: «мы Моисеевы ученики» (Ин 9:28).	In the dispute about the man who received his sight, the Pharisees say, “we are disciples of Moses” (John 9:28).
+Римляне	Romans
+Власть Рима в Иудее	The power of Rome in Judea
+С 6 года н. э. Иудеей управляли римские наместники (Иосиф Флавий, Иудейская война 2.8.1). На совете в Иерусалиме боятся, что придут римляне и овладеют «и местом нашим и народом» (Ин 11:48).	From AD 6, Judea was ruled by Roman governors (Josephus, The Jewish War 2.8.1). At the council in Jerusalem, people fear that the Romans will come and take away “both our place and our nation” (John 11:48).
+Римские воины	Roman soldiers
+Солдаты на службе у наместника	Troops serving the governor
+В Иудее при наместниках стояли не легионы, а вспомогательные римские отряды. Отряд с тысяченачальником участвует в аресте Иисуса (Ин 18:3, 12); воины исполняют казнь и делят Его одежду (19:23–24). По Иосифу Флавию, гарнизон в крепости Антония у храма следил за порядком в праздники (Иудейская война 5.5.8).	Under the governors, Judea was garrisoned not by legions but by Roman auxiliary units. A band of soldiers with its commander takes part in the arrest of Jesus (John 18:3, 12); soldiers carry out the execution and divide His clothes (19:23–24). According to Josephus, the garrison in the Antonia Fortress beside the temple kept order during the feasts (The Jewish War 5.5.8).
+Сыновья Зеведеевы	The sons of Zebedee
+Иаков и Иоанн	James and John
+Братья-рыбаки Иаков и Иоанн (Мф 4:21; 10:2). У Иоанна они названы только так, в сцене у Тивериадского моря (Ин 21:2).	The fishermen brothers James and John (Matt 4:21; 10:2). In John they are named only this way, in the scene by the Sea of Tiberias (John 21:2).
+Иерусалим	Jerusalem
+Город храма и центр паломничества	City of the temple and center of pilgrimage
+Вифавара	Bethany Beyond the Jordan
+Место за Иорданом, где крестил Иоанн	The place across the Jordan where John baptized
+Иордан	Jordan
+Река, где крестился Иисус	The river where Jesus was baptized
+Галилея	Galilee
+Тетрархия Антипы, где учил Иисус	Antipas’s tetrarchy, where Jesus taught
+Вифсаида	Bethsaida
+Город, откуда родом три апостола	Hometown of three apostles
+Назарет	Nazareth
+Иудейское селение, где вырос Иисус	The Jewish village where Jesus grew up
+Кана Галилейская	Cana in Galilee
+Селение, где было первое знамение	The village of the first sign
+Капернаум	Capernaum
+Галилейский город, где жил Иисус	The Galilean town where Jesus lived
+Иерусалимский храм	The Temple in Jerusalem
+Место паломничества и жертвоприношений	A place of pilgrimage and sacrifice
+Иудея	Judea
+Область под властью римского префекта	A region ruled by a Roman prefect
+Енон	Aenon
+Место крещений Иоанна Крестителя	A place where John the Baptist baptized
+Салим	Salim
+Ориентир в рассказе о крещениях Иоанна	A landmark in the account of John’s baptisms
+Самария	Samaria
+Самарянская область префектуры Иудея	The Samaritan region of the prefecture of Judea
+Сихарь	Sychar
+Самарянское поселение, принявшее Иисуса	The Samaritan town that welcomed Jesus
+Колодец Иакова	Jacob’s Well
+Колодец, где Иисус встретил самарянку	The well where Jesus met the Samaritan woman
+Колодезь Иаковлев	Jacob’s well
+Вифезда	Bethesda
+Купальня с пятью крытыми ходами	A pool with five covered colonnades
+Овечьи ворота	Sheep Gate
+Ворота, упомянутые вместе с Вифездой	A gate mentioned together with Bethesda
+Море Галилейское	Sea of Galilee
+Озеро рыбаков в Галилее	The fishermen’s lake in Galilee
+Тивериадское море	Sea of Tiberias
+Тивериада	Tiberias
+Новая столица Ирода Антипы	Herod Antipas’s new capital
+Окрестности Тивериады	Near Tiberias
+Предполагаемое место насыщения пяти тысяч	The probable site of the feeding of the five thousand
+Капернаумская синагога	Synagogue at Capernaum
+Синагога, где шла беседа о хлебе жизни	The synagogue where Jesus spoke about the bread of life
+Вифлеем	Bethlehem
+Город Давида, где родился Иисус	The city of David, where Jesus was born
+Гора Елеонская	Mount of Olives
+Гора, где Иисус молился перед арестом	The hill where Jesus prayed before His arrest
+Храмовая сокровищница	Temple treasury
+Сокровищница, куда вдова положила лепты	The treasury where the widow gave her two small coins
+Силоамская купальня	Pool of Siloam
+Купальня, где прозрел слепорожденный	The pool where the man born blind received his sight
+Силоам	Siloam
+Соломонов притвор	Solomon’s Colonnade
+Крытая храмовая галерея с колоннами	A roofed temple gallery with columns
+Вифания	Bethany
+Селение, где Иисус воскресил Лазаря	The village where Jesus raised Lazarus
+Ефраим	Ephraim
+Город, где Иисус пробыл с учениками	The town where Jesus stayed with His disciples
+Сион	Zion
+Имя Иерусалима в пророчестве о Царе	A name for Jerusalem in the prophecy about the King
+Кедрон	Kidron
+Сезонный поток, который перешел Иисус	The seasonal stream that Jesus crossed
+Сад за Кедроном	Garden across the Kidron
+Сад, где арестовали Иисуса	The garden where Jesus was arrested
+Двор первосвященника	The high priest’s courtyard
+Двор, где Петр отрекся от Иисуса	The courtyard where Peter denied Jesus
+Претория	Praetorium
+Место допроса Иисуса Пилатом	The place where Pilate questioned Jesus
+Гаввафа	Gabbatha
+Площадка, где Пилат судил Иисуса	The platform where Pilate judged Jesus
+Лифостротон	The Stone Pavement
+Голгофа	Golgotha
+Место распятия Иисуса	The place of Jesus’ crucifixion
+Лобное место	The Place of the Skull
+Аримафея	Arimathea
+Город Иосифа, погребшего Иисуса	The town of Joseph, who buried Jesus
+Гробница Иисуса	Tomb of Jesus
+Скальная гробница, где погребли Иисуса	The rock-cut tomb where Jesus was buried
+Родители слепорождённого	Parents of the man born blind
+Отец и мать прозревшего	The father and mother of the man who received his sight
+Подтверждают, что сын родился слепым, но не говорят, кто открыл ему глаза, потому что боятся начальников (Ин 9:18–23).	They confirm that their son was born blind but will not say who opened his eyes, because they are afraid of the leaders (John 9:18–23).
+Гаризим	Gerizim
+Гора благословения и святыня самарян	The mountain of blessing and holy place of the Samaritans
+Гора Гаризим	Mount Gerizim
+Гробница Лазаря	Tomb of Lazarus
+Пещера с камнем у входа в Вифании	A cave in Bethany with a stone laid across the entrance
+Из Иерусалима в Вифавару	From Jerusalem to Bethany beyond the Jordan
+Из Вифавары в Галилею	From Bethany beyond the Jordan to Galilee
+Из Каны в Капернаум	From Cana to Capernaum
+Из Капернаума в Иерусалим	From Capernaum to Jerusalem
+Из Иерусалима в Иудейскую землю	From Jerusalem to the Judean countryside
+Из Иудеи в Галилею	From Judea to Galilee
+Через Самарию к Сихарю	Through Samaria to Sychar
+От колодца Иакова в Сихарь	From Jacob’s well to Sychar
+Из Сихаря к колодцу Иакова	From Sychar to Jacob’s well
+Из Сихаря в Галилею	From Sychar to Galilee
+Из Галилеи в Иерусалим на праздник	From Galilee to Jerusalem for the feast
+Из Капернаума в Кану	From Capernaum to Cana
+Из Каны в Иерусалим	From Cana to Jerusalem
+Через Галилейское море в Капернаум	Across the Sea of Galilee to Capernaum
+Из Тивериады к месту насыщения	From Tiberias to the place of the feeding
+К храму в Иерусалиме	To the temple in Jerusalem
+Из Иерусалима на Елеонскую гору	From Jerusalem to the Mount of Olives
+С Елеонской горы в храм	From the Mount of Olives to the temple
+К Силоамской купальне в Иерусалиме	To the Pool of Siloam in Jerusalem
+Из Вифавары в Иудею	From Bethany beyond the Jordan to Judea
+Из Вифавары в Вифанию	From Bethany beyond the Jordan to Bethany
+Из Вифании в Ефраим	From Bethany to Ephraim
+Из Ефраима в Вифанию	From Ephraim to Bethany
+Из Вифании в Иерусалим	From Bethany to Jerusalem
+Из Иерусалима в сад за Кедроном	From Jerusalem to the garden across the Kidron
+Из сада за Кедроном во двор первосвященника	From the garden across the Kidron to the high priest’s courtyard
+От Каиафы в преторию	From Caiaphas to the Praetorium
+Из претории к судилищу	From the Praetorium to the judgment seat
+От судилища на Голгофу	From the judgment seat to Golgotha
+Ответ Иоанна посланникам из Иерусалима	John answers the envoys from Jerusalem
+Иоанн свидетельствует об Иисусе	John testifies about Jesus
+Первые ученики и встреча с Симоном	The first disciples and the meeting with Simon
+Призвание Филиппа и встреча с Нафанаилом	The call of Philip and the meeting with Nathanael
+Вода становится вином на браке в Кане	Water becomes wine at the wedding in Cana
+Иисус изгоняет торговцев из храма	Jesus drives the merchants out of the temple
+Ночная беседа с Никодимом	The night conversation with Nicodemus
+Крещение в Еноне и свидетельство Иоанна	Baptism at Aenon and John’s testimony
+Беседа с самарянкой у колодца	The conversation with the Samaritan woman at the well
+Исцеление сына царедворца	The healing of the official’s son
+Исцеление больного у Вифезды	The healing of the sick man at Bethesda
+Насыщение пяти тысяч	The feeding of the five thousand
+Иисус идёт по морю к ученикам	Jesus walks on the sea to His disciples
+Беседа о хлебе жизни	The discourse on the bread of life
+Уход многих учеников и ответ Петра	Many disciples leave, and Peter answers
+Иисус приходит на праздник Кущей	Jesus comes to the Feast of Tabernacles
+Учение в храме и попытка схватить Иисуса	Teaching in the temple and an attempt to seize Jesus
+Служители возвращаются, Никодим возражает	The officers return, and Nicodemus objects
+Иисус и женщина, которую привели обвинители	Jesus and the woman brought by her accusers
+Иисус говорит о свете мира	Jesus speaks about the light of the world
+Спор о свободе и Аврааме	The dispute about freedom and Abraham
+Слепорождённый прозревает после омовения	The man born blind washes and sees
+Фарисеи расспрашивают прозревшего и его родителей	The Pharisees question the healed man and his parents
+Притча о добром пастыре	The good shepherd
+Спор на празднике Обновления	The dispute at the Feast of Dedication
+Возвращение к месту крещения за Иорданом	Return to the place of baptism beyond the Jordan
+Воскрешение Лазаря	The raising of Lazarus
+Совет первосвященников и фарисеев	The council of the chief priests and Pharisees
+Мария помазывает ноги Иисуса	Mary anoints Jesus’ feet
+Вход Иисуса в Иерусалим	Jesus enters Jerusalem
+Еллины хотят увидеть Иисуса	Greeks want to see Jesus
+Иисус умывает ноги ученикам	Jesus washes the disciples’ feet
+Уход Иуды и предупреждение Петру	Judas leaves, and Peter is warned
+Прощальная беседа и обещание Утешителя	The farewell discourse and the promise of the Advocate
+Виноградная лоза и заповедь любви	The vine and the commandment of love
+Обещание утешения ученикам	A promise of comfort to the disciples
+Молитва Иисуса перед арестом	Jesus’ prayer before His arrest
+Арест Иисуса в саду за Кедроном	The arrest of Jesus in the garden across the Kidron
+Допрос у Анны	Questioning before Annas
+Пётр трижды отрекается от Иисуса	Peter denies Jesus three times
+Допрос у Пилата и выбор Вараввы	Questioning before Pilate and the choice of Barabbas
+Пилат отдаёт Иисуса на распятие	Pilate hands Jesus over to be crucified
+Распятие и смерть Иисуса	The crucifixion and death of Jesus
+Иосиф и Никодим погребают Иисуса	Joseph and Nicodemus bury Jesus
+Мария, Пётр и другой ученик у пустого гроба	Mary, Peter, and the other disciple at the empty tomb
+Иисус является Марии Магдалине	Jesus appears to Mary Magdalene
+Иисус является собравшимся ученикам	Jesus appears to the gathered disciples
+Иисус является Фоме	Jesus appears to Thomas
+Улов и трапеза на берегу	The catch and the breakfast on the shore
+Поручение Петру и вопрос о другом ученике	Peter’s commission and the question about the other disciple
+Слово, ставшее плотью	The Word made flesh
+Иоанн отвечает посланникам из Иерусалима	John answers the envoys from Jerusalem
+Свидетельство Иоанна об Иисусе	John’s testimony about Jesus
+Первые ученики Иисуса	The first disciples of Jesus
+Филипп и Нафанаил	Philip and Nathanael
+Брак в Кане Галилейской	The wedding at Cana in Galilee
+Изгнание торговцев из храма	The merchants driven out of the temple
+Иисус в Иерусалиме на Пасху	Jesus in Jerusalem at Passover
+Вера, спасение и суд	Faith, salvation, and judgment
+Последнее свидетельство Иоанна	John’s last testimony
+Иисус и самарянка	Jesus and the Samaritan woman
+Исцеление у Вифезды в субботу	The healing at Bethesda on the Sabbath
+Власть Сына давать жизнь и судить	The Son’s authority to give life and to judge
+Свидетели об Иисусе	Witnesses to Jesus
+Иисус идёт по морю	Jesus walks on the sea
+Уход учеников и ответ Петра	Disciples leave, and Peter answers
+Приход Иисуса на праздник Кущей	Jesus comes to the Feast of Tabernacles
+Учение в храме и споры об Иисусе	Teaching in the temple and disputes about Jesus
+Обещание живой воды	The promise of living water
+Возвращение служителей и ответ Никодима	The officers return, and Nicodemus answers
+Иисус и обвинённая женщина	Jesus and the accused woman
+Свет мира и свидетельство Иисуса	The light of the world and Jesus’ testimony
+Свобода и дети Авраама	Freedom and the children of Abraham
+Спор о том, кто был прежде Авраама	The dispute about who was before Abraham
+Исцеление слепорождённого	The healing of the man born blind
+Фарисеи допрашивают прозревшего	The Pharisees question the healed man
+Вера прозревшего и духовная слепота	The healed man’s faith and spiritual blindness
+Добрый пастырь	The good shepherd
+Иисус на празднике Обновления	Jesus at the Feast of Dedication
+Возвращение за Иордан	Return beyond the Jordan
+Болезнь и смерть Лазаря	The illness and death of Lazarus
+Встреча Иисуса с Марфой и Марией	Jesus meets Martha and Mary
+Решение совета и уход в Ефраим	The council’s decision and the departure for Ephraim
+Ожидание Иисуса перед Пасхой	Waiting for Jesus before Passover
+Вечеря и помазание в Вифании	The supper and the anointing at Bethany
+Вход в Иерусалим	The entry into Jerusalem
+Еллины и слова Иисуса о Его часе	The Greeks and Jesus’ words about His hour
+Неверие и последнее обращение к народу	Unbelief and the last appeal to the people
+Омовение ног ученикам	Washing the disciples’ feet
+Иисус указывает на предателя	Jesus points out the betrayer
+Заповедь любви и предупреждение Петру	The commandment of love and the warning to Peter
+Путь к Отцу	The way to the Father
+Обещание Утешителя и мира	The promise of the Advocate and of peace
+Лоза и ветви	The vine and the branches
+Любовь и дружба с Иисусом	Love and friendship with Jesus
+Ненависть мира и свидетельство учеников	The world’s hatred and the disciples’ testimony
+Испытания учеников и приход Утешителя	The disciples’ trials and the coming of the Advocate
+Скорбь учеников обратится в радость	The disciples’ grief will turn to joy
+Последние слова прощальной беседы	The last words of the farewell discourse
+Молитва о прославлении Сына	Prayer for the glorification of the Son
+Молитва об учениках	Prayer for the disciples
+Молитва о единстве верующих	Prayer for the unity of believers
+Арест в саду за Кедроном	The arrest in the garden across the Kidron
+Допрос у Анны и отречение Петра	Questioning before Annas and Peter’s denial
+Поругание Иисуса и приговор	The mocking of Jesus and the sentence
+Воины у креста	The soldiers at the cross
+Погребение Иисуса	The burial of Jesus
+Ученики находят гроб пустым	The disciples find the tomb empty
+Явление Марии Магдалине	The appearance to Mary Magdalene
+Явление собравшимся ученикам	The appearance to the gathered disciples
+Явление Фоме	The appearance to Thomas
+Зачем написано Евангелие	Why the Gospel was written
+Иисус поручает Петру заботу об учениках	Jesus entrusts Peter with the care of the disciples
+Любимый ученик и его свидетельство	The beloved disciple and his testimony
+Здесь крестит Иоанн	John baptizes here
+Иоанну напоминают о Том, кто был с ним при Иордане	John is reminded of the One who was with him by the Jordan
+Иисус уходит за Иордан, где прежде крестил Иоанн	Jesus goes across the Jordan, where John first baptized
+Филипп назван земляком Андрея и Петра	Philip is said to be from the same town as Andrew and Peter
+Эллины подходят к Филиппу из Вифсаиды Галилейской	Greeks come to Philip, who is from Bethsaida in Galilee
+Филипп называет Иисуса сыном Иосифа из Назарета	Philip calls Jesus the son of Joseph from Nazareth
+Нафанаил спрашивает, может ли из Назарета быть доброе	Nathanael asks whether anything good can come from Nazareth
+Пришедшие в сад ищут Иисуса Назорея	The men who come to the garden are looking for Jesus of Nazareth
+Надпись на кресте называет Иисуса Назореем	The inscription on the cross names Jesus of Nazareth
+Иоанн крестит в Еноне, близ Салима	John baptizes at Aenon near Salim
+У Овечьих ворот стоит купальня с пятью ходами	Near the Sheep Gate is a pool with five covered colonnades
+Иисус переправляется в окрестности Тивериады	Jesus crosses to the area near Tiberias
+Из Тивериады приходят лодки к месту трапезы	Boats from Tiberias come to the place of the meal
+Иисус является ученикам у моря Тивериадского	Jesus appears to the disciples by the Sea of Tiberias
+В споре вспоминают: Христос должен прийти из Вифлеема	In the dispute people recall that the Christ must come from Bethlehem
+Иисус уходит на гору Елеонскую	Jesus goes to the Mount of Olives
+Иисус остаётся с учениками в городе Ефраиме	Jesus stays with His disciples in the town of Ephraim
+Евангелист приводит слова пророка о Царе, идущем к Сиону	The evangelist quotes a prophet about the King coming to Zion
+Иисус с учениками переходит поток Кедрон	Jesus and His disciples cross the Kidron Valley
+Иосиф из Аримафеи просит у Пилата тело Иисуса	Joseph of Arimathea asks Pilate for the body of Jesus
+Самарянка говорит о поклонении на этой горе	The Samaritan woman speaks of worship on this mountain
+Иисус отвечает о времени поклонения не на горе и не в Иерусалиме	Jesus answers about a time of worship neither on the mountain nor in Jerusalem
+Нафанаил назван человеком из Каны Галилейской	Nathanael is said to be from Cana in Galilee
+После Каны Иисус приходит сюда с матерью, братьями и учениками	After Cana, Jesus comes here with His mother, brothers, and disciples
+Люди переправляются в Капернаум искать Иисуса	People cross to Capernaum to look for Jesus
+Здесь, в Кане, совершается первое знамение	Here in Cana the first sign takes place
+Иисус оставляет Иудею и снова идёт в Галилею	Jesus leaves Judea and goes back to Galilee
+Галилеяне принимают Иисуса	The Galileans welcome Jesus
+Иисус ходит по Галилее	Jesus travels around Galilee
+В Иерусалиме спорят, придёт ли Христос из Галилеи	In Jerusalem people argue about whether the Christ will come from Galilee
+Никодиму отвечают: из Галилеи не приходит пророк	Nicodemus is told that no prophet comes out of Galilee
+Путь из Иудеи в Галилею ведёт через Самарию	The road from Judea to Galilee leads through Samaria
+Иоанн замечает: иудеи с самарянами не сообщаются	John notes that Jews do not associate with Samaritans
+Самаряне просят Иисуса остаться, и Он проводит у них два дня	The Samaritans ask Jesus to stay, and He spends two days with them
+Собеседники называют Иисуса самарянином	His opponents call Jesus a Samaritan
+Иисус с учениками приходит в Иудейскую землю	Jesus and His disciples come into the Judean countryside
+Иисус оставляет Иудею	Jesus leaves Judea
+Иисус не ходит по Иудее: начальники ищут Его убить	Jesus does not travel in Judea: the leaders are trying to kill Him
+Братья советуют Иисусу идти в Иудею	His brothers advise Jesus to go to Judea
+Иисус говорит ученикам: пойдём опять в Иудею	Jesus tells the disciples: let us go back to Judea

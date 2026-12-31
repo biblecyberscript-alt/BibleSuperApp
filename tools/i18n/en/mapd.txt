@@ -1,0 +1,526 @@
+@@ map/data/mapdata-v25.js
+Архелай, этнарх (4 до н. э. – 6 н. э.); с 6 н. э. римские префекты Иудеи, в том числе Понтий Пилат (26–36 н. э.); императоры Август (27 до н. э. – 14 н. э.) и Тиберий (14–37 н. э.)	Archelaus, ethnarch (4 BC – AD 6); from AD 6, the Roman prefects of Judea, including Pontius Pilate (AD 26–36); the emperors Augustus (27 BC – AD 14) and Tiberius (AD 14–37)
+Иудея — область, которой с 6 года н. э. управляет римский префект. Паломники приходят в Иерусалим еще до Пасхи, чтобы успеть пройти обряд очищения к празднику.	Judea is the region governed since AD 6 by a Roman prefect. Pilgrims come to Jerusalem before Passover so that they have time to purify themselves for the feast.
+Префектура Иудея	Prefecture of Judea
+Область	Region
+В Иудее Иисус рождается в Вифлееме, а во время праздника Кущей учит в Иерусалимском храме (Мф 2:1; Ин 7:2, 14).	In Judea, Jesus is born in Bethlehem, and during the Feast of Tabernacles He teaches in the temple in Jerusalem (Matt 2:1; John 7:2, 14).
+Граница между Иудеей, Самарией и Идумеей проведена приблизительно: точных линий источники не дают.	The border between Judea, Samaria, and Idumea is approximate: the sources do not give exact lines.
+Самария — область самарян, с 6 года н. э. подчиненная римскому префекту Иудеи. Самаряне поклоняются Богу на горе Гаризим, а не в Иерусалимском храме. В Евангелии от Иоанна сказано, что «Иудеи с Самарянами не сообщаются» (Ин 4:9).	Samaria is the region of the Samaritans, subject since AD 6 to the Roman prefect of Judea. The Samaritans worship God on Mount Gerizim, not in the temple in Jerusalem. The Gospel of John says that “Jews do not associate with Samaritans” (John 4:9).
+Проходя через Самарию, Иисус беседует с самарянкой у колодца Иакова, и многие жители Сихаря веруют в Него (Ин 4:4–42).	On His way through Samaria, Jesus talks with a Samaritan woman at Jacob’s well, and many of the people of Sychar believe in Him (John 4:4–42).
+Идумея — область идумеев, с 6 года н. э. подчиненная римскому префекту Иудеи. Идумеи живут по иудейским законам и соблюдают обрезание, принятое еще их предками.	Idumea is the region of the Idumeans, subject since AD 6 to the Roman prefect of Judea. The Idumeans live by Jewish laws and keep circumcision, which their ancestors had already adopted.
+Идумеи	Idumeans
+Среди множества людей, которые идут вслед за Иисусом к Галилейскому морю, есть жители Идумеи (Мк 3:7–8).	Among the crowds that follow Jesus to the Sea of Galilee are people from Idumea (Mark 3:7–8).
+Ирод Антипа, тетрарх (4 до н. э. – 39 н. э.)	Herod Antipas, tetrarch (4 BC – AD 39)
+Галилея — область тетрарха Ирода Антипы с иудейскими общинами. В субботу община собирается в синагоге, где читают Писание вслух и слушают его толкование.	Galilee is the region of the tetrarch Herod Antipas, with Jewish communities. On the Sabbath the community gathers in the synagogue, where the Scriptures are read aloud and explained.
+Тетрархия Антипы	Tetrarchy of Antipas
+Земледелие	Farming
+Иисус ходит по Галилее, учит в синагогах, проповедует Евангелие Царствия и исцеляет больных (Мф 4:23).	Jesus travels through Galilee, teaches in the synagogues, preaches the gospel of the kingdom, and heals the sick (Matt 4:23).
+Перея — область во владениях Ирода Антипы. Жители Переи приходят в Иерусалим к Пятидесятнице, которую отмечают через семь недель после Пасхи.	Perea is a region in the territory of Herod Antipas. People from Perea come to Jerusalem for Pentecost, which is celebrated seven weeks after Passover.
+Виноградарство	Winegrowing
+Иисус приходит из Галилеи в пределы Иудейские за Иорданом, где исцеляет последовавших за Ним людей (Мф 19:1–2).	Jesus comes from Galilee to the region of Judea beyond the Jordan, where He heals the people who followed Him (Matt 19:1–2).
+Городские власти под верховной властью Рима. Гадара и Гиппос подчинены наместнику Сирии с 4 года до н. э.	City authorities under the supreme rule of Rome. Gadara and Hippos have been subject to the governor of Syria since 4 BC.
+Десятиградие — группа греческих полисов под верховной властью Рима. Гадара и Гиппос сохраняют городское управление после того, как Август передает их под власть наместника Сирии.	The Decapolis is a group of Greek cities under the supreme rule of Rome. Gadara and Hippos keep their city government after Augustus places them under the governor of Syria.
+Города под властью Рима	Cities under Roman rule
+Греки и сирийцы	Greeks and Syrians
+Исцеленный Иисусом человек рассказывает в Десятиградии о своем избавлении от бесов (Мк 5:18–20).	A man healed by Jesus tells people in the Decapolis how he was freed from demons (Mark 5:18–20).
+Владения Саломии: Азот и Иамния	Salome’s domains: Azotus and Jamnia
+Азот и Иамния	Azotus and Jamnia
+Саломия, сестра Ирода Великого (4 до н. э. – около 10 н. э.). Иамния с округой затем принадлежит Ливии, жене Августа (до 29 н. э.)	Salome, sister of Herod the Great (4 BC – about AD 10). Jamnia and its district then belong to Livia, wife of Augustus (until AD 29)
+Азот и Иамния — города из удела Саломии, сестры Ирода Великого. Саломия получает оба города по завещанию брата и в свою очередь завещает Иамнию с округой Ливии, жене Августа.	Azotus and Jamnia are cities from the share of Salome, sister of Herod the Great. Salome receives both cities under her brother’s will and in turn leaves Jamnia and its district to Livia, wife of Augustus.
+Удел Саломии	Salome’s share
+Административный центр	Administrative center
+Владения Саломии: Фазаэлида	Salome’s domains: Phasaelis
+Фазаэлида	Phasaelis
+Саломия, сестра Ирода Великого (4 до н. э. – около 10 н. э.); затем Ливия, жена Августа (около 10–29 н. э.)	Salome, sister of Herod the Great (4 BC – about AD 10); then Livia, wife of Augustus (about AD 10–29)
+Фазаэлида — город с угодьями в уделе Саломии, сестры Ирода Великого. Финиковые рощи составляют часть этого владения и по завещанию Саломии переходят к Ливии, жене Августа.	Phasaelis is a town with farmland in the share of Salome, sister of Herod the Great. Date groves are part of this property, and under Salome’s will they pass to Livia, wife of Augustus.
+Владения Ливии	Livia’s domains
+Газа и Аскалон	Gaza and Ascalon
+Рим; императоры Август (27 до н. э. – 14 н. э.) и Тиберий (14–37 н. э.); Газа под наместником Сирии с 4 до н. э., Аскалон под городским управлением	Rome; the emperors Augustus (27 BC – AD 14) and Tiberius (AD 14–37); Gaza under the governor of Syria from 4 BC, Ascalon under its own city government
+Газа и Аскалон — города под верховной властью Рима. Газа подчиняется наместнику Сирии, а Аскалон пользуется правами свободного города и сам ведает городскими делами.	Gaza and Ascalon are cities under the supreme rule of Rome. Gaza is subject to the governor of Syria, while Ascalon has the rights of a free city and runs its own affairs.
+Порт	Port
+Самоуправляемый полис	Self-governing city
+Римская провинция Сирия	Roman province of Syria
+Римские легаты; императоры Август (27 до н. э. – 14 н. э.) и Тиберий (14–37 н. э.)	Roman legates; the emperors Augustus (27 BC – AD 14) and Tiberius (AD 14–37)
+Римская провинция Сирия — императорское владение под управлением легата. Легат командует легионами, которые охраняют восточные рубежи Римской державы.	The Roman province of Syria is an imperial domain governed by a legate. The legate commands the legions that guard the eastern borders of the Roman state.
+Легат Сирии	Legate of Syria
+Владение	Domain
+Римская власть и войско	Roman authority and army
+По Сирии расходится слух об Иисусе, и к Нему приводят больных, которых Он исцеляет (Мф 4:24).	News about Jesus spreads through Syria, and people bring Him the sick, whom He heals (Matt 4:24).
+Показана южная часть провинции. Восточная граница в пустыне условна.	The southern part of the province is shown. The eastern border in the desert is approximate.
+Египет	Egypt
+Египет — римская провинция под управлением префекта, которого назначает император. При Августе дела иудейской общины Александрии после смерти ее этнарха переходят к совету старейшин.	Egypt is a Roman province governed by a prefect whom the emperor appoints. Under Augustus, after the death of its ethnarch, the affairs of the Jewish community of Alexandria pass to a council of elders.
+Префект Египта	Prefect of Egypt
+Египтяне	Egyptians
+В Египте Иосиф и Мария с Младенцем Иисусом укрываются от Ирода Великого и остаются там до его смерти (Мф 2:13–15).	In Egypt, Joseph and Mary take refuge from Herod the Great with the child Jesus and stay there until Herod’s death (Matt 2:13–15).
+Границы показаны условно.	The borders are approximate.
+Кипр	Cyprus
+Кипр — остров и отдельная римская провинция под управлением проконсула. Жители разных городов каждый год идут общей процессией в Старый Пафос к святилищу Афродиты.	Cyprus is an island and a separate Roman province governed by a proconsul. Every year people from different cities walk in a common procession to the sanctuary of Aphrodite in Old Paphos.
+Проконсул Кипра	Proconsul of Cyprus
+Медь	Copper
+Оливки и масло	Olives and oil
+Аравия	Arabia
+Аравия — общее имя земель набатеев, сабеев и других аравийских народов. Купцы перегружают товары с кораблей в гавани Левке-Коме и отправляют их караванами в Петру.	Arabia is the common name for the lands of the Nabateans, Sabeans, and other Arabian peoples. Merchants unload goods from ships in the harbor of Leuke Kome and send them on by caravan to Petra.
+Караванная торговля	Caravan trade
+Набатеи	Nabateans
+Границы показаны условно: кочевые племена Аравии не составляли единого государства.	The borders are approximate: the nomadic tribes of Arabia did not form a single state.
+Римские легаты провинции Сирия; императоры Август (27 до н. э. – 14 н. э.) и Тиберий (14–37 н. э.)	Roman legates of the province of Syria; the emperors Augustus (27 BC – AD 14) and Tiberius (AD 14–37)
+Финикия — область торговых городов в римской провинции Сирия. Рим подтверждает право Тира на самоуправление, которое городу прежде признавали цари.	Phoenicia is a region of trading cities in the Roman province of Syria. Rome confirms Tyre’s right to self-government, which kings had recognized before.
+Провинция Сирия	Province of Syria
+Пурпур	Purple dye
+Стекло	Glass
+Финикийцы	Phoenicians
+В пределах Тира и Сидона Иисус по просьбе хананеянки исцеляет ее дочь (Мф 15:21–28).	In the region of Tyre and Sidon, Jesus heals the daughter of a Canaanite woman at her request (Matt 15:21–28).
+Показана прибрежная полоса провинции Сирия; ширина условна.	The coastal strip of the province of Syria is shown; its width is approximate.
+Филипп, тетрарх (4 до н. э. – 34 н. э.)	Philip, tetrarch (4 BC – AD 34)
+Гавланитида — область во владениях тетрарха Филиппа. В Гамале местная иудейская община собирается в синагоге и пользуется бассейном для обрядовых омовений.	Gaulanitis is a region in the territory of the tetrarch Philip. In Gamla, the local Jewish community gathers in a synagogue and uses a pool for ritual washing.
+Тетрархия Филиппа	Tetrarchy of Philip
+Границы внутри тетрархии проведены условно: по ближайшему центру исторической области.	The borders within the tetrarchy are approximate, drawn by the nearest center of each historical region.
+Батанея	Batanea
+Батанея — область тетрарха Филиппа, где живут иудейские переселенцы из Вавилонии. Ирод Великий дает им землю и освобождает от податей, чтобы они защищали соседей и паломников от набегов. Филипп ненадолго вводит для них небольшую подать.	Batanea is a region of the tetrarch Philip where Jewish settlers from Babylonia live. Herod the Great gives them land and frees them from taxes so that they will protect their neighbors and pilgrims from raids. Philip introduces a small tax for them for a short time.
+Трахонитская область	Trachonitis
+Трахонитская область — часть тетрархии Филиппа. Для защиты соседей от набегов из Трахонитской области Ирод Великий поселил в Батанее отряд иудейских переселенцев, освободив их от податей.	Trachonitis is part of the tetrarchy of Philip. To protect the neighbors from raids out of Trachonitis, Herod the Great settled a troop of Jewish settlers in Batanea and freed them from taxes.
+В начале проповеди Иоанна Крестителя Трахонитская область находится под властью тетрарха Филиппа (Лк 3:1–3).	When John the Baptist begins to preach, Trachonitis is under the rule of the tetrarch Philip (Luke 3:1–3).
+Авранитида	Auranitis
+Авранитида — область тетрарха Филиппа. В святилище в Си чтут Ваалшамина. Для посвящений этому богу используют греческий и набатейский языки.	Auranitis is a region of the tetrarch Philip. The sanctuary at Si honors Baalshamin. Dedications to this god are written in Greek and Nabatean.
+Итурея	Ituraea
+Итурея — область во владениях тетрарха Филиппа. В сирийских горах итурейские вожди используют крепости как опору для набегов.	Ituraea is a region in the territory of the tetrarch Philip. In the mountains of Syria, Iturean chiefs use fortresses as bases for raids.
+Когда Иоанн Креститель начинает проповедовать, Итуреей правит тетрарх Филипп (Лк 3:1–3).	When John the Baptist begins to preach, the tetrarch Philip rules Ituraea (Luke 3:1–3).
+Арета IV, царь набатеев (9 до н. э. – 40 н. э.)	Aretas IV, king of the Nabateans (9 BC – AD 40)
+Моав — древняя земля моавитян к востоку от Соленого моря; в эпоху Евангелий она во многом принадлежит кругу набатейских владений. Из этих мест, по книге Руфь, Руфь пришла в Вифлеем.	Moab is the ancient land of the Moabites east of the Salt Sea; in the time of the Gospels much of it belongs to the Nabatean sphere. According to the book of Ruth, Ruth came to Bethlehem from here.
+Набатейское царство	Nabatean Kingdom
+Границы внутри Набатейского царства проведены условно: по ближайшему центру области.	The borders within the Nabatean Kingdom are approximate, drawn by the nearest center of each region.
+Едом — древняя земля едомлян, вошедшая во владения набатейских царей. Набатейские купцы принимают в Петре благовония, доставленные из гавани Левке-Коме, и отправляют их к рынкам Средиземноморья.	Edom is the ancient land of the Edomites, which became part of the domains of the Nabatean kings. In Petra, Nabatean merchants receive incense brought from the harbor of Leuke Kome and send it on to the markets of the Mediterranean.
+Негев	Negev
+Негев — пустынная область с набатейскими стоянками на торговом пути к Газе. Набатеи устраивают стоянки с запасом воды и охраняют путь укреплениями, чтобы караваны могли пересечь пустыню.	The Negev is a desert region with Nabatean stations on the trade route to Gaza. The Nabateans build stations with stores of water and guard the road with forts so that caravans can cross the desert.
+Пустыня	Desert
+Синай	Sinai
+Единого правителя Синая источники не называют; в пустыне известно присутствие набатеев	The sources do not name a single ruler of Sinai; Nabateans are known to have been present in the desert
+Синай — пустынная область, которую связывают с библейской пустыней Синайской. На сухопутном пути в римский Египет путники пересекают пески на верблюдах.	Sinai is a desert region associated with the biblical Wilderness of Sinai. On the overland road to Roman Egypt, travelers cross the sands on camels.
+Иудея, Самария и Идумея; до 6 года н. э. этнархия Архелая	Judea, Samaria, and Idumea; until AD 6, the ethnarchy of Archelaus
+Префектура Иудея — римское владение под управлением префекта, с 6 года н. э. объединяющее Иудею, Самарию и Идумею. В 6 году н. э. власти переписывают имущество для сбора податей, и против этого выступают Иуда Галилеянин и его сторонники.	The prefecture of Judea is a Roman domain governed by a prefect, uniting Judea, Samaria, and Idumea since AD 6. In AD 6 the authorities register property for taxation, and Judas the Galilean and his followers rise up against it.
+Римский префект Иудеи	Roman prefect of Judea
+В Иерусалиме Иисуса приводят от Каиафы к Понтию Пилату, который разбирает Его дело как римский префект Иудеи (Лк 3:1; Ин 18:28–38).	In Jerusalem, Jesus is taken from Caiaphas to Pontius Pilate, who hears His case as the Roman prefect of Judea (Luke 3:1; John 18:28–38).
+Тетрархия Ирода Антипы	Tetrarchy of Herod Antipas
+Галилея и Перея	Galilee and Perea
+Тетрархия Ирода Антипы — владение сына Ирода Великого, которому Август поручает править Галилеей и Переей. Антипа правит с позволения Рима, а Иоанн Креститель открыто обличает его брак с Иродиадой, женой брата.	The tetrarchy of Herod Antipas is the domain of a son of Herod the Great, whom Augustus appoints to rule Galilee and Perea. Antipas rules with Rome’s permission, and John the Baptist openly condemns his marriage to Herodias, his brother’s wife.
+Тетрарх Ирод Антипа	Tetrarch Herod Antipas
+Пилат узнает, что Иисус из владений Ирода Антипы, и посылает Его к тетрарху, который в эти дни находится в Иерусалиме (Лк 23:6–7).	Pilate learns that Jesus comes from the territory of Herod Antipas and sends Him to the tetrarch, who is in Jerusalem at that time (Luke 23:6–7).
+Азот, Иамния и Фазаэлида; около 10 года н. э. часть земель переходит к Ливии	Azotus, Jamnia, and Phasaelis; about AD 10, part of the land passes to Livia
+Удел Саломии — владение сестры Ирода Великого, утвержденное Августом. Доход с выделенных ей городов получает Саломия. После ее смерти около 10 года н. э. Иамния с округой и Фазаэлида переходят по ее завещанию к Ливии, жене Августа.	Salome’s share is the domain of the sister of Herod the Great, confirmed by Augustus. Salome receives the income from the cities granted to her. After her death about AD 10, Jamnia with its district and Phasaelis pass under her will to Livia, wife of Augustus.
+Саломия, затем Ливия	Salome, then Livia
+Тетрархия Филиппа — владение сына Ирода Великого, утвержденное Августом. Тетрарх сам разбирает жалобы подданных и велит поставить судейское кресло даже в пути, если к нему обращаются за судом.	The tetrarchy of Philip is the domain of a son of Herod the Great, confirmed by Augustus. The tetrarch hears his subjects’ complaints himself and has his judgment seat set up even on the road when someone comes to him for justice.
+Тетрарх Филипп	Tetrarch Philip
+В окрестностях Кесарии Филипповой Петр исповедует Иисуса Христом, Сыном Бога Живого (Мф 16:13–16).	In the region of Caesarea Philippi, Peter confesses that Jesus is the Christ, the Son of the living God (Matt 16:13–16).
+Набатейское царство — владение царя Ареты IV со столицей в Петре, разбогатевшее на караванной торговле благовониями. Дочь Ареты была женой Ирода Антипы, пока тот не оставил ее ради Иродиады.	The Nabatean Kingdom is the domain of King Aretas IV, with its capital at Petra, grown rich on the caravan trade in incense. The daughter of Aretas was the wife of Herod Antipas until he left her for Herodias.
+Царь Арета IV	King Aretas IV
+Границы показаны условно: набатеи контролировали караванные пути, а не четкую территорию.	The borders are approximate: the Nabateans controlled caravan routes rather than a clearly defined territory.
+Авила	Abila
+Кувайлиба	Quweilbeh
+Авила — греческий город, который предположительно относят к Десятиградию римской Сирии. Городскими делами в полисах Десятиградия ведают местные общины, подчиняясь Риму.	Abila is a Greek city that probably belonged to the Decapolis of Roman Syria. In the cities of the Decapolis, local communities run city affairs while remaining subject to Rome.
+Десятиградие · провинция Сирия	Decapolis · Province of Syria
+Авила Лисаниева	Abila of Lysanias
+Авила Авилинейская	Abila of Abilene
+Авила Лисаниева — столица Авилинеи, которой правит тетрарх Лисаний. Даже бывшие рабы правителя могут жертвовать деньги на нужды города. Вольноотпущенник Лисания Нимфей оплачивает устройство дороги для общины.	Abila of Lysanias is the capital of Abilene, ruled by the tetrarch Lysanias. Even former slaves of the ruler can give money for the needs of the city. Nymphaeus, a freedman of Lysanias, pays for building a road for the community.
+Тетрархия Лисания	Tetrarchy of Lysanias
+Столица	Capital
+Лука, датируя выход Иоанна Крестителя на проповедь, называет среди правителей Лисания, четвертовластника в Авилинее (Лк 3:1).	When Luke dates the beginning of John the Baptist’s preaching, he names Lysanias, tetrarch of Abilene, among the rulers (Luke 3:1).
+Адора	Adora
+Адораим	Adoraim
+Адора — город Идумеи под властью римского префекта Иудеи. Идумеи Адоры живут по иудейскому Закону. Обрезание и другие его обычаи они приняли еще при Хасмонеях.	Adora is a town of Idumea under the rule of the Roman prefect of Judea. The Idumeans of Adora live by the Jewish Law. They adopted circumcision and its other customs back in Hasmonean times.
+Едрея	Edrei
+Адраа	Adraa
+Едрея — библейский город, с которым предположительно отождествляют Адраа. В этой части Хаврана владения набатейских царей соседствуют с землями тетрарха Филиппа. В Писании Едрея названа одним из царских городов Ога.	Edrei is a biblical city probably identified with Adraa. In this part of the Hauran, the domains of the Nabatean kings border on the lands of the tetrarch Philip. Scripture names Edrei as one of the royal cities of Og.
+Эра	Aere
+Эре	Aera
+Эра — селение Батанеи во владениях тетрарха Филиппа. Письменных сведений о нем мало: название известно главным образом по позднему римскому дорожнику, где это станция на пути из Дамаска.	Aere is a village of Batanea in the territory of the tetrarch Philip. Little is written about it: the name is known mainly from a late Roman road guide, where it is a station on the road from Damascus.
+Селение	Village
+Александрион	Alexandrium
+Сартаба	Sartaba
+Александрион — крепость, восстановленная при Ироде Великом и с 6 года н. э. входящая в префектуру Иудея. Членов царского дома хоронят в родовых усыпальницах. Здесь погребены двое сыновей Ирода рядом с их предками по матери.	Alexandrium is a fortress restored under Herod the Great and part of the prefecture of Judea since AD 6. Members of the royal house are buried in family tombs. Two of Herod’s sons lie here beside their ancestors on their mother’s side.
+Крепость	Fortress
+Амафунт	Amathus
+Амафунт — крепость за Иорданом, в Перее. По Иосифу Флавию, Александр Яннай взял ее как самую сильную в тех местах, а римляне позже сделали Амафунт центром одного из пяти округов.	Amathus is a fortress beyond the Jordan, in Perea. According to Josephus, Alexander Jannaeus captured it as the strongest in the area, and the Romans later made Amathus the center of one of five districts.
+Анфедон	Anthedon
+Агриппиада	Agrippias
+Анфедон — портовый город, который Ирод Великий отстроил после войны. Власть Ирода над портом опирается на решение Августа, который передал ему Анфедон вместе с другими приморскими городами.	Anthedon is a port city that Herod the Great rebuilt after war. Herod’s authority over the port rests on the decision of Augustus, who gave him Anthedon together with other coastal cities.
+Антипатрида	Antipatris
+Антипатрис	Antipatris
+Антипатрида — город префектуры Иудея, основанный Иродом Великим. Поселенцы могут кормиться земледелием благодаря плодородной почве и обилию воды.	Antipatris is a city in the prefecture of Judea founded by Herod the Great. Its settlers can live by farming thanks to fertile soil and plentiful water.
+Аполлония	Apollonia
+Арсуф	Arsuf
+Аполлония — приморский город между Иоппией и Кесарией. По Иосифу Флавию, римский наместник Габиний восстановил его среди других разоренных городов. Сегодня это место называют Арсуф.	Apollonia is a coastal city between Joppa and Caesarea. According to Josephus, the Roman governor Gabinius restored it along with other ruined cities. Today the place is called Arsuf.
+Архелаида	Archelais
+Архелаида — основанное этнархом Архелаем селение с финиковыми рощами, перешедшее от Саломии к Ливии, жене Августа.	Archelais is a village with date groves founded by the ethnarch Archelaus, which passed from Salome to Livia, wife of Augustus.
+Ареополь	Areopolis
+Ар-Моав	Ar of Moab
+Ареополь — название поселения исторической земли Моава, которое предположительно отождествляют с Ар-Моавом. В пророчестве Исаии моавитяне в беде идут плакать к святилищам на высотах.	Areopolis is the name of a settlement in the historical land of Moab, probably identified with Ar of Moab. In Isaiah’s prophecy, the Moabites in their distress go up to the high places to weep.
+Аскалон	Ascalon
+Ашкелон	Ashkelon
+Аскалон — свободный портовый город римской провинции Сирия. Городские дела решают местные власти, сохранившие право на самоуправление при Риме.	Ascalon is a free port city in the Roman province of Syria. City affairs are decided by local authorities, who kept the right of self-government under Rome.
+Азот	Azotus
+Ашдод	Ashdod
+Азот — город, перешедший после смерти Ирода Великого к его сестре Саломии. Август утверждает передачу города и его доходов Саломии. До 6 года н. э. город остается под верховной властью этнарха Архелая.	Azotus is a city that passed to Salome, sister of Herod the Great, after his death. Augustus confirms the transfer of the city and its income to Salome. Until AD 6 the city remains under the supreme authority of the ethnarch Archelaus.
+Байтогабра	Baitogabra
+Бет-Гуврин	Beit Guvrin
+Байтогабра — селение Идумеи под властью римского префекта Иудеи. Подати с Идумеи прежде получал этнарх Архелай, а после его смещения римская власть проводит перепись имущества для сбора податей.	Baitogabra is a village of Idumea under the rule of the Roman prefect of Judea. The taxes of Idumea once went to the ethnarch Archelaus, and after his removal the Roman authorities register property for taxation.
+Беэр-Шева	Be’er Sheva
+Вирсавия — библейское место союза Авраама с Авимелехом, которое связывают с укрепленным пунктом иродианского времени. По Писанию, спор о колодце здесь разрешают соглашением, которое скрепляют клятвой.	Beersheba is the biblical place of the covenant between Abraham and Abimelech, linked with a fortified site of Herod’s time. According to Scripture, a dispute over a well is settled here by a covenant sealed with an oath.
+Место события	Event site
+Беф-Гарам	Beth-haram
+Ливиада	Livias
+Беф-Гарам — библейский город, который связывают с укрепленной Бетарамфой тетрарха Антипы. Новое имя города, Юлия, выражает почтение Антипы к Ливии, жене императора Августа.	Beth-haram is a biblical city linked with Betharamphtha, fortified by the tetrarch Antipas. The city’s new name, Julias, expresses Antipas’s respect for Livia, wife of the emperor Augustus.
+Эль-Айзария	Al-Eizariya
+Вифания — иудейское селение под властью римского префекта Иудеи. Утешить семью в трауре приходят в дом. Так многие иудеи навещают Марфу и Марию после смерти их брата Лазаря.	Bethany is a Jewish village under the rule of the Roman prefect of Judea. People come to a home to comfort a family in mourning. That is how many Jews visit Martha and Mary after the death of their brother Lazarus.
+В Вифании Иисус воскрешает Лазаря, а перед Пасхой Мария помазывает Его ноги нардовым миром (Ин 11:17–19, 38–44; 12:1–3).	In Bethany, Jesus raises Lazarus, and before Passover Mary anoints His feet with perfume of pure nard (John 11:17–19, 38–44; 12:1–3).
+Вифлеем-Ефрафа	Bethlehem Ephrathah
+Вифлеем — иудейское селение, с 6 года н. э. подчиненное римскому префекту. Его называют городом Давида, а с пророчеством Михея связывают ожидание Владыки, Который будет пасти народ Израиля.	Bethlehem is a Jewish village subject since AD 6 to the Roman prefect. It is called the city of David, and Micah’s prophecy ties to it the hope of a Ruler who will shepherd the people of Israel.
+В Вифлееме при Ироде Великом рождается Иисус, и ангел возвещает о Его рождении пастухам (Мф 2:1; Лк 2:4–12).	Jesus is born in Bethlehem in the days of Herod the Great, and an angel announces His birth to the shepherds (Matt 2:1; Luke 2:4–12).
+Юлия	Julias
+Вифсаида — поселение тетрарха Филиппа, получившее статус города и имя Юлия. Тетрарх увеличивает число жителей; по Иосифу Флавию, имя Юлия дано в честь дочери Августа. Где он стоял, спорят: эт-Телль или эль-Арадж.	Bethsaida is the settlement of the tetrarch Philip that received the status of a city and the name Julias. The tetrarch increases its population; according to Josephus, the name Julias honors the daughter of Augustus. Its location is disputed: et-Tell or el-Araj.
+Рыболовство	Fishing
+В Вифсаиде Иисус выводит слепого из селения и исцеляет его, а близ города учит народ и насыщает около пяти тысяч человек (Мк 8:22–26; Лк 9:10–17).	At Bethsaida, Jesus leads a blind man out of the village and heals him, and near the town He teaches the crowds and feeds about five thousand men (Mark 8:22–26; Luke 9:10–17).
+Бостра	Bostra
+Босра	Bosra
+Бостра — караванный город Набатейского царства при Арете IV. Здесь купцы с караванных путей Аравии встречаются с торговцами, которые везут товары со средиземноморского побережья.	Bostra is a caravan city of the Nabatean Kingdom under Aretas IV. Here merchants from the caravan routes of Arabia meet traders bringing goods from the Mediterranean coast.
+Кесария Приморская	Caesarea Maritima
+Кесария Маритима	Caesarea Maritima
+Кесария Приморская — портовый город и резиденция римского префекта Иудеи. По Иосифу Флавию, жители Иерусалима пришли сюда просить Пилата убрать из города знамена с изображением императора и добились этого.	Caesarea Maritima is a port city and the residence of the Roman prefect of Judea. According to Josephus, people from Jerusalem came here to ask Pilate to remove from the city the standards bearing the emperor’s image, and they succeeded.
+Кесария Филиппова	Caesarea Philippi
+Панеада	Paneas
+Кесария Филиппова — столица тетрарха Филиппа, названная в честь Августа. Святилище Пана, прежде посещаемое жителями соседних поселений, становится местом общего культа горожан.	Caesarea Philippi is the capital of the tetrarch Philip, named in honor of Augustus. The sanctuary of Pan, once visited by people from neighboring settlements, becomes a place of worship shared by the whole city.
+В окрестностях Кесарии Филипповой Петр исповедует Иисуса Христом (Мф 16:13–16; Мк 8:27–29).	In the region of Caesarea Philippi, Peter confesses that Jesus is the Christ (Matt 16:13–16; Mark 8:27–29).
+Каллироя	Callirrhoe
+Горячие источники Каллирои	Hot springs of Callirrhoe
+Каллироя — лечебные горячие источники Переи во владениях Ирода Антипы, которыми прежде пользовался Ирод Великий.	Callirrhoe is a place of healing hot springs in Perea, in the territory of Herod Antipas. Herod the Great used them before him.
+Кенаф	Kenath
+Канафа	Canatha
+Кенаф — библейский город, который предположительно отождествляют с Канафой Десятиградия. Ирод Великий и набатейские цари соперничали за власть в этих землях. Войска Ирода и набатеев прежде сражались у Канафы.	Kenath is a biblical city probably identified with Canatha of the Decapolis. Herod the Great and the Nabatean kings competed for power in these lands. The armies of Herod and the Nabateans once fought near Canatha.
+Кфар-Нахум	Kfar Nahum
+Капернаум — иудейский рыбацкий городок во владениях Ирода Антипы. Местная иудейская община собирается в синагоге, которую для нее строит сотник. Старейшины этой общины просят Иисуса исцелить слугу сотника.	Capernaum is a Jewish fishing town in the territory of Herod Antipas. The local Jewish community gathers in a synagogue built for it by a centurion. The elders of this community ask Jesus to heal the centurion’s servant.
+Таможня	Tax booth
+В Капернауме Иисус поселяется после ухода из Назарета, учит в синагоге и призывает Левия у места сбора пошлин (Мф 4:12–13	Jesus settles in Capernaum after leaving Nazareth, teaches in the synagogue, and calls Levi at the tax booth (Matt 4:12–13
+Хоразин	Chorazin
+Коразим	Korazim
+Хоразин — поселение Галилеи во владениях тетрарха Ирода Антипы. Вретище и пепел служат знаками покаяния. Говоря о Хоразине, Иисус напоминает об этом обычае.	Chorazin is a settlement of Galilee in the territory of the tetrarch Herod Antipas. Sackcloth and ashes are signs of repentance, and Jesus refers to this custom when He speaks about Chorazin.
+Иисус укоряет Хоразин за то, что его жители не покаялись, хотя здесь были явлены Его чудеса (Мф 11:20–22; Лк 10:13–14).	Jesus rebukes Chorazin because its people did not repent, although His miracles were performed there (Matt 11:20–22; Luke 10:13–14).
+Кипрос	Cypros
+Кипрос — крепость-дворец Ирода Великого, с 6 года н. э. в префектуре Иудея. Царский двор перенимает римские банные обычаи.	Cypros is a palace-fortress of Herod the Great, part of the prefecture of Judea since AD 6. The royal court adopts Roman bathing customs.
+Резиденция правителя	Governor’s residence
+Дамаск	Damascus
+Дамаск — город римской провинции Сирия. Местные иудеи собираются в синагогах, куда первосвященник в Иерусалиме может направлять письма.	Damascus is a city in the Roman province of Syria. The local Jews gather in synagogues, to which the high priest in Jerusalem can send letters.
+Дивон	Dibon
+Дибан	Dhiban
+Дивон — поселение исторической земли Моава, которую в эту эпоху относят к владениям набатеев. В округе Дивона набатеи живут оседло, обрабатывают землю и разводят скот.	Dibon is a settlement in the historical land of Moab, which in this era is counted among the Nabatean domains. Around Dibon the Nabateans live a settled life, working the land and raising livestock.
+Скотоводство	Livestock raising
+Дион	Dion
+Дион — греческий город Десятиградия под властью Рима. Местные жители получили свой город обратно по решению Помпея, который вывел Дион из владений иудейских царей.	Dion is a Greek city of the Decapolis under Roman rule. Its people received their city back by the decision of Pompey, who removed Dion from the domains of the Jewish kings.
+Дора	Dora
+Дор	Dor
+Дора — портовый город римской провинции Сирия. Во время сильного южного ветра купеческие суда остаются на якоре в открытом море, потому что гавань не дает им укрытия.	Dora is a port city in the Roman province of Syria. In a strong south wind, merchant ships stay at anchor in the open sea because the harbor gives them no shelter.
+Эммаус	Emmaus
+Никополь	Nicopolis
+Эммаус — селение из Евангелия от Луки. Где оно было, неизвестно: называют Никополь, Эль-Кубейбе, Абу-Гош и другие места. В рукописях и расстояние разное: 60 или 160 стадий.	Emmaus is a village from the Gospel of Luke. Its location is unknown: Nicopolis, el-Qubeibeh, Abu Ghosh, and other places are suggested. Even the distance differs in the manuscripts: 60 or 160 stadia.
+В Эммаусе двое учеников узнают воскресшего Иисуса, когда Он благословляет и преломляет хлеб (Лк 24:13–35).	In Emmaus, two disciples recognize the risen Jesus when He gives thanks and breaks the bread (Luke 24:13–35).
+Ен-Гадди	En-gedi
+Эн-Геди	Ein Gedi
+Ен-Гадди — крупное иудейское селение и центр округи под властью римского префекта Иудеи, известный финиками и бальзамом.	En-gedi is a large Jewish village and district center under the rule of the Roman prefect of Judea, known for its dates and balsam.
+Финики и бальзам	Dates and balsam
+Габа	Gaba
+Гиппеум	Hippeum
+Габа — город, устроенный Иродом Великим для людей своей армии. Царь селит бывших всадников вместе после службы. От этого обычая Габа получает прозвание «Город всадников».	Gaba is a town that Herod the Great established for men of his army. The king settles his former cavalrymen together after their service, and so Gaba is nicknamed the “City of Horsemen.”
+Гадара	Gadara
+Умм-Кайс	Umm Qais
+Гадара — греческий полис Десятиградия в римской провинции Сирии. Римский наместник управляет провинцией, а городская община сама ведет местные дела.	Gadara is a Greek city of the Decapolis in the Roman province of Syria. The Roman governor rules the province, while the city community runs its own local affairs.
+В Гадаринской округе Иисус освобождает одержимого человека от бесов и велит ему рассказать своим о том, что сделал для него Господь (Мк 5:1–20; Лк 8:26–39).	In the region of Gadara, Jesus frees a man possessed by demons and tells him to report to his own people what the Lord has done for him (Mark 5:1–20; Luke 8:26–39).
+Гадора	Gadora
+Гадора — город Переи рядом с нынешним Эс-Салтом. Его обычно считают той «Гадарой», главным городом Переи, который в 68 году без боя занял Веспасиан.	Gadora is a town of Perea near present-day As-Salt. It is usually taken to be the “Gadara,” the chief city of Perea, that Vespasian occupied without a fight in AD 68.
+Гамала	Gamla
+Гамла	Gamala
+Гамала — иудейский город Гавланитиды во владениях тетрарха Филиппа. Иуда из Гамалы призывает противиться римской переписи для сбора податей, потому что считает такую зависимость рабством.	Gamla is a Jewish town of Gaulanitis in the territory of the tetrarch Philip. Judas of Gamla calls people to resist the Roman census for taxation because he considers such dependence slavery.
+Газа	Gaza
+Газа — торговый город римской провинции Сирия с собственной морской гаванью. На караванном пути аравийского ладана торговцы платят за провоз и стоянки. Через гавань газян благовония отправляют дальше морем.	Gaza is a trading city in the Roman province of Syria with a seaport of its own. On the caravan route of Arabian frankincense, traders pay for passage and lodging. Through Gaza’s harbor the incense goes on by sea.
+Торговый узел	Trade hub
+Газара	Gazara
+Газер	Gezer
+Газара — древний город Газер на землях префектуры Иудея. По Первой книге Маккавейской, Симон взял его, очистил дома и поселил там людей, соблюдающих Закон.	Gazara is the ancient city of Gezer in the lands of the prefecture of Judea. According to 1 Maccabees, Simon captured it, cleansed its houses, and settled people there who kept the Law.
+Геннисарет	Gennesaret
+Геннисаретская равнина	Plain of Gennesaret
+Геннисарет — плодородная равнина Галилеи во владениях тетрарха Ирода Антипы. Земледельцы выращивают рядом культуры с разными сроками созревания. Благодаря мягкому климату и обильной воде сады и виноградники дают плоды в разные сезоны.	Gennesaret is a fertile plain of Galilee in the territory of the tetrarch Herod Antipas. Farmers grow crops with different ripening times side by side. Thanks to the mild climate and plentiful water, orchards and vineyards bear fruit in different seasons.
+Равнина	Plain
+Когда Иисус прибывает в землю Геннисаретскую, жители приносят к Нему больных, и те, кто прикасается к краю Его одежды, исцеляются (Мф 14:34–36; Мк 6:53–56).	When Jesus arrives in Gennesaret, the people bring Him the sick, and those who touch the fringe of His cloak are healed (Matt 14:34–36; Mark 6:53–56).
+Гераса	Gerasa
+Джераш	Jerash
+Гераса — город Десятиградия под властью Рима. Городская община почитает Зевса Олимпийского и устраивает для общего поклонения его святилище.	Gerasa is a city of the Decapolis under Roman rule. The city community honors Olympian Zeus and builds his sanctuary for common worship.
+Гинея	Ginae
+Дженин	Jenin
+Гинея — самарянское селение на пути галилейских паломников в Иерусалим, подчиненное римскому префекту Иудеи.	Ginae is a Samaritan village on the road of Galilean pilgrims to Jerusalem, subject to the Roman prefect of Judea.
+Гофна	Gophna
+Джифна	Jifna
+Гофна — город и центр одного из округов римской Иудеи. Подать с Гофны римляне требовали еще до учреждения префектуры, а за ее сбор отвечали назначенные распорядители.	Gophna is a town and the center of one of the districts of Roman Judea. The Romans demanded tribute from Gophna even before the prefecture was set up, and appointed stewards were responsible for collecting it.
+Халуца	Haluza
+Элуса	Elusa
+Халуца — караванное поселение Набатейского царства. Через такие поселения набатейские купцы доставляют благовония к средиземноморским рынкам, связывая сухопутную торговлю с морской.	Haluza is a caravan settlement of the Nabatean Kingdom. Through settlements like this, Nabatean merchants bring incense to the markets of the Mediterranean, linking overland trade with the sea.
+Кириаф-Арба	Kiriath-arba
+Хеврон — город Идумеи под властью римского префекта Иудеи. Здесь чтут память праотцев у пещеры, которую по преданию считают семейной усыпальницей Авраама.	Hebron is a town of Idumea under the rule of the Roman prefect of Judea. The memory of the patriarchs is honored here by a cave traditionally regarded as the family tomb of Abraham.
+Иродион	Herodium
+Геродион	Herodion
+Иродион — крепость и дворец Ирода Великого, с 6 года н. э. в составе префектуры Иудея. По воле Ирода его хоронят в Иродионе. За погребальными носилками идут родственники царя и его войско.	Herodium is a fortress and palace of Herod the Great, part of the prefecture of Judea since AD 6. By his own wish, Herod is buried at Herodium. The king’s relatives and his army walk behind the bier.
+Есевон	Heshbon
+Хешбон	Hesban
+Есевон — город Переи во владениях тетрарха Ирода Антипы. Его отец Ирод Великий укрепил власть в Есевонской округе, поселив там отборных всадников.	Heshbon is a town of Perea in the territory of the tetrarch Herod Antipas. His father, Herod the Great, strengthened his hold on the Heshbon district by settling picked cavalrymen there.
+Гиппос	Hippos
+Сусита	Susita
+Гиппос — греческий город Десятиградия в римской провинции Сирия. Август решает, какие города останутся за наследниками Ирода Великого, и передает Гиппос под управление Сирии.	Hippos is a Greek city of the Decapolis in the Roman province of Syria. Augustus decides which cities will stay with the heirs of Herod the Great and places Hippos under the administration of Syria.
+Гиркания	Hyrcania
+Гиркания — иудейская крепость, которую отстроил Ирод Великий. Царские крепости служили и для приема знатных гостей. В Гиркании Ирод принимал Марка Агриппу, приближенного императора Августа.	Hyrcania is a Jewish fortress rebuilt by Herod the Great. Royal fortresses were also used to receive important guests. At Hyrcania, Herod hosted Marcus Agrippa, a close associate of the emperor Augustus.
+Иамния	Jamnia
+Иавнеил	Jabneel
+Иамния — город и центр округи во владениях Саломии, сестры Ирода Великого. После смерти Саломии около 10 года н. э. город и доходы округи по ее завещанию переходят к Ливии, супруге Августа.	Jamnia is a town and district center in the domains of Salome, sister of Herod the Great. After Salome’s death about AD 10, the town and the income of the district pass under her will to Livia, wife of Augustus.
+Иерихон	Jericho
+Иерихон — город префектуры Иудея и центр одноименного округа. Начальнику мытарей поручен сбор платежей, а общение с ним может вызвать осуждение. Жители ропщут, когда Иисус заходит в дом Закхея.	Jericho is a city in the prefecture of Judea and the center of the district of the same name. The chief tax collector is in charge of gathering payments, and associating with him can bring disapproval. People grumble when Jesus enters the house of Zacchaeus.
+Иисус останавливается у начальника мытарей Закхея, а при выходе из города возвращает зрение Вартимею (Лк 19:1–10; Мк 10:46–52).	Jesus stays with the chief tax collector Zacchaeus, and as He leaves the city He restores the sight of Bartimaeus (Luke 19:1–10; Mark 10:46–52).
+Иерусалим — главный город Иудеи под властью римского префекта. К Пасхе в храм сходятся паломники, а при храме продают животных, которых приносят в жертву.	Jerusalem is the chief city of Judea, under the rule of the Roman prefect. Pilgrims gather at the temple for Passover, and animals for sacrifice are sold in the temple courts.
+Религиозный центр	Religious center
+В Иерусалиме Иисус выгоняет торговцев из храма, Пилат отдает Его на распятие, а после воскресения Иисус является Своим ученикам (Мк 11:15–17	In Jerusalem, Jesus drives the merchants out of the temple, Pilate hands Him over to be crucified, and after the resurrection Jesus appears to His disciples (Mark 11:15–17
+Лк 24:33–36).	Luke 24:33–36).
+Изреель	Jezreel
+Изреель — селение в долине, которой оно дало имя. По Писанию, здесь был виноградник Навуфея, которым хотел завладеть царь Ахав, а войско Израиля стояло станом у здешнего источника.	Jezreel is a village in the valley that took its name. According to Scripture, Naboth’s vineyard, which King Ahab wanted to own, was here, and the army of Israel camped by the local spring.
+Иоппия	Joppa
+Яффа	Jaffa
+Иоппия — портовый город префектуры Иудея. Иудеи оставляют землю без обработки в седьмой год. Юлий Цезарь учел этот обычай, назначая подать с Иоппии за пользование землей и вывоз товаров в Сидон.	Joppa is a port city in the prefecture of Judea. In the seventh year, Jews leave the land uncultivated. Julius Caesar took this custom into account when he set the tribute of Joppa for the use of the land and the export of goods to Sidon.
+Иотапата	Jotapata
+Йодфат	Yodfat
+Иотапата — небольшой иудейский город Галилеи во владениях тетрарха Ирода Антипы. Правила обрядовой чистоты соблюдают и дома. Жители устраивают домашние купальни для омовений.	Jotapata is a small Jewish town of Galilee in the territory of the tetrarch Herod Antipas. The rules of ritual purity are kept at home as well, and people build household pools for washing.
+Кедес	Kedesh
+Кедес Неффалимов	Kedesh in Naphtali
+Кедес — селение, которое предположительно отождествляют с Кедесом из удела Неффалима. Закон Моисея позволял тому, кто убил человека по нечаянности, укрыться в городе убежища до суда. Такую роль Писание отводит Кедесу.	Kedesh is a village probably identified with the Kedesh of Naphtali’s inheritance. The Law of Moses allowed someone who had killed a person unintentionally to take shelter in a city of refuge until trial. Scripture gives Kedesh this role.
+Лидда	Lydda
+Лод	Lod
+Лидда — город префектуры Иудея и центр одноименного округа. По Иосифу Флавию, в 66 году почти все жители Лидды ушли в Иерусалим на праздник Кущей.	Lydda is a town in the prefecture of Judea and the center of the district of the same name. According to Josephus, in AD 66 almost all the people of Lydda went up to Jerusalem for the Feast of Tabernacles.
+Махерон	Machaerus
+Мукавир	Mukawir
+Махерон — пограничная крепость, где Ирод Антипа держит Иоанна Крестителя под стражей. Иоанн говорит тетрарху, что закон не позволяет ему быть мужем Иродиады, жены его брата.	Machaerus is the border fortress where Herod Antipas keeps John the Baptist in custody. John tells the tetrarch that the law does not allow him to be the husband of Herodias, his brother’s wife.
+Пограничная крепость	Border fortress
+Ирод Антипа заключает Иоанна Крестителя в темницу, а затем велит отсечь ему голову (Мф 14:3–12).	Herod Antipas puts John the Baptist in prison and later orders him to be beheaded (Matt 14:3–12).
+Магдала	Magdala
+Мигдал	Migdal
+Магдала — иудейский портовый город Галилеи во владениях тетрарха Ирода Антипы. Чтобы соблюдать правила обрядовой чистоты, жители совершают омовения, погружаясь в воду.	Magdala is a Jewish port town of Galilee in the territory of the tetrarch Herod Antipas. To keep the rules of ritual purity, its people wash by immersing themselves in water.
+Насытив множество людей семью хлебами и рыбой, Иисус садится в лодку и прибывает в пределы Магдалинские (Мф 15:32–39).	After feeding a great crowd with seven loaves and some fish, Jesus gets into the boat and goes to the region of Magadan (Matt 15:32–39).
+Малафа	Malatha
+Малата	Malata
+Малафа — селение на юге Идумеи. По Иосифу Флавию, молодой Агриппа, будущий царь, в долгах и отчаянии одно время укрывался здесь в башне.	Malatha is a village in the south of Idumea. According to Josephus, the young Agrippa, the future king, once hid here in a tower, in debt and despair.
+Масада	Masada
+Масада — крепость в Иудее, которую Ирод Великий укрепил как убежище для себя и своей семьи. Ирод запасает здесь воду и продовольствие, чтобы его семья и стража могли переждать осаду.	Masada is a fortress in Judea that Herod the Great fortified as a refuge for himself and his family. Herod stores water and food here so that his family and guards can wait out a siege.
+Убежище	Refuge
+Гарнизон	Garrison
+Медева	Medeba
+Мадаба	Madaba
+Медева — город Набатейского царства при Арете IV. Первая книга Маккавейская рассказывает, что из Медевы вышли сыны Иамври и напали на Иоанна, брата Иуды Маккавея (1 Макк 9:36).	Medeba is a city of the Nabatean Kingdom under Aretas IV. The First Book of Maccabees tells how the sons of Jambri came out of Medeba and attacked John, the brother of Judas Maccabeus (1 Macc 9:36).
+Кармил	Carmel
+Кармель	Mount Carmel
+Кармил — священная гора, где чтут местное божество. По древнему обычаю ему приносят жертвы у алтаря под открытым небом. В Писании Кармил памятен как гора, где Господь ответил огнем на молитву Илии.	Carmel is a sacred mountain where a local deity is honored. By ancient custom, sacrifices are offered to it at an open-air altar. In Scripture, Carmel is remembered as the mountain where the Lord answered Elijah’s prayer with fire.
+Гора	Mountain
+Ермон	Hermon
+Хермон	Mount Hermon
+Ермон — гора во владениях тетрарха Филиппа, издавна почитаемая как священная. У истока Иордана близ нее стоит святилище греческого бога Пана, а Ирод Великий построил там храм в честь Августа.	Hermon is a mountain in the territory of the tetrarch Philip, honored as sacred since ancient times. By the source of the Jordan near it stands a sanctuary of the Greek god Pan, and Herod the Great built a temple there in honor of Augustus.
+Назарет — иудейское селение Галилеи во владениях тетрарха Ирода Антипы. По субботам община собирается в синагоге, где читают вслух и толкуют Писание.	Nazareth is a Jewish village of Galilee in the territory of the tetrarch Herod Antipas. On the Sabbath the community gathers in the synagogue, where the Scriptures are read aloud and explained.
+В Назарете, где Иисус вырос, Он читает в синагоге слова пророка Исаии и говорит слушателям, что это пророчество исполнилось (Лк 2:39–40, 4:16–21).	In Nazareth, where Jesus grew up, He reads the words of the prophet Isaiah in the synagogue and tells His listeners that this prophecy has been fulfilled (Luke 2:39–40, 4:16–21).
+Неаполь	Neapolis
+Флавия Неаполь	Flavia Neapolis
+Неаполь — место в Самарии, где в евангельскую эпоху предположительно находится селение Мабарта, подчиненное римскому префекту Иудеи. Самаряне чтут Гаризим как место, где их отцы поклонялись Богу.	Neapolis is a place in Samaria where, in Gospel times, the village of Mabartha probably stood, subject to the Roman prefect of Judea. The Samaritans honor Gerizim as the place where their fathers worshiped God.
+Нелкомия	Nelkomia
+Нелкомия — селение, отмеченное на картах эпохи тетрархий. Письменных сведений о нем мало: чем жили его люди и где именно оно стояло, неизвестно.	Nelkomia is a village marked on maps of the period of the tetrarchies. Little is written about it: how its people lived and where exactly it stood are unknown.
+Неве	Neve
+Нава	Nawa
+Неве (ныне Нава) — селение на равнине Батанеи во владениях тетрарха Филиппа. Письменных сведений о нем мало: позднее его называют городом иудеев и станцией на римской дороге.	Neve (today Nawa) is a village on the plain of Batanea in the territory of the tetrarch Philip. Little is written about it: later it is called a city of Jews and a station on a Roman road.
+Пелла	Pella
+Табакат-Фахль	Tabaqat Fahl
+Пелла — греческий город Десятиградия в римской провинции Сирия. Рим признает право местной общины снова распоряжаться своим городом. Помпей возвращает Пеллу ее жителям после власти иудейских царей.	Pella is a Greek city of the Decapolis in the Roman province of Syria. Rome recognizes the right of the local community to run its own city again. Pompey returns Pella to its people after the rule of the Jewish kings.
+Фасаилис	Phasaelis
+Фазаэлида — город с финиковыми рощами во владениях семьи Ирода Великого. Доходными землями распоряжаются по завещанию. Таким путем Фазаэлида переходит от Саломии к Ливии, жене Августа.	Phasaelis is a town with date groves in the domains of the family of Herod the Great. Profitable lands are passed on by will, and that is how Phasaelis goes from Salome to Livia, wife of Augustus.
+Филадельфия	Philadelphia
+Равва Аммонитская	Rabbah of the Ammonites
+Филадельфия — город Десятиградия в римской провинции Сирия. Под властью Рима городская община управляет своими делами. В Писании Филадельфия остается Раввой Аммонитской, царским городом, который осадило войско Давида.	Philadelphia is a city of the Decapolis in the Roman province of Syria. Under Roman rule, the city community runs its own affairs. In Scripture, Philadelphia is still Rabbah of the Ammonites, the royal city besieged by David’s army.
+Птолемаида	Ptolemais
+Акко	Akko
+Птолемаида — портовый город римской провинции Сирия. Правители могут делать дары городам за пределами своих владений. Ирод Великий устроил в Птолемаиде гимнасий для занятий по греческому обычаю.	Ptolemais is a port city in the Roman province of Syria. Rulers can make gifts to cities beyond their own domains. Herod the Great built a gymnasium in Ptolemais for exercise in the Greek style.
+Рамафаим	Ramathaim
+Рамафаим — библейский город, который по преданию отождествляют с Аримафеей, иудейским городом префектуры Иудея. Состоятельные семьи могут иметь собственную гробницу, высеченную в скале. Перед погребением тело обвивают плащаницей.	Ramathaim is the biblical town traditionally identified with Arimathea, a Jewish town of the prefecture of Judea. Wealthy families can have a tomb of their own cut into the rock. Before burial, the body is wrapped in linen cloth.
+Иосиф из Аримафеи, член совета и ученик Иисуса, просит у Пилата Его тело и погребает Его в своей гробнице (Мф 27:57–60	Joseph of Arimathea, a member of the Council and a disciple of Jesus, asks Pilate for His body and lays it in his own tomb (Matt 27:57–60
+Лк 23:50–53).	Luke 23:50–53).
+Рафана	Raphana
+Рафана — эллинистический город, который относят к Десятиградию. Города Десятиградия сохраняют местное самоуправление под властью Рима.	Raphana is a Hellenistic city counted among the Decapolis. The cities of the Decapolis keep their local self-government under Roman rule.
+Рафия	Raphia
+Рафах	Rafah
+Рафия — город на сухопутном пути между Сирией и Египтом. После отделения города от владений Хасмонеев римский наместник Сирии Габиний отстраивает его вместе с другими разрушенными городами.	Raphia is a city on the overland route between Syria and Egypt. After the city is separated from the Hasmonean domains, the Roman governor of Syria, Gabinius, rebuilds it along with other destroyed cities.
+Салха	Salecah
+Сальхад	Salkhad
+Салха — селение, которое предположительно отождествляют с набатейским Сальхадом времени Ареты IV. Одна из местных семей чтит богиню Аллат и хранит память о предке, основавшем ее святилище.	Salecah is a village probably identified with Nabatean Salkhad in the time of Aretas IV. One of the local families honors the goddess Allat and keeps the memory of the ancestor who founded her sanctuary.
+Севастия	Sebaste
+Самария — город префектуры Иудея, перестроенный Иродом Великим. В городе почитают римского императора. Ирод посвящает Августу храм и дает городу имя Севастия в его честь.	Samaria is a city in the prefecture of Judea rebuilt by Herod the Great. The Roman emperor is honored in the city: Herod dedicates a temple to Augustus and names the city Sebaste after him.
+Сарепта	Zarephath
+Сарепта Сидонская	Zarephath of Sidon
+Сарепта — финикийский город римской провинции Сирия. В Писании здешняя вдова принимает пророка Илию во время голода и делится с ним последней мукой.	Zarephath is a Phoenician town in the Roman province of Syria. In Scripture, a widow here takes in the prophet Elijah during a famine and shares her last flour with him.
+В синагоге Назарета Иисус напоминает о вдове из Сарепты Сидонской, к которой Бог послал пророка Илию во время голода (Лк 4:16, 25–26).	In the synagogue at Nazareth, Jesus recalls the widow of Zarephath in Sidon, to whom God sent the prophet Elijah during the famine (Luke 4:16, 25–26).
+Сихем — руины древнего города Самарии на землях префектуры Иудея. Самаряне чтут Гаризим как место поклонения своих отцов. По Писанию, в Сихеме погребены кости Иосифа на земле, которую купил Иаков.	Shechem is the ruins of an ancient city of Samaria in the lands of the prefecture of Judea. The Samaritans honor Gerizim as the place where their fathers worshiped. According to Scripture, the bones of Joseph are buried at Shechem in the plot of land that Jacob bought.
+Скифополь	Scythopolis
+Беф-Сан	Beth-shean
+Скифополь — греческий город Десятиградия в римской провинции Сирия. Горожане почитают Диониса и связывают с ним имя Ниса. По местному преданию, бог похоронил здесь свою кормилицу.	Scythopolis is a Greek city of the Decapolis in the Roman province of Syria. The citizens honor Dionysus and connect the name Nysa with him. According to local legend, the god buried his nurse here.
+Сепфорис	Sepphoris
+Циппори	Tzippori
+Сепфорис — укрепленный город Галилеи недалеко от Назарета. Ирод Антипа отстроил его после разорения 4 года до н. э. и обнес стеной; Флавий называет его оплотом всей Галилеи.	Sepphoris is a fortified city of Galilee not far from Nazareth. Herod Antipas rebuilt it after its destruction in 4 BC and surrounded it with a wall; Josephus calls it the ornament of all Galilee.
+Шахба	Shahba
+Филиппополь	Philippopolis
+Шахба — селение Хаврана на базальтовой равнине у потухших вулканов. В III веке император Филипп Араб отстроил родное место и назвал его Филиппополем.	Shahba is a village of the Hauran on a basalt plain by extinct volcanoes. In the third century the emperor Philip the Arab rebuilt his home village and named it Philippopolis.
+Сидон	Sidon
+Сайда	Saida
+Сидон — финикийский портовый город римской провинции Сирия. Местные мастера плавят песок для производства стекла. Песок им привозят с побережья между Птолемаидой и Тиром.	Sidon is a Phoenician port city in the Roman province of Syria. Local craftsmen melt sand to make glass. The sand is brought to them from the coast between Ptolemais and Tyre.
+Из Тирских и Сидонских пределов Иисус возвращается к Галилейскому морю через Десятиградие (Мк 7:31).	From the region of Tyre and Sidon, Jesus returns to the Sea of Galilee through the Decapolis (Mark 7:31).
+Соада	Soada
+Эс-Сувейда	As-Suwayda
+Соада — селение Хаврана с набатейскими погребальными памятниками. Муж Хамрат чтит ее память на двух языках, набатейском и греческом.	Soada is a village of the Hauran with Nabatean tombs. Hamrat’s husband honors her memory in two languages, Nabatean and Greek.
+Фамна	Thamna
+Фамнаф-Сараи	Timnath-serah
+Фамна — город римской Иудеи и центр ее одноименного округа. Иудеи соблюдают правила обрядовой чистоты и совершают для этого омовения. Фамну предположительно связывают с уделом Иисуса Навина, Фамнафом-Сараи.	Thamna is a town of Roman Judea and the center of its district of the same name. Jews keep the rules of ritual purity and wash for this purpose. Thamna is probably connected with Timnath-serah, the inheritance of Joshua.
+Тверия	Tverya
+Тивериада — новая столица тетрарха Ирода Антипы, основанная около 20 года н. э. По иудейскому закону прикосновение к могиле делает человека нечистым на семь дней. Город построен на месте могил, поэтому Антипа часть жителей переселяет силой, а другим дает дома и землю.	Tiberias is the new capital of the tetrarch Herod Antipas, founded about AD 20. Under Jewish law, touching a grave makes a person unclean for seven days. The city is built over graves, so Antipas resettles some of its people by force and gives others houses and land.
+На лодках, прибывших из Тивериады, люди переправляются в Капернаум, чтобы найти Иисуса (Ин 6:22–24).	In boats that came from Tiberias, people cross to Capernaum to find Jesus (John 6:22–24).
+Тир	Tyre
+Сур	Sur
+Тир — финикийский портовый город римской провинции Сирия. Рим оставляет тирийцам городское самоуправление. Местные мастера добывают пурпур из морских моллюсков и красят им ткани.	Tyre is a Phoenician port city in the Roman province of Syria. Rome leaves the Tyrians their city self-government. Local craftsmen extract purple dye from sea snails and color cloth with it.
+В Тирских и Сидонских пределах Иисус исцеляет дочь сирофиникиянки, которая просит Его изгнать из нее беса (Мф 15:21–28; Мк 7:24–30).	In the region of Tyre and Sidon, Jesus heals the daughter of a Syrophoenician woman who asks Him to drive a demon out of her (Matt 15:21–28; Mark 7:24–30).
+Хирбет-Кана	Khirbet Qana
+Кана Галилейская — селение во владениях тетрарха Ирода Антипы. Где оно стояло, исследователи спорят: чаще называют Хирбет-Кану, церковное предание — Кафр-Канну.	Cana in Galilee is a village in the territory of the tetrarch Herod Antipas. Scholars disagree about where it stood: Khirbet Qana is named most often, while church tradition points to Kafr Kanna.
+В Кане Иисус превращает воду в вино на свадьбе и при другом посещении исцеляет на расстоянии сына царедворца, который болен в Капернауме (Ин 2:1–11; 4:46–54).	In Cana, Jesus turns water into wine at a wedding, and on another visit He heals from a distance the son of a royal official, who lies sick in Capernaum (John 2:1–11; 4:46–54).
+Наин	Nain
+Нейн	Nein
+Наин — небольшой город Галилеи во владениях тетрарха Ирода Антипы. На похоронах жители поддерживают близких умершего, поэтому многие провожают вместе с вдовой ее единственного сына.	Nain is a small town of Galilee in the territory of the tetrarch Herod Antipas. At a funeral, people support the family of the dead, and so a large crowd walks with a widow as her only son is carried out.
+У ворот Наина Иисус встречает погребальное шествие, воскрешает единственного сына вдовы и отдает его матери (Лк 7:11–17).	At the gate of Nain, Jesus meets the funeral procession, raises the widow’s only son, and gives him back to his mother (Luke 7:11–17).
+Аскар	Askar
+Сихарь — самарянский городок в префектуре Иудея, близ участка, который Иаков дал Иосифу. Его отождествляют с Аскаром или с древним Сихемом; исследователи спорят.	Sychar is a Samaritan town in the prefecture of Judea, near the plot of ground that Jacob gave to Joseph. It is identified with Askar or with ancient Shechem; scholars disagree.
+У колодца Иакова близ Сихаря Иисус беседует с самарянкой, а затем по просьбе жителей остается у них на два дня (Ин 4:5–15, 39–42).	At Jacob’s well near Sychar, Jesus talks with a Samaritan woman, and then, at the people’s request, He stays with them for two days (John 4:5–15, 39–42).
+Фавор	Tabor
+Гора Фавор	Mount Tabor
+Фавор — гора в галилейских владениях тетрарха Антипы. В Писании Фавор памятен тем, что Варак собирает на нем ополчение по слову пророчицы Деворы. По преданию, с этой горой связано Преображение Иисуса.	Tabor is a mountain in the Galilean territory of the tetrarch Antipas. In Scripture, Tabor is remembered because Barak gathers his troops there at the word of the prophetess Deborah. Tradition connects this mountain with the Transfiguration of Jesus.
+Гаризим — священная гора самарян в пределах префектуры Иудеи. Самаряне признают Гаризим местом поклонения Богу и после разрушения стоявшего там храма.	Gerizim is the sacred mountain of the Samaritans, within the prefecture of Judea. The Samaritans regard Gerizim as the place to worship God even after the temple that stood there was destroyed.
+У колодца Иакова самарянка вспоминает, как ее предки поклонялись Богу на Гаризиме, а Иисус говорит ей о поклонении Отцу в духе и истине (Ин 4:5–7, 19–24).	At Jacob’s well, the Samaritan woman recalls how her fathers worshiped God on Gerizim, and Jesus tells her about worshiping the Father in spirit and in truth (John 4:5–7, 19–24).
+Нево	Nebo
+Гора Нево	Mount Nebo
+Нево — гора, с которой, по книге Второзакония, Моисей увидел землю обетованную (Втор 34:1–4). Читая Тору, иудеи вспоминают обещание Бога дать эту землю потомкам Авраама, Исаака и Иакова.	Nebo is the mountain from which, according to Deuteronomy, Moses saw the promised land (Deut 34:1–4). As they read the Torah, Jews remember God’s promise to give this land to the descendants of Abraham, Isaac, and Jacob.
+Вифания за Иорданом	Bethany Beyond the Jordan
+Вифавара — место за Иорданом, где крестит Иоанн Креститель (Ин 1:28). Где именно оно было, исследователи спорят.	Bethany Beyond the Jordan is the place beyond the Jordan where John the Baptist baptizes (John 1:28). Scholars disagree about exactly where it was.
+В Вифаваре Иоанн отвечает священникам и левитам, а на другой день, увидев Иисуса, называет Его Агнцем Божиим (Ин 1:19–29).	At Bethany beyond the Jordan, John answers the priests and Levites, and the next day, seeing Jesus, he calls Him the Lamb of God (John 1:19–29).
+Ефраим — город, где Иисус уединяется с учениками перед Пасхой. К этому празднику иудейские паломники приходят в Иерусалим заранее, чтобы совершить обряд очищения.	Ephraim is the town where Jesus withdraws with His disciples before Passover. Jewish pilgrims come to Jerusalem early for this feast in order to purify themselves.
+Когда первосвященники и фарисеи решают убить Иисуса, Он уходит в Ефраим и остается там с учениками (Ин 11:47–55).	When the chief priests and Pharisees decide to kill Jesus, He withdraws to Ephraim and stays there with His disciples (John 11:47–55).
+Елеон	Olivet
+Гора Елеонская — гора Иудеи, памятная по пророчеству о дне Господнем. Захария говорит, что Господь выступит на защиту Иерусалима и встанет на этой горе.	The Mount of Olives is the Judean mountain remembered for the prophecy about the day of the Lord. Zechariah says that the Lord will go out to defend Jerusalem and stand on this mountain.
+На горе Елеонской Иисус говорит ученикам о Своем пришествии и молится перед арестом (Мф 24:3, 29–31; Лк 22:39–46).	On the Mount of Olives, Jesus tells the disciples about His coming and prays before His arrest (Matt 24:3, 29–31; Luke 22:39–46).
+Петра	Petra
+Ракму	Raqmu
+Петра — столица Набатейского царства при Арете IV. Набатейский царь нередко отчитывается перед народным собранием о своем правлении, и оно может разбирать даже его образ жизни.	Petra is the capital of the Nabatean Kingdom under Aretas IV. The Nabatean king often gives an account of his rule before the popular assembly, and it can even examine his way of life.
+Мемфис	Memphis
+Ноф	Noph
+Мемфис — город римского Египта и центр почитания Аписа. Священного быка Аписа держат в храме как божество, а в назначенный час выпускают во двор, чтобы его могли увидеть приезжие.	Memphis is a city of Roman Egypt and the center of the worship of Apis. The sacred bull Apis is kept in a temple as a god, and at a set hour he is let out into the courtyard so that visitors can see him.
+Провинция Египет	Province of Egypt
+Син	Sin
+Пелусий	Pelusium
+Пелусий — пограничный город-крепость римского Египта, который отождествляют с библейским Сином. Его укрепления прикрывают сухопутный путь, по которому путники и торговцы входят в Египет из Сирии.	Pelusium is a border fortress city of Roman Egypt, identified with the biblical Sin. Its fortifications guard the overland route by which travelers and traders enter Egypt from Syria.
+Он	On
+Илиополь	Heliopolis
+Илиополь (Он) — пришедший в упадок город римского Египта с храмом бога солнца. Жрецы продолжают приносить жертвы и объясняют приезжим смысл местных обрядов.	Heliopolis (On) is a city of Roman Egypt in decline, with a temple of the sun god. The priests go on offering sacrifices and explain the meaning of the local rites to visitors.
+Хорив	Horeb
+Синай — гора дарования Закона Моисею. Иудеи чтут этот Закон как часть Завета с Богом, по которому народ обязуется соблюдать Его заповеди.	Sinai is the mountain where the Law was given to Moses. The Jews honor this Law as part of the covenant with God, by which the people promise to keep His commandments.
+Кадес-Варни	Kadesh-barnea
+Кадес	Kadesh
+Кадес-Варни — библейская стоянка сынов Израилевых, которую связывают с оазисом и помнят как место отправления людей Моисея в Ханаанскую землю.	Kadesh-barnea is the biblical campsite of the Israelites, linked with an oasis and remembered as the place from which Moses’ men set out for the land of Canaan.
+Елаф	Elath
+Элана	Aelana
+Элана — портовый город Набатейского царства, который отождествляют с библейским Елафом. По морю купцы доставляют сюда вино из Средиземноморья.	Aelana is a port city of the Nabatean Kingdom, identified with the biblical Elath. Merchants bring wine here by sea from the Mediterranean.
+Паф	Paphos
+Неа-Пафос	Nea Paphos
+Паф — столица римской провинции Кипр и резиденция проконсула. Раз в год жители Пафа и других городов острова идут отсюда шествием к святилищу Афродиты в Старом Пафе.	Paphos is the capital of the Roman province of Cyprus and the residence of the proconsul. Once a year, people from Paphos and other cities of the island walk from here in procession to the sanctuary of Aphrodite in Old Paphos.
+Провинция Кипр	Province of Cyprus
+Саламин	Salamis
+Саламис Кипрский	Salamis in Cyprus
+Саламин — греческий портовый полис римской провинции Кипр. Горожане чтут Зевса как покровителя, а право его храма давать убежище киприоты отстаивают перед римским сенатом.	Salamis is a Greek port city in the Roman province of Cyprus. The citizens honor Zeus as their patron, and the Cypriots defend his temple’s right to grant asylum before the Roman Senate.
+Фадмор	Tadmor
+Пальмира	Palmyra
+Фадмор (Пальмира) — караванный город, вошедший при Тиберии в римскую Сирию с сохранением местного управления. Купцы участвуют в жизни городского культа и помогают строить святилище Бела.	Tadmor (Palmyra) is a caravan city that became part of Roman Syria under Tiberius while keeping its local government. Merchants take part in the city’s worship and help build the sanctuary of Bel.
+Емаф	Hamath
+Хама	Hama
+Емаф — библейский город в римской провинции Сирия, который при преемниках Александра Македонского получил греческое имя Епифания.	Hamath is a biblical city in the Roman province of Syria that received the Greek name Epiphania under the successors of Alexander the Great.
+Гевал	Gebal
+Библ	Byblos
+Гевал (Библ) — финикийский портовый город римской провинции Сирия. Горожане и при римской власти чтут Адониса, которому посвящен Библ.	Gebal (Byblos) is a Phoenician port city in the Roman province of Syria. Even under Roman rule, the citizens honor Adonis, to whom Byblos is dedicated.
+Арвад	Arvad
+Арадос	Aradus
+Арвад (Арадос) — финикийский портовый город римской провинции Сирия. В мирное время жители собирают дождевую воду и привозят воду с материка, а во время войны лодочники набирают ее из подводного источника.	Arvad (Aradus) is a Phoenician port city in the Roman province of Syria. In peacetime the people collect rainwater and bring water from the mainland, and in time of war boatmen draw it from an underwater spring.
+Раамсес	Rameses
+Пи-Рамсес	Pi-Ramesses
+Раамсес — место древнего египетского города запасов, откуда, по Писанию, начался исход сынов Израилевых.	Rameses is the site of an ancient Egyptian store city from which, according to Scripture, the exodus of the Israelites began.
+Царство Ирода	Kingdom of Herod
+разделено в 4 году до н. э.	divided in 4 BC
+Царство Ирода — владение Ирода Великого, которому царский титул дает римский сенат. Преемники зависят от решения Августа, который утверждает раздел царства и определяет их титулы.	The Kingdom of Herod is the domain of Herod the Great, who receives the title of king from the Roman Senate. His successors depend on the decision of Augustus, who confirms the division of the kingdom and sets their titles.
+Царь Ирод Великий	King Herod the Great
+В царстве Ирода Великого Иисус рождается в Вифлееме, а Иосиф уводит Младенца и Его Матерь в Египет, спасая Его от царя (Мф 2:1, 13–15).	In the kingdom of Herod the Great, Jesus is born in Bethlehem, and Joseph takes the child and His mother to Egypt to save Him from the king (Matt 2:1, 13–15).
+Великое море	Great Sea
+Средиземное море	Mediterranean Sea
+Великое море — море, которое связывает торговые гавани римских провинций. Из Александрии по нему везут египетское зерно, которым снабжают Рим.	The Great Sea is the sea that links the trading harbors of the Roman provinces. Egyptian grain that supplies Rome is carried across it from Alexandria.
+Море	Sea
+Мореплавание	Seafaring
+Чермное море	Red Sea
+Красное море, Акабский залив	Gulf of Aqaba
+Чермное море — море, которое связывает римский Египет с торговыми путями в Аравию и Индию. Римские власти берут пошлину при ввозе этих товаров в Египет и снова при их вывозе из Александрии.	The Red Sea is the sea that links Roman Egypt with the trade routes to Arabia and India. The Roman authorities charge a duty when these goods are brought into Egypt and again when they leave Alexandria.
+Нил	Nile
+Нил — река, от разливов которой зависит урожай в римском Египте. Земледельцы направляют воду на поля по каналам, а префект по высоте разлива может заранее судить о доходах с урожая.	The Nile is the river whose floods decide the harvest in Roman Egypt. Farmers lead the water to their fields through canals, and from the height of the flood the prefect can judge the income from the harvest in advance.
+Река	River
+Соленое море	Salt Sea
+Мертвое море	Dead Sea
+Соленое море — соленое озеро, известное добычей природного асфальта. Люди собирают всплывающий асфальт с лодок, а в Египте им пользуются при бальзамировании умерших.	The Salt Sea is a salt lake known for its natural asphalt. People gather the floating asphalt from boats, and in Egypt it is used for embalming the dead.
+Префектура Иудея · Набатейское царство	Prefecture of Judea · Nabatean Kingdom
+Озеро	Lake
+Асфальт и соль	Asphalt and salt
+Геннисаретское озеро, Тивериадское море	Lake of Gennesaret, Sea of Tiberias
+Море Галилейское — пресное озеро, воды которого кормят поселения Антипы и Филиппа. Рыбу ловят сетями с лодок, а в Тарихее улов солят для продажи.	The Sea of Galilee is the freshwater lake whose waters feed the settlements of Antipas and Philip. People fish with nets from boats, and in Taricheae the catch is salted for sale.
+Тетрархия Антипы · Тетрархия Филиппа	Tetrarchy of Antipas · Tetrarchy of Philip
+Засолка рыбы	Fish salting
+Иисус призывает рыбаков Симона и Андрея, учит из лодки Симона и идет по воде к ученикам, когда те плывут в Капернаум (Мф 4:18–20	Jesus calls the fishermen Simon and Andrew, teaches from Simon’s boat, and walks on the water to the disciples as they row toward Capernaum (Matt 4:18–20
+Ин 6:16–21).	John 6:16–21).
+Иордан — река, по которой проходит часть границы между Иудеей и Переей. По Евангелию от Марка, жители Иудеи и Иерусалима приходят сюда и крестятся у Иоанна, исповедуя грехи (Мк 1:5).	The Jordan is the river that forms part of the border between Judea and Perea. According to the Gospel of Mark, people from Judea and Jerusalem come here, confess their sins, and are baptized by John (Mark 1:5).
+Префектура Иудея · Тетрархия Антипы	Prefecture of Judea · Tetrarchy of Antipas
+Иисус приходит из Галилеи на Иордан, принимает крещение от Иоанна Крестителя, и на Него сходит Дух Божий (Мф 3:13–17).	Jesus comes from Galilee to the Jordan and is baptized by John the Baptist, and the Spirit of God descends on Him (Matt 3:13–17).
+Ливан	Lebanon
+Ливанские горы	Mountains of Lebanon
+Ливан — горный массив в Сирии, где есть владения местных правителей. Итурейские вожди удерживают горные крепости, которые дают им укрытие и опору для набегов.	Lebanon is a mountain range in Syria where local rulers have their domains. Iturean chiefs hold mountain fortresses that give them shelter and a base for raids.
+Иудейская пустыня	Wilderness of Judea
+Иудейская пустыня — пустынная область римской Иудеи. Община, чьи правила записаны в Кумранском уставе, удаляется в пустыню, чтобы жить по Закону Моисея, и видит в этом исполнение слов Исаии о приготовлении пути Господу.	The Wilderness of Judea is a desert region of Roman Judea. The community whose rules are written in the Community Rule from Qumran withdraws into the desert to live by the Law of Moses and sees in this the fulfillment of Isaiah’s words about preparing the way for the Lord.
+Иоанн Креститель проповедует в Иудейской пустыне покаяние и приближение Царства Небесного (Мф 3:1–6).	In the Wilderness of Judea, John the Baptist preaches repentance and the nearness of the kingdom of heaven (Matt 3:1–6).
+Галаад	Gilead
+Галаад — древняя земля, часть которой входит в Перею Ирода Антипы. По решению Августа Переей управляет тетрарх, и подати с этой области поступают ему.	Gilead is an ancient land, part of which belongs to the Perea of Herod Antipas. By the decision of Augustus, Perea is ruled by the tetrarch, and the taxes of this region go to him.
+Васан	Bashan
+Васан — древняя область, часть которой в эпоху Евангелий известна как Батанея и подчиняется Филиппу. Подати с этой земли вместе со сборами с Авранитиды и Трахонитской области приносят доход тетрарху.	Bashan is an ancient region, part of which is known in Gospel times as Batanea and is subject to Philip. Together with the revenues of Auranitis and Trachonitis, the taxes of this land provide the tetrarch’s income.
+Равнина Сарон	Plain of Sharon
+Равнина Сарон — низменность римской Иудеи, связанная с морской торговлей. Купеческие суда на пути между Египтом и Финикией заходят в гавань Кесарии, где могут укрыться от непогоды.	The Plain of Sharon is a lowland of Roman Judea connected with sea trade. Merchant ships sailing between Egypt and Phoenicia call at the harbor of Caesarea, where they can shelter from bad weather.
+Изреельская долина	Jezreel Valley
+Ездрилон	Esdraelon
+Изреельская долина — равнина на путях между владениями Антипы и римской Самарией. Ирод Великий поселил в Габе бывших всадников своего войска, и Габу называют городом всадников.	The Jezreel Valley is a plain on the roads between the territory of Antipas and Roman Samaria. Herod the Great settled former cavalrymen of his army at Gaba, and Gaba is called the City of Horsemen.
+Тетрархия Антипы · Префектура Иудея	Tetrarchy of Antipas · Prefecture of Judea
+Перекрёсток путей	Crossroads
+Воды Меромские	Waters of Merom
+озеро Хула, Семехонитское	Lake Hula, Lake Semechonitis
+Воды Меромские — библейское название места у воды, которое связывают с Семехонитским озером. В Писании у Меромских вод царь Асорский собирает союзных царей для похода против Израиля.	The Waters of Merom is the biblical name of a place by the water, linked with Lake Semechonitis. In Scripture, the king of Hazor gathers his allied kings at the waters of Merom for a campaign against Israel.
+Шефела	Shephelah
+низменность	lowland
+Шефела — область иудейских селений под властью римского префекта. В одном из селений жители совершают обрядовые омовения в специальных купальнях, чтобы соблюдать правила чистоты.	The Shephelah is a region of Jewish villages under the rule of the Roman prefect. In one of the villages, people wash in special ritual pools in order to keep the rules of purity.
+Арава	Arabah
+равнина	plain
+Арава — пустынная долина, по которой проходит набатейский караванный путь. Купцы на пути из Петры пополняют воду на устроенной у источника стоянке, которую защищает укрепление.	The Arabah is a desert valley along which a Nabatean caravan route runs. Merchants traveling from Petra refill their water at a station built by a spring and guarded by a fort.
+Рельеф	Terrain
+Берега, озера, Нил	Shorelines, lakes, the Nile
+Natural Earth, масштаб 1:10 000 000, общественное достояние	Natural Earth, scale 1:10,000,000, public domain
+Растительность	Vegetation
+NASA Blue Marble Next Generation, апрель	NASA Blue Marble Next Generation, April
+Области, реки, дороги, города	Regions, rivers, roads, cities
+Wikimedia Commons: Herodian Tetrarchy political map, автор DEGA MD, CC BY-NC-SA #	Wikimedia Commons: Herodian Tetrarchy political map, by DEGA MD, CC BY-NC-SA #
+Координаты библейских мест	Coordinates of biblical places
+Тексты стихов	Verse texts

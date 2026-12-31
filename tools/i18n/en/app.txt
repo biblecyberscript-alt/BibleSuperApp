@@ -1,0 +1,985 @@
+@@ *
+(толкование)	(interpretation)
+Первое упоминание ·	First mentioned ·
+Описание — справочная сводка редакции BSA, требует проверки	This description is a BSA editorial summary and still needs review
+Ин	John
+стих	verse
+стиха	verses
+стихов	verses
+мин	min
+Быт|Исх|Лев|Числ?|Втор|Нав|Суд|Руф|[1-4] ?Цар(?:ств)?|[12] ?Пар|Ездр?|Неем|Есф|Иов|Пс|Притч|Еккл|Песн|Ис|Иер|Плач|Иез|Дан|Ос|Иоил|Ам|Авд|Ион|Мих|Наум|Авв|Соф|Агг|Зах|Мал|Мф|Мк|Лк|Ин|Деян|Иак|[12] ?Пет|[1-3] ?Ин|Иуд|Рим|[12] ?Кор|Гал|Еф|Флп|Фил|Кол|[12] ?Фес|[12] ?Тим|Тит|Флм|Евр|Откр|[1-3] ?Макк?|Тов|Сир	Gen|Exod|Lev|Num|Deut|Josh|Judg|Ruth|[12] ?Sam|[12] ?Kgs|[12] ?Chr|Ezra|Neh|Esth|Job|Ps|Prov|Eccl|Song|Isa|Jer|Lam|Ezek|Dan|Hos|Joel|Amos|Obad|Jonah|Mic|Nah|Hab|Zeph|Hag|Zech|Mal|Matt|Mark|Luke|John|Acts|Jas|[12] ?Pet|[1-3] ?John|Jude|Rom|[12] ?Cor|Gal|Eph|Phil|Col|[12] ?Thess|[12] ?Tim|Titus|Phlm|Heb|Rev|[1-4] ?Macc|Tob|Sir
+![\wА-Яа-яЁё])(?:((?:	![\w])(?:((?:
+Иллюстрации	Illustrations
+Стиль:	Style:
+Обложки глав	Chapter covers
+Карта	Map
+Места и маршруты в тексте	Places and routes in the text
+Персонажи	Characters
+Люди и их связи	People and how they connect
+Путеводитель	Guide
+План ·	Plan ·
+из	of
+План чтения с маскотом	A reading plan with a mascot
+Ключевые стихи	Key Verses
+Главные стихи глав выделены в тексте	The main verses of each chapter, marked in the text
+Заместитель Пилата	Pilate’s Deputy
+Игра · 16+	Game · 16+
+Локации	Locations
+Основное меню	Main menu
+Главная	Home
+Библия	Bible
+Мастерская	Workshop
+Профиль	Profile
+Обложка главы	Chapter cover
+Иллюстрация к главе	Illustration for chapter
+Поиск	Search
+Евангелие	The Gospel
+от Иоанна	of John
+Закладка	Bookmark
+· ещё	· more:
+Продолжить	Continue
+Начать	Start
+Слои: включено	Layers: turned on
+Библия: книги и главы	Bible: books and chapters
+Разметка в тексте:	Highlights in the text:
+включена	on
+выключена	off
+Предыдущая глава	Previous chapter
+Иоанн	John
+Следующая глава	Next chapter
+Текст главы	Chapter text
+Вопрос к стиху	Question about the verse
+Маршрут	Route
+В древнейших рукописях отрывка Ин 7:53–8:11 нет; в Синодальном переводе он есть.	John 7:53–8:11 is not found in the earliest manuscripts; the Berean Standard Bible prints it with a note.
+Черновик редакции BSA — требует проверки служителем	BSA editorial draft: needs review by a pastor
+Путь по книге: прочитано	Your path through the book: read
+факт	fact
+факта	facts
+фактов	facts
+Евангелие от Иоанна	The Gospel of John
+пройдено	completed
+Конец	End of
+Евангелия	the Gospel
+Открыто	Open
+Игра	Game
+Решения и их последствия по событиям Евангелия	Decisions and their consequences, set among the events of the Gospel
+Глава	Chapter
+прочитана	is read
+Конец главы	End of chapter
+Далее	Next
+Читать главу	Read chapter
+Вернуться к	Back to
+К материалу	Back to the material
+Ин $1	John $1
+Источники	Sources
+Источник	Source
+, открыть текст	, open the text
+Сторонний источник:	Outside source:
+· Синодальный перевод	· Berean Standard Bible
+Эта книга есть не во всех изданиях Библии. Её текста в приложении пока нет.	This book is not found in every edition of the Bible. Its text is not in the app yet.
+Текст не загрузился. Проверьте связь и откройте источник ещё раз.	The text didn’t load. Check your connection and open the source again.
+Перейти к	Go to the
+стиху	verse
+главе	chapter
+книга	book
+текст	text
+поиск в интернете	web search
+Открыть всю главу	Open the full chapter
+Открыть источник	Open source
+Найти источник	Find source
+. Откроется в новой вкладке	. Opens in a new tab
+Сторонний источник о тексте Библии	Outside source about the text of the Bible
+Не из Библии · сторонний источник	Not from the Bible · outside source
+Закрыть источник	Close source
+Источник:	Source:
+Загружаем текст	Loading the text
+ВОПРОС ·	QUESTION ·
+Узнать	Find out
+Позже	Later
+ОТВЕТ ·	ANSWER ·
+Понятно	Got it
+Закрыть	Close
+факты	facts
+ГРУППА	GROUP
+час	hour
+часа	hours
+часов	hours
+пешком	on foot
+день	day
+дня	days
+дней	days
+Маршрут ·	Route ·
+км	km
+на лодке	by boat
+· из них	· including
+км по морю	km by sea
+Начало пути	Start of the journey
+Цель пути	Destination
+По дороге	Along the way
+На карте	On the map
+точка	point
+точки	points
+точек	points
+· начало по контексту	· starting point inferred from context
+BSA-Ин-	BSA-John-
+Картинка сохранена	Image saved
+Копировать	Copy
+Поделиться	Share
+В полной версии: закладки на стихи.	In the full version: bookmarks on verses.
+КЕМ СКАЗАНО	SPOKEN BY
+КОМУ СКАЗАНО	SPOKEN TO
+Действия со стихом	Verse actions
+Прочитано	Read
+· сейчас глава	· now on chapter
+Другие книги Библии	Other books of the Bible
+скоро	soon
+Главы	Chapters
+Ветхий Завет	Old Testament
+Быт Бытие 50|Исх Исход 40|Лев Левит 27|Чис Числа 36|Втор Второзаконие 34|Нав Иисус Навин 24|Суд Судьи 21|Руф Руфь 4|1Цар 1-я Царств 31|2Цар 2-я Царств 24|3Цар 3-я Царств 22|4Цар 4-я Царств 25|1Пар 1-я Паралипоменон 29|2Пар 2-я Паралипоменон 36|Ездр Ездра 10|Неем Неемия 13|Есф Есфирь 10|Иов Иов 42|Пс Псалтирь 150|Притч Притчи 31|Еккл Екклесиаст 12|Песн Песня Песней 8|Ис Исаия 66|Иер Иеремия 52|Плач Плач Иеремии 5|Иез Иезекииль 48|Дан Даниил 12|Ос Осия 14|Иоил Иоиль 3|Ам Амос 9|Авд Авдий 1|Ион Иона 4|Мих Михей 7|Наум Наум 3|Авв Аввакум 3|Соф Софония 3|Агг Аггей 2|Зах Захария 14|Мал Малахия 4	Gen Genesis 50|Exod Exodus 40|Lev Leviticus 27|Num Numbers 36|Deut Deuteronomy 34|Josh Joshua 24|Judg Judges 21|Ruth Ruth 4|1Sam 1 Samuel 31|2Sam 2 Samuel 24|1Kgs 1 Kings 22|2Kgs 2 Kings 25|1Chr 1 Chronicles 29|2Chr 2 Chronicles 36|Ezra Ezra 10|Neh Nehemiah 13|Esth Esther 10|Job Job 42|Ps Psalms 150|Prov Proverbs 31|Eccl Ecclesiastes 12|Song Song of Solomon 8|Isa Isaiah 66|Jer Jeremiah 52|Lam Lamentations 5|Ezek Ezekiel 48|Dan Daniel 12|Hos Hosea 14|Joel Joel 3|Amos Amos 9|Obad Obadiah 1|Jonah Jonah 4|Mic Micah 7|Nah Nahum 3|Hab Habakkuk 3|Zeph Zephaniah 3|Hag Haggai 2|Zech Zechariah 14|Mal Malachi 4
+Новый Завет	New Testament
+Мф Евангелие от Матфея 28|Мк Евангелие от Марка 16|Лк Евангелие от Луки 24|Ин Евангелие от Иоанна 21|Деян Деяния апостолов 28|Иак Послание Иакова 5|1Пет 1-е Петра 5|2Пет 2-е Петра 3|1Ин 1-е Иоанна 5|2Ин 2-е Иоанна 1|3Ин 3-е Иоанна 1|Иуд Послание Иуды 1|Рим Римлянам 16|1Кор 1-е Коринфянам 16|2Кор 2-е Коринфянам 13|Гал Галатам 6|Еф Ефесянам 6|Фил Филиппийцам 4|Кол Колоссянам 4|1Фес 1-е Фессалоникийцам 5|2Фес 2-е Фессалоникийцам 3|1Тим 1-е Тимофею 6|2Тим 2-е Тимофею 4|Тит Титу 3|Флм Филимону 1|Евр Евреям 13|Откр Откровение 22	Matt Gospel of Matthew 28|Mark Gospel of Mark 16|Luke Gospel of Luke 24|John Gospel of John 21|Acts Acts of the Apostles 28|Rom Romans 16|1Cor 1 Corinthians 16|2Cor 2 Corinthians 13|Gal Galatians 6|Eph Ephesians 6|Phil Philippians 4|Col Colossians 4|1Thess 1 Thessalonians 5|2Thess 2 Thessalonians 3|1Tim 1 Timothy 6|2Tim 2 Timothy 4|Titus Titus 3|Phlm Philemon 1|Heb Hebrews 13|Jas James 5|1Pet 1 Peter 5|2Pet 2 Peter 3|1John 1 John 5|2John 2 John 1|3John 3 John 1|Jude Jude 1|Rev Revelation 22
+В полной версии:	In the full version:
+. Сейчас доступно Евангелие от Иоанна.	. The Gospel of John is available now.
+глава	chapter
+главы	chapters
+глав	chapters
+· в полной версии	· in the full version
+, сейчас	, current
+, прочитана	, read
+Слепо­рождённый	The Man Born Blind
+О главе	About chapter
+глава · прочитано	chapter · read
+Синодальный перевод · сейчас доступно Евангелие от Иоанна	Berean Standard Bible · the Gospel of John is available now
+Найти главу, событие, стих	Find a chapter, event, or verse
+книги	books
+книг	books
+мест	places
+персонажей	people
+событий	events
+Стих	Verse
+ЕВАНГЕЛИЕ ОТ ИОАННА · ГЛАВА	THE GOSPEL OF JOHN · CHAPTER
+Читать	Read
+Перейти к стиху	Go to verse
+Размер	Size
+Текст	Text
+а кто будет пить воду, которую Я дам ему, тот не будет жаждать вовек…	But whoever drinks the water I give him will never thirst…
+А	A
+Мелкий	Small
+Обычный	Regular
+Чуть крупнее	Slightly larger
+Крупный	Large
+Очень крупный	Extra large
+Огромный	Huge
+Огромный+	Huge+
+Максимальный	Maximum
+Тема	Theme
+Графит	Graphite
+Светлая	Light
+Разметка в тексте	Highlights in the text
+Подчёркивания и значки на поле	Underlines and margin icons
+Текст, тема и карта	Text, theme, and map
+, стиль	, style
+Иллюстрация главы	Chapter illustration
+К главе	To chapter
+Поделиться картинкой	Share image
+Следующий стиль иллюстрации	Next illustration style
+Стиль	Style
+Вслух	Read Aloud
+Хронология	Timeline
+Оригинал	Original
+Музыка	Music
+Квиз	Quiz
+Заметки	Notes
+Открытки	Postcards
+Праздники	Feasts
+Родословие	Genealogy
+Переводы	Translations
+Подкаст	Podcast
+Вдвоём	Together
+Дневник	Journal
+Комиксы	Comics
+Запомнить	Memorize
+В полной версии: «	In the full version: “
+» — формат от сообщества.	”, a format from the community.
+Путе&shy;водитель	Guide
+Иллю&shy;страции	Illus&shy;trations
+Хроно&shy;логия	Timeline
+Родо&shy;словие	Gene&shy;alogy
+Празд&shy;ники	Feasts
+Игры	Games
+Форматы	Formats
+Мастерская: добавить формат	Workshop: add a format
+Скоро в Мастерской	Coming soon to the Workshop
+Продолжить · стих	Continue · verse
+Начать чтение	Start reading
+ещё	more
+мин ·	min ·
+чтение главы	to read the chapter
+Стих дня ·	Verse of the day ·
+Открыть в тексте	Open in the text
+Открыть	Open
+События четырёх Евангелий на одной линии · ждут 1,2 тыс.	Events of the four Gospels on one line · 1.2K waiting
+Смотреть идеи	See ideas
+Текст Библии неизменен. Форматы работают вокруг него.	The Bible text never changes. Formats work around it.
+Стиль иллюстрации	Illustration style
+Предыдущий стиль	Previous style
+Стиль иллюстрации:	Illustration style:
+. Следующий	. Next
+Следующий стиль	Next style
+Сейчас на обложке	Now on the cover
+Показать на обложке	Show on the cover
+Листайте картинку, чтобы сменить стиль	Swipe the picture to change the style
+Места	Places
+События	Events
+План	Plan
+Ещё	More
+Форматы главы	Chapter formats
+Лента, страница	Feed, page
+Все главы	All chapters
+Прогресс главы	Chapter progress
+: на карте"	: on the map"
+· прочитано	· read
+Образ:	Image:
+Образ	Image
+· откроется в тексте	· opens in the text
+Новое лицо ·	New face ·
+Мои ответы	My answers
+План этой главы появится позже	The plan for this chapter is coming later
+План всей книги	Plan for the whole book
+Ждёт:	Waiting for:
+Слои главы	Chapter layers
+Форматы поверх текста. Сам текст не меняется.	Formats on top of the text. The text itself doesn’t change.
+Материал к встрече	Meeting material
+Размер текста и тема	Text size and theme
+форматов в Мастерской	formats in the Workshop
+Слои	Layers
+— материал к встрече\n\nО главе	: meeting material\n\nAbout the chapter
+Контекст эпохи	Historical context
+Вопросы	Questions
+(Черновик редакции BSA — требует проверки служителем)	(BSA editorial draft: needs review by a pastor)
+Вопросы и ключевые стихи для группы	Questions and key verses for your group
+Материал к этой главе ещё готовится	The material for this chapter is still being prepared
+‹ Ин	‹ John
+— материал к встрече	: meeting material
+Игры по событиям Евангелия	Games based on the events of the Gospel
+Формат выключен	This format is turned off
+Квиз для группы	Group quiz
+Идея · скоро	Idea · coming soon
+Запомнить стих	Memorize a verse
+Все	All
+Изучение	Study
+Карты	Maps
+Аудио	Audio
+Творчество	Creative
+Молодёжка: старт	Youth Group: First Meeting
+Лидер Артём	Artyom, group leader
+Набор для первой встречи молодёжной группы: план чтения, карта, люди и квиз на 10 минут.	A kit for a youth group’s first meeting: a reading plan, a map, people, and a 10-minute quiz.
+Глубже в текст	Deeper into the Text
+Мария С.	Maria S.
+Для тех, кто читает медленно: оригинал, хронология, переводы рядом и люди главы.	For slow readers: the original, a timeline, translations side by side, and the people of the chapter.
+Читаем с детьми	Reading with Kids
+Команда BSA	BSA Team
+Иллюстрации, чтение вслух и комиксы — чтобы глава запоминалась картинкой.	Illustrations, reading aloud, and comics, so the chapter sticks as a picture.
+Картинка к каждой главе	A picture for every chapter
+Стили иллюстраций	Illustration Styles
+1,2 тыс.	1.2K
+Главные стихи прямо в тексте	The main verses right in the text
+Черновик	Draft
+Лента событий Евангелия	A timeline of Gospel events
+ждут 1,2 тыс.	1.2K waiting
+Глава голосом диктора	The chapter in a narrator’s voice
+Чтение вслух	Read Aloud
+Даниил К.	Daniil K.
+ждут 890	890 waiting
+Места и пути из текста	Places and routes from the text
+Карта «Земля Евангелий»	“Land of the Gospels” map
+2,4 тыс.	2.4K
+Вопросы для встречи группы	Questions for a group meeting
+ждут 410	410 waiting
+Открытка со стихом за минуту	A verse postcard in a minute
+Открытки со стихом	Verse Postcards
+Аня Л.	Anya L.
+ждут 260	260 waiting
+Официальный формат	Official format
+Установлен	Installed
+Добавить	Add
+Скоро	Soon
+Выбор редакции · 16+	Editors’ choice · 16+
+Кесария, 29 год. У каждого решения есть цена	Caesarea, AD 29. Every decision has a price
+Играть	Play
+Категории	Categories
+Сборки	Collections
+От лидеров и команды	From leaders and the team
+формат	format
+формата	formats
+форматов	formats
+Доступно сейчас	Available now
+Ждут читатели	Readers are waiting for these
+В этой категории пока пусто	Nothing in this category yet
+Стать автором	Become a creator
+Сделать свой формат для BSA и поделиться им с читателями	Make your own format for BSA and share it with readers
+В полной версии: добавление формата по QR-коду.	In the full version: adding a format by QR code.
+Добавить по QR	Add by QR code
+Формат от лидера группы или друга	A format from a group leader or a friend
+Сборка	Collection
+Подключён	Added
+Сборка ·	Collection ·
+Идеи «скоро» подключатся сами, когда появятся в Мастерской.	Ideas marked “soon” will switch on by themselves when they arrive in the Workshop.
+Подключить	Add
+Всё доступное подключено	Everything available is added
+Мастерская · для авторов	Workshop · for creators
+Формат — это данные и логика поверх текста: карты, игры, иллюстрации, планы. Текст Писания формат не меняет.	A format is data and logic on top of the text: maps, games, illustrations, plans. A format never changes the text of Scripture.
+Идея	Idea
+Опишите формат и кому он нужен.	Describe the format and who needs it.
+Пакет	Package
+Соберите по контракту форматов: зоны, якоря на стихи, данные.	Build it to the format contract: zones, verse anchors, data.
+Проверка	Review
+Команда смотрит текст и источники, ставит значок доверия.	The team checks the text and sources and adds a trust badge.
+Публикация	Release
+Формат появляется в каталоге, его добавляют в сборки.	The format appears in the catalog, and people add it to collections.
+В полной версии: кабинет автора.	In the full version: a creator dashboard.
+Оставить заявку	Apply
+Мои форматы	My formats
+Мои сборки	My collections
+Сборок пока нет	No collections yet
+Готовые наборы форматов от лидеров	Ready-made sets of formats from leaders
+Авторы	Creators
+М	M
+Подключайте	Add
+форматы	formats
+Форматы подключаются в Мастерской. Текст Библии не меняется.	You add formats in the Workshop. The Bible text never changes.
+Дальше	Next
+Нажимайте	Tap
+на текст	the text
+Подчёркнутые слова и кнопки открывают форматы.	Underlined words and buttons open formats.
+Начать читать	Start reading
+Утомившись от пути, сел у колодца (4:6)	Weary from His journey, He sat down by the well (4:6)
+Женщина из Самарии	The Samaritan woman
+Пришла к колодцу за водой (4:7)	Came to the well to draw water (4:7)
+Через неё шёл путь из Иудеи в Галилею (4:3–4)	The road from Judea to Galilee ran through it (4:3–4)
+Почему эта просьба удивила женщину?	Why did this request surprise the woman?
+Путеводитель отвечает со ссылками на источники	The Guide answers with references to its sources
+Иллюстрация к главе 4	Illustration for chapter 4
+Стиль меняется прямо на картинке	The style changes right on the picture
+Игра по мотивам · 16+	A game inspired by the story · 16+
+женщина	woman
+Самарии	Samaritan
+Пропустить	Skip
+Евангелие от Иоанна · глава 4	Gospel of John · chapter 4
+Играть по мотивам	Play the story
+Форматы выключены — остаётся только текст. Включить их можно в Мастерской.	Formats are off, so only the text remains. You can turn them on in the Workshop.
+Знакомство с BSA, экран	Getting to know BSA, screen
+из 2	of 2
+Одна сцена главы в четырёх мирах	One chapter scene in four worlds
+Каждая глава получает обложку-иллюстрацию. Стиль меняется прямо на обложке: Кибердревность, Аниме, Динотопия или Кубический мир.	Every chapter gets an illustrated cover. The style changes right on it: Cyber Antiquity, Anime, Dinotopia, or Cube World.
+События Евангелий на одной линии	Gospel events on one line
+События четырёх Евангелий на одной линии времени: что было раньше, что позже и где.	The events of the four Gospels on a single timeline: what came first, what came later, and where.
+Глава голосом, текст подсвечивается	The chapter read aloud, with the text highlighted
+Глава читается голосом, а текст подсвечивается по ходу чтения.	A voice reads the chapter, and the text is highlighted along the way.
+Пример	Example
+Форматы, авторы, сборки	Formats, creators, collections
+Каталог	Catalog
+Включено	On
+· в каталоге	· in the catalog
+Включено:	On:
+Выключено:	Off:
+Факты	Facts
+Путь по книге	Path through the book
+Находки	Discoveries
+в каталоге	in the catalog
+Настройки	Settings
+Режим показа	Demo mode
+Как пользоваться BSA	How to use BSA
+О приложении	About the app
+Точно сбросить? Нажмите ещё раз	Reset for sure? Tap again
+Начать заново	Start over
+Назад	Back
+Страница	Page
+Ключевые стихи в тексте	Key verses in the text
+Лаймовая полоса слева и подпись у главных стихов каждой главы	A lime bar on the left and a label by the main verses of each chapter
+Почему ключевой	Why it’s a key verse
+По нажатию на подпись — одна строка пояснения	Tap the label for a one-line explanation
+Какие данные использует	What data it uses
+Только текст главы. Ничего не отправляет и не собирает	Only the chapter text. It sends and collects nothing
+Вертикальная иллюстрация перед текстом каждой главы	A vertical illustration before the text of each chapter
+Пять стилей	Five styles
+Кибердревность, Аниме, Динотопия, Кубический мир	Cyber Antiquity, Anime, Dinotopia, Cube World
+Коллекция	Collection
+Иллюстрации прочитанных глав собираются в профиле	Illustrations of the chapters you’ve read are collected in your profile
+Места в тексте	Places in the text
+Подчёркнутые места открывают превью и карту	Underlined places open a preview and the map
+Маршруты	Routes
+Значок пути на поле: откуда и куда шли	A path icon in the margin: where they came from and where they went
+Земля Евангелий с событиями и участниками	The land of the Gospels with its events and the people in them
+Люди в тексте	People in the text
+Подчёркнутые имена открывают превью	Underlined names open a preview
+Связи	Connections
+Родство, союзники, противники, встречи — только из Писания	Family, allies, opponents, encounters: only from Scripture
+Полная карточка	Full profile
+Всё о каждом человеке в одном месте	Everything about each person in one place
+Вопросы на полях	Questions in the margin
+Значок «?» у трудных мест текста	A “?” icon at difficult places in the text
+Каждый ответ ссылается на Писание и историю	Every answer refers to Scripture and history
+Коллекции фактов	Fact collections
+Факты о местах и народах, Искры за открытия	Facts about places and peoples, and Sparks for discoveries
+Игровой режим	Game mode
+Сохранение по главам	Saves by chapter
+Можно вернуться к любой главе	You can return to any chapter
+Совет: сначала вся книга	Tip: read the whole book first
+Играть можно сразу; лучше после 21 главы Иоанна	You can play right away; it’s better after John 21
+Алина	Alina
+Удобно, что всё рядом с текстом и не уводит из главы.	I like that everything is right beside the text and doesn’t pull me out of the chapter.
+Младший брат сам открыл главу, чтобы посмотреть картинку. Потом дочитал.	My little brother opened a chapter just to look at the picture. Then he read it to the end.
+Олег	Oleg
+Наконец понял, где Сихарь и почему путь шёл через Самарию. Карта открывается прямо из стиха.	I finally understood where Sychar is and why the road went through Samaria. The map opens straight from the verse.
+Ирина	Irina
+Нажала на имя — и сразу видно, кто это и с кем связан. Для группы очень выручает.	I tapped a name and saw at once who it is and who they’re connected to. A real help for our group.
+Тимур	Timur
+План на 21 день держит в ритме, а вопросы после главы хорошо заходят на встрече.	The 21-day plan keeps me in rhythm, and the questions after each chapter work well at our meetings.
+Денис	Denis
+Сначала думал, что это просто карточки, но решения потом догоняют. Захотелось перечитать 18-ю главу.	At first I thought it was just cards, but the decisions catch up with you. It made me want to reread chapter 18.
+Формат включён	Format is on
+Включён, ждёт условий	On, waiting for its conditions
+Не добавлен	Not added
+Работает в читалке и на главной	Works in the reader and on the home screen
+Включите, чтобы он появился в читалке	Turn it on to see it in the reader
+Работает вместе с:	Works together with:
+Что появится в приложении	What it adds to the app
+Отзывы · пример	Reviews · sample
+В полной версии: отзывы о форматах.	In the full version: reviews of formats.
+Все ›	All ›
+Оценки читателей · пример	Reader ratings · sample
+Посмотреть в главе	See it in the chapter
+Включить	Turn on
+Нажмите ещё раз: удалить	Tap again to remove
+Удалить формат	Remove format
+Идея формата от сообщества. Появится в открытой Мастерской.	A format idea from the community. It will appear in the open Workshop.
+В полной версии: форматы от сообщества.	In the full version: formats from the community.
+Кана	Cana
+Галилейское море	Sea of Galilee
+Колодезь	The well
+Схема карты	Map diagram
+Цветная	Color
+Тёмная	Dark
+Карта Евангелий	Map of the Gospels
+Земля Евангелий	The Land of the Gospels
+Событие ·	Event ·
+Ромбы — события главы. Вокруг выбранного события — его участники.	Diamonds are the events of the chapter. Around the selected event are the people who took part.
+родитель	parent
+ребёнок	child
+брат/сестра	sibling
+супруг(а)	spouse
+бабушка	grandmother
+дед/бабушка	grandparent
+внучка	granddaughter
+внук/внучка	grandchild
+тётя	aunt
+дядя/тётя	aunt or uncle
+племянник(ца)	niece or nephew
+двоюр. брат	cousin
+двоюр. сестра	cousin
+двоюр. брат/сестра	cousin
+прадед	great-grandfather
+прабабушка	great-grandmother
+прадед/прабабка	great-grandparent
+правнук	great-grandson
+правнучка	great-granddaughter
+правнук/правнучка	great-grandchild
+супруг(а) ребёнка	child’s spouse
+внучатый племянник	great-nephew
+внучатая племянница	great-niece
+внучатый племянник(ца)	great-niece or -nephew
+брата	brother’s
+сестры	sister’s
+внука	grandson’s
+внучки	granddaughter’s
+деда	grandfather’s
+бабушки	grandmother’s
+дяди	uncle’s
+тёти	aunt’s
+племянника	nephew’s
+племянницы	niece’s
+отца	father’s
+матери	mother’s
+приёмного сына	of the adopted son
+родитель жены	wife’s parent
+свекровь	mother-in-law
+родитель мужа	husband’s parent
+отец супруга(и)	spouse’s father
+мать супруга(и)	spouse’s mother
+родитель супруга(и)	spouse’s parent
+брат жены	wife’s brother
+сестра жены	wife’s sister
+родня жены	wife’s relative
+брат мужа	husband’s brother
+сестра мужа	husband’s sister
+родня мужа	husband’s relative
+брат супруга(и)	spouse’s brother
+сестра супруга(и)	spouse’s sister
+родня супруга(и)	spouse’s relative
+сына	son’s
+дочери	daughter’s
+ребёнка	child’s
+брата/сестры	sibling’s
+деда/бабушки	grandparent’s
+предок,	ancestor,
+пок.	gen.
+потомок,	descendant,
+назван братом Иисуса	called a brother of Jesus
+мать Иисуса	mother of Jesus
+по Матфею	in Matthew
+назван сыном Иосифа	called son of Joseph
+жена Иосифа	Joseph’s wife
+муж Марии	Mary’s husband
+, по чтению	, on one reading
+названы братьями	called brothers
+Показать ещё	Show more
+прямое родство по тексту	direct kinship in the text
+по родословию, приёмное или «назван отцом»	by genealogy, adoption, or “called father”
+названы братьями: степень родства традиции понимают по-разному	called brothers: traditions understand the degree of kinship differently
+скрыто: круг «+» в ряду	hidden: tap the “+” circle in the row
+Власть и закон	Power and Law
+Власть	Power
+Вера и обычаи	Faith and Customs
+Вера	Faith
+Быт и ремёсла	Daily Life and Crafts
+Быт	Daily life
+Земля и природа	Land and Nature
+Природа	Nature
+Слова и рукописи	Words and Manuscripts
+Слова	Words
+Люди и судьбы	People and Lives
+Люди	People
+Семья	Family
+Спутники	Companions
+Служители	Servants
+Встречи	Encounters
+Противники	Opponents
+Двенадцать	The Twelve
+Войско	Army
+Двор	Court
+Служение и миссия	Ministry and Mission
+Жизнь и быт	Life and Daily Work
+Имя и наследие	Name and Legacy
+Прочее	Other
+Родословное древо	Family Tree
+Библейские связи	Biblical Connections
+Хроника	Chronicle
+событие	event
+события	events
+· Ин	· John
+Последнее прочитанное ·	Last read ·
+Впереди	Ahead
+Служение	Ministry
+Подробнее	More
+подробности — дальше по книге	details come later in the book
+человек	person
+человека	people
+особая	special
+ГДЕ ЭТО БЫЛО	WHERE IT HAPPENED
+связь	connection
+связи	connections
+связей	connections
+впереди по книге	ahead in the book
+ИН 1	JOHN 1
+прочитано	read
+сейчас	now
+впереди	ahead
+· сейчас	· now
+Ответ в тексте ·	Answer in the text ·
+ЕЩЁ РОДСТВО	MORE FAMILY
+Настройки формата	Format settings
+Открыть карту	Open map
+Планы	Plans
+Путеводитель по Евангелию	Guide to the Gospel
+Мой план	My plan
+Жизнь Иисуса по четырём Евангелиям	The Life of Jesus in the Four Gospels
+Евангелие за 21 день	The Gospel in 21 Days
+Читаем с семьёй	Reading as a Family
+В полной версии	In the full version
+Выбранный стиль — у обложек всех глав	The style you choose is used for every chapter cover
+Выбран	Selected
+Выбрать	Select
+Все иллюстрации глав	All chapter illustrations
+Игра · 16+ · решения свайпом	Game · 16+ · decide with a swipe
+Заиорданье	Beyond the Jordan
+Иорданская долина	Jordan Valley
+Прочитанные главы	Chapters you’ve read
+Открытые	Unlocked
+Города	Cities
+Области	Regions
+Вода	Water
+Горы	Mountains
+Здания и места	Buildings and Sites
+е	e
+· остальное откроется по мере чтения	· the rest will open as you read
+Такого места нет	No such place
+Такого персонажа нет	No such character
+Проверь написание или сбрось фильтр	Check the spelling or clear the filter
+. Закрытые по главам не ищутся — их имена откроются при чтении	. Entries locked by chapter aren’t searched; their names open as you read
+Откроется, когда дочитаешь до Ин	Opens when you finish John
+Место закрыто	Place locked
+Откроется в Ин	Opens in John
+упоминание	mention
+упоминания	mentions
+упоминаний	mentions
+Закрыто	Locked
+Первое упоминание	First mentioned
+Земля Евангелий — места и события	The land of the Gospels: places and events
+Люди Евангелия и их связи	The people of the Gospel and their connections
+Найти место	Find a place
+Найти по имени	Find by name
+Фактов пока нет	No facts yet
+Читать Ин 4	Read John 4
+Городские ворота	The city gate
+Это действие сейчас недоступно	This action isn’t available right now
+Дом	Home
+месяц	month
+Досье:	File:
+Свиток с деньгами семьи открыт поверх колоды.	The scroll with your family’s money is open on top of the deck.
+Первый	First
+Второй	Second
+Третий	Third
+Ваше письмо домой	Your letter home
+Письмо из дома	A letter from home
+с гонцом Феликсом	by the messenger Felix
+от жены	from your wife
+Понтий Пилат, префект Иудеи	Pontius Pilate, prefect of Judea
+месяц позади	month is behind you
+конец службы	end of service
+вести из дома	news from home
+Последние вести	The latest news
+Донесение	Report
+Исполнено	Done
+Частично	Partly done
+Провал	Failed
+Приказ	Order
+Тревожные вести	Troubling news
+Пилат	Pilate
+Казна	Treasury
+Порядок	Order
+Общины	Communities
+Дежурство	On duty
+-й	th
+Что пришло, что ушло и что послать семье	What came in, what went out, and what to send your family
+Было в кошеле	Was in the purse
+Жалованье	Pay
+Переезд	Move
+· с долгом	· with debt
+Пришло	Came in
+Ушло	Went out
+Не хватило, взято в долг	Not enough, borrowed
+На руках	On hand
+Семье · выберите сумму пересылки	Family · choose how much to send
+На дом · отметьте, что оплатить	Home · check what you’ll pay for
+· меньше на	· less by
+Вы уже посылали меньше.	You’ve already sent less before.
+Жена напишет: «	Your wife will write: “
+Галочка — переслать полностью. Снимите её, чтобы послать меньше.	A check mark means you send the full amount. Clear it to send less.
+Итог месяца	Month’s total
+Не хватает	Short by
+Останется	Left over
+· впереди жалований:	· paydays ahead:
+Отметьте хотя бы одну трату	Check at least one expense
+Поручение ·	Assignment ·
+занят	busy
+Кого послать? Под именем написано, что человек умеет.	Whom will you send? What each person can do is written under the name.
+Отложить	Put off
+Отправить	Send
+В меню игры (партия сохранится)	To the game menu (your game is saved)
+Месяц	Month
+· просьба	· request
+Кошель:	Purse:
+динариев	denarii
+Досье: ваши и встреченные люди	Files: your people and those you’ve met
+, почти пусто	, almost empty
+, почти до края	, almost at the limit
+, на задании	, on assignment
+Дом: письма и вещи,	Home: letters and things,
+Ответы	Answers
+карта	card
+Стрелки влево и вправо: «	Left and right arrows: “
+Потяните карту в сторону	Drag the card to the side
+Поручение	Assignment
+Лист	Sheet
+Три месяца в Кесарии	Three months in Caesarea
+Конец первой части	End of part one
+Что осталось после вас	What you leave behind
+Вопросы себе	Questions for yourself
+Здесь нет верных ответов. Подумайте или запишите — это видно только вам.	There are no right answers here. Think it over or write it down; only you can see it.
+Записать мысль	Write down a thought
+Ваша мысль:	Your thought:
+Ваша мысль…	Your thought…
+Читать дальше	Read on
+Что здесь правда	What’s true here
+Досье	File
+Заново	Start over
+Пройти заново	Play again
+Игра выключена	The game is turned off
+Включите формат «Заместитель Пилата» в Мастерской.	Turn on the “Pilate’s Deputy” format in the Workshop.
+Открыть настройки формата	Open format settings
+Игра не загрузилась	The game didn’t load
+Шкалы	Scales
+выше	higher
+ниже	lower
+кошель	purse
+пополнился	has grown
+уменьшился	has shrunk
+Совет перед игрой	A tip before you play
+Играть можно сразу. Евангелие от Иоанна поможет глубже понять эту историю, а главы 18 и 19 расскажут о самом Пилате. Прочитано	You can play right away. The Gospel of John will help you understand this story more deeply, and chapters 18 and 19 tell about Pilate himself. Read so far:
+Было на самом деле	What really happened
+Придумано для игры	Invented for the game
+Как играть	How to play
+Проживите три месяца на службе у Пилата. Сохраните порядок в городе, позаботьтесь о семье и решите, какой ценой вы готовы помогать тем, за кого отвечаете.	Live through three months in Pilate’s service. Keep order in the city, take care of your family, and decide what price you’re willing to pay to help the people you answer for.
+Люди Кесарии приходят с просьбами. Потяните карту в сторону, чтобы увидеть ответ, и отпустите подальше. Пока карта не отпущена, точки над шкалами показывают, какие из них заденет решение: большая точка — сильнее.	The people of Caesarea come to you with requests. Drag the card to the side to see an answer, then release it farther out. Until you let go, dots above the scales show which ones the decision will touch; a bigger dot means a stronger effect.
+Наверху четыре шкалы: Пилат, казна, порядок, общины. Если любая дойдёт до края, префект отзовёт ваши полномочия. Опасен и пустой край, и полный: слишком большое доверие тоже вызывает зависть.	At the top are four scales: Pilate, treasury, order, communities. If any of them reaches the edge, the prefect will take away your authority. An empty scale is dangerous, and so is a full one: too much trust stirs up envy too.
+Внизу ваши люди, бенефициарии: солдаты для особых поручений. Когда придёт поручение, выберите того, кто подходит к делу: от исхода зависят шкалы.	At the bottom are your people, the beneficiarii: soldiers detached for special assignments. When an assignment comes, choose the person who suits it, because the outcome moves the scales.
+В конце месяца откроется кошель: жалованье, подарки и что послать семье. Жильё и хлеб семье — всегда. Дрова и лекаря можно оплатить полностью или поменьше.	At the end of the month your purse opens: your pay, gifts, and what to send your family. Housing and bread for the family always come first. Firewood and a doctor can be paid in full or in part.
+Можно и без перетягивания: нажмите на левую или правую часть карты, чтобы увидеть ответ, и ещё раз, чтобы выбрать. На компьютере так же работают стрелки. Нажатие на имя под картой открывает досье.	You can also play without dragging: tap the left or right side of the card to see the answer, and tap again to choose it. On a computer the arrow keys work the same way. Tapping the name under the card opens the person’s file.
+Об игре	About the game
+Вы играете за вымышленного помощника Понтия Пилата. Его служба, семья и посетители созданы для этой истории. Кесария Приморская, 29 год, реальна.	You play a fictional aide to Pontius Pilate. His work, family, and visitors were created for this story. Caesarea Maritima in AD 29 is real.
+Деньги в игре условные: жалованье и цены придуманы для игры.	The money in the game is simplified: the pay and prices were made up for the game.
+Иисус в игре не появляется. Весть о Нём доходит до героя слухами и письмами.	Jesus does not appear in the game. News of Him reaches the hero through rumors and letters.
+Игра 16+. Сюжет — Самуил, BSA.	Game 16+. Story by Samuil, BSA.
+Точно начать заново?	Start over for sure?
+Новая игра	New game
+Открыть финал	Open the ending
+Выйти из игры	Leave the game
+Кесария Приморская · 29 год	Caesarea Maritima · AD 29
+Заместитель	Pilate’s
+Пилата	Deputy
+Игра 16+	Game 16+
+Первая встреча · месяц	First met · month
+· встреч:	· meetings:
+Пока вы ничего не решали об этом человеке.	You haven’t decided anything about this person yet.
+Бенефициарий	Beneficiarius
+Отстранён	Dismissed
+На поручении	On assignment
+Свободен	Free
+Занят	Busy
+Сила	Strength
+из 3	of 3
+Ваши люди	Your people
+Встреченные	People you’ve met
+Пока никого. Люди появятся здесь после первой встречи.	No one yet. People will appear here after you first meet them.
+Этого человека нет в вашей службе.	This person is not in your service.
+Умение	Skill
+Отстранён от службы и больше не берёт поручений.	Dismissed from service and no longer takes assignments.
+Сейчас выполняет поручение. Вернётся с вестями.	Away on an assignment. Will return with news.
+Ждёт поручения. Когда придёт приказ, выберите его.	Waiting for an assignment. When an order comes, choose this person.
+Здесь будут письма из дома и то, что вы для них храните.	Letters from home, and the things you keep for your family, will be here.
+Этого человека вы ещё не встречали.	You haven’t met this person yet.
+Кошель	Purse
+дин.	den.
+За этот месяц	This month
+Деньги не приходили и не уходили.	No money came in or went out.
+Ответ:	Answer:
+. Нажмите ещё раз, чтобы выбрать.	. Tap again to choose it.
+Игра сохранена — «Продолжить» вернёт на то же место	Game saved: “Continue” will bring you back to the same place
+на поручении	on assignment
+вод	water
+мор	sea
+ход	walk
+ид	go
+мужик	guy
+мужчин	men
+Событие	Event
+· Глава	· Chapter
+· Перейти к главе	· Go to chapter
+Материал к встрече · Ин	Meeting material · John
+Слово, имя, место или формат	A word, name, place, or format
+Отмена	Cancel
+Главы и события	Chapters and events
+В тексте	In the text
+Ничего не найдено	Nothing found
+Можно искать по словам, именам или ссылке «3:16»	You can search by words, names, or a reference like “3:16”
+Недавние	Recent
+Попробуйте	Try
+Бог есть дух	God is Spirit
+Место на карте	Place on the map
+Место	Place
+Перея	Perea
+Десятиградие	Decapolis
+Идумея	Idumea
+Финикия	Phoenicia
+Гавланитида	Gaulanitis
+Сирия	Syria
+Кесария	Caesarea
+Место установлено предположительно	The location is probable, not certain
+Место известно по преданию	The location is known from tradition
+Первое упоминание — Ин	First mentioned in John
+. Откроется по мере чтения	. Opens as you read
+В Библии это место по имени не названо	The Bible does not mention this place by name
+В Евангелии от Иоанна событий здесь нет	No events take place here in the Gospel of John
+В прочитанных главах событий здесь пока нет	No events here yet in the chapters you’ve read
+Факты о локации	Facts about the location
+из Писания	from Scripture
+из истории	from history
+Области и места	Regions and Sites
+Внутри города	Inside the city
+Внутри области	Inside the region
+В Библии	In the Bible
+Синодальный перевод	Berean Standard Bible
+Город	City
+Книги, где есть	Books that mention
+Евангелие от Матфея	Gospel of Matthew
+Евангелие от Марка	Gospel of Mark
+Евангелие от Луки	Gospel of Luke
+откроются в процессе чтения	will open as you read
+Всё вместе	Everything
+Из Писания	From Scripture
+Из истории	From history
+· сменить	· change
+Факт	Fact
+Факт из истории	A fact from history
+Факт из Писания	A fact from Scripture
+Предыдущий факт	Previous fact
+Следующий факт	Next fact
+Только то, что сказано в Библии, со стихом	Only what the Bible says, with the verse
+Что известно из историков и археологии	What we know from historians and archaeology
+Оба вида фактов, с пометкой источника	Both kinds of facts, with the source marked
+Какие факты показывать	Which facts to show
+Исследователи спорят.	Scholars disagree.
+Источники расходятся или читаются по-разному.	The sources differ or can be read in more than one way.
+Вероятно.	Likely.
+Это вероятное объяснение, а не установленный факт.	This is a likely explanation, not an established fact.
+По преданию.	By tradition.
+Так рассказывает предание; в самом тексте этого нет.	This is what tradition says; the text itself doesn’t say it.
+Факт к стиху	Fact on the verse
+Вопрос	Question
+Своими словами	In your own words
+Твой ответ виден только тебе	Only you can see your answer
+Ответ своими словами	Answer in your own words
+Сохранить	Save
+Записано в дневник	Saved to your journal
+Пометка на полях	Margin note
+Факт ·	Fact ·
+К событию «	See “
+» в хронике	” in the chronicle
+Вернуться к мысли у	Back to the thought at
+засчитается в план.	will count toward your plan.
+Он ждёт на	It’s waiting at
+К	To
+С возвращением	Welcome back
+Тема «	Topic “
+Открыто · факты	Unlocked · facts
+Оглянуться на книгу	Look back at the book
+Дальше:	Next:
+К плану	To the plan
+глав · осталось	chapters · to go:
+· ответов:	· answers:
+Факт открыт	Fact unlocked
+находки	discovery
+находок	discoveries
+Вопрос закрыт	Question answered
+вопроса	question
+вопросов	questions
+Глава прочитана	Chapter read
+· открылся образ	· an image has opened
+Книга прочитана до конца	You’ve read the whole book
+Шаг пройден	Step completed
+Дальше ›	Next ›
+пройдена	completed
+События этой главы появятся позже	The events of this chapter are coming later
+Открылся образ «	A new image has opened: “
+Эта находка ждёт в тексте, у стиха	This discovery is waiting in the text, at verse
+. Её открывает значок на поле.	. The icon in the margin opens it.
+Открыть у стиха	Open at verse
+: найдено	: found
+Ждёт у стиха	Waiting at verse
+Ещё не открыта	Not opened yet
+найдено	found
+находка ждёт	discovery waiting
+находки ждут	discoveries waiting
+находок ждут	discoveries waiting
+в тексте	in the text
+Находки главы	Chapter discoveries
+Находки: листается вбок	Discoveries: swipe sideways
+Включите формат «Путеводитель» в Мастерской	Turn on the “Guide” format in the Workshop
+План: ты на	Plan: you are on chapter
+-й главе	.
+Перечитать Ин	Reread John
+Читать Ин	Read John
+Мысль маскота о главе	The mascot’s thought about the chapter
+Образы ·	Images ·
+Открываются по ходу чтения.	They open as you read.
+Тексты — черновик	The texts are a draft
+Открылся по ходу чтения	Opened as you read
+О плане	About the plan
+О главе целиком	About the chapter as a whole
+Пока не открыты	Not open yet
+Здесь появятся события, когда пройдёшь первый шаг	Events will appear here once you complete the first step
+Твой ответ · показать	Your answer · show
+Пропустить всё	Skip all
+Начнём	Let’s begin
+Можно записать здесь — видно только тебе	You can write here; only you can see it
+Тема вопросов	Topic of the questions
+Выбрано:	Selected:
+. Вопросы подбираются по первой теме.	. Questions are matched to your first topic.
+Маскот у плашки шага:	Mascot beside the step card:
+в полный рост	full height
+в кружке	in a circle
+Удалить мои ответы	Delete my answers
+Начать план заново	Start the plan over
+Маскот у плашки — в полный рост	Mascot beside the card: full height
+Маскот у плашки — в кружке	Mascot beside the card: in a circle
+Тема вопросов изменена	Question topic changed
+Ответы удалены с устройства	Answers deleted from this device
+Твой ответ · скрыть	Your answer · hide
+Сохранено на этом устройстве	Saved on this device
+Встреча	Welcome
+Два экрана: форматы и нажатие на текст.	Two screens: formats and tapping the text.
+Приложение начинается с главного: текст Библии неизменен, а всё остальное — форматы, как приложения в телефоне, рядом с ним.	The app starts with what matters most: the Bible text never changes, and everything else is formats, like apps on a phone, right beside it.
+Глава с обложкой	A chapter with a cover
+Иоанн 4: иллюстрация и лента форматов.	John 4: an illustration and the format feed.
+Каждая глава начинается с иллюстрации. Под ней лента форматов: люди, места, события главы — и всё, что ещё подключено.	Every chapter opens with an illustration. Below it is the format feed: the people, places, and events of the chapter, plus whatever else you’ve added.
+Человек из текста	A person from the text
+Нажатие на имя — превью.	Tap a name to see a preview.
+Имена подчёркнуты. Нажимаем — и видим, кто это: семья, библейские связи, хроника по прочитанному, без забегания вперёд.	Names are underlined. We tap one and see who it is: family, biblical connections, and a chronicle of what you’ve read so far, with no spoilers.
+Из Иудеи в Галилею.	From Judea to Galilee.
+Значок пути на поле показывает, откуда и куда шёл Иисус.	The path icon in the margin shows where Jesus came from and where He was going.
+Вопрос на полях	A question in the margin
+Сова спрашивает, ответ с источниками.	The owl asks, and the answer comes with sources.
+Исследование задаёт вопрос к трудному месту. Ответ — сразу в тексте, с источниками.	The Guide asks a question about a difficult place. The answer is right there in the text, with sources.
+Итог и превью следующей главы.	A summary and a preview of the next chapter.
+В конце — тихий итог и приглашение в следующую главу.	At the end there’s a quiet summary and an invitation to the next chapter.
+Продолжить и 20 форматов.	Continue, and 20 formats.
+Сверху — продолжение чтения с закладки. Ниже все форматы: живые, идеи сообщества и пустые места под новые. Это экосистема, а не одна читалка.	At the top, you pick up reading from your bookmark. Below are all the formats: live ones, community ideas, and empty slots for new ones. It’s an ecosystem, not just a reader.
+Каталог: сборки, новое, авторы.	Catalog: collections, what’s new, creators.
+Всё дополнительное — форматы. Их включают и выключают, а новые приходят от сообщества.	Everything extra is a format. You turn them on and off, and new ones come from the community.
+Установка формата	Adding a format
+Страница формата и кнопка установки.	The format’s page and the add button.
+У каждого формата своя страница: что он делает, кто автор. Установил — и он появился в ленте главы и на главной.	Every format has its own page: what it does and who made it. Add it, and it appears in the chapter feed and on the home screen.
+Карта и персонажи вместе	Map and Characters together
+События и участники.	Events and the people in them.
+Форматы усиливают друг друга: на карте видны события и их участники.	Formats strengthen each other: the map shows events and the people who took part.
+Открыт сразу; совет — сначала прочитать всю книгу.	Open right away; the tip is to read the whole book first.
+Игра по мотивам открыта сразу. Перед стартом приложение советует прочитать все 21 главу Иоанна, но не запрещает играть.	The game inspired by the story is open right away. Before you start, the app suggests reading all 21 chapters of John, but it doesn’t stop you from playing.
+ПОКАЗ BSA · 5 МИНУТ	BSA DEMO · 5 MINUTES
+ЧТО СКАЗАТЬ	WHAT TO SAY
+КАК ПОКАЗЫВАТЬ	HOW TO PRESENT
+Нажимайте шаги по порядку — приложение само откроет нужный экран. Дальше можно трогать телефон руками.	Tap the steps in order, and the app will open the right screen by itself. After that you can use the phone by hand.
+Все форматы	All formats
+Без форматов	No formats
+Книга прочитана	Book finished
+Сброс	Reset
+Шаг назад	Step back
+Показ	Demo
+Выйти из показа	Exit demo
+Удерживайте стих — копировать или поделиться	Press and hold a verse to copy or share it
+Скопировано	Copied
+Все теги	All tags
+Свернуть	Collapse
+: удалено. Вернуть можно в Каталоге	: removed. You can add it back in the Catalog
+Нажмите «Удалить» ещё раз	Tap “Remove” again
+В полной версии: порядок и состав плиток.	In the full version: the order and set of tiles.
+Включено: откройте главу и найдите ключевые стихи	Turned on: open a chapter and find the key verses
+Формат добавлен	Format added
+Сборка добавлена. В полной версии: подключение идей-форматов.	Collection added. In the full version: adding idea formats.
+Bible Super App · прототип	Bible Super App · prototype
+Библия. Слово в слово. Текст не меняется, всё остальное находится рядом с ним.	The Bible. Word for word. The text never changes, and everything else sits beside it.
+Карта, персонажи, путеводитель, иллюстрации и игра — это форматы. Их ставят из Мастерской и убирают одним нажатием.	The map, characters, guide, illustrations, and game are formats. You add them from the Workshop and remove them with one tap.
+Форматы работают вместе: одно нажатие на место в тексте — и карта покажет его, персонажи — кто там был, путеводитель — что важно знать.	Formats work together: tap a place in the text, and the map shows it, Characters shows who was there, and the Guide tells you what’s worth knowing.
+Это демонстрационная версия: часть форматов показана заглушками.	This is a demo version: some formats are shown as placeholders.
+Вся книга отмечена прочитанной	The whole book is marked as read
+Продолжаем с	Picking up at

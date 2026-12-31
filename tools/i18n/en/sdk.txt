@@ -1,0 +1,8 @@
+@@ *
+Включите формат «	Turn on the format “
+Прочитайте все главы Евангелия от Иоанна	Read every chapter of the Gospel of John
+Некорректный или повторный идентификатор формата:	Invalid or duplicate format id:
+Ин	John
+Открытие:	Unlocks:
+Ошибка формата	Format error
+в зоне	in zone
