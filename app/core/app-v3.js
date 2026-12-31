@@ -2251,7 +2251,7 @@
   // первая загрузка страницы карты; prewarm — заранее и только в простое
   function mapLoad(src, prewarm) {
     var fr = mapHost.firstElementChild;
-    fr.setAttribute('src', src + (src.indexOf('?') < 0 ? '?' : '&') + 'inapp=1&mv=20&pal=' + mapPal() + '&ui=' + mapUi() + (prewarm ? '&prewarm=1' : ''));
+    fr.setAttribute('src', src + (src.indexOf('?') < 0 ? '?' : '&') + 'inapp=1&mv=29&pal=' + mapPal() + '&ui=' + mapUi() + (prewarm ? '&prewarm=1' : ''));
   }
   // later — первая загрузка ждёт конца жеста: разбор данных занимает главный поток и не должен дёргать движение
   function mapShow(later) {
