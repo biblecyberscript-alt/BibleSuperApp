@@ -336,6 +336,7 @@ mark.ask.fade{background:rgba(242,246,248,.05);color:inherit;text-decoration-col
 .sec-h{margin:22px 20px 8px;font:700 17px var(--f);display:flex;justify-content:space-between;align-items:baseline}
 .sec-h a,.sec-h button{font:500 14px var(--f);color:#C9D5DA;text-decoration:none}
 .setrow{height:56px;margin:0 16px;padding:0 4px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(242,246,248,.07);width:calc(100% - 32px);text-align:left;font:500 15px var(--f);color:var(--ink)}
+.setval{display:inline-flex;align-items:center;gap:6px;color:var(--meta)}
 
 /* ---------- Страницы (формат, поиск, карта, досье, факты, игра) ---------- */
 .ptop{position:absolute;top:52px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;z-index:5}

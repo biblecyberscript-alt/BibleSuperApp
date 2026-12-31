@@ -17,12 +17,12 @@ if len(listed) > LIMIT:
 for p in paths:
     if not os.path.isfile(os.path.join(app, p)):
         errors.append(f'нет файла из списка: {p}')
-for page in ('index.html', 'map/index.html'):
+for page in ('index.html', 'map/index.html', 'map/index.en.html'):
     if page not in listed:
         continue
     base = os.path.dirname(page)
     html = open(os.path.join(app, page), encoding='utf-8').read()
-    for ref in re.findall(r'(?:src|href)="([^"#?]+)', html):
+    for ref in re.findall(r'(?:src|href)="([^"#?\']+)"', html) + re.findall(r"'([\w./-]+\.js)'", html):  # второе — список файлов в загрузчике index.html
         if re.match(r'^(https?:|data:|//)', ref):
             continue
         rel = os.path.normpath(os.path.join(base, ref)).replace(os.sep, '/')

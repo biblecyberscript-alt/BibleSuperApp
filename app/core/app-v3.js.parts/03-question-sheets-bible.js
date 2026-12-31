@@ -264,6 +264,20 @@
       '<button class="btn w" data-act="read" data-ch="' + n + '">Читать' + I('arrow', 18, 'currentColor', 2.4) + '</button><div><span class="meta">Перейти к стиху</span><div class="chgrid vgrid">' + cells + '</div></div></div></div>', { label: 'Глава ' + n, x: true });
     document.querySelectorAll('#layer img[data-focus]').forEach(function (im) { if (im.complete) frame(im); else im.onload = function () { frame(im); }; });
   }
+  // Язык: русская и английская версии — разные наборы файлов, поэтому после выбора страница перезагружается (загрузка — в index.html)
+  var LANGS = [['ru', 'Русский'], ['en', 'English']], LANG = window.BSA_LANG || 'ru';
+  function langName() { return LANGS.filter(function (l) { return l[0] === LANG; })[0][1]; }
+  function openLang(instant) {
+    openSheet('<div class="pad"><h2>Язык</h2><div class="radio" role="radiogroup" aria-label="Язык">' + LANGS.map(function (l) { var on = l[0] === LANG; return '<button role="radio" aria-checked="' + on + '" class="' + (on ? 'on' : '') + '" data-act="setlang" data-id="' + l[0] + '" lang="' + l[0] + '">' + l[1] + '</button>'; }).join('') + '</div>' +
+      '<p class="meta" style="margin:0;line-height:1.5">Меняются экраны, карточки, карта, игра и текст Библии. По-русски это Синодальный перевод, по-английски Berean Standard Bible. Прогресс сохранится.</p></div>', { instant: instant, label: 'Язык' });
+  }
+  function setLang(id) {
+    if (id === LANG) return;
+    saveUi();
+    try { localStorage.setItem('bsa.lang', id); sessionStorage.setItem('bsa.lang.set', '1'); } catch (e) {}
+    try { history.replaceState(null, '', '#lang=' + id); } catch (e) {}  // запасной путь, если хранилище закрыто
+    location.reload();
+  }
   function openAa(instant) {
     function radio(items, cur, act) { return '<div class="radio" role="radiogroup">' + items.map(function (x) { return '<button role="radio" aria-checked="' + (x[0] == cur) + '"' + (act === 'fs' ? ' aria-label="Размер ' + x[0] + ' px"' : '') + ' class="' + (x[0] == cur ? 'on' : '') + '" data-act="' + act + '" data-id="' + x[0] + '"' + (x[2] ? ' style="font-size:' + x[2] + '"' : '') + '>' + x[1] + '</button>'; }).join('') + '</div>'; }
     openSheet('<div class="pad"><h2>Текст</h2><p style="margin:0;padding:14px 16px;border-radius:18px;background:var(--ground);font:400 ' + ui.fs + 'px/1.55 var(--f);color:var(--text)"><sup class="mono" style="letter-spacing:0;margin-right:6px">14</sup>а кто будет пить воду, которую Я дам ему, тот не будет жаждать вовек…</p>' +

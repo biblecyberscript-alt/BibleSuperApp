@@ -989,3 +989,6 @@ Bible Super App · прототип	Bible Super App · prototype
 Что тебе интересно	What interests you
 . Вопрос перед шагом подбирается по первой теме.	. The question before each step follows the first topic.
 Тема изменена	Topic changed
+Язык	Language
+Русский	Русский
+Меняются экраны, карточки, карта, игра и текст Библии. По-русски это Синодальный перевод, по-английски Berean Standard Bible. Прогресс сохранится.	This changes the screens, cards, map, game, and Bible text: the Synodal Translation in Russian, the Berean Standard Bible in English. Your progress is kept.

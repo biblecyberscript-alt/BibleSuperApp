@@ -1,8 +1,7 @@
 // Общие части английской версии: поиск русских строк в коде, ссылки на Писание, словарь.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { createRequire } from 'node:module';
-const { parse } = createRequire(import.meta.url)('acorn');
+import { parse } from './vendor/acorn.mjs';  // разбор JavaScript; лицензия MIT, vendor/acorn-LICENSE
 
 export const APP = fileURLToPath(new URL('../../app/', import.meta.url));
 export const HERE = fileURLToPath(new URL('./', import.meta.url));
@@ -54,7 +53,7 @@ export function segments(str) {
   }
   return out;
 }
-const GLSL = /\bvec[234]\b|\buniform\b|\bfloat\b/;
+export const GLSL = /\bvec[234]\b|\buniform\b|\bfloat\b/;
 export function literals(src) {
   const comments = [], out = [], rx = [], verses = [], chunks = [], phrases = [];
   const ast = parse(src, { ecmaVersion: 2022, onComment: (b, t, s, e) => comments.push({ s, e }) });
@@ -70,7 +69,7 @@ export function literals(src) {
       const p = k => n.properties.find(x => (x.key?.name ?? x.key?.value) === k)?.value, r = p('r'), t = p('t');
       if (r?.type === 'Literal' && t?.type === 'Literal' && refEn(String(r.value))) { verses.push({ s: t.start, e: t.end, ref: r.value, v: t.value }); for (const x of n.properties) if (x.value !== t) walk(x); return; }
       const R = p('ref'), T = p('text'), V = p('verseId'), P = p('phrase') || p('lines');
-      if (R?.type === 'Literal' && T?.type === 'ArrayExpression' && T.elements.every(e => e.type === 'ArrayExpression' && e.elements.length === 2)) {  // источник с текстом стихов: [["42", "…"], …]
+      if (R?.type === 'Literal' && refEn(String(R.value)) && T?.type === 'ArrayExpression' && T.elements.every(e => e.type === 'ArrayExpression' && e.elements.length === 2)) {  // источник с текстом стихов: [["42", "…"], …]
         chunks.push({ s: T.start, e: T.end, ref: R.value, nums: T.elements.map(e => e.elements[0].value) }); for (const x of n.properties) if (x.value !== T) walk(x); return; }
       if (P?.type === 'Literal' && V?.type === 'Literal' && CY.test(P.value)) { phrases.push({ s: P.start, e: P.end, ref: V.value, v: P.value }); for (const x of n.properties) if (x.value !== P) walk(x); return; }
       const K = p('key'); if (K?.type === 'ObjectExpression') { const g = k => K.properties.find(x => (x.key?.name ?? x.key?.value) === k)?.value, kt = g('text'), kr = g('ref');

@@ -1238,6 +1238,20 @@
       '<button class="btn w" data-act="read" data-ch="' + n + '">Читать' + I('arrow', 18, 'currentColor', 2.4) + '</button><div><span class="meta">Перейти к стиху</span><div class="chgrid vgrid">' + cells + '</div></div></div></div>', { label: 'Глава ' + n, x: true });
     document.querySelectorAll('#layer img[data-focus]').forEach(function (im) { if (im.complete) frame(im); else im.onload = function () { frame(im); }; });
   }
+  // Язык: русская и английская версии — разные наборы файлов, поэтому после выбора страница перезагружается (загрузка — в index.html)
+  var LANGS = [['ru', 'Русский'], ['en', 'English']], LANG = window.BSA_LANG || 'ru';
+  function langName() { return LANGS.filter(function (l) { return l[0] === LANG; })[0][1]; }
+  function openLang(instant) {
+    openSheet('<div class="pad"><h2>Язык</h2><div class="radio" role="radiogroup" aria-label="Язык">' + LANGS.map(function (l) { var on = l[0] === LANG; return '<button role="radio" aria-checked="' + on + '" class="' + (on ? 'on' : '') + '" data-act="setlang" data-id="' + l[0] + '" lang="' + l[0] + '">' + l[1] + '</button>'; }).join('') + '</div>' +
+      '<p class="meta" style="margin:0;line-height:1.5">Меняются экраны, карточки, карта, игра и текст Библии. По-русски это Синодальный перевод, по-английски Berean Standard Bible. Прогресс сохранится.</p></div>', { instant: instant, label: 'Язык' });
+  }
+  function setLang(id) {
+    if (id === LANG) return;
+    saveUi();
+    try { localStorage.setItem('bsa.lang', id); sessionStorage.setItem('bsa.lang.set', '1'); } catch (e) {}
+    try { history.replaceState(null, '', '#lang=' + id); } catch (e) {}  // запасной путь, если хранилище закрыто
+    location.reload();
+  }
   function openAa(instant) {
     function radio(items, cur, act) { return '<div class="radio" role="radiogroup">' + items.map(function (x) { return '<button role="radio" aria-checked="' + (x[0] == cur) + '"' + (act === 'fs' ? ' aria-label="Размер ' + x[0] + ' px"' : '') + ' class="' + (x[0] == cur ? 'on' : '') + '" data-act="' + act + '" data-id="' + x[0] + '"' + (x[2] ? ' style="font-size:' + x[2] + '"' : '') + '>' + x[1] + '</button>'; }).join('') + '</div>'; }
     openSheet('<div class="pad"><h2>Текст</h2><p style="margin:0;padding:14px 16px;border-radius:18px;background:var(--ground);font:400 ' + ui.fs + 'px/1.55 var(--f);color:var(--text)"><sup class="mono" style="letter-spacing:0;margin-right:6px">14</sup>а кто будет пить воду, которую Я дам ему, тот не будет жаждать вовек…</p>' +
@@ -2134,6 +2148,7 @@
       '<div class="sec-h">Находки</div><ul class="list" style="margin-top:0">' + libs.map(function (l) { return '<li><button class="frow" style="padding:12px 14px" data-act="page" data-id="' + l[0] + '"><span class="thumb" style="width:40px;height:40px;border-radius:12px">' + l[3] + '</span><b style="flex:1;font:700 15px var(--f)">' + l[1] + '</b><span class="meta">' + (l[0] === 'map' || l[0] === 'dossier' ? 'в каталоге ' : '') + l[2] + '</span>' + I('right', 18, 'var(--accent)', 2) + '</button></li>'; }).join('') + '</ul>' +
       '<div class="sec-h">Настройки</div>' +
       '<button class="setrow" data-act="aa">Текст, тема и карта' + I('right', 18, 'var(--accent)', 2) + '</button>' +
+      '<button class="setrow" data-act="lang">Язык<span class="setval">' + langName() + I('right', 18, 'var(--accent)', 2) + '</span></button>' +
       '<button class="setrow" data-act="ws" data-id="mine">Мои форматы' + I('right', 18, 'var(--accent)', 2) + '</button>' +
       '<button class="setrow" data-act="showmode">Режим показа<span class="switch' + (ui.show ? ' on' : '') + '" role="switch" aria-checked="' + ui.show + '"></span></button>' +
       '<button class="setrow" data-act="howto">Как пользоваться BSA' + I('right', 18, 'var(--accent)', 2) + '</button>' +
@@ -4386,6 +4401,8 @@
       case 'aa': openAa(); break;
       case 'fs': ui.fs = +id; saveUi(); render(); openAa(true); break;
       case 'theme': setTheme(id); break;
+      case 'lang': openLang(); break;
+      case 'setlang': setLang(id); break;
       case 'mappal': setMapPal(id); break;
       case 'marks': ui.marks = !ui.marks; saveUi(); render(); openAa(true); break;
       case 'viewer': openViewer(); break;
@@ -4527,5 +4544,6 @@
   if (ui.tab === 'bible') { ui.ch = ui.bm.ch; ui.eng = ui.ch; if (ui.bm.v > 1) coldVid = 'JHN.' + ui.ch + '.' + ui.bm.v; }
   render();
   if (coldVid) { setTimeout(function () { scrollToVerse(coldVid); }, 30); hintAdd(function () { toast('Продолжаем с ' + ref(coldVid)); return true; }); }
+  try { if (sessionStorage.getItem('bsa.lang.set')) { sessionStorage.removeItem('bsa.lang.set'); openLang(true); } } catch (e) {}
   window.BSA_UI = { render: function () { render(); }, ui: ui, runStep: runStep, openAsk: openAsk, openPerson: openPerson, openRoute: openRoute, openPlace: openPlace, openViewer: openViewer, goRead: goRead, openTarget: openTarget, nextStyle: nextStyle, gReset: function () { gReset(); } };
 })();
