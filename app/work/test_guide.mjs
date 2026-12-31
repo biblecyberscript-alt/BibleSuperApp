@@ -56,13 +56,16 @@ check('Независим от Карты и Досье, вход и первы�
 check('Значки: в простом чтении «?» + «i», в шаге «?» + «i», не больше 2 на стих', () => {
   const {b} = boot();
   const read = z(b, 'reader.gutter', {chapterId: 'JHN.4'});
-  assert.deepEqual(read.filter(r => r.mark.kind === 'question').map(r => r.verseId), ['JHN.4.9', 'JHN.4.29', 'JHN.4.50'], '«?» видны и в простом чтении (аудит пастора)');
+  assert.deepEqual(read.filter(r => r.mark.kind === 'question').map(r => r.verseId), ['JHN.4.9', 'JHN.4.13', 'JHN.4.29', 'JHN.4.42'], '«?» видны и в простом чтении (аудит пастора)');
   const step = z(b, 'reader.gutter', {chapterId: 'JHN.4', mode: 'step', stepId: 'step:4a'});
-  assert.deepEqual(step.filter(r => r.mark.kind === 'question').map(r => r.verseId), ['JHN.4.9']);
+  assert.deepEqual(step.filter(r => r.mark.kind === 'question').map(r => r.verseId), ['JHN.4.9', 'JHN.4.13'], 'у события может быть несколько вопросов');
   assert.deepEqual(step.filter(r => r.mark.kind === 'fact').map(r => r.verseId), ['JHN.4.6', 'JHN.4.9', 'JHN.4.20', 'JHN.4.27', 'JHN.4.46', 'JHN.4.20', 'JHN.4.21', 'JHN.4.25', 'JHN.4.35', 'JHN.4.36'], 'факты видны по всей главе');
   const q = step.find(r => r.mark.kind === 'question').mark;
   assert.equal(q.options.length, 2);
   assert.equal(q.own, true);
+  assert.equal(q.think, false);
+  const personal = step.find(r => r.verseId === 'JHN.4.13' && r.mark.kind === 'question').mark;
+  assert.deepEqual([personal.options, personal.think], [[], true], 'у личного вопроса нет готовых ответов');
   assert.ok(!('truth' in q), 'под ответом нет выводов приложения');
   const f = step.find(r => r.mark.kind === 'fact').mark;
   assert.ok(!('total' in f.event) && !('hidden' in f));
@@ -76,23 +79,28 @@ check('Значки: в простом чтении «?» + «i», в шаге �
   assert.equal(z(b, 'reader.inline', {chapterId: 'JHN.4', mode: 'step'}).length, 0);
 });
 
-check('Тема, ответ «Свои мысли», скрытие и удаление ответов', () => {
+check('Тема, ответ своими словами и без записи, скрытие и удаление ответов', () => {
   const {b} = boot();
   cmd(b, 'onboard', {answers: {like: 'life'}});
   const qOf = () => z(b, 'reader.gutter', {chapterId: 'JHN.4', mode: 'step', stepId: 'step:4a'}).find(r => r.mark.kind === 'question').mark;
-  assert.equal(qOf().theme.id, 'life');
+  const hookOf = () => z(b, 'reader.inline', {chapterId: 'JHN.4', mode: 'step', stepId: 'step:4a'})[0].block.hook;
+  assert.equal(hookOf().theme.id, 'life');
   assert.ok(cmd(b, 'setTheme', {like: 'story'}));
-  assert.equal(qOf().theme.id, 'story');
+  assert.equal(hookOf().theme.id, 'story');
   assert.ok(cmd(b, 'answer', {questionId: 'q:4-9', option: 'own', text: 'Свой ответ'}));
   assert.equal(qOf().answered.text, 'Свой ответ');
   assert.equal(cmd(b, 'answer', {questionId: 'q:4-9', option: 'c'}), false);
+  assert.equal(cmd(b, 'answer', {questionId: 'q:4-9', option: 'think'}), false, 'где есть две позиции, «без записи» не нужно');
+  assert.equal(cmd(b, 'answer', {questionId: 'q:4-13', option: 'a'}), false, 'у личного вопроса нет вариантов');
+  assert.ok(cmd(b, 'answer', {questionId: 'q:4-13', option: 'think'}));
   ['step:1a', 'step:1b', 'step:2', 'step:3', 'step:4a'].forEach(s => cmd(b, 'stepDone', {stepId: s}));
   const ch = page(b, {page: 'chronicle'});
   assert.equal(ch.answersHidden, true);
   const well = ch.chapters[0].events.find(e => e.id === 'ev:4-well');
-  assert.equal(well.answer.text, 'Свой ответ');
+  assert.deepEqual(well.answers.map(a => a.text), ['Свой ответ'], 'ответ без записи в Хронику не попадает');
+  assert.equal(page(b, {page: 'diary'}).notes.length, 1);
   assert.ok(cmd(b, 'clearAnswers'));
-  assert.equal(page(b, {page: 'chronicle'}).chapters[0].events.find(e => e.id === 'ev:4-well').answer, null);
+  assert.equal(page(b, {page: 'chronicle'}).chapters[0].events.find(e => e.id === 'ev:4-well').answers.length, 0);
 });
 
 check('Шаги → главы, образ «Вода», итог шага, факты только открытые', () => {
@@ -195,19 +203,19 @@ check('Данные: цитаты точны, пределы длины, яко�
   const src = source('formats/research/index.js');
   const grab = name => vm.runInNewContext('(' + src.split('const ' + name + ' = ')[1].split(/;\n/)[0] + ')');
   const EVENTS = grab('EVENTS'), STEPS = grab('STEPS'), facts = grab('facts'), MORE = [grab('MORE_A'), grab('MORE_B'), grab('MORE_C')];
-  const QUESTIONS = Object.assign(grab('QUESTIONS'), ...MORE.map(m => m.questions));
+  const QUESTIONS = grab('QUESTIONS');
   const inRef = (v, ref) => { const [, c, r] = ref.split('.'), [a, z2] = r.split('-').map(Number), [, vc, vv] = v.split('.'); return vc === c && +vv >= a && +vv <= z2; };
   for (const e of EVENTS) {
     assert.ok(e.key.text.length <= 60, e.id);
     assert.ok(text(e.key.ref).includes(e.key.text), 'ключевой стих ' + e.id);
     assert.ok(inRef(e.key.ref, e.ref), 'ключевой стих внутри события ' + e.id);
     assert.ok(e.thought.text.length <= 320, 'мысль ' + e.id);
-    if (e.question) assert.ok(inRef(QUESTIONS[e.question].verseId, e.ref), 'вопрос внутри события ' + e.id);
   }
   for (const [qid, q] of Object.entries(QUESTIONS)) {
     assert.ok(text(q.verseId).includes(q.lines), 'маркер вопроса ' + qid);
-    assert.equal(q.options.length, 2, qid);
-    Object.values(q.themes || {}).forEach(t => assert.equal(t.options.length, 2, qid));
+    assert.ok(q.text.includes('?') && q.text.length <= 170, 'текст вопроса ' + qid);
+    if (q.options) assert.equal(q.options.length, 2, qid);
+    assert.equal(EVENTS.filter(e => inRef(q.verseId, e.ref)).length, 1, 'вопрос внутри одного события ' + qid);
   }
   for (const s of STEPS) Object.values(s.hook).forEach(h => assert.ok(h.text.length <= 120 && h.text.includes('?'), s.id));
   for (const f of facts) {
@@ -256,7 +264,8 @@ check('Старый прогресс: прежние истины и ответ�
   const st = JSON.parse(storage.getItem(key));
   st.discoveries = st.discoveries.filter(d => d.kind !== 'truth' && d.kind !== 'form')
     .concat([{formatId: R, kind: 'truth', id: 'truth:love', book: 'JHN'}, {formatId: R, kind: 'form', id: 'heart', book: 'JHN'}]);
-  st.storage[R].answers = {'q:4-9': {option: 'a'}, 'q:2-10': {option: 'own', text: 'Мои слова'}};
+  st.storage[R].answers = {'q:4-9': {option: 'own', text: 'Ответ на прежний вопрос'}, 'q:2-10': {option: 'own', text: 'Мои слова'}};
+  st.storage[R].evening = {4: 'Ответ на прежний вопрос вечера'};
   st.storage[R].choice = 'trust';
   delete st.storage[R].seen;
   storage.setItem(key, JSON.stringify(st));
@@ -267,7 +276,8 @@ check('Старый прогресс: прежние истины и ответ�
   const ch = page(b2, {page: 'chronicle'});
   assert.ok(ch.chapters.length > 0);
   const q = z(b2, 'reader.gutter', {chapterId: 'JHN.4', mode: 'step', stepId: 'step:4a'}).find(r => r.mark.kind === 'question').mark;
-  assert.equal(q.answered, null, 'варианты ответа изменились: старый выбор не показываем');
+  assert.equal(q.answered, null, 'вопрос другой: прежний ответ под ним не показываем');
+  assert.equal(page(b2, {page: 'diary'}).notes.length, 0, 'и в дневнике тоже');
 });
 
 check('Обложки глав: «где и когда» и строка контекста с источником', () => {
