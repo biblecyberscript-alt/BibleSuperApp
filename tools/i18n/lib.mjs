@@ -56,7 +56,7 @@ export function segments(str) {
 }
 const GLSL = /\bvec[234]\b|\buniform\b|\bfloat\b/;
 export function literals(src) {
-  const comments = [], out = [], rx = [], verses = [];
+  const comments = [], out = [], rx = [], verses = [], chunks = [], phrases = [];
   const ast = parse(src, { ecmaVersion: 2022, onComment: (b, t, s, e) => comments.push({ s, e }) });
   (function walk(n) {
     if (!n || typeof n !== 'object') return;
@@ -69,12 +69,18 @@ export function literals(src) {
     if (n.type === 'ObjectExpression') {  // { r: 'Мф. 2:1', t: 'текст стиха' } — стих берём из Библии, не переводим
       const p = k => n.properties.find(x => (x.key?.name ?? x.key?.value) === k)?.value, r = p('r'), t = p('t');
       if (r?.type === 'Literal' && t?.type === 'Literal' && refEn(String(r.value))) { verses.push({ s: t.start, e: t.end, ref: r.value, v: t.value }); for (const x of n.properties) if (x.value !== t) walk(x); return; }
+      const R = p('ref'), T = p('text'), V = p('verseId'), P = p('phrase') || p('lines');
+      if (R?.type === 'Literal' && T?.type === 'ArrayExpression' && T.elements.every(e => e.type === 'ArrayExpression' && e.elements.length === 2)) {  // источник с текстом стихов: [["42", "…"], …]
+        chunks.push({ s: T.start, e: T.end, ref: R.value, nums: T.elements.map(e => e.elements[0].value) }); for (const x of n.properties) if (x.value !== T) walk(x); return; }
+      if (P?.type === 'Literal' && V?.type === 'Literal' && CY.test(P.value)) { phrases.push({ s: P.start, e: P.end, ref: V.value, v: P.value }); for (const x of n.properties) if (x.value !== P) walk(x); return; }
+      const K = p('key'); if (K?.type === 'ObjectExpression') { const g = k => K.properties.find(x => (x.key?.name ?? x.key?.value) === k)?.value, kt = g('text'), kr = g('ref');
+        if (kt?.type === 'Literal' && kr?.type === 'Literal' && CY.test(kt.value)) { phrases.push({ s: kt.start, e: kt.end, ref: kr.value, v: kt.value, key: 1 }); for (const x of n.properties) if (x.value !== K) walk(x); return; } }
     }
     if (n.type === 'TemplateElement') { if (CY.test(n.value.cooked)) out.push({ s: n.start, e: n.end, v: n.value.cooked, q: '`' }); return; }
     if (n.type === 'Identifier' && CY.test(n.name)) out.push({ s: n.start, e: n.end, v: n.name, q: 'id' });
     for (const k in n) if (k !== 'type' && k !== 'start' && k !== 'end') walk(n[k]);
   })(ast);
-  return { lits: out.sort((a, b) => a.s - b.s), rx, comments, verses };
+  return { lits: out.sort((a, b) => a.s - b.s), rx, comments, verses, chunks, phrases };
 }
 export function quote(v, q) {
   if (q === '`') return v.replace(/[\\`]|\$\{/g, m => '\\' + m);
