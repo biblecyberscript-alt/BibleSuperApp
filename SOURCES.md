@@ -28,6 +28,10 @@
 
 Синодальный перевод (1876, издание 1956). Файл `app/work/dossier_rel/rus-synodal.zefania.xml`: формат Zefania XML, составитель Jens Grabner, текст предоставлен «Light in East Germany».
 
+Английский текст: Berean Standard Bible (BSB). С 30 апреля 2023 года перевод передан в общественное достояние, указывать авторов не требуется (условия: https://berean.bible/licensing.htm). Файл `tools/i18n/bsb.txt` скачан без изменений с https://bereanbible.com/bsb.txt 1 января 2027 года. В приложении текст стихов не меняется; в карточках, где стих стоит внутри кавычек, его внутренние кавычки показаны одинарными.
+
+Разбор кода при сборке английской версии: библиотека acorn, лицензия MIT (`tools/i18n/vendor/`).
+
 ## Шрифты
 
 Roboto, JetBrains Mono, Caveat, Unbounded — SIL Open Font License 1.1. Авторы и полный текст: `app/assets/fonts/LICENSE.txt`.

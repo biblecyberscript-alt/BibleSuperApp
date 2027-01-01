@@ -210,7 +210,7 @@ mark.ask.fade{background:rgba(242,246,248,.05);color:inherit;text-decoration-col
 .qwin .src .t{flex:1;display:flex;flex-direction:column;gap:2px}.qwin .src b{font:700 15px var(--f)}.qwin .src span{font:400 14px var(--f);color:#3A4448}
 .qwin .top{display:flex;justify-content:space-between;align-items:center;margin:-8px -8px 0 -10px}
 .qwin .top button{height:44px;padding:0 8px;display:flex;align-items:center;gap:4px;font:500 15px var(--f)}
-.qwin .x{width:44px;padding:0!important;justify-content:center;border-radius:999px;background:#E3EAED}
+.qwin .x:not(.srcb){width:44px;padding:0!important;justify-content:center;border-radius:999px;background:#E3EAED}
 .qwin sup{font:400 10px var(--mono);color:#4F6673;margin-right:5px}
 .owl{position:absolute;z-index:56;width:60px;height:60px;border-radius:999px;background:#2B3A41;border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;pointer-events:none;animation:qin .3s var(--ease)}
 .stem{position:absolute;z-index:54;width:2px;background:var(--ink)}
@@ -336,6 +336,7 @@ mark.ask.fade{background:rgba(242,246,248,.05);color:inherit;text-decoration-col
 .sec-h{margin:22px 20px 8px;font:700 17px var(--f);display:flex;justify-content:space-between;align-items:baseline}
 .sec-h a,.sec-h button{font:500 14px var(--f);color:#C9D5DA;text-decoration:none}
 .setrow{height:56px;margin:0 16px;padding:0 4px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(242,246,248,.07);width:calc(100% - 32px);text-align:left;font:500 15px var(--f);color:var(--ink)}
+.setval{display:inline-flex;align-items:center;gap:6px;color:var(--meta)}
 
 /* ---------- Страницы (формат, поиск, карта, досье, факты, игра) ---------- */
 .ptop{position:absolute;top:52px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;z-index:5}
@@ -2455,6 +2456,12 @@ section.flow3{padding-bottom:12px}
 .gcl.gsheet .gcx{top:12px;right:10px}
 @media (prefers-reduced-motion:reduce){.gsh,.gsh.out,.gsh .gpkw{animation:none}}
 .gcl.gsheet .gopt:not(.on):not(.own){background:rgba(25,37,42,.08)}
+/* английская версия: подписи, которые живут в стилях */
+:lang(en) .switch::before{content:"Off"}
+:lang(en) .switch.on::before{content:"On"}
+:lang(en) .bl-g .ct>.cur::after{content:"Now"}
+:lang(en) .home-wow .bn.typo .pic::before{content:"Jn"}
+:lang(en) .bn.txt q{quotes:none}
 /* ---------- Движение: переходы экранов, шторки, «расступание» (перенесено из новой версии; вид — прежний) ---------- */
 .app{--ground-rgb:25,37,42}
 .app[data-theme=light]{--ground-rgb:245,247,248}

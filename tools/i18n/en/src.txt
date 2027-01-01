@@ -1,0 +1,209 @@
+@@ *
+Бытие	Genesis
+Исх	Exod
+Исход	Exodus
+Лев	Lev
+Чис	Num
+Числа	Numbers
+Втор	Deut
+Второзаконие	Deuteronomy
+Нав	Josh
+Суд	Judg
+Судьи	Judges
+Руф	Ruth
+Руфь	Ruth
+1Цар	1Sam
+1-я Царств	1 Samuel
+2Цар	2Sam
+2-я Царств	2 Samuel
+3Цар	1Kgs
+3-я Царств	1 Kings
+4Цар	2Kgs
+4-я Царств	2 Kings
+1Пар	1Chr
+1-я Паралипоменон	1 Chronicles
+2Пар	2Chr
+2-я Паралипоменон	2 Chronicles
+Езд	Ezra
+Ездра	Ezra
+Неем	Neh
+Неемия	Nehemiah
+Есф	Esth
+Есфирь	Esther
+Иов	Job
+Пс	Ps
+Псалтирь	Psalms
+Притч	Prov
+Притчи	Proverbs
+Еккл	Eccl
+Екклесиаст	Ecclesiastes
+Песн	Song
+Песнь Песней	Song of Solomon
+Ис	Isa
+Иер	Jer
+Иеремия	Jeremiah
+Плач	Lam
+Плач Иеремии	Lamentations
+Иез	Ezek
+Иезекииль	Ezekiel
+Даниил	Daniel
+Ос	Hos
+Иоил	Joel
+Иоиль	Joel
+Ам	Amos
+Амос	Amos
+Авд	Obad
+Ион	Jonah
+Иона	Jonah
+Мих	Mic
+Михей	Micah
+Наум	Nah
+Авв	Hab
+Аввакум	Habakkuk
+Соф	Zeph
+Софония	Zephaniah
+Агг	Hag
+Аггей	Haggai
+Зах	Zech
+Мал	Mal
+Малахия	Malachi
+Мф	Matt
+Мк	Mark
+Лк	Luke
+Деян	Acts
+Деяния апостолов	Acts of the Apostles
+Иак	Jas
+Послание Иакова	James
+1Пет	1Pet
+1-е Петра	1 Peter
+2Пет	2Pet
+2-е Петра	2 Peter
+1Ин	1John
+1-е Иоанна	1 John
+2Ин	2John
+2-е Иоанна	2 John
+3Ин	3John
+3-е Иоанна	3 John
+Иуд	Jude
+Послание Иуды	Jude
+Рим	Rom
+К Римлянам	Romans
+1Кор	1Cor
+1-е Коринфянам	1 Corinthians
+2Кор	2Cor
+2-е Коринфянам	2 Corinthians
+Гал	Gal
+К Галатам	Galatians
+Еф	Eph
+К Ефесянам	Ephesians
+Флп	Phil
+К Филиппийцам	Philippians
+Кол	Col
+К Колоссянам	Colossians
+1Фес	1Thess
+1-е Фессалоникийцам	1 Thessalonians
+2Фес	2Thess
+2-е Фессалоникийцам	2 Thessalonians
+1Тим	1Tim
+1-е Тимофею	1 Timothy
+2Тим	2Tim
+2-е Тимофею	2 Timothy
+Тит	Titus
+К Титу	Titus
+Флм	Phlm
+К Филимону	Philemon
+Евр	Heb
+К Евреям	Hebrews
+Откр	Rev
+Откровение	Revelation
+1Макк	1Macc
+1-я Маккавейская	1 Maccabees
+2Макк	2Macc
+2-я Маккавейская	2 Maccabees
+3Макк	3Macc
+3-я Маккавейская	3 Maccabees
+Тов	Tob
+Товит	Tobit
+Сир	Sir
+Сирах	Sirach
+Числ	Num
+Ездр	Ezra
+Фил	Phil
+1Мак	1Macc
+2Мак	2Macc
+3Мак	3Macc
+Цар	Kgs
+первая	first
+вторая	second
+третья	third
+четвёртая	fourth
+пятая	fifth
+шестая	sixth
+седьмая	seventh
+восьмая	eighth
+девятая	ninth
+десятая	tenth
+одиннадцатая	eleventh
+двенадцатая	twelfth
+тринадцатая	thirteenth
+четырнадцатая	fourteenth
+пятнадцатая	fifteenth
+шестнадцатая	sixteenth
+семнадцатая	seventeenth
+восемнадцатая	eighteenth
+девятнадцатая	nineteenth
+двадцатая	twentieth
+/Книга_	/Book_
+Викитека, на русском	Wikisource
+Perseus, на английском	Perseus
+Иосиф Флавий, еврейский историк I века	Flavius Josephus, Jewish historian, 1st century
+Иудейские_древности_(Иосиф_Флавий;_Генкель)	The_Antiquities_of_the_Jews
+Иудейская_война_(Иосиф_Флавий;_Черток)	The_War_of_the_Jews
+Страбон, греческий географ рубежа эр	Strabo, Greek geographer at the turn of the era
+LacusCurtius, на английском	LacusCurtius
+Тацит, римский историк I–II веков	Tacitus, Roman historian, 1st–2nd centuries
+Светоний, римский историк II века	Suetonius, Roman historian, 2nd century
+Плиний Старший, римский учёный I века	Pliny the Elder, Roman scholar, 1st century
+Attalus, на английском	Attalus
+Дион Кассий, римский историк II–III веков	Cassius Dio, Roman historian, 2nd–3rd centuries
+Филон Александрийский, еврейский мыслитель I века	Philo of Alexandria, Jewish thinker, 1st century
+собрание сочинений, на английском	collected works
+Евсевий Кесарийский, историк IV века	Eusebius of Caesarea, historian, 4th century
+New Advent, на английском	New Advent
+Плиний Младший, римский наместник начала II века	Pliny the Younger, Roman governor, early 2nd century
+Мишна, свод еврейских устных законов, около 200 года	The Mishnah, a collection of Jewish oral law, about AD 200
+Келим	Kelim
+Шекалим	Shekalim
+Авот	Avot
+Шаббат	Shabbat
+Сукка	Sukkah
+Оолот	Oholot
+Ктубот	Ketubot
+Миддот	Middot
+Пеа	Peah
+Санхедрин	Sanhedrin
+Сангедрин	Sanhedrin
+Псахим	Pesachim
+Бава Камма	Bava Kamma
+Сота	Sotah
+Берахот	Berakhot
+Рош ха-Шана	Rosh Hashanah
+ЮНЕСКО, на английском	UNESCO
+Википедия, на английском	Wikipedia
+Sefaria, на английском и иврите	Sefaria, English and Hebrew
+Издание Библии с примечаниями	Bible edition with notes
+Рукописи и текст Библии	Manuscripts and text of the Bible
+Древнее сочинение, которое не входит в Библию	Ancient work that is not part of the Bible
+Древние еврейские толкования	Ancient Jewish commentary
+Словарь	Dictionary
+Сочинение древнего автора	Work by an ancient author
+Описание объекта Всемирного наследия	World Heritage Site description
+Талмуд, свод еврейской учёной традиции	The Talmud, a collection of Jewish learning
+Древняя надпись или памятник	Ancient inscription or monument
+Исследование древних монет	Study of ancient coins
+Археологические раскопки и отчёты	Archaeological excavations and reports
+Справочник или энциклопедия	Reference work or encyclopedia
+Материалы музея	Museum materials
+Статья в научном журнале	Article in a scholarly journal
+Рукопись из Кумрана	Manuscript from Qumran
+Исследование или справочное издание	Study or reference edition

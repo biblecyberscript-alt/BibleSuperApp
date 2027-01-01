@@ -1,0 +1,37 @@
+# Маршруты: какие слова английского стиха подсвечены как путь (точный отрывок стиха).
+route:jerusalem-bethabara@JHN.1.19	the Jews of Jerusalem sent
+route:bethabara-galilee@JHN.1.43	set out for Galilee
+route:cana-capernaum@JHN.2.12	went down to Capernaum
+route:capernaum-jerusalem@JHN.2.13	went up to Jerusalem
+route:jerusalem-judea@JHN.3.22	went into the Judean countryside
+route:judea-galilee@JHN.4.3	left Judea and returned to Galilee
+route:samaria-sychar@JHN.4.5	came to a town of Samaria called Sychar
+route:jacobs-well-sychar@JHN.4.8	gone into the town to buy food
+route:jacobs-well-sychar@JHN.4.28	left her water jar, went back into the town
+route:sychar-jacobs-well@JHN.4.30	left the town and made their way toward Jesus
+route:sychar-galilee@JHN.4.43	left for Galilee
+route:galilee-jerusalem@JHN.4.45	gone there as well
+route:judea-galilee@JHN.4.47	come from Judea to Galilee
+route:capernaum-cana@JHN.4.47	went and begged Him to come down
+route:cana-capernaum@JHN.4.50	departed
+route:judea-galilee@JHN.4.54	coming from Judea into Galilee
+route:cana-jerusalem@JHN.5.1	went up to Jerusalem
+route:tiberias-outskirts-capernaum@JHN.6.17	started across the sea to Capernaum
+route:tiberias-tiberias-outskirts@JHN.6.23	some boats from Tiberias landed near the place
+route:tiberias-outskirts-capernaum@JHN.6.24	got into the boats and went to Capernaum
+route:galilee-jerusalem@JHN.7.10	also went—not publicly, but in secret
+route:jerusalem-jerusalem-temple@JHN.7.14	went up to the temple courts
+route:jerusalem-mt-olives@JHN.8.1	went to the Mount of Olives
+route:mt-olives-jerusalem-temple@JHN.8.2	went back into the temple courts
+route:jerusalem-siloam@JHN.9.7	wash in the Pool of Siloam
+route:jerusalem-bethabara@JHN.10.40	went back across the Jordan to the place where John had first been baptizing
+route:bethabara-judea@JHN.11.7	go back to Judea
+route:bethabara-bethany@JHN.11.17	Jesus arrived
+route:bethany-ephraim@JHN.11.54	withdrew to a town called Ephraim in an area near the wilderness
+route:ephraim-bethany@JHN.12.1	came to Bethany
+route:bethany-jerusalem@JHN.12.12	coming to Jerusalem
+route:jerusalem-kidron-garden@JHN.18.1	went out with His disciples across the Kidron Valley, where they entered a garden
+route:kidron-garden-high-priest-courtyard@JHN.18.15	went with Jesus into the courtyard of the high priest
+route:jerusalem-praetorium@JHN.18.28	led Jesus away from Caiaphas into the Praetorium
+route:praetorium-gabbatha@JHN.19.13	brought Jesus out and sat on the judgment seat
+route:gabbatha-golgotha@JHN.19.17	went out to The Place of the Skull

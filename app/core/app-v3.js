@@ -1238,6 +1238,20 @@
       '<button class="btn w" data-act="read" data-ch="' + n + '">Читать' + I('arrow', 18, 'currentColor', 2.4) + '</button><div><span class="meta">Перейти к стиху</span><div class="chgrid vgrid">' + cells + '</div></div></div></div>', { label: 'Глава ' + n, x: true });
     document.querySelectorAll('#layer img[data-focus]').forEach(function (im) { if (im.complete) frame(im); else im.onload = function () { frame(im); }; });
   }
+  // Язык: русская и английская версии — разные наборы файлов, поэтому после выбора страница перезагружается (загрузка — в index.html)
+  var LANGS = [['ru', 'Русский'], ['en', 'English']], LANG = window.BSA_LANG || 'ru';
+  function langName() { return LANGS.filter(function (l) { return l[0] === LANG; })[0][1]; }
+  function openLang(instant) {
+    openSheet('<div class="pad"><h2>Язык</h2><div class="radio" role="radiogroup" aria-label="Язык">' + LANGS.map(function (l) { var on = l[0] === LANG; return '<button role="radio" aria-checked="' + on + '" class="' + (on ? 'on' : '') + '" data-act="setlang" data-id="' + l[0] + '" lang="' + l[0] + '">' + l[1] + '</button>'; }).join('') + '</div>' +
+      '<p class="meta" style="margin:0;line-height:1.5">Меняются экраны, карточки, карта, игра и текст Библии. По-русски это Синодальный перевод, по-английски Berean Standard Bible. Прогресс сохранится.</p></div>', { instant: instant, label: 'Язык' });
+  }
+  function setLang(id) {
+    if (id === LANG) return;
+    saveUi();
+    try { localStorage.setItem('bsa.lang', id); sessionStorage.setItem('bsa.lang.set', '1'); } catch (e) {}
+    try { history.replaceState(null, '', '#lang=' + id); } catch (e) {}  // запасной путь, если хранилище закрыто
+    location.reload();
+  }
   function openAa(instant) {
     function radio(items, cur, act) { return '<div class="radio" role="radiogroup">' + items.map(function (x) { return '<button role="radio" aria-checked="' + (x[0] == cur) + '"' + (act === 'fs' ? ' aria-label="Размер ' + x[0] + ' px"' : '') + ' class="' + (x[0] == cur ? 'on' : '') + '" data-act="' + act + '" data-id="' + x[0] + '"' + (x[2] ? ' style="font-size:' + x[2] + '"' : '') + '>' + x[1] + '</button>'; }).join('') + '</div>'; }
     openSheet('<div class="pad"><h2>Текст</h2><p style="margin:0;padding:14px 16px;border-radius:18px;background:var(--ground);font:400 ' + ui.fs + 'px/1.55 var(--f);color:var(--text)"><sup class="mono" style="letter-spacing:0;margin-right:6px">14</sup>а кто будет пить воду, которую Я дам ему, тот не будет жаждать вовек…</p>' +
@@ -2134,6 +2148,7 @@
       '<div class="sec-h">Находки</div><ul class="list" style="margin-top:0">' + libs.map(function (l) { return '<li><button class="frow" style="padding:12px 14px" data-act="page" data-id="' + l[0] + '"><span class="thumb" style="width:40px;height:40px;border-radius:12px">' + l[3] + '</span><b style="flex:1;font:700 15px var(--f)">' + l[1] + '</b><span class="meta">' + (l[0] === 'map' || l[0] === 'dossier' ? 'в каталоге ' : '') + l[2] + '</span>' + I('right', 18, 'var(--accent)', 2) + '</button></li>'; }).join('') + '</ul>' +
       '<div class="sec-h">Настройки</div>' +
       '<button class="setrow" data-act="aa">Текст, тема и карта' + I('right', 18, 'var(--accent)', 2) + '</button>' +
+      '<button class="setrow" data-act="lang">Язык<span class="setval">' + langName() + I('right', 18, 'var(--accent)', 2) + '</span></button>' +
       '<button class="setrow" data-act="ws" data-id="mine">Мои форматы' + I('right', 18, 'var(--accent)', 2) + '</button>' +
       '<button class="setrow" data-act="showmode">Режим показа<span class="switch' + (ui.show ? ' on' : '') + '" role="switch" aria-checked="' + ui.show + '"></span></button>' +
       '<button class="setrow" data-act="howto">Как пользоваться BSA' + I('right', 18, 'var(--accent)', 2) + '</button>' +
@@ -3888,8 +3903,8 @@
     var a = m.answered, h = '<p class="gq">' + esc(m.text) + '</p>';
     var ao = a && a.option;
     h = '<span class="gdir"><i>' + GQ + '</i><span><b>Вопрос</b>' + esc(ref(vid)) + '</span></span>' + h;
-    h += '<div class="gopts">' + m.options.map(function (o) { return '<button class="gopt' + (ao === o.id ? ' on' : '') + '" data-act="g" data-g="ans" data-id="' + esc(m.id) + '" data-o="' + o.id + '" aria-pressed="' + (ao === o.id) + '">' + esc(o.label) + '</button>'; }).join('') + (m.own ? '<button class="gopt own' + (ao === 'own' ? ' on' : '') + '" data-act="g" data-g="own"' + (ao === 'own' ? ' hidden' : '') + '>Своими словами</button><div class="gown"' + (ao === 'own' ? '' : ' hidden') + '><textarea rows="3" maxlength="500" placeholder="Твой ответ виден только тебе" aria-label="Ответ своими словами">' + esc(ao === 'own' ? a.text || '' : '') + '</textarea><button class="btn sm" data-act="g" data-g="ans" data-id="' + esc(m.id) + '" data-o="own">Сохранить</button></div>' : '') + '</div>';
-    if (a) h += '<p class="gsaved" role="status">' + I('check', 14, 'currentColor', 3) + 'Записано в дневник</p>' + (m.reply ? '<div class="gnote"><b>Пометка на полях</b><p class="grep">' + gText(m.reply) + '</p></div>' : '');
+    h += '<div class="gopts">' + m.options.map(function (o) { return '<button class="gopt' + (ao === o.id ? ' on' : '') + '" data-act="g" data-g="ans" data-id="' + esc(m.id) + '" data-o="' + o.id + '" aria-pressed="' + (ao === o.id) + '">' + esc(o.label) + '</button>'; }).join('') + (m.own ? '<button class="gopt own' + (ao === 'own' ? ' on' : '') + '" data-act="g" data-g="own"' + (ao === 'own' ? ' hidden' : '') + '>' + (m.think ? 'Записать свою мысль' : 'Своими словами') + '</button>' + (m.think && !a ? '<button class="gopt" data-act="g" data-g="ans" data-id="' + esc(m.id) + '" data-o="think">Подумать без записи</button>' : '') + '<div class="gown"' + (ao === 'own' ? '' : ' hidden') + '><textarea rows="3" maxlength="500" placeholder="Твой ответ виден только тебе" aria-label="Ответ своими словами">' + esc(ao === 'own' ? a.text || '' : '') + '</textarea><button class="btn sm" data-act="g" data-g="ans" data-id="' + esc(m.id) + '" data-o="own">Сохранить</button></div>' : '') + '</div>';
+    if (a) h += '<p class="gsaved" role="status">' + I('check', 14, 'currentColor', 3) + (ao === 'think' ? 'Вопрос остаётся с тобой' : 'Записано в дневник') + '</p>' + (m.reply ? '<div class="gnote"><b>Пометка на полях</b><p class="grep">' + gText(m.reply) + '</p></div>' : '');
     return h + '<button class="gcx" data-act="g" data-g="close" aria-label="Закрыть">×</button><button class="sr" data-act="g" data-g="close">Закрыть</button>';
   }
   function gFactHtml(m, vid) {
@@ -4214,7 +4229,7 @@
         var ppl = H.on('bsa.dossier') ? (e.people || []).filter(function (p) { return ent(p).type === 'person'; }) : [];
         return '<div class="gnode done"><span class="gdot">' + I('check', 11, 'currentColor', 3.4) + '</span><span class="x"><b>' + esc(e.title) + '</b><span class="meta">' + esc(e.label) + (e.place && H.on('bsa.map') ? ' · ' + esc(ent(e.place).name) : '') + '</span>' +
           (e.thought ? '<p class="gcth">' + gTextPlain(e.thought) + '</p>' : '') +
-          (e.answer ? '<button class="gansb" data-act="g" data-g="ansshow">Твой ответ · показать</button><span class="gansv" hidden>«' + esc(e.answer.text || e.answer.label) + '»</span>' : '') +
+          (e.answers || []).map(function (x) { return '<button class="gansb" data-act="g" data-g="ansshow">Твой ответ · показать</button><span class="gansv" hidden>' + esc(x.question) + '<br>«' + esc(x.text || x.label) + '»</span>'; }).join('') +
           ((e.facts || []).length ? '<span class="gfcs">' + e.facts.map(function (f) { return '<button class="gfc dark" data-act="g" data-g="factsheet" data-id="' + esc(f.factId) + '"><i></i>' + esc(f.title) + '</button>'; }).join('') + '</span>' : '') +
           (ppl.length ? '<span class="stack sm">' + ppl.slice(0, 4).map(function (p) { return avatarOf(p, 's28'); }).join('') + '</span>' : '') + '</span></div>';
       }).join('');
@@ -4250,7 +4265,7 @@
   }
   function gMenu() {
     var p = gPlan() || {}, th = p.themes || {};
-    openSheet('<div class="pad"><h2 style="font-size:22px">План</h2><span class="mono">Тема вопросов</span>' + ((p.likes || []).length > 1 ? '<p class="meta">Выбрано: ' + esc(p.likes.map(function (k) { return th[k]; }).join(' · ')) + '. Вопросы подбираются по первой теме.</p>' : '') + '<div class="chips">' + Object.keys(th).map(function (k) { return '<button class="tag' + (p.theme && p.theme.id === k ? ' on' : '') + '" data-act="g" data-g="theme" data-id="' + k + '">' + esc(th[k]) + '</button>'; }).join('') + '</div>' +
+    openSheet('<div class="pad"><h2 style="font-size:22px">План</h2><span class="mono">Что тебе интересно</span>' + ((p.likes || []).length > 1 ? '<p class="meta">Выбрано: ' + esc(p.likes.map(function (k) { return th[k]; }).join(' · ')) + '. Вопрос перед шагом подбирается по первой теме.</p>' : '') + '<div class="chips">' + Object.keys(th).map(function (k) { return '<button class="tag' + (p.theme && p.theme.id === k ? ' on' : '') + '" data-act="g" data-g="theme" data-id="' + k + '">' + esc(th[k]) + '</button>'; }).join('') + '</div>' +
       '<button class="setrow" data-act="g" data-g="chipmode">Маскот у плашки шага: ' + (ui.gChipMode === 'fig' ? 'в полный рост' : 'в кружке') + '</button><button class="setrow" data-act="g" data-g="clear">Удалить мои ответы</button><button class="setrow" data-act="g" data-g="restart" style="color:var(--meta)">Начать план заново</button></div>', { label: 'План' });
   }
   function guideAct(g, t) {
@@ -4284,7 +4299,7 @@
       case 'thought': var pl = gPlan(); gThought(pl.chapters[+id - 1].thought); break;
       case 'menu': gMenu(); break;
       case 'chipmode': ui.gChipMode = ui.gChipMode === 'fig' ? 'circle' : 'fig'; saveUi(); closeSheet(); toast(ui.gChipMode === 'fig' ? 'Маскот у плашки — в полный рост' : 'Маскот у плашки — в кружке'); render(); break;
-      case 'theme': gcmd('setTheme', { like: id }); gReset(); closeSheet(); toast('Тема вопросов изменена'); break;
+      case 'theme': gcmd('setTheme', { like: id }); gReset(); closeSheet(); toast('Тема изменена'); break;
       case 'clear': gcmd('clearAnswers'); gReset(); closeSheet(); toast('Ответы удалены с устройства'); render(); break;
       case 'restart': gcmd('restart'); gReset(); ui.gShown = {}; ui.gOnb = null; closeSheet(); render(); break;
       case 'ansshow': var v = t.nextElementSibling; if (v) { v.hidden = !v.hidden; t.textContent = v.hidden ? 'Твой ответ · показать' : 'Твой ответ · скрыть'; } break;
@@ -4386,6 +4401,8 @@
       case 'aa': openAa(); break;
       case 'fs': ui.fs = +id; saveUi(); render(); openAa(true); break;
       case 'theme': setTheme(id); break;
+      case 'lang': openLang(); break;
+      case 'setlang': setLang(id); break;
       case 'mappal': setMapPal(id); break;
       case 'marks': ui.marks = !ui.marks; saveUi(); render(); openAa(true); break;
       case 'viewer': openViewer(); break;
@@ -4527,5 +4544,6 @@
   if (ui.tab === 'bible') { ui.ch = ui.bm.ch; ui.eng = ui.ch; if (ui.bm.v > 1) coldVid = 'JHN.' + ui.ch + '.' + ui.bm.v; }
   render();
   if (coldVid) { setTimeout(function () { scrollToVerse(coldVid); }, 30); hintAdd(function () { toast('Продолжаем с ' + ref(coldVid)); return true; }); }
+  try { if (sessionStorage.getItem('bsa.lang.set')) { sessionStorage.removeItem('bsa.lang.set'); openLang(true); } } catch (e) {}
   window.BSA_UI = { render: function () { render(); }, ui: ui, runStep: runStep, openAsk: openAsk, openPerson: openPerson, openRoute: openRoute, openPlace: openPlace, openViewer: openViewer, goRead: goRead, openTarget: openTarget, nextStyle: nextStyle, gReset: function () { gReset(); } };
 })();

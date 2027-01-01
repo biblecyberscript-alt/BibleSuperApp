@@ -1,0 +1,59 @@
+@@ *
+Иерусалимский храм	The Temple in Jerusalem
+храм	temple
+точно	certain
+Участок земли, данный Иаковом Иосифу	The plot of ground Jacob gave to Joseph
+участок земли	plot of land
+Колодец Иакова	Jacob’s Well
+колодец	well
+Гаризим	Gerizim
+гора	mountain
+предположительно	probable
+В беседе у Сихаря самарянка говорит «на этой горе», а название «Гаризим» взято из входного списка мест (JHN.4.5–6, JHN.4.20–21).	In the conversation near Sychar the Samaritan woman says “on this mountain”; the name Gerizim comes from our list of places (JHN.4.5–6, JHN.4.20–21).
+Овечьи ворота	Sheep Gate
+ворота	gate
+Слово «ворот» дано в квадратных скобках, а положение ворот обозначено через соседство с купальней (JHN.5.2).	In the Greek the word “gate” is only implied; its location is described by the pool nearby (JHN.5.2).
+Вифезда	Bethesda
+купальня	pool
+Крытые ходы Вифезды	The covered colonnades of Bethesda
+крытые ходы	covered colonnades
+Капернаумская синагога	Synagogue at Capernaum
+синагога	synagogue
+Гора Елеонская	Mount of Olives
+Гора находится за городской стеной и названа непосредственно перед рассказом о возвращении Иисуса в храм утром (JHN.8.1–2).	The mountain lies outside the city wall and is named just before Jesus returns to the temple in the morning (JHN.8.1–2).
+Храмовая сокровищница	Temple treasury
+двор храма	temple court
+Силоамская купальня	Pool of Siloam
+Соломонов притвор	Solomon’s Colonnade
+Гробница Лазаря	Tomb of Lazarus
+гробница	tomb
+Иоанн описывает гроб как пещеру с камнем, а её точное положение относительно Вифании остаётся неясным (JHN.11.17–18, JHN.11.30–38).	John describes the tomb as a cave with a stone laid across it; its exact position in relation to Bethany is unclear (JHN.11.17–18, JHN.11.30–38).
+Дом, где утешали Марию	The house where Mary was comforted
+дом	house
+Это дом, где утешали Марию, а его местоположение и связь с домом вечери остаются неясными (JHN.11.20, JHN.11.31, JHN.12.2–3).	This is the house where people comforted Mary; its location and any link to the house of the supper are unclear (JHN.11.20, JHN.11.31, JHN.12.2–3).
+Дом, где Мария помазала Иисуса	The house where Mary anointed Jesus
+В Вифании приготовили вечерю и Мария помазала Иисуса, а хозяин дома в рассказе не назван (JHN.12.1–3).	A supper was given in Bethany and Mary anointed Jesus; the account does not name the owner of the house (JHN.12.1–3).
+Кедрон	Kidron
+поток	stream
+Поток находится за городской стеной и служит ориентиром при выходе к саду (JHN.18.1).	The stream runs outside the city wall and marks the way to the garden (JHN.18.1).
+Сад за Кедроном	Garden across the Kidron
+сад	garden
+Сад находился за городской стеной, по ту сторону Кедрона, а более точное положение Иоанн не указывает (JHN.18.1–2).	The garden lay outside the city wall, across the Kidron; John gives no more exact location (JHN.18.1–2).
+Двор первосвященника	The high priest’s courtyard
+двор	courtyard
+Рассказ называет двор первосвященника, но оставляет открытыми вопрос о принадлежности двора и точное место допроса (JHN.18.13–24).	The account mentions the high priest’s courtyard but leaves open whose courtyard it was and exactly where the questioning took place (JHN.18.13–24).
+Претория	Praetorium
+дворец/претория	palace/praetorium
+Рассказ называет преторию и описывает входы и выходы Пилата, оставляя открытым вопрос о том, какое здание он занимал (JHN.18.28–33, JHN.19.9–13).	The account names the Praetorium and describes Pilate going in and out, but leaves open which building he occupied (JHN.18.28–33, JHN.19.9–13).
+Гаввафа	Gabbatha
+площадь суда	judgment square
+Площадка суда именуется Лифостротоном и Гаввафой в одном стихе, а её точное положение остаётся спорным (JHN.19.9–13).	The place of judgment is called the Stone Pavement and Gabbatha in a single verse; its exact location is debated (JHN.19.9–13).
+Голгофа	Golgotha
+место казни	place of execution
+Место распятия находилось за городской стеной, недалеко от города, а его точное положение остаётся спорным (JHN.19.17–20).	The place of crucifixion was outside the city wall, near the city; its exact location is debated (JHN.19.17–20).
+Сад у места распятия	The garden at the place of crucifixion
+Сад находился за городской стеной, там, где распяли Иисуса, поэтому его локализация зависит от локализации Голгофы (JHN.19.17–20, JHN.19.41).	The garden was outside the city wall, where Jesus was crucified, so its location depends on that of Golgotha (JHN.19.17–20, JHN.19.41).
+Гробница Иисуса	Tomb of Jesus
+Гробница была в саду за городской стеной, рядом с местом распятия, а точное положение сада остаётся спорным (JHN.19.20, JHN.19.41–42).	The tomb was in a garden outside the city wall, next to the place of crucifixion; the exact location of the garden is debated (JHN.19.20, JHN.19.41–42).
+Дом, где собирались ученики	The house where the disciples gathered
+Иерусалим указан по входному списку событий, а Ин описывает оба собрания за запертыми дверями без указания города и без подтверждения, что дом был один и тот же (JHN.20.19, JHN.20.26).	Jerusalem comes from our list of events; John describes both meetings behind locked doors without naming the city or confirming that it was the same house (JHN.20.19, JHN.20.26).

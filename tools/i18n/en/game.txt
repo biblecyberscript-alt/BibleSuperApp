@@ -1,0 +1,722 @@
+@@ *
+Авторские игровые истории о Кесарии Приморской. Евангельская весть в R02 и F05 — об исцелении слуги сотника (Мф. 8:5–13, Лк. 7:1–10).	Original game stories about Caesarea Maritima. The gospel news in R02 and F05 is about the healing of the centurion’s servant (Matt 8:5–13, Luke 7:1–10).
+Семье на жильё	Housing for the family
+На хлеб	Bread
+На дрова и масло	Firewood and oil
+Теперь Ливия спит рядом со мной. Так в комнате теплее.	Livia sleeps beside me now. The room stays warmer that way.
+Топим только одну комнату. Ливия говорит, что так даже уютнее, но я вижу, как она кутается.	We heat only one room. Livia says it’s even cozier this way, but I see how she wraps herself up.
+Масла почти не осталось. Вечерами мы сидим без огня и вспоминаем тебя.	There’s hardly any oil left. In the evenings we sit without a lamp and think of you.
+Лекарю для Ливии	A doctor for Livia
+В этот раз я купила только то, что лекарь назначил прежде.	This time I bought only what the doctor had already prescribed.
+Лекарь спрашивал, почему мы давно не приходили. Я сказала, что жду твоего письма.	The doctor asked why we hadn’t come for so long. I said I was waiting for your letter.
+Я больше не могу откладывать его приход. Завтра попрошу соседку одолжить нам немного серебра.	I can’t put off his visit any longer. Tomorrow I’ll ask a neighbor to lend us a little silver.
+Дорога Ливии в Рим	Livia’s journey to Rome
+Пилат больше вам не верит: ваши решения слишком часто шли против него. Из претории вас убирают. Ваше место теперь у городских ворот.	Pilate no longer trusts you: your decisions went against him too often. You are being removed from the praetorium. Your place is now at the city gate.
+В претории шепчутся, что Кесарией правите вы, а не префект. Пилат такого не прощает. Ваше место теперь у городских ворот.	In the praetorium they whisper that you rule Caesarea, not the prefect. Pilate does not forgive such things. Your place is now at the city gate.
+Казна пуста, и гарнизону нечем платить. Префект отнимает у вас ключи от сундуков. Ваше место теперь у городских ворот.	The treasury is empty, and there is nothing to pay the garrison with. The prefect takes the keys to the chests from you. Your place is now at the city gate.
+Сундуки ломятся, а город чинит дороги своими руками. Из Рима спрашивают, куда уходят деньги. Префект убирает вас от казны. Ваше место теперь у городских ворот.	The chests are bursting while the city mends its roads by hand. Rome is asking where the money goes. The prefect removes you from the treasury. Your place is now at the city gate.
+На улицах драки, у ворот толпа, стража не справляется. Префект решил, что вы не удержали город. Ваше место теперь у городских ворот.	There are fights in the streets and a crowd at the gate, and the guard can’t cope. The prefect has decided that you failed to hold the city. Your place is now at the city gate.
+Солдаты на каждом углу, город молчит и копит злобу. Префект боится бунта от вашей строгости. Ваше место теперь у городских ворот.	There are soldiers on every corner, and the city is silent and storing up anger. The prefect fears your strictness will start a revolt. Your place is now at the city gate.
+Общины Кесарии жалуются на вас в один голос. Префект не хочет ссориться со всем городом из-за одного человека. Ваше место теперь у городских ворот.	The communities of Caesarea complain about you with one voice. The prefect does not want to quarrel with the whole city over one man. Your place is now at the city gate.
+Общины носят вам дары наперебой, и префект спрашивает, чей вы человек: его или их. Ваше место теперь у городских ворот.	The communities compete to bring you gifts, and the prefect asks whose man you are, his or theirs. Your place is now at the city gate.
+Цена дешёвого зерна	The Price of Cheap Grain
+После шторма	After the Storm
+Пурпурная вода	Purple Water
+Слишком смешная пьеса	A Play That’s Too Funny
+Работы в субботу	Work on the Sabbath
+Дорога через оливковую рощу	The Road through the Olive Grove
+Серебро, которого не хватает	The Missing Silver
+Должность для сына	A Post for My Son
+Пять императоров на одной площади	Five Emperors on One Square
+Семена следующего года	Next Year’s Seed
+Вода для бедного квартала	Water for the Poor Quarter
+Беглец из Галилеи	The Fugitive from Galilee
+Перстень с орлом	The Ring with the Eagle
+Письмо, которое никто не понял	The Order No One Understood
+Семнадцать ослов	Seventeen Donkeys
+Повитуха у закрытых ворот	The Midwife at the Closed Gate
+Три письма с одной печатью	Three Letters, One Seal
+Человек, которого ищут	The Man They’re Looking For
+Паломники и погребальная процессия	Pilgrims and a Funeral Procession
+Гусь, который не желает покидать город	The Goose That Wouldn’t Leave Town
+Деметрий	Demetrius
+купец	merchant
+Господин, гарнизон Кесарии ест много хлеба, а я продаю зерно дешевле всех. Отдайте все поставки мне одному, без других купцов, и казна сбережёт серебро. По рукам?	Sir, the garrison of Caesarea eats a lot of bread, and I sell grain cheaper than anyone. Give me all the supplies, me alone, with no other merchants, and the treasury will save its silver. Is it a deal?
+Нет	No
+Да	Yes
+торговец зерном	grain dealer
+С тех пор как всё зерно гарнизону возит Деметрий, мой склад стоит пустой. Даже мыши ушли. Пустите других купцов снова к поставкам?	Ever since Demetrius started bringing all the garrison’s grain, my warehouse has stood empty. Even the mice have left. Will you let the other merchants back in?
+Пусть другие купцы останутся. Отдайте мне хотя бы половину поставок зерна. Цена прежняя. Уговорились?	Let the other merchants stay. Give me at least half of the grain supplies. Same price. Agreed?
+Все поставки зерна остались за мной, как вы решили. Но в Александрии зерно подорожало, и вам придётся платить мне больше. Согласны?	All the grain supplies stayed with me, as you decided. But grain has gone up in Alexandria, and you’ll have to pay me more. Do you agree?
+Вы снова пустили нас к поставкам наравне с Деметрием. Мы, купцы, сложились и отдадим зерно ещё дешевле. Примете?	You let us supply grain again on equal terms with Demetrius. We merchants have pooled together and will sell it even cheaper. Will you accept?
+На половине поставок я заработал на второй корабль. Хотите, буду возить гарнизону и оливковое масло?	With half the supplies I earned enough for a second ship. Shall I bring the garrison olive oil too?
+Смотритель запасов	Quartermaster
+смотритель запасов гарнизона	garrison quartermaster
+Вы не подняли Деметрию цену, и он перестал возить зерно. В амбаре гарнизона уже видно дно. Разорвём его договор и купим у других?	You didn’t raise Demetrius’s price, and he stopped bringing grain. You can already see the bottom of the garrison’s barn. Shall we break his contract and buy from others?
+Казначей	Treasurer
+казначей	treasurer
+Вы стали платить Деметрию больше. А я сверил его счета: в Александрии он покупает по прежней цене. Разорвём договор и потребуем вернуть переплату?	You started paying Demetrius more. But I checked his accounts: he buys in Alexandria at the old price. Shall we break the contract and demand the overpayment back?
+Раз вы не дали мне даже половины поставок, повезу зерно в Птолемаиду. Там тоже едят хлеб, господин	Since you wouldn’t give me even half the supplies, I’ll take my grain to Ptolemais. They eat bread there too, sir
+Сегодня к амбарам пришли повозки сразу от четырёх купцов. Если один снова поднимет цену, без хлеба мы не останемся	Carts from four merchants came to the barns today, all at once. If one of them raises his price again, we won’t be left without bread
+Впервые мы с соседями работаем вместе, а не сбиваем друг другу цены. Жена говорит, я стал лучше спать	For the first time my neighbors and I are working together instead of undercutting each other. My wife says I sleep better now
+Половина поставок за мной, а масло я теперь продаю горожанам. Дела идут, господин, дела идут	Half the supplies are mine, and now I sell oil to the townspeople. Business is moving, sir, business is moving
+Деметрий возит гарнизону и зерно, и масло, а другие купцы остались на рынке. Пока это выгодно всем. Пока	Demetrius brings the garrison both grain and oil, and the other merchants have stayed in the market. For now it suits everyone. For now
+Договор с Деметрием ещё в силе, а зерна от него нет. Солдаты уже спрашивают, не будут ли им платить мукой из обещаний	The contract with Demetrius still stands, but there’s no grain from him. The soldiers are already asking whether they’ll be paid in flour made of promises
+Мы так и платим Деметрию лишнее. Молюсь, чтобы Пилат не заглянул в эти счета	We’re still overpaying Demetrius. I pray that Pilate never looks into these accounts
+Договор Деметрия разорван. Наши склады снова открыты, и мы повезём гарнизону зерно по честной цене	The contract with Demetrius is broken. Our warehouses are open again, and we’ll bring the garrison grain at an honest price
+Смотритель гавани	Harbor master
+смотритель гавани	harbor master
+Половину западного причала унесло в море. Два больших корабля стоят на рейде, а грузчики сидят без работы. Дадите денег на починку?	Half of the western pier was swept into the sea. Two big ships are waiting offshore, and the dockworkers have nothing to do. Will you give money for repairs?
+корабельный плотник	ship’s carpenter
+Мы чинили причал, как вы велели, и нашли гниль под настилом. Залатаем сверху, и следующий шторм унесёт всё снова. Оплатите новое основание?	We were repairing the pier, as you ordered, and found rot under the planks. If we patch the top, the next storm will carry it all away again. Will you pay for a new foundation?
+Береника	Berenice
+судовладелица	shipowner
+Раз казна не дала денег на причал, мы, хозяева кораблей, починим его сами. Только разгружаться там первыми будем мы. Согласны?	Since the treasury gave no money for the pier, we shipowners will repair it ourselves. But we’ll be the first to unload there. Do you agree?
+Купцы починили причал и разгружаются первыми, как вы обещали. Но теперь они держат там и пустые корабли, а остальные ждут в море. Оставим первенство только для тех, кто с грузом?	The merchants repaired the pier and unload first, as you promised. But now they keep empty ships there too, while the rest wait at sea. Shall we give priority only to ships with cargo?
+Причал снова открыт. Но без нового основания я не поручусь за него и до следующей зимы	The pier is open again. But without a new foundation I can’t vouch for it even until next winter
+Корабли вернулись к западному причалу. Сегодня грузчики впервые за месяц пришли домой с деньгами	The ships are back at the western pier. Today, for the first time in a month, the dockworkers came home with money
+Западный причал всё ещё закрыт. Двое судовладельцев уже разгружаются в Иоппии	The western pier is still closed. Two shipowners are already unloading at Joppa
+рыбак	fisherman
+Купцы распоряжаются причалом как своим двором. Мы с лодками ждём, пока они наговорятся	The merchants run the pier like their own backyard. We wait in our boats until they finish talking
+Мои корабли разгружаются первыми, пока везут товар. Справедливо. Ещё несколько рейсов, и я верну серебро, которое отдала за причал	My ships unload first as long as they carry goods. That’s fair. A few more voyages, and I’ll earn back the silver I spent on the pier
+Антигон	Antigonus
+владелец красильни	dye-works owner
+Чуете запах, господин? Это пурпур. За морем за него платят серебром. Мне тесно: дайте соседний участок у берега, и я найму ещё двадцать человек. Отдадите?	Can you smell it, sir? That’s purple. Overseas they pay silver for it. I’m cramped: give me the plot next door by the shore, and I’ll hire twenty more people. Will you?
+рыбачка	fisherwoman
+С тех пор как красильня Антигона выросла, вода у наших лодок воняет гнилыми раковинами. Рыба ушла. Велите ему сливать грязь подальше от лодок?	Since Antigonus’s dye works grew, the water by our boats stinks of rotten shells. The fish are gone. Will you tell him to dump his waste farther from the boats?
+Земли вы мне не дали. А у нескольких ремесленников мастерские стоят пустыми. Позволите нам сложиться и работать вместе в другом квартале?	You didn’t give me the land. But several craftsmen have workshops standing empty. Will you let us join forces and work together in another quarter?
+Представитель рыбаков	Fishermen’s spokesman
+представитель рыбаков	fishermen’s spokesman
+Антигон по-прежнему льёт грязь у наших лодок: вы ему ничего не сказали. Отдайте нам другой берег, стоянку мы перенесём сами. Разрешите?	Antigonus still pours filth beside our boats: you never said a word to him. Give us another stretch of shore, and we’ll move our mooring ourselves. Will you allow it?
+Антигон отвёл грязную воду подальше. Рыба вернулась, а его ткани всё такие же красные	Antigonus moved the dirty water farther off. The fish came back, and his cloth is just as red as ever
+Ладно, господин. Останусь в старой мастерской. Только моим красильщикам теперь придётся работать по ночам	All right, sir. I’ll stay in the old workshop. But now my dyers will have to work nights
+Ремесленник	Craftsman
+ремесленник	craftsman
+Мы открыли общую красильню в другом квартале. У меня впервые за год появились заказы	We opened a shared dye works in another quarter. For the first time in a year I have orders
+Часть рыбаков ушла с прежней стоянки. Не у всех есть силы начинать на новом месте	Some of the fishermen have left the old mooring. Not everyone has the strength to start over in a new place
+Новую стоянку мы обжили. Лодки больше не пахнут пурпуром, и слава Богу	We’ve settled in at the new mooring. The boats don’t smell of purple anymore, thank God
+Филон	Philon
+руководитель театральной труппы	leader of a theater troupe
+Мы привезли комедию про чиновника, который берёт плату даже за воздух. В Антиохии смеялись до слёз. Ваш казначей, клянусь, нам не позировал. Позволите сыграть?	We’ve brought a comedy about an official who charges people even for air. In Antioch they laughed until they cried. Your treasurer, I swear, did not pose for us. May we perform it?
+Господин, весь город решил, что эта комедия про меня! Мои же писцы прячут улыбки, когда я вхожу. Запретим представления?	Sir, the whole city has decided that this comedy is about me! My own scribes hide their smiles when I walk in. Shall we ban the performances?
+Комедию о чиновнике вы не разрешили. Ладно. Сыграем про жадного старика и его осла. На этот раз ни одного чиновника, только осёл. Позволите?	You didn’t allow the comedy about the official. Fine. We’ll do one about a greedy old man and his donkey. Not a single official this time, only the donkey. May we?
+Вы не поверите: ваш казначей сам пришёл к нам и сочинил ещё три сцены. Смешные! Сыграть их для служащих префекта?	You won’t believe it: your treasurer came to us himself and wrote three more scenes. Funny ones! Shall we perform them for the prefect’s staff?
+Вы запретили комедию, и теперь её пересказывают на каждом углу рынка. Такой славы у нас ещё не было, господин	You banned the comedy, and now they retell it on every corner of the market. We’ve never been this famous, sir
+Ни чиновника, ни осла. Что ж, поищем театр в Птолемаиде. Там, говорят, смеются громче	No official and no donkey. Well then, we’ll look for a theater in Ptolemais. They say people laugh louder there
+Пьеса про старика и осла имела успех. Не понимаю только, почему все опять смотрели на меня	The play about the old man and the donkey was a success. I just don’t understand why everyone was looking at me again
+Комедия о чиновнике идёт каждый вечер. Ваш казначей сидит в первом ряду и смеётся громче всех	The comedy about the official runs every evening. Your treasurer sits in the front row and laughs louder than anyone
+Служащие хорошо посмеялись над собой. Пожалуй, завтра проверю, за что ещё мы берём плату. Кроме воздуха	The staff had a good laugh at themselves. Perhaps tomorrow I’ll check what else we charge for. Besides air
+Старейшина	Elder
+старейшина иудейской общины	elder of the Jewish community
+Дорогу к гавани чинят и в субботу. Наши люди боятся потерять заработок, но день покоя для них свят. Освободите их от работы в субботу?	The road to the harbor is being repaired on the Sabbath too. Our people are afraid of losing their pay, but the day of rest is holy to them. Will you free them from work on the Sabbath?
+Мастер дороги	Road foreman
+мастер дороги	road foreman
+Работники-иудеи по субботам не выходят, как вы разрешили, и дорога стоит один день в неделю. Другие работники выйдут, но за лишнюю плату. Заплатим?	The Jewish workers don’t come on the Sabbath, as you allowed, and the road stands still one day a week. Other workers will come, but for extra pay. Shall we pay?
+Вы велели нашим людям работать и в субботу. Несколько семей уже собирают инструменты, чтобы уйти со стройки. Позволите им отработать этот день в другое время?	You ordered our people to work on the Sabbath too. Several families are already packing their tools to leave the site. Will you let them make up that day at another time?
+Денег на субботних работников нет. Мастера придумали делить дорогу на участки: каждый можно закончить отдельно. Так и сделаем?	There’s no money for Sabbath workers. The foremen thought of dividing the road into sections, so each one can be finished on its own. Shall we do that?
+Дорога к гавани строится. Работники-иудеи отдыхают в субботу, а в этот день выходят охотники заработать. Все довольны, кроме моего кошелька	The road to the harbor is being built. The Jewish workers rest on the Sabbath, and anyone who wants to earn comes in that day. Everyone is happy except my purse
+Несколько семей ушли со стройки. Теперь они просят помощи у общины, а у общины и так пусто	Several families left the site. Now they’re asking the community for help, and the community has nothing left as it is
+Спасибо, господин. Наши люди отработают субботу в другой день. Почти все остались на стройке	Thank you, sir. Our people will make up the Sabbath on another day. Almost everyone stayed on the site
+Дорога к гавани снова отстаёт. Без людей или нового порядка быстрее не выйдет	The road to the harbor is falling behind again. Without more people or a new way of working, it won’t go any faster
+Делить дорогу на участки оказалось умно. Готовые куски уже открыты, и повозки нам больше не мешают	Dividing the road into sections turned out to be smart. The finished parts are open, and the carts no longer get in our way
+Землемер	Surveyor
+землемер	surveyor
+Господин, я нашёл дорогу к Кесарии на полдня короче. Только пройдёт она прямо через оливы Матфия. Велите рубить?	Sir, I’ve found a road to Caesarea that’s half a day shorter. Only it goes straight through Matthias’s olive trees. Shall we cut them down?
+владелец рощи	owner of the grove
+Вы велели рубить мою рощу. Эти оливы сажал ещё мой отец, господин. Заплатите мне за них, пока не пришли топоры?	You ordered my grove cut down. My father planted those olive trees, sir. Will you pay me for them before the axes come?
+Рощу Матфия оставим в покое, как вы велели. Я нашёл обход по склону. Камня там столько, что придётся нанять ещё людей. Начинаем?	We’ll leave Matthias’s grove alone, as you ordered. I’ve found a way around along the slope. There’s so much rock there that we’ll have to hire more men. Shall we begin?
+Представитель землевладельцев	Landowners’ spokesman
+представитель землевладельцев	landowners’ spokesman
+Матфию так и не заплатили за срубленные оливы. Теперь никто из соседей не отдаст земли под дорогу. Будем платить каждому, чью землю забираем?	Matthias was never paid for his olive trees. Now none of the neighbors will give up land for the road. Shall we pay everyone whose land we take?
+Мне заплатили за оливы. Посажу новые деревья на другом участке. Надеюсь, дети увидят их взрослыми	They paid me for the olives. I’ll plant new trees on another plot. I hope my children will see them full-grown
+Я свернул свои чертежи, господин. Рощу не тронут. Повозкам придётся ехать прежней дорогой	I’ve rolled up my drawings, sir. The grove won’t be touched. The carts will have to take the old road
+Дорога идёт по склону, а мои оливы целы. Отец бы вас благословил	The road runs along the slope, and my olive trees are safe. My father would have blessed you
+Дорога через рощу открыта. Но теперь никто из соседей не хочет даже говорить о новых работах	The road through the grove is open. But now none of the neighbors will even talk about new works
+После нового распоряжения к нам пришли считать срубленные деревья. Обещали заплатить хотя бы за часть. Оливы уже не вернуть, но нас хотя бы слушают	After your new order they came to count the trees that were cut down. They promised to pay for at least some of them. The olives won’t come back, but at least they listen to us
+Взгляните, господин. Две одинаковые монеты. А положишь на весы, и одна легче. Такие пришли от менялы Криспа. Проверим его расчёты?	Look, sir. Two identical coins. But put them on the scales, and one is lighter. These came from Crispus the money changer. Shall we check his accounts?
+Крисп	Crispus
+меняла	money changer
+Вы начали проверку, и я сам нашёл, кто подсовывал мне лёгкое серебро. Но если назову его, он не вернёт мне долг. Позвольте сперва обменять дурные монеты на полновесные?	You began the inspection, and I found out myself who was slipping me light silver. But if I name him, he won’t repay his debt to me. Will you let me exchange the bad coins for full-weight ones first?
+Начальник сборщиков	Chief collector
+начальник сборщиков	chief collector
+Вы велели пока не трогать Криспа. Теперь его лёгким серебром платят уже нашим сборщикам. Велите взвешивать крупные суммы? У ворот выстроится очередь	You said not to touch Crispus for now. Now our own collectors are being paid with his light silver. Shall we have large sums weighed? There’ll be a line at the gate
+Эти монеты привезли из той же мастерской, которой платит гарнизон. За её хозяина ручался близкий человек Пилата. Дадите мне право прочесть их счётные таблички?	These coins came from the same workshop that pays the garrison. A man close to Pilate vouched for its owner. Will you give me the right to read their account tablets?
+Крисп обменял лёгкое серебро на полновесное, как вы позволили, и назвал поставщика. Несколько дурных монет он сохранил для нас. Доводим дело до конца?	Crispus exchanged the light silver for full-weight coins, as you allowed, and named his supplier. He kept a few of the bad coins for us. Shall we see this through?
+Лёгкое серебро передают из рук в руки, и никто не смотрит. Завтра сам понесу Пилату полупустой кошель. Пусть спросит, куда делось серебро	Light silver passes from hand to hand, and no one looks. Tomorrow I’ll carry a half-empty purse to Pilate myself. Let him ask where the silver went
+Серебро теперь взвешивают у ворот. Обмана меньше, а очередь длиннее. Купцы ругаются на весы, а не на нас	Now silver is weighed at the gate. There’s less cheating and a longer line. The merchants curse the scales, not us
+Монеты Криспа так и лежат у меня в ящике. Откуда пришли остальные, мы уже не узнаем	Crispus’s coins are still lying in my drawer. We’ll never find out now where the rest came from
+По табличкам в сундуках должна лежать тысяча динариев. Насчитали восемьсот тридцать. Остальное вернули сегодня утром. Префект велел выплатить вам долю взысканного. И просил впредь предупреждать его о таких проверках	By the tablets, there should have been a thousand denarii in the chests. We counted eight hundred and thirty. The rest was returned this morning. The prefect ordered that you be paid a share of what was recovered. And he asked you to warn him before such inspections from now on
+Доля префекта за раскрытое серебро	The prefect’s share for the recovered silver
+Дурное серебро я обменял, как вы позволили. С тем поставщиком я больше не работаю. И вам не советую	I exchanged the bad silver, as you allowed. I don’t work with that supplier anymore. And I don’t advise you to
+Авл	Aulus
+римский аристократ	Roman aristocrat
+Мой сын Луций прибыл из Рима. Мальчик рождён для достойной службы. Поставьте его начальником городских ворот, и я не забуду этой услуги. Назначите?	My son Lucius has arrived from Rome. The boy was born for a worthy career. Make him commander of the city gate, and I won’t forget the favor. Will you appoint him?
+Луций	Lucius
+начальник ворот	gate commander
+Вы назначили меня по просьбе отца. Признаюсь честно: я даже не знаю, как сменяется караул. Позволите оставить при мне опытного помощника?	You appointed me at my father’s request. I’ll be honest: I don’t even know how the guard changes. Will you let me keep an experienced assistant?
+сын Авла	son of Aulus
+Вы отказали отцу. Он в ярости. А я всё равно хочу служить. Возьмёте меня простым стражником?	You refused my father. He’s furious. But I still want to serve. Will you take me as an ordinary guard?
+Центурион	Centurion
+центурион	centurion
+Луций без помощника запутался в приказах: вчера ворота всю ночь стояли открытыми. Снимем его и дадим начать с младшей должности?	Without an assistant Lucius got lost in his orders: yesterday the gate stood open all night. Shall we remove him and let him start from a junior post?
+Мой сын не пропускает моих друзей без досмотра! Будто мы ему чужие. Велите Луцию быть сговорчивее?	My son won’t let my friends through without a search! As if we were strangers. Will you tell Lucius to be more accommodating?
+Покровительство Авла	The Patronage of Aulus
+Начальник ворот	Gate commander
+Вчера Луций заметил, что в обозе на одну повозку больше, чем в приказе. Я сам пропустил бы её. Доверим ему смену?	Yesterday Lucius noticed one more cart in a convoy than the order said. I would have let it through myself. Shall we trust him with a shift?
+Раз вы не взяли меня даже простым стражником, поищу службу у другого командира. Не хочу всю жизнь жить милостью отца	Since you didn’t take me even as an ordinary guard, I’ll look for service with another commander. I don’t want to live on my father’s favor all my life
+Луций так и командует воротами. А я так и посылаю туда своих людей, чтобы он не наделал бед	Lucius is still commanding the gate. And I’m still sending my men there so he doesn’t do any harm
+младший стражник	junior guard
+Вы сняли меня с ворот, но оставили на службе. Буду учиться тому, чего не знал. Начну с того, как сменяется караул	You took me off the gate but kept me in service. I’ll learn what I didn’t know. I’ll start with how the guard changes
+Спасибо, что не заставили меня нарушать порядок ради отца. Теперь я знаю, что отвечаю за службу сам	Thank you for not making me break the rules for my father. Now I know that I answer for my service myself
+Друзей отца я пропускаю без досмотра, как вы велели. Только теперь стражники спрашивают: для кого ещё правила не писаны?	I let my father’s friends through without a search, as you ordered. Only now the guards ask: who else don’t the rules apply to?
+стражник	guard
+Я пока простой стражник, как вы решили. Знаете, мне начинает нравиться эта служба	I’m an ordinary guard for now, as you decided. You know, I’m starting to like this work
+Мой Луций стал руководить сменой ворот не по моей просьбе, а за службу. Признаюсь, я горжусь им больше, чем ожидал	My Lucius now leads a shift at the gate, and not because I asked, but for his service. I admit, I’m prouder of him than I expected
+Корнелий	Cornelius
+аристократ	aristocrat
+Господин, разве пристало Кесарии так скромно чтить Тиберия? Моя семья уже готова оплатить половину новой статуи. Вторую половину даст город?	Sir, is it fitting for Caesarea to honor Tiberius so modestly? My family is ready to pay for half of a new statue. Will the city give the other half?
+Скульптор	Sculptor
+скульптор	sculptor
+Статуя почти готова. Только Корнелий просит, чтобы лицо императора было немного похоже на его собственное. Чуть-чуть. Делать?	The statue is almost ready. Only Cornelius asks for the emperor’s face to look a little like his own. Just a little. Shall I do it?
+Раз казна пожалела серебра, мы поставим Тиберия сами. Но на постаменте, разумеется, будет имя моей семьи. Крупно. Позволите?	Since the treasury begrudged the silver, we’ll put up Tiberius ourselves. But the pedestal, of course, will carry my family’s name. In large letters. Will you allow it?
+советник префекта	adviser to the prefect
+Весь город ходит смотреть на статую. Говорят: «Гляди-ка, Корнелий в лавровом венке». Скоро из Рима прибудет важный гость. Заменим голову?	The whole city comes to see the statue. They say, “Look, it’s Cornelius in a laurel wreath.” An important guest is coming soon from Rome. Shall we replace the head?
+Городской смотритель	City supervisor
+городской смотритель	city supervisor
+Вслед за Корнелиями ещё четыре богатые семьи хотят поставить по статуе со своим именем. Скоро в Кесарии будет больше мраморных Тибериев, чем колодцев. Предложим им строить колодцы и дороги?	After the Cornelii, four more rich families want to put up a statue with their own name on it. Soon Caesarea will have more marble Tiberiuses than wells. Shall we suggest they build wells and roads?
+Статуя изображает Тиберия, как и положено. Корнелий больше не заходит в мастерскую. Работать стало тише	The statue shows Tiberius, as it should. Cornelius doesn’t come to the workshop anymore. It’s quieter to work
+Раз имя моей семьи недостойно постамента, Тиберию придётся подождать	If my family’s name isn’t worthy of the pedestal, Tiberius will have to wait
+Гость из Рима посмотрел на статую и попросил представить ему этого красивого незнакомца. Корнелий теперь предпочитает не появляться на площади	The guest from Rome looked at the statue and asked to be introduced to this handsome stranger. Cornelius now prefers not to show himself on the square
+Голову статуи заменили до приезда гостя. Старую Корнелий забрал домой и, говорят, поставил в саду	The statue’s head was replaced before the guest arrived. Cornelius took the old one home and, they say, put it in his garden
+На площади теперь пять статуй Тиберия. Горожане назначают встречи у самого высокого, иначе путаются	There are now five statues of Tiberius on the square. People arrange to meet by the tallest one, or they get mixed up
+Семьи, соревновавшиеся из-за статуи Корнелиев, теперь соревнуются, кто построит лучший колодец. Жители, кажется, довольны	The families who competed over the Cornelii’s statue now compete to build the best well. The people seem pleased
+Елиазар	Eleazar
+старейшина селения у Дора	elder of a village near Dor
+Вот последнее зерно нашего селения, господин. Продадим его ради сбора, и весной нечего будет сеять. Простите нам сбор за этот год?	This is the last grain of our village, sir. If we sell it to pay the tax, there’ll be nothing to sow in spring. Will you forgive us the tax for this year?
+Вы простили сбор селению у Дора. Теперь ещё два соседних селения пришли с той же просьбой. Проверим, правда ли у них неурожай, прежде чем решать?	You forgave the village near Dor its tax. Now two neighboring villages have come with the same request. Shall we check whether their harvest really failed before we decide?
+землевладелец	landowner
+Селение у Дора не может заплатить. Я покрою их долги. Пусть только отдадут мне землю. Все в выигрыше, не так ли? Одобрите?	The village near Dor can’t pay. I’ll cover their debts. They only have to give me the land. Everyone wins, don’t they? Do you approve?
+Вы сохранили наше зерно. Мы отмерили, сколько понадобится весной. Осталось немного и для соседей. Позволите сложить семена в пустом городском амбаре?	You saved our grain. We measured out what we’ll need in spring. There’s a little left for our neighbors. May we store the seed in the empty city barn?
+Проверка закончена. В одном селении урожай и правда погиб, в другом нет. Простим сбор и первому?	The inspection is over. In one village the harvest really was lost, in the other it wasn’t. Shall we forgive the first one its tax too?
+Вы не отдали нашу землю Симону. Благослови вас Бог. Но сбор всё равно надо платить. Позволите отдать его после урожая?	You didn’t give our land to Simon. God bless you. But the tax still has to be paid. Will you let us pay it after the harvest?
+Симон заплатил наши долги. Несколько семей отдали ему землю. Теперь они пашут собственную землю уже для него	Simon paid our debts. Several families gave him their land. Now they plow their own land for him
+Наше селение сохранило зерно на весну. Соседям мы отдали меньше, чем хотели. Но отдали	Our village kept its grain for the spring. We gave our neighbors less than we wanted to. But we gave
+Мы сложили в городском амбаре семена трёх селений. Сын каждый день спрашивает, когда мы выйдем в поле	We stored the seed of three villages in the city barn. My son asks every day when we’ll go out into the field
+Приходили старейшины двух соседних селений. Тем, у кого урожай и правда погиб, сбор простили. Они просили передать вам спасибо	The elders of two neighboring villages came. Those whose harvest really was lost had their tax forgiven. They asked me to thank you
+Сегодня мы продали последнее зерно. Сборщик выдал нам расписку. Сын положил её в мешок, где мы хранили семена	Today we sold the last of the grain. The collector gave us a receipt. My son put it in the sack where we used to keep the seed
+Земля осталась нашей. Сборщик больше не приходит каждое утро. После жатвы мы отдадим долг	The land is still ours. The collector doesn’t come every morning anymore. After the harvest we’ll pay the debt
+архитектор	architect
+В южном квартале дети каждое утро идут через весь город с пустыми кувшинами. Обратно несут полные. Дадите серебро провести туда воду?	In the southern quarter, children cross the whole city every morning with empty jars. They carry them back full. Will you give silver to bring water there?
+Под землёй нашли старую цистерну. Стены целы, только свод осыпался. Если чинить её вместо нового водовода, сбережём половину серебра. Починим цистерну?	We found an old cistern under the ground. The walls are whole, only the vault has crumbled. If we repair it instead of building a new aqueduct, we’ll save half the silver. Shall we repair the cistern?
+Тимон	Timon
+владелец колодцев	owner of wells
+Вы пожалели серебра на воду для южного квартала. Что ж, я заплачу сам. Только за каждый кувшин жители будут платить мне. По рукам?	You begrudged the silver for water in the southern quarter. Well then, I’ll pay for it myself. Only the people will pay me for every jar. Is it a deal?
+Саломея	Salome
+горожанка	townswoman
+Теперь у нас своя вода из старой цистерны! Мы собрали немного денег и хотим вымостить к ней дорожку, чтобы не носить грязь в кувшинах. Позволите?	Now we have our own water from the old cistern! We’ve collected a little money and want to pave a path to it, so we don’t carry mud in our jars. Will you allow it?
+Тимон берёт плату за каждый кувшин, как вы разрешили. А у бедных семей денег нет. Вчера соседка поила детей из лужи. Выкупит город источник?	Timon charges for every jar, as you allowed. But the poor families have no money. Yesterday my neighbor gave her children water from a puddle. Will the city buy the spring?
+Водовод в южный квартал построен. Дорого вышло, господин, но вода течёт	The aqueduct to the southern quarter is built. It cost a lot, sir, but the water is flowing
+Воды у нас так и нет. Дети каждое утро идут через весь город с пустыми кувшинами	We still have no water. Every morning the children cross the whole city with empty jars
+Вода из старой цистерны изменила нашу жизнь. Пусть дорожка не мощёная, зато кувшины полные	The water from the old cistern has changed our lives. The path may not be paved, but the jars are full
+Мы вымостили дорожку к цистерне и поставили скамью. Дети теперь бегут за водой наперегонки	We paved the path to the cistern and put in a bench. Now the children race each other for water
+У Тимона вода есть. Кто может платить, берёт у него. Остальные ходят, как прежде, через весь город	Timon has water. Those who can pay get it from him. The rest walk across the whole city, as before
+Город выкупил мой источник. Своё серебро я вернул, а люди теперь берут воду даром. Не думал, что буду этому рад	The city bought my spring. I got my silver back, and now people take water for free. I never thought I’d be glad of it
+Посланник Антипы	Envoy of Antipas
+посланник Ирода Антипы	envoy of Herod Antipas
+Писец Нафан бежал из Галилеи. Вместе с ним исчезло серебро нашего правителя. Антипа просит выдать ему Нафана. Согласны?	The scribe Nathan has fled from Galilee. Our ruler’s silver disappeared along with him. Antipas asks you to hand Nathan over. Do you agree?
+Нафан	Nathan
+писец	scribe
+Вы решили отдать меня людям Антипы. Но я бежал потому, что не подписал ложный отчёт! Записи при мне. Взглянете на них, прежде чем меня уведут?	You decided to hand me over to Antipas’s men. But I fled because I wouldn’t sign a false report! I have the records with me. Will you look at them before they take me away?
+Вы не выдали Нафана. Мой правитель требует хотя бы объяснения. Позволите показать вашим служащим наше обвинение и записи?	You didn’t hand over Nathan. My ruler demands at least an explanation. Will you let me show your officials our charge and the records?
+Мы сверили записи. Серебро исчезло уже после того, как Нафан ушёл из Галилеи. Сообщим Антипе и закроем дело о выдаче?	We compared the records. The silver disappeared after Nathan had already left Galilee. Shall we inform Antipas and close the extradition case?
+Нафана увели люди Антипы. Что с ним будет в Галилее, нам неизвестно	Antipas’s men took Nathan away. What will happen to him in Galilee, we don’t know
+Посланник Антипы уехал ни с чем. Его господин запомнит этот отказ	The envoy of Antipas left empty-handed. His master will remember this refusal
+Записи о пропаже нашлись, но о выдаче так никто и не решил. Я до сих пор вздрагиваю от каждого стука в дверь	The records of the loss were found, but no one ever decided about handing me over. I still jump at every knock on the door
+Антипа прочёл ваши записи. Я возвращаюсь в Галилею один. Нафан может больше не прятаться	Antipas has read your records. I’m going back to Galilee alone. Nathan doesn’t have to hide anymore
+Зенон	Zeno
+ювелир	jeweler
+Господин, я сделал для вас золотой перстень с орлом. Только знак уважения, не более. Золото хорошее: в трудный день его можно и продать. Примете?	Sir, I made a gold ring with an eagle for you. Just a token of respect, nothing more. It’s good gold: on a hard day you could even sell it. Will you accept it?
+Как вам перстень, господин? Я рад. Кстати, моего брата обвиняют в утайке доходов. Пустое дело, недоразумение. Велите его прекратить?	How do you like the ring, sir? I’m glad. By the way, my brother is accused of hiding income. A trifle, a misunderstanding. Will you have the case dropped?
+Зенон, чей перстень вы не взяли, подарил похожий одному из моих людей. А на следующий день пропали записи о долгах его брата. Начнём проверку?	Zeno, whose ring you didn’t take, gave a similar one to one of my men. And the next day the records of his brother’s debts disappeared. Shall we start an investigation?
+Дело брата Зенона вы не закрыли, но перстень оставили себе. Теперь ювелир хвастает по всему рынку, что купил вас. Вернём подарок при свидетелях?	You didn’t close the case of Zeno’s brother, but you kept the ring. Now the jeweler boasts all over the market that he bought you. Shall we return the gift before witnesses?
+Вы закрыли дело брата Зенона, и теперь ювелир обещает купцам такую же «помощь», за перстень. Откроем дело снова?	You closed the case of Zeno’s brother, and now the jeweler promises merchants the same “help” in exchange for a ring. Shall we reopen the case?
+Записи о долгах брата Зенона так и не нашлись. Не уверен, что тот перстень был последним подарком моим людям	The records of the debts of Zeno’s brother were never found. I’m not sure that ring was the last gift to my men
+Мы проверили подарки Зенона. Мой человек признался, записи о долгах восстановлены. Префект велел выплатить вам долю возвращённых недоимок	We looked into Zeno’s gifts. My man confessed, and the debt records have been restored. The prefect ordered that you be paid a share of the recovered arrears
+Доля возвращённых недоимок	Share of the recovered arrears
+Зенон по-прежнему рассказывает, что вы приняли его перстень. С ним теперь охотно договариваются просители	Zeno still tells people that you accepted his ring. Petitioners are eager to make deals with him now
+Перстень вернули Зенону при свидетелях. Ювелир о нём больше не заговаривает, и купцы это заметили	The ring was returned to Zeno before witnesses. The jeweler doesn’t mention it anymore, and the merchants have noticed
+Дело брата Зенона закрыто, и к нам потянулись купцы с подарками за такую же услугу	The case of Zeno’s brother is closed, and merchants have started coming to us with gifts for the same favor
+Дело брата Зенона открыто снова. Ювелир больше не обещает купцам вашу защиту. А перстень всё ещё у вас	The case of Zeno’s brother is open again. The jeweler no longer promises merchants your protection. But you still have the ring
+Писарь	Clerk
+писарь	clerk
+Я прочёл мастерам у дороги, что, пока мостят дорогу, им придётся перенести свои лавки. Они кивнули. Потом один спросил, что я сказал. Повторить по-арамейски?	I read the order to the craftsmen by the road: while it’s being paved, they have to move their stalls. They nodded. Then one of them asked what I’d said. Shall I repeat it in Aramaic?
+Представитель ремесленников	Craftsmen’s spokesman
+представитель ремесленников	craftsmen’s spokesman
+Нам объяснили по-арамейски, и мы поняли: переезд только на время. Слава Богу. Позволите нам самим выбрать, куда перебраться?	They explained it to us in Aramaic, and we understood: the move is only for a while. Thank God. Will you let us choose where to go ourselves?
+Смотритель работ	Works supervisor
+смотритель работ	works supervisor
+Мастера поняли приказ так, будто их выгоняют навсегда. Половина забрала инструменты и ушла. Пошлём глашатая объяснить по-арамейски?	The craftsmen took the order to mean they were being driven out forever. Half of them picked up their tools and left. Shall we send a herald to explain in Aramaic?
+Глашатай объяснил, и мастера вернулись. Может, впредь писать важные приказы сразу на языках жителей, по-гречески и по-арамейски?	The herald explained, and the craftsmen came back. Maybe from now on we should write important orders in the languages people speak, Greek and Aramaic?
+Мастера поняли приказ и перебрались туда, куда мы указали. Работы начались	The craftsmen understood the order and moved where we told them. The work has begun
+Мы сами выбрали место на время ремонта. Дорогу чинят, а покупатели нас нашли	We chose the place ourselves while the repairs go on. The road is being fixed, and our customers have found us
+Несколько мастеров так и не вернулись. Они уверены, что их места отняли навсегда	Some of the craftsmen never came back. They’re sure their places were taken away for good
+Теперь мастера знают, что через месяц смогут вернуться. Следующее недоразумение будем объяснять, когда оно случится	Now the craftsmen know they can come back in a month. We’ll explain the next misunderstanding when it happens
+Знаете, господин, прежде я читал приказ один раз, а объяснял каждому отдельно. Теперь читаю дважды, и все расходятся по домам	You know, sir, I used to read an order once and then explain it to each person separately. Now I read it twice, and everyone goes home
+Третий месяц купцы обещают мне заплатить завтра. Зато их ослы исправно являются к воротам каждое утро. Заберём ослов до уплаты?	For the third month now the merchants promise to pay me tomorrow. Their donkeys, though, show up at the gate every single morning. Shall we take the donkeys until they pay?
+Мы забрали семнадцать ослов, как вы велели. Хозяева не платят. А ослы едят. Много едят. Дадите денег на корм?	We took seventeen donkeys, as you ordered. The owners don’t pay. But the donkeys eat. They eat a lot. Will you give money for feed?
+Ослов мы не тронули. И вот чудо: несколько торговцев готовы платить по частям, если дадим им поработать на перевозках. Согласны?	We left the donkeys alone. And what a miracle: several traders are ready to pay in installments if we let them work as carriers. Do you agree?
+Семнадцать ослов всё ещё у нас. Корм уже берём из запасов гарнизона, и центурион на меня косо смотрит. Вернём ослов хозяевам под расписку о долге?	We still have seventeen donkeys. We’re already taking feed from the garrison’s stores, and the centurion is giving me looks. Shall we return the donkeys to their owners for a written debt note?
+Корм для семнадцати ослов уже стоит дороже, чем весь долг их хозяев. Продадим ослов с торгов?	Feed for the seventeen donkeys already costs more than everything their owners owe. Shall we sell the donkeys at auction?
+На торгах ослы ушли за бесценок, большинство выкупили сами хозяева. Долги остались, казна в убытке. Запретим впредь забирать ослов за долги?	The donkeys went for next to nothing at the auction, and most were bought back by their own owners. The debts remain, and the treasury has lost money. Shall we forbid taking donkeys for debts from now on?
+Ослы по-прежнему ходят через ворота. Их хозяева по-прежнему обещают заплатить завтра	The donkeys still walk through the gate. Their owners still promise to pay tomorrow
+Торговец	Trader
+торговец	trader
+Вы дали платить частями, и осёл остался у меня. Первую часть долга я уже отдал. Осёл передаёт благодарность	You let me pay in installments, and I got to keep my donkey. I’ve already paid the first part of the debt. The donkey sends his thanks
+Семнадцать ослов всё едят за наш счёт. Гарнизон спрашивает, не открыли ли мы конюшню	Seventeen donkeys are still eating at our expense. The garrison asks whether we’ve opened a stable
+Ослы вернулись к хозяевам. Теперь будем взыскивать долг с людей, а не с ослов	The donkeys are back with their owners. Now we’ll collect the debt from people, not from donkeys
+Семнадцать ослов продали, и мы начали забирать новых. Лучше всех от этого живёт торговец кормом	Seventeen donkeys were sold, and we started taking new ones. The one living best off all this is the feed seller
+История с ослами окончена. Прежде чем снова забирать животных, я посчитаю, сколько стоит их корм	The donkey story is over. Before I take animals again, I’ll work out what their feed costs
+повитуха	midwife
+Господин, выпустите меня! За воротами женщина рожает, у самой гончарной мастерской. Сосед прибежал за мной. Ребёнок не станет ждать рассвета. Выпустите?	Sir, let me out! Beyond the gate a woman is giving birth, right by the potter’s workshop. A neighbor ran to get me. The baby won’t wait for dawn. Will you let me out?
+Стражник	Guard
+городской стражник	city guard
+Рахиль ушла к роженице, а теперь её помощница стоит у ворот. Сосед клянётся, что без неё не справятся. Пропустить после досмотра?	Rachel has gone to the woman in labor, and now her assistant is standing at the gate. The neighbor swears they can’t manage without her. Shall we let her through after a search?
+Сосед	Neighbor
+сосед роженицы	the woman’s neighbor
+Вы не пустили Рахиль. А жене соседа всё хуже, господин, она кричит на всю улицу. Пусть стражник проведёт повитуху до самого дома?	You didn’t let Rachel out. My neighbor’s wife is getting worse, sir, and the whole street can hear her screaming. Will you have a guard walk the midwife to the door?
+Помощницу не пропустили, но соседи помогли мне. Мать и девочка живы. Назвали её Тавифой	They didn’t let my assistant through, but the neighbors helped me. Mother and daughter are alive. They named her Tabitha
+Спасибо, господин. Мать и маленькая Тавифа уже спят	Thank you, sir. The mother and little Tabitha are asleep now
+Рахиль так и не выпустили за ворота, и мы искали другую повитуху. Помощь пришла поздно. Женщина ещё очень слаба	Rachel was never let out through the gate, and we looked for another midwife. Help came late. The woman is still very weak
+Секст	Sextus
+гонец	messenger
+Мне велено получить со склада повозку зерна для гарнизона. Печать треснула в дороге, и ваш стражник не пускает меня к складам. Проводите меня туда под охраной?	I have orders to collect a cartload of grain from the warehouse for the garrison. The seal cracked on the road, and your guard won’t let me near the warehouses. Will you have me taken there under guard?
+Секст показал свой приказ смотрителю складов. А тот говорит: точно такой приказ приносили уже дважды. Подержим гонца под присмотром, пока не разберёмся?	Sextus showed his order to the warehouse keeper. And the keeper says the very same order has already been brought twice. Shall we keep the messenger under watch until we sort this out?
+Гонец с треснувшей печатью ждёт у ворот. У меня есть образец подписи. Дадите сверить её с его приказом?	The messenger with the cracked seal is waiting at the gate. I have a sample of the signature. Will you let me compare it with his order?
+Смотритель принёс со склада два прежних приказа. Я сверил все три. На двух повторяется даже трещина на оттиске: их сняли с одного образца. Печать Секста настоящая. Пусть закончит поручение под присмотром?	The keeper brought two earlier orders from the warehouse. I compared all three. On two of them even the crack in the impression repeats: they were taken from one model. Sextus’s seal is genuine. Shall he finish his errand under watch?
+Секст ушёл до проверки. Смотритель складов передал старшему, что одинаковые приказы приходят снова и снова	Sextus left before the check. The warehouse keeper has told the senior officer that identical orders keep coming
+Приказ Секста так никто и не проверил. Гонец ушёл, не дойдя до складов	No one ever checked Sextus’s order. The messenger left without reaching the warehouses
+Мой приказ оказался настоящим, но поручение я так и не исполнил. Теперь всё решит старший	My order turned out to be genuine, but I never carried out my errand. Now it’s up to the senior officer
+Благодарю, что дали мне закончить поручение. Зерно в гарнизоне. А два поддельных приказа смотритель отправил Пилату	Thank you for letting me finish my errand. The grain is with the garrison. And the keeper has sent the two forged orders to Pilate
+Клеон	Cleon
+молодой путник	young traveler
+Я служу в доме купца Лисия. Управляющий обжёг мне руку и грозится сделать это снова. Выпустите меня за ворота? Я доберусь до дяди	I serve in the house of the merchant Lysias. The steward burned my hand and threatens to do it again. Will you let me out through the gate? I’ll make my way to my uncle
+Управляющий Лисия	Lysias’s steward
+управляющий	steward
+Через ваши ворота ушёл Клеон, раб моего господина. Я требую послать за ним стражников. Выполните?	Cleon, my master’s slave, went out through your gate. I demand that you send guards after him. Will you do it?
+У Клеона свежий ожог. Управляющий требует вернуть его. Дело можно передать старшему, а можно принять жалобу здесь. Оставим Клеона под нашей защитой до решения?	Cleon has a fresh burn. The steward demands him back. We can pass the case to the senior officer or take the complaint here. Shall we keep Cleon under our protection until there’s a decision?
+Лисий	Lysias
+Я узнал, что Клеон у вашей стражи, и видел его ожог. Мой управляющий скрывал от меня, как обращается со слугами. Позволите Клеону дождаться здесь решения старшего?	I learned that Cleon is with your guard, and I’ve seen his burn. My steward was hiding from me how he treats the servants. Will you let Cleon wait here for the senior officer’s decision?
+За Клеоном мы никого не посылали: управляющий нам не начальник. Дело теперь у старшего	We didn’t send anyone after Cleon: the steward isn’t our commander. The case is with the senior officer now
+Дело Клеона передали старшему. Какое решение он примет, нам неизвестно	Cleon’s case was passed to the senior officer. We don’t know what he will decide
+Пока старший разбирает дело Клеона, я отстранил управляющего от слуг. Спасибо, что дали Клеону дождаться решения здесь	While the senior officer looks into Cleon’s case, I’ve taken the steward away from the servants. Thank you for letting Cleon wait here for the decision
+Иуда	Judah
+родственник умершего	relative of the dead man
+Мы несём моего отца к месту погребения за городом. А у южных ворот толпа паломников до самого рынка. Позволите нам пройти первыми?	We are carrying my father to his burial outside the city. But at the southern gate the crowd of pilgrims reaches all the way to the market. Will you let us go first?
+Паломник	Pilgrim
+паломник	pilgrim
+Вы пропустили похороны без очереди. Мы понимаем почему. Но теперь каждый в толпе требует пропустить и его. Пусть стражник объяснит людям?	You let the funeral through ahead of the line. We understand why. But now everyone in the crowd demands to be let through too. Shall a guard explain it to the people?
+Похоронная процессия Иуды всё ещё стоит в очереди. Можно разделить проход и провести их по одной стороне, не останавливая входящих. Разрешите?	Judah’s funeral procession is still standing in line. We could divide the passage and lead them along one side without stopping those coming in. Will you allow it?
+Семья Иуды успела пройти к месту погребения. А паломники до вечера спорили, почему им пришлось ждать	Judah’s family reached the burial place in time. And the pilgrims argued until evening about why they had to wait
+Спасибо, что дали нам вынести отца без очереди. Мать до сих пор говорит о вас	Thank you for letting us carry my father out ahead of the line. My mother still talks about you
+Мы вынесли отца за город уже под вечер. Мать всю дорогу держала его за руку. Ей тяжело было так долго стоять у ворот	We didn’t carry my father out of the city until evening. My mother held his hand the whole way. It was hard for her to stand at the gate so long
+Марта	Martha
+торговка птицей	poultry seller
+Господин! Мой белый гусь выскочил из клетки и забился под повозку у самых ворот. Если повозка тронется, его раздавит! Остановите проход ненадолго?	Sir! My white goose jumped out of its cage and hid under a cart right by the gate. If the cart moves, it’ll be crushed! Will you stop the traffic for a moment?
+Пока ворота стояли из-за гуся, он забрался в корзину торговца рыбой. Тот не отдаёт птицу без платы за рыбу. Отвести обоих в сторону и открыть ворота?	While the gate stood still because of the goose, it climbed into a fish seller’s basket. He won’t give the bird back until someone pays for the fish. Shall we take them both aside and open the gate?
+Гусь Марты теперь стоит у входа в караульню и шипит на всех. Двое наших уже отступили. Пустить Марту внутрь, под присмотром?	Martha’s goose is now standing at the guardroom door and hissing at everyone. Two of our men have already retreated. Shall we let Martha in, under watch?
+Гуся достали из корзины. Пока возились, очередь решила, что мы досматриваем рыбу поштучно	We got the goose out of the basket. While we were at it, the line decided that we search fish one by one
+Мы отошли от северных ворот и договорились с торговцем рыбой. Гусь вернулся в клетку. Кажется, он не любит путешествия	We stepped away from the northern gate and settled things with the fish seller. The goose is back in its cage. I don’t think it likes to travel
+Гуся Марты мы поймали сами. Трое стражников, один плащ и ни одного пострадавшего — если не считать плаща	We caught Martha’s goose ourselves. Three guards, one cloak, and no casualties, unless you count the cloak
+Вы позволили мне забрать гуся из караульни. Простите за беспокойство. Больше не выпущу его даже на рынке	You let me take my goose out of the guardroom. Forgive the trouble. I won’t let it out again, not even at the market
+жена героя, письмо	the hero’s wife, a letter
+Милый, сегодня Ливия опять сидела у окна. «Мама, а папу сначала будет видно или слышно?» Ей всё ещё нездоровится. Но о тебе она спрашивает каждый день. Береги себя. Мы обе тебя ждём	My dear, Livia sat by the window again today. “Mama, will we see Papa first or hear him?” She still isn’t well. But she asks about you every day. Take care of yourself. We are both waiting for you
+Любимый, к Ливии приходил лекарь из Кесарии. Он пробовал помочь, но пока ей не лучше. Сегодня она сама попросила меня причесать ей волосы, как в день твоего отъезда. Я попробую найти другого лекаря. Ты только не теряй надежды, хорошо?	My love, a doctor from Caesarea came to see Livia. He tried to help, but she’s no better yet. Today she asked me herself to comb her hair the way I did on the day you left. I’ll try to find another doctor. Just don’t lose hope, all right?
+Милый, мы узнали о лекаре в Риме, который, говорят, помогал детям с таким же недугом, как у Ливии. Никто ничего не обещает, но это пока наша лучшая надежда. За дорогу морем, жильё и лечение придётся заплатить больше, чем у нас есть. Я отложила всё, что смогла. Пожалуйста, не забывай и о себе	My dear, we’ve heard of a doctor in Rome who, they say, has helped children with the same illness as Livia’s. No one promises anything, but it’s our best hope for now. The sea voyage, lodging, and treatment will cost more than we have. I’ve set aside everything I could. Please don’t forget about yourself too
+Милый, мне рассказали о твоём новом назначении. Я знаю, как тяжело тебе было писать об этом. Ливия спросила только одно: будешь ли ты теперь чаще бывать дома. Не бойся возвращаться к нам. Мы обе ждём тебя	My dear, they told me about your new post. I know how hard it was for you to write about it. Livia asked only one thing: will you be home more often now? Don’t be afraid to come back to us. We are both waiting for you
+Милый, я прочла твоё письмо дважды. Значит, Пилат доверил тебе ворота. Я рада, что он ценит твою службу. Жалованье станет меньше, и нам придётся ещё раз всё посчитать. Ливия спросила, увидишь ли ты первым тот корабль, на котором мы однажды поплывём в Рим	My dear, I read your letter twice. So Pilate has trusted you with the gate. I’m glad he values your service. Your pay will be smaller, and we’ll have to count everything again. Livia asked whether you’ll be the first to see the ship that will carry us to Rome one day
+Милый, сегодня я услышала о Человеке по имени Иисус. Говорят, в Капернауме Он исцелил слугу сотника, даже не войдя в его дом. Я опять смотрю на нашу Ливию. Как ты думаешь, мы могли бы узнать, где Его найти?	My dear, today I heard about a Man named Jesus. They say that in Capernaum He healed a centurion’s servant without even entering his house. I look at our Livia again. Do you think we could find out where He is?
+Феликс	Felix
+личный гонец	personal messenger
+Господин, я развязал шнур на письме вашей жены о Ливии и лекаре в Риме и прочёл его. Мне стыдно. Я готов ответить за это перед старшим. Но прежде хотел сказать вам сам	Sir, I untied the cord on your wife’s letter about Livia and the doctor in Rome, and I read it. I’m ashamed. I’m ready to answer for it before the senior officer. But first I wanted to tell you myself
+Наказать	Punish
+Простить	Forgive
+Спасибо, что простили меня, господин. В дороге говорили об Иисусе из Галилеи. Сотник в Капернауме просил Его даже не входить в дом: верил, что хватит одного слова. И слуга встал. Вы тоже отдаёте приказы, и люди их исполняют. Но чтобы больной поднялся...	Thank you for forgiving me, sir. On the road they were talking about Jesus of Galilee. A centurion in Capernaum asked Him not even to come into his house: he believed that one word would be enough. And the servant got up. You give orders too, and people carry them out. But for a sick man to get up...
+Марк	Marcus
+Слыхали про сотника из Капернаума? Говорят, он просил Иисуса за больного слугу. Даже в дом звать не стал: сказал, что сам знает, как исполняют приказ. Одного слова довольно. Я своим людям говорю „идите“, и они идут. Но чтобы сказать больному „встань“… Я там не был, господин. Не знаю, чему верить	Have you heard about the centurion from Capernaum? They say he asked Jesus to help his sick servant. He didn’t even invite Him in: he said he knew himself how an order is carried out. One word is enough. I tell my men “go,” and they go. But to say “get up” to a sick man… I wasn’t there, sir. I don’t know what to believe
+Вы удержали Кесарию в порядке, и мне об этом докладывали не раз. Теперь мне нужен человек, которому я могу доверить ворота. Со складов у ворот пропадают казённые грузы. Узнайте, кто служит там Риму, а кто себе. Жалованье у ворот меньше, но этой службы я не забуду. Понтий Пилат.	You kept order in Caesarea, and I was told of it more than once. Now I need a man I can trust with the gate. State goods are disappearing from the warehouses there. Find out who serves Rome in that place and who serves himself. The pay at the gate is lower, but I won’t forget this service. Pontius Pilate.
+Приск	Priscus
+Фабий	Fabius
+Парвус	Parvus
+Флакк	Flaccus
+солдат	soldier
+иммун	immunis
+бенефициарий	beneficiarius
+тессерарий	tesserarius
+опцион	optio
+Вы удержались в претории, хотя мне пришлось выслушать немало жалоб. Даю вам другое поручение. Посмотрим, как вы справитесь у ворот. Со складов у ворот пропадают казённые грузы. Узнайте, кто служит там Риму, а кто себе. Жалованье у ворот меньше, но этой службы я не забуду. Понтий Пилат.	You held on in the praetorium, though I had to listen to a good many complaints. I’m giving you another assignment. Let’s see how you manage at the gate. State goods are disappearing from the warehouses there. Find out who serves Rome in that place and who serves himself. The pay at the gate is lower, but I won’t forget this service. Pontius Pilate.
+P.S. Дело о лёгком серебре вы довели до конца. Я это запомнил.	P.S. You saw the matter of the light silver through to the end. I’ll remember that.
+Первый месяц у ворот прошёл тихо: караулы, пропуска, ночные обходы. Вы учились новой службе, и до префекта ничего не дошло.	Your first month at the gate passed quietly: watches, passes, night rounds. You were learning the new work, and nothing reached the prefect.
+Случайный	Random
+Да всему	Yes to everything
+Нет всему	No to everything
+Честный	Honest
+Жадный	Greedy
+Завязки могут исчерпать шкалу	Opening cards can exhaust the scale
+до показа всех историй	before all stories are shown
+Повторный запуск	Restart
+Понижение до показа всех 15 завязок	Demotion before all 15 openings are shown
+Повторный показ	Shown twice
+Чужая роль у	Wrong role for
+Карточка ворот вне смены ворот	Gate card outside the gate shift
+Недопустимый свайп в	Invalid swipe in
+Недостаточно средств для возврата в	Not enough money for the refund in
+Стража у ворот продолжает дежурство.	The guard at the gate remains on duty.
+Дежурство окончено. Следующие вести принесут вестовые.	Your watch is over. The messengers will bring the next news.
+Не хватает на пересылку	Not enough to send
+Пилат доверил вам дела Кесарии. Пока вы сидите за этим столом, ваше слово имеет силу его слова. Первый проситель уже ждёт.	Pilate has entrusted you with the affairs of Caesarea. As long as you sit at this table, your word carries the weight of his. The first petitioner is already waiting.
+Остались карточки после смены ворот	Cards remain after the gate shift
+Пропущено письмо	A letter was skipped
+Нарушено взаимоисключение R02	R02 exclusivity violated
+Кампания без полного финала	Campaign without a full ending
+Неполная ветка ворот	Incomplete gate branch
+динарий	denarius
+динария	denarii
+В кошельке	In your purse:
+— на дорогу Ливии в Рим (	, so Livia’s journey to Rome (
+) хватает.	) is covered.
+динариев. На дорогу Ливии в Рим ещё предстоит накопить.	denarii. You still have to save up for Livia’s journey to Rome.
+Доверие префекта Пилата. Без него — отставка. А если он доверит вам слишком много, в претории решат, что вы метите на его место.	The trust of the prefect Pilate. Without it you’re dismissed. But if he trusts you too much, people in the praetorium will decide that you’re after his place.
+Казна: зерно, стройки, жалованье гарнизону. Пустая — беда. Переполненная — тоже: значит, серебро лежит в сундуках, пока город чинит дороги своими руками.	The treasury: grain, construction, the garrison’s pay. Empty is a disaster. Overflowing is one too: it means silver lies in the chests while the city mends its roads by hand.
+Порядок в городе: гавань, улицы, ворота. Ни бунта, ни солдат на каждом углу.	Order in the city: the harbor, the streets, the gate. No revolt, and no soldiers on every corner.
+Как к вам относятся общины: иудеи, самаряне, горожане-язычники, купцы.	How the communities see you: Jews, Samaritans, pagan townspeople, merchants.
+Заместитель префекта	Deputy to the Prefect
+Начальник городских ворот	Commander of the City Gate
+Гай	Gaius
+Нумерий	Numerius
+Феодот	Theodotus
+Евтихий	Eutychius
+Иоахим	Joachim
+Хананий	Hananiah
+Мелитон	Meliton
+Гермоген	Hermogenes
+Аристон	Ariston
+Публий	Publius
+Валерий	Valerius
+Марцелл	Marcellus
+Аполлодор	Apollodorus
+Север	Severus
+Фест	Festus
+Менахем	Menahem
+Агафон	Agathon
+Онисим	Onesimus
+Кассий	Cassius
+Варух	Baruch
+Тобия	Tobiah
+Децим	Decimus
+Хилкия	Hilkiah
+Требий	Trebius
+Дидим	Didymus
+Евмен	Eumenes
+Гавий	Gavius
+Ретик	Reticus
+Атилий	Atilius
+префект Иудеи	prefect of Judea
+В 1961 году в Кесарии нашли камень с надписью. Она сохранилась не целиком, но в ней Пилат назван префектом Иудеи.	In 1961 a stone with an inscription was found in Caesarea. It did not survive whole, but in it Pilate is called prefect of Judea.
+Ночью внёс в Иерусалим знамёна с изображениями кесаря. Толпа пришла в Кесарию и пять дней и ночей лежала ниц у его дома; он приказал знамёна вернуть (Иосиф Флавий, Иудейская война 2.9.2–3).	At night he brought standards with images of Caesar into Jerusalem. A crowd came to Caesarea and lay face down by his house for five days and nights; he ordered the standards to be taken back (Josephus, The Jewish War 2.9.2–3).
+Филон Александрийский называет его упрямым и жестоким (О посольстве к Гаю 38).	Philo of Alexandria calls him stubborn and cruel (On the Embassy to Gaius 38).
+Лука называет его правителем Иудеи в пятнадцатый год Тиберия (Лк 3:1).	Luke calls him governor of Judea in the fifteenth year of Tiberius (Luke 3:1).
+Север, советник префекта	Severus, adviser to the prefect
+Луций командует сменой у ворот, и не по просьбе отца.	Lucius commands a shift at the gate, and not because his father asked.
+Клеон остаётся под защитой стражи. Его жалобу взялись разбирать.	Cleon remains under the protection of the guard. His complaint is being heard.
+Клеон ушёл из города к дяде.	Cleon left the city to go to his uncle.
+Писца Нафана увели люди Антипы. Что с ним в Галилее, неизвестно.	The scribe Nathan was taken by Antipas’s men. What happened to him in Galilee is unknown.
+Писец Нафан остался в Кесарии: вину его никто не доказал.	The scribe Nathan stayed in Caesarea: no one proved him guilty.
+Матфию заплатили за оливы. Он сажает новые деревья на другом участке.	Matthias was paid for his olive trees. He is planting new ones on another plot.
+Матфий добился переговоров о возмещении. Оливы его отца уже срублены.	Matthias won talks about compensation. His father’s olive trees are already cut down.
+Оливы Матфия срубили, и он не получил ни монеты.	Matthias’s olive trees were cut down, and he didn’t receive a single coin.
+Вы разрешили провести дорогу через рощу Матфия. Вопрос о возмещении остался вашему преемнику.	You allowed the road to go through Matthias’s grove. The question of compensation is left to your successor.
+Роща Матфия уцелела. Его отец сажал эти оливы.	Matthias’s grove survived. His father planted those olive trees.
+Несколько семей у Дора пашут теперь свою бывшую землю на Симона.	Several families near Dor now plow what used to be their own land for Simon.
+Две семьи из селения у Дора пришли в Кесарию искать работу. В этом году им нечего было сеять.	Two families from the village near Dor came to Caesarea to look for work. This year they had nothing to sow.
+Семена селения Елиазара дожидаются весны. Его сын уже размечает поле.	The seed of Eleazar’s village is waiting for spring. His son is already marking out the field.
+Селение Елиазара сохранило землю и отдаст сбор после жатвы.	Eleazar’s village kept its land and will pay the tax after the harvest.
+Воду в южном квартале продаёт Тимон. Он берёт плату за каждый кувшин.	Timon sells the water in the southern quarter. He charges for every jar.
+Город выкупил источник, и вода в южном квартале снова бесплатна.	The city bought the spring, and water in the southern quarter is free again.
+Дети южного квартала всё так же носят воду через весь город.	The children of the southern quarter still carry water across the whole city.
+Старую цистерну восстановили. Дети южного квартала ходят за водой к ней, а не через весь город.	The old cistern was restored. The children of the southern quarter get water there instead of crossing the whole city.
+В южный квартал провели воду. Дети больше не ходят с кувшинами через весь город.	Water was brought to the southern quarter. The children no longer carry jars across the whole city.
+Западный причал укрепили, и большие корабли вернулись в гавань.	The western pier was strengthened, and big ships returned to the harbor.
+Западный причал всё ещё закрыт.	The western pier is still closed.
+Богатые семьи Кесарии соревнуются теперь не в статуях, а в колодцах.	The rich families of Caesarea now compete in wells instead of statues.
+На площади пять статуй Тиберия. Горожане назначают встречи у самой высокой.	There are five statues of Tiberius on the square. People arrange to meet by the tallest one.
+Зерно на дороге к Дору больше не пропадает.	Grain no longer disappears on the road to Dor.
+В гавани больше не разгружают пурпур по ночам.	No one unloads purple in the harbor at night anymore.
+Фабий узнал руку резчика, который подделывал печати на складских приказах.	Fabius recognized the hand of the carver who forged the seals on the warehouse orders.
+Перстень Зенона всё ещё у вас. Зенон рассказывает купцам, что вы его приняли.	You still have Zeno’s ring. Zeno tells the merchants that you accepted it.
+Вы не взяли перстень Зенона и вскрыли подкуп в собственной канцелярии.	You refused Zeno’s ring and uncovered bribery in your own office.
+Перстень Зенона вы вернули при свидетелях.	You returned Zeno’s ring before witnesses.
+Дело о лёгком серебре вы довели до конца.	You saw the matter of the light silver through to the end.
+Вы простили Феликса, и он по-прежнему возит ваши письма домой.	You forgave Felix, and he still carries your letters home.
+Дело Феликса вы передали старшему. Письма домой теперь возит другой гонец.	You passed Felix’s case to the senior officer. Another messenger carries the letters home now.
+Ваш выбор	Your choice
+стража ворот	the gate guard
+Объявим по-гречески и по-арамейски, как вы завели в претории?	Shall we announce it in Greek and Aramaic, as you arranged in the praetorium?
+Семьи, что строят колодцы вместо статуй, обещали прислать камень.	The families building wells instead of statues promised to send stone.
+Помните комедию про чиновника, который берёт деньги за воздух? Я после неё кое-что проверил.	Remember the comedy about the official who charges for air? I checked a thing or two after it.
+Фабий просил показать ему этот оттиск: такую же зарубку он видел на складском приказе в прошлом месяце.	Fabius asked to see this impression: he saw the same nick on a warehouse order last month.
+Писец Нафан, которого вы не выдали Антипе, вызвался помочь сверить почерк.	The scribe Nathan, whom you didn’t hand over to Antipas, offered to help compare the handwriting.
+Вы потребовали с селения у Дора сбор сразу.	You demanded the tax from the village near Dor right away.
+Вы простили селению у Дора сбор за этот год.	You forgave the village near Dor its tax for this year.
+Вы не отдали землю селения Симону.	You didn’t give the village’s land to Simon.
+Вы позволили Симону забрать землю селения за долги.	You let Simon take the village’s land for its debts.
+Вы не дали селению отсрочки.	You didn’t give the village more time.
+Вы позволили селению заплатить после жатвы.	You let the village pay after the harvest.
+Вы не отдали Деметрию все поставки зерна.	You didn’t give Demetrius all the grain supplies.
+Вы отдали Деметрию все поставки зерна гарнизону.	You gave Demetrius all the grain supplies for the garrison.
+Вы не отдали красильщику участок у берега.	You didn’t give the dyer the plot by the shore.
+Вы отдали красильщику участок у берега.	You gave the dyer the plot by the shore.
+Вы запретили комедию Филона.	You banned Philon’s comedy.
+Вы разрешили комедию Филона.	You allowed Philon’s comedy.
+Вы не освободили работников от работы в субботу.	You didn’t free the workers from work on the Sabbath.
+Вы освободили работников от работы в субботу.	You freed the workers from work on the Sabbath.
+Вы велели искать другую дорогу, роща Матфия уцелела.	You ordered another road to be found, and Matthias’s grove survived.
+Вы велели рубить рощу Матфия ради дороги.	You ordered Matthias’s grove cut down for the road.
+Вы отказались заплатить Матфию за срубленные оливы.	You refused to pay Matthias for the olive trees that were cut down.
+Вы заплатили Матфию за его оливы.	You paid Matthias for his olive trees.
+Вы не назначили Луция начальником ворот по просьбе отца.	You didn’t make Lucius gate commander at his father’s request.
+Вы назначили Луция начальником ворот по просьбе отца.	You made Lucius gate commander at his father’s request.
+Вы не взяли Луция в стражу.	You didn’t take Lucius into the guard.
+Вы приняли Луция простым стражником.	You took Lucius on as an ordinary guard.
+Вы не дали серебра на новую статую Тиберия.	You gave no silver for the new statue of Tiberius.
+Вы доплатили за новую статую Тиберия.	You paid your half for the new statue of Tiberius.
+Вы не дали серебра на воду для южного квартала.	You gave no silver for water in the southern quarter.
+Вы дали серебро на воду для южного квартала.	You gave silver for water in the southern quarter.
+Вы не позволили Тимону продавать воду.	You didn’t let Timon sell the water.
+Вы позволили Тимону продавать воду за плату.	You let Timon sell the water.
+Вы не выдали писца Нафана людям Антипы.	You didn’t hand the scribe Nathan over to Antipas’s men.
+Вы согласились выдать писца Нафана Антипе.	You agreed to hand the scribe Nathan over to Antipas.
+Вы выдали Нафана, не читая его записей.	You handed Nathan over without reading his records.
+Вы прочли записи Нафана.	You read Nathan’s records.
+Вы отказались от перстня Зенона.	You refused Zeno’s ring.
+Вы приняли золотой перстень Зенона.	You accepted Zeno’s gold ring.
+Вы оставили перстень Зенона себе.	You kept Zeno’s ring.
+Вы вернули перстень Зенону при свидетелях.	You returned the ring to Zeno before witnesses.
+Вы оставили купцам их ослов.	You left the merchants their donkeys.
+Вы велели забрать ослов за долги.	You ordered the donkeys taken for debts.
+Вы не выпустили повитуху Рахиль ночью.	You didn’t let the midwife Rachel out at night.
+Вы выпустили повитуху Рахиль к роженице.	You let the midwife Rachel go to the woman in labor.
+Вы задержали Клеона у ворот.	You held Cleon at the gate.
+Вы выпустили Клеона из города.	You let Cleon out of the city.
+Вы передали дело Клеона старшему.	You passed Cleon’s case to the senior officer.
+Вы оставили Клеона под защитой стражи.	You kept Cleon under the protection of the guard.
+Похоронная процессия ждала в общей очереди.	The funeral procession waited in the common line.
+Вы пропустили похоронную процессию первой.	You let the funeral procession go first.
+Вы не остановили проход ради гуся Марты.	You didn’t stop the traffic for Martha’s goose.
+Вы остановили проход, чтобы спасти гуся Марты.	You stopped the traffic to save Martha’s goose.
+Я расспрошу лекарей и купцов, которые ходят в Рим. Ты только пиши мне правду о том, как она себя чувствует. Даже если тебе страшно писать.	I’ll ask the doctors and merchants who travel to Rome. Only write me the truth about how she feels. Even if you’re afraid to write it.
+Спасибо, что позволил мне не притворяться храброй. Сегодня я впервые за долгое время хорошо спала.	Thank you for letting me stop pretending to be brave. Tonight I slept well for the first time in a long while.
+Ливия, я помню. Ты просила привезти тебе раковину, в которой слышно море. Я уже нашёл одну. Она лежит на моём столе.	Livia, I remember. You asked me to bring you a shell where you can hear the sea. I’ve already found one. It’s lying on my table.
+Ливия просила прочитать твоё письмо ещё раз. Потом ещё раз. Теперь она уверена, что в Кесарии море помещается в ладони.	Livia asked me to read your letter again. Then once more. Now she’s sure that in Caesarea the sea fits in the palm of your hand.
+Три месяца службы. Город ждёт ваших решений. Дома ждут вас.	Three months of service. The city is waiting for your decisions. At home, they’re waiting for you.
+Из письма жены	From your wife’s letter
+Письмо префекта	A letter from the prefect
+Луций остаётся начальником другого участка ворот.	Lucius stays in command of another section of the gate.
+Приказ префекта	The prefect’s order
+Назначение	New post
+повышен в звании.	has been promoted.
+получил награду.	has received a reward.
+понижен в звании.	has been demoted.
+получил взыскание.	has been reprimanded.
+Семье на жильё и хлеб	Housing and bread for the family
+У Иоанна есть рассказ об отце, который пришёл к Иисусу просить за своего умирающего сына.	John tells of a father who came to Jesus to ask for his dying son.
+О слуге сотника рассказывают Матфей (8:5–13) и Лука (7:1–10). Пилат и Иисус встретятся в главах 18 и 19 Евангелия от Иоанна.	Matthew (8:5–13) and Luke (7:1–10) tell about the centurion’s servant. Pilate and Jesus will meet in chapters 18 and 19 of the Gospel of John.
+Ч. II	Pt. II
+Часть II — в полной версии	Part II is in the full version
+Прочитать историю отца · Ин 4:46–54	Read the father’s story · John 4:46–54
+Пилат и Иисус · Ин 18:28–19:22	Pilate and Jesus · John 18:28–19:22
+Письмо от жены	A letter from your wife
+Вы уже собрали вещи, когда у ворот остановился последний гонец.	You had already packed when the last messenger stopped at the gate.
+Сложить	Fold it
+Незаконченные дела переходят вашему преемнику:	Unfinished cases pass to your successor:
+и ещё	plus another
+знает гавань	knows the harbor
+Знает гавань. Помнит всех контрабандистов по именам.	Knows the harbor. Remembers every smuggler by name.
+Ходит медленно, но не ошибается.	Walks slowly but makes no mistakes.
+читает печати	reads seals
+Разбирается в печатях: был писцом в канцелярии.	Knows seals: he used to be a scribe in the office.
+Боится моря.	Afraid of the sea.
+водит обозы	leads convoys
+Силач, сопровождал обозы вспомогательной когорты.	A strongman who escorted the convoys of an auxiliary cohort.
+Ест за двоих, молчит за троих.	Eats for two, keeps quiet for three.
+знает дорогу на Дор	knows the road to Dor
+Новичок, рвётся отличиться.	A newcomer, eager to prove himself.
+Вырос у дороги на Дор и знает там каждый брод.	Grew up by the road to Dor and knows every ford on it.
+Пурпур в гавани	Purple in the Harbor
+Днём купцы показывают сборщикам пустые трюмы. А ночью от причалов уходят повозки с дорогим пурпуром. Нужен человек, который знает гавань. Кого пошлёте?	By day the merchants show the collectors empty holds. But at night carts full of expensive purple leave the piers. We need a man who knows the harbor. Whom will you send?
+Днём они клялись, что трюмы пусты. Ночью мы застали их за разгрузкой. Вот имена обоих кормчих.	By day they swore that the holds were empty. At night we caught them unloading. Here are the names of both captains.
+Пошлину с пурпура взыскали. Казна пополнилась.	The duty on the purple was collected. The treasury has grown.
+Всю ночь я просидел у западного причала. На рассвете узнал, что корабль разгрузили у восточного.	I sat by the western pier all night. At dawn I learned that they had unloaded the ship at the eastern one.
+Кормчие ушли в море. В гавани смеются над стражей.	The captains put out to sea. In the harbor they’re laughing at the guard.
+Повозки на дороге к Дору	Carts on the Road to Dor
+Из Кесарии вышли десять повозок с зерном. До Дора добрались восемь. Завтра выходит новый обоз. Нужен тот, кто знает эту дорогу или умеет водить обозы. Кого отправить?	Ten carts of grain left Caesarea. Eight reached Dor. A new convoy leaves tomorrow. We need someone who knows that road or knows how to lead convoys. Whom will you send?
+Возницы сбывали мешки у брода, а потом жаловались на разбойников. Больше не будут.	The drivers were selling sacks at the ford and then complaining about bandits. They won’t anymore.
+Зерно у Дора теперь доходит целиком. На дорогах спокойнее.	All the grain now reaches Dor. The roads are calmer.
+Обоз ограбили у брода. Сам я цел, а мешков нет.	The convoy was robbed at the ford. I’m in one piece, but the sacks are gone.
+В селениях у Дора ворчат: зерно опять не дошло.	The villages near Dor are grumbling: the grain didn’t arrive again.
+Сын Елиазара из селения у Дора сам вызвался показать нам, где прячут мешки. Он помнит, кто оставил им семенное зерно.	The son of Eleazar from the village near Dor offered to show us where they hide the sacks. He remembers who left them their seed grain.
+Тобия, тот самый хозяин осла, которому вы позволили платить частями, дал обозу своих ослов. Сказал, что долг платежом красен.	Tobiah, the donkey owner you allowed to pay in installments, lent the convoy his donkeys. He said one good turn deserves another.
+Две одинаковые печати	Two Identical Seals
+Со склада принесли два приказа на выдачу зерна. Подписи разные, а печати одинаковы до последней царапины. Кто из ваших людей разберётся в печатях?	Two orders for grain came from the warehouse. The signatures differ, but the seals are the same down to the last scratch. Which of your people can work out the seals?
+Одну печать вырезали с другой, господин. Вот здесь, у края, резчик ошибся. Я знаю, чья это рука.	One seal was carved from the other, sir. Right here, at the edge, the carver made a mistake. I know whose hand this is.
+Префекту доложили, что подделку раскрыли ваши люди.	The prefect was told that your people exposed the forgery.
+Печати одинаковые, господин, хоть убейте. Я не вижу разницы.	The seals are the same, sir, for the life of me. I can’t see any difference.
+Зерно по поддельному приказу уже вывезли. Казна в убытке.	The grain has already been taken out on the forged order. The treasury has lost money.
+Префект перестал звать вас к столу. Говорят, он уже ищет другого заместителя.	The prefect has stopped inviting you to his table. They say he’s already looking for another deputy.
+Префект поручает вам всё больше. В претории шепчутся, что вы метите на его место.	The prefect trusts you with more and more. In the praetorium they whisper that you’re after his place.
+Казначей показывает пустые сундуки. Гарнизону нечем платить к новолунию.	The treasurer shows you empty chests. There’s nothing to pay the garrison with by the new moon.
+Сундуки ломятся, а город нищает. Из Рима могут спросить, откуда столько.	The chests are bursting, and the city is growing poor. Rome may ask where so much comes from.
+На рынке драки, у ворот толпа. Стража не успевает.	There are fights in the market and a crowd at the gate. The guard can’t keep up.
+Солдаты на каждом углу. Город молчит, но смотрит исподлобья.	There are soldiers on every corner. The city is silent, but it scowls.
+Народ недоволен. На рынке, в синагоге и у языческих храмов ваше имя произносят со злостью.	The people are unhappy. In the market, in the synagogue, and by the pagan temples, your name is spoken with anger.
+Общины несут вам дары наперебой. Префект спрашивает, чей вы человек.	The communities compete to bring you gifts. The prefect asks whose man you are.
+Префект требует ежедневных донесений от вашей стражи. Похоже, он больше не доверяет вашим словам.	The prefect demands daily reports from your guard. It seems he no longer trusts your word.
+Префект хвалит ваши ворота при всех. Его советники смотрят на вас настороженно.	The prefect praises your gate in front of everyone. His advisers look at you warily.
+Казначей урезал довольствие страже ворот. Говорит, взять больше негде.	The treasurer has cut the rations of the gate guard. He says there’s nowhere to get more.
+Пошлины у ворот текут рекой. Купцы жалуются, что с них дерут втридорога.	The duties at the gate flow like a river. Merchants complain that they’re being fleeced.
+У ворот давка и драки. Стражники не успевают досматривать повозки.	There’s crowding and fighting at the gate. The guards can’t search the carts fast enough.
+Ваши стражники досматривают каждого. Очередь тянется до рынка, люди ропщут.	Your guards search everyone. The line stretches to the market, and people are grumbling.
+У ворот на вас смотрят исподлобья. Старейшины больше не здороваются.	At the gate they scowl at you. The elders no longer greet you.
+Старейшины хвалят вас при каждом случае. Префект спрашивает, чей вы человек.	The elders praise you at every chance. The prefect asks whose man you are.
+В первый месяц к вам приходили с просьбами. Теперь приходят с подарками. Они уже знают, чего вы стоите. Или думают, что знают.	In the first month they came to you with requests. Now they come with gifts. They already know what you’re worth. Or think they do.
+Префект в гневе: «Я поставил его у ворот, а он и там всё портит». В претории о вас больше не вспоминают добрым словом.	The prefect is furious: “I put him at the gate, and he ruins everything even there.” In the praetorium no one has a good word for you anymore.
+Купцы понесут вам подарки, старейшины — жалобы, а Пилат потребует порядка.	Merchants will bring you gifts, elders will bring complaints, and Pilate will demand order.
+Если город начнёт хвалить вас больше, чем его, я бы насторожился.	If the city starts praising you more than him, I’d be on my guard.
+Держите шкалы наверху подальше от краёв.	Keep the scales at the top away from the edges.
+Проживите три месяца на службе у Пилата. Пока от вашего слова зависит судьба других людей, найдите способ помочь собственной дочери.	Live through three months in Pilate’s service. While the fate of other people depends on your word, find a way to help your own daughter.
+Вы служите усердно, и мне об этом докладывают. Но помните: в Кесарии один голос, и он мой.	You serve diligently, and I’m told about it. But remember: there is one voice in Caesarea, and it is mine.
+Мне доносят о вашей службе. Я жду от вас порядка, а не жалоб. Не заставляйте меня искать другого.	Reports of your service reach me. I expect order from you, not complaints. Don’t make me look for someone else.
+Кесария спокойна, и я этим доволен. Продолжайте. И помните: из Рима смотрят на нас обоих.	Caesarea is calm, and I’m pleased with that. Carry on. And remember: Rome is watching both of us.
+Приказы на складе повторяются. Вы позволили гонцу уйти, прежде чем мы успели разобраться.	The orders at the warehouse keep repeating. You let the messenger go before we could sort it out.
+Я поручил вам разобраться с грузами. Вы так и не выяснили, чья печать открывает мои склады.	I told you to look into the goods. You never found out whose seal opens my warehouses.
+Поддельные приказы вы нашли. Но почему человек с настоящим приказом так и не доставил зерно?	You found the forged orders. But why did the man with the genuine order never deliver the grain?
+Два поддельных приказа переданы мне. Настоящий груз доставлен. Теперь я знаю, с чего начать поиски виновных.	Two forged orders have been handed to me. The genuine load was delivered. Now I know where to start looking for the guilty.
+Кто снимал печати со складских приказов, так и не ясно.	Who copied the seals from the warehouse orders is still unclear.
+Ваш Фабий узнал руку резчика. Его уже ищут.	Your Fabius recognized the carver’s hand. They’re already looking for him.
+Ваш отчёт я прочёл.	I have read your report.
+Поддельные распоряжения вы отыскали. Это я учту. Но службой у ворот я недоволен.	You tracked down the forged orders. I’ll take that into account. But I’m not satisfied with your service at the gate.
+Я доверил вам ворота, потому что вы удержали город. Последние донесения заставили меня усомниться в своём решении. На этом ваша служба окончена.	I trusted you with the gate because you held the city. The latest reports have made me doubt my decision. Your service ends here.
+Кесария прожила эти месяцы спокойнее, чем я ожидал. Можете ехать домой.	Caesarea has lived through these months more calmly than I expected. You may go home.
+один месяц	one month
+два месяца	two months
+три месяца	three months
+Вы пересчитали серебро ещё раз.	You counted the silver once more.
+На дорогу, жильё и лекаря в Риме хватит. Поможет ли он Ливии, вы по-прежнему не знаете.	There’s enough for the journey, lodging, and a doctor in Rome. Whether he can help Livia, you still don’t know.
+. До поездки в Рим не хватает ещё	. Still short for the journey to Rome:
+Три месяца вы находили серебро для чужих дорог, зерна и воды. Остаётся накопить на дорогу для своей дочери.	For three months you found silver for other people’s roads, grain, and water. Now you have to save up for your own daughter’s road.
+Один месяц	For one month
+Два месяца	For two months
+Три месяца	For three months
+вы посылали лекарю меньше, чем он просил. Он приходил реже.	you sent the doctor less than he asked. He came less often.
+Лекарю за все визиты заплачено сполна. Жена знает, чего вам это стоило.	The doctor was paid in full for every visit. Your wife knows what that cost you.
+Дома	At home, for
+топили одну комнату, и Ливия спала рядом с матерью.	they heated only one room, and Livia slept beside her mother.
+Перстень Зенона остался у ювелира в Кесарии.	Zeno’s ring stayed with a jeweler in Caesarea.
+Раковина для Ливии лежит в дорожной сумке.	The shell for Livia is in your travel bag.
+Последнее письмо жены вы положили поверх остальных. Теперь она пишет вам, как проходит каждый день, даже когда день тяжёлый.	You put your wife’s last letter on top of the others. Now she writes to you about how each day goes, even when the day is hard.
+Сегодня вас сменят. Я собрал последние вести о людях, которых вы принимали. Думал, вы захотите узнать.	Today you’ll be relieved. I’ve gathered the latest news about the people you received. I thought you’d want to know.
+Приказ префекта о вашем отстранении остаётся в силе. Сегодня кончается и служба у ворот. Завтра можете отправляться домой.	The prefect’s order dismissing you still stands. Today your service at the gate ends too. Tomorrow you may go home.
+Луций просил передать: он запомнит, кто дал ему начать с простой службы.	Lucius asked me to tell you he’ll remember who let him start from the bottom.
+Ювелир	Jeweler
+рынок Кесарии	market of Caesarea
+За этого орла дам двадцать динариев. Хорошая работа. Кажется, я даже знаю, кто его делал.	I’ll give twenty denarii for this eagle. Fine work. I think I even know who made it.
+С ними вам хватит на дорогу.	With them you’ll have enough for the journey.
+Продадите?	Will you sell it?
+Гнев префекта	The prefect’s anger
+Ворота	The gate
+Господин, ваша смена заступает с рассветом. Помните, я просил взять меня простым стражником? Тогда я даже не знал, как закрывают эти ворота. Теперь я научу вас.	Sir, your shift starts at dawn. Remember when I asked you to take me as an ordinary guard? Back then I didn’t even know how this gate closes. Now I’ll teach you.
+Господин, теперь мы служим у одних ворот. Я всё ещё простой стражник, как вы решили. Покажу вам, где тут дует сильнее всего.	Sir, now we serve at the same gate. I’m still an ordinary guard, as you decided. I’ll show you where the wind blows hardest.
+стражник ворот	gate guard
+Со склада у ворот дважды выдали зерно по одному приказу. Сегодня явился третий гонец с такой же печатью. Он ждёт у ворот. Вы ведь искали, куда пропадают казённые грузы?	Grain was given out twice from the warehouse by the gate on the same order. Today a third messenger arrived with the same seal. He’s waiting at the gate. Weren’t you looking for where the state goods go?
+Паломники в очереди спорят о человеке из Галилеи по имени Иисус. Один говорит: лекарь. Другой: пророк. Третий машет рукой: мало ли кто сейчас ходит по дорогам и собирает народ.	The pilgrims in line are arguing about a man from Galilee named Jesus. One says: a healer. Another: a prophet. A third waves his hand: who doesn’t walk the roads these days gathering crowds.
+Записка префекта	A note from the prefect
+Писца Нафана увели люди Антипы. Что вы взвешивали, когда решали о нём?	The scribe Nathan was taken by Antipas’s men. What did you weigh when you decided about him?
+Нафана вы людям Антипы не отдали. Что в его истории показалось вам правдой?	You didn’t hand Nathan over to Antipas’s men. What in his story seemed true to you?
+Клеон ждал решения под защитой стражи. Что вам было бы труднее всего на месте того, кто это решает?	Cleon waited for a decision under the protection of the guard. What would be hardest for you in the place of the one who decides?
+Клеон ушёл из города к дяде. Как вы думаете, что ждёт его дальше?	Cleon left the city to go to his uncle. What do you think lies ahead for him?
+Феликс сам признался, что прочёл письмо, и вы его простили. Что для вас значит такое признание?	Felix admitted himself that he had read the letter, and you forgave him. What does such a confession mean to you?
+Феликс сам признался, и вы передали дело старшему. Что для вас значит чужое письмо?	Felix confessed on his own, and you passed the case to the senior officer. What does someone else’s letter mean to you?
+Луций дорос до смены у ворот. Когда вы сами брались за дело, к которому не были готовы?	Lucius grew into leading a shift at the gate. When did you yourself take on something you weren’t ready for?
+Вы простили селению у Дора сбор. Давали ли вы кому-то отсрочку в своей жизни? Что из этого вышло?	You forgave the village near Dor its tax. Have you ever given someone more time? What came of it?
+Семьи у Дора пашут свою бывшую землю уже на Симона. Что они потеряли, кроме земли?	Families near Dor now plow their former land for Simon. What did they lose besides the land?
+Воду в южном квартале продают за плату. Как это решение выглядит из окна того квартала?	Water is sold in the southern quarter. How does this decision look from a window in that quarter?
+Город выкупил источник. Что в этом решении далось легко, а что нет?	The city bought the spring. What about this decision was easy, and what wasn’t?
+Дорога прошла через оливы Матфия. Есть ли у вас место, которое вы не отдали бы ни за какую пользу?	The road went through Matthias’s olive trees. Do you have a place you wouldn’t give up for any gain?
+Роща Матфия уцелела, а повозки идут в обход. Что вы цените выше скорости?	Matthias’s grove survived, and the carts go around it. What do you value more than speed?
+Перстень Зенона всё ещё у вас. Что он для вас: золото на дорогу или обязательство?	You still have Zeno’s ring. What is it to you: gold for the journey or an obligation?
+Перстень Зенона вы у себя не оставили. Что вы тогда взвешивали?	You didn’t keep Zeno’s ring. What were you weighing at the time?
+Вы просили жену писать правду, даже когда страшно. Кому вы сами могли бы написать такие слова?	You asked your wife to write the truth even when it’s frightening. To whom could you write such words?
+Вы написали Ливии о раковине. Что из детства вы помните так же ясно?	You wrote to Livia about the shell. What from your childhood do you remember as clearly?
+Жена спрашивает, где найти Человека, о котором услышала. Что бы вы ей ответили?	Your wife asks where to find the Man she has heard about. What would you answer her?
+Понтий Пилат управлял Иудеей около десяти лет при Тиберии. Его должность — префект: так написано на камне с его именем, найденном в Кесарии в 1961 году (камень теперь в Музее Израиля).	Pontius Pilate governed Judea for about ten years under Tiberius. His office was prefect: that is what the stone with his name says, found in Caesarea in 1961 (the stone is now in the Israel Museum).
+надпись из Кесарии. Тацит позже называет его прокуратором (Анналы 15.44).	inscription from Caesarea. Tacitus later calls him a procurator (Annals 15.44).
+Кесарию на берегу моря построил Ирод Великий: гавань, храм в честь кесаря, театр. Здесь жил префект.	Herod the Great built Caesarea by the sea: a harbor, a temple in honor of Caesar, a theater. The prefect lived here.
+Иудейские древности 15.9.6.	Jewish Antiquities 15.9.6.
+Легиона в Иудее тогда не было: службу несли вспомогательные отряды, набранные большей частью из местных язычников — из Кесарии и Себастии.	There was no legion in Judea at that time: auxiliary units served there, recruited mostly from local pagans, from Caesarea and Sebaste.
+Бенефициарий — солдат, которого начальник освобождал от обычной службы для особых поручений.	A beneficiarius was a soldier whom his commander released from regular duty for special assignments.
+Римская военная должность, известна по надписям.	A Roman military post known from inscriptions.
+Пилат внёс в Иерусалим знамёна с изображениями кесаря и отступил, когда народ пять дней и ночей не уходил от его дома; он же взял деньги храма на водопровод, и это вызвало волнения.	Pilate brought standards with images of Caesar into Jerusalem and backed down when the people would not leave his house for five days and nights; he also took temple money for an aqueduct, and this caused unrest.
+Иудейские древности 18.3.1–2.	Jewish Antiquities 18.3.1–2.
+Ирод Антипа правил Галилеей и Переей как тетрарх, отдельно от префекта.	Herod Antipas ruled Galilee and Perea as tetrarch, separately from the prefect.
+Об исцелении слуги сотника из Капернаума пишут Матфей и Лука, о сыне царедворца — Иоанн.	Matthew and Luke write about the healing of the centurion’s servant from Capernaum, and John about the royal official’s son.
+Ин 4:46–54.	John 4:46–54.
+Должности «заместитель префекта» не было. Герой, его семья, все просители и их истории придуманы.	There was no post of “deputy to the prefect.” The hero, his family, all the petitioners, and their stories are invented.
+Жалованье, цены, пошлины и стоимость дороги в Рим — условные числа для игры.	The pay, prices, duties, and the cost of the journey to Rome are simplified numbers for the game.
+Раб в Риме считался имуществом хозяина. Правила, по которым раб мог искать защиты от жестокости у статуи императора, известны только со II века. История Клеона упрощена.	In Rome a slave was considered the property of the owner. The rules under which a slave could seek protection from cruelty at a statue of the emperor are known only from the second century. Cleon’s story is simplified.
+Гай, Институции #	Gaius, Institutes #
+Слухи и письма о Иисусе придуманы как голоса современников. Слов от Его лица в игре нет.	The rumors and letters about Jesus are invented as the voices of people of the time. The game contains no words spoken by Him.
+Обложка и портреты — художественные образы, не реконструкция одежды и оружия.	The cover and portraits are artistic images, not reconstructions of clothing and weapons.
+Хорошо	All right
+Ваше письмо	Your letter
+»: вы ответили «	”: you answered “
+Ваша цель	Your goal
+Я выезжаю на рассвете. Ваша жена просила привезти хоть несколько слов от вас. А девочка велела спросить, помните ли вы, что обещали ей у ворот. Кому напишете?	I leave at dawn. Your wife asked me to bring at least a few words from you. And the girl told me to ask whether you remember what you promised her at the gate. Whom will you write to?
+Жене	My wife
+Ливии	Livia
+На дорогу Ливии в Рим собрано	Saved for Livia’s journey to Rome:
+. Корабль из Кесарии уходит весной.	. The ship leaves Caesarea in spring.
+На дорогу Ливии в Рим отложено	Set aside for Livia’s journey to Rome:
+Ливия у окна	Livia at the window
+Другой лекарь	Another doctor
+Дорога в Рим	The road to Rome
+Новое назначение	A new post
+Может быть, нам поискать Его?	Maybe we should look for Him?
+Письма из дома ·	Letters from home ·
+Раковина для Ливии	A shell for Livia
+Если приложить к уху, слышно море. Ливия просила привезти такую.	Hold it to your ear and you can hear the sea. Livia asked for one like this.
+Перстень Зенона	Zeno’s ring
+Золотой перстень с орлом. Подарок ювелира Зенона. «Только знак уважения, не более».	A gold ring with an eagle. A gift from the jeweler Zeno. “Just a token of respect, nothing more.”
+Ювелиры оценили бы его в	Jewelers would value it at
+динариев. Это не серебро в кошельке: перстень ещё нужно продать.	denarii. It isn’t silver in your purse: the ring still has to be sold.
+одно жалованье	one payday
+два жалованья	two paydays
+три жалованья	three paydays
+Лекарю вы	To the doctor
+один раз	once
+раза	times
+посылали меньше.	you sent less.
+Лекаря вы оплачивали полностью.	You paid the doctor in full.
+На дровах сэкономили	You saved on firewood
+Дорога морем, жильё и помощь лекаря обойдутся семье в	The sea voyage, lodging, and the doctor’s help will cost your family
+динариев.	denarii.
+Сейчас отложено	Set aside so far:
+. До конца службы осталось	. Before your service ends:
+. Всё, что остаётся после пересылок семье, копится на дорогу.	. Everything left after you send money home is saved for the journey.
+Все три жалованья получены. На дорогу собрано	You’ve received all three payments. Saved for the journey:
+Не справится один	Can’t do it alone
+Рискованно	Risky
+Хорошие шансы	Good chances
+Подходящий человек	The right person
+Кесария · месяц	Caesarea · month
+· сила	· strength
+Игра 16+: Кесария Приморская, служба при Пилате	Game 16+: Caesarea Maritima, in Pilate’s service
+Средний	Average

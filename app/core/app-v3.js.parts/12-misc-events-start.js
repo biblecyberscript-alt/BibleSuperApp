@@ -79,6 +79,8 @@
       case 'aa': openAa(); break;
       case 'fs': ui.fs = +id; saveUi(); render(); openAa(true); break;
       case 'theme': setTheme(id); break;
+      case 'lang': openLang(); break;
+      case 'setlang': setLang(id); break;
       case 'mappal': setMapPal(id); break;
       case 'marks': ui.marks = !ui.marks; saveUi(); render(); openAa(true); break;
       case 'viewer': openViewer(); break;
@@ -220,5 +222,6 @@
   if (ui.tab === 'bible') { ui.ch = ui.bm.ch; ui.eng = ui.ch; if (ui.bm.v > 1) coldVid = 'JHN.' + ui.ch + '.' + ui.bm.v; }
   render();
   if (coldVid) { setTimeout(function () { scrollToVerse(coldVid); }, 30); hintAdd(function () { toast('Продолжаем с ' + ref(coldVid)); return true; }); }
+  try { if (sessionStorage.getItem('bsa.lang.set')) { sessionStorage.removeItem('bsa.lang.set'); openLang(true); } } catch (e) {}
   window.BSA_UI = { render: function () { render(); }, ui: ui, runStep: runStep, openAsk: openAsk, openPerson: openPerson, openRoute: openRoute, openPlace: openPlace, openViewer: openViewer, goRead: goRead, openTarget: openTarget, nextStyle: nextStyle, gReset: function () { gReset(); } };
 })();

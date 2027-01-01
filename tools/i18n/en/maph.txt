@@ -1,0 +1,80 @@
+@@ *
+Карта земли Евангелий	Map of the Land of the Gospels
+Интерактивная карта земли Евангелий	Interactive map of the land of the Gospels
+Трёхмерная карта. Стрелки двигают карту, плюс и минус меняют высоту, цифры 1–3 переключают уровни.	3D map. The arrow keys move the map, plus and minus change the height, and the number keys 1–3 switch levels.
+Bible Super App · карта	Bible Super App · map
+Ниже, ближе к земле	Lower, closer to the ground
+Выше, дальше от земли	Higher, farther from the ground
+высота	height
+— км	— km
+Эпоха	Era
+≈ 4 до н. э. – 33 н. э.	≈ 4 BC – AD 33
+Другие эпохи появятся позже	Other eras are coming later
+Источники карты	Map sources
+Цвет карты:	Map color:
+Поиск мест и локаций	Search places and locations
+Закрыть поиск	Close search
+Открыть описание	Open description
+Снять выделение	Clear selection
+Нажмите на область, город, гору или море	Tap a region, city, mountain, or sea
+Высота обзора	Viewing height
+Мир	World
+Следующий уровень высоты	Next height level
+Свернуть описание	Collapse description
+Закрыть описание	Close description
+Строим рельеф…	Building the terrain…
+Браузер не поддерживает WebGL 2	This browser doesn’t support WebGL 2
+Не удалось загрузить данные карты	The map data didn’t load
+BSA map: нет данных или WebGL 2	BSA map: no data or no WebGL 2
+Столица	Capital
+Селение	Village
+Крепость	Fortress
+Гора	Mountain
+Страна	Country
+Природная область	Natural region
+Историческая область	Historical region
+Царство	Kingdom
+Нил	Nile
+° с. ш.,	° N,
+° в. д.	° E
+м	m
+Римская провинция	Roman province
+Государство	State
+Тетрархия	Tetrarchy
+Политическая единица	Political unit
+Область	Region
+Река	River
+Shift + клик — добавить к выбору	Shift + click to add to the selection
+Удерживайте, чтобы добавить к выбору	Press and hold to add to the selection
+Источники данных	Data sources
+Выберите на карте государство, область, город или природное место: здесь появятся описание и стихи. Shift + клик добавляет к выбору, а между выбранными городами подсвечиваются пути по дорогам.	Select a state, region, city, or natural place on the map: its description and verses will appear here. Shift + click adds to the selection, and the roads between the selected cities light up.
+по морю	by sea
+по дорогам	by road
+· другой возможный путь ≈	· another possible route ≈
+: дорог на карте нет	: no roads on the map
+Путь	Route
+Также:	Also:
+Правитель:	Ruler:
+В Евангелиях	In the Gospels
+По имени в Библии не упоминается.	Not mentioned by name in the Bible.
+Входит в	Belongs to
+Где	Where
+место	place
+места	places
+область	region
+области	regions
+областей	regions
+Shift + клик добавляет к выбору	Shift + click adds to the selection
+Удерживайте палец, чтобы добавить к выбору	Press and hold to add to the selection
+BSA map journey: нет на карте	BSA map journey: not on the map
+· вы здесь	· you are here
+пройдено, не открыто	passed, not opened
+· пропущено	· skipped
+, из них по морю ≈	, including by sea ≈
+В пределах одного места	Within one place
+другой возможный путь ≈	another possible route ≈
+pointy-top, odd-r: нечётные ряды сдвинуты на полшага вправо	pointy-top, odd-r: odd rows are shifted half a step to the right
+символ - 48 = код: 0 море, 30 озеро, иначе id области (units)	character - 48 = code: 0 sea, 30 lake, otherwise region id (units)
+стереографическая	stereographic
+x км на восток, y км на юг от центра; project(lon, lat) карты, y = -north	x km east, y km south of the center; project(lon, lat) of the map, y = -north
+Не удалось построить карту	The map couldn’t be built

@@ -1,0 +1,10 @@
+@@ *
+Персонажи	Characters
+Лёгкий	Light
+Прототип	Prototype
+Персонаж	Character
+Открыть карточку	Open profile
+Люди Евангелия	People of the Gospel
+Библиотека персонажей	Character library
+Пример каталога персонажей	Sample character catalog
+События и участники	Events and people

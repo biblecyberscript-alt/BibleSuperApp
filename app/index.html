@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Прототип BSA</title>
-<meta name="claude:search" content="Прототип Bible Super App: приложение для чтения Евангелия от Иоанна (21 глава, Синодальный перевод), вокруг текста работают форматы: иллюстрации, карта земли Евангелий, персонажи, путеводитель, мастерская форматов и игра «Заместитель Пилата». Тёмный мобильный экран с крупными обложками глав и лаймовым акцентом. Also: Bible reading app prototype, interactive Gospel of John.">
+<meta name="claude:search" content="Прототип Bible Super App: приложение для чтения Евангелия от Иоанна (21 глава, Синодальный перевод; на английском — Berean Standard Bible), вокруг текста работают форматы: иллюстрации, карта земли Евангелий, персонажи, путеводитель, мастерская форматов и игра «Заместитель Пилата». Тёмный мобильный экран с крупными обложками глав и лаймовым акцентом. Язык интерфейса: русский или английский. Also: Bible reading app prototype, interactive Gospel of John.">
 <link rel="artifact-thumbnail" href="thumb.png">
 <link rel="icon" href="assets/brand/logo-mark.webp">
 <link rel="preload" href="assets/fonts/roboto-cyr.woff2" as="font" type="font/woff2" crossorigin>
@@ -18,24 +18,28 @@
     <div class="app" id="app" data-theme="dark"></div>
   </div>
 </div>
-<script src="data/john-v1.js"></script>
-<script src="data/entities-v3.js"></script>
-<script src="data/speakers-v1.js"></script>
-<script src="data/characters-v2.js"></script>
-<script src="data/places-inner-v1.js"></script>
-<script src="data/portrait-frames-v1.js"></script>
-<script src="data/place-facts-v1.js"></script>
-<script src="data/desc-sources-v1.js"></script>
-<script src="core/sources.js"></script>
-<script src="data/meeting-v1.js"></script>
-<script src="map/land-v1.js"></script>
-<script src="core/sdk.js"></script>
-<script src="formats/illustrations/index.js"></script>
-<script src="formats/map/index.js"></script>
-<script src="formats/dossier/index.js"></script>
-<script src="formats/research/index.js"></script>
-<script src="formats/keyverses/index.js"></script>
-<script src="formats/game/index.js"></script>
-<script src="core/app-v3.js"></script>
+<script>
+/* Язык: 'ru' или 'en'. Выбор хранится в настройках (Профиль → Язык); английские файлы собирает tools/i18n/build_en.mjs. */
+(function () {
+  var lang = '', en;
+  try { lang = localStorage.getItem('bsa.lang') || ''; } catch (e) {}
+  lang = lang || (/[#&]lang=(ru|en)/.exec(location.hash) || [])[1] || 'ru'; en = lang === 'en';
+  window.BSA_LANG = en ? 'en' : 'ru';
+  if (en) {
+    document.documentElement.lang = 'en'; document.title = 'BSA Prototype';
+    document.getElementById('presenter').setAttribute('aria-label', 'Presenter guide');
+  }
+  var files = en ? [
+    'en/data.js', 'data/speakers-v1.js', 'data/portrait-frames-v1.js', 'map/land-v1.js', 'en/formats.js', 'en/app.js'
+  ] : [
+    'data/john-v1.js', 'data/entities-v3.js', 'data/speakers-v1.js', 'data/characters-v2.js',
+    'data/places-inner-v1.js', 'data/portrait-frames-v1.js', 'data/place-facts-v1.js', 'data/desc-sources-v1.js',
+    'core/sources.js', 'data/meeting-v1.js', 'map/land-v1.js', 'core/sdk.js',
+    'formats/illustrations/index.js', 'formats/map/index.js', 'formats/dossier/index.js', 'formats/research/index.js',
+    'formats/keyverses/index.js', 'formats/game/index.js', 'core/app-v3.js'
+  ];
+  document.write(files.map(function (f) { return '<script src="' + f + '"><\/script>'; }).join(''));
+})();
+</script>
 </body>
 </html>

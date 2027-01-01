@@ -1,0 +1,17 @@
+@@ *
+Кибердревность	Cyber Antiquity
+Аниме	Anime
+Динотопия	Dinotopia
+Кубический мир	Cube World
+Лоу-поли	Low Poly
+Иллюстрация · Ин	Illustration · John
+Пример иллюстрации главы в стиле «	A sample chapter illustration in the style “
+Иллюстрации	Illustrations
+Лёгкий	Light
+Прототип	Prototype
+Иллюстрация	Illustration
+Пример коллекции по главам	Sample collection by chapter
+Библиотека открытых иллюстраций	Library of unlocked illustrations
+Пример коллекции прочитанных глав	Sample collection of chapters read
+Стиль иллюстраций	Illustration style
+Обложка перед главой	Cover before the chapter
