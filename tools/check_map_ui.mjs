@@ -3,6 +3,7 @@
 // карточку — и смотрит: есть описание, хроника (или честная строка), фактов не меньше двух, ничего не обрезано и не вылезает.
 // Запуск: node tools/check_map_ui.mjs              (меньше минуты; код выхода 1, если что-то не так)
 //         node tools/check_map_ui.mjs --w 360 --big 2 --light
+//         BSA_LANG=en node tools/check_map_ui.mjs  — то же в английской версии
 //         node tools/check_map_ui.mjs --shots DIR  — снимки самых длинных и самых коротких карточек
 import { createServer } from 'node:http';
 import { readFile, mkdir } from 'node:fs/promises';
@@ -23,6 +24,7 @@ await new Promise(r => srv.listen(0, '127.0.0.1', r));
 const t0 = Date.now();
 const browser = await chromium.launch();
 const page = await (await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, reducedMotion: 'reduce' })).newPage();
+if (process.env.BSA_LANG) await page.addInitScript(l => localStorage.setItem('bsa.lang', l), process.env.BSA_LANG);
 const errors = []; page.on('pageerror', e => errors.push(String(e).slice(0, 200)));
 await page.goto(`http://127.0.0.1:${srv.address().port}/`);
 await page.waitForFunction(() => window.BSA_UI);
@@ -74,9 +76,9 @@ const run = () => page.evaluate(async keys => {
     return bad;
   };
   const look = root => {
-    const q = s => root.querySelector(s), tile = q('.ptile[data-id=plfacts] .hd, .ptile[data-id=plfacts]'), facts = tile ? +((tile.textContent.match(/Факты о локации\s*(\d+)/) || [])[1] || 0) : 0;
+    const q = s => root.querySelector(s), tile = q('.ptile[data-id=plfacts] .hd, .ptile[data-id=plfacts]'), facts = tile ? +((tile.textContent.match(/(?:Факты о локации|Facts about the location)\s*(\d+)/) || [])[1] || 0) : 0;
     const h = [...root.querySelectorAll('.ptile')].map(x => x.textContent.trim());
-    return { desc: (q('.desc') || { textContent: '' }).textContent.length, facts, chron: h.some(t => /^(Хроника|В тексте|В Библии)/.test(t)), bad: clipped(root) };
+    return { desc: (q('.desc') || { textContent: '' }).textContent.length, facts, chron: h.some(t => /^(Хроника|В тексте|В Библии|Chronicle|In the text|In the Bible)/.test(t)), bad: clipped(root) };
   };
   const out = [];
   for (const key of keys) {

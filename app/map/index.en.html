@@ -499,7 +499,7 @@ html:has(.bm[data-flat="1"]), html:has(.bm[data-flat="1"]) body { background: tr
 
 <script src="data/mapdata-en.js"></script>
 <script src="data/contours-cabdc49d.js"></script>
-(() => {
+<script>(() => {
 'use strict';
 const root = document.getElementById('bsa-map'), canvas = document.getElementById('bm-gl');
 const $ = id => document.getElementById(id);
@@ -2471,6 +2471,6 @@ function landData() {
 }
 window.BSAMap = { landShot, landData, get ready() { return built; }, pose: p => { Object.assign(goal, p); Object.assign(cam, p); invalidate(); }, get info() { return mapInfo; }, setPalette, palettes: Object.keys(PALETTES), schema: buildSchema, journey, select, setLevel, setSheet, show, route: stops => planRoute(stops.map(resolveSpec).filter(Boolean)), redraw: invalidate, view: (x, z, dist) => { Object.assign(goal, { x, z, dist }); clampGoal(); Object.assign(cam, goal); invalidate(); }, state: () => ({ cam: { ...cam }, level: levelF(cam.dist), sel: { type: sel.type, key: sel.key, mask: sel.mask, water: sel.water, items: sel.items.length, area: !!sel.area }, band: band(), routeCells: routeN, routes: routeInfo, desk: isDesk, lod: lod && lod.s, deco: deco && [deco.builtN, deco.natureN], sheet: sheetOpen }) };
 })();
-
+</script>
 </body>
 </html>

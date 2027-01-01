@@ -86,9 +86,14 @@ out['en/app.js'] = HEAD + file(CODE.at(-1));
 out['map/data/mapdata-en.js'] = HEAD + file(MAP[1]).replace(/("name":"([^"]*)"(?:,"[a-z]+":"[^"]*")?,"alt":)"\2"/g, '$1""');  // второе имя по-английски то же самое — не повторяем
 {
   const f = MAP[0], src = patch(f, readFileSync(APP + f, 'utf8'));
-  out['map/index.en.html'] = htmlParts(src).map(p => { const s = src.slice(p.s, p.e);
-    if (p.k === 'js') return js(s, f); if (p.k === 'css') return s.replace(/\/\*[\s\S]*?\*\//g, ''); if (p.k === 'cut') return '';
-    return text('<' + s, f).slice(1); }).join('').replace(/<html lang="ru"/, '<html lang="en"');
+  let end = 0, html = '';
+  for (const p of htmlParts(src)) {
+    html += src.slice(end, p.s); end = p.e; const s = src.slice(p.s, p.e);  // между кусками — сами теги <script> и </script>
+    html += p.k === 'js' ? js(s, f) : p.k === 'css' ? s.replace(/\/\*[\s\S]*?\*\//g, '') : p.k === 'cut' ? '' : text('<' + s, f).slice(1);
+  }
+  out['map/index.en.html'] = html.replace(/<html lang="ru"/, '<html lang="en"');
+  const n = t => (t.match(/<\/?(script|style|svg|div|button)\b/g) || []).length;
+  if (n(html) !== n(src)) say('map/index.en.html: потерялся тег');
 }
 
 /* ---------- Главы Библии, на которые есть ссылки ---------- */
