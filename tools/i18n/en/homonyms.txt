@@ -1,0 +1,10 @@
+# Слова-двойники: одно русское слово, разный перевод в разных файлах
+@@ core/sources.js
+Быт	Gen
+@@ map/data/mapdata-v25.js
+Вирсавия	Beersheba
+Ефрем	Aphairema
+@@ formats/game/index.js
+Руф	Rufus
+@@ formats/research/index.js
+Иуда	Judas

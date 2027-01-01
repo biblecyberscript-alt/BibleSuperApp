@@ -36,6 +36,18 @@ export const PATCHES = {
     [".replace('Ин ', '')", ".replace('John ', '')"],
     [/gOf\(([^()]*?), '([^']*)', '([^']*)'\) \+ ' главы'/g, "gOf($1, '$2', '$3') + ' in this chapter'"],
     ["План: ты на ' + here + '-й главе", "Plan: you are on chapter ' + here + '"],
+    [/plural\(n, 'человек', 'человека', 'человек'\)/g, "plural(n, 'person', '', 'people')"], ["' глава · прочитано '", "' chapters · read '"], ["name: 'Иоанна ' + n", "name: 'John ' + n"], [/4,8/g, '4.8'], ['★ ([\\d,]+)', '★ ([\\d.]+)'],
+    // стих в кавычках: у английского стиха часто есть свои, внешние остаются двойными, внутренние становятся одинарными
+    [/function verseQuote\(vid, bare\) \{ (.*?) return bare \? .*?; \}/, `function bq(t) {
+    var o = 0; t = t.replace(/[“”]/g, function (c) { if (c === '“') { o++; return c; } if (!o) return ''; o--; return c; });
+    while (o-- > 0) t += '”';
+    if (/^“[^“”]*”$/.test(t)) return t;
+    return '“' + t.replace(/“/g, '‘').replace(/”/g, '’') + '”';
+  }
+  function verseQuote(vid, bare) { $1 return bq(t) + (bare ? '' : ' — ' + ref(vid)); }`],
+    [/function verseCut\(vid\) \{.*?\n/, "function verseCut(vid) { var t = verseQuote(vid, true).slice(1, -1); return t.length > 110 ? bq(t.slice(0, 108).replace(/\\s+\\S*$/, '') + '…') : bq(t); }\n"],
+    ["«' + esc(CH[m].verses[0].t) + '»", "' + esc(bq(CH[m].verses[0].t)) + '"], ["«' + v.t + '»", "' + bq(v.t) + '"], ["«' + esc(t.verse.text) + '»", "' + esc(bq(t.verse.text)) + '"], ["«' + esc(e.key.text) + '»", "' + esc(bq(e.key.text)) + '"],
+    ["<q>' + esc(vd.t) + '</q>", "<q>' + esc(bq(vd.t)) + '</q>"], [' — материал к встрече\\n\\nО главе\\n', ': meeting material\\n\\nAbout the chapter\\n'], [' — материал к встрече<', ': meeting material<'], ['<b>О главе</b>', '<b>About the chapter</b>'],
     // порядок слов
     ["' · ещё ' + left + ' мин'", "' · ' + left + ' min left'"], ["' · ещё ' + (c - 1)", "' · ' + (c - 1) + ' more'"], ["'ещё ' + left + ' мин · '", "left + ' min left · '"],
     ["<span>Ещё ' + (SOON2.length - 3) + '</span>", "<span>' + (SOON2.length - 3) + ' more</span>"], [">Ещё ' + SOON2.length + ' форматов в Мастерской'", ">' + SOON2.length + ' more formats in the Workshop'"],
@@ -47,6 +59,7 @@ export const PATCHES = {
     [/'map\/index\.html\?/g, "'map/index.en.html?"],
   ],
   [SRC]: [
+    ["'Лев': 'Левит'", "'Lev': 'Leviticus'"], ["'Наум': 'Наум'", "'Nah': 'Nahum'"], ["'Ин': 'Евангелие от Иоанна'", "'John': 'Gospel of John'"],
     [/\[А-Я\]\[а-я\]\+/, '[A-Z][a-z]+'], [".replace(/Царств$/, 'Цар')", ''], [/var ALIAS = \{.*?\};/, 'var ALIAS = {};'], [/  var ORD = .*\n/, ''],
     [/  function wiki\(t\).*\n/, "  var PJ = 'https://penelope.uchicago.edu/josephus/';\n  function joseph(w) { return function (n) { return [PJ + w + '-' + n[0] + '.html', 'Penelope, University of Chicago']; }; }\n"],
     [/\[\/Иудейские древности\/, FLAV, wiki\(.*?\)\]/, "[/Jewish Antiquities/, FLAV, joseph('ant')]"], [/\[\/Иудейская война\/, FLAV, wiki\(.*?\)\]/, "[/Jewish War/, FLAV, joseph('war')]"],

@@ -10,6 +10,7 @@
 | Точка входа, порядок скриптов | `index.html` | — | — | 00 главная |
 | Хост, данные, состояние `ui`, иконки, общие функции (`esc`, `ref`, `plural`, `I()`) | `app-v3.js.parts/00-host-state-icons.js` | `00-base-reader-sheets.css` | `briefs/design-brief.md` | 00 |
 | Мост к форматам: обложки, метки на полях, аватары, `render()`, нижнее меню | `01-formats-bridge.js` | `00-base…` | `FORMAT_CONTRACT.md` | 00 |
+| Язык: выбор и перезагрузка — `openLang`, `setLang`; какие файлы грузить — скрипт в `index.html`. Английская версия собирается из русской | `03-question-sheets-bible.js`, `index.html`, `tools/i18n/` | `10-premium.css` (подписи из стилей) | `docs/WORKFLOW.md`, раздел «Английская версия» | 00 |
 | Запуск, тосты, показ-презентер, обработка всех нажатий (`data-act`) | `12-misc-events-start.js` | `09-ux-waves.css` | `briefs/ux-upgrade.md` | 00 |
 
 ## Экраны

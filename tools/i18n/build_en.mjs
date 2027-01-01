@@ -6,6 +6,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, unlinkSync } from 'node:fs';
 import { APP, HERE, CY, DATA, CODE, MAP, literals, segments, GLSL, translate, refEn, quote, loadDict, htmlParts, setVersify } from './lib.mjs';
 import { versify } from './versify.mjs';
+import { FULL } from './books.mjs';
 import { PATCHES } from './patches.mjs';
 import { alignMentions } from './mentions.mjs';
 setVersify(versify);
@@ -13,7 +14,6 @@ const check = process.argv.includes('--check'), problems = [], say = (...a) => p
 const d = loadDict();
 
 /* ---------- Текст Библии ---------- */
-const FULL = { Genesis: 'Gen', Exodus: 'Exod', Leviticus: 'Lev', Numbers: 'Num', Deuteronomy: 'Deut', Joshua: 'Josh', Judges: 'Judg', Ruth: 'Ruth', '1 Samuel': '1Sam', '2 Samuel': '2Sam', '1 Kings': '1Kgs', '2 Kings': '2Kgs', '1 Chronicles': '1Chr', '2 Chronicles': '2Chr', Ezra: 'Ezra', Nehemiah: 'Neh', Esther: 'Esth', Job: 'Job', Psalm: 'Ps', Psalms: 'Ps', Proverbs: 'Prov', Ecclesiastes: 'Eccl', 'Song of Solomon': 'Song', 'Song of Songs': 'Song', Isaiah: 'Isa', Jeremiah: 'Jer', Lamentations: 'Lam', Ezekiel: 'Ezek', Daniel: 'Dan', Hosea: 'Hos', Joel: 'Joel', Amos: 'Amos', Obadiah: 'Obad', Jonah: 'Jonah', Micah: 'Mic', Nahum: 'Nah', Habakkuk: 'Hab', Zephaniah: 'Zeph', Haggai: 'Hag', Zechariah: 'Zech', Malachi: 'Mal', Matthew: 'Matt', Mark: 'Mark', Luke: 'Luke', John: 'John', Acts: 'Acts', Romans: 'Rom', '1 Corinthians': '1Cor', '2 Corinthians': '2Cor', Galatians: 'Gal', Ephesians: 'Eph', Philippians: 'Phil', Colossians: 'Col', '1 Thessalonians': '1Thess', '2 Thessalonians': '2Thess', '1 Timothy': '1Tim', '2 Timothy': '2Tim', Titus: 'Titus', Philemon: 'Phlm', Hebrews: 'Heb', James: 'Jas', '1 Peter': '1Pet', '2 Peter': '2Pet', '1 John': '1John', '2 John': '2John', '3 John': '3John', Jude: 'Jude', Revelation: 'Rev' };
 const KEYS = [...new Set(Object.values(FULL))], PART = k => { const i = KEYS.indexOf(k); return i < 5 ? 'law' : i < 17 ? 'history' : i < 39 ? 'prophets' : i < 43 ? 'gospels' : 'letters'; };
 const B = {};
 for (const l of readFileSync(process.env.BSB || HERE + 'bsb.txt', 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/)) {
@@ -83,7 +83,7 @@ out['en/formats.js'] = HEAD + CODE.slice(0, -1).map(file).join('');
 out['en/app.js'] = HEAD + file(CODE.at(-1));
 
 /* ---------- Карта ---------- */
-out['map/data/mapdata-en.js'] = HEAD + file(MAP[1]);
+out['map/data/mapdata-en.js'] = HEAD + file(MAP[1]).replace(/("name":"([^"]*)"(?:,"[a-z]+":"[^"]*")?,"alt":)"\2"/g, '$1""');  // второе имя по-английски то же самое — не повторяем
 {
   const f = MAP[0], src = patch(f, readFileSync(APP + f, 'utf8'));
   out['map/index.en.html'] = htmlParts(src).map(p => { const s = src.slice(p.s, p.e);
